@@ -14,7 +14,7 @@
 import { z } from 'zod';
 import { LearnItemSchema } from './learning-schemas';
 import { MASTERY_HALF_LIFE_DAYS } from './mastery';
-import { spreadLookAlikes } from './look-alikes';
+import { arrangeApart, arrangeApartInRounds, spreadLookAlikes } from './look-alikes';
 import { selectNextItems, type Candidate, type TopicState } from './next-item';
 import type { Rng } from './rng';
 import { DAY_MS } from './spaced-repetition';
@@ -33,6 +33,8 @@ export interface SelectDailySetInput {
   now: number;
   rng: Rng;
   count?: number;
+  /** F45: look-alike families already in the set (warm-ups), avoided while others exist. */
+  usedFamilies?: readonly string[];
 }
 
 /** Mastery after drifting down since the topic was last practised (30-day half-life). */
@@ -58,6 +60,7 @@ export function selectDailySet(input: SelectDailySetInput): Candidate[] {
     candidates: input.candidates,
     count,
     rng: input.rng,
+    usedFamilies: input.usedFamilies,
   });
   if (picked.length >= count) return picked;
   // Top up from the practised topics, due flashcards first, keeping the topics' order.
@@ -81,7 +84,27 @@ export function selectDailySet(input: SelectDailySetInput): Candidate[] {
     ...spreadCards,
     ...spreadLookAlikes(rest, groupOf, [...recent, ...spreadCards.map(groupOf)]),
   ];
-  return [...picked, ...topUp.slice(0, count - picked.length)];
+  // F45: a family not yet in the set first (one of each), then the rest; F44: kept apart,
+  // carrying on from the last one picked.
+  const familyOf = (c: Candidate) => c.family ?? groupOf(c);
+  const inSet = new Set([...(input.usedFamilies ?? []), ...picked.map(familyOf)]);
+  const fresh: Candidate[] = [];
+  const again: Candidate[] = [];
+  // Unused families first, in rounds of learning points (review of #799), then repeats.
+  const inRounds = arrangeApartInRounds(topUp, groupOf, familyOf, { seen: recent });
+  for (const c of inRounds) {
+    if (inSet.has(familyOf(c))) again.push(c);
+    else {
+      fresh.push(c);
+      inSet.add(familyOf(c));
+    }
+  }
+  const apart = [
+    ...arrangeApart(fresh, familyOf, { lastGroup: picked.map(familyOf).at(-1) }),
+    ...again,
+  ];
+  // The whole set kept apart once more: the top-up may only have repeats left (order only).
+  return arrangeApart([...picked, ...apart.slice(0, count - picked.length)], familyOf);
 }
 
 /** A stable seed for one student's set on one day (FNV-1a hash), so a reload shows the same set. */

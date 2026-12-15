@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { attempts, enrolments, items } from '@revisionden/db';
+import { eq } from 'drizzle-orm';
+import { attempts, enrolments, items, reviewPoints } from '@revisionden/db';
 import { syncContent, type ContentItem } from './learning/content-sync';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
 
@@ -141,7 +142,9 @@ describe('look-alike questions are spread out (F42)', () => {
 
   it("today's set never gives two look-alikes in a row", async () => {
     const kid = await pupil('f42_daily');
-    const [any] = await t.db.select().from(items);
+    // Practised on topic A (seven look-alike seeds and two others), seeded from a fixed item
+    // (catch-up review of #768: the first unordered row could be a one-item topic).
+    const [any] = await t.db.select().from(items).where(eq(items.contentId, 'f42-lmc-01'));
     await t.db.insert(attempts).values({
       studentId: kid.studentId,
       itemId: any!.id,
@@ -152,7 +155,38 @@ describe('look-alike questions are spread out (F42)', () => {
       createdAt: new Date(t.clock.now().getTime() - 86_400_000),
     });
     const res = await t.app.request('/v1/student/daily', { headers: kid.headers });
-    const body = (await res.json()) as { items?: { id: string }[] };
-    noBackToBack((body.items ?? []).map((i) => i.id));
+    // Never passes on an error or a set too short to have a pair (catch-up review of #768).
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { items: { id: string }[] };
+    expect(body.items.length).toBeGreaterThanOrEqual(2);
+    noBackToBack(body.items.map((i) => i.id));
+  });
+
+  it("today's set never puts a look-alike right after a warm-up of its kind (catch-up review of #768)", async () => {
+    const kid = await pupil('f42_daily_warm');
+    const [lmc] = await t.db.select().from(items).where(eq(items.contentId, 'f42-lmc-01'));
+    await t.db.insert(attempts).values({
+      studentId: kid.studentId,
+      itemId: lmc!.id,
+      correct: false,
+      score: 0,
+      timeMs: 1000,
+      mode: 'learn',
+      createdAt: new Date(t.clock.now().getTime() - 86_400_000),
+    });
+    // The look-alike seeds' learning point is due, so one of them is today's warm-up.
+    await t.db.insert(reviewPoints).values({
+      studentId: kid.studentId,
+      learningPoint: 'f42-lp-lmc',
+      topicId: 'f42-a',
+      dueDay: '2000-01-01',
+    });
+    const res = await t.app.request('/v1/student/daily', { headers: kid.headers });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { items: { id: string; warmUp?: boolean }[] };
+    expect(body.items.length).toBeGreaterThanOrEqual(2);
+    expect(body.items[0]!.warmUp).toBe(true);
+    expect(lpOf.get(body.items[0]!.id)).toBe('f42-lp-lmc');
+    noBackToBack(body.items.map((i) => i.id));
   });
 });

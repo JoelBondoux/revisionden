@@ -17,12 +17,13 @@ import {
   localDate,
   selectDailySet,
   lookAlikeGroup,
+  warmUpsThenLesson,
   type Candidate,
   type DailySetResponse,
 } from '@revisionden/core';
 import { attempts, dailySets, flashcards, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
-import { selectableItem, toLearnItem } from '../learning/items';
+import { familyOfItem, selectableItem, toLearnItem } from '../learning/items';
 import { dueLearningPoints, warmUps } from '../learning/mistakes';
 import type { LearnDeps } from './learn';
 import { pickableFor } from '../learning/tier-filter';
@@ -66,6 +67,7 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
         topicId: items.topicId,
         type: items.type,
         learningPoint: items.learningPoint,
+        body: items.body,
       })
       .from(items)
       .where(
@@ -93,8 +95,15 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
             kind: 'flashcard',
             due: (dueAt.get(r.id) ?? nowMs) <= nowMs,
             group: lookAlikeGroup(r),
+            family: familyOfItem(r),
           }
-        : { itemId: r.id, topicId: r.topicId, kind: 'question', group: lookAlikeGroup(r) },
+        : {
+            itemId: r.id,
+            topicId: r.topicId,
+            kind: 'question',
+            group: lookAlikeGroup(r),
+            family: familyOfItem(r),
+          },
     );
     const topicSubject = new Map(practised.map((p) => [p.topicId, p.subjectId]));
     /** Warm-ups due on the review ladder (F5), then the usual picks, from some subjects. */
@@ -103,6 +112,7 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
       const groupSubjects = subjectIds.filter(inGroup);
       if (groupSubjects.length === 0) return [];
       const warm = (await warmUps(db, pickable, studentId, groupSubjects, now)).map((i) => i.id);
+      const familyById = new Map(candidates.map((c) => [c.itemId, c.family ?? c.itemId]));
       const picked = selectDailySet({
         topics: practised
           .filter((p) => inGroup(p.subjectId))
@@ -115,8 +125,15 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
         candidates: candidates.filter((c) => inGroup(topicSubject.get(c.topicId) ?? '')),
         now: nowMs,
         rng: createRng(dailySeed(studentId, day)),
+        // F45: families already in the warm-ups are avoided while others exist.
+        usedFamilies: warm.map((id) => familyById.get(id) ?? id),
       }).map((c) => c.itemId);
-      return [...warm, ...picked.filter((id) => !warm.includes(id))];
+      // F44: warm-ups first, kept apart from a look-alike in the set where possible.
+      return warmUpsThenLesson(
+        warm,
+        picked.filter((id) => !warm.includes(id)),
+        (id) => familyById.get(id) ?? id,
+      );
     };
     const ordered = [...(await picksFrom(false)), ...(await picksFrom(true))];
     return [...new Set(ordered)].slice(0, DAILY_SET_SIZE);

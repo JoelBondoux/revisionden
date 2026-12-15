@@ -96,6 +96,64 @@
     3-in-a-row topic rule always wins over keeping kinds apart, and is never made worse than the
     order before. To keep two look-alike cards apart, a question can go between them; otherwise
     due cards still come first.
+  - Look-alike families (F44, owner bug report 2026-12-10: two near-identical questions side by
+    side in the A-Level Computer Science starting test). Questions on different learning points
+    can still look the same ("What does this program print?", CPU scheduling of processes A to
+    D, SQL on one table). A family is content's `look_alike` when set, else the question's first
+    six words with numbers, binary and hexadecimal masked, else the learning point
+    (`lookAlikeFamily`). Every picker (starting test, topic, unit and subject lessons, warm-ups,
+    the 5-a-day, recall) keeps two of a family apart wherever another question can go between.
+    Families change only the order: which questions are picked still follows the learning point,
+    and nothing is dropped. The family order works inside each round of learning points (every
+    learning point once before any repeats), so it never brings a learning point back while
+    another is left. In a subject lesson the topic run rule (no more than 3 from one topic in a
+    row) wins over keeping families apart (Codex review of #799). Warm-ups always come first
+    (F5); the lesson after them is ordered so its first question is not of the last warm-up's
+    family where another can go there. A same-learning-point retry after a wrong answer (F5) is
+    unchanged.
+  - Topics with too few kinds (owner decision, 2026-12-10): a topic that has fewer look-alike
+    families than a lesson needs (for example one template with seven seeds) **stays as it is
+    until the topic is expanded**: the lesson repeats a family when nothing else is left, with
+    no per-lesson cap and no top-up from other topics. Once a topic is complete, a content check
+    must show that a standard lesson (10 questions, `LESSON_LENGTH`) needs no repeat. The check
+    calls core's `lessonNeedsRepeat` (in `packages/core/src/look-alikes.ts`), which uses the
+    same family rule as the app.
+  - The target for a finished product (owner, 2026-12-10: "For the final product I would not
+    want kind twice at all on any subject", refined the same day to **"no identically feeling
+    question twice"**): no look-alike family twice within one lesson, in every subject. The unit
+    is the family: the same kind of question in a genuinely different form (reversed, a different
+    thing asked, a different answer format) is a different family and may appear. Until a topic has enough kinds, lessons stay as above and the order keeps
+    look-alikes apart; the content check holds every topic declared complete to the strict rule.
+    The owner added (2026-12-10): "...Or even in a 6 question run...": the rule is for every
+    run, whatever its length (starting test, 5-a-day, warm-ups, recall, lessons). Where the
+    questions a run can draw on hold at least as many families as the run has questions, it
+    picks different families, not only keeps them apart (F45). Where they hold fewer, the
+    decision above applies.
+  - How (F45): the starting test takes, round by round, one question per topic whose family is
+    not yet in the test, and repeats only when no unused family is left. Lessons, the 5-a-day and
+    recall fill each topic's places with an unused family first, then swap a repeat for an
+    unused family left in the same topic, or in another topic if the 3-in-a-row topic rule still
+    holds. Then a repeated learning point is swapped for an unused one in the same topic where
+    that keeps as many different families (F42's one learning point before a repeat, still
+    behind families). The 5-a-day top-up takes unused families first, in rounds of learning
+    points. Warm-ups count as used, so the lesson
+    or set that follows avoids their families. On dev's A-Level Computer Science content (41
+    families) no starting test in 1,000 seeded runs repeats a family (363 did before).
+  - **Excluded:** the F5 retry after a wrong answer is on the same learning point on purpose, so it
+    is not counted as a repeat.
+  - What counts as one family (owner, 2026-12-10, "agreed, keep addition and subtraction
+    together"): a different operation on the same set-up does not by itself make a different
+    family; a different thing asked, a reversed question or a different answer format does. So
+    floating-point addition and subtraction (same set-up, layout and answer type) are one family,
+    while "what does it print" and "what value does the variable end with" are two.
+  - Short lessons on approved narrow topics (owner decision, 2026-12-10: "shorten lessons on those
+    four topics", A-Level Computer Science 1.4.1 (e), 1.4.1 (h), 2.2.1 (c) and 1.3.4 (c)): a
+    single-topic lesson on a topic listed in `SHORT_LESSONS` (`packages/core/src/short-lessons.ts`;
+    rows of topic, lesson length, approved by the owner, date) has that many questions, no family
+    twice, instead of 10. It takes effect only once the topic has at least that many families;
+    until then the standard lesson stands. The list ships empty: rows are added only when the
+    owner confirms each length. No other topic is shortened. XP stays per question, so a short
+    lesson earns proportionally less (how lessons count elsewhere is with the owner).
   - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
     or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
     is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).
@@ -638,7 +696,9 @@ positive whole numbers; negatives later).
   steps first in the A4 lesson. Not at exactly 60 or above, not for a topic with no answers yet,
   and never in a unit challenge or subject lesson (`showsInteractivePilot`,
   `arrangeInteractivePilot` in `packages/core/src/interactive/pilot-lesson.ts`; content tag
-  `interactive-pilot`). The same gate covers warm-ups and "similar question" retries: a pilot
+  `interactive-pilot`). Look-alikes in the lesson are spread out after the pilot steps are set
+  aside, so a hidden step never stood between two look-alikes (F45, catch-up review of #768).
+  The same gate covers warm-ups and "similar question" retries: a pilot
   step is never picked as either, so it cannot come back into a subject lesson, a unit challenge
   or a lesson after mastery reaches 60, and keeps its order in an eligible lesson (W8b, Codex
   review; `apps/api/src/learning/mistakes.ts`).

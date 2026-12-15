@@ -112,7 +112,108 @@ export function arrangeApart<T>(
   return result;
 }
 
+/**
+ * F44 (review of #799): `arrangeApart` by family inside each round of learning points (round one
+ * is each group's first item, round two each group's second, and so on), so the family order
+ * never brings a group's second item before another group's first. `seen` are groups already
+ * served just before, counted as used once. Order only: every item stays.
+ */
+export function arrangeApartInRounds<T>(
+  items: readonly T[],
+  groupOf: (item: T) => string,
+  familyOf: (item: T) => string,
+  { lastGroup, seen = [] }: { lastGroup?: string; seen?: readonly string[] } = {},
+): T[] {
+  const uses = new Map<string, number>();
+  for (const g of seen) uses.set(g, (uses.get(g) ?? 0) + 1);
+  const rounds: T[][] = [];
+  for (const item of items) {
+    const n = uses.get(groupOf(item)) ?? 0;
+    uses.set(groupOf(item), n + 1);
+    (rounds[n] ??= []).push(item);
+  }
+  const result: T[] = [];
+  for (const round of rounds.filter(Boolean)) {
+    const last = result.length > 0 ? familyOf(result.at(-1)!) : lastGroup;
+    result.push(...arrangeApart(round, familyOf, { lastGroup: last }));
+  }
+  return result;
+}
+
 /** The look-alike group of an item: its template's learning point, else the item itself. */
 export function lookAlikeGroup(item: { id: string; learningPoint?: string | null }): string {
   return item.learningPoint ?? `item:${item.id}`;
+}
+
+/**
+ * F44: a question's opening (its first six words) with numbers, binary and hexadecimal masked,
+ * so every seed of one stem gives the same text ("In this floating point format the …").
+ */
+export function stemOpening(prompt: string): string {
+  return (
+    prompt
+      .replace(/\b[01]{4,}\b/g, '#')
+      // Hexadecimal: upper case, or any case with a digit in it (so "bad" and "face" stay words).
+      .replace(/\b(0x)?[0-9A-F]{2,}\b/g, '#')
+      .replace(/\b(0x)?(?=[0-9a-f]*\d)[0-9a-f]{2,}\b/gi, '#')
+      .replace(/-?\d+(\.\d+)?/g, '#')
+      .toLowerCase()
+      .trim()
+      .split(/\s+/)
+      .slice(0, 6)
+      .join(' ')
+  );
+}
+
+/**
+ * F44: an item's look-alike family, for ORDER only: content's `look_alike` when set, else its
+ * opening (`stemOpening`), else its learning point, else the item itself. Twins on different
+ * learning points (CPU scheduling, SQL on one table, "What does this program print?") share a
+ * family, so they are kept apart. Which items are picked still follows `lookAlikeGroup`.
+ */
+export function lookAlikeFamily(item: {
+  id: string;
+  learningPoint?: string | null;
+  lookAlike?: string | null;
+  prompt?: string | null;
+}): string {
+  if (item.lookAlike) return item.lookAlike;
+  if (item.prompt?.trim()) return `stem:${stemOpening(item.prompt)}`;
+  return lookAlikeGroup(item);
+}
+
+/**
+ * F44: warm-ups first, then the lesson, never two of a family side by side where another item
+ * can go between them (an item waits for a later place; nothing is dropped).
+ */
+export function warmUpsThenLesson<T>(
+  warmUps: readonly T[],
+  lesson: readonly T[],
+  familyOf: (item: T) => string,
+  fits?: (item: T, placed: readonly T[], rest: readonly T[]) => boolean,
+): T[] {
+  // Warm-ups always open the lesson (F5); only what follows them is reordered, and a caller's
+  // rule (`fits`, the topic run rule in a subject lesson) always wins.
+  const warm = arrangeApart(warmUps, familyOf);
+  return [
+    ...warm,
+    ...arrangeApart(lesson, familyOf, { lastGroup: warm.map(familyOf).at(-1), fits }),
+  ];
+}
+
+/** A standard lesson's length: what `GET /v1/student/learn/lesson` serves by default. */
+export const LESSON_LENGTH = 10;
+
+/**
+ * Owner decision (2026-12-10): whether a standard lesson on these items would have to repeat a
+ * look-alike family (`lookAlikeFamily`), because there are fewer families than questions in it.
+ * For content checks (S4) to catch a topic marked complete that still repeats; the app itself
+ * allows the repeat until the topic is expanded.
+ */
+export function lessonNeedsRepeat(
+  items: readonly Parameters<typeof lookAlikeFamily>[0][],
+  size = LESSON_LENGTH,
+): boolean {
+  const families = new Set(items.map(lookAlikeFamily)).size;
+  return Math.min(size, items.length) > families;
 }

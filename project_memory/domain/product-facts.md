@@ -619,6 +619,31 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   of each kind before a repeat and never two back to back while another kind is left; repeats
   only when nothing else is (`packages/core/src/look-alikes.ts`). The key is the learning point
   because the template id is not stored in the database (content sync drops it).
+- Look-alike families (F44): content `look_alike` ?? the question's opening (first six words,
+  numbers/binary/hex masked) ?? learning point (`lookAlikeFamily`). Every picker, the starting
+  test and warm-ups included, keeps two of a family apart where another question fits; order
+  only, never which items are picked; it works inside each round of learning points, and a
+  subject lesson's three-in-a-row topic rule wins over it. Warm-ups always come first. Content `look_alike` tags are S5's (being added); content
+  sync copies them into the item body as `lookAlike`.
+- Owner decision (2026-12-10): a topic with fewer look-alike families than a lesson needs stays
+  as it is until expanded (repeats allowed when nothing else is left; no per-lesson cap, no
+  top-up from other topics). A completed topic must pass a content check that a standard lesson
+  (10 questions, core `LESSON_LENGTH`) needs no repeat: core `lessonNeedsRepeat`, same family rule.
+- Owner target (2026-12-10): "For the final product I would not want kind twice at all on any
+  subject", refined to "no identically feeling question twice" (the unit is the look-alike
+  family; a genuinely different form of the same kind is a different family): no family twice in one lesson, all subjects, enforced for topics declared
+  complete by S4's topic-variety check; no app behaviour change until then. Owner follow-up
+  ("...Or even in a 6 question run..."): every run of any length; when the pool has enough
+  families, selection picks distinct families (F45: starting test, lessons, 5-a-day incl.
+  top-up, recall; warm-up families count as used). The F5 same-learning-point retry after a
+  wrong answer is excluded by design.
+- What counts as one family (owner, 2026-12-10): a different operation on the same set-up is the
+  same family (floating-point addition and subtraction together); a different thing asked, a
+  reversed question or a different answer format is a different family.
+- Owner decision (2026-12-10): approved narrow topics get shorter single-topic lessons, listed in
+  core `SHORT_LESSONS` (empty until the owner confirms lengths; candidates CS 1.4.1 (e), 1.4.1
+  (h), 2.2.1 (c), 1.3.4 (c)). A row applies only once the topic has that many families
+  (`shortLessonLength`). S4's variety check imports the list.
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
   similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and

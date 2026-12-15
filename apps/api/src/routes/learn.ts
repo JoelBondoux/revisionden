@@ -26,6 +26,12 @@ import {
   selectNextItems,
   lookAlikeGroup,
   spreadLookAlikes,
+  arrangeApart,
+  withinTopicRun,
+  warmUpsThenLesson,
+  shortLessonLength,
+  SHORT_LESSONS,
+  LESSON_LENGTH,
   topicMastery,
   xpForAnswer,
   type Candidate,
@@ -62,6 +68,7 @@ import {
   type ItemRow,
 } from '../learning/items';
 import type { MathsEngine } from '../learning/maths-engine';
+import { familyOfItem } from '../learning/items';
 import { awardXp, getProgress } from '../learning/progress';
 import { creditableXp } from '../daily-limit/state';
 import { topicAndDescendants } from '../learning/topic-tree';
@@ -91,7 +98,7 @@ const LessonQuerySchema = z
   .object({
     subjectId: z.string().min(1).optional(),
     topicId: z.string().min(1).optional(),
-    count: z.coerce.number().int().min(1).max(20).default(10),
+    count: z.coerce.number().int().min(1).max(20).default(LESSON_LENGTH),
   })
   .refine((q) => q.subjectId || q.topicId, 'Give a subjectId or a topicId');
 
@@ -169,7 +176,12 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     return new Map(rows.map((r) => [r.topicId, Math.round(r.value * 100)]));
   }
 
-  async function subjectLesson(studentId: string, subjectId: string, count: number) {
+  async function subjectLesson(
+    studentId: string,
+    subjectId: string,
+    count: number,
+    usedFamilies: readonly string[] = [],
+  ) {
     const rows = (await loadItems(studentId, eq(topics.subjectId, subjectId))).filter(
       (r) => !isPilotStep(r),
     );
@@ -188,8 +200,15 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
             kind: 'flashcard',
             due: (dueAt.get(item.id) ?? now) <= now,
             group: lookAlikeGroup(item),
+            family: familyOfItem(item),
           }
-        : { itemId: item.id, topicId: item.topicId, kind: 'question', group: lookAlikeGroup(item) },
+        : {
+            itemId: item.id,
+            topicId: item.topicId,
+            kind: 'question',
+            group: lookAlikeGroup(item),
+            family: familyOfItem(item),
+          },
     );
     const topicIds = [...new Set(rows.map((r) => r.item.topicId))];
     const picked = selectNextItems({
@@ -201,19 +220,54 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       candidates,
       count,
       rng: createRng(now),
+      // F45: families already in the warm-ups are avoided while others exist.
+      usedFamilies,
     });
     const byId = new Map(rows.map((r) => [r.item.id, r]));
     return picked.map((c) => byId.get(c.itemId)!).map((r) => toLearnItem(r.item, r.topicTitle));
   }
 
-  /** The lesson with up to 2 warm-ups first: due learning points from the same subject (F5). */
-  async function withWarmUps(studentId: string, subjectId: string | undefined, list: LearnItem[]) {
-    if (!subjectId) return list;
-    // A warm-up already in the lesson moves to the front instead of showing twice.
+  /** Warm-ups for a lesson: due learning points from the same subject (F5), up to 2. */
+  async function warmFor(studentId: string, subjectId: string | undefined) {
+    if (!subjectId) return [];
     const pickable = await pickableFor(db, studentId, selectable);
-    const warm = await warmUps(db, pickable, studentId, [subjectId], clock.now());
+    return warmUps(db, pickable, studentId, [subjectId], clock.now());
+  }
+
+  /** F44/F45: each item's look-alike family and topic, from the stored item (look_alike included). */
+  async function familiesOf(
+    ids: readonly string[],
+  ): Promise<Map<string, { family: string; topicId: string }>> {
+    if (ids.length === 0) return new Map();
+    const rows = await db
+      .select({
+        id: items.id,
+        topicId: items.topicId,
+        learningPoint: items.learningPoint,
+        body: items.body,
+      })
+      .from(items)
+      .where(inArray(items.id, [...ids]));
+    return new Map(rows.map((r) => [r.id, { family: familyOfItem(r), topicId: r.topicId }]));
+  }
+
+  /**
+   * The lesson with its warm-ups first (F5). A warm-up already in the lesson moves to the front
+   * instead of showing twice; F44: never next to a lesson question of its family where another
+   * can go between them. A subject lesson keeps its topic run rule (review of #799).
+   */
+  async function withWarmUps(
+    warm: LearnItem[],
+    list: LearnItem[],
+    { topicRuns = false }: { topicRuns?: boolean } = {},
+  ) {
     const warmIds = new Set(warm.map((i) => i.id));
-    return [...warm, ...list.filter((i) => !warmIds.has(i.id))];
+    const rest = list.filter((i) => !warmIds.has(i.id));
+    const stored = await familiesOf([...warm, ...rest].map((i) => i.id));
+    const fits = topicRuns
+      ? withinTopicRun<LearnItem>((i) => stored.get(i.id)?.topicId ?? i.id)
+      : undefined;
+    return warmUpsThenLesson(warm, rest, (i) => stored.get(i.id)?.family ?? `item:${i.id}`, fits);
   }
 
   app.get('/lesson', async (c) => {
@@ -222,24 +276,54 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     if (query.topicId) {
       // A unit's id gives its challenge: items from every topic in the unit.
       const topicIds = await topicAndDescendants(db, query.topicId);
-      // F42: look-alikes (one template or learning point) spread out, never back to back.
-      const loaded = spreadLookAlikes(
-        await loadItems(studentId, inArray(items.topicId, topicIds)),
-        (r) => lookAlikeGroup(r.item),
+      const all = await loadItems(studentId, inArray(items.topicId, topicIds));
+      const warm = await warmFor(studentId, all[0]?.subjectId);
+      const warmFamilies = [...(await familiesOf(warm.map((i) => i.id))).values()].map(
+        (v) => v.family,
       );
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
       const show =
-        loaded.some(isPilotStep) &&
+        all.some(isPilotStep) &&
         showsInteractivePilot({
           mastery: (await masteryByTopic(studentId)).get(query.topicId),
           topicCount: topicIds.length,
         });
-      const rows = arrangeInteractivePilot(loaded, isPilotStep, show).slice(0, query.count);
+      // F42: look-alikes (one template or learning point) spread out, never back to back.
+      // F45: then one of each family before any repeat, families already in the warm-ups last,
+      // so the lesson picks different families while there are enough. F44: kept apart.
+      // Spread only what the lesson shows: pilot steps are set aside first, so a hidden one never
+      // stood between two look-alikes (catch-up review of #768).
+      const byFamily = (r: (typeof all)[number]) => familyOfItem(r.item);
+      const questions = all.filter((r) => !isPilotStep(r));
+      const loaded = arrangeApart(
+        spreadLookAlikes(
+          spreadLookAlikes(questions, (r) => lookAlikeGroup(r.item)),
+          byFamily,
+          warmFamilies,
+        ),
+        byFamily,
+      );
+      // Owner decision (2026-12-10): a listed narrow topic has its approved shorter lesson,
+      // once it has that many families (`SHORT_LESSONS` in core); never automatic.
+      const short =
+        topicIds.length === 1
+          ? shortLessonLength(query.topicId, new Set(all.map(byFamily)).size, SHORT_LESSONS)
+          : undefined;
+      const length = short === undefined ? query.count : Math.min(query.count, short);
+      const pilots = show ? all.filter(isPilotStep) : [];
+      const rows = arrangeInteractivePilot([...pilots, ...loaded], isPilotStep, show).slice(
+        0,
+        length,
+      );
       const list = rows.map((r) => toLearnItem(r.item, r.topicTitle));
-      return c.json(lessonResponse(await withWarmUps(studentId, rows[0]?.subjectId, list)));
+      return c.json(lessonResponse(await withWarmUps(warm, list)));
     }
-    const list = await subjectLesson(studentId, query.subjectId!, query.count);
-    return c.json(lessonResponse(await withWarmUps(studentId, query.subjectId, list)));
+    const warm = await warmFor(studentId, query.subjectId);
+    const warmFamilies = [...(await familiesOf(warm.map((i) => i.id))).values()].map(
+      (v) => v.family,
+    );
+    const list = await subjectLesson(studentId, query.subjectId!, query.count, warmFamilies);
+    return c.json(lessonResponse(await withWarmUps(warm, list, { topicRuns: true })));
   });
 
   app.get('/command-words', async (c) => {
@@ -309,6 +393,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         difficulty: item.difficulty ?? 3,
         type: item.type as ItemType,
         group: lookAlikeGroup(item),
+        family: familyOfItem(item),
       })),
       { rng: createRng(now.getTime()) },
     );

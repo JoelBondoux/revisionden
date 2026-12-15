@@ -12,7 +12,7 @@ import { z } from 'zod';
 import { createRng, lookAlikeGroup, selectRecallItems, type Candidate } from '@revisionden/core';
 import { attempts, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
-import { selectableItem, toLearnItem } from '../learning/items';
+import { familyOfItem, selectableItem, toLearnItem } from '../learning/items';
 import { topicAndDescendants } from '../learning/topic-tree';
 import type { LearnDeps } from './learn';
 import { pickableFor } from '../learning/tier-filter';
@@ -58,6 +58,7 @@ export function studentRecallRoutes({ db, clock, config, mathsEngine }: LearnDep
       topicId: s.item.topicId,
       kind: 'question',
       group: lookAlikeGroup(s.item),
+      family: familyOfItem(s.item),
     }));
     const picked = selectRecallItems({
       lessonTopicIds,
