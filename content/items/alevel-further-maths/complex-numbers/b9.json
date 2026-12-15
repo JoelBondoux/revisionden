@@ -19,6 +19,10 @@
     "marks": 1,
     "explanation": "|1 + i| = √(1 + 1) = √2 and arg(1 + i) = π/4. So z = √2 e^(iπ/4).",
     "hint": "Find the modulus r and the argument θ. In the form re^(iθ), r is the modulus and θ is the argument.",
+    "relies_on": [
+      "alevel-further-maths-result-euler-form",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -114,6 +118,10 @@
     "marks": 1,
     "explanation": "-4 is on the negative real axis, 4 from the origin, so r = 4 and θ = π. So z = 4e^(iπ).",
     "hint": "The modulus r is a distance, so it is positive. Where does -4 sit on an Argand diagram, and what angle is that?",
+    "relies_on": [
+      "alevel-further-maths-result-euler-form",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -217,6 +225,10 @@
     "marks": 1,
     "explanation": "e^(iπ/2) = cos(π/2) + i sin(π/2) = 0 + i. So 2e^(iπ/2) = 2i.",
     "hint": "Use e^(iθ) = cos θ + i sin θ with θ = π/2, then multiply by the number in front.",
+    "relies_on": [
+      "alevel-further-maths-result-euler-form",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -318,6 +330,10 @@
     "marks": 1,
     "explanation": "z = 4(cos(π/3) + i sin(π/3)), so Re(z) = 4 cos(π/3) = 4 × 1/2 = 2.",
     "hint": "Use e^(iθ) = cos θ + i sin θ. The real part is the modulus times the cosine of the angle.",
+    "relies_on": [
+      "alevel-further-maths-result-euler-form",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -418,6 +434,10 @@
     "marks": 1,
     "explanation": "e^(iπ) = cos π + i sin π = -1 + 0i = -1.",
     "hint": "Use e^(iθ) = cos θ + i sin θ with θ = π.",
+    "relies_on": [
+      "alevel-further-maths-result-euler-form",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -521,6 +541,10 @@
     "marks": 1,
     "explanation": "6e^(-iπ/6) = 6(cos(-π/6) + i sin(-π/6)) = 6(√3/2 - (1/2)i) = 3√3 - 3i.",
     "hint": "Use e^(iθ) = cos θ + i sin θ with θ = -π/6. Remember cos(-θ) = cos θ and sin(-θ) = -sin θ.",
+    "relies_on": [
+      "alevel-further-maths-result-euler-form",
+      "alevel-further-maths-result-modulus-and-argument"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -624,6 +648,10 @@
     "marks": 1,
     "explanation": "Multiply the moduli: 3 × 2 = 6. Add the powers of e: iπ/4 + iπ/2 = 3iπ/4. So zw = 6e^(3iπ/4).",
     "hint": "Multiply the numbers in front, and use the laws of indices on the powers of e.",
+    "relies_on": [
+      "alevel-further-maths-result-euler-form",
+      "alevel-further-maths-result-modulus-argument-product"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -727,6 +755,10 @@
     "marks": 1,
     "explanation": "Divide the moduli: 8/4 = 2. Subtract the powers of e: 2iπ/3 - iπ/6 = 4iπ/6 - iπ/6 = 3iπ/6 = iπ/2. So z/w = 2e^(iπ/2).",
     "hint": "Divide the numbers in front, and use the laws of indices on the powers of e.",
+    "relies_on": [
+      "alevel-further-maths-result-euler-form",
+      "alevel-further-maths-result-modulus-argument-product"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -830,6 +862,10 @@
     "marks": 1,
     "explanation": "Cube the modulus: 2^3 = 8. Multiply the power of e by 3: 3 × iπ/6 = iπ/2. So the answer is 8e^(iπ/2).",
     "hint": "Cube the number in front, and use the power law of indices on e^(iπ/6).",
+    "relies_on": [
+      "alevel-further-maths-result-euler-form",
+      "alevel-further-maths-result-modulus-argument-product"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -933,6 +969,10 @@
     "marks": 1,
     "explanation": "e^(iθ) = cos θ + i sin θ and e^(-iθ) = cos θ - i sin θ. Adding them gives 2cos θ, so cos θ = (e^(iθ) + e^(-iθ))/2.",
     "hint": "Write out e^(iθ) and e^(-iθ) in terms of cos θ and sin θ. Which combination removes the sine terms?",
+    "relies_on": [
+      "alevel-further-maths-result-cos-and-sin-from-exponentials",
+      "alevel-further-maths-result-euler-form"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -1028,6 +1068,10 @@
     "marks": 1,
     "explanation": "e^(iθ) = cos θ + i sin θ and e^(-iθ) = cos θ - i sin θ. Subtracting gives 2i sin θ, so sin θ = (e^(iθ) - e^(-iθ))/(2i).",
     "hint": "Write out e^(iθ) and e^(-iθ) in terms of cos θ and sin θ. Which combination removes the cosine terms, and what is left to divide by?",
+    "relies_on": [
+      "alevel-further-maths-result-cos-and-sin-from-exponentials",
+      "alevel-further-maths-result-euler-form"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -1118,6 +1162,10 @@
     "marks": 1,
     "explanation": "e^(iθ) = cos θ + i sin θ and e^(-iθ) = cos θ - i sin θ. Adding, the sine terms cancel, leaving 2cos θ.",
     "hint": "Write out e^(iθ) and e^(-iθ) in terms of cos θ and sin θ, then add them.",
+    "relies_on": [
+      "alevel-further-maths-result-cos-and-sin-from-exponentials",
+      "alevel-further-maths-result-euler-form"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -1208,6 +1256,10 @@
     "marks": 1,
     "explanation": "e^(iθ) = cos θ + i sin θ and e^(-iθ) = cos θ - i sin θ. Subtracting, the cosine terms cancel, leaving i sin θ - (-i sin θ) = 2i sin θ.",
     "hint": "Write out e^(iθ) and e^(-iθ) in terms of cos θ and sin θ, then subtract.",
+    "relies_on": [
+      "alevel-further-maths-result-cos-and-sin-from-exponentials",
+      "alevel-further-maths-result-euler-form"
+    ],
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B9 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [

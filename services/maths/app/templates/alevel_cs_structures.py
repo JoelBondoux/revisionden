@@ -55,6 +55,9 @@ INSERT_FACT = _fact("To insert a node into a linked list, the new node's pointer
 DELETE_FACT = _fact("To delete a node from a linked list, the pointer of the node before it is "
                     "changed to point to the node after it.",
                     "Which pointer changes when a node is deleted from a linked list?")
+START_FACT = _fact("To insert a node at the front of a linked list, the new node's pointer is set to "
+                   "the old first node and the start pointer is changed to point to the new node.",
+                   "Which pointers change when a node is inserted at the front of a linked list?")
 HASH_FACT = _fact("A hash table stores each key in the place its hash function gives; with linear "
                   "probing, a key whose place is taken goes in the next free place.",
                   "Where does linear probing put a key whose place in a hash table is taken?")
@@ -337,6 +340,175 @@ def _check_hash_search(p, item):
             + _ends(item, f"so it examines {len(path)} places."))
 
 
+
+# ---- more forms toward 10 families (lead 2026-12-15: topics furthest below 10 first) ----
+
+def _broken(p) -> LinkedList:
+    """The alphabetical list with one pointer skipping the next item."""
+    ll = _linked(p, sort=True)
+    places = [p[f"pos{i}"] for i in range(ITEMS)]
+    k = p["bad"]
+    data, _ = ll.nodes[places[k]]
+    ll.nodes[places[k]] = (data, places[k + 2] if k + 2 < ITEMS else None)
+    return ll
+
+
+def _wrong_pointer_explanation(order, places, bad, got, want) -> str:
+    return (f"In alphabetical order the items are {_and(order)}, held in places {_and(places)}, "
+            f"so each pointer should give the next of those places; place {bad} has pointer "
+            f"{_ptr(got)}, not {_ptr(want)}, so the wrong pointer is in place {bad}.")
+
+
+def _write_list_wrong_pointer(p):
+    ll = _broken(p)
+    right = _linked(p, sort=True)
+    bad = p[f"pos{p['bad']}"]
+    order = right.traverse()
+    places = right._walk()
+    return {
+        "prompt": f"One pointer in the following linked list is wrong. {_list_sentence(ll)} "
+                  f"{ORDERED}, so following the pointers should visit all {ITEMS} items in that order. Which "
+                  "place holds the wrong pointer?",
+        "answer": {"accepted": [str(bad)]},
+        "hint": "Put the items in alphabetical order, then check that each pointer leads to the "
+                "next one.",
+        "explanation": _wrong_pointer_explanation(order, places, bad, ll.nodes[bad][1],
+                                                  right.nodes[bad][1])}
+
+
+def _check_list_wrong_pointer(p, item):
+    ll = parse_list(item["prompt"])
+    order = sorted(d for d, _ in ll.nodes.values())
+    places = [_held(ll.nodes, d) for d in order]
+    if ll.start != places[0]:
+        return ["the start pointer does not give the first item"]
+    want = {at: (places[k + 1] if k + 1 < len(places) else None) for k, at in enumerate(places)}
+    wrong = [at for at in places if ll.nodes[at][1] != want[at]]
+    if len(wrong) != 1:
+        return [f"{len(wrong)} pointers break alphabetical order, not exactly one"]
+    bad = wrong[0]
+    expected = _wrong_pointer_explanation(order, places, bad, ll.nodes[bad][1], want[bad])
+    return (_answer_is(item, [str(bad)])
+            + ([] if item.get("explanation") == expected
+               else [f"the explanation is not {expected!r}"]))
+
+
+def _new_start_explanation(new, first, free, old) -> str:
+    return (f"{new} comes before {first}, the first item, so it becomes the new first item; it "
+            f"goes in the lowest-numbered free place, {free}, with pointer {old}, the old start "
+            f"pointer, so the start pointer is {free}.")
+
+
+def _write_list_new_start(p):
+    ll = _linked(p, sort=True)
+    new = WORDS[p["w4"]]
+    question = (f"What is the start pointer after {new} is added to the following linked "
+                f"list? {_list_sentence(ll)} {ORDERED}, and a new item goes in the lowest-numbered "
+                "free place.")
+    first, old = ll.traverse()[0], ll.start
+    place = ll.insert_in_order(new)
+    return {
+        "prompt": question,
+        "answer": {"accepted": [str(ll.start)]},
+        "hint": "Work out where the new item comes in alphabetical order, and which place it "
+                "goes in.",
+        "explanation": _new_start_explanation(new, first, place, old)}
+
+
+def _check_list_new_start(p, item):
+    ll = parse_list(item["prompt"])
+    new = re.search(r"What is the start pointer after (\w+) is added", item["prompt"]).group(1)
+    walk = _walk(ll.nodes, ll.start)
+    first = ll.nodes[walk[0]][0]
+    if not all(new < d for d, _ in ll.nodes.values()):
+        return ["the new item does not come first"]
+    free = min(i for i in range(PLACES) if i not in ll.nodes)
+    expected = _new_start_explanation(new, first, free, ll.start)
+    return (_answer_is(item, [str(free)])
+            + ([] if item.get("explanation") == expected
+               else [f"the explanation is not {expected!r}"]))
+
+
+def _placed(keys, size) -> dict:
+    """Each key's place, inserting with the recheck's own probe."""
+    table: list = [None] * size
+    for key in keys:
+        table[_probe_path(table, key)[-1]] = key
+    return {k: table.index(k) for k in keys}
+
+
+def _displaced_explanation(keys, size, at) -> str:
+    away = [k for k in keys if at[k] != k % size]
+    moved = _and(f"{k} MOD {size} is {k % size} but {k} is stored in place {at[k]}" for k in away)
+    n = len(away)
+    return (f"{moved[0].upper()}{moved[1:]}, so {n} {'key is' if n == 1 else 'keys are'} not "
+            "stored there.")
+
+
+def _write_hash_displaced(p):
+    keys, size = _keys(p), SIZES[p["sz"]]
+    table = structures.hash_insert(keys, size)
+    at = {k: table.index(k) for k in keys}
+    count = sum(at[k] != k % size for k in keys)
+    return {
+        "prompt": f"Linear probing moves some keys away from their hashed place. "
+                  f"{_hash_sentence(keys, size)} How many of the keys are not stored in place "
+                  f"key MOD {size}?",
+        "answer": {"accepted": [str(count)]},
+        "hint": "Insert the keys one at a time, noting each key that cannot go in its own place.",
+        "explanation": _displaced_explanation(keys, size, at)}
+
+
+def _check_hash_displaced(p, item):
+    m = re.search(r"The keys (.+?) are inserted in that order into a hash table of (\d+) places",
+                  item["prompt"])
+    if not m:
+        raise ValueError(f"the question describes no hash table: {item['prompt']!r}")
+    keys, size = [int(k) for k in re.split(r", | and ", m.group(1))], int(m.group(2))
+    at = _placed(keys, size)
+    count = sum(at[k] != k % size for k in keys)
+    expected = _displaced_explanation(keys, size, at)
+    return (_answer_is(item, [str(count)])
+            + ([] if item.get("explanation") == expected
+               else [f"the explanation is not {expected!r}"]))
+
+
+def _key_in_place_explanation(keys, at, place, key) -> str:
+    return (f"Inserting in order, " + _and(f"{k} goes in place {at[k]}" for k in keys)
+            + f", so place {place} holds {key}.")
+
+
+def _write_hash_key_in_place(p):
+    keys, size = _keys(p), SIZES[p["sz"]]
+    table = structures.hash_insert(keys, size)
+    key = keys[p["t"]]
+    place = table.index(key)
+    return {
+        "prompt": f"Which key is stored in place {place} of the following hash table? "
+                  f"{_hash_sentence(keys, size)}",
+        "answer": {"accepted": [str(key)]},
+        "hint": "Insert the keys one at a time, keeping track of which places are already taken.",
+        "explanation": _key_in_place_explanation(keys, {k: table.index(k) for k in keys}, place,
+                                                 key)}
+
+
+def _check_hash_key_in_place(p, item):
+    m = re.search(r"Which key is stored in place (\d+) of the following hash table\? The keys (.+?) "
+                  r"are inserted in that order into a hash table of (\d+) places", item["prompt"])
+    if not m:
+        raise ValueError(f"the question does not read as expected: {item['prompt']!r}")
+    place, size = int(m.group(1)), int(m.group(3))
+    keys = [int(k) for k in re.split(r", | and ", m.group(2))]
+    at = _placed(keys, size)
+    held = [k for k in keys if at[k] == place]
+    if len(held) != 1:
+        return [f"place {place} holds no key"]
+    expected = _key_in_place_explanation(keys, at, place, held[0])
+    return (_answer_is(item, [str(held[0])])
+            + ([] if item.get("explanation") == expected
+               else [f"the explanation is not {expected!r}"]))
+
+
 ESTABLISHED = {
     "list-traverse": "the items are in list order, and the places the explanation follows are the "
                      "ones the pointers give.",
@@ -348,6 +520,16 @@ ESTABLISHED = {
                   "found taken is right.",
     "hash-search": "the search examines that many places, and the places the explanation lists "
                    "are the ones it examines, in order.",
+    "list-wrong-pointer": "exactly one place's pointer differs from the pointer alphabetical "
+                          "order needs, that place is the answer, and the order and places the "
+                          "explanation gives are right.",
+    "list-new-start": "the new item comes before every item, the start pointer is the "
+                      "lowest-numbered free place, and the old start pointer the explanation "
+                      "gives is right.",
+    "hash-displaced": "that many keys are stored away from their hashed place, and each key, "
+                      "hashed place and stored place the explanation gives is right.",
+    "hash-key-in-place": "that key is stored in that place, and the place the explanation gives "
+                         "for every key is right.",
 }
 
 
@@ -408,6 +590,21 @@ def _collides(p):
     return structures.probes(table, keys[p["t"]]) >= 2
 
 
+def _first(p):
+    return WORDS[p["w4"]] < _order(p, sort=True)[0]
+
+
+def _displaced(p):
+    keys, size = _keys(p), SIZES[p["sz"]]
+    table = structures.hash_insert(keys, size)
+    return sum(table.index(k) != k % size for k in keys)
+
+
+def _key_moved(p):
+    keys, size = _keys(p), SIZES[p["sz"]]
+    return structures.hash_insert(keys, size).index(keys[p["t"]]) != keys[p["t"]] % size
+
+
 TEMPLATES = [
     _t("list-traverse", _write_traverse, _check_traverse, LIST_PARAMS,
        [DISTINCT, Rule("the list order is neither alphabetical nor place order", _shuffled)],
@@ -423,6 +620,18 @@ TEMPLATES = [
     _t("hash-search", _write_hash_search, _check_hash_search, HASH_PARAMS,
        [DISTINCT_KEYS, Rule("the search examines at least two places", _collides)],
        (HASH_FACT, SEARCH_FACT)),
+    _t("list-wrong-pointer", _write_list_wrong_pointer, _check_list_wrong_pointer,
+       LIST_PARAMS + [_p("bad", 0, ITEMS - 2)], [DISTINCT], (LIST_FACT,)),
+    _t("list-new-start", _write_list_new_start, _check_list_new_start, LIST_PARAMS,
+       [DISTINCT, Rule("the new item comes before every item", _first)],
+       (LIST_FACT, START_FACT)),
+    _t("hash-displaced", _write_hash_displaced, _check_hash_displaced,
+       [_p(f"k{i}", 10, 99) for i in range(KEYS)] + [_p("sz", 0, len(SIZES) - 1)],
+       [DISTINCT_KEYS, Rule("some but not all keys are moved", lambda p: 1 <= _displaced(p) < KEYS)],
+       (HASH_FACT,)),
+    _t("hash-key-in-place", _write_hash_key_in_place, _check_hash_key_in_place, HASH_PARAMS,
+       [DISTINCT_KEYS, Rule("the key asked about was moved from its hashed place", _key_moved)],
+       (HASH_FACT,)),
 ]
 
 # Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
@@ -431,4 +640,8 @@ LOOK_ALIKE = {
     # 1.4.2 (c)
     "cs-linked-list": ("list-traverse", "list-insert", "list-delete"),
     "cs-hash-table": ("hash-place", "hash-search"),
+    "cs-list-wrong-pointer": ("list-wrong-pointer",),
+    "cs-list-new-start": ("list-new-start",),
+    "cs-hash-displaced": ("hash-displaced",),
+    "cs-hash-key-in-place": ("hash-key-in-place",),
 }

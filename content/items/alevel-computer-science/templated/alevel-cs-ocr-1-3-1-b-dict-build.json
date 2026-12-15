@@ -1,0 +1,401 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-dict-build-01",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-build",
+    "expected_seconds": 120,
+    "prompt": "A dictionary is built from the text \"box red bag big red big\" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.",
+    "look_alike": "cs-dict-build",
+    "answer": { "accepted": ["1 2 3 4 2 4", "1, 2, 3, 4, 2, 4", "1,2,3,4,2,4"] },
+    "marks": 1,
+    "hint": "Go through the text from the start, giving each new word the next number.",
+    "explanation": "In order of first appearance the dictionary is 1 box, 2 red, 3 bag and 4 big, so the encoded text is 1 2 3 4 2 4.",
+    "facts": [
+      {
+        "statement": "Dictionary coding is lossless compression that replaces each occurrence of a word with a reference to that word's entry in a dictionary.",
+        "ask": "What does dictionary coding replace each occurrence of a word with?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-build", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-dict-build v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-dict-build (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the dictionary the explanation gives numbers the text's words in the order they first appear, and the numbers are right and in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-dict-build-02",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-build",
+    "expected_seconds": 120,
+    "prompt": "A dictionary is built from the text \"in bag in bag big small\" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.",
+    "look_alike": "cs-dict-build",
+    "answer": { "accepted": ["1 2 1 2 3 4", "1, 2, 1, 2, 3, 4", "1,2,1,2,3,4"] },
+    "marks": 1,
+    "hint": "Go through the text from the start, giving each new word the next number.",
+    "explanation": "In order of first appearance the dictionary is 1 in, 2 bag, 3 big and 4 small, so the encoded text is 1 2 1 2 3 4.",
+    "facts": [
+      {
+        "statement": "Dictionary coding is lossless compression that replaces each occurrence of a word with a reference to that word's entry in a dictionary.",
+        "ask": "What does dictionary coding replace each occurrence of a word with?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-build", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-dict-build v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-dict-build (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the dictionary the explanation gives numbers the text's words in the order they first appear, and the numbers are right and in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-dict-build-03",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-build",
+    "expected_seconds": 120,
+    "prompt": "A dictionary is built from the text \"the box green green small the\" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.",
+    "look_alike": "cs-dict-build",
+    "answer": { "accepted": ["1 2 3 3 4 1", "1, 2, 3, 3, 4, 1", "1,2,3,3,4,1"] },
+    "marks": 1,
+    "hint": "Go through the text from the start, giving each new word the next number.",
+    "explanation": "In order of first appearance the dictionary is 1 the, 2 box, 3 green and 4 small, so the encoded text is 1 2 3 3 4 1.",
+    "facts": [
+      {
+        "statement": "Dictionary coding is lossless compression that replaces each occurrence of a word with a reference to that word's entry in a dictionary.",
+        "ask": "What does dictionary coding replace each occurrence of a word with?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-build", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-dict-build v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-dict-build (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the dictionary the explanation gives numbers the text's words in the order they first appear, and the numbers are right and in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-dict-build-04",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-build",
+    "expected_seconds": 120,
+    "prompt": "A dictionary is built from the text \"under in in on under small\" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.",
+    "look_alike": "cs-dict-build",
+    "answer": { "accepted": ["1 2 2 3 1 4", "1, 2, 2, 3, 1, 4", "1,2,2,3,1,4"] },
+    "marks": 1,
+    "hint": "Go through the text from the start, giving each new word the next number.",
+    "explanation": "In order of first appearance the dictionary is 1 under, 2 in, 3 on and 4 small, so the encoded text is 1 2 2 3 1 4.",
+    "facts": [
+      {
+        "statement": "Dictionary coding is lossless compression that replaces each occurrence of a word with a reference to that word's entry in a dictionary.",
+        "ask": "What does dictionary coding replace each occurrence of a word with?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-build", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-dict-build v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-dict-build (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the dictionary the explanation gives numbers the text's words in the order they first appear, and the numbers are right and in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-dict-build-05",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-build",
+    "expected_seconds": 120,
+    "prompt": "A dictionary is built from the text \"bag on under the on bag\" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.",
+    "look_alike": "cs-dict-build",
+    "answer": { "accepted": ["1 2 3 4 2 1", "1, 2, 3, 4, 2, 1", "1,2,3,4,2,1"] },
+    "marks": 1,
+    "hint": "Go through the text from the start, giving each new word the next number.",
+    "explanation": "In order of first appearance the dictionary is 1 bag, 2 on, 3 under and 4 the, so the encoded text is 1 2 3 4 2 1.",
+    "facts": [
+      {
+        "statement": "Dictionary coding is lossless compression that replaces each occurrence of a word with a reference to that word's entry in a dictionary.",
+        "ask": "What does dictionary coding replace each occurrence of a word with?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-build", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-dict-build v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-dict-build (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the dictionary the explanation gives numbers the text's words in the order they first appear, and the numbers are right and in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-dict-build-06",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-build",
+    "expected_seconds": 120,
+    "prompt": "A dictionary is built from the text \"the under small under the blue\" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.",
+    "look_alike": "cs-dict-build",
+    "answer": { "accepted": ["1 2 3 2 1 4", "1, 2, 3, 2, 1, 4", "1,2,3,2,1,4"] },
+    "marks": 1,
+    "hint": "Go through the text from the start, giving each new word the next number.",
+    "explanation": "In order of first appearance the dictionary is 1 the, 2 under, 3 small and 4 blue, so the encoded text is 1 2 3 2 1 4.",
+    "facts": [
+      {
+        "statement": "Dictionary coding is lossless compression that replaces each occurrence of a word with a reference to that word's entry in a dictionary.",
+        "ask": "What does dictionary coding replace each occurrence of a word with?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-build", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-dict-build v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-dict-build (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the dictionary the explanation gives numbers the text's words in the order they first appear, and the numbers are right and in order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-3-1-b-t-dict-build-07",
+    "topic": "alevel-cs-ocr-1-3-1-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-3-1-b-lp-dict-build",
+    "expected_seconds": 120,
+    "prompt": "A dictionary is built from the text \"under bag on blue bag bag\" by numbering each different word in the order it first appears, counting from 1. Encode the text using that dictionary. Give the numbers separated by spaces.",
+    "look_alike": "cs-dict-build",
+    "answer": { "accepted": ["1 2 3 4 2 2", "1, 2, 3, 4, 2, 2", "1,2,3,4,2,2"] },
+    "marks": 1,
+    "hint": "Go through the text from the start, giving each new word the next number.",
+    "explanation": "In order of first appearance the dictionary is 1 under, 2 bag, 3 on and 4 blue, so the encoded text is 1 2 3 4 2 2.",
+    "facts": [
+      {
+        "statement": "Dictionary coding is lossless compression that replaces each occurrence of a word with a reference to that word's entry in a dictionary.",
+        "ask": "What does dictionary coding replace each occurrence of a word with?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.3.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-3-1-b-dict-build", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-3-1-b-dict-build v1",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Generated from template alevel-cs-ocr-1-3-1-b-dict-build (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T04:54:41Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/compression) wrote the answer, and the template's recheck read the text back from the question and worked it out by a second method (regular expressions for runs and pairs, a lookup built from the dictionary sentence); the two agreed. The recheck established that the dictionary the explanation gives numbers the text's words in the order they first appear, and the numbers are right and in order."
+        }
+      ]
+    }
+  }
+]

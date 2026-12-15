@@ -1037,6 +1037,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   so XXX becomes 3X; one byte a character or count; dictionary numbers from 1). They cite OCR by
   location only: no DfE subject content line or annex topic covers compression. All 35 list
   `facts` and need individual human approval.
+- A-Level CS compression forms (S5, 2026-12-15): 1.3.1 (b) has six families, adding
+  `rle-wrong-pair` (the one wrong pair in a student's run length encoding), `rle-which-shorter`
+  (multiple choice: which of three texts takes fewer bytes once encoded), `dict-build` (number a
+  text's words in first-seen order, then encode) and `dict-saving` (bytes saved when letters take a
+  byte each, spaces none, and each number a byte), each its own family (`cs-rle-wrong-pair`,
+  `cs-rle-which-shorter`, `cs-dict-build`, `cs-dict-saving`), 28 draft items that list `facts`
+  and need individual human approval.
 - A-Level Computer Science items, strand 6b (S5, 2026-12-10): 35 draft template items on linked
   lists and hash tables (1.4.2 (c)), from `app/templates/alevel_cs_structures.py` with the CS
   engine's `app/cs/structures.py`: traverse a linked list, the pointer after an insert in order or
@@ -1046,6 +1053,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   location and quote the DfE line "the concept of data type, including primitive data types and
   complex data structures". All 35 list `facts` and need individual human approval. Look-alike
   families: `cs-linked-list` (the three list questions) and `cs-hash-table` (the two hash ones).
+- A-Level CS linked list and hash table forms (S5, 2026-12-15): 1.4.2 (c) has six families,
+  adding `list-wrong-pointer` (the one wrong pointer in an alphabetical list), `list-new-start`
+  (the start pointer after a new first item is added), `hash-displaced` (how many keys linear
+  probing moves away from key MOD size) and `hash-key-in-place` (which key a collision moved into
+  a given place), each its own family (`cs-list-wrong-pointer`, `cs-list-new-start`,
+  `cs-hash-displaced`, `cs-hash-key-in-place`), 28 draft items that list `facts` (one new: how
+  inserting at the front changes the start pointer) and need individual human approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -1097,6 +1111,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   wait for one blind run each, which needs a recorded owner approval. Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths standard results (S7, lead ruling 2026-12-11): **no Further Maths item
+  leaves draft until every standard result it rests on is verified.** 60 results for strands B
+  to H are declared once in `content/standard-results/alevel-further-maths.json`, and each of
+  the 488 draft items names the ones it uses in `relies_on` (the map from learning point to
+  results is `scripts/content/further-maths-relies.json`; a test fails on any item that differs
+  from it). Routes: 20 engine (proved by the maths engine), 1 quote, 16 definition, 23
+  fact-check. None is verified: the list has not been signed off by the owner, and the quote and
+  fact-check routes need model checks that have not been run (no model-paid run without a
+  recorded owner approval).
 - A-Level Further Maths items, further calculus (S7, 2026-12-11): 52 draft items for E1 to E6 in
   `content/items/alevel-further-maths/further-calculus/`, 13 learning points, each item with a
   hint and an explanation. For all 52 the maths engine differentiates or integrates the function
@@ -1141,23 +1164,33 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (444 in all):
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far, all Pure (508 in all):
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
   `content/items/alevel-maths/pure/coordinate-geometry/`, 21 learning points with at least 3 items
   each; differentiation (G1 to G6), 69 draft items in
   `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each;
-  integration (H1 to H8), 54 draft items in `content/items/alevel-maths/pure/integration/`, 18
-  learning points with 3 items each; sequences and series (D1 to D6), 61 draft items in
-  `content/items/alevel-maths/pure/sequences-series/`, 20 learning points with at least 3 items
-  each; trigonometry (E1 to E9), 73 draft items in `content/items/alevel-maths/pure/trigonometry/`,
-  24 learning points with at least 3 items each. Every item has a hint and an explanation, and every
-  numeric or worked answer is worked out or checked by the maths engine from the question itself
-  (none is author-checked). 206 items list `facts` and the fact-check stage has not been run. None
-  can be served: they stay draft, and A-Level items are not live-markable until the app sends the
-  engine's options (F27 part two, F48). Rule for this subject: no Pearson document is fetched,
-  stored, quoted or machine-read (Pearson reserves text and data mining and AI rights,
+  exponentials and logarithms (F1 to F7), 64 draft items in
+  `content/items/alevel-maths/pure/exponentials-logarithms/`, 21 learning points with at least 3
+  items each; integration (H1 to H8), 54 draft items in
+  `content/items/alevel-maths/pure/integration/`, 18 learning points with 3 items each; sequences
+  and series (D1 to D6), 61 draft items in `content/items/alevel-maths/pure/sequences-series/`, 20
+  learning points with at least 3 items each; trigonometry (E1 to E9), 73 draft items in
+  `content/items/alevel-maths/pure/trigonometry/`, 24 learning points with at least 3 items each.
+  Every item has a hint and an explanation, and every numeric or worked answer is worked out or
+  checked by the maths engine from the question itself (none is author-checked). 260 items list
+  `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
+  remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
+  what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
+  items (`packages/core/src/live-expected.ts`); a typed line or plane equation is still left
+  unmarked. The 64 exponentials and logarithms items (2026-12-15) have had no blind answer,
+  adversarial review or fact-check: no spend is approved for them (lead ruling 2026-12-15), so they
+  stay draft until those run under a budget the owner approves. Seven of them (an equation answered
+  to 3 significant figures) are checked as the value of the writer's rearranged expression; the
+  engine's `solve` check confirmed each rearrangement when the items were built, and that check is
+  not stored in the item. Rule for this subject: no Pearson document is fetched, stored, quoted or
+  machine-read (Pearson reserves text and data mining and AI rights,
   `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE document only, and `spec_ref`
   holds the DfE reference. Pearson location-only citations are a follow-up. Sourcing record:
   `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
@@ -1192,7 +1225,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; since
   F47 (2026-12-15) the app sends them, and `verify.mode`, from core `liveExpectedAnswer` (shared
-  with content checking's `liveAnswerChecks`). Complete, or not claimed (lead ruling, 2026-12-08): the engine says
+  with content checking's `liveAnswerChecks`). F48: a `partial_fractions` item is sent
+  `form: "partial_fractions"` with the question's fraction (and `variable` when not x), so the
+  unsplit fraction is not accepted live (engine side S6 #910). Complete, or not claimed (lead ruling, 2026-12-08): the engine says
   "these are all the roots" (`trig_solve`, `derivative_roots`) only where that is proved
   (polynomials, a polynomial in one wave, and what identities reduce to those); otherwise it
   returns the outcome `completeness_not_proved`, never a pass. Such items are not supported yet:
@@ -1351,6 +1386,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   more than 500 terms, or of degree above 50, when multiplied out, counted from how it is written
   before anything is expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
   equation".
+- `/check-working` partial fractions and named matrices (S6, 2026-12-15, #910):
+  `expected.form: "partial_fractions"` with `expected.expression` (the fraction) and an optional
+  `expected.variable` (one letter, default x; refused with any other form). The final line is
+  marked by the same `partial_fractions` content check (equal to the fraction and written as
+  partial fractions), so the fraction typed back unsplit is not correct. `expected.where` (named
+  matrices, at most 10) is read only with `mode: "matrix"`. The app sends the partial fractions form (and the
+  variable when it is not x) for items with `verify.method: "partial_fractions"`, since F48
+  (#926, `packages/core/src/live-expected.ts`, `apps/api/src/learning/items.ts`). It does not
+  send `where` yet: live marking sends the item's answer, which holds no names.
+  `services/maths/README.md`.
 - Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
@@ -1366,8 +1411,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   vector of numbers), `abs`, and every function the ordinary reader knows (`sqrt`, `arccos`, ...:
   one list of names) of a number with no letter, in matrix expressions;
   `matrix_value` and content checking's working check take `where` (named matrices, at most
-  10; the answer is read without them; the HTTP route `/check-working` drops it today, see
-  `operations/contradictions.md`); and two check kinds for a typed answer, `line_equation`
+  10; the answer is read without them; since 2026-12-15 the HTTP route `/check-working` takes it
+  too, only with `mode: "matrix"`, else 422); and two check kinds for a typed answer, `line_equation`
   (any point on the line, any multiple of the direction but zero) and `plane_equation` (the
   expected equation in x, y and z times any number but zero). F47 (2026-12-15) lets items use
   them: `verify.where` with `mode: "matrix"` (numeric, worked expression) and the methods
@@ -1485,7 +1530,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s;
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
@@ -1735,7 +1780,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
   `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
   carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
-  family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts.
+  family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts. The owner
+  approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest
+  of the verification pipeline runs.
 - A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
   `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
   first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
@@ -1856,8 +1903,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
   regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, were signed off by the owner as worded on 2026-12-09 and are verified, and are relied on by g3-0105, g3-0112 and g6-0107.
   A-Level Maths has its own file, `content/standard-results/alevel-maths.json` (S6, 2026-12-08): 22
-  trigonometry results, 20 by engine proof and 2 definitions, all draft until the owner signs off
-  the list; 51 trigonometry items rely on them. No paid check was run for them.
+  trigonometry results, 20 by engine proof and 2 definitions; the owner signed off all 22 as worded
+  on 2026-12-08 (`human-approval`, tool `human:owner`, recorded 2026-12-15), so all 22 are verified;
+  51 trigonometry items rely on them. No paid check was run for them.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
@@ -2061,6 +2109,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   normal A4 questions; item type `area_model`; draft until verified, so dev and staging only for now. The
   picture always keeps b strips and c unit squares (a wrong pair shows gaps or spares), and pilot
   steps are never warm-ups or retries (W8b).
+- Interactive-first lessons, design approved by the owner (2026-12-15; mockups only, no app code yet,
+  `docs/design/j18/`, PR #919). A topic opens with 2 or 3 hands-on puzzle steps, then the normal
+  questions; there is no Games tab. First lesson designed: Linear equations (A17), on a balance
+  scale. The scene is drawn from the active look's tokens and drawing style in every look, light and
+  dark. In Rainbow Parade the rainbow is only on the ground stripe and in sparkles, not on every
+  prop (owner's note). Puzzle moves are never stored.
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,
   the pilot's one-tap "Did this help?": item only, no text, one per student and item (unique index, migration 0033), outside the 5 a day); text up to 500 characters with personal
   details refused; device details optional; parents see their family's feedback; never sent to
