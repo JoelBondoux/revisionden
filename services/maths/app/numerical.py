@@ -15,7 +15,7 @@ degree 50 as written; and no value above 1e100 (found in floating point before a
 """
 import math
 
-from sympy import Expr, Float, Interval, N, Rational, S, count_ops, lambdify
+from sympy import Expr, Float, Integer, Interval, N, Rational, S, count_ops, lambdify
 
 from app.calculus import (
     MAX_SUBSTITUTED_DEGREE, differentiate, number_as_written, read, same, value_at, variable_of,
@@ -29,6 +29,7 @@ MAX_VALUE = 1e100         # a value above this is refused before any exact work
 MAX_EXACT_DIGITS = 60     # a fraction longer than this is followed numerically
 PRECISION = 60            # significant figures of a value followed numerically
 TIE = Rational(1, 10**30)  # a rounded comparison this close to a tie is not decided
+NO_GRADIENT = Rational(1, 10**(PRECISION - 10))   # a gradient this small is not told from zero
 
 
 def _number(value, name: str) -> Expr:
@@ -146,7 +147,7 @@ def _iterate(check: dict) -> Expr:
         if not _short(height) or not _short(slope):
             height, slope = N(height, PRECISION), N(slope, PRECISION)
         # Zero, or not told apart from zero at this precision: the tangent never meets the axis.
-        if slope == 0 or abs(N(slope, PRECISION)) < Float(10) ** (10 - PRECISION):
+        if slope == 0 or abs(N(slope, PRECISION)) < NO_GRADIENT:
             raise ValueError(f"the gradient is zero at {x} = {N(point, 8)}: the method cannot "
                              "continue from there")
         point = point - height / slope
@@ -166,7 +167,7 @@ def _decided(value: Expr, check: dict) -> Expr:
             return value
         places = figures - 1 - int(math.floor(math.log10(abs(float(value)))))
     scaled = Rational(str(N(value, PRECISION))) * Rational(10) ** places
-    if abs(scaled - (S(int(scaled // 1)) + Rational(1, 2))) < TIE:
+    if abs(scaled - (Integer(int(scaled // 1)) + Rational(1, 2))) < TIE:
         raise ValueError("the value is too close to a rounding boundary to decide")
     return value
 
