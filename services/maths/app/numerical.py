@@ -40,6 +40,7 @@ TIE = Rational(1, 10**30)  # a rounded comparison this close to a tie is not dec
 # module, so the names are repeated here and a test holds the two together).
 ROUNDING = ("tolerance", "decimal_places", "significant_figures")
 MAX_WORKING = 1000        # significant figures SymPy may use to get the figures asked for
+SEEN = Rational(1, 10**48)      # what 50 significant figures show of an exact value, with margin
 MAX_ROUNDED_EXACT = 10**40      # rounding is decided on 50 significant figures (content_check)
 MAX_ROUNDED_NUMERIC = 10**15    # ... and a numerical value is trusted to 48, less 30 for a tie
 
@@ -126,6 +127,14 @@ def _is_numeric(value: Expr) -> bool:
     return isinstance(value, Float) or value.has(Float)
 
 
+def _magnitude(value: Expr) -> int:
+    """The power of ten of a number's first figure (2 for 123.4, -2 for 0.05), exactly: a
+    floating point logarithm puts 0.0999...9 in the wrong decade."""
+    value = abs(value if value.is_Rational else Rational(str(N(value, 2 * PRECISION))))
+    power = len(str(int(value.p))) - len(str(int(value.q)))
+    return power if value >= Rational(10) ** power else power - 1
+
+
 def _comparable(value: Expr, check: dict, numeric: bool | None = None) -> Expr:
     """A value is only compared to a rounding it can be trusted to: not so large that the rounded
     digit is beyond the figures held, and, when followed numerically, not on a rounding boundary."""
@@ -134,14 +143,18 @@ def _comparable(value: Expr, check: dict, numeric: bool | None = None) -> Expr:
         figures = check.get("significant_figures")
         if figures is None or value == 0:
             return value
-        places = figures - 1 - int(math.floor(math.log10(abs(float(value)))))
+        places = figures - 1 - _magnitude(value)
     numeric = _is_numeric(value) if numeric is None else numeric
     scaled = (Rational(str(N(value, 2 * PRECISION))) if _is_numeric(value) else value
               ) * Rational(10) ** places
     if scaled.is_real is not True or abs(scaled) >= (
             MAX_ROUNDED_NUMERIC if numeric else MAX_ROUNDED_EXACT):
         raise ValueError("the value is too large to compare to that accuracy")
-    if numeric and abs(scaled - (Integer(int(scaled // 1)) + Rational(1, 2))) < TIE:
+    distance = abs(scaled - (Integer(int(scaled // 1)) + Rational(1, 2)))
+    # A numerical value is not trusted within TIE of a boundary. An exact value is right wherever
+    # it is, but the shared rounding (content_check._rounded) reads it to 50 significant figures:
+    # a value that is off a boundary by less than those figures show would be rounded as if on it.
+    if (distance < TIE) if numeric else (0 < distance < max(abs(scaled), Integer(1)) * SEEN):
         raise ValueError("the value is too close to a rounding boundary to decide")
     return value
 

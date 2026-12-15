@@ -1297,7 +1297,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   1 to 100 equal strips, or from 2 to 101 ordinates and the strip width; the function as written
   must be defined and real on the whole interval. `newton_raphson` gives the value after 1 to 10
   steps of x - f(x)/f'(x) from a start. Each step is written out exactly and only then worked out, so a height that nearly cancels against the point loses nothing. A step between fractions stays a fraction; any other value is carried on at two precisions (60 and 120 significant figures), claimed only when they agree, and compared only as a rounded or toleranced number. A zero gradient, a step outside the
-  domain (the last one included), a rounding too close to call or a value too large for the
+  domain (the last one included), a rounding too close to call (an exact value included, when it is off a boundary by less than the 50 figures the shared rounding reads) or a value too large for the
   rounding asked for is an error. Bounds: a function of at most 200 operations and degree 50 as
   written, no point or value above 10^100. Iteration uses `sequence` (`first`, `next`) and a change of
   sign the fact kind `sign_change`. `docs/VERIFICATION.md`, "Numerical methods".

@@ -198,7 +198,7 @@ confirms are right (an error when it cannot), so a height that nearly cancels ag
 fractions stays a fraction, however long. Any other value is carried from step to step at 60 significant figures and,
 separately, at 120, and is claimed only when the two agree to 48 figures. A trapezium estimate that is not a fraction is
 settled the same way before it is rounded. Such a value is never compared
-exactly; a rounded comparison within 10^-30 of a rounding boundary is an error rather than a guess; and a value too large for
+exactly; a rounded comparison within 10^-30 of a rounding boundary is an error rather than a guess (for an exact value, one that is off a boundary by less than the 50 figures the shared rounding reads); and a value too large for
 the rounding asked for (10^15 or more at the rounded digit, 10^40 for an exact value) is an error. What bounds the work: at most 100 strips and 10 steps, a function of at most 200 operations and degree 50 as
 written, and no point or value above 10^100 (found in floating point before any exact work); the check budget covers the rest.
 Iteration x_(n+1) = g(x_n) uses `sequence` (`first`, `next`); a change of sign is the fact kind `sign_change`.

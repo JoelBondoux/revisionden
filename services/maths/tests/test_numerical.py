@@ -346,3 +346,39 @@ def test_a_surd_estimate_that_nearly_cancels_is_settled_before_it_is_rounded():
 def test_the_rounding_keys_are_the_ones_content_checking_uses():
     from app import content_check, numerical
     assert numerical.ROUNDING == content_check.ROUNDING
+
+
+# --- fourth pass (Codex on #957): an exact value closer to a boundary than the rounding sees ------
+
+def test_an_exact_value_too_close_to_a_rounding_boundary_is_not_decided():
+    # 1/2 - 10^-80 rounds to 0, but the shared rounding works on 50 figures, where it is 0.5 and
+    # rounds to 1. Until that rounding is exact, a value it cannot tell from a boundary is refused.
+    table = {"ordinates": ["1/2 - 1/(10^40*10^40)", "1/2 - 1/(10^40*10^40)"], "width": "1"}
+    for answer in ("0", "1"):
+        result = trapezium(answer, decimal_places=0, **table)
+        assert refused(result) and "rounding boundary" in result["error"], result
+    assert trapezium("1/2 - 1/(10^40*10^40)", **table)["ok"]           # compared exactly: fine
+    # Exactly on the boundary is decided (half rounds up), and so is anything clearly off it.
+    assert trapezium("1", decimal_places=0, ordinates=["1/2", "1/2"], width="1")["ok"]
+    assert trapezium("0", decimal_places=0, ordinates=["0.49", "0.49"], width="1")["ok"]
+    assert trapezium("2.13", decimal_places=2, ordinates=["2.125", "2.125"], width="1")["ok"]
+    # The same for Newton-Raphson, whose exact steps can land as close: from 1/2 - 10^-80 the
+    # function x - (1/2 - 10^-80) steps to itself.
+    near = "x - (1/2 - 1/(10^40*10^40))"
+    assert refused(newton("0", function=near, start="3", decimal_places=0))
+    assert refused(newton("1", function=near, start="3", decimal_places=0))
+    # ... and with significant figures: 1.5 - 10^-80 to 1 figure.
+    assert refused(trapezium("2", significant_figures=1,
+                             ordinates=["3/2 - 1/(10^40*10^40)", "3/2 - 1/(10^40*10^40)"], width="1"))
+
+
+def test_the_first_figure_of_a_number_is_found_exactly():
+    from sympy import Rational
+    from app import numerical
+    for text, power in [("123.4", 2), ("100", 2), ("99.999", 1), ("1", 0), ("0.05", -2),
+                        ("0.1", -1), ("0.0999999999999999999999999", -2), ("999999999999999999999999.9", 23)]:
+        assert numerical._magnitude(Rational(text)) == power, text
+        assert numerical._magnitude(-Rational(text)) == power, text
+    # ... so two significant figures of 0.0999...9 are 0.10, decided at the right digit
+    nines = "0.0" + "9" * 25
+    assert trapezium("0.10", significant_figures=2, ordinates=[nines, nines], width="1")["ok"]
