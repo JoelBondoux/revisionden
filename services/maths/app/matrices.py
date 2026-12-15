@@ -37,8 +37,8 @@ import re
 from typing import Callable
 
 from sympy import (
-    Abs, Expr, ImmutableMatrix, Integer, N, Rational, Symbol, cos, cosh, count_ops, diag, exp, expand, eye,
-    nan, oo, pi, preorder_traversal, simplify, sin, sinh, zeros, zoo,
+    Abs, Expr, ImmutableMatrix, Integer, N, Rational, Symbol, acos, cos, cosh, count_ops, diag, exp, expand,
+    eye, nan, oo, pi, preorder_traversal, simplify, sin, sinh, sqrt, zeros, zoo,
 )
 
 from app.equivalence import is_zero, parse
@@ -59,7 +59,9 @@ ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().|,\[\]\s]+$")
 FUNCTIONS = (
     "det", "inv", "entry", "row", "rank", "rows", "cols", "identity", "zero", "rotation", "reflection", "enlargement",
     "stretch", "shearx", "sheary", "rotationx", "rotationy", "rotationz", "mirrorx", "mirrory", "mirrorz",
+    "norm", "sqrt", "abs", "arccos",
 )
+MAX_NAMES = 10
 TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|[A-Za-z]+|[-+*/^(),])")
 
 Value = Expr | ImmutableMatrix
@@ -301,6 +303,8 @@ class _Reader:
             return Rational(token)
         if token in FUNCTIONS:
             return self.function(token)
+        if token == "pi":
+            return pi
         if len(token) == 1 and token.isalpha():
             return self.names.get(token, Symbol(token))
         raise ValueError(f"Unknown name {token!r}")
@@ -342,7 +346,35 @@ def _turn(angle: Expr) -> tuple[Expr, Expr]:
     return simplify(cos(radians)), simplify(sin(radians))
 
 
+def _scalar(name: str, arguments: list[Value]) -> Value:
+    """norm, sqrt, abs and arccos: numbers worked from the numbers a matrix expression gives, so
+    that a length, a distance or an angle can be found from the vectors themselves. sqrt and
+    arccos take a number with no letter in it, inside what the function takes (anything else has
+    no value); the magnitude of a vector likewise needs a vector of numbers."""
+    if name == "norm":
+        vector = _matrix_argument(name, arguments)
+        if 1 not in vector.shape:
+            raise ValueError("norm(...) needs a row or column vector")
+        if vector.free_symbols:
+            raise ValueError("norm(...) needs a vector of numbers")
+        return simplify(sqrt(sum(entry**2 for entry in vector)))
+    (number,) = _numbers(name, arguments, (1,))
+    if name == "abs":
+        return Abs(number)
+    if number.free_symbols:
+        raise ValueError(f"{name}(...) needs a number, with no letter in it")
+    if name == "sqrt":
+        if number.is_nonnegative is not True:
+            raise NotDefined("The square root of a number that is not zero or more has no value here")
+        return sqrt(number)
+    if (1 - number).is_nonnegative is not True or (1 + number).is_nonnegative is not True:
+        raise NotDefined("arccos(...) has a value only from -1 to 1")
+    return acos(number)
+
+
 def _call(name: str, arguments: list[Value], conditions: list[Expr]) -> Value:
+    if name in ("norm", "sqrt", "abs", "arccos"):
+        return _scalar(name, arguments)
     if name in ("det", "inv", "rank", "rows", "cols"):
         matrix = _matrix_argument(name, arguments)
         if name == "rows":
@@ -486,6 +518,25 @@ def evaluate(text: str, names: dict[str, Value] | None = None, conditions: list[
     return ImmutableMatrix(value.applyfunc(simplify)) if _is_matrix(value) else simplify(value)
 
 
+def named(where) -> dict[str, Value]:
+    """The matrices a question names (``where``: a single letter each, up to ``MAX_NAMES``). A
+    later name may use the earlier ones. One rule, for every check that names matrices."""
+    if where is None:
+        return {}
+    if not isinstance(where, dict) or len(where) > MAX_NAMES:
+        raise ValueError(f"'where' names up to {MAX_NAMES} matrices, each with a single letter")
+    names: dict[str, Value] = {}
+    for name, text in where.items():
+        if not isinstance(name, str) or len(name) != 1 or not name.isalpha() or not isinstance(text, str):
+            raise ValueError("'where' names each matrix with a single letter")
+        conditions: list = []
+        names[name] = evaluate(text, names, conditions)
+        if conditions:
+            raise ValueError(f"'where' may not name an inverse or a division that depends on letters ({name}): "
+                             "write the inverse in the claim")
+    return names
+
+
 def same_value(a: Value, b: Value) -> bool:
     """Two matrices are the same when they have the same size and every entry is the same value
     by the engine's one equality rule; a matrix is never a number."""
@@ -514,11 +565,14 @@ def check_matrix_working(lines: list[str], expected: dict) -> tuple[int | None, 
     first_wrong = next((i for i in range(1, len(values)) if not same_value(values[i - 1], values[i])), None)
     if "expression" not in expected:
         return first_wrong, None, None
-    return first_wrong, same_value(values[-1], evaluate(expected["expression"])), None
+    names = named(expected.get("where"))
+    return first_wrong, same_value(values[-1], evaluate(expected["expression"], names)), None
 
 
 def _value(check: dict) -> str | None:
-    value, answer = evaluate(check["expression"]), evaluate(check["answer"])
+    # The named matrices belong to the question: a typed answer is read without them, so one
+    # that only repeats the question (norm(u)) is not its value.
+    value, answer = evaluate(check["expression"], named(check.get("where"))), evaluate(check["answer"])
     rounding = [k for k in ("decimal_places", "significant_figures", "tolerance") if k in check]
     if rounding:
         if _is_matrix(value) or _is_matrix(answer) or value.free_symbols or answer.free_symbols:
