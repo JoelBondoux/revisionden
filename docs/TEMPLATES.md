@@ -214,6 +214,32 @@ preview make it. 9 templates, 7 items each, for 1.4.3 (a) to (e).
 | `alevel-cs-ocr-1-4-3-e-full-adder`                 | 1-4-3-e | `short_answer`    | yes          |
 | `alevel-cs-ocr-1-4-3-e-d-type-flip-flop`           | 1-4-3-e | `short_answer`    | yes          |
 
+More Boolean rules forms on 1.4.3 (c) (lead 2026-12-15: topics furthest below 10 families
+first). Each asks a different thing, has its own family and opens differently from `de-morgan`
+and `name-the-rule`; each lists OCR's notation, the named rules and De Morgan's laws in `facts`,
+so it needs individual approval:
+
+- `rule-apply` (`cs-rule-apply`, `multiple_choice`): "Applying distribution to B ∧ (C ∨ A) gives
+  which of these?" The rule is distribution (expanding a bracket), association, or one of De
+  Morgan's laws on a bracket inside a larger expression. The wrong options are the usual slips
+  (the wrong operation, the wrong letter repeated, a NOT left out), every option has the same
+  letters, brackets and length as the right one, and at least one wrong option uses exactly the
+  right one's operators, so none stands out (lead, 2026-12-15; an association question puts a NOT
+  on one letter so this is possible). The
+  recheck reads every option with its own evaluator and checks exactly one has the expression's
+  truth table.
+- `rule-wrong-row` (`cs-rule-wrong-row`, `short_answer`): "A student rewrites ¬(A ∨ C) ∨ B as
+  (¬A ∨ ¬C) ∨ B. When A = 0, what values of B and C make the two give different results? Give B
+  then C as two bits (for example 01)." The rewrite misapplies distribution or De Morgan's laws.
+  The given letter and value are chosen so that exactly one pair of values for the other two
+  letters shows the difference (lead, 2026-12-15: one right answer); the recheck tries all four
+  pairs itself, checks every value the explanation gives and that the explanation's correct
+  rewrite has the first expression's truth table.
+
+Both forms draw from a fixed list of expression shapes (10 for `rule-apply`, 8 for
+`rule-wrong-row`), one item per shape, so no two items in a family are the same expression with
+its letters reordered (lead, 2026-12-15); a test checks it.
+
 ## A-Level Computer Science, strand 3: algorithm tracing (S5, 2026-12-01)
 
 `app/templates/alevel_cs_tracing.py`, joined to `alevel_cs.TEMPLATES`. 9 templates, 7 items each,
