@@ -288,6 +288,13 @@
       "when": 1796828708361,
       "tag": "0040_subject_award",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797362759025,
+      "tag": "0041_whats_new",
+      "breakpoints": true
     }
   ]
 }

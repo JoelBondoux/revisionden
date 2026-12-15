@@ -14,6 +14,9 @@ import { useStudent } from '../session/StudentContext';
 import { PublicHeader } from './PublicHeader';
 import { MyAvatarProvider, useMyAvatar } from '../features/me';
 import { SubjectSwitcher } from '../features/subjects';
+import { hasSomethingNew } from '../features/whats-new/updates';
+import { parseWhatsNew } from '../features/about/whatsNew';
+import changelogText from '../../../../CHANGELOG.md?raw';
 
 /**
  * UX-1: the screens whose top bar shows the current subject. The map shows its own (UX-2, with the
@@ -30,6 +33,25 @@ function useCardsDue(): number {
     [api, studentId],
   );
   return cards.status === 'ready' ? cards.data.due : 0;
+}
+
+/**
+ * W10: the dot on Me. Checked again on every page change, and off while "What's new for you"
+ * is open (opening it marks everything seen). Off while loading or on error.
+ */
+function useSomethingNew(pathname: string): boolean {
+  const api = useApi();
+  const { studentId } = useStudent();
+  const onPage = pathname === '/settings/whats-new';
+  const news = useApiResource(
+    () => (studentId && !onPage ? api.getWhatsNew() : Promise.resolve(null)),
+    [api, studentId, pathname],
+  );
+  if (onPage || news.status !== 'ready' || !news.data) return false;
+  return hasSomethingNew(
+    { seenAt: news.data.seenAt, topics: news.data.topics.length },
+    parseWhatsNew(changelogText),
+  );
 }
 
 /** The chosen student's own avatar code for the Me nav item; null while loading or on error. */
@@ -67,6 +89,7 @@ function AppPages() {
 function StudentLayout() {
   const { pathname } = useLocation();
   const cardsDue = useCardsDue();
+  const somethingNew = useSomethingNew(pathname);
   const avatarCode = useMyAvatarCode();
   const mainClass = useMainClass('app-main');
   const pipSubject = usePipSubject();
@@ -76,7 +99,7 @@ function StudentLayout() {
         Skip to content
       </a>
       <OfflineBanner />
-      <BottomNav cardsDue={cardsDue} avatarCode={avatarCode} />
+      <BottomNav cardsDue={cardsDue} avatarCode={avatarCode} somethingNew={somethingNew} />
       <main id="main" className={mainClass} tabIndex={-1}>
         <header className="sound-header">
           {/* Pip, the Home button, top left on every student screen (J15b). */}

@@ -1036,6 +1036,24 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
 - **What's new**: the plain-English changelog. Each version lists the lines from its
   `### What's new` subsection in `CHANGELOG.md`, newest first; versions without one are hidden.
   The technical changelog stays on GitHub.
+
+### What's new for you (W10, owner approved 2026-12-15)
+
+- A student page in the Me area (`/settings/whats-new`, the "What's new" tile on Me) with two
+  sections. **New challenges**: topics in the student's study subjects (interest subjects are left
+  out) with questions that became servable since the student last opened the page, or since they
+  joined if they never have; newest first, at most 10, each with a "Try it" button that opens the
+  topic. With none, it says "Nothing new in your subjects yet. New questions will show up here."
+  **App updates**: the newest five `### What's new` lines of this build (About keeps the full
+  list, linked as "All updates").
+- A small dot on the Me button in the main navigation (seen on Home; no new panel) when there are
+  new challenges, or when an app update was released on a later day than the student's last look.
+  The Me link's name then ends "something new for you". Opening the page marks everything seen and
+  clears the dot.
+- Only the time the student last opened the page is stored (`students.whats_new_seen_at`), never
+  what they looked at, and nothing is shown to anyone else. When a question became servable is
+  `items.servable_since`, set by content sync when an item becomes verified (kept while it stays
+  verified, cleared when it stops); questions verified before W10 count as long servable.
 - Links to every policy in `docs/LEGAL.md`, the open-source licences used by the app (generated
   at build) and "Report a bug" / "Send an idea".
 - **Content credits** (decision 0013, L17): "Contains public sector information licensed under the

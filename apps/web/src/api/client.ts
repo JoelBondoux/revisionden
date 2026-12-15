@@ -11,9 +11,12 @@ import { reportPossiblyStale } from '../pwa/updates';
 import {
   CardsDueSchema as cardsDueSchema,
   TopicMapSchema as topicMapSchema,
+  WhatsNewResponseSchema,
   type CardsDue,
   type TopicMap,
+  type WhatsNewResponse,
 } from '@revisionden/core';
+import { z } from 'zod';
 
 export type ApiErrorKind = 'network' | 'http' | 'schema';
 
@@ -42,6 +45,10 @@ export interface ApiClient {
   getTopicMap(subjectId?: string): Promise<TopicMap>;
   /** Flashcards due on the student device (`GET /v1/student/cards/due`, workstream F2). */
   getCardsDue(): Promise<CardsDue>;
+  /** "What's new for you" (`GET /v1/student/whats-new`, W10). */
+  getWhatsNew(): Promise<WhatsNewResponse>;
+  /** The student opened "What's new for you" (`POST /v1/student/whats-new/seen`, W10). */
+  markWhatsNewSeen(): Promise<void>;
 }
 
 export interface ClientOptions {
@@ -185,5 +192,12 @@ export function createApiClient(options: ClientOptions): ApiClient {
         topicMapSchema,
       ),
     getCardsDue: () => apiRequest(options, 'v1/student/cards/due', cardsDueSchema),
+    getWhatsNew: () => apiRequest(options, 'v1/student/whats-new', WhatsNewResponseSchema),
+    markWhatsNewSeen: async () => {
+      await apiRequest(options, 'v1/student/whats-new/seen', z.unknown(), {
+        method: 'POST',
+        body: '{}',
+      });
+    },
   };
 }

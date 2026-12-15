@@ -219,6 +219,9 @@ export const students = pgTable(
     // L13: a tester account (an adult testing the app), set only in the operator console. Its bug
     // reports earn no XP or Bug Hunter steps, and Not-a-bug outcomes never rest its bug button.
     tester: boolean('tester').notNull().default(false),
+    // W10: when the student last opened "What's new for you"; unset until then (created_at
+    // stands in). Only this time is kept, never what they looked at.
+    whatsNewSeenAt: timestamp('whats_new_seen_at', { withTimezone: true }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -622,6 +625,10 @@ export const items = pgTable(
     // never gets a separate-only item; a separate-science pupil never gets a combined-only one.
     separateOnly: boolean('separate_only').notNull().default(false),
     combinedOnly: boolean('combined_only').notNull().default(false),
+    // W10: when content sync first saw the item as verified (cleared when it stops being
+    // verified, set again when it returns). "What's new for you" lists topics with items newer
+    // than the student's last look. Items verified before W10 are backfilled to 2000-01-01.
+    servableSince: timestamp('servable_since', { withTimezone: true }),
   },
   (t) => [
     index('items_topic_id_idx').on(t.topicId),

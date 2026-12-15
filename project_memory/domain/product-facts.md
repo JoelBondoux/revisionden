@@ -2267,6 +2267,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - About page: version, environment, build date, commit, "What's new" (the `### What's new`
   lines in `CHANGELOG.md`), policy links, open-source licences, and "Need help? Email
   help@revisionden.com".
+- What's new for you (W10, owner approved 2026-12-15; rules in `docs/PRODUCT_RULES.md`): a
+  student page at `/settings/whats-new` (tile "What's new" on Me). New challenges: study-subject
+  topics (not interest subjects) with questions verified since the student last opened it, or
+  since they joined; at most 10, newest first, each with "Try it". App updates: the newest five
+  What's new lines; About keeps the full list. A dot on the Me nav button shows when either has
+  something unseen (released updates compare by day); opening the page clears it. Data: migration
+  0041 adds `items.servable_since` (content sync sets it when an item becomes verified, keeps it
+  while verified, clears it otherwise; rows verified before W10 backfilled to 2000-01-01) and
+  `students.whats_new_seen_at` (the only thing stored per student). API:
+  `GET /v1/student/whats-new`, `POST /v1/student/whats-new/seen`.
 - Contacts: help and support `help@revisionden.com` (`VITE_SUPPORT_EMAIL`, that default when
   unset; on About, the feedback form, the accessibility statement and community rules); privacy,
   data rights and security `privacy@revisionden.com` (`VITE_CONTACT_EMAIL`). Both forward to the

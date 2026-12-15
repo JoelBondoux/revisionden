@@ -19,10 +19,13 @@ describe('Me (the /settings page, W9)', () => {
     await screen.findByRole('heading', { level: 1, name: 'Me' });
     // Friends league (FL) shows once the API confirms friends exist (dev only for now).
     await screen.findByRole('link', { name: 'Friends league' });
+    // W10: a student's own Me page has "What's new for you" too.
+    await screen.findByRole('link', { name: "What's new" });
     expect(linkNames()).toEqual([
       '/help',
       '/progress',
       '/rewards',
+      '/settings/whats-new',
       '/league',
       '/settings/look-and-sound',
       '/settings/more',
@@ -33,6 +36,8 @@ describe('Me (the /settings page, W9)', () => {
     renderRoute('/settings');
     await screen.findByRole('heading', { level: 1, name: 'Me' });
     await screen.findByRole('link', { name: 'Friends league' });
+    // W10: a student's own Me page has "What's new for you" too.
+    await screen.findByRole('link', { name: "What's new" });
     const main = screen.getByRole('main');
     const names = within(main)
       .getAllByRole('link')
@@ -41,6 +46,7 @@ describe('Me (the /settings page, W9)', () => {
       'Get help',
       'My progress',
       'My rewards',
+      "What's new",
       'Friends league',
       'Look and sound',
       'Subjects, family and feedback',

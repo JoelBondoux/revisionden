@@ -37,13 +37,15 @@ interface BottomNavProps {
   cardsDue?: number;
   /** The student's own avatar code, for the Me item; a neutral placeholder until there is one. */
   avatarCode?: string | null;
+  /** W10: "What's new for you" has something unseen; a dot on Me, named in its label. */
+  somethingNew?: boolean;
 }
 
 /** Main navigation: a bottom bar on phones, a side rail on tablets and desktops (via CSS). */
 /** Me covers Settings and Progress (and anything under them): both live on the Me page. */
 const isMePage = (pathname: string) => /^\/(settings|progress)(\/|$)/.test(pathname);
 
-export function BottomNav({ cardsDue = 0, avatarCode }: BottomNavProps) {
+export function BottomNav({ cardsDue = 0, avatarCode, somethingNew = false }: BottomNavProps) {
   const { pathname } = useLocation();
   const meActive = isMePage(pathname);
   // J15b-2: the avatar idles in its ring (still with reduced motion).
@@ -82,7 +84,11 @@ export function BottomNav({ cardsDue = 0, avatarCode }: BottomNavProps) {
           <Link
             to="/settings"
             className="main-nav__link"
-            aria-label="Me, settings and personalisation"
+            aria-label={
+              somethingNew
+                ? 'Me, settings and personalisation, something new for you'
+                : 'Me, settings and personalisation'
+            }
             aria-current={meActive ? 'page' : undefined}
           >
             <span>Me</span>{' '}
@@ -100,6 +106,7 @@ export function BottomNav({ cardsDue = 0, avatarCode }: BottomNavProps) {
                   <PersonIcon />
                 </span>
               )}
+              {somethingNew && <span className="main-nav__dot" aria-hidden="true" />}
             </span>
           </Link>
         </li>
