@@ -133,6 +133,11 @@ LOCAL_FACT = _fact(
     "local to the subroutine: it exists only while the subroutine runs, so the main program "
     "cannot use it.",
     "Can the main program use a variable that was first assigned inside a subroutine?")
+LMC_CODES_FACT = _fact(
+    "In Little Man Computer machine code, ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is "
+    "6xx, BRZ is 7xx and BRP is 8xx, where xx is the mailbox number; INP is 901, OUT is 902 and "
+    "HLT is 000, and a DAT mailbox holds its value.",
+    "In Little Man Computer, what number does each instruction assemble to?")
 BYREF_FACT = _fact(
     "A byRef parameter refers to the caller's variable, so changing it changes that variable; a "
     "byVal parameter is a copy, so changing it does not.",
@@ -680,6 +685,308 @@ def _check_lmc_bigger(p, item):
     return errors
 
 
+# ---- more forms on 1.2.4 (c) (lead 2026-12-11): each its own family ----
+
+def _lmc_shape(p) -> str:
+    if p["shape"] == 0:
+        return ("        INP\n        STA first\n        INP\n        ADD first\n"
+                f"        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT {p['c']}")
+    if p["shape"] == 1:
+        return ("        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\n"
+                f"start   DAT {p['c'] + 10}\nstep    DAT {p['c'] % 5 + 2}")
+    return ("        INP\n        STA first\n        INP\n        STA second\n"
+            "        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\n"
+            "showb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT")
+
+
+OPCODES = {"ADD": 100, "SUB": 200, "STA": 300, "LDA": 500, "BRA": 600, "BRZ": 700, "BRP": 800}
+
+
+def _operand_mailboxes(source: str) -> list[int]:
+    lines = source.split("\n")
+    return [k for k, ln in enumerate(lines) if ln.split()[-2:-1] and ln.split()[-2] in OPCODES]
+
+
+def _machine_text(source: str, k: int) -> tuple[str, str]:
+    """The recheck's own assembler for one mailbox: labels are the words at the start of lines."""
+    lines = source.split("\n")
+    labels = {ln.split()[0]: n for n, ln in enumerate(lines) if not ln.startswith(" ")}
+    mnemonic, label = lines[k].split()[-2:]
+    code, address = OPCODES[mnemonic], labels[label]
+    value = code + address
+    return (f"Mailbox {k} holds {mnemonic} {label}; {mnemonic} is {code} and {label} is mailbox "
+            f"{address}, so it holds {code} + {address} = {value}."), str(value)
+
+
+def _machine_prompt(p, source, k) -> str:
+    rule = f" {BRP_RULE}" if "BRP" in source else ""
+    return (f"When this Little Man Computer program is assembled into mailboxes numbered from 0, "
+            f"what number goes into mailbox {k}?{rule}\n\n{source}")
+
+
+def _write_lmc_machine(p):
+    source = _lmc_shape(p)
+    choices = _operand_mailboxes(source)
+    k = choices[p["pick"] % len(choices)]
+    explanation, _ = _machine_text(source, k)
+    return _short(_machine_prompt(p, source, k), str(lmc.assemble(source)[k]),
+                  "Count the lines from 0 to find each label's mailbox, then put the "
+                  "instruction's code in front of it.", explanation)
+
+
+def _check_lmc_machine(p, item):
+    k = int(_find(r"what number goes into mailbox (\d+)\?", item["prompt"]).group(1))
+    explanation, value = _machine_text(_program(item), k)
+    errors = _same(item, value)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's opcode, address or sum is wrong")
+    return errors
+
+
+def _loop_source(start: int, step: int) -> str:
+    return ("loop    LDA n\n        SUB step\n        STA n\n        LDA count\n"
+            "        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\n"
+            f"n       DAT {start}\nstep    DAT {step}\ncount   DAT 0\none     DAT 1")
+
+
+def _loop_text(start: int, step: int, label: str) -> tuple[str, str]:
+    values = list(range(start - step, -step - 1, -step))
+    values = values[:next(i for i, v in enumerate(values) if v < 0) + 1]
+    passes, final = len(values), values[-1]
+    answer = passes if label == "count" else final
+    return (f"Each pass takes {step} from n and adds 1 to count. n becomes {_commas(values)}; "
+            f"after it reaches {final}, below zero, BRP does not branch, so after {passes} passes "
+            f"{label} holds {answer}."), str(answer)
+
+
+def _write_lmc_memory(p):
+    start, step = p["start"], p["step"]
+    label = ("count", "n")[p["which"]]
+    source = _loop_source(start, step)
+    k = source.split("\n").index(next(ln for ln in source.split("\n") if ln.startswith(label + " ")))
+    held = lmc.run(source, []).memory[k]
+    explanation, _ = _loop_text(start, step, label)
+    return _short(
+        f"What does mailbox {label} hold when this Little Man Computer program halts? "
+        f"{BRP_RULE}\n\n{source}",
+        str(held), "Write down n and count after each pass of the loop.", explanation)
+
+
+def _check_lmc_memory(p, item):
+    label = _find(r"What does mailbox (\w+) hold when", item["prompt"]).group(1)
+    src = _program(item)
+    start = int(_find(r"^n       DAT (\d+)$", src).group(1))
+    step = int(_find(r"^step    DAT (\d+)$", src).group(1))
+    explanation, answer = _loop_text(start, step, label)
+    errors = _same(item, answer)
+    if item.get("explanation") != explanation:
+        errors.append("the values the explanation gives n or the pass count are wrong")
+    return errors
+
+
+def _write_lmc_missing(p):
+    a, b, c = p["a"], p["b"], p["c"]
+    source = _lmc_shape({"shape": 0, "c": c})
+    out = _lmc_out(source, [a, b])[-1]
+    return _short(
+        f"Given the input {a} first, this Little Man Computer program outputs {out}. What was "
+        f"its second input?\n\n{source}",
+        str(b), "Work out what the program does with its two inputs, then undo it.",
+        f"Its output is the second input + {a} - {c}, so the second input is {out} - {a} + {c} = "
+        f"{b}.")
+
+
+def _check_lmc_missing(p, item):
+    a, out = map(int, _find(r"input (-?\d+) first, this Little Man Computer program outputs "
+                            r"(-?\d+)\.", item["prompt"]).groups())
+    c = int(_find(r"^extra   DAT (-?\d+)$", _program(item)).group(1))
+    b = out - a + c
+    errors = _same(item, str(b))
+    if item.get("explanation") != (f"Its output is the second input + {a} - {c}, so the second input "
+                                   f"is {out} - {a} + {c} = {b}."):
+        errors.append("the explanation's working is wrong")
+    return errors
+
+
+# ---- more forms on 2.2.1 (b) (lead 2026-12-11): each its own family ----
+
+def _tree_program(stop: int, n: int) -> str:
+    return (f"function f(n)\n    if n <= {stop} then\n        return 1\n    else\n"
+            f"        return f(n - 1) + f(n - 2)\n    endif\nendfunction\nprint(f({n}))")
+
+
+def _calls_text(stop: int, n: int) -> tuple[str, str]:
+    counts = {k: 1 for k in range(stop - 1, stop + 1)}
+    for k in range(stop + 1, n + 1):
+        counts[k] = 1 + counts[k - 1] + counts[k - 2]
+    listed = [counts[k] for k in range(stop + 1, n + 1)]
+    return (f"A call with n <= {stop} makes no more calls; any other call makes two more, so "
+            f"the call counts for f({stop + 1}) to f({n}) are {_commas(listed)}, and f({n}) means "
+            f"{counts[n]} calls in all."), str(counts[n])
+
+
+def _write_call_count(p):
+    stop, n = p["stop"], p["n"]
+    program = _tree_program(stop, n)
+    # the engine counts the calls itself: the same program with a global counter added
+    counted = ("global calls = 0\n" + program.replace("function f(n)\n",
+                                                      "function f(n)\n    calls = calls + 1\n"))
+    total = pseudocode.run(counted).variables["calls"]
+    explanation, _ = _calls_text(stop, n)
+    return _short(
+        "How many times is the function f called in total, counting the first call, when this "
+        f"program runs?\n\n{program}",
+        str(total),
+        "Draw the tree of calls: every call above the base case makes two more calls.",
+        explanation)
+
+
+def _check_call_count(p, item):
+    src = _program(item)
+    stop = int(_find(r"^    if n <= (\d+) then$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    explanation, total = _calls_text(stop, n)
+    errors = _same(item, total)
+    if item.get("explanation") != explanation:
+        errors.append("the call counts the explanation lists are wrong")
+    return errors
+
+
+def _base_program(m: int, n: int) -> str:
+    return (f"function f(n)\n    if n <= 1 then\n        return start\n    else\n"
+            f"        return n * {m} + f(n - 1)\n    endif\nendfunction\nprint(f({n}))")
+
+
+def _base_text(m: int, n: int, out: int) -> tuple[str, str]:
+    add = m * sum(range(2, n + 1))
+    return (f"f(1) returns start, and each f(k) above it adds k × {m}, so f({n}) is start + "
+            f"{m} × ({' + '.join(str(k) for k in range(2, n + 1))}) = start + {add}; "
+            f"{out} - {add} = {out - add}."), str(out - add)
+
+
+def _write_missing_base(p):
+    m, n, start = p["m"], p["n"], p["start"]
+    program = _base_program(m, n)
+    out = int(pseudocode.run(f"global start = {start}\n" + program).output[-1])
+    # the engine finds start by running the program for each candidate
+    starts = [c for c in range(0, 100)
+              if pseudocode.run(f"global start = {c}\n" + program).output == [str(out)]]
+    if starts != [start]:
+        raise ValueError(f"start is not unique: {starts}")
+    explanation, _ = _base_text(m, n, out)
+    return _short(
+        f"This program prints {out}. The global variable start holds a whole number from 0 to "
+        f"99. What is start?\n\n{program}",
+        str(start),
+        "Work out what f adds on its way down to f(1), then take that from the printed number.",
+        explanation)
+
+
+def _check_missing_base(p, item):
+    out = int(_find(r"^This program prints (-?\d+)\.", item["prompt"]).group(1))
+    src = _program(item)
+    m = int(_find(r"^        return n \* (\d+) \+ f\(n - 1\)$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    explanation, start = _base_text(m, n, out)
+    errors = _same(item, start)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's sum or subtraction is wrong")
+    return errors
+
+
+# ---- more forms on 2.2.1 (d) (lead 2026-12-11): each its own family ----
+
+def _change_program(x: int, y: int, k: int, header: str = "procedure change(amount, extra)") -> str:
+    return (f"{header}\n    amount = amount + extra\n    extra = extra * {k}\n"
+            f"endprocedure\nx = {x}\ny = {y}\nchange(x, y)\nprint(x)\nprint(y)")
+
+
+HEADERS = {"amount": "procedure change(amount:byRef, extra:byVal)",
+           "extra": "procedure change(amount:byVal, extra:byRef)"}
+
+
+def _byref_text(x: int, y: int, k: int, out: tuple[int, int]) -> tuple[str, str]:
+    cases = {"amount": (x + y, y), "extra": (x, y * k)}
+    name = next(n for n, c in cases.items() if c == out)
+    return (f"If amount were byRef, x would become {x} + {y} = {x + y} and y would stay {y}; if "
+            f"extra were byRef, x would stay {x} and y would become {y} × {k} = {y * k}. The "
+            f"output is {out[0]}, then {out[1]}, so {name} is byRef."), name
+
+
+def _write_byref_which(p):
+    x, y, k = p["x"], p["y"], p["k"]
+    name = ("amount", "extra")[p["ref"]]
+    out = tuple(int(v) for v in _run(_change_program(x, y, k, HEADERS[name])))
+    others = [n for n, h in HEADERS.items()
+              if n != name and tuple(int(v) for v in _run(_change_program(x, y, k, h))) == out]
+    if others:
+        raise ValueError("both choices give the same output")
+    explanation, _ = _byref_text(x, y, k, out)
+    return _short(
+        f"In this program one parameter of change is byRef and the other is byVal. The output is "
+        f"{out[0]}, then {out[1]}. Which parameter is byRef?\n\n{_change_program(x, y, k)}",
+        name,
+        "A byRef parameter changes the caller's variable; a byVal parameter is only a copy.",
+        explanation)
+
+
+def _check_byref_which(p, item):
+    out = tuple(int(v) for v in _find(r"The output is (-?\d+), then (-?\d+)\.",
+                                      item["prompt"]).groups())
+    src = _program(item)
+    x = int(_find(r"^x = (-?\d+)$", src).group(1))
+    y = int(_find(r"^y = (-?\d+)$", src).group(1))
+    k = int(_find(r"^    extra = extra \* (\d+)$", src).group(1))
+    cases = {"amount": (x + y, y), "extra": (x, y * k)}
+    fits = [n for n, c in cases.items() if c == out]
+    if len(fits) != 1:
+        return [f"{len(fits)} parameters fit the output, not exactly one"]
+    explanation, name = _byref_text(x, y, k, out)
+    errors = _same(item, name)
+    if item.get("explanation") != explanation:
+        errors.append("the values the explanation gives for each case are wrong")
+    return errors
+
+
+def _arg_program(a: int, c: int, d: int) -> str:
+    return (f"function area(w, h)\n    return w * h\nendfunction\n"
+            f"print(area({a}, k) + area({c}, {d}))")
+
+
+def _arg_text(a: int, c: int, d: int, out: int) -> tuple[str, str]:
+    rest = out - c * d
+    return (f"area({a}, k) returns {a} × k and area({c}, {d}) returns {c * d}, so {a} × k = "
+            f"{out} - {c * d} = {rest}, and k = {rest} ÷ {a} = {rest // a}."), str(rest // a)
+
+
+def _write_missing_arg(p):
+    a, k, c, d = p["a"], p["k"], p["c"], p["d"]
+    program = _arg_program(a, c, d)
+    out = int(_run(f"k = {k}\n" + program)[-1])
+    # the engine finds k by running the program for each candidate
+    ks = [v for v in range(1, 21) if _run(f"k = {v}\n" + program) == [str(out)]]
+    if ks != [k]:
+        raise ValueError(f"k is not unique: {ks}")
+    explanation, _ = _arg_text(a, c, d, out)
+    return _short(
+        f"This program prints {out}. The variable k holds a whole number from 1 to 20. What is "
+        f"k?\n\n{program}",
+        str(k), "Work out the call you can, then undo the other one.", explanation)
+
+
+def _check_missing_arg(p, item):
+    out = int(_find(r"^This program prints (\d+)\.", item["prompt"]).group(1))
+    a, c, d = map(int, _find(r"^print\(area\((\d+), k\) \+ area\((\d+), (\d+)\)\)$",
+                             _program(item)).groups())
+    if (out - c * d) % a:
+        return ["no whole number k gives the stated output"]
+    explanation, k = _arg_text(a, c, d, out)
+    errors = _same(item, k)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's working is wrong")
+    return errors
+
+
 # ---- the templates ----
 
 # ---- more forms on 2.2.1 (c) (lead 2026-12-10, ceiling 6): each asks a different thing ----
@@ -860,6 +1167,10 @@ ESTABLISHED = {
                      "of biggest, its range of i and the values biggest takes are right.",
     "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
                           "explanation lists.",
+    "recursion-call-count": "f is called that many times in all, and the call counts the "
+                            "explanation lists for each n are right.",
+    "recursion-missing-base": "that base value makes the program print the stated number, and "
+                              "the values of f the explanation lists are right.",
     "recursive-countdown": "the program prints those numbers in that order, and the call that "
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
@@ -877,6 +1188,10 @@ ESTABLISHED = {
                            "explanation says each procedure changes is right.",
     "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
                          "states for x and y are right.",
+    "byref-which-param": "only that parameter being byRef gives the stated output, and the values "
+                         "the explanation gives for each case are right.",
+    "function-missing-arg": "that argument makes the program print the stated number, and the "
+                            "working the explanation states is right.",
     "function-calls": "the program prints that number, and the two return values the "
                       "explanation states are right.",
     "lmc-arithmetic": "the program outputs that number, and the accumulator values the "
@@ -885,6 +1200,12 @@ ESTABLISHED = {
                      "explanation states is right.",
     "lmc-bigger": "the program outputs the bigger input, and the subtraction and branch the "
                   "explanation states are right.",
+    "lmc-machine-code": "the mailbox holds that number once assembled, and the opcode and "
+                        "address the explanation states are right.",
+    "lmc-mailbox-after": "the mailbox holds that value when the program halts, and the values "
+                         "the explanation says it takes are right.",
+    "lmc-missing-input": "that second input makes the program output the stated number, and the "
+                         "working the explanation states is right.",
 }
 
 
@@ -968,6 +1289,13 @@ TEMPLATES = [
        [_p("n", 9, 20), _p("step", 2, 4)],
        [Rule("it prints three to six numbers", lambda p: 3 <= -(-p["n"] // p["step"]) <= 6)],
        facts=(RECURSION_FACT,)),
+    _t("recursion-call-count", "b", "2-2-1", _write_call_count, _check_call_count,
+       [_p("stop", 1, 2), _p("n", 4, 7)],
+       [Rule("at least two levels of calls above the base case", lambda p: p["n"] >= p["stop"] + 2)],
+       facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
+    _t("recursion-missing-base", "b", "2-2-1", _write_missing_base, _check_missing_base,
+       [_p("m", 2, 5), _p("n", 3, 5), _p("start", 0, 60)],
+       facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
     _t("local-and-global", "c", "2-2-1", _write_shadow, _check_shadow,
        [_p("g", 2, 9), _p("add", 3, 12), _p("arg", 1, 9)],
        [Rule("the global and the argument differ", lambda p: p["g"] != p["arg"])],
@@ -999,6 +1327,12 @@ TEMPLATES = [
     _t("function-calls", "d", "2-2-1", _write_functions, _check_functions,
        [_p("a", 2, 9), _p("b", 2, 9), _p("c", 2, 9), _p("d", 2, 9)], facts=(FUNCTION_FACT,),
        difficulty=1, seconds=60),
+    _t("byref-which-param", "d", "2-2-1", _write_byref_which, _check_byref_which,
+       [_p("x", 2, 15), _p("y", 2, 9), _p("k", 2, 4), _p("ref", 0, 1)],
+       facts=(BYREF_FACT,), difficulty=3, seconds=120),
+    _t("function-missing-arg", "d", "2-2-1", _write_missing_arg, _check_missing_arg,
+       [_p("a", 2, 9), _p("k", 1, 20), _p("c", 2, 9), _p("d", 2, 9)],
+       facts=(FUNCTION_FACT,), difficulty=2, seconds=90),
     _t("lmc-arithmetic", "c", "1-2-4", _write_lmc_arithmetic, _check_lmc_arithmetic,
        [_p("a", 5, 60), _p("b", 5, 60), _p("c", 1, 20)], facts=(LMC_FACT,), engine="lmc"),
     _t("lmc-countdown", "c", "1-2-4", _write_lmc_countdown, _check_lmc_countdown,
@@ -1009,4 +1343,45 @@ TEMPLATES = [
        [_p("a", 5, 90), _p("b", 5, 90)],
        [Rule("the inputs differ", lambda p: p["a"] != p["b"])],
        facts=(LMC_FACT, LMC_BRANCH_FACT), engine="lmc", difficulty=3, seconds=150),
+    _t("lmc-machine-code", "c", "1-2-4", _write_lmc_machine, _check_lmc_machine,
+       [_p("shape", 0, 2), _p("pick", 0, 5), _p("c", 1, 20)],
+       facts=(LMC_CODES_FACT,), engine="lmc", difficulty=2, seconds=90),
+    _t("lmc-mailbox-after", "c", "1-2-4", _write_lmc_memory, _check_lmc_memory,
+       [_p("start", 7, 30), _p("step", 2, 6), _p("which", 0, 1)],
+       [Rule("the loop runs three to six times", lambda p: 3 <= p["start"] // p["step"] + 1 <= 6)],
+       facts=(LMC_FACT, LMC_BRANCH_FACT), engine="lmc", difficulty=3, seconds=150),
+    _t("lmc-missing-input", "c", "1-2-4", _write_lmc_missing, _check_lmc_missing,
+       [_p("a", 5, 60), _p("b", 5, 60), _p("c", 1, 20)],
+       [Rule("the inputs differ", lambda p: p["a"] != p["b"])],
+       facts=(LMC_FACT,), engine="lmc"),
 ]
+
+# Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
+# different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
+LOOK_ALIKE = {
+    # 2.2.1 (a), 2.2.1 (b), 2.2.1 (d)
+    "cs-trace-print": ("for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
+                       "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",
+                       "recursive-countdown", "by-ref-and-by-val"),
+
+    # 1.2.4 (c)
+    "cs-lmc": ("lmc-arithmetic", "lmc-countdown", "lmc-bigger"),
+    "cs-lmc-machine-code": ("lmc-machine-code",),
+    "cs-lmc-memory": ("lmc-mailbox-after",),
+    "cs-lmc-missing-input": ("lmc-missing-input",),
+
+    # 2.2.1 (b)
+    "cs-recursion-calls": ("recursion-call-count",),
+    "cs-recursion-missing-base": ("recursion-missing-base",),
+
+    # 2.2.1 (c)
+    "cs-scope-final-value": ("global-final-value",),
+    "cs-scope-start-value": ("scope-start-value",),
+    "cs-scope-local-names": ("scope-local-names",),
+    "cs-scope-error-variable": ("scope-error-variable",),
+    "cs-scope-which-changes": ("scope-which-changes",),
+
+    # 2.2.1 (d)
+    "cs-byref-which": ("byref-which-param",),
+    "cs-function-missing-arg": ("function-missing-arg",),
+}

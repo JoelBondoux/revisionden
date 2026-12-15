@@ -36,7 +36,10 @@ NUMERIC = [
     # Trigonometry (#553).
     ("triangle", {"a": "2", "b": "2.675", "C": "90", "unit": "degrees", "find": "area"}),
     ("sector", {"radius": "2.675", "angle": "1", "unit": "radians", "find": "arc_length"}),
-    ("trig_graph", {"function": "2.675*sin(x)", "unit": "radians", "find": "amplitude"}),
+    ("trig_graph", {"function": "2.675*sin(x)", "unit": "radians", "find": "amplitude"}),    # Trigonometry, second part (#567).
+    ("harmonic_form", {"expression": "2.14*cos(x) + 1.605*sin(x)", "target": "cos_minus",
+                       "unit": "radians", "find": "R"}),
+    ("small_angle", {"expression": "2.675*tan(x)/sin(x)"}),
 ]
 # A method whose answer is always a whole number, so it cannot share the 2.675 above.
 WHOLE = [("choose", {"n": 7, "r": 3}, "35")]

@@ -1,0 +1,432 @@
+[
+  {
+    "id": "gcse-physics-2-1-2-t-weight-find-mass-01",
+    "topic": "gcse-physics-2-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-2-lp-weight-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The gravitational field strength at a planet's surface is 19 N/kg. An object there has a weight of 114 N. Calculate the mass of the object. Give your answer in kilograms (kg).",
+    "look_alike": "weight-three-ways",
+    "answer": { "value": "6", "unit": "kg" },
+    "verify": { "expression": "114 / 19" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 114 ÷ 19", "A1 for 6"],
+    "hint": "Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.",
+    "explanation": "Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 114 ÷ 19 = 6 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "define weight, describe how it is measured and describe the relationship between the weight of that body and the gravitational field strength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-2-weight-find-mass", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-2-weight-find-mass v1",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Generated from template gcse-physics-2-1-2-weight-find-mass (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:25Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:26Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-2-t-weight-find-mass-02",
+    "topic": "gcse-physics-2-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-2-lp-weight-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The gravitational field strength at a planet's surface is 10 N/kg. An object there has a weight of 380 N. Calculate the mass of the object. Give your answer in kilograms (kg).",
+    "look_alike": "weight-three-ways",
+    "answer": { "value": "38", "unit": "kg" },
+    "verify": { "expression": "380 / 10" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 380 ÷ 10", "A1 for 38"],
+    "hint": "Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.",
+    "explanation": "Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 380 ÷ 10 = 38 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "define weight, describe how it is measured and describe the relationship between the weight of that body and the gravitational field strength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-2-weight-find-mass", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-2-weight-find-mass v1",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Generated from template gcse-physics-2-1-2-weight-find-mass (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:27Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:28Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-2-t-weight-find-mass-03",
+    "topic": "gcse-physics-2-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-2-lp-weight-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The gravitational field strength at a planet's surface is 5 N/kg. An object there has a weight of 250 N. Calculate the mass of the object. Give your answer in kilograms (kg).",
+    "look_alike": "weight-three-ways",
+    "answer": { "value": "50", "unit": "kg" },
+    "verify": { "expression": "250 / 5" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 250 ÷ 5", "A1 for 50"],
+    "hint": "Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.",
+    "explanation": "Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 250 ÷ 5 = 50 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "define weight, describe how it is measured and describe the relationship between the weight of that body and the gravitational field strength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-2-weight-find-mass", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-2-weight-find-mass v1",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Generated from template gcse-physics-2-1-2-weight-find-mass (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:28Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:29Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-2-t-weight-find-mass-04",
+    "topic": "gcse-physics-2-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-2-lp-weight-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The gravitational field strength at a planet's surface is 19 N/kg. An object there has a weight of 456 N. Calculate the mass of the object. Give your answer in kilograms (kg).",
+    "look_alike": "weight-three-ways",
+    "answer": { "value": "24", "unit": "kg" },
+    "verify": { "expression": "456 / 19" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 456 ÷ 19", "A1 for 24"],
+    "hint": "Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.",
+    "explanation": "Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 456 ÷ 19 = 24 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "define weight, describe how it is measured and describe the relationship between the weight of that body and the gravitational field strength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-2-weight-find-mass", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-2-weight-find-mass v1",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Generated from template gcse-physics-2-1-2-weight-find-mass (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:30Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:31Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-2-t-weight-find-mass-05",
+    "topic": "gcse-physics-2-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-2-lp-weight-rearrange",
+    "expected_seconds": 90,
+    "prompt": "The gravitational field strength at a planet's surface is 16 N/kg. An object there has a weight of 800 N. Calculate the mass of the object. Give your answer in kilograms (kg).",
+    "look_alike": "weight-three-ways",
+    "answer": { "value": "50", "unit": "kg" },
+    "verify": { "expression": "800 / 16" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 800 ÷ 16", "A1 for 50"],
+    "hint": "Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.",
+    "explanation": "Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 800 ÷ 16 = 50 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "define weight, describe how it is measured and describe the relationship between the weight of that body and the gravitational field strength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-1-2-weight-find-mass", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-1-2-weight-find-mass v1",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Generated from template gcse-physics-2-1-2-weight-find-mass (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T00:20:58Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:32Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T00:21:33Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

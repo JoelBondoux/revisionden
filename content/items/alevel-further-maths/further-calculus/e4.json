@@ -103,7 +103,7 @@
       "A1 for the answer with a constant of integration"
     ],
     "explanation": "Write it as A/(x - 1) + (Bx + C)/(x² + 4). Then x + 4 = A(x² + 4) + (Bx + C)(x - 1). x = 1 gives A = 1; comparing x² terms gives B = -1 and constants gives C = 0. So the integrand is 1/(x - 1) - x/(x² + 4), which integrates to ln(x - 1) - (1/2) ln(x² + 4) + c.",
-    "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor, and find B and C before you integrate. The Bx part gives a logarithm; an inverse tangent appears only if C is not zero.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -183,7 +183,7 @@
       "A1 for the answer with a constant of integration"
     ],
     "explanation": "Write it as A/x + (Bx + C)/(x² + 9). Then 2x² + 9 = A(x² + 9) + (Bx + C)x. x = 0 gives A = 1; comparing x² terms gives B = 1 and x terms gives C = 0. So the integrand is 1/x + x/(x² + 9), which integrates to ln x + (1/2) ln(x² + 9) + c.",
-    "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor. The quadratic part gives a logarithm and an inverse tangent.",
+    "hint": "Split into partial fractions with a linear numerator Bx + C over the quadratic factor, and find B and C before you integrate. The Bx part gives a logarithm; an inverse tangent appears only if C is not zero.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement E4 (Further calculus); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
