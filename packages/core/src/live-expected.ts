@@ -14,7 +14,8 @@ export const ENGINE_SOLUTION_METHODS: readonly string[] = [
 
 /**
  * A-Level methods the engine works out from the item's own fields (services/maths: calculus.py,
- * functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py, differential.py, vectors.py).
+ * functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py, differential.py, vectors.py,
+ * numerical.py).
  * Their answers are read with e as Euler's number and letters as real.
  */
 export const ENGINE_COMPUTED_METHODS: readonly string[] = [
@@ -47,6 +48,9 @@ export const ENGINE_COMPUTED_METHODS: readonly string[] = [
   'trig_solve',
   'harmonic_form',
   'small_angle',
+  // S6: numerical methods (numerical.py), numeric answers only.
+  'trapezium',
+  'newton_raphson',
   // S6 (#890): a typed vector line or plane, checked in content only.
   'line_equation',
   'plane_equation',
