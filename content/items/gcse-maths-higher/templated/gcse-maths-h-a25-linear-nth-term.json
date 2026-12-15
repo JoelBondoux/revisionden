@@ -7,10 +7,7 @@
     "learning_point": "gcse-maths-h-a25-lp-linear-nth",
     "expected_seconds": 45,
     "prompt": "Find an expression for the nth term of the sequence 29, 36, 43, 50, ...",
-    "answer": {
-      "accepted": ["7n + 22", "29 + 7(n - 1)"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["7n + 22", "29 + 7(n - 1)"], "any_order": true },
     "marks": 2,
     "hint": "Work out the difference between the terms first.",
     "explanation": "The terms go up by 7 each time, so the nth term starts 7n. When n = 1, 7n = 7, and the first term is 29, so add 22: the nth term is 7n + 22. Check: n = 2 gives 7 × 2 + 22 = 36.",
@@ -39,11 +36,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a25-linear-nth-term",
-      "version": 2,
-      "seed": 1
-    },
+    "template": { "id": "gcse-maths-h-a25-linear-nth-term", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -99,10 +92,7 @@
     "learning_point": "gcse-maths-h-a25-lp-linear-nth",
     "expected_seconds": 45,
     "prompt": "Find an expression for the nth term of the sequence 17, 23, 29, 35, ...",
-    "answer": {
-      "accepted": ["6n + 11", "17 + 6(n - 1)"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["6n + 11", "17 + 6(n - 1)"], "any_order": true },
     "marks": 2,
     "hint": "Work out the difference between the terms first.",
     "explanation": "The terms go up by 6 each time, so the nth term starts 6n. When n = 1, 6n = 6, and the first term is 17, so add 11: the nth term is 6n + 11. Check: n = 2 gives 6 × 2 + 11 = 23.",
@@ -131,11 +121,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a25-linear-nth-term",
-      "version": 2,
-      "seed": 2
-    },
+    "template": { "id": "gcse-maths-h-a25-linear-nth-term", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -191,10 +177,7 @@
     "learning_point": "gcse-maths-h-a25-lp-linear-nth",
     "expected_seconds": 45,
     "prompt": "Find an expression for the nth term of the sequence 20, 22, 24, 26, ...",
-    "answer": {
-      "accepted": ["2n + 18", "20 + 2(n - 1)", "2(n + 9)"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["2n + 18", "20 + 2(n - 1)", "2(n + 9)"], "any_order": true },
     "marks": 2,
     "hint": "Work out the difference between the terms first.",
     "explanation": "The terms go up by 2 each time, so the nth term starts 2n. When n = 1, 2n = 2, and the first term is 20, so add 18: the nth term is 2n + 18. Check: n = 2 gives 2 × 2 + 18 = 22.",
@@ -223,11 +206,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a25-linear-nth-term",
-      "version": 2,
-      "seed": 3
-    },
+    "template": { "id": "gcse-maths-h-a25-linear-nth-term", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -283,10 +262,7 @@
     "learning_point": "gcse-maths-h-a25-lp-linear-nth",
     "expected_seconds": 45,
     "prompt": "Find an expression for the nth term of the sequence 2, 10, 18, 26, ...",
-    "answer": {
-      "accepted": ["8n - 6", "2 + 8(n - 1)", "2(4n - 3)"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["8n - 6", "2 + 8(n - 1)", "2(4n - 3)"], "any_order": true },
     "marks": 2,
     "hint": "Work out the difference between the terms first.",
     "explanation": "The terms go up by 8 each time, so the nth term starts 8n. When n = 1, 8n = 8, and the first term is 2, so subtract 6: the nth term is 8n - 6. Check: n = 2 gives 8 × 2 - 6 = 10.",
@@ -315,11 +291,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a25-linear-nth-term",
-      "version": 2,
-      "seed": 4
-    },
+    "template": { "id": "gcse-maths-h-a25-linear-nth-term", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -375,10 +347,7 @@
     "learning_point": "gcse-maths-h-a25-lp-linear-nth",
     "expected_seconds": 60,
     "prompt": "Find an expression for the nth term of the sequence 7, 0, -7, -14, ...",
-    "answer": {
-      "accepted": ["14 - 7n", "7 - 7(n - 1)", "7(2 - n)"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["14 - 7n", "7 - 7(n - 1)", "7(2 - n)"], "any_order": true },
     "marks": 2,
     "hint": "Work out the difference between the terms first.",
     "explanation": "The terms go down by 7 each time, so the nth term starts -7n. When n = 1, -7n = -7, and the first term is 7, so add 14: the nth term is 14 - 7n. Check: n = 2 gives -7 × 2 + 14 = 0.",
@@ -407,11 +376,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a25-linear-nth-term",
-      "version": 2,
-      "seed": 5
-    },
+    "template": { "id": "gcse-maths-h-a25-linear-nth-term", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 2,

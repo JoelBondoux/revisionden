@@ -25,6 +25,7 @@ jobs:
   deploy:
     name: Deploy the public site to ${{ inputs.environment }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10 # usually under a minute
     environment:
       name: ${{ inputs.environment }}
       url: ${{ inputs.environment == 'production' && 'https://revisionden.com' || 'https://www-staging.revisionden.com' }}

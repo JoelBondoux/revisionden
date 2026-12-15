@@ -53,6 +53,36 @@ const HOW_FORMULA =
   'multiplication, +- for ±, and brackets around every numerator and denominator. Then write ' +
   '"where" and any conditions that must hold (for example "where b != 0").';
 
+// Items that opt in to complex mode, matrices or roots of polynomials (S7, verify.mode): how to
+// type the answer so the
+// maths engine can read it. Only these items get this line.
+// The notation examples shown to the model. None may be the keyed answer of an item in that mode:
+// an example that is the answer hands it to the model (a test checks every Further Maths item).
+export const MODE_EXAMPLES = {
+  complex: ['7 - 9i', '5(cos(2pi/7) + i sin(2pi/7))', 'sqrt(7)e^(i pi/9)'],
+  matrix: ['[[1, 2], [3, 4]]', '[[1], [2]]'],
+  roots: ['7p - q^2/3'],
+};
+const HOW_MODE = {
+  complex:
+    'Write it in plain calculator notation: i for the imaginary unit, pi, sqrt(), ^ for powers, ' +
+    `* or a space between factors, for example ${MODE_EXAMPLES.complex[0]}, ` +
+    `${MODE_EXAMPLES.complex[1]} or ${MODE_EXAMPLES.complex[2]}. ` +
+    'Separate several solutions with commas.',
+  matrix:
+    `Write a matrix by rows in square brackets, for example ${MODE_EXAMPLES.matrix[0]}, and a ` +
+    `column vector as ${MODE_EXAMPLES.matrix[1]}. Write fractions as 1/2.`,
+  roots:
+    'Write only the value or expression asked for, in plain calculator notation: ^ for powers and ' +
+    `fractions as 1/2, for example ${MODE_EXAMPLES.roots[0]}, with nothing and no "=" in front of ` +
+    'it. Only when the question asks for an equation, write the equation with every term on the ' +
+    'left, ending in = 0.',
+};
+const optedIn = (item) =>
+  item.type === 'worked_maths' && Object.hasOwn(HOW_MODE, item.verify?.mode ?? '')
+    ? item.verify.mode
+    : null;
+
 // A program-tracing item's program (S5, optional `code` and `code_language` fields), shown under
 // the question exactly as the learner sees it.
 const CODE_LABEL = {
@@ -72,6 +102,7 @@ export function blindAnswerPrompt(item) {
     lines.push('Options:', ...item.options.map((o, i) => `${i}. ${o}`));
   }
   lines.push('', item.back_formula ? HOW_FORMULA : HOW[item.type]);
+  if (optedIn(item)) lines.push(HOW_MODE[optedIn(item)]);
   return { system: SYSTEM, prompt: lines.join('\n') };
 }
 
@@ -488,6 +519,51 @@ async function expressionVerdict(item, answer, maths) {
   };
 }
 
+/**
+ * A worked answer on an item that opted in to complex mode or matrices (S7), compared by the maths
+ * engine as live marking compares it: one line of working against the expected answer, in that
+ * mode. Fail closed: an engine error, an unreadable answer or anything but a clear "correct" is
+ * a mismatch. { ok, notes }.
+ */
+async function modeVerdict(item, answer, maths) {
+  const mode = optedIn(item);
+  const { verify } = item;
+  const text = withMinus(String(answer)).trim();
+  let line = text;
+  const expected = { mode };
+  if (item.answer.solutions) {
+    // "a, b", "z = a, z = b" or "z = a or z = b": one line stating each root for the unknown.
+    const unknown = verify.variable ?? 'z';
+    const parts = text
+      .split(/\s+or\s+|\s+and\s+|[,;]/)
+      .map((part) => part.replace(/^\s*[A-Za-z]\s*=/, '').trim())
+      .filter(Boolean);
+    line = parts.map((part) => `${unknown} = ${part}`).join(' or ');
+    expected.solutions = item.answer.solutions;
+  } else {
+    expected.expression = verify.expression;
+  }
+  if (verify.form) expected.form = verify.form;
+  let result;
+  try {
+    [result] = line ? await maths([{ id: item.id, kind: 'working', lines: [line], expected }]) : [];
+  } catch (error) {
+    return {
+      ok: false,
+      notes: [
+        `maths engine unavailable, so the answer is not accepted: ${error.message.split('\n')[0]}`,
+      ],
+    };
+  }
+  const ok = result?.ok === true;
+  return {
+    ok,
+    notes: [
+      `maths engine (${mode}): ${ok ? 'same answer' : 'not the same answer, or not in the asked form'}`,
+    ],
+  };
+}
+
 /** Whether the maths engine's expression check finds the same value; an engine error is a no. */
 async function engineAgrees(item, expected, given, maths) {
   try {
@@ -592,14 +668,23 @@ export async function runBlindAnswer(
   const answer = plainNotation(output.answer);
   const unread = answer === null;
   const converted = !unread && answer !== String(output.answer);
-  const formula = item.back_formula && !unread ? await formulaVerdict(item, answer, maths) : null;
-  const latex = converted && !formula ? await latexVerdict(item, answer, maths) : null;
-  let matches = !unread && (formula ? formula.ok : latex ? latex.ok : want.matches(answer));
+  // Opt-in items (S7) are decided by the engine alone, before any text or number compare, so
+  // "3 + 4i" can never partly match "3". The engine reads the converted answer; an answer that
+  // could not be read is a mismatch before the engine is asked. Every other item goes on exactly
+  // as before.
+  const optIn = Boolean(optedIn(item));
+  const domain = optIn && !unread ? await modeVerdict(item, answer, maths) : null;
+  const formula =
+    !optIn && item.back_formula && !unread ? await formulaVerdict(item, answer, maths) : null;
+  const latex = !optIn && converted && !formula ? await latexVerdict(item, answer, maths) : null;
+  let matches =
+    !unread && (optIn ? domain.ok : formula ? formula.ok : latex ? latex.ok : want.matches(answer));
   // A worked expression written differently (S4): the maths engine decides ("3.6v" for 18v/5).
   const engine =
     !matches &&
     !unread &&
     !converted &&
+    !optIn &&
     item.type === 'worked_maths' &&
     typeof item.answer?.expression === 'string' &&
     !isPlainNumber(item.answer.expression)
@@ -611,6 +696,7 @@ export async function runBlindAnswer(
     `model answered "${output.answer}"${converted ? ` (read as "${answer}")` : ''}; expected "${item.back_formula ? item.back_formula.formula : want.expected}"`,
     ...(unread ? ['answer has LaTeX the check cannot read, so it is not accepted'] : []),
     ...(formula ? formula.notes : []),
+    ...(domain ? domain.notes : []),
     ...(latex ? latex.notes : []),
     ...(engine ? engine.notes : []),
     ...(sure ? [] : [`confidence ${output.confidence}`]),

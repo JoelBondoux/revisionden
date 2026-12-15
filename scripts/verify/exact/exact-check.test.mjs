@@ -120,12 +120,52 @@ test('the command checks sheets and items, and exits 1 on any failure', async ()
 
 test('the command exits 0 when everything passes and --write records the checks', async () => {
   const root = await contentDir([numeric({ quantity: 'area' })], [sheet]);
-  assert.equal(await run(['--content', root, '--write'], { ...io(), now: AT }), 0);
+  assert.equal(await run(['--content', root, '--write', '--all'], { ...io(), now: AT }), 0);
   const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
   assert.deepEqual(
     saved.verification.checks.map((c) => c.name),
     ['units'],
   );
+});
+
+test('--write over the whole folder needs --all: without it, nothing is written and the count is shown', async () => {
+  const items = [
+    numeric({ quantity: 'area' }),
+    { ...numeric({ quantity: 'area' }), id: 'fixture-num-2' },
+  ];
+  const root = await contentDir(items, [sheet]);
+  const before = await readFile(join(root, 'items/f.json'), 'utf8');
+  const out = io();
+  assert.equal(await run(['--content', root, '--write'], { ...out, now: AT }), 2);
+  assert.equal(await readFile(join(root, 'items/f.json'), 'utf8'), before);
+  assert.match(out.lines.join('\n'), /would rewrite 1 file \(2 items\).*--all.*--only <id>/s);
+});
+
+test('--write with --only writes that one item without --all', async () => {
+  const root = await contentDir([numeric({ quantity: 'area' })], [sheet]);
+  assert.equal(
+    await run(['--content', root, '--write', '--only', 'fixture-num'], { ...io(), now: AT }),
+    0,
+  );
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.deepEqual(
+    saved.verification.checks.map((c) => c.name),
+    ['units'],
+  );
+});
+
+test('running --write again changes nothing but the check times', async () => {
+  const later = () => new Date('2026-11-25T08:30:00Z');
+  const root = await contentDir([numeric({ quantity: 'area' })], [sheet]);
+  const file = join(root, 'items/f.json');
+  await run(['--content', root, '--write', '--all'], { ...io(), now: AT });
+  const first = await readFile(file, 'utf8');
+  await run(['--content', root, '--write', '--all'], { ...io(), now: AT });
+  assert.equal(await readFile(file, 'utf8'), first);
+  await run(['--content', root, '--write', '--all'], { ...io(), now: later });
+  const third = await readFile(file, 'utf8');
+  assert.notEqual(third, first);
+  assert.equal(third.replaceAll('2026-11-25T08:30:00Z', '2026-11-24T12:00:00Z'), first);
 });
 
 test('an unknown option is a usage error', async () => {

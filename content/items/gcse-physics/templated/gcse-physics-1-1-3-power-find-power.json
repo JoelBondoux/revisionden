@@ -1,0 +1,427 @@
+[
+  {
+    "id": "gcse-physics-1-1-3-t-power-find-power-01",
+    "topic": "gcse-physics-1-1-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-1-1-3-lp-power-substitute",
+    "expected_seconds": 60,
+    "prompt": "A motor does 660 J of work in 22 s. Calculate the power of the motor. Give your answer in watts (W).",
+    "answer": { "value": "30", "unit": "W" },
+    "verify": { "expression": "660 / 22" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 660 ÷ 22", "A1 for 30"],
+    "hint": "Use the equation power = work done ÷ time.",
+    "explanation": "Power = work done ÷ time = 660 ÷ 22 = 30 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-power-work-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain, with reference to examples, the definition of power as the rate at which energy is transferred",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = work done ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-3-power-find-power", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-3-power-find-power v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-1-1-3-power-find-power (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:13Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:13Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-3-t-power-find-power-02",
+    "topic": "gcse-physics-1-1-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-1-1-3-lp-power-substitute",
+    "expected_seconds": 60,
+    "prompt": "A motor does 1040 J of work in 26 s. Calculate the power of the motor. Give your answer in watts (W).",
+    "answer": { "value": "40", "unit": "W" },
+    "verify": { "expression": "1040 / 26" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1040 ÷ 26", "A1 for 40"],
+    "hint": "Use the equation power = work done ÷ time.",
+    "explanation": "Power = work done ÷ time = 1040 ÷ 26 = 40 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-power-work-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain, with reference to examples, the definition of power as the rate at which energy is transferred",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = work done ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-3-power-find-power", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-3-power-find-power v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-1-1-3-power-find-power (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:14Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:14Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-3-t-power-find-power-03",
+    "topic": "gcse-physics-1-1-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-1-1-3-lp-power-substitute",
+    "expected_seconds": 60,
+    "prompt": "A motor does 910 J of work in 26 s. Calculate the power of the motor. Give your answer in watts (W).",
+    "answer": { "value": "35", "unit": "W" },
+    "verify": { "expression": "910 / 26" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 910 ÷ 26", "A1 for 35"],
+    "hint": "Use the equation power = work done ÷ time.",
+    "explanation": "Power = work done ÷ time = 910 ÷ 26 = 35 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-power-work-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain, with reference to examples, the definition of power as the rate at which energy is transferred",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = work done ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-3-power-find-power", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-3-power-find-power v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-1-1-3-power-find-power (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:14Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:15Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-3-t-power-find-power-04",
+    "topic": "gcse-physics-1-1-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-1-1-3-lp-power-substitute",
+    "expected_seconds": 60,
+    "prompt": "A motor does 270 J of work in 27 s. Calculate the power of the motor. Give your answer in watts (W).",
+    "answer": { "value": "10", "unit": "W" },
+    "verify": { "expression": "270 / 27" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 270 ÷ 27", "A1 for 10"],
+    "hint": "Use the equation power = work done ÷ time.",
+    "explanation": "Power = work done ÷ time = 270 ÷ 27 = 10 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-power-work-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain, with reference to examples, the definition of power as the rate at which energy is transferred",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = work done ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-3-power-find-power", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-3-power-find-power v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-1-1-3-power-find-power (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:15Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:16Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-3-t-power-find-power-05",
+    "topic": "gcse-physics-1-1-3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-1-1-3-lp-power-substitute",
+    "expected_seconds": 60,
+    "prompt": "A motor does 1680 J of work in 21 s. Calculate the power of the motor. Give your answer in watts (W).",
+    "answer": { "value": "80", "unit": "W" },
+    "verify": { "expression": "1680 / 21" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1680 ÷ 21", "A1 for 80"],
+    "hint": "Use the equation power = work done ÷ time.",
+    "explanation": "Power = work done ÷ time = 1680 ÷ 21 = 80 W.",
+    "exact": { "quantity": "power" },
+    "relies_on": ["gcse-physics-result-power-work-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain, with reference to examples, the definition of power as the rate at which energy is transferred",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = work done ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-1-3-power-find-power", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-3-power-find-power v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-1-1-3-power-find-power (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:16Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:07:17Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

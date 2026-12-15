@@ -1,0 +1,485 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-srt-running-at-01",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-srt-running-at",
+    "expected_seconds": 180,
+    "prompt": "Which process is running from time 7 to time 8, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 4 and 6 and need 8, 5, 4 and 5 units of processor time.",
+    "look_alike": "cs-sched-running-at",
+    "answer": { "accepted": ["C"] },
+    "marks": 1,
+    "hint": "Track how much time each arrived process has left, and check again at every arrival.",
+    "explanation": "The processor runs A from 0 to 1, B from 1 to 6, C from 6 to 10, D from 10 to 15 and A from 15 to 22, so from 7 to 8 process C runs.",
+    "facts": [
+      {
+        "statement": "Shortest remaining time scheduling always runs the process with the least time left, so a new arrival that needs less time than the running process has left interrupts it.",
+        "ask": "Which process does shortest remaining time scheduling run, and when does it interrupt the running process?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-srt-running-at", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-srt-running-at v1",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-srt-running-at (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that that process runs in that time unit, and each stretch of processor time the explanation lists is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-srt-running-at-02",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-srt-running-at",
+    "expected_seconds": 180,
+    "prompt": "Which process is running from time 10 to time 11, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 6 and need 3, 1, 8 and 5 units of processor time.",
+    "look_alike": "cs-sched-running-at",
+    "answer": { "accepted": ["D"] },
+    "marks": 1,
+    "hint": "Track how much time each arrived process has left, and check again at every arrival.",
+    "explanation": "The processor runs A from 0 to 1, B from 1 to 2, A from 2 to 4, C from 4 to 6, D from 6 to 11 and C from 11 to 17, so from 10 to 11 process D runs.",
+    "facts": [
+      {
+        "statement": "Shortest remaining time scheduling always runs the process with the least time left, so a new arrival that needs less time than the running process has left interrupts it.",
+        "ask": "Which process does shortest remaining time scheduling run, and when does it interrupt the running process?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-srt-running-at", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-srt-running-at v1",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-srt-running-at (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that that process runs in that time unit, and each stretch of processor time the explanation lists is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-srt-running-at-03",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-srt-running-at",
+    "expected_seconds": 180,
+    "prompt": "Which process is running from time 12 to time 13, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 3, 5 and 7 and need 9, 1, 6 and 4 units of processor time.",
+    "look_alike": "cs-sched-running-at",
+    "answer": { "accepted": ["D"] },
+    "marks": 1,
+    "hint": "Track how much time each arrived process has left, and check again at every arrival.",
+    "explanation": "The processor runs A from 0 to 3, B from 3 to 4, A from 4 to 10, D from 10 to 14 and C from 14 to 20, so from 12 to 13 process D runs.",
+    "facts": [
+      {
+        "statement": "Shortest remaining time scheduling always runs the process with the least time left, so a new arrival that needs less time than the running process has left interrupts it.",
+        "ask": "Which process does shortest remaining time scheduling run, and when does it interrupt the running process?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-srt-running-at", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-srt-running-at v1",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-srt-running-at (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that that process runs in that time unit, and each stretch of processor time the explanation lists is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-srt-running-at-04",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-srt-running-at",
+    "expected_seconds": 180,
+    "prompt": "Which process is running from time 15 to time 16, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 8, 2, 8 and 7 units of processor time.",
+    "look_alike": "cs-sched-running-at",
+    "answer": { "accepted": ["D"] },
+    "marks": 1,
+    "hint": "Track how much time each arrived process has left, and check again at every arrival.",
+    "explanation": "The processor runs A from 0 to 1, B from 1 to 3, A from 3 to 10, D from 10 to 17 and C from 17 to 25, so from 15 to 16 process D runs.",
+    "facts": [
+      {
+        "statement": "Shortest remaining time scheduling always runs the process with the least time left, so a new arrival that needs less time than the running process has left interrupts it.",
+        "ask": "Which process does shortest remaining time scheduling run, and when does it interrupt the running process?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-srt-running-at", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-srt-running-at v1",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-srt-running-at (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that that process runs in that time unit, and each stretch of processor time the explanation lists is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-srt-running-at-05",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-srt-running-at",
+    "expected_seconds": 180,
+    "prompt": "Which process is running from time 14 to time 15, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 4 and 6 and need 8, 1, 8 and 7 units of processor time.",
+    "look_alike": "cs-sched-running-at",
+    "answer": { "accepted": ["D"] },
+    "marks": 1,
+    "hint": "Track how much time each arrived process has left, and check again at every arrival.",
+    "explanation": "The processor runs A from 0 to 1, B from 1 to 2, A from 2 to 9, D from 9 to 16 and C from 16 to 24, so from 14 to 15 process D runs.",
+    "facts": [
+      {
+        "statement": "Shortest remaining time scheduling always runs the process with the least time left, so a new arrival that needs less time than the running process has left interrupts it.",
+        "ask": "Which process does shortest remaining time scheduling run, and when does it interrupt the running process?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-srt-running-at", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-srt-running-at v1",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-srt-running-at (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that that process runs in that time unit, and each stretch of processor time the explanation lists is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-srt-running-at-06",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-srt-running-at",
+    "expected_seconds": 180,
+    "prompt": "Which process is running from time 8 to time 9, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 1, 3 and 4 and need 1, 6, 2 and 9 units of processor time.",
+    "look_alike": "cs-sched-running-at",
+    "answer": { "accepted": ["B"] },
+    "marks": 1,
+    "hint": "Track how much time each arrived process has left, and check again at every arrival.",
+    "explanation": "The processor runs A from 0 to 1, B from 1 to 3, C from 3 to 5, B from 5 to 9 and D from 9 to 18, so from 8 to 9 process B runs.",
+    "facts": [
+      {
+        "statement": "Shortest remaining time scheduling always runs the process with the least time left, so a new arrival that needs less time than the running process has left interrupts it.",
+        "ask": "Which process does shortest remaining time scheduling run, and when does it interrupt the running process?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-srt-running-at", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-srt-running-at v1",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-srt-running-at (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that that process runs in that time unit, and each stretch of processor time the explanation lists is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-srt-running-at-07",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-srt-running-at",
+    "expected_seconds": 180,
+    "prompt": "Which process is running from time 13 to time 14, with shortest remaining time scheduling, where the arrived process with the least time left always runs, so a new arrival that needs less time than the running process has left interrupts it, and no time to switch between processes? Processes A, B, C and D arrive at times 0, 2, 4 and 7 and need 9, 6, 2 and 4 units of processor time.",
+    "look_alike": "cs-sched-running-at",
+    "answer": { "accepted": ["D"] },
+    "marks": 1,
+    "hint": "Track how much time each arrived process has left, and check again at every arrival.",
+    "explanation": "The processor runs A from 0 to 2, B from 2 to 4, C from 4 to 6, B from 6 to 10, D from 10 to 14 and A from 14 to 21, so from 13 to 14 process D runs.",
+    "facts": [
+      {
+        "statement": "Shortest remaining time scheduling always runs the process with the least time left, so a new arrival that needs less time than the running process has left interrupts it.",
+        "ask": "Which process does shortest remaining time scheduling run, and when does it interrupt the running process?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-srt-running-at", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-srt-running-at v1",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-srt-running-at (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-11T04:39:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that that process runs in that time unit, and each stretch of processor time the explanation lists is right."
+        }
+      ]
+    }
+  }
+]

@@ -28,6 +28,7 @@ import {
   reviewCard,
   type Flashcard,
   type FlashcardDeck,
+  type ProgramLanguage,
 } from '@revisionden/core';
 import { flashcardSessions, flashcards, topics } from '@revisionden/db';
 import { saveNewRewards } from './rewards';
@@ -49,7 +50,7 @@ function cardText({ card, item }: Loaded): {
   front: string;
   back: string;
   code?: string;
-  codeLanguage?: 'pseudocode' | 'lmc';
+  codeLanguage?: ProgramLanguage;
 } {
   if (!item) return { front: card.front ?? '', back: card.back ?? '' };
   const body = item.body as ItemBody;

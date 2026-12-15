@@ -114,6 +114,28 @@ describe('reading a program aloud', () => {
     );
   });
 
+  // W37: S5's SQL questions (#729). Layout is not meaning in SQL, `*` is "every column" and `%`
+  // is a wildcard, so none of them is read as indentation, "times" or "mod".
+  it('reads an SQL query without indentation, with * as star and % as a wildcard', () => {
+    const sql = [
+      'SELECT *',
+      '  FROM Pupils',
+      "  WHERE Surname LIKE 'A%' AND Year >= 10;",
+      'SELECT COUNT(*) FROM Pupils;',
+    ].join('\n');
+    expect(programToSpeech(sql, 'sql')).toBe(
+      'SQL query, 4 lines. Line 1: SELECT star. Line 2: FROM Pupils. ' +
+        'Line 3: WHERE Surname LIKE A wildcard AND Year is greater than or equal to 10. ' +
+        'Line 4: SELECT COUNT star FROM Pupils.',
+    );
+  });
+
+  it('still reads * as times and % as mod in pseudocode', () => {
+    expect(programToSpeech('x ← 7 % 2 * 3', 'pseudocode')).toBe(
+      'Program (OCR pseudocode), 1 line. Line 1: x becomes 7 mod 2 times 3.',
+    );
+  });
+
   // Codex on #517: a flashcard question's program is read too.
   it('reads a flashcard question with a program: the front, then the program', () => {
     expect(

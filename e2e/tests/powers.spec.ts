@@ -1,15 +1,17 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * F9: no raw power ("x^2") on the lesson and flashcard screens, checked with every real content item that
- * shows one (the stored content keeps its ^; only the display changes).
+ * F9: no raw power ("x^2") on the lesson and flashcard screens, checked with real content items
+ * that show one (the stored content keeps its ^; only the display changes). F38: every item is
+ * checked fast without a browser (apps/web/src/features/learn/powers.content.test.tsx); here the
+ * lesson sweep opens a fixed sample per subject and item type, so it stays quick as content grows.
  */
 const CONTENT = join(import.meta.dirname, '../../content/items');
 const STUDENT_ID = '00000000-0000-4000-8000-0000000000c2';
 
-type Raw = Record<string, unknown> & { id: string; type: string; topic: string };
+type Raw = Record<string, unknown> & { id: string; type: string; topic: string; subject?: string };
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -25,8 +27,29 @@ const shown = (i: Raw) =>
 
 function itemsIn(path: string): Raw[] {
   const data = JSON.parse(readFileSync(path, 'utf8')) as Raw | Raw[] | { items: Raw[] };
-  if (Array.isArray(data)) return data;
-  return 'items' in data && Array.isArray(data.items) ? data.items : [data as Raw];
+  const list = Array.isArray(data)
+    ? data
+    : 'items' in data && Array.isArray(data.items)
+      ? data.items
+      : [data as Raw];
+  // The folder under content/items names the subject (and level), for example gcse-maths-higher.
+  const subject = relative(CONTENT, path).split(sep)[0];
+  return list.map((i) => ({ ...i, subject }));
+}
+
+/** Items opened in the browser per subject and item type (F38): fixed, whatever the content size. */
+const SAMPLE_PER_GROUP = 3;
+
+/** A fixed sample: the first few items (by id) of each subject and item type. */
+function sampleOf(list: readonly Raw[], perGroup = SAMPLE_PER_GROUP): Raw[] {
+  const groups = new Map<string, Raw[]>();
+  for (const item of [...list].sort((a, b) => a.id.localeCompare(b.id))) {
+    const key = `${item.subject ?? ''}/${item.type}`;
+    const group = groups.get(key) ?? [];
+    if (group.length < perGroup) group.push(item);
+    groups.set(key, group);
+  }
+  return [...groups.values()].flat();
 }
 
 const items: Raw[] = files(CONTENT)
@@ -77,15 +100,18 @@ test('real content shows powers as superscripts, with no visible ^, in lessons',
   page,
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'one size is enough for a content sweep');
-  test.setTimeout(180_000);
   expect(items.length).toBeGreaterThan(100);
+  const sample = sampleOf(items.filter((i) => i.type !== 'flashcard'));
+  // Bounded by subjects x item types, not by how many items there are.
+  const groups = new Set(sample.map((i) => `${i.subject}/${i.type}`));
+  expect(sample.length).toBeLessThanOrEqual(groups.size * SAMPLE_PER_GROUP);
+  test.setTimeout(30_000 + sample.length * 3_000);
   let current: object = {};
   await page.route('**/v1/student/learn/lesson**', (route) =>
     route.fulfill({ json: { items: [current], draftContent: false } }),
   );
   const leaks: string[] = [];
-  for (const [n, item] of items.entries()) {
-    if (item.type === 'flashcard') continue;
+  for (const [n, item] of sample.entries()) {
     current = learnItem(item, n + 1);
     await page.goto(`/learn/topic/${item.topic}`);
     await expect(page.locator('.question__prompt').first()).toBeVisible();

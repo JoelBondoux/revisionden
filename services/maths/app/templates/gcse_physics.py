@@ -13,7 +13,7 @@ back).
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from pathlib import Path
 
@@ -26,7 +26,11 @@ _RESULTS = _REPO / "content/standard-results/gcse-physics.json"
 
 @dataclass(frozen=True)
 class Quantity:
-    """One quantity in a relation: its name, unit and the whole numbers a question may use."""
+    """One quantity in a relation: its name, unit and the numbers a question may use.
+
+    ``places`` is 0 (whole numbers) or 1 (one decimal place). With one place, ``low``, ``high``
+    and ``step`` count tenths, and whole numbers are left out so a value is never shown as 3.0.
+    Values are exact fractions throughout."""
 
     name: str
     unit: str
@@ -35,11 +39,15 @@ class Quantity:
     low: int = 1
     high: int = 1
     step: int = 1
+    places: int = 0
 
 
 @dataclass(frozen=True)
 class Relation:
-    """y = a x b, with one question sentence for each unknown ({y}, {a}, {b} are the numbers)."""
+    """y = a x b, with one question sentence for each unknown ({y}, {a}, {b} are the numbers).
+
+    The numbers are always a, b and their product y; ``quotient`` only changes which form of
+    the relation the explanation starts from."""
 
     slug: str
     topic: str
@@ -50,6 +58,9 @@ class Relation:
     ask_y: str
     ask_a: str
     ask_b: str
+    # True where the DfE writes the relation as a = y ÷ b (power = work done ÷ time): then
+    # finding a is the substitution, and y and b are the rearrangements.
+    quotient: bool = False
 
 
 def _leaf(topic: str) -> dict:
@@ -69,8 +80,39 @@ def _pattern(sentence: str) -> re.Pattern:
     """The sentence as a pattern that reads its numbers back."""
     escaped = re.escape(sentence)
     for key in ("y", "a", "b"):
-        escaped = escaped.replace(re.escape("{" + key + "}"), rf"(?P<{key}>\d+)")
+        escaped = escaped.replace(re.escape("{" + key + "}"), rf"(?P<{key}>{_DECIMAL})")
     return re.compile(escaped)
+
+
+# How a number is written: digits, then at most two decimal places with no trailing zero.
+_DECIMAL = r"\d+(?:\.\d|\.\d[1-9])?"
+
+
+def _show(value: Fraction) -> str:
+    """An exact decimal with at most two places, no trailing zero and a leading digit."""
+    hundredths = value * 100
+    if hundredths.denominator != 1 or hundredths <= 0:
+        raise ValueError(f"{value} does not end within two decimal places")
+    whole, rest = divmod(hundredths.numerator, 100)
+    return f"{whole}.{rest:02d}".rstrip("0").rstrip(".") if rest else str(whole)
+
+
+def _fraction(value: Fraction) -> str:
+    """The value for the engine, as a whole number or a fraction (never a decimal)."""
+    return str(value.numerator) if value.denominator == 1 else f"({value.numerator}/{value.denominator})"
+
+
+def _hundredths(value: Fraction, places: int) -> int:
+    """The value as a whole number of tenths (places=1) or hundredths (places=2)."""
+    scaled = value * 10 ** places
+    if scaled.denominator != 1:
+        raise ValueError(f"{value} has more than {places} decimal places")
+    return scaled.numerator
+
+
+def _param(q: Quantity) -> IntParam:
+    exclude = tuple(v for v in range(q.low, q.high + 1, q.step) if v % 10 == 0) if q.places else ()
+    return IntParam("x", q.low, q.high, exclude=exclude, step=q.step)
 
 
 def _times(count: int, value: int) -> int:
@@ -81,41 +123,69 @@ def _times(count: int, value: int) -> int:
     return total
 
 
-def _template(rel: Relation, unknown: str) -> Template:
+@dataclass(frozen=True)
+class Source:
+    """Where a relation's templates come from: the subject's name, the DfE leaf, the citations
+    the items carry and the standard results they rely on."""
+
+    subject: str
+    leaf: dict
+    citations: tuple
+    relies_on: tuple
+
+
+def _physics_source(rel: Relation) -> Source:
+    leaf = _leaf(rel.topic)
+    citations = ({**leaf["citations"][0], "supports": ["question"]},
+                 _result(rel.result)["citations"][0])
+    return Source("physics", leaf, citations, (rel.result,))
+
+
+def _template(rel: Relation, unknown: str, source: Source | None = None) -> Template:
+    src = source or _physics_source(rel)
     target: Quantity = getattr(rel, unknown)
     sentence: str = getattr(rel, f"ask_{unknown}")
     ending = f" Give your answer in {target.unit_words}."
-    equation = f"{rel.y.name} = {rel.a.name} × {rel.b.name}"
-    other = rel.b if unknown == "a" else rel.a
+    forms = {
+        "y": f"{rel.y.name} = {rel.a.name} × {rel.b.name}",
+        "a": f"{rel.a.name} = {rel.y.name} ÷ {rel.b.name}",
+        "b": f"{rel.b.name} = {rel.y.name} ÷ {rel.a.name}",
+    }
+    stated = "a" if rel.quotient else "y"  # the form the DfE gives
+    equation = forms[stated]
+    substitutes = unknown == stated
 
     def values(p: dict) -> dict:
-        return {"a": p["a"], "b": p["b"], "y": p["a"] * p["b"]}
+        a = Fraction(p["a"], 10 ** rel.a.places)
+        b = Fraction(p["b"], 10 ** rel.b.places)
+        return {"a": a, "b": b, "y": a * b}
 
     def write(p: dict) -> dict:
         v = values(p)
-        answer = v[unknown]
+        shown = {key: _show(value) for key, value in v.items()}
+        answer = shown[unknown]
         if unknown == "y":
-            expression = f"{v['a']} * {v['b']}"
-            working = f"{equation} = {v['a']} × {v['b']} = {answer} {target.unit}"
-            hint = f"Use the equation {equation}."
-            marks = [f"M1 for {v['a']} × {v['b']}", f"A1 for {answer}"]
+            expression = f"{_fraction(v['a'])} * {_fraction(v['b'])}"
+            sum_ = f"{shown['a']} × {shown['b']}"
         else:
-            divisor = v["b"] if unknown == "a" else v["a"]
-            expression = f"{v['y']} / {divisor}"
-            rearranged = f"{target.name} = {rel.y.name} ÷ {other.name}"
-            working = (f"{equation}, so {rearranged} = {v['y']} ÷ {divisor} = "
-                       f"{answer} {target.unit}")
+            divisor = "b" if unknown == "a" else "a"
+            expression = f"{_fraction(v['y'])} / {_fraction(v[divisor])}"
+            sum_ = f"{shown['y']} ÷ {shown[divisor]}"
+        if substitutes:
+            working = f"{equation} = {sum_} = {answer} {target.unit}"
+            hint = f"Use the equation {equation}."
+        else:
+            working = f"{equation}, so {forms[unknown]} = {sum_} = {answer} {target.unit}"
             hint = f"Use the equation {equation}, then rearrange it to make {target.name} the subject."
-            marks = [f"M1 for {v['y']} ÷ {divisor}", f"A1 for {answer}"]
         return {
-            "prompt": sentence.format(**v) + ending,
-            "answer": {"value": str(answer), "unit": target.unit},
+            "prompt": sentence.format(**shown) + ending,
+            "answer": {"value": answer, "unit": target.unit},
             "verify": {"expression": expression},
-            "mark_scheme": marks,
+            "mark_scheme": [f"M1 for {sum_}", f"A1 for {answer}"],
             "hint": hint,
             "explanation": working[0].upper() + working[1:] + ".",
             "exact": {"quantity": target.kind},
-            "relies_on": [rel.result],
+            "relies_on": list(src.relies_on),
         }
 
     pattern = _pattern(sentence + ending)
@@ -124,41 +194,42 @@ def _template(rel: Relation, unknown: str) -> Template:
         match = pattern.fullmatch(item["prompt"])
         if not match:
             return ["the question is not in the expected words"]
-        given = {key: int(text) for key, text in match.groupdict().items()}
+        given = {key: Fraction(text) for key, text in match.groupdict().items()}
         expected = values(p)
         errors = []
         if given != {key: expected[key] for key in given}:
             errors.append("the question's numbers are not the parameters")
+        # Work in whole tenths and hundredths, so the second method uses no fractions at all.
         if unknown == "y":
-            answer = Fraction(_times(given["a"], given["b"]))
+            product = _times(_hundredths(given["a"], 1), _hundredths(given["b"], 1))
+            answer = Fraction(product, 100)
         else:
             divisor = given["b"] if unknown == "a" else given["a"]
-            answer = Fraction(given["y"], divisor)
-            if _times(divisor, answer.numerator) != given["y"] * answer.denominator:
+            answer = given["y"] / divisor
+            back = _times(_hundredths(divisor, 1), _hundredths(answer, 1))
+            if back != _hundredths(given["y"], 2):
                 errors.append("dividing and multiplying back do not agree")
         value = item["answer"]["value"]
-        if not re.fullmatch(r"\d+", value) or Fraction(value) != answer:
+        if not re.fullmatch(_DECIMAL, value) or Fraction(value) != answer:
             errors.append(f"answer {value!r} is not {answer}")
         if item["answer"].get("unit") != target.unit:
             errors.append(f"the answer's unit is not {target.unit}")
         return errors
 
-    leaf = _leaf(rel.topic)
-    result = _result(rel.result)
-    kind = "substitute" if unknown == "y" else "rearrange"
+    kind = "substitute" if substitutes else "rearrange"
+    decimal = 1 if any(q.places for q in (rel.y, rel.a, rel.b)) else 0  # one step harder
     return Template(
         id=f"{rel.topic}-{rel.slug}-find-{target.name.replace(' ', '-')}",
         version=1,
         topic=rel.topic,
         learning_point=f"{rel.topic}-lp-{rel.slug}-{kind}",
         type="numeric",
-        difficulty=1 if unknown == "y" else 2,
-        expected_seconds=60 if unknown == "y" else 90,
+        difficulty=(1 if substitutes else 2) + decimal,
+        expected_seconds=60 if substitutes else 90,
         marks=2,
-        source_ref=f"DfE GCSE physics subject content {leaf['spec_ref'][0]}",
-        citations=({**leaf["citations"][0], "supports": ["question"]}, result["citations"][0]),
-        params=(IntParam("a", rel.a.low, rel.a.high, step=rel.a.step),
-                IntParam("b", rel.b.low, rel.b.high, step=rel.b.step)),
+        source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
+        citations=src.citations,
+        params=(replace(_param(rel.a), name="a"), replace(_param(rel.b), name="b")),
         rules=(),
         write=write,
         recheck=recheck,
@@ -288,6 +359,153 @@ RELATIONS = (
         ask_b=("A heater with a power of {a} W transfers {y} J of energy. "
                "Calculate the time taken."),
     ),
+    Relation(
+        slug="power", topic="gcse-physics-1-1-3", quotient=True,
+        result="gcse-physics-result-power-work-time",
+        y=Quantity("work done", "J", "joules (J)", "work"),
+        a=Quantity("power", "W", "watts (W)", "power", 5, 100, 5),
+        b=Quantity("time", "s", "seconds (s)", "time", 2, 30),
+        ask_a="A motor does {y} J of work in {b} s. Calculate the power of the motor.",
+        ask_y=("A motor has a power of {a} W. Calculate the work done by the motor in "
+               "{b} s."),
+        ask_b=("A motor with a power of {a} W does {y} J of work. "
+               "Calculate the time taken."),
+    ),
+    Relation(
+        slug="acceleration", topic="gcse-physics-3-4-4", quotient=True,
+        result="gcse-physics-result-acceleration",
+        y=Quantity("change in velocity", kind="velocity", **_M_PER_S),
+        a=Quantity("acceleration", "m/s²", "metres per second squared (m/s²)", "acceleration", 2, 9),
+        b=Quantity("time", "s", "seconds (s)", "time", 2, 20),
+        ask_a=("The velocity of a car changes by {y} m/s in {b} s. "
+               "Calculate the acceleration of the car."),
+        ask_y=("A car accelerates at {a} m/s² for {b} s. "
+               "Calculate the change in velocity of the car."),
+        ask_b=("A car accelerates at {a} m/s². Its velocity changes by {y} m/s. "
+               "Calculate the time taken."),
+    ),
+    Relation(
+        slug="density", topic="gcse-physics-8-4-1", quotient=True,
+        result="gcse-physics-result-density",
+        y=Quantity("mass", **_KG),
+        a=Quantity("density", "kg/m³", "kilograms per cubic metre (kg/m³)", "density", 500, 1200, 50),
+        b=Quantity("volume", "m³", "cubic metres (m³)", "volume", 2, 4),
+        ask_a=("A block has a mass of {y} kg and a volume of {b} m³. "
+               "Calculate the density of the block."),
+        ask_y=("A block has a density of {a} kg/m³ and a volume of {b} m³. "
+               "Calculate the mass of the block."),
+        ask_b=("A block has a density of {a} kg/m³ and a mass of {y} kg. "
+               "Calculate the volume of the block."),
+    ),
+    Relation(
+        slug="pressure", topic="gcse-physics-2-3-1", quotient=True,
+        result="gcse-physics-result-pressure",
+        y=Quantity("force", "N", "newtons (N)", "force"),
+        a=Quantity("pressure", "Pa", "pascals (Pa)", "pressure", 5, 200, 5),
+        b=Quantity("area", "m²", "square metres (m²)", "area", 2, 20),
+        ask_a=("A force of {y} N acts at right angles to a surface of area {b} m². "
+               "Calculate the pressure on the surface."),
+        ask_y=("The pressure on a surface of area {b} m² is {a} Pa. "
+               "Calculate the force acting at right angles to the surface."),
+        ask_b=("A force of {y} N acts at right angles to a surface. The pressure on the "
+               "surface is {a} Pa. Calculate the area of the surface."),
+    ),
+    Relation(
+        slug="energy-charge-pd", topic="gcse-physics-6-6-1",
+        result="gcse-physics-result-energy-transferred",
+        y=Quantity("energy transferred", "J", "joules (J)", "energy"),
+        a=Quantity("charge flow", "C", "coulombs (C)", "charge", 2, 50),
+        b=Quantity("potential difference", low=2, high=24, **_VOLTS),
+        ask_y=("A charge of {a} C flows through a lamp. The potential difference across the "
+               "lamp is {b} V. Calculate the energy transferred."),
+        ask_a=("A lamp transfers {y} J of energy. The potential difference across the lamp "
+               "is {b} V. Calculate the charge flow through the lamp."),
+        ask_b=("A lamp transfers {y} J of energy when a charge of {a} C flows through it. "
+               "Calculate the potential difference across the lamp."),
+    ),
 )
 
-TEMPLATES = [_template(rel, unknown) for rel in RELATIONS for unknown in ("y", "a", "b")]
+# One-decimal-place variants (2026-12-08): the same sentences with a small current, and springs.
+_BY_SLUG = {rel.slug: rel for rel in RELATIONS}
+_SMALL_CURRENT = Quantity("current", "A", "amperes (A)", "current", 1, 29, 1, places=1)
+RELATIONS += (
+    Relation(
+        slug="spring", topic="gcse-physics-2-1-5",
+        result="gcse-physics-result-spring-force",
+        y=Quantity("force", "N", "newtons (N)", "force"),
+        a=Quantity("extension", "m", "metres (m)", "length", 1, 9, 1, places=1),
+        b=Quantity("spring constant", "N/m", "newtons per metre (N/m)", "spring_constant",
+                   10, 200, 10),
+        ask_y=("A spring has a spring constant of {b} N/m. Its extension is {a} m. "
+               "Calculate the force exerted by the spring."),
+        ask_a=("A spring has a spring constant of {b} N/m. It exerts a force of {y} N. "
+               "Calculate the extension of the spring."),
+        ask_b=("A spring exerts a force of {y} N when its extension is {a} m. "
+               "Calculate the spring constant of the spring."),
+    ),
+    replace(_BY_SLUG["pd"], slug="pd-decimal", a=_SMALL_CURRENT),
+    replace(_BY_SLUG["charge"], slug="charge-decimal", a=_SMALL_CURRENT),
+)
+
+# Sixth batch (2026-12-11, lead's go-ahead): the moment of a force, with the distance in tenths
+# of a metre, and specific latent heat in kilojoules per kilogram. No material is named: a named
+# material's specific latent heat is a fact that would need its own source.
+RELATIONS += (
+    Relation(
+        slug="moment", topic="gcse-physics-2-4-1",
+        result="gcse-physics-result-moment",
+        y=Quantity("moment", "N m", "newton metres (N m)", "moment"),
+        a=Quantity("force", "N", "newtons (N)", "force", 5, 60, 5),
+        b=Quantity("distance", "m", "metres (m)", "length", 1, 9, 1, places=1),
+        ask_y=("A force of {a} N acts at right angles to a spanner, {b} m from the pivot. "
+               "Calculate the moment of the force about the pivot."),
+        ask_a=("A force acts at right angles to a spanner, {b} m from the pivot. Its moment "
+               "about the pivot is {y} N m. Calculate the force."),
+        ask_b=("A force of {a} N acts at right angles to a spanner. Its moment about the pivot "
+               "is {y} N m. Calculate the distance of the force from the pivot."),
+    ),
+    Relation(
+        slug="latent-heat", topic="gcse-physics-8-4-2",
+        result="gcse-physics-result-specific-latent-heat",
+        y=Quantity("thermal energy", "kJ", "kilojoules (kJ)", "energy"),
+        a=Quantity("mass", low=2, high=12, **_KG),
+        b=Quantity("specific latent heat", "kJ/kg", "kilojoules per kilogram (kJ/kg)",
+                   "specific_latent_heat", 50, 400, 10),
+        ask_y=("A substance has a specific latent heat of {b} kJ/kg. Calculate the thermal "
+               "energy needed to change the state of {a} kg of the substance, with no change "
+               "in temperature."),
+        ask_a=("A substance has a specific latent heat of {b} kJ/kg. {y} kJ of thermal energy "
+               "changes the state of a sample of the substance, with no change in temperature. "
+               "Calculate the mass of the sample."),
+        ask_b=("{y} kJ of thermal energy changes the state of {a} kg of a substance, with no "
+               "change in temperature. Calculate the specific latent heat of the substance."),
+    ),
+)
+
+# Seventh batch (2026-12-15, lead's go-ahead): weight. The gravitational field strength is given
+# as a number for "a planet": the value on a named planet is a fact that would need its own
+# source, so no planet is named.
+RELATIONS += (
+    Relation(
+        slug="weight", topic="gcse-physics-2-1-2",
+        result="gcse-physics-result-gravity-force",
+        y=Quantity("weight", "N", "newtons (N)", "weight"),
+        a=Quantity("mass", low=2, high=60, step=2, **_KG),
+        b=Quantity("gravitational field strength", "N/kg", "newtons per kilogram (N/kg)",
+                   "gravitational_field_strength", 2, 25),
+        ask_y=("The gravitational field strength at a planet's surface is {b} N/kg. Calculate "
+               "the weight of an object of mass {a} kg there."),
+        ask_a=("The gravitational field strength at a planet's surface is {b} N/kg. An object "
+               "there has a weight of {y} N. Calculate the mass of the object."),
+        ask_b=("An object of mass {a} kg has a weight of {y} N at a planet's surface. Calculate "
+               "the gravitational field strength there."),
+    ),
+)
+
+# Look-alike families (lead, 2026-12-11): one relation asked three ways reads alike, so its
+# three templates share a family and the app does not serve them back to back.
+_FAMILY = {"moment": "moment-three-ways", "latent-heat": "latent-heat-three-ways",
+           "weight": "weight-three-ways"}
+
+TEMPLATES = [replace(_template(rel, unknown), look_alike=_FAMILY.get(rel.slug))
+             for rel in RELATIONS for unknown in ("y", "a", "b")]

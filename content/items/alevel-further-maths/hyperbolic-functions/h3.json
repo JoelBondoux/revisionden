@@ -1,0 +1,936 @@
+[
+  {
+    "id": "alevel-fm-h3-0001",
+    "topic": "alevel-fm-core-h3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h3-lp-use-the-definition",
+    "expected_seconds": 120,
+    "prompt": "Given that y = arsinh(4/3), find the exact value of cosh y. Give your answer as a fraction.",
+    "answer": {
+      "value": "5/3",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "cosh(arsinh(4/3))"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for removing the inverse function and using cosh^2 y - sinh^2 y = 1",
+      "A1 for 5/3"
+    ],
+    "explanation": "y = arsinh(4/3) means sinh y = 4/3. From the definitions, cosh^2 y - sinh^2 y = 1, so cosh^2 y = 1 + 16/9 = 25/9. cosh y is never negative, so cosh y = 5/3.",
+    "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). cosh (arsinh(4/3)) = 5/3, using the definition of the inverse function and cosh^2 y - sinh^2 y = 1. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:36Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0002",
+    "topic": "alevel-fm-core-h3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h3-lp-use-the-definition",
+    "expected_seconds": 120,
+    "prompt": "Given that y = arcosh(5/3), find the exact value of sinh y. Give your answer as a fraction.",
+    "answer": {
+      "value": "4/3",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "sinh(arcosh(5/3))"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for removing the inverse function and using cosh^2 y - sinh^2 y = 1",
+      "A1 for 4/3"
+    ],
+    "explanation": "y = arcosh(5/3) means cosh y = 5/3 with y ≥ 0. From the definitions, cosh^2 y - sinh^2 y = 1, so sinh^2 y = 25/9 - 1 = 16/9. Because y ≥ 0, sinh y is not negative, so sinh y = 4/3.",
+    "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). sinh (arcosh(5/3)) = 4/3, using the definition of the inverse function and cosh^2 y - sinh^2 y = 1. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:37Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0003",
+    "topic": "alevel-fm-core-h3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h3-lp-use-the-definition",
+    "expected_seconds": 120,
+    "prompt": "Given that y = arcosh(5/3), find the exact value of tanh y. Give your answer as a fraction.",
+    "answer": {
+      "value": "4/5",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "tanh(arcosh(5/3))"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for removing the inverse function and using cosh^2 y - sinh^2 y = 1",
+      "A1 for 4/5"
+    ],
+    "explanation": "y = arcosh(5/3) means cosh y = 5/3 with y ≥ 0. Then sinh^2 y = 25/9 - 1 = 16/9 and, as y ≥ 0, sinh y = 4/3. So tanh y = sinh y / cosh y = (4/3)/(5/3) = 4/5.",
+    "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). tanh (arcosh(5/3)) = 4/5, using the definition of the inverse function and cosh^2 y - sinh^2 y = 1. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:38Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0004",
+    "topic": "alevel-fm-core-h3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h3-lp-use-the-definition",
+    "expected_seconds": 120,
+    "prompt": "Given that y = artanh(5/13), find the exact value of sinh y. Give your answer as a fraction.",
+    "answer": {
+      "value": "5/12",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "sinh(artanh(5/13))"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for removing the inverse function and using cosh^2 y - sinh^2 y = 1",
+      "A1 for 5/12"
+    ],
+    "explanation": "y = artanh(5/13) means tanh y = 5/13, so sinh y = (5/13) cosh y. Put this in cosh^2 y - sinh^2 y = 1: cosh^2 y (1 - 25/169) = 1, so cosh^2 y = 169/144 and cosh y = 13/12. Then sinh y = (5/13)(13/12) = 5/12.",
+    "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). sinh (artanh(5/13)) = 5/12, using the definition of the inverse function and cosh^2 y - sinh^2 y = 1. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:40Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0005",
+    "topic": "alevel-fm-core-h3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h3-lp-use-the-definition",
+    "expected_seconds": 120,
+    "prompt": "Given that y = artanh(3/5), find the exact value of cosh y. Give your answer as a fraction.",
+    "answer": {
+      "value": "5/4",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "cosh(artanh(3/5))"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for removing the inverse function and using cosh^2 y - sinh^2 y = 1",
+      "A1 for 5/4"
+    ],
+    "explanation": "y = artanh(3/5) means tanh y = 3/5, so sinh y = (3/5) cosh y. Put this in cosh^2 y - sinh^2 y = 1: cosh^2 y (1 - 9/25) = 1, so cosh^2 y = 25/16. cosh y is never negative, so cosh y = 5/4.",
+    "hint": "Rewrite the statement without the inverse function (for example, y = arsinh k means sinh y = k), then use cosh^2 y - sinh^2 y = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). cosh (artanh(3/5)) = 5/4, using the definition of the inverse function and cosh^2 y - sinh^2 y = 1. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:41Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0006",
+    "topic": "alevel-fm-core-h3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h3-lp-equations-with-an-inverse-function",
+    "expected_seconds": 90,
+    "prompt": "Solve arsinh x = ln 3. Give your answer as a fraction.",
+    "answer": {
+      "value": "4/3",
+      "subject": "x",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "sinh(ln(3))"
+    },
+    "marks": 1,
+    "explanation": "arsinh x = ln 3 means x = sinh(ln 3) = (3 - 1/3)/2 = 4/3.",
+    "hint": "Apply the hyperbolic function to both sides, then use its definition in terms of e^x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). Applying the hyperbolic function to both sides gives x = 4/3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:42Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0007",
+    "topic": "alevel-fm-core-h3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h3-lp-equations-with-an-inverse-function",
+    "expected_seconds": 90,
+    "prompt": "Solve arcosh x = ln 2. Give your answer as a fraction.",
+    "answer": {
+      "value": "5/4",
+      "subject": "x",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "cosh(ln(2))"
+    },
+    "marks": 1,
+    "explanation": "arcosh x = ln 2 means x = cosh(ln 2) = (2 + 1/2)/2 = 5/4. (ln 2 is positive, so it is in the range of arcosh.)",
+    "hint": "Apply the hyperbolic function to both sides, then use its definition in terms of e^x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). Applying the hyperbolic function to both sides gives x = 5/4. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:43Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0008",
+    "topic": "alevel-fm-core-h3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h3-lp-equations-with-an-inverse-function",
+    "expected_seconds": 90,
+    "prompt": "Solve artanh x = ln 2. Give your answer as a fraction.",
+    "answer": {
+      "value": "3/5",
+      "subject": "x",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "tanh(ln(2))"
+    },
+    "marks": 1,
+    "explanation": "artanh x = ln 2 means x = tanh(ln 2) = (2 - 1/2)/(2 + 1/2) = (3/2)/(5/2) = 3/5.",
+    "hint": "Apply the hyperbolic function to both sides, then use its definition in terms of e^x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). Applying the hyperbolic function to both sides gives x = 3/5. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:44Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0009",
+    "topic": "alevel-fm-core-h3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h3-lp-equations-with-an-inverse-function",
+    "expected_seconds": 90,
+    "prompt": "Solve arsinh x = -ln 2. Give your answer as a fraction.",
+    "answer": {
+      "value": "-3/4",
+      "subject": "x",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "sinh(-ln(2))"
+    },
+    "marks": 1,
+    "explanation": "arsinh x = -ln 2 means x = sinh(-ln 2) = (1/2 - 2)/2 = -3/4.",
+    "hint": "Apply the hyperbolic function to both sides, then use its definition in terms of e^x.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). Applying the hyperbolic function to both sides gives x = -3/4. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:45Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0010",
+    "topic": "alevel-fm-core-h3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h3-lp-domains-and-ranges",
+    "expected_seconds": 45,
+    "prompt": "For which real values of x is arcosh x defined?",
+    "options": ["All real x", "x ≥ 0", "x ≥ 1", "-1 < x < 1"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "arcosh is the inverse of cosh with its domain restricted to x ≥ 0. The range of cosh is cosh x ≥ 1, and the range of a function is the domain of its inverse, so arcosh x is defined for x ≥ 1.",
+    "hint": "The domain of an inverse function is the range of the original function.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). The range of cosh is all values at least 1, so the domain of arcosh is x ≥ 1. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:47Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0011",
+    "topic": "alevel-fm-core-h3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h3-lp-domains-and-ranges",
+    "expected_seconds": 45,
+    "prompt": "What is the range of the function arcosh?",
+    "options": ["All real numbers", "arcosh x ≥ 0", "arcosh x ≥ 1", "-1 < arcosh x < 1"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "cosh is not one to one, because cosh(-x) = cosh x. To define an inverse its domain is restricted to x ≥ 0. That restricted domain becomes the range of the inverse, so arcosh x takes values that are at least 0.",
+    "hint": "The range of an inverse function is the domain used for the original function.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). arcosh is the inverse of cosh on the domain x ≥ 0, so its range is all values at least 0. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:48Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0012",
+    "topic": "alevel-fm-core-h3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-h3-lp-domains-and-ranges",
+    "expected_seconds": 45,
+    "prompt": "For which real values of x is artanh x defined?",
+    "options": ["All real x", "x ≥ 1", "-1 ≤ x ≤ 1", "-1 < x < 1"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "artanh is the inverse of tanh. The range of tanh is -1 < tanh x < 1, and the range of a function is the domain of its inverse, so artanh x is defined for -1 < x < 1.",
+    "hint": "The domain of an inverse function is the range of the original function.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). The range of tanh is the open interval from -1 to 1, so that is the domain of artanh. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:49Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h3-0013",
+    "topic": "alevel-fm-core-h3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-h3-lp-domains-and-ranges",
+    "expected_seconds": 60,
+    "prompt": "Why is the domain of cosh restricted to x ≥ 0 before its inverse, arcosh, is defined?",
+    "options": [
+      "cosh x and cosh(-x) are equal, so cosh is not one to one on all real x",
+      "cosh x is not defined when x is negative",
+      "cosh x is negative when x is negative",
+      "cosh x has an asymptote at x = 0"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "A function has an inverse only if it is one to one. cosh(-x) = (e^-x + e^x)/2 = cosh x, so two different values of x give the same value of cosh x. Restricting the domain to x ≥ 0 makes cosh one to one. sinh and tanh are already one to one, so they need no restriction.",
+    "hint": "Compare cosh(-x) with cosh x. What does an inverse function need?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H3 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+        "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H3). cosh(-x) = cosh x, so cosh is many to one on all real x and one to one on x ≥ 0. The maths engine cannot decide this item, so it is listed for individual review. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T02:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T01:44:50Z",
+          "notes": "citation 1: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T01:45:28Z"
+        }
+      ]
+    }
+  }
+]

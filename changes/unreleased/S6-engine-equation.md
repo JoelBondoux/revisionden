@@ -6,5 +6,5 @@
 ### Fixed
 
 - S6 (content validation): model-solution steps are read the way the answer was, so a `solve` item with `euler: true` (and the steps of `derivative_roots`) no longer fails on e being read as an unknown.
-- S6 (maths engine, `equation`): an equation too large to multiply out (more than 500 terms) is refused at once instead of running for minutes; equation model answers are also marked written another way and as a near miss.
+- S6 (maths engine, `equation`): an equation too large to multiply out (more than 500 terms, or degree above 50, counting powers of powers) is refused at once instead of running for minutes; equation model answers are also marked written another way and as a near miss.
 - S6 (maths engine, `equation`): the size limit is now checked first, on the equation as written, so a huge product inside a function, root or denominator is refused at once instead of being expanded before the limit was looked at.

@@ -196,6 +196,17 @@
             "pattern": "^[0-9a-f]{64}$"
           },
           "description": "Items only: for each standard result in the item's relies_on, the SHA-256 (hex) of the result's statement when the item was checked. A verified item needs one per result, matching the current statement."
+        },
+        "relies_on_fact_hashes": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "description": "Items only: for each fact row in the item's relies_on_facts, the SHA-256 (hex) of the row's statement when the item was checked (the same hash as a row check's statement_sha256). A verified item needs one per row; a stored hash must match the row's current statement."
         }
       },
       "additionalProperties": false

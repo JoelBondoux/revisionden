@@ -68,7 +68,7 @@ def test_the_logarithmic_form_of_an_inverse_hyperbolic_function_is_not_recognise
     assert not are_equivalent("arsinh(x)", "ln(x + sqrt(x^2 + 1))")
 
 
-@pytest.mark.parametrize("text", ["asinh(x)", "sinh", "arcsinh(x)", "sech(x)", "arcsine(x)", "atan(x)"])
+@pytest.mark.parametrize("text", ["asinh(x)", "sinh", "arcsinh(x)", "csch(x)", "arcsine(x)", "atan(x)"])
 def test_only_the_listed_names_are_read(text):
     with pytest.raises(ValueError):
         parse(text)
