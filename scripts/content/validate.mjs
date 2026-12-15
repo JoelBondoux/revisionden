@@ -50,7 +50,7 @@ const engineWorked = (item) =>
 // Verify methods whose answer is a list of solutions, not one expression.
 const SOLUTION_METHODS = new Set(ENGINE_SOLUTION_METHODS);
 // A-Level methods the engine works out from the function itself (services/maths: calculus.py,
-// functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py, vectors.py).
+// functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py, differential.py, vectors.py).
 // The verify block is sent as it is, under kind = method. F47: one list, in packages/core
 // (live-expected.ts), shared with live marking.
 const COMPUTED_METHODS = new Set(ENGINE_COMPUTED_METHODS);
