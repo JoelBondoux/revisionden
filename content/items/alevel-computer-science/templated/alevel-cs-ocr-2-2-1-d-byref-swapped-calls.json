@@ -1,0 +1,499 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-01",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-swapped-calls",
+    "expected_seconds": 150,
+    "prompt": "The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.",
+    "look_alike": "cs-byref-swapped",
+    "code": "procedure change(a:byRef, b:byVal)\n    a = a + b * 3\nendprocedure\nx = 11\ny = 7\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["32, 103"] },
+    "marks": 1,
+    "hint": "In each call, only the variable passed to a can change; b is a copy.",
+    "explanation": "In change(x, y), a refers to x, so x becomes 11 + 7 × 3 = 32 and y stays 7. In change(y, x), a refers to y, so y becomes 7 + 32 × 3 = 103 and x stays 32. The program prints 32, then 103.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls v1",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-swapped-calls (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those two numbers, and the value each call gives its byRef variable, as the explanation states, is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-02",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-swapped-calls",
+    "expected_seconds": 150,
+    "prompt": "The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.",
+    "look_alike": "cs-byref-swapped",
+    "code": "procedure change(a:byRef, b:byVal)\n    a = a + b * 2\nendprocedure\nx = 11\ny = 3\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["17, 37"] },
+    "marks": 1,
+    "hint": "In each call, only the variable passed to a can change; b is a copy.",
+    "explanation": "In change(x, y), a refers to x, so x becomes 11 + 3 × 2 = 17 and y stays 3. In change(y, x), a refers to y, so y becomes 3 + 17 × 2 = 37 and x stays 17. The program prints 17, then 37.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls v1",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-swapped-calls (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those two numbers, and the value each call gives its byRef variable, as the explanation states, is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-03",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-swapped-calls",
+    "expected_seconds": 150,
+    "prompt": "The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.",
+    "look_alike": "cs-byref-swapped",
+    "code": "procedure change(a:byRef, b:byVal)\n    a = a + b * 3\nendprocedure\nx = 12\ny = 5\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["27, 86"] },
+    "marks": 1,
+    "hint": "In each call, only the variable passed to a can change; b is a copy.",
+    "explanation": "In change(x, y), a refers to x, so x becomes 12 + 5 × 3 = 27 and y stays 5. In change(y, x), a refers to y, so y becomes 5 + 27 × 3 = 86 and x stays 27. The program prints 27, then 86.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls v1",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-swapped-calls (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those two numbers, and the value each call gives its byRef variable, as the explanation states, is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-04",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-swapped-calls",
+    "expected_seconds": 150,
+    "prompt": "The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.",
+    "look_alike": "cs-byref-swapped",
+    "code": "procedure change(a:byRef, b:byVal)\n    a = a + b * 2\nendprocedure\nx = 4\ny = 2\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["8, 18"] },
+    "marks": 1,
+    "hint": "In each call, only the variable passed to a can change; b is a copy.",
+    "explanation": "In change(x, y), a refers to x, so x becomes 4 + 2 × 2 = 8 and y stays 2. In change(y, x), a refers to y, so y becomes 2 + 8 × 2 = 18 and x stays 8. The program prints 8, then 18.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls v1",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-swapped-calls (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those two numbers, and the value each call gives its byRef variable, as the explanation states, is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-05",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-swapped-calls",
+    "expected_seconds": 150,
+    "prompt": "The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.",
+    "look_alike": "cs-byref-swapped",
+    "code": "procedure change(a:byRef, b:byVal)\n    a = a + b * 3\nendprocedure\nx = 9\ny = 4\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["21, 67"] },
+    "marks": 1,
+    "hint": "In each call, only the variable passed to a can change; b is a copy.",
+    "explanation": "In change(x, y), a refers to x, so x becomes 9 + 4 × 3 = 21 and y stays 4. In change(y, x), a refers to y, so y becomes 4 + 21 × 3 = 67 and x stays 21. The program prints 21, then 67.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls v1",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-swapped-calls (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those two numbers, and the value each call gives its byRef variable, as the explanation states, is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-06",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-swapped-calls",
+    "expected_seconds": 150,
+    "prompt": "The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.",
+    "look_alike": "cs-byref-swapped",
+    "code": "procedure change(a:byRef, b:byVal)\n    a = a + b * 2\nendprocedure\nx = 12\ny = 2\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["16, 34"] },
+    "marks": 1,
+    "hint": "In each call, only the variable passed to a can change; b is a copy.",
+    "explanation": "In change(x, y), a refers to x, so x becomes 12 + 2 × 2 = 16 and y stays 2. In change(y, x), a refers to y, so y becomes 2 + 16 × 2 = 34 and x stays 16. The program prints 16, then 34.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls v1",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-swapped-calls (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those two numbers, and the value each call gives its byRef variable, as the explanation states, is right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-07",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-byref-swapped-calls",
+    "expected_seconds": 150,
+    "prompt": "The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.",
+    "look_alike": "cs-byref-swapped",
+    "code": "procedure change(a:byRef, b:byVal)\n    a = a + b * 2\nendprocedure\nx = 10\ny = 4\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["18, 40"] },
+    "marks": 1,
+    "hint": "In each call, only the variable passed to a can change; b is a copy.",
+    "explanation": "In change(x, y), a refers to x, so x becomes 10 + 4 × 2 = 18 and y stays 4. In change(y, x), a refers to y, so y becomes 4 + 18 × 2 = 40 and x stays 18. The program prints 18, then 40.",
+    "facts": [
+      {
+        "statement": "A byRef parameter refers to the caller's variable, so changing it changes that variable; a byVal parameter is a copy, so changing it does not.",
+        "ask": "What is the difference between passing a parameter byRef and byVal?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-byref-swapped-calls v1",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-byref-swapped-calls (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:20:01Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints those two numbers, and the value each call gives its byRef variable, as the explanation states, is right."
+        }
+      ]
+    }
+  }
+]

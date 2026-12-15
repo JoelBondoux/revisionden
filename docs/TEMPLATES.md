@@ -592,6 +592,19 @@ families first), in `alevel_cs_programs.py`. Each has its own family:
 - `function-missing-arg` (`cs-function-missing-arg`): `print(area(a, k) + area(c, d))` prints a
   stated number; what is k (1 to 20)? The engine tries every candidate and needs exactly one.
 
+Further parameter and function forms on 2.2.1 (d) (lead 2026-12-15: toward 10 families), in
+`alevel_cs_programs.py`. Each has its own family and opening:
+
+- `byref-swapped-calls` (`cs-byref-swapped`): `change(a:byRef, b:byVal)` adds b × k to a and is
+  called as `change(x, y)` then `change(y, x)`, so each call changes a different variable. The
+  recheck works out both calls itself and checks the values the explanation gives after each.
+- `function-nested-call` (`cs-function-nested`): `print(shift(scale(n)))` or the other way
+  round, with `scale` returning n × m and `shift` n + k. The recheck finds which call is inner
+  from the print line and checks both return values.
+- `function-true-count` (`cs-function-true-count`): a loop counts how many i from 1 to a top value
+  make `check(i)` (n MOD k == r) return true; three to six do. The engine traces the passing
+  values; the recheck lists them by a range and checks the explanation names exactly those.
+
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
 are names, and each declares `LOCAL_FACT` (a variable first assigned inside a subroutine, with no

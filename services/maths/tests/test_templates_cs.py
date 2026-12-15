@@ -221,6 +221,7 @@ RULE_TEMPLATES = {
     "scope-error-variable", "scope-which-changes",
     # 2.2.1 (d)
     "by-ref-and-by-val", "function-calls", "byref-which-param", "function-missing-arg",
+    "byref-swapped-calls", "function-nested-call", "function-true-count",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
     "sched-waiting", "sched-which-algorithm", "sched-sjf-saving", "rr-switches",
@@ -532,6 +533,9 @@ LOOK_ALIKE = {
     # 2.2.1 (d)
     "cs-byref-which": {"byref-which-param"},
     "cs-function-missing-arg": {"function-missing-arg"},
+    "cs-byref-swapped": {"byref-swapped-calls"},
+    "cs-function-nested": {"function-nested-call"},
+    "cs-function-true-count": {"function-true-count"},
 
     # 2.3.1 (f)
     "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
