@@ -1,0 +1,538 @@
+[
+  {
+    "id": "alevel-maths-f6-0101",
+    "topic": "alevel-maths-f6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f6-lp-graphs-for-y-equals-a-x-to-the-n",
+    "expected_seconds": 60,
+    "prompt": "x and y are positive and y = ax^n, where a is a positive constant and n is a constant. Which graph is a straight line whatever the values of a and n?",
+    "options": ["y against log x", "log y against x", "log y against log x", "y against x^2"],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Take logarithms of both sides of y = ax^n and use the laws of logarithms.",
+    "explanation": "Taking logarithms: log y = log a + n log x. This has the form Y = c + nX with Y = log y and X = log x, so the graph of log y against log x is a straight line.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F6",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "If y = ax^n with a, x and y positive, then log y = log a + n log x, so the graph of log y against log x is a straight line with gradient n and intercept log a.",
+        "ask": "For y = ax^n, which graph is a straight line, and what are its gradient and intercept?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+        "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F6); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:52Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f6-0102",
+    "topic": "alevel-maths-f6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f6-lp-graphs-for-y-equals-a-x-to-the-n",
+    "expected_seconds": 80,
+    "prompt": "For y = ax^n, the graph of log_10 y against log_10 x is a straight line with gradient 1.5 that crosses the vertical axis at 0.3. Find the value of a, correct to 3 significant figures.",
+    "answer": { "value": "2.00", "significant_figures": 3, "subject": "a" },
+    "verify": { "expression": "10^0.3" },
+    "marks": 2,
+    "hint": "The intercept on the vertical axis is log_10 a. Undo the logarithm with a power of 10.",
+    "explanation": "log_10 y = log_10 a + n log_10 x, so the intercept is log_10 a = 0.3. Then a = 10^0.3 = 1.995... This is 2.00 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "If y = ax^n with a, x and y positive, then log y = log a + n log x, so the graph of log y against log x is a straight line with gradient n and intercept log a.",
+        "ask": "For y = ax^n, which graph is a straight line, and what are its gradient and intercept?"
+      },
+      {
+        "statement": "For a positive number a other than 1 and a positive number x, log_a x = y means a^y = x.",
+        "ask": "What does log_a x = y mean, written as a power of a?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+        "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:53Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f6-0103",
+    "topic": "alevel-maths-f6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f6-lp-graphs-for-y-equals-a-x-to-the-n",
+    "expected_seconds": 80,
+    "prompt": "For y = ax^n, the graph of log_10 y against log_10 x is a straight line through the points (0, 0.6) and (2, 3.6). Find the value of n.",
+    "answer": { "value": "1.5", "subject": "n" },
+    "verify": { "expression": "(3.6 - 0.6)/(2 - 0)" },
+    "marks": 2,
+    "hint": "n is the gradient of the straight line.",
+    "explanation": "log_10 y = log_10 a + n log_10 x, so n is the gradient: (3.6 - 0.6) ÷ (2 - 0) = 3 ÷ 2 = 1.5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "If y = ax^n with a, x and y positive, then log y = log a + n log x, so the graph of log y against log x is a straight line with gradient n and intercept log a.",
+        "ask": "For y = ax^n, which graph is a straight line, and what are its gradient and intercept?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+        "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:54Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f6-0104",
+    "topic": "alevel-maths-f6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f6-lp-graphs-for-y-equals-k-b-to-the-x",
+    "expected_seconds": 60,
+    "prompt": "y is positive and y = kb^x, where k and b are positive constants. The graph of log y against x is a straight line. What is its gradient?",
+    "options": ["b", "log b", "log k", "k"],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Take logarithms of both sides of y = kb^x and use the laws of logarithms.",
+    "explanation": "Taking logarithms: log y = log k + x log b. This has the form Y = c + mx with gradient m = log b and intercept c = log k.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F6",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "If y = kb^x with k, b and y positive, then log y = log k + x log b, so the graph of log y against x is a straight line with gradient log b and intercept log k.",
+        "ask": "For y = kb^x, which graph is a straight line, and what are its gradient and intercept?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+        "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F6); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:55Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f6-0105",
+    "topic": "alevel-maths-f6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f6-lp-graphs-for-y-equals-k-b-to-the-x",
+    "expected_seconds": 80,
+    "prompt": "For y = kb^x, the graph of log_10 y against x is a straight line with gradient 0.2. Find the value of b, correct to 3 significant figures.",
+    "answer": { "value": "1.58", "significant_figures": 3, "subject": "b" },
+    "verify": { "expression": "10^0.2" },
+    "marks": 2,
+    "hint": "The gradient is log_10 b. Undo the logarithm with a power of 10.",
+    "explanation": "log_10 y = log_10 k + x log_10 b, so the gradient is log_10 b = 0.2. Then b = 10^0.2 = 1.584... This is 1.58 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "If y = kb^x with k, b and y positive, then log y = log k + x log b, so the graph of log y against x is a straight line with gradient log b and intercept log k.",
+        "ask": "For y = kb^x, which graph is a straight line, and what are its gradient and intercept?"
+      },
+      {
+        "statement": "For a positive number a other than 1 and a positive number x, log_a x = y means a^y = x.",
+        "ask": "What does log_a x = y mean, written as a power of a?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+        "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:56Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f6-0106",
+    "topic": "alevel-maths-f6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f6-lp-graphs-for-y-equals-k-b-to-the-x",
+    "expected_seconds": 70,
+    "prompt": "For y = kb^x, the graph of log_10 y against x is a straight line that crosses the vertical axis at 2. Find the value of k.",
+    "answer": { "value": "100", "subject": "k" },
+    "verify": { "expression": "10^2" },
+    "marks": 2,
+    "hint": "The intercept on the vertical axis is log_10 k. Undo the logarithm with a power of 10.",
+    "explanation": "log_10 y = log_10 k + x log_10 b, so the intercept is log_10 k = 2. Then k = 10^2 = 100.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "If y = kb^x with k, b and y positive, then log y = log k + x log b, so the graph of log y against x is a straight line with gradient log b and intercept log k.",
+        "ask": "For y = kb^x, which graph is a straight line, and what are its gradient and intercept?"
+      },
+      {
+        "statement": "For a positive number a other than 1 and a positive number x, log_a x = y means a^y = x.",
+        "ask": "What does log_a x = y mean, written as a power of a?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+        "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:58Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f6-0107",
+    "topic": "alevel-maths-f6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f6-lp-finding-the-constants-from-points-on-the-line",
+    "expected_seconds": 120,
+    "prompt": "For y = kb^x, the graph of log_10 y against x is a straight line through the points (0, 1) and (4, 3). Find the value of b, correct to 3 significant figures.",
+    "answer": { "value": "3.16", "significant_figures": 3, "subject": "b" },
+    "verify": { "expression": "10^((3 - 1)/(4 - 0))" },
+    "marks": 3,
+    "hint": "Find the gradient of the line first. The gradient is log_10 b.",
+    "explanation": "The gradient is (3 - 1) ÷ (4 - 0) = 0.5, and the gradient is log_10 b. So b = 10^0.5 = 3.162... This is 3.16 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "If y = kb^x with k, b and y positive, then log y = log k + x log b, so the graph of log y against x is a straight line with gradient log b and intercept log k.",
+        "ask": "For y = kb^x, which graph is a straight line, and what are its gradient and intercept?"
+      },
+      {
+        "statement": "For a positive number a other than 1 and a positive number x, log_a x = y means a^y = x.",
+        "ask": "What does log_a x = y mean, written as a power of a?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+        "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:59Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f6-0108",
+    "topic": "alevel-maths-f6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-f6-lp-finding-the-constants-from-points-on-the-line",
+    "expected_seconds": 150,
+    "prompt": "For y = ax^n, the graph of log_10 y against log_10 x is a straight line through the points (1, 2.5) and (3, 5.5). Find the value of a.",
+    "answer": { "value": "10", "subject": "a" },
+    "verify": { "expression": "10^(2.5 - ((5.5 - 2.5)/(3 - 1))*1)" },
+    "marks": 4,
+    "hint": "Find the gradient, then use one of the points to find where the line crosses the vertical axis. That intercept is log_10 a.",
+    "explanation": "The gradient is (5.5 - 2.5) ÷ (3 - 1) = 1.5. The line is Y = c + 1.5X, and at (1, 2.5): 2.5 = c + 1.5, so c = 1. The intercept is log_10 a = 1, so a = 10^1 = 10.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "If y = ax^n with a, x and y positive, then log y = log a + n log x, so the graph of log y against log x is a straight line with gradient n and intercept log a.",
+        "ask": "For y = ax^n, which graph is a straight line, and what are its gradient and intercept?"
+      },
+      {
+        "statement": "For a positive number a other than 1 and a positive number x, log_a x = y means a^y = x.",
+        "ask": "What does log_a x = y mean, written as a power of a?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+        "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:00Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f6-0109",
+    "topic": "alevel-maths-f6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f6-lp-finding-the-constants-from-points-on-the-line",
+    "expected_seconds": 70,
+    "prompt": "A set of data is modelled by y = 3.2x^1.5. Use the model to estimate y when x = 4.",
+    "answer": { "value": "25.6", "subject": "y" },
+    "verify": { "expression": "3.2*4^1.5" },
+    "marks": 2,
+    "hint": "Put x = 4 into the model. The power 1.5 is the same as 3/2: square root, then cube.",
+    "explanation": "4^1.5 = (√4)^3 = 2^3 = 8, so y = 3.2 × 8 = 25.6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+        "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:36:01Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]

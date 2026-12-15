@@ -1,0 +1,561 @@
+[
+  {
+    "id": "alevel-maths-f4-0101",
+    "topic": "alevel-maths-f4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-f4-lp-adding-and-subtracting-logarithms",
+    "expected_seconds": 50,
+    "prompt": "Find the value of log_6 4 + log_6 9.",
+    "answer": { "value": "2" },
+    "verify": { "expression": "log(4)/log(6) + log(9)/log(6)" },
+    "marks": 1,
+    "hint": "Adding logarithms with the same base multiplies the numbers.",
+    "explanation": "log_6 4 + log_6 9 = log_6 (4 × 9) = log_6 36. Since 6^2 = 36, the value is 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "log_a x + log_a y = log_a (xy), for positive x and y.",
+        "ask": "What is log_a x + log_a y as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+        "quote": "Understand and use the laws of logarithms:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:31Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f4-0102",
+    "topic": "alevel-maths-f4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f4-lp-adding-and-subtracting-logarithms",
+    "expected_seconds": 50,
+    "prompt": "Find the value of log_3 54 - log_3 2.",
+    "answer": { "value": "3" },
+    "verify": { "expression": "log(54)/log(3) - log(2)/log(3)" },
+    "marks": 1,
+    "hint": "Subtracting logarithms with the same base divides the numbers.",
+    "explanation": "log_3 54 - log_3 2 = log_3 (54 ÷ 2) = log_3 27. Since 3^3 = 27, the value is 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "log_a x - log_a y = log_a (x/y), for positive x and y.",
+        "ask": "What is log_a x - log_a y as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+        "quote": "Understand and use the laws of logarithms:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:32Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f4-0103",
+    "topic": "alevel-maths-f4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f4-lp-adding-and-subtracting-logarithms",
+    "expected_seconds": 70,
+    "prompt": "Find the value of log_2 12 + log_2 6 - log_2 9.",
+    "answer": { "value": "3" },
+    "verify": { "expression": "log(12)/log(2) + log(6)/log(2) - log(9)/log(2)" },
+    "marks": 2,
+    "hint": "Combine into one logarithm: adding multiplies the numbers and subtracting divides.",
+    "explanation": "log_2 12 + log_2 6 - log_2 9 = log_2 (12 × 6 ÷ 9) = log_2 8. Since 2^3 = 8, the value is 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "log_a x + log_a y = log_a (xy), for positive x and y.",
+        "ask": "What is log_a x + log_a y as a single logarithm?"
+      },
+      {
+        "statement": "log_a x - log_a y = log_a (x/y), for positive x and y.",
+        "ask": "What is log_a x - log_a y as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+        "quote": "Understand and use the laws of logarithms:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:33Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f4-0104",
+    "topic": "alevel-maths-f4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-f4-lp-power-law-for-logarithms",
+    "expected_seconds": 60,
+    "prompt": "Find the value of 2 log_10 5 + log_10 4.",
+    "answer": { "value": "2" },
+    "verify": { "expression": "2*log(5)/log(10) + log(4)/log(10)" },
+    "marks": 2,
+    "hint": "Move the 2 inside the first logarithm as a power, then add the logarithms.",
+    "explanation": "2 log_10 5 = log_10 (5^2) = log_10 25. Then log_10 25 + log_10 4 = log_10 100 = 2, since 10^2 = 100.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "k log_a x = log_a (x^k), for positive x.",
+        "ask": "What is k log_a x as a single logarithm?"
+      },
+      {
+        "statement": "log_a x + log_a y = log_a (xy), for positive x and y.",
+        "ask": "What is log_a x + log_a y as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+        "quote": "Understand and use the laws of logarithms:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:35Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f4-0105",
+    "topic": "alevel-maths-f4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f4-lp-power-law-for-logarithms",
+    "expected_seconds": 80,
+    "prompt": "Find the value of 3 log_2 6 - log_2 27.",
+    "answer": { "value": "3" },
+    "verify": { "expression": "3*log(6)/log(2) - log(27)/log(2)" },
+    "marks": 2,
+    "hint": "Move the 3 inside the first logarithm as a power, then subtract the logarithms.",
+    "explanation": "3 log_2 6 = log_2 (6^3) = log_2 216. Then log_2 216 - log_2 27 = log_2 (216 ÷ 27) = log_2 8 = 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "k log_a x = log_a (x^k), for positive x.",
+        "ask": "What is k log_a x as a single logarithm?"
+      },
+      {
+        "statement": "log_a x - log_a y = log_a (x/y), for positive x and y.",
+        "ask": "What is log_a x - log_a y as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+        "quote": "Understand and use the laws of logarithms:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:36Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f4-0106",
+    "topic": "alevel-maths-f4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f4-lp-power-law-for-logarithms",
+    "expected_seconds": 80,
+    "prompt": "log_a x = 6. Find the value of log_a (1/√x).",
+    "answer": { "value": "-3" },
+    "verify": { "expression": "(-1/2)*6" },
+    "marks": 2,
+    "hint": "Write 1/√x as a power of x, then bring the power to the front of the logarithm.",
+    "explanation": "1/√x = x^(-1/2), so log_a (1/√x) = -1/2 × log_a x = -1/2 × 6 = -3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "k log_a x = log_a (x^k), for positive x.",
+        "ask": "What is k log_a x as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+        "quote": "Understand and use the laws of logarithms:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:37Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f4-0107",
+    "topic": "alevel-maths-f4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f4-lp-equations-with-logarithms",
+    "expected_seconds": 150,
+    "prompt": "Solve log_2 x + log_2 (x - 2) = 3.",
+    "answer": { "solutions": ["4"] },
+    "verify": {
+      "method": "solve",
+      "equation": "log(x)/log(2) + log(x - 2)/log(2) = 3",
+      "real": true
+    },
+    "marks": 4,
+    "hint": "Combine the left side into one logarithm, then write the equation as a power of 2. Check each answer in the original equation.",
+    "explanation": "log_2 (x(x - 2)) = 3, so x(x - 2) = 2^3 = 8. Then x^2 - 2x - 8 = 0, so (x - 4)(x + 2) = 0 and x = 4 or x = -2. A logarithm needs a positive number, so x = -2 is rejected. The only solution is x = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "log_a x + log_a y = log_a (xy), for positive x and y.",
+        "ask": "What is log_a x + log_a y as a single logarithm?"
+      },
+      {
+        "statement": "For a positive number a other than 1 and a positive number x, log_a x = y means a^y = x.",
+        "ask": "What does log_a x = y mean, written as a power of a?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+        "quote": "Understand and use the laws of logarithms:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F4); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:38Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f4-0108",
+    "topic": "alevel-maths-f4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-f4-lp-equations-with-logarithms",
+    "expected_seconds": 150,
+    "prompt": "Solve ln x + ln(x - 3) = ln 10.",
+    "answer": { "solutions": ["5"] },
+    "verify": {
+      "method": "solve",
+      "equation": "ln(x) + ln(x - 3) = ln(10)",
+      "real": true,
+      "euler": true
+    },
+    "marks": 4,
+    "hint": "Combine the left side into one logarithm. If two logarithms are equal, the numbers inside are equal. Check each answer in the original equation.",
+    "explanation": "ln(x(x - 3)) = ln 10, so x(x - 3) = 10. Then x^2 - 3x - 10 = 0, so (x - 5)(x + 2) = 0 and x = 5 or x = -2. ln x needs x to be positive, so x = -2 is rejected. The only solution is x = 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "log_a x + log_a y = log_a (xy), for positive x and y.",
+        "ask": "What is log_a x + log_a y as a single logarithm?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+        "quote": "Understand and use the laws of logarithms:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F4); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:39Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-f4-0109",
+    "topic": "alevel-maths-f4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-f4-lp-equations-with-logarithms",
+    "expected_seconds": 170,
+    "prompt": "Solve 2 log_3 x - log_3 (x - 2) = 2.",
+    "answer": { "solutions": ["3", "6"] },
+    "verify": {
+      "method": "solve",
+      "equation": "2*log(x)/log(3) - log(x - 2)/log(3) = 2",
+      "real": true
+    },
+    "marks": 4,
+    "hint": "Use the power law on the first term, combine into one logarithm, then write the equation as a power of 3. Check each answer in the original equation.",
+    "explanation": "2 log_3 x = log_3 (x^2), so log_3 (x^2/(x - 2)) = 2 and x^2/(x - 2) = 3^2 = 9. Then x^2 = 9x - 18, so x^2 - 9x + 18 = 0 and (x - 3)(x - 6) = 0. Both x = 3 and x = 6 make x and x - 2 positive, so both are solutions.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference F4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "k log_a x = log_a (x^k), for positive x.",
+        "ask": "What is k log_a x as a single logarithm?"
+      },
+      {
+        "statement": "log_a x - log_a y = log_a (x/y), for positive x and y.",
+        "ask": "What is log_a x - log_a y as a single logarithm?"
+      },
+      {
+        "statement": "For a positive number a other than 1 and a positive number x, log_a x = y means a^y = x.",
+        "ask": "What does log_a x = y mean, written as a power of a?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+        "quote": "Understand and use the laws of logarithms:",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-15T07:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference F4); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T06:35:40Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]
