@@ -195,6 +195,7 @@ RULE_TEMPLATES = {
     "fp-align-shift", "fp-precision-loss", "fp-sum-denary", "fp-which-normalised",
     "fp-largest-value", "fp-compare", "fp-precision-gap",
     "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
+    "mask-which-op", "shift-before",
     # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
     "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
     "hexadecimal-to-denary", "hexadecimal-largest", "hexadecimal-digit-value",
@@ -481,6 +482,10 @@ LOOK_ALIKE = {
     "cs-fp-align": {"fp-align-shift"},
     "cs-fp-precision": {"fp-precision-loss"},
     "cs-fp-denary": {"fp-sum-denary"},
+
+    # 1.4.1 (i)
+    "cs-mask-which-op": {"mask-which-op"},
+    "cs-shift-before": {"shift-before"},
 
     # 1.4.2 (c)
     "cs-linked-list": {"list-traverse", "list-insert", "list-delete"},
@@ -1064,3 +1069,57 @@ def test_the_gap_is_described_as_one_unit_of_the_last_place_not_a_one_bit_change
         for text in (item["hint"], item["explanation"]):
             assert "only in its last bit" not in text and "differ by the last bit" not in text
         assert "one unit of the last place" in item["explanation"]
+
+
+# Lead 2026-12-15: more forms on 1.4.1 (i) toward 10 families, each a different thing asked and
+# each its own family; they declare the same facts as the forward forms.
+SHIFT_MASK_FORMS = {"mask-which-op": "cs-mask-which-op", "shift-before": "cs-shift-before"}
+
+
+@pytest.mark.parametrize("slug", list(SHIFT_MASK_FORMS))
+def test_each_new_shift_or_mask_form_sits_on_1_4_1_i_with_its_own_family(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-i"
+    assert template.look_alike == SHIFT_MASK_FORMS[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_exactly_one_operation_turns_the_number_into_the_result_and_it_is_marked():
+    seen = set()
+    for item in generate(_template("mask-which-op"), 7, NOW):
+        assert item["type"] == "multiple_choice" and item["options"] == ["AND", "OR", "XOR"]
+        a, result, mask = re.search(r"8-bit binary number ([01]{8}) into ([01]{8}) with the mask "
+                                    r"([01]{8})", item["prompt"]).groups()
+        a, mask = int(a, 2), int(mask, 2)
+        outs = {"AND": a & mask, "OR": a | mask, "XOR": a ^ mask}
+        fits = [op for op, v in outs.items() if format(v, "08b") == result]
+        assert fits == [item["options"][item["answer"]["option"]]]
+        assert len(set(outs.values())) == 3
+        seen.add(fits[0])
+    assert seen == {"AND", "OR", "XOR"}
+
+
+def test_shifting_the_answer_gives_the_stated_register_and_loses_only_zeros():
+    from app.cs import bases
+    seen = set()
+    for item in generate(_template("shift-before"), 7, NOW):
+        direction, k, after = re.search(r"logical shift (left|right) by (\d) places? and then holds "
+                                        r"([01]{8})", item["prompt"]).groups()
+        before = item["answer"]["accepted"][0]
+        assert bases.shift(before, int(k), direction=direction, kind="logical") == after
+        lost = before[:int(k)] if direction == "left" else before[-int(k):]
+        assert set(lost) == {"0"}
+        seen.add(direction)
+    assert seen == {"left", "right"}
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("mask-which-op", lambda i: {**i, "explanation": re.sub(r"[01]{8}", "11111111", i["explanation"], count=1)}),
+    ("shift-before", lambda i: {**i, "explanation": re.sub(r"held ([01]{8})", "held 00000000", i["explanation"])}),
+])
+def test_a_wrong_value_in_a_new_shift_or_mask_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed

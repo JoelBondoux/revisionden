@@ -1115,7 +1115,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft, no items yet. Rule for this subject: no
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far: Pure, algebra and functions
+  (B1 to B11), 120 draft items in `content/items/alevel-maths/pure/algebra-functions/`, 40 learning
+  points with 3 items each, every item with a hint and an explanation; 24 list `facts` and the
+  fact-check stage has not been run. Rule for this subject: no
   Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
   mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
   document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a
@@ -1695,6 +1698,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `hexadecimal-digits-needed` (how many hexadecimal digits a denary number needs, never the same
   as its denary digit count), each its own family (`cs-hex-largest`, `cs-hex-digit-value`,
   `cs-hex-digits-needed`), 21 draft items with facts that need individual approval.
+- A-Level CS shift and mask forms (S5, 2026-12-15): 1.4.1 (i) has four families, adding
+  `mask-which-op` (multiple choice: which of AND, OR or XOR turns a number into the result; the
+  three results always differ) and `shift-before` (what an 8-bit register held before a logical
+  shift whose shifted-out bits were 0s), each its own family (`cs-mask-which-op`,
+  `cs-shift-before`), 14 draft items with facts that need individual approval.
 - A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family

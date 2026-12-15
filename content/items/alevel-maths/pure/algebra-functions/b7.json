@@ -1,0 +1,1275 @@
+[
+  {
+    "id": "alevel-maths-b7-0101",
+    "topic": "alevel-maths-b7",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-b7-lp-y-intercept-of-a-factorised-curve",
+    "expected_seconds": 40,
+    "prompt": "The curve y = (x - 1)(x + 2)(x - 4) crosses the y-axis at the point (0, c). Find the value of c.",
+    "answer": { "value": "8", "subject": "c" },
+    "verify": { "expression": "(0 - 1)(0 + 2)(0 - 4)" },
+    "marks": 1,
+    "hint": "Every point on the y-axis has the same x-coordinate. Put that value of x into the equation.",
+    "explanation": "On the y-axis x = 0, so y = (-1) × 2 × (-4) = 8.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "Understand and use graphs of functions; sketch curves defined by simple equations including polynomials",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:22Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:36Z",
+          "notes": "model answered \"8\"; expected \"8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0102",
+    "topic": "alevel-maths-b7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b7-lp-y-intercept-of-a-factorised-curve",
+    "expected_seconds": 40,
+    "prompt": "The curve y = (x + 3)(x - 2)^2 crosses the y-axis at the point (0, c). Find the value of c.",
+    "answer": { "value": "12", "subject": "c" },
+    "verify": { "expression": "(0 + 3)(0 - 2)^2" },
+    "marks": 1,
+    "hint": "Every point on the y-axis has the same x-coordinate. Put that value of x into the equation.",
+    "explanation": "On the y-axis x = 0, so y = 3 × (-2)^2 = 3 × 4 = 12.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "Understand and use graphs of functions; sketch curves defined by simple equations including polynomials",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:23Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:39Z",
+          "notes": "model answered \"12\"; expected \"12\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:28Z",
+          "notes": "unsupported_claim (hint): The hint states 'Every point on the y-axis has the same x-coordinate. Put that value of x into the equation.' The quoted source only supports use of graphs of functions and sketching simple polynomial curves; it does not provide support for this coordinate-geometry fact about the y-axis.; unsupported_claim (explanation): The explanation states 'On the y-axis x = 0'. This is a factual claim about coordinates on the y-axis, but the quoted source does not support this fact."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0103",
+    "topic": "alevel-maths-b7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b7-lp-y-intercept-of-a-factorised-curve",
+    "expected_seconds": 40,
+    "prompt": "The curve y = (2x - 1)(x + 1)(x + 5) crosses the y-axis at the point (0, c). Find the value of c.",
+    "answer": { "value": "-5", "subject": "c" },
+    "verify": { "expression": "(2*0 - 1)(0 + 1)(0 + 5)" },
+    "marks": 1,
+    "hint": "Every point on the y-axis has the same x-coordinate. Put that value of x into the equation.",
+    "explanation": "On the y-axis x = 0, so y = (-1) × 1 × 5 = -5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "Understand and use graphs of functions; sketch curves defined by simple equations including polynomials",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:23Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:44Z",
+          "notes": "model answered \"-5\"; expected \"-5\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:33Z",
+          "notes": "unsupported_claim (hint): The hint states that every point on the y-axis has the same x-coordinate and instructs substituting that x-value. The only quoted source supports using graphs of functions and sketching simple polynomial curves; it does not explicitly support this coordinate-axis property or substitution method, so this factual claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation states 'On the y-axis x = 0' and then substitutes into the function. The quoted source only supports understanding and using graphs of functions; it does not explicitly back this coordinate-axis fact, so the explanation contains an unsupported factual claim.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0104",
+    "topic": "alevel-maths-b7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b7-lp-asymptotes-of-reciprocal-graphs",
+    "expected_seconds": 45,
+    "prompt": "Which lines are the asymptotes of the curve y = 5/x?",
+    "options": ["x = 0 and y = 0", "x = 5 and y = 0", "x = 0 and y = 5", "y = x and y = -x"],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Think about which value of x cannot be used, and what happens to y as x gets very large.",
+    "explanation": "You cannot divide by zero, so the curve never meets the line x = 0. As x gets very large, 5/x gets closer and closer to zero but never reaches it, so y = 0 is the other asymptote.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "For a non-zero constant a, the curve y = a/x has the y-axis (x = 0) as a vertical asymptote and the x-axis (y = 0) as a horizontal asymptote.",
+        "ask": "What are the asymptotes of the curve y = a/x, where a is a non-zero constant?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "including their vertical and horizontal asymptotes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:48Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:17Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:34Z",
+          "notes": "no problems found; relied on declared fact 1 (For a non-zero constant a, the curve y = a/x has the y-axis (x = 0) as a vertical asymptote and the x-axis (y = 0) as a horizontal asymptote.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0105",
+    "topic": "alevel-maths-b7",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b7-lp-asymptotes-of-reciprocal-graphs",
+    "expected_seconds": 60,
+    "prompt": "Which lines are the asymptotes of the curve y = 2/x + 3?",
+    "options": ["x = 3 and y = 0", "x = 0 and y = 3", "x = 0 and y = 0", "x = 2 and y = 3"],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Start from the curve y = 2/x and think about what adding a constant does to every y-value.",
+    "explanation": "y = 2/x has asymptotes x = 0 and y = 0. Adding 3 moves every point up by 3, so the horizontal asymptote moves up to y = 3. The vertical asymptote stays at x = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "For a non-zero constant a, the curve y = a/x has the y-axis (x = 0) as a vertical asymptote and the x-axis (y = 0) as a horizontal asymptote.",
+        "ask": "What are the asymptotes of the curve y = a/x, where a is a non-zero constant?"
+      },
+      {
+        "statement": "The graph of y = f(x) + 3 is the graph of y = f(x) moved up by 3: each point (x, y) moves to (x, y + 3).",
+        "ask": "How is the graph of y = f(x) + 3 related to the graph of y = f(x)?",
+        "engine": { "kind": "transformation", "graph": "f(x) + 3", "image": "(x, y + 3)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "including their vertical and horizontal asymptotes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:53Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:18Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:36Z",
+          "notes": "no problems found; relied on declared fact 1 (For a non-zero constant a, the curve y = a/x has the y-axis (x = 0) as a vertical asymptote and the x-axis (y = 0) as a horizontal asymptote.); relied on declared fact 2 (The graph of y = f(x) + 3 is the graph of y = f(x) moved up by 3: each point (x, y) moves to (x, y + 3).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0106",
+    "topic": "alevel-maths-b7",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b7-lp-asymptotes-of-reciprocal-graphs",
+    "expected_seconds": 60,
+    "prompt": "Which lines are the asymptotes of the curve y = 1/(x - 4)?",
+    "options": ["x = -4 and y = 0", "x = 0 and y = 4", "x = 4 and y = 0", "x = 0 and y = 0"],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Which value of x would make the bottom of the fraction zero? Then think about what happens to y as x gets very large.",
+    "explanation": "The bottom is zero when x = 4, so the curve never meets the line x = 4. As x gets very large, 1/(x - 4) gets closer and closer to zero, so y = 0 is the other asymptote.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "For a non-zero constant a, the curve y = a/x has the y-axis (x = 0) as a vertical asymptote and the x-axis (y = 0) as a horizontal asymptote.",
+        "ask": "What are the asymptotes of the curve y = a/x, where a is a non-zero constant?"
+      },
+      {
+        "statement": "The graph of y = f(x - 4) is the graph of y = f(x) moved 4 units in the positive x-direction: each point (x, y) moves to (x + 4, y).",
+        "ask": "How is the graph of y = f(x - 4) related to the graph of y = f(x)?",
+        "engine": { "kind": "transformation", "graph": "f(x - 4)", "image": "(x + 4, y)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "including their vertical and horizontal asymptotes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:58Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:19Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:38Z",
+          "notes": "no problems found; relied on declared fact 1 (For a non-zero constant a, the curve y = a/x has the y-axis (x = 0) as a vertical asymptote and the x-axis (y = 0) as a horizontal asymptote.); relied on declared fact 2 (The graph of y = f(x - 4) is the graph of y = f(x) moved 4 units in the positive x-direction: each point (x, y) moves to (x + 4, y).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0107",
+    "topic": "alevel-maths-b7",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b7-lp-intersections-of-graphs",
+    "expected_seconds": 100,
+    "prompt": "Find the x-coordinates of the points where the curve y = x^2 meets the line y = x + 6.",
+    "answer": { "solutions": ["3", "-2"] },
+    "verify": { "method": "solve", "equation": "x^2 = x + 6" },
+    "steps": ["x^2 = x + 6", "x^2 - x - 6 = 0", "(x - 3)(x + 2) = 0", "x = 3 or x = -2"],
+    "marks": 2,
+    "hint": "Where the graphs meet, their y-values are equal. Put the two expressions equal and solve.",
+    "explanation": "Setting the y-values equal: x^2 = x + 6, so x^2 - x - 6 = 0. Factorising, (x - 3)(x + 2) = 0, so x = 3 or x = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "interpret algebraic solution of equations graphically; use intersection points of graphs to solve equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:04Z",
+          "notes": "model answered \"-2, 3\"; expected \"3, -2\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:20Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0108",
+    "topic": "alevel-maths-b7",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b7-lp-intersections-of-graphs",
+    "expected_seconds": 100,
+    "prompt": "Find the x-coordinates of the points where the curve y = x^2 - 3x meets the line y = 2x - 4.",
+    "answer": { "solutions": ["1", "4"] },
+    "verify": { "method": "solve", "equation": "x^2 - 3x = 2x - 4" },
+    "steps": ["x^2 - 3x = 2x - 4", "x^2 - 5x + 4 = 0", "(x - 1)(x - 4) = 0", "x = 1 or x = 4"],
+    "marks": 2,
+    "hint": "Where the graphs meet, their y-values are equal. Put the two expressions equal and solve.",
+    "explanation": "Setting the y-values equal: x^2 - 3x = 2x - 4, so x^2 - 5x + 4 = 0. Factorising, (x - 1)(x - 4) = 0, so x = 1 or x = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "interpret algebraic solution of equations graphically; use intersection points of graphs to solve equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:07Z",
+          "notes": "model answered \"-1, 4\"; expected \"1, 4\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:21Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:58Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0109",
+    "topic": "alevel-maths-b7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b7-lp-intersections-of-graphs",
+    "expected_seconds": 110,
+    "prompt": "Find the x-coordinates of the points where the curve y = x^3 meets the line y = 4x.",
+    "answer": { "solutions": ["0", "2", "-2"] },
+    "verify": { "method": "solve", "equation": "x^3 = 4x" },
+    "steps": [
+      "x^3 = 4x",
+      "x^3 - 4x = 0",
+      "x(x^2 - 4) = 0",
+      "x(x - 2)(x + 2) = 0",
+      "x = 0 or x = 2 or x = -2"
+    ],
+    "marks": 3,
+    "hint": "Put the two expressions equal and move everything to one side. Take out the common factor instead of dividing by x.",
+    "explanation": "Setting the y-values equal: x^3 = 4x, so x^3 - 4x = 0. Factorising, x(x - 2)(x + 2) = 0, so x = 0, x = 2 or x = -2. Dividing by x would lose the solution x = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "interpret algebraic solution of equations graphically; use intersection points of graphs to solve equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:10Z",
+          "notes": "model answered \"-2, 0, 2\"; expected \"0, 2, -2\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:22Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:33:01Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0110",
+    "topic": "alevel-maths-b7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b7-lp-modulus-equations",
+    "expected_seconds": 90,
+    "prompt": "Solve |2x - 1| = 5.",
+    "answer": { "solutions": ["3", "-2"] },
+    "verify": { "method": "solve", "equation": "|2x - 1| = 5" },
+    "marks": 2,
+    "hint": "The modulus is the size of a number, ignoring its sign. So the expression inside could equal the number on the right, or its negative.",
+    "explanation": "Either 2x - 1 = 5, which gives x = 3, or 2x - 1 = -5, which gives x = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "the modulus of a linear function",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions backed by the maths engine. The engine solves the modulus equation as the question writes it, over the real numbers. Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:12Z",
+          "notes": "model answered \"-2, 3\"; expected \"3, -2\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:23Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:33:03Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (modulus equation solved by the engine)",
+          "at": "2026-12-01T05:59:33Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0111",
+    "topic": "alevel-maths-b7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b7-lp-modulus-equations",
+    "expected_seconds": 90,
+    "prompt": "Solve |x + 4| = 7.",
+    "answer": { "solutions": ["3", "-11"] },
+    "verify": { "method": "solve", "equation": "|x + 4| = 7" },
+    "marks": 2,
+    "hint": "The modulus is the size of a number, ignoring its sign. So the expression inside could equal the number on the right, or its negative.",
+    "explanation": "Either x + 4 = 7, which gives x = 3, or x + 4 = -7, which gives x = -11.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "the modulus of a linear function",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions backed by the maths engine. The engine solves the modulus equation as the question writes it, over the real numbers. Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:16Z",
+          "notes": "model answered \"3, -11\"; expected \"3, -11\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:24Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:33:05Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (modulus equation solved by the engine)",
+          "at": "2026-12-01T05:59:33Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0112",
+    "topic": "alevel-maths-b7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b7-lp-modulus-equations",
+    "expected_seconds": 90,
+    "prompt": "Solve |3x - 2| = 10.",
+    "answer": { "solutions": ["4", "-8/3"] },
+    "verify": { "method": "solve", "equation": "|3x - 2| = 10" },
+    "marks": 2,
+    "hint": "The modulus is the size of a number, ignoring its sign. So the expression inside could equal the number on the right, or its negative.",
+    "explanation": "Either 3x - 2 = 10, which gives x = 4, or 3x - 2 = -10, which gives 3x = -8 and x = -8/3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "the modulus of a linear function",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions backed by the maths engine. The engine solves the modulus equation as the question writes it, over the real numbers. Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:22Z",
+          "notes": "model answered \"4, -8/3\"; expected \"4, -8/3\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:25Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:33:06Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked (modulus equation solved by the engine)",
+          "at": "2026-12-01T05:59:33Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0113",
+    "topic": "alevel-maths-b7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b7-lp-proportional-relationships",
+    "expected_seconds": 80,
+    "prompt": "y is directly proportional to x^2. When x = 2, y = 12. Find the value of y when x = 5.",
+    "answer": { "value": "75" },
+    "verify": { "expression": "12/2^2 * 5^2" },
+    "marks": 2,
+    "hint": "Write y = kx^2 and use the pair of values you are given to find k. Then use your equation with the new x.",
+    "explanation": "y = kx^2. From 12 = k × 4, k = 3. When x = 5, y = 3 × 25 = 75.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "Understand and use proportional relationships and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:26Z",
+          "notes": "model answered \"75\"; expected \"75\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:26Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:33:08Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0114",
+    "topic": "alevel-maths-b7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b7-lp-proportional-relationships",
+    "expected_seconds": 80,
+    "prompt": "y is inversely proportional to x. When x = 4, y = 6. Find the value of y when x = 8.",
+    "answer": { "value": "3" },
+    "verify": { "expression": "6*4/8" },
+    "marks": 2,
+    "hint": "Write y = k/x and use the pair of values you are given to find k. Then use your equation with the new x.",
+    "explanation": "y = k/x. From 6 = k/4, k = 24. When x = 8, y = 24/8 = 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "Understand and use proportional relationships and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:31Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:27Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:33:10Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b7-0115",
+    "topic": "alevel-maths-b7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b7-lp-proportional-relationships",
+    "expected_seconds": 80,
+    "prompt": "y is directly proportional to √x. When x = 9, y = 15. Find the value of y when x = 49.",
+    "answer": { "value": "35" },
+    "verify": { "expression": "15/sqrt(9) * sqrt(49)" },
+    "marks": 2,
+    "hint": "Write y = k√x and use the pair of values you are given to find k. Then use your equation with the new x.",
+    "explanation": "y = k√x. From 15 = k × 3, k = 5. When x = 49, y = 5 × 7 = 35.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+        "quote": "Understand and use proportional relationships and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:36Z",
+          "notes": "model answered \"35\"; expected \"35\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:28Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:33:11Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  }
+]
