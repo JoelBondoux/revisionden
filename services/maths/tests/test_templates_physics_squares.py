@@ -77,7 +77,9 @@ def test_each_relation_gives_three_templates_with_their_own_ids():
 
 
 def test_the_physics_course_builds_all_three_template_lists():
-    assert list(COURSE.templates) == list(TWO_FACTOR) + list(THREE_FACTOR) + list(TEMPLATES)
+    # The uniform-acceleration templates follow (their own test file checks the whole list).
+    three = list(TWO_FACTOR) + list(THREE_FACTOR) + list(TEMPLATES)
+    assert list(COURSE.templates)[:len(three)] == three
 
 
 @ALL

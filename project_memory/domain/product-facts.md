@@ -460,6 +460,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   unit and no units check, and the question ends "Give your answer as a decimal." Energies are
   whole joules; the input is a multiple of 10 J. The leaf declares its learning points, so the
   items use `gcse-physics-1-2-4-lp-core`.
+- GCSE Physics uniform-acceleration questions (S8, 2026-12-15): final velocity² − initial
+  velocity² = 2 × acceleration × distance, from
+  `services/maths/app/templates/gcse_physics_motion.py` on leaf `gcse-physics-3-4-4` (both
+  tiers), relying on `gcse-physics-result-uniform-acceleration`. Two look-alike families of
+  three templates each (6 templates, 30 draft items): a car that starts from rest
+  (`speeding-up-from-rest-three-ways`, difficulty 2, 2, 3, up to 30 m/s) and a car already
+  moving that speeds up by at least 2 m/s (`speeding-up-three-ways`, difficulty 3, 3, 4, 2 to
+  10 m/s rising to at most 20 m/s). Each asks for the acceleration (1 to 5 m/s²), the distance
+  (a whole number of metres, 4 to 200) or the final velocity (an exact square root, three
+  marks). Whole numbers only, nothing rounded, and no answer is 2 (every hint shows the 2 of
+  the equation). Braking and finding the initial velocity are not built (lead ruling: braking
+  needs a sign ruling first).
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
@@ -480,7 +492,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 85 templates, 425 draft items (with the squared-term list below). Second relation (2026-12-15): change in thermal energy =
+  lists: 91 templates, 455 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
@@ -1350,11 +1362,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   numeric check kinds. `trapezium` gives the trapezium rule estimate from a function, its limits and
   1 to 100 equal strips, or from 2 to 101 ordinates and the strip width; the function as written
   must be defined and real on the whole interval. `newton_raphson` gives the value after 1 to 10
-  steps of x - f(x)/f'(x) from a start, in exact fractions only (lead ruling 2026-12-15): every
-  point, height and gradient must be a fraction, and then each step is exact. A step that meets
-  anything else (cos 1, e^0.5, a surd) is an error, whatever rounding is asked; a numerical path is
-  a later change, so Newton-Raphson items with e^x or cos x wait for it. A zero gradient, a step
-  outside the domain (the last one included), or a fraction of more than 2,000 digits is an error. Both hand an
+  steps of x - f(x)/f'(x) from a start, with nothing carried as an approximation (lead ruling
+  2026-12-15). A step between fractions is exact arithmetic. Since 2026-12-15 any other step (cos 1,
+  e^0.5, a surd) is followed too: the point stays the exact expression it is, and only the one
+  rounding rule turns the last point into figures, so e^x - 3x and cos x - x can be checked. Such a
+  value is compared only to `decimal_places` or `significant_figures` (a tolerance or no rounding
+  is an error). Away from fractions the function must be smooth (not |x|) with a domain made of
+  stretches (not tan x). A zero gradient, a gradient or a domain edge that cannot be told from the
+  point, a step outside the domain (the last one included), a fraction of more than 2,000 digits
+  or a point of more than 300 operations (about three steps of a short function; sized so a check fits live marking's 5 seconds) is an error. Both hand an
   exact value to the one rounding rule, which is exact, so a value is rounded however large it is
   and however close to a rounding boundary (since 2026-12-15; before the rounding was exact these
   two cases were refused); an approximation is never rounded or compared. Bounds: a function of
@@ -1554,7 +1570,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and an answer of more than 28 figures could not be compared. Now a fraction is rounded in whole
   number arithmetic; any other value (a surd, a logarithm, pi) is worked out to figures SymPy
   confirms are right, and to more of them (up to 2,000) until what is unknown is smaller than its
-  distance from a boundary; a value exactly on a boundary without looking it is simplified first;
+  distance from a boundary; a value exactly on a boundary without looking it is simplified first, when it is small (at most 60 operations; simplifying a large one can take minutes, so it is refused);
   one that still cannot be decided, or cannot be worked out (a hidden zero), is an error.
   Significant figures find the first figure exactly. The answer is read to every digit it has, with
   no fixed precision (an answer that is not a terminating decimal, 1/3, is never a rounded value); a
