@@ -468,6 +468,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   unit and no units check, and the question ends "Give your answer as a decimal." Energies are
   whole joules; the input is a multiple of 10 J. The leaf declares its learning points, so the
   items use `gcse-physics-1-2-4-lp-core`.
+- GCSE Physics power from current and resistance (S8, 2026-12-15): power = current² ×
+  resistance, the second form of the DfE electrical power line, on leaf `gcse-physics-6-4-1`
+  (both tiers), relying on `gcse-physics-result-electrical-power`. The squared-term template
+  (`gcse_physics_squares.py`) takes `half=False` for y = b² × a (`WHOLE_SQUARES`,
+  `WHOLE_TEMPLATES`, built last in the physics course). 3 templates, 15 draft items, one
+  look-alike family `power-current-squared-three-ways`: find the power (difficulty 2), the
+  resistance (3) or the current by an exact square root (4, three marks). Current 2 to 10 A,
+  resistance 2 to 40 Ω, whole numbers only, power at most 4000 W, nothing rounded. The 30
+  items with a half were not changed. Lead ruling (2026-12-15): no answer may equal a number
+  given in its question (the current and the resistance are never the same number), and the
+  answers within a template are all different (`Template.distinct_answers` in
+  `services/maths/app/templates/core.py`: the generator skips a seed whose answer repeats an
+  earlier item's; off by default, so no other template changes).
 - GCSE Physics uniform-acceleration questions (S8, 2026-12-15): final velocity² − initial
   velocity² = 2 × acceleration × distance, from
   `services/maths/app/templates/gcse_physics_motion.py` on leaf `gcse-physics-3-4-4` (both
@@ -500,7 +513,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 91 templates, 455 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
+  lists: 94 templates, 470 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of

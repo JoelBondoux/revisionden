@@ -43,7 +43,8 @@ COURSES = {
     "gcse-physics": Course("gcse-physics",
                            tuple(gcse_physics.TEMPLATES) + tuple(gcse_physics_products.TEMPLATES)
                            + tuple(gcse_physics_squares.TEMPLATES)
-                           + tuple(gcse_physics_motion.TEMPLATES),
+                           + tuple(gcse_physics_motion.TEMPLATES)
+                           + tuple(gcse_physics_squares.WHOLE_TEMPLATES),
                            Path("content/items/gcse-physics/templated"), 5,
                            "GCSE Physics"),
     "gcse-chemistry": Course("gcse-chemistry", tuple(gcse_chemistry.TEMPLATES),
