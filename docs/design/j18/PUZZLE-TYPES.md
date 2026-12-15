@@ -1,0 +1,100 @@
+# Reusable puzzle types (J18)
+
+Six puzzle types a builder can reuse across many topics. Each is one interaction with
+the numbers supplied by a verified item, so one build serves many lessons. Topic ids and titles
+come from `content/topic-trees/gcse-maths-edexcel-1ma1-higher.json`. "Fits" means the puzzle can
+show the topic's idea; each lesson still needs its own verified items before it ships.
+
+Every type follows the same rules:
+
+- **Keyboard and screen reader.** Every drag has a button or slider that does the same thing. A
+  live status line says what changed in words (for example "Level: 4 bags and 3 cubes balance 27
+  cubes").
+- **Tap targets** are at least 44 px.
+- **Reduced motion.** Tilts and slides jump straight to the end state.
+- **No colour-only states.** A tipped scale is said in words and drawn at an angle.
+- **Nothing tracked per move.** Puzzle moves are not stored for each pupil. Only the normal
+  questions afterwards count towards mastery, as they do today.
+- **One screen.** The puzzle, its moves and the primary button are all visible at 390 × 844.
+
+## 1. Balance scale
+
+Bags (the unknown) and cubes (ones) on a two-pan scale. Moves act on both sides. A move made on
+one side only tips the scale (the wrong-move state). For negatives, fractions or unknowns on both
+sides, the lesson moves from the scale to move cards, as in puzzle 3 of `lesson.html`.
+
+**Fits:**
+
+- a17 Linear equations
+- a21 Forming and solving equations from situations
+- n3 Inverse operations and order of operations
+- a5 Using and rearranging formulae (move cards only)
+
+## 2. Number line slider
+
+A marker dragged or slid along a number line with labelled ticks, plus optional shaded regions or
+endpoints (open or closed).
+
+**Fits:**
+
+- n1 Ordering numbers and inequality symbols
+- a22 Linear and quadratic inequalities (the linear ones)
+- n15 Rounding and error intervals
+- n16 Upper and lower bounds
+- p3 Relative frequency and the probability scale
+
+## 3. Area model
+
+A rectangle split into tiles whose sides are the factors. The W8 pilot already builds this
+(`area_model` item type, A4), and it is the one to reuse first.
+
+**Fits:**
+
+- a4 Simplifying, expanding and factorising (the pilot)
+- a18 Quadratic equations (factorising step)
+- n2 Four operations with integers, decimals and fractions (multiplying)
+
+## 4. Bar model (fraction and ratio bars)
+
+Equal-sized parts of a bar, which the pupil splits, shades or shares.
+
+**Fits:**
+
+- n2 Four operations with integers, decimals and fractions (fractions)
+- r4 Ratio notation and simplest form
+- r5 Dividing in a ratio
+- n11 Fractions in ratio problems
+- n12 Fractions and percentages as operators
+- r9 Percentages and percentage change
+
+## 5. Line plotter
+
+Points dragged on a coordinate grid, or a line whose gradient and intercept are set with two
+sliders. The equation updates as the pupil moves.
+
+**Fits:**
+
+- a8 Coordinates in four quadrants
+- a9 Straight-line graphs and y = mx + c
+- a10 Gradients and intercepts of linear functions
+- a12 Recognising and sketching standard graphs
+
+## 6. Angle turner
+
+A ray turned about a point, with the angle read out in words and drawn as an arc.
+
+**Fits:**
+
+- g1 Geometric terms and notation
+- g3 Angle facts and angles in polygons
+- g15 Measuring, scale drawings and bearings
+
+## What a builder needs from content
+
+The lesson can only use numbers that a verified item states:
+
+- the item's prompt, steps and answer, for the moves and the target state;
+- its hint, for the hint state.
+
+New wording, such as a puzzle step's title, is interface text. It must not state a mathematical
+fact that the item does not.
