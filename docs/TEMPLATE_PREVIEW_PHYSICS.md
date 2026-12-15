@@ -3958,7 +3958,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 8 m/s² is an acceleration of −8 m/s². So initial velocity² = 2 × deceleration × distance, and distance = initial velocity² ÷ (2 × deceleration) = 12² ÷ (2 × 8) = 9 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for 12² ÷ (2 × 8); A1 for 9
-- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 2. A car travelling along a straight road at 20 m/s brakes with a uniform deceleration of 2 m/s² until it comes to rest. Calculate the distance the car travels while braking. Give your answer in metres (m).
 
@@ -3966,7 +3966,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 2 m/s² is an acceleration of −2 m/s². So initial velocity² = 2 × deceleration × distance, and distance = initial velocity² ÷ (2 × deceleration) = 20² ÷ (2 × 2) = 100 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for 20² ÷ (2 × 2); A1 for 100
-- Seed 2, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 2, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 3. A car travelling along a straight road at 18 m/s brakes with a uniform deceleration of 6 m/s² until it comes to rest. Calculate the distance the car travels while braking. Give your answer in metres (m).
 
@@ -3974,7 +3974,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 6 m/s² is an acceleration of −6 m/s². So initial velocity² = 2 × deceleration × distance, and distance = initial velocity² ÷ (2 × deceleration) = 18² ÷ (2 × 6) = 27 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for 18² ÷ (2 × 6); A1 for 27
-- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 4. A car travelling along a straight road at 24 m/s brakes with a uniform deceleration of 3 m/s² until it comes to rest. Calculate the distance the car travels while braking. Give your answer in metres (m).
 
@@ -3982,7 +3982,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 3 m/s² is an acceleration of −3 m/s². So initial velocity² = 2 × deceleration × distance, and distance = initial velocity² ÷ (2 × deceleration) = 24² ÷ (2 × 3) = 96 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for 24² ÷ (2 × 3); A1 for 96
-- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 5. A car travelling along a straight road at 8 m/s brakes with a uniform deceleration of 2 m/s² until it comes to rest. Calculate the distance the car travels while braking. Give your answer in metres (m).
 
@@ -3990,7 +3990,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 2 m/s² is an acceleration of −2 m/s². So initial velocity² = 2 × deceleration × distance, and distance = initial velocity² ÷ (2 × deceleration) = 8² ÷ (2 × 2) = 16 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for 8² ÷ (2 × 2); A1 for 16
-- Seed 5, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 5, difficulty 3, `gcse-physics-3-4-4-t-braking-to-rest-find-distance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ## gcse-physics-3-4-4-braking-to-rest-find-initial-velocity (gcse-physics-3-4-4, 5 questions)
 
@@ -4000,7 +4000,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 6 m/s² is an acceleration of −6 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 6 × 75 = 900, so initial velocity = √900 = 30 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to find initial velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 6 × 75; M1 for √900; A1 for 30
-- Seed 1, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 1, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 2. A car travelling along a straight road brakes with a uniform deceleration of 1 m/s² and comes to rest after travelling 32 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
 
@@ -4008,7 +4008,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 1 m/s² is an acceleration of −1 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 1 × 32 = 64, so initial velocity = √64 = 8 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to find initial velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 1 × 32; M1 for √64; A1 for 8
-- Seed 2, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 2, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 3. A car travelling along a straight road brakes with a uniform deceleration of 2 m/s² and comes to rest after travelling 9 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
 
@@ -4016,7 +4016,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 2 m/s² is an acceleration of −2 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 2 × 9 = 36, so initial velocity = √36 = 6 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to find initial velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 2 × 9; M1 for √36; A1 for 6
-- Seed 3, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 3, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 4. A car travelling along a straight road brakes with a uniform deceleration of 1 m/s² and comes to rest after travelling 50 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
 
@@ -4024,7 +4024,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 1 m/s² is an acceleration of −1 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 1 × 50 = 100, so initial velocity = √100 = 10 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to find initial velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 1 × 50; M1 for √100; A1 for 10
-- Seed 4, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 4, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 5. A car travelling along a straight road brakes with a uniform deceleration of 2 m/s² and comes to rest after travelling 81 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
 
@@ -4032,4 +4032,4 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 2 m/s² is an acceleration of −2 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 2 × 81 = 324, so initial velocity = √324 = 18 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to find initial velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 2 × 81; M1 for √324; A1 for 18
-- Seed 5, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 5, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
