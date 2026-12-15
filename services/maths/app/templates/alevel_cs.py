@@ -353,6 +353,69 @@ def _check_add(p, item):
     return _answer_errors(item, format(int(m.group(1), 2) + int(m.group(2), 2), "08b"))
 
 
+# ---- more forms on 1.4.1 (d) (lead 2026-12-15): each asks a different thing ----
+
+def _write_missing_addend(p):
+    a, b = p["a"], p["b"]
+    x, y = bases.to_binary(a, 8), bases.to_binary(b, 8)
+    total = bases.add_unsigned(x, y).result
+    return _short(
+        f"{x} plus which 8-bit unsigned binary number makes {total}? Give the answer as 8 bits.",
+        [y, _nibbles(y)],
+        "Change both numbers to denary, subtract, then change the difference back to binary.",
+        f"{total} is {a + b} and {x} is {a} in denary; {a + b} - {a} = {b}, which is {y} in "
+        "8-bit binary.")
+
+
+def _check_missing_addend(p, item):
+    x, total = _match(r"([01]{8}) plus which 8-bit unsigned binary number makes ([01]{8})\? Give "
+                      r"the answer as 8 bits\.", item["prompt"]).groups()
+    vx, vt = _place_value(x), _place_value(total)
+    if vt <= vx:
+        return ["the total is not larger than the first number"]
+    expected = _by_division(vt - vx, 2, 8)
+    errors = _answer_errors(item, expected)
+    said = _explained(item, r"^([01]{8}) is (\d+) and ([01]{8}) is (\d+) in denary; (\d+) - (\d+) "
+                            r"= (\d+), which is ([01]{8}) in 8-bit binary\.$")
+    if not said or said.groups() != (total, str(vt), x, str(vx), str(vt), str(vx), str(vt - vx),
+                                     expected):
+        errors.append("the explanation's denary values, difference or binary form is wrong")
+    return errors
+
+
+def _write_carries(p):
+    x, y = bases.to_binary(p["a"], 8), bases.to_binary(p["b"], 8)
+    added = bases.add_unsigned(x, y)
+    count = added.carries.count("1") + int(added.carry_out)
+    return _short(
+        f"When the 8-bit unsigned binary numbers {x} and {y} are added, how many columns carry a "
+        "1 into the next column?",
+        [str(count)],
+        "Add column by column from the right and keep track of each carry.",
+        f"The sum is {added.result}. The carries into the columns, written in place, are "
+        f"{added.carries}: {_plural(count, 'column')} {'carries' if count == 1 else 'carry'} a 1.")
+
+
+def _check_carries(p, item):
+    x, y = _match(r"When the 8-bit unsigned binary numbers ([01]{8}) and ([01]{8}) are added, how "
+                  r"many columns carry a 1 into the next column\?", item["prompt"]).groups()
+    carry, into, digits = 0, "", ""
+    for a, b in zip(reversed(x), reversed(y)):
+        into = str(carry) + into
+        column = int(a) + int(b) + carry
+        digits = str(column % 2) + digits
+        carry = column // 2
+    if carry:
+        return ["the sum does not fit in 8 bits"]
+    count = into.count("1")
+    errors = _answer_errors(item, str(count))
+    said = _explained(item, r"^The sum is ([01]{8})\. The carries into the columns, written in "
+                            r"place, are ([01]{8}): (\d+) columns? carr")
+    if not said or said.groups() != (digits, into, str(count)):
+        errors.append("the explanation's carries, sum or count is wrong")
+    return errors
+
+
 def _write_sub(p):
     a, b = p["a"], p["b"]
     x, y = bases.to_twos_complement(a, 8), bases.to_twos_complement(b, 8)
@@ -1425,6 +1488,18 @@ TEMPLATES = [
        [IntParam("a", 17, 200), IntParam("b", 17, 200)],
        [Rule("the sum fits in 8 bits", lambda p: p["a"] + p["b"] <= 255)],
        difficulty=2, seconds=120),
+    _t("binary-missing-addend", "d", _write_missing_addend, _check_missing_addend,
+       [IntParam("a", 17, 200), IntParam("b", 17, 200)],
+       [Rule("the total fits in 8 bits", lambda p: p["a"] + p["b"] <= 255),
+        Rule("some column carries", lambda p: p["a"] & p["b"] != 0)],
+       difficulty=3, seconds=120),
+    _t("binary-carries", "d", _write_carries, _check_carries,
+       [IntParam("a", 17, 200), IntParam("b", 17, 200)],
+       [Rule("the sum fits in 8 bits", lambda p: p["a"] + p["b"] <= 255),
+        Rule("at least two columns carry",
+             lambda p: bases.add_unsigned(bases.to_binary(p["a"], 8),
+                                          bases.to_binary(p["b"], 8)).carries.count("1") >= 2)],
+       difficulty=2, seconds=90),
     _t("twos-complement-subtraction", "d", _write_sub, _check_sub,
        [IntParam("a", -60, 60, exclude=(0,)), IntParam("b", -60, 60, exclude=(0,))],
        [Rule("the numbers are different", lambda p: p["a"] != p["b"])],
@@ -1586,6 +1661,10 @@ OWN_LOOK_ALIKE = {
     "cs-floating-point": ("floating-point-to-denary", "denary-to-floating-point",
                           "normalise-floating-point", "floating-point-addition",
                           "floating-point-subtraction"),
+
+    # 1.4.1 (d)
+    "cs-bin-missing-addend": ("binary-missing-addend",),
+    "cs-bin-carries": ("binary-carries",),
 
     # 1.4.1 (e)
     "cs-hex-missing-addend": ("hexadecimal-missing-addend",),
