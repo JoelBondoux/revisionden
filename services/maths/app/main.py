@@ -80,15 +80,22 @@ class ExpectedAnswer(BaseModel):
     expression: str | None = None
     form: (
         Literal["factorised", "expanded", "fraction", "simplest_fraction", "improper_fraction",
-                "standard_form", "index_form", "cartesian", "modulus_argument", "exponential"]
+                "standard_form", "index_form", "cartesian", "modulus_argument", "exponential",
+                "partial_fractions"]
         | None
     ) = None
     subject: str | None = Field(default=None, min_length=1, max_length=20)
+    # With form "partial_fractions" only: the letter the fraction is in (default x).
+    variable: str | None = Field(default=None, pattern=r"^[A-Za-z]$")
     # Opt in to a mode of the engine (S7). complex: i is the imaginary unit and the three complex
     # forms apply. matrix: square brackets are matrices written by rows; the answer is an expression.
     # roots: roots(p, x, expression) and transformed(p, x, m x + c, w); the answer is an expression
     # or an equation, with no form.
     mode: Literal["complex", "matrix", "roots"] | None = None
+    # Matrix mode only: the matrices the question names (single letters), read in ``expression``.
+    # The learner's lines are read without them. What a name may be is the engine's rule
+    # (app/matrices.py ``named``); here it is only a small table of text.
+    where: dict[str, str] | None = Field(default=None, max_length=10)
     # How the item reads what is typed (A-Level items): e as Euler's number, letters as real.
     euler: bool = False
     real: bool = False
@@ -116,6 +123,12 @@ class ExpectedAnswer(BaseModel):
             raise ValueError("In complex mode the form is cartesian, modulus_argument or exponential")
         if self.mode != "complex" and complex_form:
             raise ValueError("A complex form needs mode: complex")
+        if self.form == "partial_fractions" and (self.mode is not None or self.expression is None):
+            raise ValueError("Partial fractions is the form of an expression, with no mode")
+        if self.variable is not None and self.form != "partial_fractions":
+            raise ValueError("variable is only read with form: partial_fractions")
+        if self.where is not None and self.mode != "matrix":
+            raise ValueError("Named matrices (where) need mode: matrix")
         if self.mode == "matrix" and (self.form is not None or self.expression is None):
             raise ValueError("A matrix answer is an expression, with no form")
         if self.mode == "roots" and (self.form is not None or self.expression is None):
