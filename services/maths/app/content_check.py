@@ -47,7 +47,7 @@ Run it with ``python -m app.content_check`` from ``services/maths``.
 import json
 import re
 import sys
-from decimal import Context, Decimal
+from decimal import Decimal
 from typing import Callable, TextIO
 
 from sympy import Float, N, PrecisionExhausted, Rational, simplify, sstr
@@ -73,7 +73,6 @@ def _solve(check: dict) -> str | None:
     return f"solutions {check['solutions']} do not solve {check['equation']}"
 
 
-EXACT = Context(prec=2000)      # an answer is read to every figure it writes, not to 28
 START_GUARD = 30                # figures worked out past the rounded digit, to begin with
 MAX_FIGURES = 2000              # ... and the most ever worked out to decide one rounding
 
@@ -159,10 +158,20 @@ def _near_a_power_of_ten(approx: Rational, figures: int) -> bool:
 
 
 def _exact_decimal(value) -> Decimal:
-    """A rational value as a Decimal: exact for any terminating decimal, as rounded answers are,
-    however many figures it writes (the default context keeps 28)."""
+    """A rational answer as a Decimal, to every digit it has: built from whole numbers, with no
+    precision to run out of. An answer that is not a terminating decimal (1/3) has no last digit,
+    so it is not what any rounding gives: it comes back as NaN, which equals nothing."""
     num, den = (int(v) for v in Rational(value).as_numer_denom())
-    return EXACT.divide(Decimal(num), Decimal(den))
+    twos = fives = 0
+    while den % 2 == 0:
+        den, twos = den // 2, twos + 1
+    while den % 5 == 0:
+        den, fives = den // 5, fives + 1
+    if den != 1:
+        return Decimal("NaN")
+    places = max(twos, fives)
+    whole = abs(num) * 2 ** (places - twos) * 5 ** (places - fives)
+    return Decimal((1 if num < 0 else 0, tuple(int(d) for d in str(whole)), -places))
 
 
 def _value(check: dict) -> str | None:

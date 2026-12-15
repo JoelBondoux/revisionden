@@ -143,3 +143,47 @@ def test_what_passed_before_still_passes():
     assert ok("value", "1.414", expression="sqrt(2)", decimal_places=3)
     assert not ok("value", "1.41", expression="sqrt(2)", decimal_places=3)
     assert ok("value", "0.005", expression="0.0045", significant_figures=1)
+
+
+# --- Codex on #965: an answer is read to every digit, however many ---------------------------------
+
+B = "1" + "0" * 41                       # the reader takes numbers of up to this length
+
+
+def test_an_answer_longer_than_any_fixed_precision_is_still_read_exactly():
+    # B^50 has 2,051 digits. Reading the answer to 2,000 figures dropped the 1 added at the end,
+    # so the wrong answer B^50 + 1 was approved.
+    assert ok("value", f"{B}^50", expression=f"{B}^50", decimal_places=0)
+    assert not ok("value", f"{B}^50 + 1", expression=f"{B}^50", decimal_places=0)
+    assert not ok("value", f"{B}^50", expression=f"{B}^50 + 1", decimal_places=0)
+    huge = Rational(10) ** 3000 + Rational(1, 8)
+    assert _exact_decimal(huge) == Decimal("1" + "0" * 3000 + ".125")
+    assert _exact_decimal(huge) != _exact_decimal(huge + Rational(1, 1000))
+    # (Arithmetic on a Decimal rounds to the context, so the negative is written out.)
+    assert _exact_decimal(-huge) == Decimal("-1" + "0" * 3000 + ".125")
+    assert _exact_decimal(Rational(0)) == Decimal(0)
+
+
+def test_an_answer_that_is_not_a_terminating_decimal_is_never_a_rounded_value():
+    # 1/3 has no last digit, so it is not what any rounding gives. It is wrong, not an error,
+    # and no approximation of it is compared.
+    assert _exact_decimal(Rational(1, 3)).is_nan()
+    assert not ok("value", "1/3", expression="1/3", decimal_places=2)
+    assert ok("value", "0.33", expression="1/3", decimal_places=2)
+    assert not ok("value", "1/3", expression="1/3", decimal_places=40)
+    result = run_check({"id": "t", "kind": "trig_solve", "equation": "sin(x) = 1/2",
+                        "interval": ["0", "360"], "unit": "degrees", "decimal_places": 1,
+                        "solutions": ["30.0", "450/3 + 1/3 - 1/3"]})
+    assert result["ok"]                                   # 150 exactly, however it is written
+    result = run_check({"id": "t", "kind": "trig_solve", "equation": "sin(x) = 1/2",
+                        "interval": ["0", "360"], "unit": "degrees", "decimal_places": 1,
+                        "solutions": ["30.0", "451/3"]})
+    assert not result["ok"] and not result["error"].startswith("could not check")
+
+
+def test_a_number_too_long_to_write_out_is_an_error_never_an_approval():
+    # Python will not turn a whole number of more than 4,300 digits into text. Such a value or
+    # answer cannot be rounded or read digit by digit here, so the check is refused, both ways.
+    longer = f"{B}^50 * {B}^50 * {B}^50"                   # 6,151 digits
+    assert refused("value", f"{longer} + 1", expression=longer, decimal_places=0)
+    assert refused("value", longer, expression=longer, decimal_places=0)

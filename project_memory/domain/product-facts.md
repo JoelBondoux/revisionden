@@ -1521,18 +1521,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   is made in floating point. Before that, those content checks read decimals as floating point
   and could refuse a correct decimal key; live marking was not affected (it already read
   exactly). Rounding is unchanged: the exact value, half up.
-- Rounding is exact (S6, 2026-12-15, `content_check._rounded` in `services/maths`, the one
-  rounding rule for `value`, every A-Level method, `complex_value`, `matrix_value`, `roots_value`
-  and `trig_solve`). Before, the value was read to 50 significant figures and then rounded, so a
-  value off a rounding boundary by less than that (1/2 - 10^-80 to 0 places) was rounded the wrong
-  way, and an answer of more than 28 figures could not be compared. Now a fraction is rounded in
-  whole number arithmetic; any other value (a surd, a logarithm, pi) is worked out to figures
-  SymPy confirms are right, and to more of them (up to 2,000) until what is unknown is smaller
-  than its distance from a boundary; a value exactly on a boundary without looking it is
-  simplified first; one that still cannot be decided, or cannot be worked out (a hidden zero), is
-  an error. Significant figures find the first figure exactly. Half still rounds away from zero.
-  A `tolerance` is not rounding and is unchanged. Live marking of a number compares what is typed
-  with the stored answer and does not round, so it is not affected.
+- Rounding is exact (S6, 2026-12-15, `content_check._rounded` in `services/maths`, the one rounding
+  rule for `value`, every A-Level method, `complex_value`, `matrix_value`, `roots_value` and
+  `trig_solve`). Before, the value was read to 50 significant figures and then rounded, so a value
+  off a rounding boundary by less than that (1/2 - 10^-80 to 0 places) was rounded the wrong way,
+  and an answer of more than 28 figures could not be compared. Now a fraction is rounded in whole
+  number arithmetic; any other value (a surd, a logarithm, pi) is worked out to figures SymPy
+  confirms are right, and to more of them (up to 2,000) until what is unknown is smaller than its
+  distance from a boundary; a value exactly on a boundary without looking it is simplified first;
+  one that still cannot be decided, or cannot be worked out (a hidden zero), is an error.
+  Significant figures find the first figure exactly. The answer is read to every digit it has, with
+  no fixed precision (an answer that is not a terminating decimal, 1/3, is never a rounded value); a
+  number of more than 4,300 digits cannot be written out and is an error. Half still rounds away
+  from zero. A `tolerance` is not rounding and is unchanged. Live marking of a number compares what
+  is typed with the stored answer and does not round, so it is not affected.
 - Answer format (S3-A rulings, rules in `packages/core/src/answer-format.ts`): an answer may declare
   `answer.subject` (`t`, `f^-1(x)`), so "t = RHS" counts as RHS in marking, the engine and the
   blind check. A number answer whose question names a letter that is not the answer may instead
