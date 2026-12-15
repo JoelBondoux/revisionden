@@ -276,6 +276,10 @@
   "i3-lp-other-contexts": ["alevel-further-maths-result-general-and-particular-solutions"],
   "i4-lp-auxiliary-equation": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
   "i4-lp-general-solution": ["alevel-further-maths-result-auxiliary-equation-solution-forms"],
+  "i4-lp-particular-solution-from-two-conditions": [
+    "alevel-further-maths-result-auxiliary-equation-solution-forms",
+    "alevel-further-maths-result-general-and-particular-solutions"
+  ],
   "i5-lp-find-a-particular-integral": [
     "alevel-further-maths-result-complementary-function-and-particular-integral"
   ],
@@ -295,10 +299,19 @@
     "alevel-further-maths-result-auxiliary-equation-solution-forms"
   ],
   "i8-lp-critical-damping": ["alevel-further-maths-result-damped-oscillations"],
+  "i8-lp-solve-a-damped-equation": [
+    "alevel-further-maths-result-damped-oscillations",
+    "alevel-further-maths-result-auxiliary-equation-solution-forms",
+    "alevel-further-maths-result-general-and-particular-solutions"
+  ],
   "i9-lp-eliminate-to-a-second-order-equation": [
     "alevel-further-maths-result-coupled-first-order-equations"
   ],
   "i9-lp-interpret-a-model": ["alevel-further-maths-result-coupled-first-order-equations"],
+  "i9-lp-solve-a-coupled-pair": [
+    "alevel-further-maths-result-coupled-first-order-equations",
+    "alevel-further-maths-result-auxiliary-equation-solution-forms"
+  ],
   "h1-lp-exponential-definitions": ["alevel-further-maths-result-hyperbolic-definitions"],
   "h1-lp-cosh-squared-minus-sinh-squared": [
     "alevel-further-maths-result-cosh-squared-minus-sinh-squared",

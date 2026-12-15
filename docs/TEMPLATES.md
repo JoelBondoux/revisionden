@@ -507,6 +507,19 @@ Each asks a different thing, has its own family and declares the same fact as it
 - Not built: a second arithmetic shift form (an arithmetic shift right loses bits it cannot put
   back) and "what does a left shift multiply by" (a rule recall, not a working).
 
+Further shift and mask forms on 1.4.1 (i) (lead 2026-12-15, second set: new families only; the
+14 owner-approved items stay as they are):
+
+- `mask-design` (`cs-mask-design`, `MASK_RULES`): "Write the 8-bit mask that, used with AND,
+  clears the 1s and 2s bits of any 8-bit number and leaves the other bits unchanged." AND clears,
+  OR sets and XOR flips one to three neighbouring bits. The engine applies the mask to all 256
+  bytes; the recheck tries the given mask on every byte with Python's own operators and checks the
+  rule, places and mask the explanation gives.
+- `shift-which-way` (`cs-shift-which-way`, `SHIFT_FILL`): "A logical shift of 1, 2 or 3 places
+  turns the 8-bit number 00100101 into 00010010. Which way was it shifted, and by how many
+  places?" Drawn only when exactly one of the six shifts fits. The recheck tries all six itself
+  and checks the six results the explanation lists.
+
 More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics furthest below
 10 families first). Each has its own family and records what its recheck established
 (`FORM_ESTABLISHED`, version 1):
@@ -771,8 +784,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 82 templates
-     and 410 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 85 templates
+     and 425 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -799,12 +812,16 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   relation is declared every possible question is worked out once, and a relation whose
   result could need more than two decimal places is refused. The engine expression uses
   `(1/2)` and `sqrt(...)`, never a decimal; the second check works in whole numbers and
-  finds the root by searching the allowed values for the one whose square fits. 1 relation,
-  3 templates, 15 items:
+  finds the root by searching the allowed values for the one whose square fits. A decimal
+  relation is one step harder, capped at difficulty 4 (5 is kept for questions with several
+  separate steps), and a relation that could have one half as an answer is
+  refused (every hint shows the 0.5 of the equation, and a hint must not show the answer).
+  2 relations, 6 templates, 30 items:
 
-  | Relation                             | Leaf                 | Tier |
-  | ------------------------------------ | -------------------- | ---- |
-  | kinetic energy = 0.5 × mass × speed² | `gcse-physics-1-1-1` | both |
+  | Relation                                                                                             | Leaf                 | Tier |
+  | ---------------------------------------------------------------------------------------------------- | -------------------- | ---- |
+  | kinetic energy = 0.5 × mass × speed²                                                                 | `gcse-physics-1-1-1` | both |
+  | energy transferred in stretching = 0.5 × spring constant × extension² (extension to 1 decimal place) | `gcse-physics-1-1-1` | both |
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever

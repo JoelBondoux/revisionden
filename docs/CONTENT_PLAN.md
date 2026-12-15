@@ -252,7 +252,7 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 410 draft physics calculation items (82
+`content/items/gcse-physics/templated/` holds the first 425 draft physics calculation items (85
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
@@ -322,6 +322,11 @@ Shift and mask forms (lead 2026-12-15, toward 10 families on 1.4.1 (i)): 14 draf
 operation (AND, OR or XOR) a mask used (multiple choice) and what a register held before a
 logical shift, taking 1.4.1 (i) from two families to four. Both declare facts and need
 individual human approval.
+
+Further shift and mask forms (lead 2026-12-15, 1.4.1 (i) from four families to six): 14 draft
+items, designing a mask that clears, sets or flips named bits, and which way and how far a
+logical shift moved a number. New families only: the 14 owner-approved items are unchanged, and
+the new ones go to the owner as drafts. Both declare facts and need individual human approval.
 
 Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to 5): 28 draft
 items, which mantissa is normalised, the largest number a format holds, which of two numbers is
