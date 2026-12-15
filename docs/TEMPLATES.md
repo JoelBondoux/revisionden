@@ -343,6 +343,27 @@ to E), `rle-saving` (how many bytes encoding saves), and `dict-encode` and `dict
   approval. Citations: the leaf's OCR location only, as the topic tree has for 1.3.1: no DfE subject
   content line or annex topic covers compression. No model checks yet (no live model calls).
 
+More compression forms on 1.3.1 (b) (lead 2026-12-15: topics furthest below 10 families first).
+Each asks a different thing, has its own family and opens differently from the strand 6a forms;
+each states its convention and declares how its coding method works in `facts`, so it needs
+individual approval:
+
+- `rle-wrong-pair` (`cs-rle-wrong-pair`): "A student encoded CCCEEEEEBAAAAAABBBBBB as 3C5E1B6A5B
+  using run length encoding ... Which pair is it?" One run's count is one too high or too low and
+  that pair appears once. The recheck finds the runs itself, compares the two encodings pair by
+  pair and checks exactly one pair differs, then checks the right encoding the explanation gives.
+- `rle-which-shorter` (`cs-rle-which-shorter`, multiple choice): "Three texts are to be stored
+  using run length encoding. ... Which text takes fewer bytes once encoded: EABBB, ABBBC or
+  CCCDDDEEEE?" Each text has three runs; one is 8 or more characters and the others 5 or fewer, so
+  none ties. The recheck counts each text's runs and sizes and checks exactly one saves bytes.
+- `dict-build` (`cs-dict-build`): "A dictionary is built from the text "box red bag big red big"
+  by numbering each different word in the order it first appears, counting from 1. Encode the
+  text ..." The engine's new `dict_build` gives the dictionary; the recheck builds its own lookup
+  word by word and checks the dictionary and numbers the explanation gives.
+- `dict-saving` (`cs-dict-saving`): "Dictionary coding is used to store the text "..." ... How many
+  bytes are saved?" Letters take one byte each and spaces are not stored; each number takes one
+  byte; the dictionary is not counted. The recheck counts letters and words itself.
+
 ## Look-alike families (S5, 2026-12-10)
 
 A template may name a look-alike family (`Template.look_alike`); `make_item` copies it into each

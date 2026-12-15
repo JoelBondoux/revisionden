@@ -1020,6 +1020,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   so XXX becomes 3X; one byte a character or count; dictionary numbers from 1). They cite OCR by
   location only: no DfE subject content line or annex topic covers compression. All 35 list
   `facts` and need individual human approval.
+- A-Level CS compression forms (S5, 2026-12-15): 1.3.1 (b) has six families, adding
+  `rle-wrong-pair` (the one wrong pair in a student's run length encoding), `rle-which-shorter`
+  (multiple choice: which of three texts takes fewer bytes once encoded), `dict-build` (number a
+  text's words in first-seen order, then encode) and `dict-saving` (bytes saved when letters take a
+  byte each, spaces none, and each number a byte), each its own family (`cs-rle-wrong-pair`,
+  `cs-rle-which-shorter`, `cs-dict-build`, `cs-dict-saving`), 28 draft items that list `facts`
+  and need individual human approval.
 - A-Level Computer Science items, strand 6b (S5, 2026-12-10): 35 draft template items on linked
   lists and hash tables (1.4.2 (c)), from `app/templates/alevel_cs_structures.py` with the CS
   engine's `app/cs/structures.py`: traverse a linked list, the pointer after an insert in order or
@@ -1202,7 +1209,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; since
   F47 (2026-12-15) the app sends them, and `verify.mode`, from core `liveExpectedAnswer` (shared
-  with content checking's `liveAnswerChecks`). Complete, or not claimed (lead ruling, 2026-12-08): the engine says
+  with content checking's `liveAnswerChecks`). F48: a `partial_fractions` item is sent
+  `form: "partial_fractions"` with the question's fraction (and `variable` when not x), so the
+  unsplit fraction is not accepted live (engine side S6 #910). Complete, or not claimed (lead ruling, 2026-12-08): the engine says
   "these are all the roots" (`trig_solve`, `derivative_roots`) only where that is proved
   (polynomials, a polynomial in one wave, and what identities reduce to those); otherwise it
   returns the outcome `completeness_not_proved`, never a pass. Such items are not supported yet:
@@ -1495,7 +1504,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s;
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
@@ -1745,7 +1754,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
   `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
   carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
-  family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts.
+  family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts. The owner
+  approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest
+  of the verification pipeline runs.
 - A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
   `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
   first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
@@ -2071,6 +2082,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   normal A4 questions; item type `area_model`; draft until verified, so dev and staging only for now. The
   picture always keeps b strips and c unit squares (a wrong pair shows gaps or spares), and pilot
   steps are never warm-ups or retries (W8b).
+- Interactive-first lessons, design approved by the owner (2026-12-15; mockups only, no app code yet,
+  `docs/design/j18/`, PR #919). A topic opens with 2 or 3 hands-on puzzle steps, then the normal
+  questions; there is no Games tab. First lesson designed: Linear equations (A17), on a balance
+  scale. The scene is drawn from the active look's tokens and drawing style in every look, light and
+  dark. In Rainbow Parade the rainbow is only on the ground stripe and in sparkles, not on every
+  prop (owner's note). Puzzle moves are never stored.
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,
   the pilot's one-tap "Did this help?": item only, no text, one per student and item (unique index, migration 0033), outside the 5 a day); text up to 500 characters with personal
   details refused; device details optional; parents see their family's feedback; never sent to
