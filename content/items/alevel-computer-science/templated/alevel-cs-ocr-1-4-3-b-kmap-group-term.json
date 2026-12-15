@@ -8,8 +8,8 @@
     "expected_seconds": 90,
     "prompt": "Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 1; A = 1: 1 1 1 0. The group is the cells (A = 0, BC = 01) and (A = 1, BC = 01).",
     "look_alike": "cs-kmap-group-term",
-    "answer": { "option": 1 },
-    "options": ["B ∧ ¬C", "¬B ∧ C", "¬B ∧ ¬C", "B ∧ C"],
+    "answer": { "option": 0 },
+    "options": ["¬B ∧ C", "B ∧ ¬C", "¬B ∧ ¬C", "B ∧ C"],
     "marks": 1,
     "hint": "Look at which letters keep the same value in every cell of the group.",
     "explanation": "The group covers 2 of the map's 5 1s. In every cell of the group B = 0 and C = 1, while A changes, so the group gives ¬B ∧ C: each letter that stays the same appears, with NOT when it is 0.",
@@ -52,14 +52,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-group-term", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-group-term v2",
-          "at": "2026-12-15T16:36:36Z",
+          "at": "2026-12-15T16:39:06Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-group-term (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -67,7 +67,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T16:36:36Z",
+          "at": "2026-12-15T16:39:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a check of the named cells against every valid group; the two agreed. The recheck established that the named cells form one valid group of 1s (a rectangle of 2 or 4 cells, wrapping round the edges allowed) that no larger group of 1s contains, the marked option, and no other option, is 1 on exactly those cells, and the number of 1s the explanation gives is right."
         }
       ]
@@ -82,8 +82,8 @@
     "expected_seconds": 90,
     "prompt": "Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 1. The group is the cells (A = 0, BC = 00), (A = 0, BC = 10), (A = 1, BC = 00) and (A = 1, BC = 10).",
     "look_alike": "cs-kmap-group-term",
-    "answer": { "option": 1 },
-    "options": ["C", "¬C", "A", "¬A"],
+    "answer": { "option": 2 },
+    "options": ["C", "A", "¬C", "¬A"],
     "marks": 1,
     "hint": "Look at which letters keep the same value in every cell of the group.",
     "explanation": "The group covers 4 of the map's 5 1s. In every cell of the group C = 0, while A and B change, so the group gives ¬C: each letter that stays the same appears, with NOT when it is 0.",
@@ -126,14 +126,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-group-term", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-group-term v2",
-          "at": "2026-12-15T16:36:36Z",
+          "at": "2026-12-15T16:39:06Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-group-term (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -141,7 +141,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T16:36:36Z",
+          "at": "2026-12-15T16:39:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a check of the named cells against every valid group; the two agreed. The recheck established that the named cells form one valid group of 1s (a rectangle of 2 or 4 cells, wrapping round the edges allowed) that no larger group of 1s contains, the marked option, and no other option, is 1 on exactly those cells, and the number of 1s the explanation gives is right."
         }
       ]
@@ -452,8 +452,8 @@
     "expected_seconds": 90,
     "prompt": "Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 0; A = 1: 0 1 1 1. The group is the cells (A = 1, BC = 11) and (A = 1, BC = 10).",
     "look_alike": "cs-kmap-group-term",
-    "answer": { "option": 1 },
-    "options": ["¬A ∧ ¬B", "A ∧ B", "A ∧ ¬B", "¬A ∧ B"],
+    "answer": { "option": 3 },
+    "options": ["¬A ∧ ¬B", "A ∧ ¬B", "¬A ∧ B", "A ∧ B"],
     "marks": 1,
     "hint": "Look at which letters keep the same value in every cell of the group.",
     "explanation": "The group covers 2 of the map's 4 1s. In every cell of the group A = 1 and B = 1, while C changes, so the group gives A ∧ B: each letter that stays the same appears, with NOT when it is 0.",
@@ -496,14 +496,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-group-term", "version": 2, "seed": 19 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-group-term v2",
-          "at": "2026-12-15T16:36:36Z",
+          "at": "2026-12-15T16:39:06Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-group-term (version 2, seed 19) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -511,7 +511,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T16:36:36Z",
+          "at": "2026-12-15T16:39:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a check of the named cells against every valid group; the two agreed. The recheck established that the named cells form one valid group of 1s (a rectangle of 2 or 4 cells, wrapping round the edges allowed) that no larger group of 1s contains, the marked option, and no other option, is 1 on exactly those cells, and the number of 1s the explanation gives is right."
         }
       ]

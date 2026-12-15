@@ -2454,14 +2454,14 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ### 1. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 1; A = 1: 1 1 1 0. The group is the cells (A = 0, BC = 01) and (A = 1, BC = 01).
 
-- **Answer:** B ∧ ¬C | **¬B ∧ C** | ¬B ∧ ¬C | B ∧ C
+- **Answer:** **¬B ∧ C** | B ∧ ¬C | ¬B ∧ ¬C | B ∧ C
 - **Explanation:** The group covers 2 of the map's 5 1s. In every cell of the group B = 0 and C = 1, while A changes, so the group gives ¬B ∧ C: each letter that stays the same appears, with NOT when it is 0.
 - **Hint:** Look at which letters keep the same value in every cell of the group.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 1. The group is the cells (A = 0, BC = 00), (A = 0, BC = 10), (A = 1, BC = 00) and (A = 1, BC = 10).
 
-- **Answer:** C | **¬C** | A | ¬A
+- **Answer:** C | A | **¬C** | ¬A
 - **Explanation:** The group covers 4 of the map's 5 1s. In every cell of the group C = 0, while A and B change, so the group gives ¬C: each letter that stays the same appears, with NOT when it is 0.
 - **Hint:** Look at which letters keep the same value in every cell of the group.
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-02`. Checks: grounded-writing pass, maths-engine pass.
@@ -2496,7 +2496,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ### 7. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 0; A = 1: 0 1 1 1. The group is the cells (A = 1, BC = 11) and (A = 1, BC = 10).
 
-- **Answer:** ¬A ∧ ¬B | **A ∧ B** | A ∧ ¬B | ¬A ∧ B
+- **Answer:** ¬A ∧ ¬B | A ∧ ¬B | ¬A ∧ B | **A ∧ B**
 - **Explanation:** The group covers 2 of the map's 4 1s. In every cell of the group A = 1 and B = 1, while C changes, so the group gives A ∧ B: each letter that stays the same appears, with NOT when it is 0.
 - **Hint:** Look at which letters keep the same value in every cell of the group.
 - Seed 19, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-19`. Checks: grounded-writing pass, maths-engine pass.

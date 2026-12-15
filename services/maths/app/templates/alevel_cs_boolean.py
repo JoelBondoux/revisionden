@@ -504,7 +504,9 @@ def _group_term_parts(p):
         every = [x, f"¬{x}", y, f"¬{y}"]
     wrong = [o for o in every if o != right]
     k = p["turn"] % 3
-    return mask, spec, right, _place(right, wrong[k:] + wrong[:k], p["pos"])
+    # The right option's place follows the map's place in the list, so across the seven items
+    # no place holds it more than twice (lead, 2026-12-15).
+    return mask, spec, right, _place(right, wrong[k:] + wrong[:k], p["map"] % 4)
 
 
 def _group_term_text(spec, right, size, ones) -> str:
@@ -1221,7 +1223,7 @@ TEMPLATES = [
        [IntParam("map", 0, len(FEWEST_MAPS) - 1)],
        seconds=120, kind="short_answer", facts=(NOTATION, KMAP_GROUPS)),
     _t("kmap-group-term", "b", _write_group_term, _check_group_term,
-       [IntParam("map", 0, len(GROUP_MAPS) - 1), IntParam("turn", 0, 5), _POS],
+       [IntParam("map", 0, len(GROUP_MAPS) - 1), IntParam("turn", 0, 5)],
        seconds=90, facts=(NOTATION, KMAP_GROUPS)),
     _t("de-morgan", "c", _write_de_morgan, _check_equivalent_to,
        [IntParam("pair", 0, 2), IntParam("nots", 0, 3), IntParam("op", 1, 2), _POS],

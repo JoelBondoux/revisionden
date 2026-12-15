@@ -305,3 +305,9 @@ def test_a_map_changed_outside_the_group_is_caught(seed):
                                         f"A = 0: {' '.join(rows[0])}; A = 1: {' '.join(rows[1])}.")
         return {**item, "prompt": prompt}
     assert _recheck(_template("kmap-group-term"), seed, flip_outside)
+
+
+def test_no_answer_slot_holds_more_than_two_of_the_seven():
+    # Lead 2026-12-15: the right option was second in five of seven, so "pick B" would work.
+    places = [i["answer"]["option"] for i in generate(_template("kmap-group-term"), 7, NOW)]
+    assert max(places.count(k) for k in range(4)) <= 2, places
