@@ -365,7 +365,7 @@ test('every numerical methods answer is worked out by the engine from the questi
   const methods = new Set(['trapezium', 'newton_raphson', 'sequence', 'derivative']);
   const strand = items.filter((d) => /^alevel-maths-i\d$/.test(d.topic));
   const checked = strand.filter((d) => d.type === 'numeric');
-  assert.ok(checked.length >= 20, `only ${checked.length} items`);
+  assert.ok(checked.length >= 18, `only ${checked.length} items`);
   for (const d of checked) {
     assert.ok(d.checked_by.includes('maths-engine'), d.id);
     // A value of the function, or an area of rectangles, is an expression of the question's numbers.

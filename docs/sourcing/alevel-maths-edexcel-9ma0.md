@@ -676,26 +676,30 @@ the ones their working leans on in `relies_on`.
 
 ## Items, Pure: numerical methods (I1 to I4)
 
-37 draft items in `content/items/alevel-maths/pure/numerical-methods/` (`i1.json` to `i4.json`): 21
+35 draft items in `content/items/alevel-maths/pure/numerical-methods/` (`i1.json` to `i4.json`): 19
 numeric and 16 multiple choice. 11 learning points, at least 3 items each. Every item has a hint
 and an explanation. Written engine-first: the `trapezium` and `newton_raphson` checks
-(`services/maths/app/numerical.py`) were built before any item.
+(`services/maths/app/numerical.py`, #957) were built before any item.
 
 | Reference | Items | Learning points                                                                                            |
 | --------- | ----- | ---------------------------------------------------------------------------------------------------------- |
 | I1        | 9     | locating a root by change of sign; a root to a given accuracy; when change of sign fails                   |
-| I2        | 14    | using an iterative formula; rearranging and diagrams; the Newton-Raphson method; when Newton-Raphson fails |
+| I2        | 12    | using an iterative formula; rearranging and diagrams; the Newton-Raphson method; when Newton-Raphson fails |
 | I3        | 10    | trapezium rule with a function; trapezium rule from a table; over and under estimates                      |
 | I4        | 4     | numerical methods in context                                                                               |
 
-- **Answers.** All 21 numeric items pass the maths engine. 17 are worked out by the engine from
+- **Answers.** All 19 numeric items pass the maths engine. 15 are worked out by the engine from
   what the question gives: `trapezium` (7: three from a function and its limits, four from a table
-  of values), `newton_raphson` (5), `sequence` with `first` and `next` for an iteration (4) and
+  of values), `sequence` with `first` and `next` for an iteration (4), `newton_raphson` (3) and
   `derivative` at a point (1). The other 4 ask for a value of the function at a number, or the
   area of two rectangles, and the engine evaluates that expression of the question's own numbers.
   A test holds every trapezium, Newton-Raphson and iteration item to an engine method.
-- **Wrong answers are refused.** Each of the 21 answers was changed by one digit and
-  `pnpm content:validate` refused all 21.
+- **Newton-Raphson items are polynomial only, for now.** The engine follows Newton-Raphson in
+  exact fractions only (#957), so the three items use polynomials, where every step is a
+  fraction. Two more were written, for e^x - 3x and cos x - x, and are held back until the engine
+  has a numerical path: they are not in the repository.
+- **Wrong answers are refused.** Each of the 19 answers was changed by one digit and
+  `pnpm content:validate` refused all 19.
 - **One answer was wrong as first written** and was caught before the engine saw it: the build
   step checks every number in an explanation numerically, and it refused a third term of the
   population iteration (I4) that had been mis-keyed. The item now carries the engine's value.
@@ -709,14 +713,14 @@ and an explanation. Written engine-first: the `trapezium` and `newton_raphson` c
 - **Diagrams.** No item needs a diagram: cobweb and staircase diagrams are described in words.
 - **Citations.** One DfE citation per item, `supports: ["question"]`, with the quote its content
   reference has in the topic tree.
-- **Unsupported by any cited source** (listed in `facts`, decision 0009), 30 items, 35 facts: 9
-  carry an engine proof. The other 26 have none: the change of sign rule, the Newton-Raphson
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 28 items, 31 facts: 7
+  carry an engine proof. The other 24 have none: the change of sign rule, the Newton-Raphson
   formula, the trapezium rule formula, and the statements about diagrams and over and under
   estimates.
 
 ### Checks run (2026-12-15)
 
-- Quote check: 37 of 37 exact.
+- Quote check: 35 of 35 exact.
 - `pnpm content:validate`: content valid, engine checks included.
 - **Not run:** blind answer, adversarial review and the fact-check stage. No spend is approved
   (lead ruling 2026-12-15); the items stay draft until those run under a budget the owner approves.
