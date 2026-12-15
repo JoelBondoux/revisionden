@@ -563,6 +563,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Add column by column from the right and keep track of each carry.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-carries-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
+## alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend (alevel-cs-ocr-1-4-1-d, 7 questions)
+
+### 1. 11000111 minus which 8-bit two's complement number gives 11110000? Give the answer as 8 bits.
+
+- **Answer:** 11010111
+- **Explanation:** 11000111 is -57 and 11110000 is -16 in denary; -57 - (-16) = -41, which is 11010111 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. 00001010 minus which 8-bit two's complement number gives 11100001? Give the answer as 8 bits.
+
+- **Answer:** 00101001
+- **Explanation:** 00001010 is 10 and 11100001 is -31 in denary; 10 - (-31) = 41, which is 00101001 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. 00110100 minus which 8-bit two's complement number gives 01000101? Give the answer as 8 bits.
+
+- **Answer:** 11101111
+- **Explanation:** 00110100 is 52 and 01000101 is 69 in denary; 52 - 69 = -17, which is 11101111 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. 11010111 minus which 8-bit two's complement number gives 11101101? Give the answer as 8 bits.
+
+- **Answer:** 11101010
+- **Explanation:** 11010111 is -41 and 11101101 is -19 in denary; -41 - (-19) = -22, which is 11101010 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. 00000101 minus which 8-bit two's complement number gives 00000010? Give the answer as 8 bits.
+
+- **Answer:** 00000011
+- **Explanation:** 00000101 is 5 and 00000010 is 2 in denary; 5 - 2 = 3, which is 00000011 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. 11111111 minus which 8-bit two's complement number gives 11010100? Give the answer as 8 bits.
+
+- **Answer:** 00101011
+- **Explanation:** 11111111 is -1 and 11010100 is -44 in denary; -1 - (-44) = 43, which is 00101011 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. 00001111 minus which 8-bit two's complement number gives 00010010? Give the answer as 8 bits.
+
+- **Answer:** 11111101
+- **Explanation:** 00001111 is 15 and 00010010 is 18 in denary; 15 - 18 = -3, which is 11111101 in 8-bit two's complement.
+- **Hint:** Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-d-binary-borrows (alevel-cs-ocr-1-4-1-d, 7 questions)
+
+### 1. When the 8-bit unsigned binary number 10111100 is taken from 11001001, how many columns have to borrow from the column to their left?
+
+- **Answer:** 4
+- **Explanation:** The difference is 00001101. Working from the right, the 4s, 8s, 16s and 32s columns borrow from the column to the left, so 4 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. When the 8-bit unsigned binary number 01101010 is taken from 10010010, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 00101000. Working from the right, the 8s, 32s and 64s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. When the 8-bit unsigned binary number 01011000 is taken from 01100100, how many columns have to borrow from the column to their left?
+
+- **Answer:** 2
+- **Explanation:** The difference is 00001100. Working from the right, the 8s and 16s columns borrow from the column to the left, so 2 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. When the 8-bit unsigned binary number 00000111 is taken from 10111010, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 10110011. Working from the right, the 1s, 2s and 4s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. When the 8-bit unsigned binary number 01010001 is taken from 11011000, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 10000111. Working from the right, the 1s, 2s and 4s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. When the 8-bit unsigned binary number 00101000 is taken from 01100011, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 00111011. Working from the right, the 8s, 16s and 32s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. When the 8-bit unsigned binary number 00011100 is taken from 10110010, how many columns have to borrow from the column to their left?
+
+- **Answer:** 3
+- **Explanation:** The difference is 10010110. Working from the right, the 4s, 8s and 16s columns borrow from the column to the left, so 3 columns borrow.
+- **Hint:** Subtract column by column from the right, and note each column whose top bit is too small.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-borrows-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (alevel-cs-ocr-1-4-1-d, 7 questions)
 
 ### 1. Using 8-bit two's complement, subtract 11001010 from 00011101. Give the answer as 8 bits.

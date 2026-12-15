@@ -459,6 +459,19 @@ they declare no facts:
   overflow) and a missing number in a two's complement subtraction (it feels like the missing
   addend).
 
+Further binary arithmetic forms on 1.4.1 (d) (lead 2026-12-15, second set: new families only; the
+14 owner-approved items stay as they are):
+
+- `twos-missing-subtrahend` (`cs-twos-missing-subtrahend`): "11000111 minus which 8-bit two's
+  complement number gives 11110000?" Declares `TWOS_NEGATE`. The recheck reads both numbers as
+  signed values itself, subtracts, writes the answer back in two's complement and checks the
+  explanation word for word.
+- `binary-borrows` (`cs-bin-borrows`): "When the 8-bit unsigned binary number 10111100 is taken
+  from 11001001, how many columns have to borrow from the column to their left?" At least two
+  columns borrow. The engine gains `bases.subtract_unsigned` (difference and borrows); the recheck
+  subtracts column by column itself and checks the difference and the borrowing columns named.
+  Column subtraction is course content, so it declares no facts.
+
 More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
 ceiling 6). Each asks a different thing and has its own family:
 

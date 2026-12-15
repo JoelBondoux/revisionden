@@ -1776,6 +1776,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts. The owner
   approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest
   of the verification pipeline runs.
+- A-Level CS further binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has six families, adding
+  `twos-missing-subtrahend` (which 8-bit two's complement number X minus it gives R; declares
+  `TWOS_NEGATE`) and `binary-borrows` (how many columns borrow in an unsigned subtraction; no
+  facts), each its own family (`cs-twos-missing-subtrahend`, `cs-bin-borrows`); 14 draft items.
+  The 14 owner-approved 1.4.1 (d) items (2026-12-15) are unchanged. The engine gains
+  `bases.subtract_unsigned`.
 - A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
   `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
   first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and

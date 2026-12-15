@@ -306,6 +306,11 @@ Binary arithmetic forms (lead 2026-12-15, toward 10 families on 1.4.1 (d)): 14 d
 missing number in an unsigned binary addition and how many columns carry, taking 1.4.1 (d) from
 two families to four. No facts (column addition is on the course).
 
+Further binary arithmetic forms (lead 2026-12-15, 1.4.1 (d) from four families to six): 14 draft
+items, the missing number in a two's complement subtraction and how many columns borrow in an
+unsigned subtraction. New families only: the 14 owner-approved items are unchanged, and the new
+ones go to the owner as drafts.
+
 Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
 four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
