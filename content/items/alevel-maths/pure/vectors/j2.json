@@ -51,7 +51,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:29Z",
+          "at": "2026-12-15T17:31:19Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -109,7 +109,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:30Z",
+          "at": "2026-12-15T17:31:20Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -167,7 +167,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:31Z",
+          "at": "2026-12-15T17:31:22Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -180,16 +180,16 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-j2-lp-magnitude-of-a-vector",
     "expected_seconds": 100,
-    "prompt": "Find the i component of the unit vector in the direction of 6i - 8j.",
-    "answer": { "value": "0.6" },
+    "prompt": "Find the i component of the unit vector in the direction of 7i - 24j.",
+    "answer": { "value": "0.28" },
     "verify": {
       "expression": "entry(a/norm(a), 1, 1)",
       "mode": "matrix",
-      "where": { "a": "[[6], [-8]]" }
+      "where": { "a": "[[7], [-24]]" }
     },
     "marks": 3,
     "hint": "A unit vector has magnitude 1. Find the magnitude of the vector, then divide each component by it.",
-    "explanation": "|6i - 8j| = √(36 + 64) = 10. The unit vector is (6i - 8j)/10 = 0.6i - 0.8j.",
+    "explanation": "|7i - 24j| = √(49 + 576) = √625 = 25. The unit vector is (7i - 24j)/25 = 0.28i - 0.96j.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -233,7 +233,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:33Z",
+          "at": "2026-12-15T17:31:23Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -246,12 +246,12 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-j2-lp-direction-of-a-vector",
     "expected_seconds": 90,
-    "prompt": "Find the angle that the vector 3i + 4j makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees, correct to 1 decimal place.",
-    "answer": { "value": "53.1", "decimal_places": 1, "unit": "°" },
-    "verify": { "expression": "arctan(4/3)*180/pi" },
+    "prompt": "Find the angle that the vector 2i + 7j makes with the direction of i, measured anticlockwise from the direction of i and between 0° and 360°. Give your answer in degrees, correct to 1 decimal place.",
+    "answer": { "value": "74.1", "decimal_places": 1, "unit": "°" },
+    "verify": { "expression": "arctan(7/2)*180/pi" },
     "marks": 2,
     "hint": "Draw a right-angled triangle with the i component along the bottom and the j component up the side. Use tan.",
-    "explanation": "tan θ = 4/3, so θ = tan⁻¹(4/3) = 53.13...°",
+    "explanation": "Both components are positive, so the angle is acute. tan θ = 7/2, so θ = tan⁻¹(3.5) = 74.05...°",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J2",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -285,7 +285,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:34Z",
+          "at": "2026-12-15T17:31:24Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -337,7 +337,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:35Z",
+          "at": "2026-12-15T17:31:26Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -389,7 +389,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:36Z",
+          "at": "2026-12-15T17:31:27Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -447,7 +447,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:37Z",
+          "at": "2026-12-15T17:31:28Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -505,7 +505,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:39Z",
+          "at": "2026-12-15T17:31:30Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -563,7 +563,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:40Z",
+          "at": "2026-12-15T17:31:31Z",
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]

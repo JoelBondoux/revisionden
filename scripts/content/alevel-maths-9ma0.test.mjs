@@ -416,3 +416,31 @@ test('every vectors answer is worked out by the engine from the vectors in the q
   const unproved = strand.filter((d) => d.type === 'multiple_choice' && !d.verify?.options);
   assert.ok(unproved.length <= 3, `${unproved.length} choices have no engine proof`);
 });
+
+test('no two vectors items are built on the same vector', () => {
+  // A learner should not meet the same vector twice (3i - 4j, then 3i - 4j again), nor a strand
+  // of 3-4-5 triangles. Every vector an item gives the engine is collected, entry by entry.
+  const strand = items.filter((d) => /^alevel-maths-j\d$/.test(d.topic));
+  const shape = (text) => [...text.matchAll(/\[(-?[\d./]+)\]/g)].map((m) => m[1]).join(',');
+  const seen = new Map();
+  for (const d of strand) {
+    const given = Object.values(d.verify?.where ?? {});
+    for (const key of new Set(given.map(shape))) {
+      assert.ok(
+        !seen.has(key),
+        `${d.id} and ${seen.get(key)} both use a vector with entries ${key}`,
+      );
+      seen.set(key, d.id);
+    }
+  }
+  assert.ok(seen.size >= 40, `only ${seen.size} vectors collected`);
+  // At most two items rest on a 3-4-5 triangle or a multiple of it.
+  const pythagorean = strand.filter((d) => {
+    const text = `${d.prompt} ${JSON.stringify(d.verify ?? {})}`;
+    return (
+      /\b(3i [-+] 4j|4i [-+] 3j|6i [-+] 8j|8i [-+] 6j)\b(?! [-+] \d*k)/.test(text) ||
+      /\[\[-?3\], \[-?4\]\]|\[\[-?4\], \[-?3\]\]|\[\[-?6\], \[-?8\]\]/.test(text)
+    );
+  });
+  assert.ok(pythagorean.length <= 2, `${pythagorean.map((d) => d.id)} all use a 3-4-5 triangle`);
+});

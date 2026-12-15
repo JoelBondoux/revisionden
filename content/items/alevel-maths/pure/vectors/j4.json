@@ -3,19 +3,19 @@
     "id": "alevel-maths-j4-0101",
     "topic": "alevel-maths-j4",
     "type": "numeric",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "alevel-maths-j4-lp-position-vectors",
-    "expected_seconds": 70,
-    "prompt": "The points A and B have position vectors 2i + 3j and 5i - j. Find the j component of the vector AB.",
-    "answer": { "value": "-4" },
+    "expected_seconds": 80,
+    "prompt": "The points A and B have position vectors 6i - 2j and -3i + 5j. Find the i component of the vector BA.",
+    "answer": { "value": "9" },
     "verify": {
-      "expression": "entry(b - a, 2, 1)",
+      "expression": "entry(a - b, 1, 1)",
       "mode": "matrix",
-      "where": { "a": "[[2], [3]]", "b": "[[5], [-1]]" }
+      "where": { "a": "[[6], [-2]]", "b": "[[-3], [5]]" }
     },
     "marks": 2,
-    "hint": "The vector AB is the position vector of B minus the position vector of A.",
-    "explanation": "AB = b - a = (5 - 2)i + (-1 - 3)j = 3i - 4j.",
+    "hint": "The vector BA goes from B to A, so it is the position vector of A minus the position vector of B.",
+    "explanation": "BA = a - b = (6 - (-3))i + (-2 - 5)j = 9i - 7j. It is the opposite of the vector AB.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -55,7 +55,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:54Z",
+          "at": "2026-12-15T17:31:45Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -117,7 +117,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:55Z",
+          "at": "2026-12-15T17:31:46Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -185,7 +185,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:57Z",
+          "at": "2026-12-15T17:31:47Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -198,16 +198,16 @@
     "difficulty": 1,
     "learning_point": "alevel-maths-j4-lp-distance-between-two-points",
     "expected_seconds": 70,
-    "prompt": "The points A and B have coordinates (1, 2) and (4, 6). Find the distance AB.",
-    "answer": { "value": "5" },
+    "prompt": "The points A and B have coordinates (2, 3) and (10, 18). Find the distance AB.",
+    "answer": { "value": "17" },
     "verify": {
       "expression": "norm(B - A)",
       "mode": "matrix",
-      "where": { "A": "[[1], [2]]", "B": "[[4], [6]]" }
+      "where": { "A": "[[2], [3]]", "B": "[[10], [18]]" }
     },
     "marks": 2,
     "hint": "Find the vector from A to B, then find its magnitude.",
-    "explanation": "AB = 3i + 4j, so the distance is √(3² + 4²) = √25.",
+    "explanation": "AB = 8i + 15j, so the distance is √(8² + 15²) = √(64 + 225) = √289.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -247,7 +247,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:58Z",
+          "at": "2026-12-15T17:31:48Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -260,12 +260,12 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-j4-lp-distance-between-two-points",
     "expected_seconds": 80,
-    "prompt": "The points A and B have position vectors 2i - j + 3k and 4i + 2j + 9k. Find the distance AB.",
+    "prompt": "The points A and B have position vectors i - 2j + 3k and 3i + j + 9k. Find the distance AB.",
     "answer": { "value": "7" },
     "verify": {
       "expression": "norm(b - a)",
       "mode": "matrix",
-      "where": { "a": "[[2], [-1], [3]]", "b": "[[4], [2], [9]]" }
+      "where": { "a": "[[1], [-2], [3]]", "b": "[[3], [1], [9]]" }
     },
     "marks": 2,
     "hint": "Find the vector AB by subtracting, then square its three components, add and take the square root.",
@@ -309,7 +309,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:22:59Z",
+          "at": "2026-12-15T17:31:49Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -322,12 +322,12 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-j4-lp-distance-between-two-points",
     "expected_seconds": 90,
-    "prompt": "The points A and B have coordinates (1, 0, 2) and (3, -2, 5). Find the distance AB, correct to 3 significant figures.",
+    "prompt": "The points A and B have coordinates (2, 0, 1) and (4, -2, 4). Find the distance AB, correct to 3 significant figures.",
     "answer": { "value": "4.12", "significant_figures": 3 },
     "verify": {
       "expression": "norm(B - A)",
       "mode": "matrix",
-      "where": { "A": "[[1], [0], [2]]", "B": "[[3], [-2], [5]]" }
+      "where": { "A": "[[2], [0], [1]]", "B": "[[4], [-2], [4]]" }
     },
     "marks": 2,
     "hint": "Find the vector from A to B, then its magnitude. Round only at the end.",
@@ -371,7 +371,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:23:00Z",
+          "at": "2026-12-15T17:31:50Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -433,7 +433,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:23:02Z",
+          "at": "2026-12-15T17:31:52Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -495,7 +495,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:23:03Z",
+          "at": "2026-12-15T17:31:53Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]
@@ -508,22 +508,22 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-j4-lp-midpoints-and-dividing-a-line",
     "expected_seconds": 120,
-    "prompt": "ABCD is a parallelogram, with the vertices in that order. A is (1, 2), B is (5, 3) and D is (2, 6). Which is the position vector of C?",
-    "options": ["-2i + 5j", "4i - j", "6i + 7j", "8i + 11j"],
+    "prompt": "ABCD is a parallelogram, with the vertices in that order. A is (1, 1), B is (5, 3) and D is (3, 5). Which is the position vector of C?",
+    "options": ["-i + 3j", "3i - j", "7i + 7j", "9i + 9j"],
     "answer": { "option": 2 },
     "verify": {
       "mode": "matrix",
       "options": [
-        ["B + D - A = [[-2], [5]]"],
-        ["B + D - A = [[4], [-1]]"],
-        ["B + D - A = [[6], [7]]"],
-        ["B + D - A = [[8], [11]]"]
+        ["B + D - A = [[-1], [3]]"],
+        ["B + D - A = [[3], [-1]]"],
+        ["B + D - A = [[7], [7]]"],
+        ["B + D - A = [[9], [9]]"]
       ],
-      "where": { "A": "[[1], [2]]", "B": "[[5], [3]]", "D": "[[2], [6]]" }
+      "where": { "A": "[[1], [1]]", "B": "[[5], [3]]", "D": "[[3], [5]]" }
     },
     "marks": 1,
     "hint": "In a parallelogram ABCD the side DC is equal and parallel to the side AB. Go to D, then along the vector AB.",
-    "explanation": "The vector AB is 4i + j, and DC is the same vector. So OC = OD + AB = (2 + 4)i + (6 + 1)j = 6i + 7j. -2i + 5j is A + D - B, which would be the fourth vertex if the order were ABDC.",
+    "explanation": "The vector AB is 4i + 2j, and DC is the same vector. So OC = OD + AB = (3 + 4)i + (5 + 2)j = 7i + 7j. -i + 3j is A + D - B, which would be the fourth vertex if the order were ABDC.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference J4",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -563,7 +563,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T17:23:04Z",
+          "at": "2026-12-15T17:31:54Z",
           "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         }
       ]

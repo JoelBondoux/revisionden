@@ -710,6 +710,9 @@ the strand asks.
   angle only: for 5i - 5j it is 315°, not 45° or -45°.
 - **Choices.** The keyed option is spread over the four positions (2, 3, 3 and 3 of the 11), and
   no two choices ask the same thing of the same kind of vectors.
+- **No vector twice.** No two items give the engine the same vector, and at most two rest on a
+  3-4-5 triangle or a multiple of it (a test holds both). Lengths are spread over other exact
+  values (13, 17, 25, 26) and rounded ones.
 - **Three dimensions under J1.** The quote stored for J1 in the topic tree reads "Use vectors in two
   dimensions"; the leaf (verified in the topic tree PR) is titled for two and three dimensions.
   Items in three dimensions cite that leaf. A reviewer may want the quote lengthened in the tree;
