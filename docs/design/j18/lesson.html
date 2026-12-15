@@ -1920,7 +1920,10 @@
                   ).join('')
                 : `<button class="btn btn--primary btn--block" data-act="next">Hang on. Is it really 6?</button>`,
             );
+          // One move at a time: taps during a move's animation are ignored, so a double tap can't run it twice.
+          let moving = false;
           async function move(i, b) {
+            if (moving) return;
             if (i !== k) {
               b?.classList.remove('shake');
               void b?.offsetWidth;
@@ -1928,6 +1931,7 @@
               say(GUIDE[k], 'hint');
               return;
             }
+            moving = true;
             const lines = $('#lines');
             lines.querySelectorAll('.line.new').forEach((l) => l.classList.remove('new'));
             const ops = document.createElement('div');
@@ -1941,6 +1945,7 @@
             say(PRAISE[i], k === 3 ? 'yay' : '');
             if (k === 3) burst($('#lines .line:last-child'));
             render();
+            moving = false;
           }
           screen.onclick = (e) => {
             const b = e.target.closest('[data-i], [data-act]');
