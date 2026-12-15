@@ -1699,6 +1699,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   their left-hand four bits), `binary-leftmost-one` (what the leftmost 1 is worth) and
   `bits-needed` (how many bits a denary number needs), each its own family (`cs-bin-largest`,
   `cs-bin-leftmost-one`, `cs-bits-needed`), 21 draft items with no facts.
+- A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
+  `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
+  carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
+  family (`cs-bin-missing-addend`, `cs-bin-carries`), 14 draft items with no facts.
 - A-Level CS hexadecimal forms (S5, 2026-12-10): 1.4.1 (e) has six families, adding
   `hexadecimal-largest` (multiple choice: which of four numbers is largest; the top two share a
   first digit), `hexadecimal-digit-value` (what one digit is worth, never a 0 or 1) and
