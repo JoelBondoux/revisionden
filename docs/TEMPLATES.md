@@ -350,7 +350,12 @@ item as `look_alike` (item schema: optional kebab-case string, at most 40 charac
 whose questions read alike although they sit on different learning points share a family, so the
 app can spread them as if they were one learning point (lead request 2026-12-10; reader F44).
 
-- A-Level CS families are set in one place, `alevel_cs.LOOK_ALIKE`: `cs-trace-print`,
+- A-Level CS families are declared next to their templates: each topic module
+  (`alevel_cs_programs`, `alevel_cs_sql`, `alevel_cs_scheduling` and the rest) has its own
+  `LOOK_ALIKE`, grouped under a comment per topic, and `alevel_cs.OWN_LOOK_ALIKE` holds the
+  number-representation ones; `alevel_cs.LOOK_ALIKE` merges them and refuses a family declared
+  twice (lead 2026-12-11, so forms PRs on different topics stop editing one shared list). A new
+  form adds its family at the end of its own topic's block. Families include `cs-trace-print`,
   `cs-scheduling`, `cs-floating-point`, `cs-sql-product`, `cs-karnaugh`, `cs-bubble-sort` and
   `cs-lmc`, `cs-rle`, `cs-dict-coding`, `cs-linked-list` and `cs-hash-table`.
   `test_questions_that_open_alike_on_different_learning_points_share_a_family` fails if two

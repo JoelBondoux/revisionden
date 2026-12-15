@@ -1082,6 +1082,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   owner approval). The engine cannot check an equation of a line or plane typed as an answer, so
   those questions ask for a number or are multiple choice. Detail:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, polar coordinates (S7, 2026-12-11): 40 draft items for G1 to G3
+  in `content/items/alevel-further-maths/polar-coordinates/`, 9 learning points, each item with a
+  hint and an explanation. 32 are worked out by the maths engine (conversions, values of r, and
+  11 areas that the engine integrates itself from half of r squared); 8 multiple-choice items
+  (converting an equation, recognising a curve) are listed for individual review. There is no
+  sketching item: the app cannot draw or mark a sketch. No blind answer, adversarial review or
+  fact check was run (no model-paid run without a recorded owner approval). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
   in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
   with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,
@@ -1619,7 +1627,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `services/maths/app/templates/build.py`). CS families: `cs-trace-print` (10 program-print
   templates in 2.2.1), `cs-scheduling` (5), `cs-floating-point` (4), `cs-sql-product` (5),
   `cs-karnaugh` (2), `cs-bubble-sort` (2), `cs-lmc` (3), `cs-rle` (3), `cs-dict-coding` (2), in
-  `alevel_cs.LOOK_ALIKE`; a test fails
+  `alevel_cs.LOOK_ALIKE`, which merges each topic module's own `LOOK_ALIKE` (grouped by topic,
+  S5 2026-12-11) with `alevel_cs.OWN_LOOK_ALIKE`; a test fails
   if two templates on different learning points open with the same six words without sharing one.
 - A-Level CS second kinds (S5, 2026-12-10, lead plan): the five topics that had one kind of
   question now have two: `hexadecimal-addition` (1.4.1 (e)), `floating-point-subtraction` (1.4.1
