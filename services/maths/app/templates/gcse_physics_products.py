@@ -269,6 +269,34 @@ PRODUCTS = (
                   "length of wire in the field."),
         },
     ),
+    # Higher tier and separate science only (the leaf says so). No liquid and no planet is
+    # named: a liquid's density and a planet's field strength are facts that would each need
+    # their own source, so both are given as numbers.
+    Product(
+        slug="liquid-pressure", topic="gcse-physics-2-5-3",
+        result="gcse-physics-result-liquid-column-pressure",
+        family="liquid-pressure-four-ways",
+        y=Quantity("pressure", "Pa", "pascals (Pa)", "pressure"),
+        a=Quantity("height", "m", "metres (m)", "length", 2, 12),
+        b=Quantity("density", "kg/m³", "kilograms per cubic metre (kg/m³)", "density",
+                   800, 1300, 100),
+        c=Quantity("gravitational field strength", "N/kg", "newtons per kilogram (N/kg)",
+                   "gravitational_field_strength", 2, 20, 2),
+        ask={
+            "y": ("On a planet, a column of liquid is {a} m high. The density of the liquid is "
+                  "{b} kg/m³ and the gravitational field strength is {c} N/kg. Calculate the "
+                  "pressure due to the column of liquid."),
+            "a": ("On a planet, the pressure due to a column of liquid is {y} Pa. The density "
+                  "of the liquid is {b} kg/m³ and the gravitational field strength is {c} "
+                  "N/kg. Calculate the height of the column."),
+            "b": ("On a planet, the pressure due to a column of liquid {a} m high is {y} Pa. "
+                  "The gravitational field strength is {c} N/kg. Calculate the density of the "
+                  "liquid."),
+            "c": ("On a planet, the pressure due to a column of liquid {a} m high is {y} Pa. "
+                  "The density of the liquid is {b} kg/m³. Calculate the gravitational field "
+                  "strength."),
+        },
+    ),
 )
 
 TEMPLATES = [_template(rel, unknown) for rel in PRODUCTS for unknown in _KEYS]
