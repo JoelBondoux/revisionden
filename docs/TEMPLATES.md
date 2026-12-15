@@ -784,8 +784,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 94 templates
-     and 470 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 96 templates
+     and 480 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -847,6 +847,20 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   answer can be copied from its question, and no two items of a template share an answer: a
   template may set `distinct_answers`, and the generator then skips a seed whose answer an
   earlier item already has, just as it skips a repeated question.
+
+  Braking to rest (`services/maths/app/templates/gcse_physics_braking.py`, 2026-12-15): a car
+  brakes with a uniform deceleration until it comes to rest. The same DfE equation with a final
+  velocity of zero and a negative acceleration (the deceleration definition) gives initial
+  velocity² = 2 × deceleration × distance. Two ways of asking: the distance the car travels
+  while braking (difficulty 3) and the initial velocity by an exact square root (4, three
+  marks). Initial velocity 4 to 30 m/s, deceleration 1 to 8 m/s² (given as a positive number),
+  distance a whole number of metres from 4 to 200. The question never shows a zero or a minus
+  sign; the working explains both. No answer is 2 or a number the question gives, and the
+  answers within a template are all different. One look-alike family (`braking-to-rest`), 2
+  templates, 10 items on leaf `gcse-physics-3-4-4`. Each item relies on two results: the
+  uniform-acceleration equation and the deceleration definition, which is still draft. Finding
+  the deceleration is not built: by the owner's ruling (2026-12-15) an answer of −4 m/s² must
+  be marked right with a note, which the marker cannot do yet.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
