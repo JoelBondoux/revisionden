@@ -5,6 +5,14 @@
 
 ## Open
 
+- [ ] **`where` on `/check-working` (S6 engine route).** S6's handover in #890 and
+      `project_memory/domain/product-facts.md` said the expected side of `/check-working` takes
+      `where`; `services/maths/app/matrices.py` (`check_matrix_working`) reads it, but the HTTP
+      request model `ExpectedAnswer` in `services/maths/app/main.py` has no `where` field, so the
+      route drops it. Not settled in F47 (engine paths are S6's): live marking does not need it,
+      because it sends the item's answer (no names) in matrix mode. Either add `where` to the route
+      or stop saying it takes it. Raised by F, 2026-12-15.
+
 - [ ] **NHS website quotes and how they are credited (for the owner's solicitor).** The NHS
       website's terms (clause 3.6, read 2026-12-08) ask for the credit "Information from the NHS
       website" on unchanged, dated copies, but say adapted content must not name the NHS as its
