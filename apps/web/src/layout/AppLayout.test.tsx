@@ -1,4 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
+import { server } from '../mocks/server';
 import { renderRoute } from '../test/render';
 
 const bugButton = () => screen.getByRole('button', { name: 'Report a bug' });
@@ -66,5 +68,48 @@ describe('Pip, the Home button', () => {
     renderRoute('/parent', { studentId: null });
     await screen.findByRole('heading', { level: 1 });
     expect(screen.queryByRole('button', { name: 'Home' })).not.toBeInTheDocument();
+  });
+});
+
+// W10: a dot on Me (seen on Home) when "What's new for you" has something the student hasn't seen.
+describe("the What's new dot on Me", () => {
+  const meLink = () => screen.getByRole('link', { name: /^Me,/ });
+
+  it('shows on Home when there are new challenges', async () => {
+    server.use(
+      http.get('*/v1/student/whats-new', () =>
+        HttpResponse.json({
+          seenAt: '2099-01-01T00:00:00Z',
+          topics: [{ topicId: 't1', subjectId: 'gcse-maths', title: 'Fractions' }],
+        }),
+      ),
+    );
+    renderRoute('/home');
+    await waitFor(() => expect(meLink()).toHaveAccessibleName(/something new for you$/));
+  });
+
+  it('stays off when the student has seen everything', async () => {
+    server.use(
+      http.get('*/v1/student/whats-new', () =>
+        HttpResponse.json({ seenAt: '2099-01-01T00:00:00Z', topics: [] }),
+      ),
+    );
+    renderRoute('/home');
+    await screen.findByRole('heading', { level: 1, name: 'Home' });
+    expect(meLink()).toHaveAccessibleName('Me, settings and personalisation');
+  });
+
+  it('goes once the page is open', async () => {
+    server.use(
+      http.get('*/v1/student/whats-new', () =>
+        HttpResponse.json({
+          seenAt: null,
+          topics: [{ topicId: 't1', subjectId: 'gcse-maths', title: 'Fractions' }],
+        }),
+      ),
+    );
+    renderRoute('/settings/whats-new');
+    await screen.findByText('Fractions');
+    expect(meLink()).toHaveAccessibleName('Me, settings and personalisation');
   });
 });

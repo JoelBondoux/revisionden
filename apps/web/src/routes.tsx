@@ -1,4 +1,5 @@
 import { Navigate, useParams, type RouteObject } from 'react-router-dom';
+import { WhatsNewPage } from './features/whats-new';
 import { LESSON_PATHS } from './layout/lessonRoutes';
 import { AppLayout, FocusLayout } from './layout/AppLayout';
 import { HomePage } from './features/home/HomePage';
@@ -135,6 +136,7 @@ const screens: RouteObject[] = [
       { path: '/settings', element: <SettingsPage /> },
       { path: '/settings/look-and-sound', element: <LookAndSoundPage /> },
       { path: '/settings/more', element: <MoreSettingsPage /> },
+      { path: '/settings/whats-new', element: <WhatsNewPage /> },
       { path: '/install', element: <InstallHelpPage /> },
       { path: '/about', element: <AboutPage /> },
       // Policies are reachable without signing in (workstream L).

@@ -31,6 +31,9 @@ export const handlers: RequestHandler[] = [
   // Student device topic map and cards due (F2).
   http.get('*/v1/student/map', () => HttpResponse.json(topicMap)),
   http.get('*/v1/student/cards/due', () => HttpResponse.json(cardsDue)),
+  // W10 "What's new for you": nothing new by default, the normal case today.
+  http.get('*/v1/student/whats-new', () => HttpResponse.json({ seenAt: null, topics: [] })),
+  http.post('*/v1/student/whats-new/seen', () => new HttpResponse(null, { status: 204 })),
 
   // Error reports from the web app (reference codes).
   http.post('*/v1/client-errors', () => new HttpResponse(null, { status: 204 })),

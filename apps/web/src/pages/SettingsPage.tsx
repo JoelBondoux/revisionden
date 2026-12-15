@@ -45,6 +45,8 @@ export function SettingsPage() {
         <ButtonTile to="/help" icon={<HeartIcon />} label="Get help" tone="help" />
         <ButtonTile to="/progress" icon={<ProgressIcon />} label="My progress" />
         <ButtonTile to="/rewards" icon={<CrownIcon />} label="My rewards" />
+        {/* W10: new challenges in their subjects and app updates; the dot on Me points here. */}
+        {student && <ButtonTile to="/settings/whats-new" icon={<InfoIcon />} label="What's new" />}
         {/* Only when this server has friends (dev only for now, FL). */}
         <LeagueTile />
         {/* A parent on this page (no student on the device) gets their way home straight away. */}
