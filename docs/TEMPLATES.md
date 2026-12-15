@@ -566,8 +566,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 19 relations, 57
-  templates, 285 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 20 relations, 60
+  templates, 300 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -600,6 +600,14 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   (a material's value is a fact that needs its own source). Each of these two relations asked
   three ways is its own look-alike family (`moment-three-ways`, `latent-heat-three-ways`). The
   units checker gained `specific_latent_heat` (J/kg, kJ/kg).
+
+  | weight = mass × gravitational field strength (N, N/kg) | `gcse-physics-2-1-2` | both |
+
+  Seventh batch (2026-12-15): the question gives the gravitational field strength as a number
+  for "a planet's surface" and names no real planet (a planet's value is a fact that needs its
+  own source; this keeps the ruling that g is stated in the question, never stored). The three
+  ways of asking are one look-alike family (`weight-three-ways`). The units checker gained
+  `gravitational_field_strength` (N/kg).
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 
