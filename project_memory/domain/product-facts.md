@@ -1159,7 +1159,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; since
   F47 (2026-12-15) the app sends them, and `verify.mode`, from core `liveExpectedAnswer` (shared
-  with content checking's `liveAnswerChecks`). Complete, or not claimed (lead ruling, 2026-12-08): the engine says
+  with content checking's `liveAnswerChecks`). F48: a `partial_fractions` item is sent
+  `form: "partial_fractions"` with the question's fraction (and `variable` when not x), so the
+  unsplit fraction is not accepted live (engine side S6 #910). Complete, or not claimed (lead ruling, 2026-12-08): the engine says
   "these are all the roots" (`trig_solve`, `derivative_roots`) only where that is proved
   (polynomials, a polynomial in one wave, and what identities reduce to those); otherwise it
   returns the outcome `completeness_not_proved`, never a pass. Such items are not supported yet:

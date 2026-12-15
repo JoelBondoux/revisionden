@@ -108,3 +108,27 @@ describe('live marking reads the item the way content checking did (F47)', () =>
     expect(sent).toEqual([]);
   });
 });
+
+describe('partial fractions live (F48)', () => {
+  it('asks the engine for partial-fraction form against the question’s fraction', async () => {
+    let sent: unknown;
+    const engine: MathsEngine = {
+      async checkWorking(_lines, expected) {
+        sent = expected;
+        return { firstWrongLine: null, finalAnswerCorrect: false };
+      },
+    };
+    const item = row(
+      'worked_maths',
+      { expression: '2/(x - 1) + 3/(x + 2)' },
+      { method: 'partial_fractions', expression: '(5x + 1)/((x - 1)(x + 2))' },
+    );
+    await markItem(item, { lines: ['(5x + 1)/((x - 1)(x + 2))'] }, engine);
+    expect(sent).toEqual({
+      expression: '(5x + 1)/((x - 1)(x + 2))',
+      form: 'partial_fractions',
+      euler: true,
+      real: true,
+    });
+  });
+});
