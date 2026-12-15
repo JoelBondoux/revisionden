@@ -2395,3 +2395,129 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
 - **Marks (2):** M1 for 1960 ÷ 7; A1 for 280
 - Seed 5, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-1-2-weight-find-weight (gcse-physics-2-1-2, 5 questions)
+
+### 1. The gravitational field strength at a planet's surface is 8 N/kg. Calculate the weight of an object of mass 50 kg there. Give your answer in newtons (N).
+
+- **Answer:** 400 N
+- **Explanation:** Weight = mass × gravitational field strength = 50 × 8 = 400 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 50 × 8; A1 for 400
+- Seed 1, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. The gravitational field strength at a planet's surface is 7 N/kg. Calculate the weight of an object of mass 6 kg there. Give your answer in newtons (N).
+
+- **Answer:** 42 N
+- **Explanation:** Weight = mass × gravitational field strength = 6 × 7 = 42 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 6 × 7; A1 for 42
+- Seed 2, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. The gravitational field strength at a planet's surface is 6 N/kg. Calculate the weight of an object of mass 48 kg there. Give your answer in newtons (N).
+
+- **Answer:** 288 N
+- **Explanation:** Weight = mass × gravitational field strength = 48 × 6 = 288 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 48 × 6; A1 for 288
+- Seed 3, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. The gravitational field strength at a planet's surface is 3 N/kg. Calculate the weight of an object of mass 26 kg there. Give your answer in newtons (N).
+
+- **Answer:** 78 N
+- **Explanation:** Weight = mass × gravitational field strength = 26 × 3 = 78 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 26 × 3; A1 for 78
+- Seed 4, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. The gravitational field strength at a planet's surface is 19 N/kg. Calculate the weight of an object of mass 4 kg there. Give your answer in newtons (N).
+
+- **Answer:** 76 N
+- **Explanation:** Weight = mass × gravitational field strength = 4 × 19 = 76 N.
+- **Hint:** Use the equation weight = mass × gravitational field strength.
+- **Marks (2):** M1 for 4 × 19; A1 for 76
+- Seed 5, difficulty 1, `gcse-physics-2-1-2-t-weight-find-weight-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-1-2-weight-find-mass (gcse-physics-2-1-2, 5 questions)
+
+### 1. The gravitational field strength at a planet's surface is 19 N/kg. An object there has a weight of 114 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 114 ÷ 19 = 6 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 114 ÷ 19; A1 for 6
+- Seed 1, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. The gravitational field strength at a planet's surface is 10 N/kg. An object there has a weight of 380 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 38 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 380 ÷ 10 = 38 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 380 ÷ 10; A1 for 38
+- Seed 2, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. The gravitational field strength at a planet's surface is 5 N/kg. An object there has a weight of 250 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 50 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 250 ÷ 5 = 50 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 250 ÷ 5; A1 for 50
+- Seed 3, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. The gravitational field strength at a planet's surface is 19 N/kg. An object there has a weight of 456 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 24 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 456 ÷ 19 = 24 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 456 ÷ 19; A1 for 24
+- Seed 4, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. The gravitational field strength at a planet's surface is 16 N/kg. An object there has a weight of 800 N. Calculate the mass of the object. Give your answer in kilograms (kg).
+
+- **Answer:** 50 kg
+- **Explanation:** Weight = mass × gravitational field strength, so mass = weight ÷ gravitational field strength = 800 ÷ 16 = 50 kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 800 ÷ 16; A1 for 50
+- Seed 5, difficulty 2, `gcse-physics-2-1-2-t-weight-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-1-2-weight-find-gravitational-field-strength (gcse-physics-2-1-2, 5 questions)
+
+### 1. An object of mass 4 kg has a weight of 28 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 7 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 28 ÷ 4 = 7 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 28 ÷ 4; A1 for 7
+- Seed 1, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. An object of mass 60 kg has a weight of 1080 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 18 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 1080 ÷ 60 = 18 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 1080 ÷ 60; A1 for 18
+- Seed 2, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. An object of mass 16 kg has a weight of 144 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 9 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 144 ÷ 16 = 9 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 144 ÷ 16; A1 for 9
+- Seed 3, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. An object of mass 28 kg has a weight of 504 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 18 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 504 ÷ 28 = 18 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 504 ÷ 28; A1 for 18
+- Seed 4, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. An object of mass 20 kg has a weight of 420 N at a planet's surface. Calculate the gravitational field strength there. Give your answer in newtons per kilogram (N/kg).
+
+- **Answer:** 21 N/kg
+- **Explanation:** Weight = mass × gravitational field strength, so gravitational field strength = weight ÷ mass = 420 ÷ 20 = 21 N/kg.
+- **Hint:** Use the equation weight = mass × gravitational field strength, then rearrange it to make gravitational field strength the subject.
+- **Marks (2):** M1 for 420 ÷ 20; A1 for 21
+- Seed 5, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

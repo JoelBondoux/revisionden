@@ -47,6 +47,8 @@ const QUANTITY_DIMS = {
   spring_constant: D(0, 1, -2),
   // S8: energy per kilogram (J/kg), for a change of state.
   specific_latent_heat: D(2, 0, -2),
+  // S8: force per kilogram (N/kg). It has the dimension of acceleration, so it comes after it.
+  gravitational_field_strength: D(1, 0, -2),
   money: D(0, 0, 0, 0, 0, 0, 0, 1),
   ratio: NONE,
   angle: NONE,
