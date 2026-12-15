@@ -700,18 +700,22 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 2 relations, 8 templates, 40 items; the physics course now has 68 templates
-     and 340 items:
+     look-alike family. 3 relations, 12 templates, 60 items; the physics course now has 72 templates
+     and 360 items:
 
-  | Relation                                                                         | Leaf                 | Tier |
-  | -------------------------------------------------------------------------------- | -------------------- | ---- |
-  | gravitational potential energy = mass × height × gravitational field strength    | `gcse-physics-1-1-1` | both |
-  | change in thermal energy = mass × specific heat capacity × change in temperature | `gcse-physics-8-4-2` | both |
+  | Relation                                                                         | Leaf                 | Tier   |
+  | -------------------------------------------------------------------------------- | -------------------- | ------ |
+  | gravitational potential energy = mass × height × gravitational field strength    | `gcse-physics-1-1-1` | both   |
+  | change in thermal energy = mass × specific heat capacity × change in temperature | `gcse-physics-8-4-2` | both   |
+  | force = magnetic flux density × current × length                                 | `gcse-physics-7-2-4` | Higher |
 
   The field strength is given in the question for "a planet"; no real planet is named. A
   specific heat capacity is given as a number for "a block's material" (100 to 900 J/kg °C);
   no material is named, since a material's value is a fact that needs its own source. The
-  units checker gained `specific_heat_capacity` (J/kg °C).
+  units checker gained `specific_heat_capacity` (J/kg °C). Every
+  force-on-a-conductor question says the wire is at right angles to the field; it uses sizes a
+  school experiment could have (0.1 to 0.9 T, 2 to 10 A, 0.1 to 0.9 m, so forces from 0.02 N
+  to 8.1 N), and the units checker gained `magnetic_flux_density` and the unit T (tesla).
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
@@ -719,7 +723,7 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   decimals, so the product always ends within two decimal places, and a relation that could
   need more is refused when it is declared. The engine expression is written in fractions,
   the second check works in whole tenths and hundredths, and a decimal relation is one
-  difficulty step harder. No committed relation uses decimals yet.
+  difficulty step harder. The force on a conductor is the first relation to use them.
 
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 

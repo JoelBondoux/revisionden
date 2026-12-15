@@ -209,3 +209,14 @@ test('knows a specific heat capacity (J/kg °C) and tells it from a specific lat
   assert.equal(checkUnit('J', 'specific_heat_capacity').ok, false);
   assert.deepEqual(checkUnit('\u00b0C', 'temperature'), { ok: true });
 });
+
+// S8 (2026-12-15): GCSE Physics (Higher) asks for a magnetic flux density, in tesla.
+test('knows a magnetic flux density (T) and does not confuse tesla with tonnes', () => {
+  assert.deepEqual(checkUnit('T', 'magnetic_flux_density'), { ok: true });
+  assert.deepEqual(checkUnit('mT', 'magnetic_flux_density'), { ok: true });
+  assert.deepEqual(checkUnit('N/A m', 'magnetic_flux_density'), { ok: true });
+  assert.equal(checkUnit('t', 'magnetic_flux_density').ok, false);
+  assert.equal(checkUnit('T', 'mass').ok, false);
+  assert.equal(checkUnit('N', 'magnetic_flux_density').ok, false);
+  assert.deepEqual(checkUnit('t', 'mass'), { ok: true });
+});
