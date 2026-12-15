@@ -25,9 +25,10 @@ RESULTS = {r["id"]: r for r in json.loads(
 COURSE = build.COURSES["gcse-physics"]
 QUANTITY_KINDS = {"energy", "mass", "length", "gravitational_field_strength",
                   "specific_heat_capacity", "temperature",
-                  "force", "magnetic_flux_density", "current"}
+                  "force", "magnetic_flux_density", "current",
+                  "pressure", "density"}
 # The largest number a question of each relation may show.
-LARGEST = {"gpe": 5000, "heat-capacity": 300000, "conductor": 10}
+LARGEST = {"gpe": 5000, "heat-capacity": 300000, "conductor": 10, "liquid-pressure": 400000}
 WHOLE = r"[1-9]\d*"
 # A plain exact decimal: a leading digit, no leading zeros, at most two places, no trailing zero.
 PLAIN = r"(?:0|[1-9]\d*)(?:\.\d|\.\d[1-9])?"
@@ -55,7 +56,7 @@ def _broken(template, change):
 
 
 def test_the_three_factor_relations_built_so_far():
-    assert [p.slug for p in PRODUCTS] == ["gpe", "heat-capacity", "conductor"]
+    assert [p.slug for p in PRODUCTS] == ["gpe", "heat-capacity", "conductor", "liquid-pressure"]
 
 
 def test_each_relation_gives_four_templates_with_their_own_ids():
@@ -72,6 +73,10 @@ def test_each_relation_gives_four_templates_with_their_own_ids():
         "gcse-physics-7-2-4-conductor-find-magnetic-flux-density",
         "gcse-physics-7-2-4-conductor-find-current",
         "gcse-physics-7-2-4-conductor-find-length",
+        "gcse-physics-2-5-3-liquid-pressure-find-pressure",
+        "gcse-physics-2-5-3-liquid-pressure-find-height",
+        "gcse-physics-2-5-3-liquid-pressure-find-density",
+        "gcse-physics-2-5-3-liquid-pressure-find-gravitational-field-strength",
     ]
     assert not {t.id for t in TEMPLATES} & {t.id for t in TWO_FACTOR}
 
@@ -90,9 +95,11 @@ def test_each_template_sits_on_a_physics_leaf_and_quotes_only_the_dfe_content(te
     assert equation == RESULTS[result_id]["citations"][0]
     assert all("aqa" not in c["url"] for c in template.citations)
     assert template.source_ref == f"DfE GCSE physics subject content {leaf['spec_ref'][0]}"
-    # Only the force on a conductor is Higher tier (its leaf says so); nothing is separate-only.
-    assert bool(leaf.get("higher_only")) == ("-conductor-find-" in template.id)
-    assert not leaf.get("separate_only")
+    # The tier and the separate-science flag come from the leaf: the force on a conductor is
+    # Higher; the pressure in a liquid is Higher and separate-science only.
+    liquid = "-liquid-pressure-find-" in template.id
+    assert bool(leaf.get("higher_only")) == ("-conductor-find-" in template.id or liquid)
+    assert bool(leaf.get("separate_only")) == liquid
 
 
 @ALL
@@ -155,7 +162,8 @@ def test_the_four_ways_of_asking_one_relation_share_a_look_alike_family():
     for template in TEMPLATES:
         families.setdefault(template.look_alike, []).append(template.id)
         assert make_item(template, 1, NOW)["look_alike"] == template.look_alike
-    assert sorted(families) == ["conductor-four-ways", "gpe-four-ways", "heat-capacity-four-ways"]
+    assert sorted(families) == ["conductor-four-ways", "gpe-four-ways", "heat-capacity-four-ways",
+                                "liquid-pressure-four-ways"]
     assert all(len(ids) == 4 for ids in families.values())
 
 
@@ -199,6 +207,29 @@ def test_a_conductor_question_says_the_wire_is_at_right_angles_to_the_field(temp
         params = draw_params(template, seed)
         assert 1 <= params["a"] <= 9 and 1 <= params["c"] <= 9 and 2 <= params["b"] <= 10
         assert PRODUCTS[2].a.places == 1 and PRODUCTS[2].c.places == 1 and not PRODUCTS[2].b.places
+        assert (item["answer"]["unit"], item["exact"]["quantity"]) == unit
+
+
+LIQUID = pytest.mark.parametrize(
+    "template", [t for t in TEMPLATES if "-liquid-pressure-find-" in t.id], ids=lambda t: t.id)
+
+
+@LIQUID
+def test_a_liquid_pressure_question_names_no_liquid_and_no_real_planet(template):
+    """A named liquid's density and a named planet's field strength are facts that would each
+    need their own source, so both are given as numbers."""
+    wanted = template.id.split("-find-")[1]
+    unit = {"pressure": ("Pa", "pressure"), "height": ("m", "length"),
+            "density": ("kg/m³", "density"),
+            "gravitational-field-strength": ("N/kg", "gravitational_field_strength")}[wanted]
+    for seed in range(1, COURSE.count + 1):
+        item = make_item(template, seed, NOW)
+        question = item["prompt"].split("Give your answer")[0]
+        assert "On a planet, " in question and "column of liquid" in question
+        assert ("kg/m³" in question) == (wanted != "density")
+        assert ("N/kg" in question) == (wanted != "gravitational-field-strength")
+        for name in ("water", "oil", "mercury", "sea", "Earth", "Moon", "Mars", "Venus"):
+            assert name not in item["prompt"]
         assert (item["answer"]["unit"], item["exact"]["quantity"]) == unit
 
 
