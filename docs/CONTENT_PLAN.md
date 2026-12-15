@@ -297,6 +297,11 @@ hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a g
 value). Each cites as its topic's other items do. All list
 `facts` and need individual human approval.
 
+Binary forms (lead 2026-12-15, toward 10 families on 1.4.1 (b)): 21 draft items, which of four
+8-bit numbers is largest (multiple choice), what the leftmost 1 is worth and how many bits a
+denary number needs, taking 1.4.1 (b) from two families to five. No facts (place values are on
+the course).
+
 Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
 four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
