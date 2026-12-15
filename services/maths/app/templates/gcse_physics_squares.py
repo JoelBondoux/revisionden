@@ -61,6 +61,11 @@ class Square:
                 if hundredths.denominator != 1:
                     raise ValueError(
                         f"{self.slug}: the result must end within two decimal places")
+                # Every hint shows the equation, and so the half in it. A hint must not show
+                # the answer, so no answer may be one half.
+                if _HALF in (self.energy(x, z), Fraction(x, self.scale("a")),
+                             Fraction(z, self.scale("b"))):
+                    raise ValueError(f"{self.slug}: an answer of one half would be in the hint")
 
     def energy(self, a: int, b: int) -> Fraction:
         """The exact result for one draw of the parameters."""
@@ -209,8 +214,9 @@ def _template(rel: Square, unknown: str) -> Template:
         learning_point=f"{rel.topic}-lp-{rel.slug}-{kind}",
         type="numeric",
         # Squaring makes each a step harder than a plain product; the root is the hardest;
-        # a decimal relation is one step harder again.
-        difficulty={"y": 2, "a": 3, "b": 4}[unknown] + (1 if rel.decimal else 0),
+        # a decimal relation is one step harder again, up to four (five is kept for questions
+        # with several separate steps).
+        difficulty=min(4, {"y": 2, "a": 3, "b": 4}[unknown] + (1 if rel.decimal else 0)),
         expected_seconds={"y": 90, "a": 120, "b": 150}[unknown],
         marks=3 if unknown == "b" else 2,
         source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
@@ -239,6 +245,27 @@ SQUARES = (
                   "Calculate the mass of the trolley."),
             "b": ("A trolley of mass {a} kg has a kinetic energy of {y} J. Calculate the "
                   "speed of the trolley."),
+        },
+    ),
+    # The extension is in tenths of a metre, up to four tenths, and the spring constant in
+    # multiples of forty, so the energy always ends within one decimal place and no answer is
+    # one half (which the hint would show).
+    Square(
+        slug="elastic-energy", topic="gcse-physics-1-1-1",
+        result="gcse-physics-result-elastic-energy",
+        family="elastic-energy-three-ways",
+        y=Quantity("energy transferred in stretching", "J", "joules (J)", "energy"),
+        a=Quantity("spring constant", "N/m", "newtons per metre (N/m)", "spring_constant",
+                   40, 400, 40),
+        b=Quantity("extension", "m", "metres (m)", "length", 1, 4, 1, places=1),
+        ask={
+            "y": ("A spring has a spring constant of {a} N/m. It is stretched until its "
+                  "extension is {b} m. Calculate the energy transferred in stretching the "
+                  "spring."),
+            "a": ("A spring is stretched until its extension is {b} m. The energy transferred "
+                  "in stretching it is {y} J. Calculate the spring constant of the spring."),
+            "b": ("A spring has a spring constant of {a} N/m. The energy transferred in "
+                  "stretching it is {y} J. Calculate the extension of the spring."),
         },
     ),
 )
