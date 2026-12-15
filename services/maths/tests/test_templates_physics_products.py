@@ -82,7 +82,9 @@ def test_each_relation_gives_four_templates_with_their_own_ids():
 
 
 def test_the_physics_course_builds_the_two_factor_and_three_factor_templates():
-    assert list(COURSE.templates) == list(TWO_FACTOR) + list(TEMPLATES)
+    # The squared-term templates follow (their own test file checks the whole list).
+    both = list(TWO_FACTOR) + list(TEMPLATES)
+    assert list(COURSE.templates)[:len(both)] == both
 
 
 @ALL
