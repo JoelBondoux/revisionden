@@ -1358,6 +1358,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   more than 500 terms, or of degree above 50, when multiplied out, counted from how it is written
   before anything is expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
   equation".
+- `/check-working` partial fractions and named matrices (S6, 2026-12-15, #910):
+  `expected.form: "partial_fractions"` with `expected.expression` (the fraction) and an optional
+  `expected.variable` (one letter, default x; refused with any other form). The final line is
+  marked by the same `partial_fractions` content check (equal to the fraction and written as
+  partial fractions), so the fraction typed back unsplit is not correct. `expected.where` (named
+  matrices, at most 10) is read only with `mode: "matrix"`. The app sends the partial fractions form (and the
+  variable when it is not x) for items with `verify.method: "partial_fractions"`, since F48
+  (#926, `packages/core/src/live-expected.ts`, `apps/api/src/learning/items.ts`). It does not
+  send `where` yet: live marking sends the item's answer, which holds no names.
+  `services/maths/README.md`.
 - Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
@@ -1373,8 +1383,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   vector of numbers), `abs`, and every function the ordinary reader knows (`sqrt`, `arccos`, ...:
   one list of names) of a number with no letter, in matrix expressions;
   `matrix_value` and content checking's working check take `where` (named matrices, at most
-  10; the answer is read without them; the HTTP route `/check-working` drops it today, see
-  `operations/contradictions.md`); and two check kinds for a typed answer, `line_equation`
+  10; the answer is read without them; since 2026-12-15 the HTTP route `/check-working` takes it
+  too, only with `mode: "matrix"`, else 422); and two check kinds for a typed answer, `line_equation`
   (any point on the line, any multiple of the direction but zero) and `plane_equation` (the
   expected equation in x, y and z times any number but zero). F47 (2026-12-15) lets items use
   them: `verify.where` with `mode: "matrix"` (numeric, worked expression) and the methods
