@@ -128,25 +128,6 @@ def test_later_steps_are_compared_to_the_rounding_asked_for():
     assert newton("2.0946", steps=3, decimal_places=4, **CUBIC)["ok"]      # settled by then
 
 
-def test_a_function_with_cos_or_e_is_followed_numerically():
-    fields = {"function": "cos(x) - x", "start": "1"}
-    assert newton("0.7504", steps=1, decimal_places=4, **fields)["ok"]
-    assert newton("0.7391", steps=2, decimal_places=4, **fields)["ok"]
-    assert wrong(newton("0.7390", steps=2, decimal_places=4, **fields))
-
-
-def test_e_to_the_x_from_zero():
-    # f = e^x - 3x, f' = e^x - 3. x1 = 0 - 1/(-2) = 0.5; x2 = 0.5 - (e^0.5 - 1.5)/(e^0.5 - 3)
-    fields = {"function": "e^x - 3x", "start": "0"}
-    assert newton("0.5", steps=1, **fields)["ok"]
-    assert newton("0.6101", steps=2, decimal_places=4, **fields)["ok"]      # 0.61005965...
-    assert wrong(newton("0.6100", steps=2, decimal_places=4, **fields))
-
-
-def test_a_value_that_is_not_a_fraction_needs_rounding_to_be_compared():
-    assert refused(newton("0.7504", steps=1, function="cos(x) - x", start="1"))
-
-
 def test_another_variable_is_named():
     fields = {"function": "t^2 - 2", "start": "1", "variable": "t"}
     assert newton("1.5", **fields)["ok"]
@@ -204,13 +185,6 @@ def test_a_newton_answer_that_is_not_a_number_as_written_is_never_accepted(answe
     assert not newton(answer, **CUBIC)["ok"]
 
 
-def test_exact_fractions_that_grow_too_long_are_followed_numerically():
-    # Ten exact steps of a cubic would triple the digits each time; the value is still right.
-    fields = {"function": "x^3 - 2x - 5", "start": "2", "steps": 10}
-    assert newton("2.0945514815", decimal_places=10, **fields)["ok"]
-    assert refused(newton("2.0945514815", **fields))                # no longer a fraction
-
-
 def test_a_function_too_large_to_follow_is_refused():
     huge = " + ".join(f"x^{k}" for k in range(1, 60))
     assert refused(newton("1", function="x^(x^(x^(x^9)))", start="2"))
@@ -236,12 +210,6 @@ def test_a_numerical_value_on_a_rounding_boundary_is_not_decided():
     assert numerical._comparable(Float("0.12346", 60), {"decimal_places": 4}) == Float("0.12346", 60)
 
 
-def test_a_tolerance_compares_a_numerical_value_too():
-    fields = {"function": "cos(x) - x", "start": "1", "steps": 2}
-    assert newton("0.739", tolerance=0.001, **fields)["ok"]
-    assert wrong(newton("0.75", tolerance=0.001, **fields))
-
-
 def test_both_are_a_level_methods_with_a_value_for_rounding():
     from app import content_check
     for kind in ("trapezium", "newton_raphson"):
@@ -264,15 +232,6 @@ def test_a_step_between_fractions_is_exact_however_long_they_are():
     assert wrong(newton("0", decimal_places=0, **fields))
 
 
-def test_a_subtraction_that_cancels_70_figures_is_still_right():
-    # x - e from 10^70 (written 100^35): the step is 10^70 - (10^70 - e). Rounded to 60 figures
-    # first it was 0; written out exactly and then worked out, it is e.
-    fields = {"function": "x - e", "start": "100^35", "steps": 1}
-    assert newton("3", decimal_places=0, **fields)["ok"]
-    assert wrong(newton("0", decimal_places=0, **fields))
-    assert refused(newton("3", **fields))                      # not a fraction: needs rounding
-
-
 def test_a_value_whose_accuracy_cannot_be_established_is_refused():
     # A difference that is zero, but that no number of figures can tell from zero, is not a
     # value: the engine says so instead of returning whatever is left.
@@ -287,7 +246,6 @@ def test_a_value_too_large_for_the_rounding_asked_for_is_refused():
     # rounded digit is not compared.
     assert refused(trapezium("2000000000000000000000000000000000000000000000",
                              ordinates=["10^45", "10^45"], width="2", decimal_places=0))
-    assert refused(newton("1", function="cos(x) + x - 10^12", start="10^12", decimal_places=5))
     assert trapezium("2000000", ordinates=["10^6", "10^6"], width="2", decimal_places=0)["ok"]
 
 
@@ -299,24 +257,6 @@ def test_a_start_out_of_all_proportion_is_refused():
     fields = {"function": "x/32^33 - e/32^33", "start": "32768^33", "steps": 1}
     for answer in ("0", "3"):
         assert refused(newton(answer, decimal_places=0, **fields))
-
-
-def test_the_subtraction_is_worked_out_exactly_before_anything_is_rounded():
-    # The same shape inside the bounds: from 32^19 (about 10^28) the next point is e.
-    fields = {"function": "x/32^13 - e/32^13", "start": "32^19", "steps": 1}
-    assert newton("3", decimal_places=0, **fields)["ok"]
-    assert newton("2.718281828", decimal_places=9, **fields)["ok"]
-    assert wrong(newton("0", decimal_places=0, **fields))
-
-
-def test_a_cancellation_of_130_figures_still_gives_the_right_value():
-    # From 10^90 the next point is e/10^40: 130 figures cancel, more than either precision holds.
-    from sympy import E, N
-    from app import numerical
-    check = {"function": "x/32^13 - e/(10^40*32^13)", "start": "10^45*10^45", "steps": 1}
-    value, exact = numerical._followed(check)
-    assert not exact
-    assert abs(N(value * 10**40 - E, 50)) < 10**-30
 
 
 def test_a_small_gradient_that_is_not_zero_is_followed():
@@ -386,34 +326,51 @@ def test_the_first_figure_of_a_number_is_found_exactly():
 
 # --- fifth pass (Codex on #957): agreement is judged at the scale the answer is rounded at --------
 
-def test_two_values_that_share_no_figures_do_not_agree_for_significant_figures():
-    # x^2 - e x + e^2 from 0: the steps are e and then exactly 0. Carrying e to 60 and to 120
-    # figures leaves about 5e-60 and -4e-120: close in absolute terms, with no figure in common.
-    fields = {"function": "x^2 - e*x + e^2", "start": "0", "steps": 2}
-    for answer in ("-3.63/(10^40*10^40*10^40)", "4.74/(10^30*10^30)", "0"):
-        result = newton(answer, significant_figures=3, **fields)
-        assert refused(result) and "accurately" in result["error"], result
-    # To decimal places the same value is decided: it is 0 to any number of places asked for.
-    assert newton("0.000", decimal_places=3, **fields)["ok"]
-    assert wrong(newton("0.001", decimal_places=3, **fields))
-    assert newton("0", tolerance=0.001, **fields)["ok"]
+
+# --- exact only (lead ruling 2026-12-15, after five Codex passes on #957) --------------------------
+
+NOT_FRACTIONS = [
+    {"function": "cos(x) - x", "start": "1"},                    # the height is cos 1 - 1
+    {"function": "e^x - 3x", "start": "0", "steps": 2},          # the second step meets e^0.5
+    {"function": "x - e", "start": "3"},
+    {"function": "ln(x) - 1", "start": "2"},
+    {"function": "sqrt(x) - 2", "start": "2"},
+    {"function": "x^2 - 2", "start": "sqrt(2)"},                 # the start itself
+    {"function": "x^2 - pi", "start": "1"},
+]
 
 
-def test_a_small_value_that_is_really_there_is_still_compared_to_significant_figures():
-    # From 10^90 the next point is e/10^40 (the 130-figure cancellation above): small, and right.
-    fields = {"function": "x/32^13 - e/(10^40*32^13)", "start": "10^45*10^45", "steps": 1}
-    assert newton("2.72/10^40", significant_figures=3, **fields)["ok"]
-    assert wrong(newton("2.71/10^40", significant_figures=3, **fields))
+@pytest.mark.parametrize("rounding", [{}, {"decimal_places": 4}, {"significant_figures": 3},
+                                      {"tolerance": 0.001}])
+@pytest.mark.parametrize("fields", NOT_FRACTIONS)
+def test_a_step_that_is_not_a_fraction_is_refused(fields, rounding):
+    """Newton-Raphson is followed in exact fractions only. A value that would have to be carried
+    as an approximation is not followed at all: the check says so, whatever rounding is asked."""
+    result = newton("1", **fields, **rounding)
+    assert refused(result) and "fraction" in result["error"], result
 
 
-def test_a_tolerance_finer_than_the_value_is_known_is_refused():
-    # A value followed numerically is known to about 48 figures. A tolerance of 0, or one finer
-    # than that, would compare it as if it were exact.
-    fields = {"function": "cos(x) - x", "start": "1", "steps": 2}
-    assert newton("0.7391", tolerance=0.0001, **fields)["ok"]
-    for tolerance in (0, 1e-60):
-        result = newton("0.739112890911361670360585290904890863523943520507", tolerance=tolerance,
-                        **fields)
-        assert refused(result) and "tolerance" in result["error"], result
-    # An exact value has no such limit.
-    assert newton("17/12", tolerance=0, function="x^2 - 2", start="1", steps=2)["ok"]
+def test_a_step_between_fractions_is_followed_even_when_the_function_is_not_a_polynomial():
+    # e^x - 3x from 0: the height is 1 and the gradient -2, both fractions, so one step is exact.
+    assert newton("0.5", function="e^x - 3x", start="0")["ok"]
+    assert newton("3", function="sqrt(x) - 2", start="1")["ok"]          # -1 over 1/2
+
+
+def test_exact_steps_are_compared_exactly_or_to_a_rounding_or_a_tolerance():
+    fields = {"function": "x^2 - 2", "start": "1", "steps": 2}           # 3/2, then 17/12
+    assert newton("17/12", **fields)["ok"]
+    assert newton("1.4167", decimal_places=4, **fields)["ok"]
+    assert newton("1.42", significant_figures=3, **fields)["ok"]
+    assert newton("1.417", tolerance=0.001, **fields)["ok"]
+    assert newton("17/12", tolerance=0, **fields)["ok"]
+    assert wrong(newton("1.5", tolerance=0.001, **fields))
+    assert wrong(newton("1.4166", decimal_places=4, **fields))
+
+
+def test_fractions_that_grow_too_long_are_refused():
+    # A cubic roughly triples the digits at every step. What bounds the work: 2,000 digits.
+    fields = {"function": "x^3 - 2x - 5", "start": "2"}
+    assert newton("2.0946", steps=4, decimal_places=4, **fields)["ok"]
+    for rounding in ({}, {"decimal_places": 10}):
+        result = newton("2.0945514815", steps=10, **fields, **rounding)
+        assert refused(result) and "too long" in result["error"], result

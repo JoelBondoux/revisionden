@@ -1403,7 +1403,7 @@
                 }
               },
               "additionalProperties": false,
-              "description": "The Newton-Raphson method: answer.value is the approximation after the given number of steps from the start. A value that is not a fraction needs decimal_places or significant_figures."
+              "description": "The Newton-Raphson method: answer.value is the approximation after the given number of steps from the start. Followed in exact fractions only: a step that meets a value that is not a fraction (cos 1, e^0.5, a surd) is an error."
             }
           ]
         },

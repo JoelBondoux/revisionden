@@ -6,16 +6,14 @@ default x) with ``lower``, ``upper`` and ``strips``; or ``ordinates`` (the y val
 the strip ``width``. The function as written must be defined and real on the whole interval.
 
 ``newton_raphson``: ``function``, ``start`` and ``steps`` (default 1); the answer is the value
-after that many steps of x - f(x)/f'(x). Each step is written out exactly,
-with the point a fraction, and only then worked out, so nothing is lost when the height nearly
-cancels against the point. A step between fractions stays a fraction; a fraction that has grown
-long, or any other value, is carried on to 60 significant figures and, separately, to 120, and
-is only compared as a rounded number, and only when the two agree. A gradient of zero, or a step that leaves the function's domain (the last step
-included), is an error.
+after that many steps of x - f(x)/f'(x), followed in exact fractions only. Every point, height
+and gradient must be a fraction, and then each step is exact. A step that meets anything else
+(cos 1, e^0.5, a surd) is an error: nothing is carried as an approximation. A gradient of zero,
+or a step that leaves the function's domain (the last step included), is an error.
 
 What bounds the work: at most 100 strips and 10 steps; a function of at most 200 operations and
-degree 50 as written; and no point or value above 1e100 (found in floating point before any exact
-work).
+degree 50 as written; no point or value above 1e100 (found in floating point before any exact
+work); and Newton-Raphson fractions of at most 2,000 digits.
 """
 import math
 
@@ -32,9 +30,8 @@ MAX_STRIPS = 100
 MAX_STEPS = 10
 MAX_SIZE = 200            # operations in the function as written
 MAX_VALUE = 1e100         # a value above this is refused before any exact work
-MAX_EXACT_DIGITS = 60     # a fraction longer than this is followed numerically
-PRECISION = 60            # significant figures of a value followed numerically (and twice that)
-AGREE = Rational(1, 10**(PRECISION - 12))   # how closely the two precisions must agree, relatively
+MAX_EXACT_DIGITS = 2000   # a Newton-Raphson fraction longer than this is not followed
+PRECISION = 60            # significant figures a non-fraction trapezium estimate is settled to (twice)
 TIE = Rational(1, 10**30)  # a rounded comparison this close to a tie is not decided
 # The keys that make an answer a number to compare as one (content_check.ROUNDING; it imports this
 # module, so the names are repeated here and a test holds the two together).
@@ -42,7 +39,7 @@ ROUNDING = ("tolerance", "decimal_places", "significant_figures")
 MAX_WORKING = 1000        # significant figures SymPy may use to get the figures asked for
 SEEN = Rational(1, 10**48)      # what 50 significant figures show of an exact value, with margin
 MAX_ROUNDED_EXACT = 10**40      # rounding is decided on 50 significant figures (content_check)
-MAX_ROUNDED_NUMERIC = 10**15    # ... and a numerical value is trusted to 48, less 30 for a tie
+MAX_ROUNDED_NUMERIC = 10**15    # ... and a settled value is not trusted past that
 
 
 def _number(value, name: str) -> Expr:
@@ -181,12 +178,6 @@ def trapezium(check: dict) -> str | None:
     return _compare(check, trapezium_value(check), "the trapezium rule estimate")
 
 
-def _short(value: Expr) -> bool:
-    """A fraction short enough to keep following exactly."""
-    return bool(value.is_Rational) and (
-        abs(int(value.p)).bit_length() + int(value.q).bit_length()) * 0.30103 <= MAX_EXACT_DIGITS
-
-
 def _to(value: Expr, precision: int) -> Expr:
     """An exact expression worked out to this many significant figures, or an error: SymPy raises
     its working precision until the figures asked for are right, and says so when it cannot
@@ -197,77 +188,53 @@ def _to(value: Expr, precision: int) -> Expr:
         raise ValueError("the value cannot be followed accurately enough to compare it") from err
 
 
-def _iterate(check: dict, precision: int) -> tuple[Expr, bool]:
-    """The value after the steps, and whether every step was exact. Exactness is recorded, not
-    read off the value.
+def _iterate(check: dict) -> Expr:
+    """The value after the steps, in exact fractions only.
 
-    Each step is written out exactly, as point - f(point)/f'(point) with the point a fraction,
-    and only then worked out to the precision asked for. Rounding the height first would lose
-    everything it has in common with the point (x - 1 from 32^50, and x - e from far further
-    than any fixed precision reaches). The one approximation is the point carried to the next
-    step, and the caller follows two precisions to see that it does not matter."""
+    Every point, height and gradient must be a fraction, and then each step is exact: nothing is
+    rounded, so nothing is lost, however long the fractions are (x - 1 from 32^50). A step that
+    meets anything else (cos 1, e^0.5, a surd) would have to be carried as an approximation, and
+    is not followed at all (lead ruling 2026-12-15; a numerical path is its own later change)."""
     x, text, function = _function(check)
     gradient = differentiate(function, x)
     if "start" not in check:
         raise ValueError("start must be given")
     point = _number(check["start"], "start")
     steps = _whole(check.get("steps", 1), "steps", 1, MAX_STEPS)
-    all_exact = True
+    _a_fraction(point, "the start", x, point)
     for _ in range(steps):
         _not_too_large(function, x, point, "the function")
         _not_too_large(gradient, x, point, "the gradient")
-        height = value_at(function, x, point, written=text)
-        slope = value_at(gradient, x, point, "the gradient")
-        # Zero, or not told apart from zero: the tangent never meets the axis.
-        if slope == 0 or _to(slope, 15) == 0:
+        height = _a_fraction(value_at(function, x, point, written=text), "the function", x, point)
+        slope = _a_fraction(value_at(gradient, x, point, "the gradient"), "the gradient", x, point)
+        if slope == 0:
             raise ValueError(f"the gradient is zero at {x} = {N(point, 8)}: the method cannot "
                              "continue from there")
         point = point - height / slope
-        if not point.is_Rational:
-            all_exact = False
-            point = Rational(str(_to(point, precision)))
-        elif not _short(point):
-            all_exact = False
-            point = Rational(str(N(point, precision)))
+        # What bounds the work: a cubic triples the digits at every step.
+        if (abs(int(point.p)).bit_length() + int(point.q).bit_length()) * 0.30103 > MAX_EXACT_DIGITS:
+            raise ValueError("the fractions are too long to follow exactly: more than "
+                             f"{MAX_EXACT_DIGITS} digits")
     # The value after the last step is an approximation to a root of the function as written,
     # so it is in the function's domain like every point before it.
     _not_too_large(function, x, point, "the function")
     value_at(function, x, point, written=text)
-    return point, all_exact
+    return point
 
 
-def _followed(check: dict) -> tuple[Expr, bool]:
-    """The value after the steps. A numerical value is followed at two precisions, and is only
-    claimed when they agree: a subtraction that cancels (10^70 - (10^70 - e)) loses figures
-    silently at one precision, and shows as a disagreement between two."""
-    low, exact = _iterate(check, PRECISION)
-    if exact:
-        return low, True
-    high, _ = _iterate(check, 2 * PRECISION)
-    # Agreement is judged at the scale the answer is compared at. Significant figures are
-    # relative: 5e-60 and -4e-120 are close, and share no figure (the true step was exactly 0).
-    # Decimal places and a tolerance are absolute, and there the same two do agree, on 0.
-    scale = abs(high) if "significant_figures" in check else max(abs(high), Integer(1))
-    if abs(high - low) > scale * AGREE:
-        raise ValueError("the value cannot be followed accurately enough to compare it")
-    return high, False
+def _a_fraction(value: Expr, what: str, x, point: Expr) -> Expr:
+    if not value.is_Rational:
+        raise ValueError(f"{what} is not a fraction at {x} = {N(point, 8)}: Newton-Raphson is "
+                         "only followed in exact fractions")
+    return value
 
 
 def newton_raphson_value(check: dict) -> Expr:
-    value, exact = _followed(check)
-    tolerance = check.get("tolerance")
-    if not exact and tolerance is not None and not tolerance > 10 * max(abs(value), 1) * AGREE:
-        raise ValueError("the tolerance is finer than the value is known: it was followed "
-                         "numerically, so give a wider tolerance or a rounding")
-    return _comparable(value, check, numeric=not exact)
+    return _comparable(_iterate(check), check)
 
 
 def newton_raphson(check: dict) -> str | None:
-    value, exact = _followed(check)
-    if not exact:
-        raise ValueError("the Newton-Raphson value is not a fraction here: give decimal_places "
-                         "or significant_figures to compare it")
-    return _compare(check, value, "the Newton-Raphson value")
+    return _compare(check, _iterate(check), "the Newton-Raphson value")
 
 
 KINDS = {"trapezium": trapezium, "newton_raphson": newton_raphson}
