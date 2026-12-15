@@ -463,7 +463,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
-  J/kg °C for an unnamed material, and the units checker knows `specific_heat_capacity`.
+  J/kg °C for an unnamed material, and the units checker knows `specific_heat_capacity`. One decimal place
+  (2026-12-15, lead ruling): a three-factor relation may give up to two of its factors to one
+  decimal place; values are exact fractions, the product always ends within two decimal places,
+  nothing is rounded and no answer carries a tolerance; a relation that could need rounding is
+  refused when declared; decimal relations are one difficulty step harder.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).

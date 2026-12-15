@@ -660,6 +660,14 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   no material is named, since a material's value is a fact that needs its own source. The
   units checker gained `specific_heat_capacity` (J/kg °C).
 
+  One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
+  to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
+  rounded and no answer carries a tolerance: at most two of the three factors may be
+  decimals, so the product always ends within two decimal places, and a relation that could
+  need more is refused when it is declared. The engine expression is written in fractions,
+  the second check works in whole tenths and hundredths, and a decimal relation is one
+  difficulty step harder. No committed relation uses decimals yet.
+
   Batches 1 to 4 and the decimals batch, all 2026-12-08.
 
 - **One decimal place (decimals batch).** A `Quantity` with `places=1` takes its values in
