@@ -1246,6 +1246,10 @@ def test_the_borrow_count_matches_column_subtraction_and_is_at_least_two():
                                                               i["explanation"])}),
 ])
 def test_a_wrong_value_in_a_further_arithmetic_explanation_is_caught(slug, change):
+    for seed in range(1, 6):
+        changed = change(make_item(_template(slug), seed, NOW))
+        assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
+        assert _recheck_with(slug, seed, lambda _: changed), seed
 
 
 # Lead 2026-12-15 (second set): more forms on 1.4.1 (i), new families only; the approved items
