@@ -333,8 +333,8 @@ as R cos(x - alpha) and its relatives; `small_angle` substitutes the small-angle
 
 Numerical methods (`app/numerical.py`): `trapezium` (the estimate from equal strips, from a function with
 its limits and number of strips or from ordinates with the strip width) and `newton_raphson` (the value after
-a number of steps from a start, in exact fractions only; a step that is not a fraction, or a zero
-gradient, is an error). Fields and rules: `docs/VERIFICATION.md`.
+a number of steps from a start, exactly: fractions by exact arithmetic, anything else as an exact
+expression that only the one rounding rule turns into figures; a zero gradient is an error). Fields and rules: `docs/VERIFICATION.md`.
 
 `equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
 multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`

@@ -50,7 +50,7 @@ import sys
 from decimal import Decimal
 from typing import Callable, TextIO
 
-from sympy import Float, N, PrecisionExhausted, Rational, simplify, sstr
+from sympy import Float, N, PrecisionExhausted, Rational, count_ops, simplify, sstr
 
 from app import (
     calculus, complex_numbers, coordinate, differential, equation, facts, functions, matrices,
@@ -75,6 +75,7 @@ def _solve(check: dict) -> str | None:
 
 START_GUARD = 30                # figures worked out past the rounded digit, to begin with
 MAX_FIGURES = 2000              # ... and the most ever worked out to decide one rounding
+MAX_SIMPLIFIED = 60             # operations in a value that figures did not decide and simplify may try
 
 
 def _first_figure(value: Rational) -> int:
@@ -141,9 +142,12 @@ def _rounded(value, check: dict) -> Decimal:
             return _round_fraction(approx, places)
         figures = max(2 * figures, needed + START_GUARD)
     # Not decided by figures. It may be exactly on a boundary without looking it (log 8 / log 4).
-    settled = simplify(value)
-    if settled.is_Rational:
-        return _round_fraction(settled, _places(settled, check))
+    # What bounds the work: simplifying a large expression can take minutes, so only a small one
+    # is tried. How a rounding is decided is the same either way.
+    if count_ops(value) <= MAX_SIMPLIFIED:
+        settled = simplify(value)
+        if settled.is_Rational:
+            return _round_fraction(settled, _places(settled, check))
     raise ValueError("the value is too close to a rounding boundary to decide")
 
 
