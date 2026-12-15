@@ -130,6 +130,28 @@ def subtract_twos_complement(a: str, b: str) -> Sum:
     return Sum(total.result, total.carries, total.carry_out, not -half <= true < half)
 
 
+
+@dataclass
+class Difference:
+    result: str
+    borrows: str  # in place: 1 where that column borrowed from the column to its left
+
+
+def subtract_unsigned(a: str, b: str) -> Difference:
+    """a - b for unsigned binary numbers of the same width, column by column with borrowing."""
+    a, b = _bits(a), _bits(b)
+    if len(a) != len(b):
+        raise ValueError("binary numbers must have the same number of bits")
+    if from_binary(a) < from_binary(b):
+        raise ValueError("the second number is larger, so the difference is negative")
+    result, borrows, borrow = [], [], 0
+    for x, y in zip(reversed(a), reversed(b)):
+        column = int(x) - int(y) - borrow
+        borrow = 1 if column < 0 else 0
+        result.append(str(column % 2))
+        borrows.append(str(borrow))
+    return Difference("".join(reversed(result)), "".join(reversed(borrows)))
+
 def shift(text: str, places: int, direction: str = "left", kind: str = "logical") -> str:
     """A logical, arithmetic (keeps the sign bit on a right shift) or circular shift."""
     text = _bits(text)
