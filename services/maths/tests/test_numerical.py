@@ -333,27 +333,197 @@ def test_significant_figures_of_a_number_just_under_a_power_of_ten():
 # --- fifth pass (Codex on #957): agreement is judged at the scale the answer is rounded at --------
 
 
-# --- exact only (lead ruling 2026-12-15, after five Codex passes on #957) --------------------------
+# --- steps that are not fractions (lead ruling 2026-12-15: nothing is carried as an approximation) --
+#
+# A step between fractions is exact arithmetic. Any other step keeps the point as an exact
+# expression (cos 1 stays cos 1), and only the one exact rounding ever turns it into figures.
+# The expected values here were worked out separately, in mpmath at 60 figures.
 
 NOT_FRACTIONS = [
-    {"function": "cos(x) - x", "start": "1"},                    # the height is cos 1 - 1
-    {"function": "e^x - 3x", "start": "0", "steps": 2},          # the second step meets e^0.5
-    {"function": "x - e", "start": "3"},
-    {"function": "ln(x) - 1", "start": "2"},
-    {"function": "sqrt(x) - 2", "start": "2"},
-    {"function": "x^2 - 2", "start": "sqrt(2)"},                 # the start itself
-    {"function": "x^2 - pi", "start": "1"},
+    ({"function": "cos(x) - x", "start": "1"}, "0.750363867840"),          # 1 - (cos 1 - 1)/(-sin 1 - 1)
+    ({"function": "cos(x) - x", "start": "1", "steps": 3}, "0.739085133385"),
+    ({"function": "e^x - 3x", "start": "0", "steps": 2}, "0.610059654959"),  # the second step meets e^0.5
+    ({"function": "e^x - 3x", "start": "0", "steps": 3}, "0.618996779742"),
+    ({"function": "x - e", "start": "3"}, "2.718281828459"),
+    ({"function": "ln(x) - 1", "start": "2"}, "2.613705638880"),
+    ({"function": "ln(x) - 1", "start": "2", "steps": 2}, "2.716243926356"),
+    ({"function": "sqrt(x) - 2", "start": "2"}, "3.656854249492"),
+    ({"function": "x^2 - 2", "start": "sqrt(2)"}, "1.414213562373"),         # the start itself
+    ({"function": "x^2 - pi", "start": "1"}, "2.070796326795"),
+    ({"function": "x^2 - pi", "start": "1", "steps": 2}, "1.793945156392"),
+    ({"function": "ln(x) + x - 3", "start": "2", "steps": 3}, "2.207940031569"),
 ]
 
 
-@pytest.mark.parametrize("rounding", [{}, {"decimal_places": 4}, {"significant_figures": 3},
-                                      {"tolerance": 0.001}])
-@pytest.mark.parametrize("fields", NOT_FRACTIONS)
-def test_a_step_that_is_not_a_fraction_is_refused(fields, rounding):
-    """Newton-Raphson is followed in exact fractions only. A value that would have to be carried
-    as an approximation is not followed at all: the check says so, whatever rounding is asked."""
-    result = newton("1", **fields, **rounding)
-    assert refused(result) and "fraction" in result["error"], result
+def _to_places(value: str, places: int) -> str:
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(value).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
+
+
+def _one_out(value: str) -> str:
+    from decimal import Decimal
+    number = Decimal(value)
+    return str(number + Decimal(1).scaleb(number.as_tuple().exponent))
+
+
+@pytest.mark.parametrize("places", [0, 2, 4, 9])
+@pytest.mark.parametrize("fields, value", NOT_FRACTIONS)
+def test_a_step_that_is_not_a_fraction_is_followed_exactly_and_rounded_once(fields, value, places):
+    right = _to_places(value, places)
+    assert newton(right, decimal_places=places, **fields)["ok"], right
+    assert wrong(newton(_one_out(right), decimal_places=places, **fields))
+
+
+@pytest.mark.parametrize("fields, value", NOT_FRACTIONS)
+def test_a_value_that_is_not_a_fraction_is_rounded_to_significant_figures_too(fields, value):
+    from decimal import Decimal
+    right = _to_places(value, 4 - 1 - Decimal(value).adjusted())
+    assert newton(right, significant_figures=4, **fields)["ok"], right
+    assert wrong(newton(_one_out(right), significant_figures=4, **fields))
+
+
+@pytest.mark.parametrize("comparison", [{}, {"tolerance": 0.001}, {"tolerance": 0}])
+@pytest.mark.parametrize("fields, value", NOT_FRACTIONS)
+def test_a_value_that_is_not_a_fraction_is_only_compared_to_a_rounding(fields, value, comparison):
+    """A tolerance is judged on a few figures of the difference and an answer with no rounding
+    would have to equal the nested expression itself. Neither is a decision the engine can stand
+    behind for a value like this, so both are refused, whatever the answer."""
+    for answer in (value, "1"):
+        result = newton(answer, **fields, **comparison)
+        assert refused(result) and "decimal_places or significant_figures" in result["error"], result
+
+
+def test_the_two_items_that_waited_for_this_are_checked():
+    exp = {"function": "e^x - 3x", "start": "0", "steps": 2, "decimal_places": 4}
+    assert newton("0.6101", **exp)["ok"] and wrong(newton("0.6100", **exp))
+    assert wrong(newton("0.5", **exp))                                  # x_2, one step short
+    cos = {"function": "cos(x) - x", "start": "1", "steps": 1, "decimal_places": 4}
+    assert newton("0.7504", **cos)["ok"] and wrong(newton("0.7503", **cos))
+
+
+def test_fractions_and_other_values_mix_in_one_run():
+    # x^2 - 2 from 1 stays in fractions (3/2, 17/12); from sqrt(2) the first step is already
+    # sqrt(2), and every later one too.
+    assert newton("17/12", function="x^2 - 2", start="1", steps=2)["ok"]
+    assert newton("1.41421", function="x^2 - 2", start="sqrt(2)", steps=3, decimal_places=5)["ok"]
+    # e^x - 3x from 0: 1/2 exactly, then no longer a fraction.
+    assert newton("1/2", function="e^x - 3x", start="0")["ok"]
+    assert refused(newton("0.61", function="e^x - 3x", start="0", steps=2))
+
+
+def test_a_value_just_off_a_rounding_boundary_is_rounded_the_right_way_after_such_a_step():
+    # x - c steps to c exactly, from anywhere. sqrt(1/4 + 10^-80) is just over a half.
+    over = {"function": "x - sqrt(1/4 + 1/(10^40*10^40))", "start": "3", "decimal_places": 0}
+    assert newton("1", **over)["ok"] and wrong(newton("0", **over))
+    under = {"function": "x - sqrt(1/4 - 1/(10^40*10^40))", "start": "3", "decimal_places": 0}
+    assert newton("0", **under)["ok"] and wrong(newton("1", **under))
+
+
+def test_a_gradient_that_cannot_be_told_from_zero_is_refused():
+    # The gradient is sin^2 1 + cos^2 1 - 1: zero, though it does not look it. It is never
+    # divided by, and never called a number.
+    hidden = {"function": "x*(sin(1)^2 + cos(1)^2 - 1) + 1", "start": "2"}
+    for rounding in ({"decimal_places": 3}, {"significant_figures": 3}, {}):
+        result = newton("1", **hidden, **rounding)
+        assert refused(result) and "zero" in result["error"], result
+    # A small gradient that is not zero and not a fraction is followed: e/10^30.
+    small = {"function": "(x - 2)*e/10^30", "start": "5", "decimal_places": 0}
+    assert newton("2", **small)["ok"]
+
+
+@pytest.mark.parametrize("function, start", [
+    ("ln(x) - (-1 - pi/(10^40*10^40))", "1"),          # steps to -pi/10^80: just outside x > 0
+    ("sqrt(x) - (1 - pi/(10^41*10^40))/sqrt(2)", "2"),  # steps to -2 pi/10^81: just outside x >= 0
+])
+def test_a_step_that_lands_just_outside_the_domain_is_refused(function, start):
+    for steps in (1, 2):
+        result = newton("0", function=function, start=start, steps=steps, decimal_places=0)
+        assert refused(result) and "not defined" in result["error"], result
+
+
+@pytest.mark.parametrize("function, start", [
+    ("ln(x) - (-1 + pi/(10^40*10^40))", "1"),          # steps to pi/10^80: just inside
+    ("sqrt(x) - (1 + pi/(10^41*10^40))/sqrt(2)", "2"),  # steps to 2 pi/10^81: just inside
+])
+def test_a_step_that_lands_just_inside_the_domain_is_followed(function, start):
+    assert newton("0", function=function, start=start, decimal_places=0)["ok"]
+    assert wrong(newton("1", function=function, start=start, decimal_places=0))
+
+
+def test_a_point_that_cannot_be_told_from_the_edge_of_the_domain_is_refused():
+    # ln(x) + sin^2 1 + cos^2 1 from 1 steps to 1 - sin^2 1 - cos^2 1: zero in disguise, on the
+    # edge of x > 0. No number of figures shows which side it is on.
+    edge = {"function": "ln(x) + sin(1)^2 + cos(1)^2", "start": "1"}
+    for answer in ("0", "1"):
+        result = newton(answer, decimal_places=0, **edge)
+        assert refused(result), result
+
+
+def test_a_function_with_a_corner_or_a_jump_is_only_followed_between_fractions():
+    # The gradient of |x| is the sign of x, which jumps at 0. Reading a sign off an expression
+    # that is close to the jump is not a decision the engine can stand behind, so away from
+    # fractions only smooth functions are followed.
+    for function in ("|x| - e", "|x - pi| - 1", "x*|x| - e"):
+        result = newton("2.718", function=function, start="2", decimal_places=3)
+        assert refused(result) and "smooth" in result["error"], result
+    assert newton("3", function="|x| - 3", start="1")["ok"]              # fractions: as before
+
+
+def test_a_function_whose_domain_cannot_be_decided_at_the_point_is_refused():
+    # tan x is undefined at infinitely many points. Whether a point is one of them is not decided
+    # here, at a fraction or anywhere else, so the check is refused. A limit, not a wrong answer.
+    for start in ("1.2", "sqrt(2)"):
+        result = newton("1.16556119", function="tan(x) - 2x", start=start, decimal_places=8)
+        assert refused(result), result
+
+
+def test_a_point_that_outgrows_the_size_bound_is_refused():
+    # What bounds the work: the point as an expression roughly quadruples at every step.
+    fields = {"function": "cos(x) - x", "start": "1", "decimal_places": 6}
+    assert newton("0.739085", steps=4, **fields)["ok"]
+    for steps in (6, 10):
+        result = newton("0.739085", steps=steps, **fields)
+        assert refused(result) and "too large to follow exactly" in result["error"], result
+
+
+SWEEP = [
+    ("x^3 - 2x - 5 + sqrt(2)", "2", lambda m, x: x**3 - 2*x - 5 + m.sqrt(2), lambda m, x: 3*x**2 - 2),
+    ("e^x - 3x", "0", lambda m, x: m.exp(x) - 3*x, lambda m, x: m.exp(x) - 3),
+    ("e^x - 3x", "2", lambda m, x: m.exp(x) - 3*x, lambda m, x: m.exp(x) - 3),
+    ("cos(x) - x", "1", lambda m, x: m.cos(x) - x, lambda m, x: -m.sin(x) - 1),
+    ("cos(x) - x", "1/2", lambda m, x: m.cos(x) - x, lambda m, x: -m.sin(x) - 1),
+    ("sin(x) - x/2", "2", lambda m, x: m.sin(x) - x/2, lambda m, x: m.cos(x) - m.mpf(1)/2),
+    ("ln(x) + x - 3", "2", lambda m, x: m.log(x) + x - 3, lambda m, x: 1/x + 1),
+    ("ln(x) - 1", "3", lambda m, x: m.log(x) - 1, lambda m, x: 1/x),
+    ("sqrt(x) - x + 1", "2", lambda m, x: m.sqrt(x) - x + 1, lambda m, x: 1/(2*m.sqrt(x)) - 1),
+    ("x^2 - pi", "2", lambda m, x: x**2 - m.pi, lambda m, x: 2*x),
+    ("x^3 + sin(x) - 1", "1", lambda m, x: x**3 + m.sin(x) - 1, lambda m, x: 3*x**2 + m.cos(x)),
+    ("e^(-x) - x", "0.5", lambda m, x: m.exp(-x) - x, lambda m, x: -m.exp(-x) - 1),
+    ("x*e^x - 1", "1", lambda m, x: x*m.exp(x) - 1, lambda m, x: (x + 1)*m.exp(x)),
+    ("2^x - 5", "2.5", lambda m, x: 2**x - 5, lambda m, x: 2**x*m.log(2)),
+]
+
+
+@pytest.mark.parametrize("steps", [1, 2, 3])
+@pytest.mark.parametrize("function, start, f, g", SWEEP)
+def test_the_engine_agrees_with_a_separate_high_precision_iteration(function, start, f, g, steps):
+    """A failure-finder, not a proof: mpmath follows the same steps at 100 and 300 figures, and
+    the engine must accept that value to 8 places and refuse its neighbours."""
+    import mpmath
+    values = []
+    for figures in (100, 300):
+        with mpmath.workdps(figures):
+            x = mpmath.mpf(start) if "/" not in start else mpmath.mpf(1) / 2
+            for _ in range(steps):
+                x = x - f(mpmath, x) / g(mpmath, x)
+            values.append(mpmath.nstr(x, 40, strip_zeros=False))
+    assert values[0][:35] == values[1][:35]
+    right = _to_places(values[1], 8)
+    fields = {"function": function, "start": start, "steps": steps, "decimal_places": 8}
+    assert newton(right, **fields)["ok"], right
+    assert wrong(newton(_one_out(right), **fields))
+    assert wrong(newton(_to_places(values[1], 7) + "9" if not right.endswith("9") else right[:-1] + "8",
+                        **fields))
 
 
 def test_a_step_between_fractions_is_followed_even_when_the_function_is_not_a_polynomial():

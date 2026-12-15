@@ -1360,11 +1360,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   numeric check kinds. `trapezium` gives the trapezium rule estimate from a function, its limits and
   1 to 100 equal strips, or from 2 to 101 ordinates and the strip width; the function as written
   must be defined and real on the whole interval. `newton_raphson` gives the value after 1 to 10
-  steps of x - f(x)/f'(x) from a start, in exact fractions only (lead ruling 2026-12-15): every
-  point, height and gradient must be a fraction, and then each step is exact. A step that meets
-  anything else (cos 1, e^0.5, a surd) is an error, whatever rounding is asked; a numerical path is
-  a later change, so Newton-Raphson items with e^x or cos x wait for it. A zero gradient, a step
-  outside the domain (the last one included), or a fraction of more than 2,000 digits is an error. Both hand an
+  steps of x - f(x)/f'(x) from a start, with nothing carried as an approximation (lead ruling
+  2026-12-15). A step between fractions is exact arithmetic. Since 2026-12-15 any other step (cos 1,
+  e^0.5, a surd) is followed too: the point stays the exact expression it is, and only the one
+  rounding rule turns the last point into figures, so e^x - 3x and cos x - x can be checked. Such a
+  value is compared only to `decimal_places` or `significant_figures` (a tolerance or no rounding
+  is an error). Away from fractions the function must be smooth (not |x|) with a domain made of
+  stretches (not tan x). A zero gradient, a gradient or a domain edge that cannot be told from the
+  point, a step outside the domain (the last one included), a fraction of more than 2,000 digits
+  or a point of more than 1,000 operations (about four steps of a short function) is an error. Both hand an
   exact value to the one rounding rule, which is exact, so a value is rounded however large it is
   and however close to a rounding boundary (since 2026-12-15; before the rounding was exact these
   two cases were refused); an approximation is never rounded or compared. Bounds: a function of
@@ -1564,7 +1568,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and an answer of more than 28 figures could not be compared. Now a fraction is rounded in whole
   number arithmetic; any other value (a surd, a logarithm, pi) is worked out to figures SymPy
   confirms are right, and to more of them (up to 2,000) until what is unknown is smaller than its
-  distance from a boundary; a value exactly on a boundary without looking it is simplified first;
+  distance from a boundary; a value exactly on a boundary without looking it is simplified first, when it is small (at most 60 operations; simplifying a large one can take minutes, so it is refused);
   one that still cannot be decided, or cannot be worked out (a hidden zero), is an error.
   Significant figures find the first figure exactly. The answer is read to every digit it has, with
   no fixed precision (an answer that is not a terminating decimal, 1/3, is never a rounded value); a
