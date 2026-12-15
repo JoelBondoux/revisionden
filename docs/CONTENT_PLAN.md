@@ -364,6 +364,11 @@ encoding (encode, decode, bytes saved) and dictionary coding (encode, decode), e
 stating its convention. They cite OCR by location only (no DfE line covers compression). All 35
 list `facts` and need individual human approval.
 
+Compression forms (lead 2026-12-15, toward 10 families on 1.3.1 (b)): 28 draft items, the wrong
+pair in a student's run length encoding, which of three texts run length encoding makes smaller,
+building a dictionary from a text and encoding with it, and the bytes dictionary coding saves,
+taking 1.3.1 (b) from two families to six. All 28 list `facts` and need individual human approval.
+
 Items, strand 6b (linked lists and hash tables, 1.4.2 (c)): 35 template items (5 templates), all
 draft: linked-list traversal, insertion and deletion, and hash table placement and search with
 linear probing, each question stating its conventions. They cite OCR by location and quote the
