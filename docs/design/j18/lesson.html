@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>J18 mockup: Linear equations, interactive-first lesson</title>
+    <link rel="stylesheet" href="mock.css" />
+    <style>
+      .scale {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        display: block;
+      }
+      .beam {
+        transition: transform 400ms ease;
+        transform-origin: 170px 70px;
+      }
+      .scale-text {
+        text-align: center;
+        font-weight: 700;
+        min-height: 1.5em;
+      }
+      .moves {
+        display: grid;
+        gap: 10px;
+      }
+      .slider {
+        display: grid;
+        gap: 6px;
+      }
+      .slider input {
+        width: 100%;
+        min-height: 44px;
+        accent-color: var(--biro);
+      }
+      .lines {
+        display: grid;
+        gap: 4px;
+        margin: 6px 0;
+      }
+      .lines .eq {
+        font-size: 1.2rem;
+      }
+      .lines .eq.new {
+        background: var(--hi-soft);
+        border-radius: 8px;
+      }
+      .click {
+        text-align: center;
+      }
+      .click .big {
+        font-family: var(--hand);
+        font-size: 2rem;
+        color: var(--biro-edge);
+      }
+      .answer {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .answer input {
+        flex: 1;
+        min-width: 0;
+        min-height: 48px;
+        font: inherit;
+        font-size: 1.2rem;
+        padding: 8px 12px;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .stars {
+        font-family: var(--hand);
+        font-size: 1.6rem;
+        text-align: center;
+      }
+      .jump {
+        font-size: 0.8rem;
+        text-align: center;
+      }
+      .jump a {
+        color: var(--biro-edge);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="app">
+      <div class="top">
+        <svg class="pip" viewBox="8 2 104 108" role="img" aria-label="Pip, the Home button">
+          <polygon points="18,52 30,8 54,36" fill="#FF7A2F" />
+          <polygon points="27,42 31,20 45,35" fill="#3A2622" />
+          <polygon points="102,52 90,8 66,36" fill="#E35F17" />
+          <polygon points="93,42 89,20 75,35" fill="#3A2622" />
+          <polygon points="18,52 54,36 60,36 60,106 32,82" fill="#FF7A2F" />
+          <polygon points="60,36 66,36 102,52 88,82 60,106" fill="#E35F17" />
+          <polygon points="36,74 60,64 84,74 60,106" fill="#F7F3EE" />
+          <polygon points="40,58 47,52 52,59 45,63" fill="#3A2622" />
+          <polygon points="80,58 73,52 68,59 75,63" fill="#3A2622" />
+          <polygon points="53,90 67,90 60,98" fill="#3A2622" />
+        </svg>
+        <div
+          class="progress"
+          role="progressbar"
+          aria-label="Lesson progress"
+          aria-valuemin="0"
+          aria-valuemax="5"
+          id="bar"
+        >
+          <span id="barfill"></span>
+        </div>
+        <span class="xp" id="xp">0 XP</span>
+      </div>
+      <main id="screen" class="stack" aria-live="polite"></main>
+      <p class="jump muted">
+        Mockup states: <a href="?s=intro">intro</a> · <a href="?s=p1">puzzle 1</a> ·
+        <a href="?s=p1-wrong">wrong move</a> · <a href="?s=p2">puzzle 2</a> ·
+        <a href="?s=p2-hint">hint</a> · <a href="?s=p3">puzzle 3</a> ·
+        <a href="?s=click">click</a> · <a href="?s=handoff">questions</a> ·
+        <a href="?s=end">end</a> · <a href="#" id="theme">dark/light</a>
+      </p>
+    </div>
+    <script>
+      /*
+       * Mockup only. Maths is from verified-pipeline items in content/items/gcse-maths-higher/algebra/a17.json
+       * (status: draft until the owner signs them off):
+       *   puzzle 1  gcse-maths-h-a17-0110  Solve 3x = 18            hint and check from the item
+       *   puzzle 2  gcse-maths-h-a17-0101  Solve 4x + 7 = 31         steps 4x = 24, x = 6; hint from the item
+       *   puzzle 3  gcse-maths-h-a17-0103  Solve 7x - 4 = 3x + 20    steps 4x - 4 = 20, 4x = 24, x = 6
+       *   question  gcse-maths-h-a17-0105  Solve 2 - 3x = 11         steps -3x = 9, x = -3; hint from the item
+       * Puzzle moves are not stored: only the normal question afterwards counts, as today.
+       */
+      const $ = (s) => document.querySelector(s);
+      const screen = $('#screen');
+      const params = new URLSearchParams(location.search);
+      let state = params.get('s') || 'intro';
+      let step = { take: 0, p3: 0, typed: '' };
+      const ORDER = ['intro', 'p1', 'p2', 'p3', 'handoff', 'end'];
+
+      // A balance scale: left and right are lists of 'x' (a bag) or a number of cubes. tilt: -1 left down, 0 level, 1 right down.
+      function scaleSvg(left, right, tilt, label) {
+        const draw = (items, x0) => {
+          let out = '',
+            col = 0,
+            row = 0;
+          const put = (w) => {
+            if (col + w > 9) {
+              col = 0;
+              row++;
+            }
+            const px = x0 + col * 12,
+              py = 58 - row * 12;
+            col += w;
+            return [px, py];
+          };
+          for (const it of items) {
+            if (it === 'x') {
+              const [px, py] = put(2);
+              out += `<g><rect x="${px}" y="${py - 10}" width="22" height="22" rx="6" fill="var(--hi)" stroke="var(--ink)" stroke-width="2"/><text x="${px + 11}" y="${py + 6}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">x</text></g>`;
+            } else
+              for (let i = 0; i < it; i++) {
+                const [px, py] = put(1);
+                out += `<rect x="${px}" y="${py}" width="10" height="10" fill="var(--biro-soft)" stroke="var(--biro-edge)" stroke-width="1.5"/>`;
+              }
+          }
+          return out;
+        };
+        const deg = tilt * 8;
+        return `<svg class="scale" viewBox="0 0 340 190" role="img" aria-label="${label}">
+    <polygon points="160,184 180,184 170,76" fill="var(--ink-soft)"/>
+    <g class="beam" style="transform: rotate(${deg}deg)">
+      <line x1="40" y1="70" x2="300" y2="70" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="170" cy="70" r="7" fill="var(--ink)"/>
+      <g transform="translate(14 6)">${draw(left, 0)}</g>
+      <g transform="translate(214 6)">${draw(right, 0)}</g>
+      <path d="M8 76 h124 l-10 16 h-104 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M208 76 h124 l-10 16 h-104 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+    </g></svg>`;
+      }
+
+      function dots(i) {
+        return `<div class="steps" aria-label="Step ${i} of 3">${[1, 2, 3].map((n) => `<i class="${n < i ? 'on' : n === i ? 'now' : ''}"></i>`).join('')}</div>`;
+      }
+
+      const views = {
+        intro: () => `
+    <div class="card">
+      <p class="muted hand">Linear equations · hands-on start</p>
+      <h1>Keep it balanced</h1>
+      ${scaleSvg(['x', 'x', 'x'], [18], 0, 'A level scale: 3 bags of x on the left, 18 cubes on the right.')}
+      <p>An equation is a balance. Three short puzzles, then the usual questions.</p>
+      <p class="muted">Each bag holds the same unknown number of cubes: x.</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn btn--primary btn--block" data-go="p1">Start</button>`,
+
+        p1: (wrong, hinted) => `
+    <div class="card">
+      ${dots(1)}
+      <h2>3 bags balance 18 cubes</h2>
+      <p class="eq">3x = 18</p>
+      ${scaleSvg(
+        wrong ? ['x', 'x', 'x'] : step.p1done ? ['x'] : ['x', 'x', 'x'],
+        wrong ? [15] : step.p1done ? [6] : [18],
+        wrong ? -1 : 0,
+        wrong
+          ? 'The scale tipped: 3 bags on the left, 15 cubes on the right.'
+          : step.p1done
+            ? 'Level: 1 bag balances 6 cubes.'
+            : 'Level: 3 bags balance 18 cubes.',
+      )}
+      <p class="scale-text" role="status">${wrong ? 'It tipped.' : step.p1done ? 'x = 6. Check: 3 × 6 = 18.' : 'Level.'}</p>
+      ${wrong ? `<p class="note note--wrong">You changed one side only, so it tipped. Do the same to both sides.</p>` : ''}
+      ${hinted ? `<p class="note note--hint"><b>Hint:</b> Do the inverse of multiplying by 3 to both sides.</p>` : ''}
+    </div>
+    ${
+      step.p1done
+        ? `<button class="btn btn--primary btn--block" data-go="p2">Next puzzle</button>`
+        : `
+    <div class="moves">
+      <button class="btn chip" data-act="p1-split">Split both sides into 3 equal groups</button>
+      <button class="btn chip" data-act="p1-wrong">Take 3 cubes off the right only</button>
+      ${wrong ? `<button class="btn chip" data-act="p1-undo">Undo</button>` : ''}
+      <button class="btn chip" data-act="p1-hint" aria-pressed="${hinted ? 'true' : 'false'}">Hint</button>
+    </div>`
+    }`,
+
+        p2: (wrong, hinted) => {
+          const t = step.take,
+            done = step.p2done;
+          const left = done ? ['x'] : ['x', 'x', 'x', 'x', 7 - t],
+            right = done ? [6] : [31 - t];
+          const eq = done
+            ? 'x = 6'
+            : t === 7
+              ? '4x = 24'
+              : t === 0
+                ? '4x + 7 = 31'
+                : `4x + ${7 - t} = ${31 - t}`;
+          return `
+    <div class="card">
+      ${dots(2)}
+      <h2>Clear the loose cubes</h2>
+      <p class="eq">${eq}</p>
+      ${scaleSvg(
+        wrong ? ['x', 'x', 'x', 'x'] : left,
+        wrong ? [31] : right,
+        wrong ? 1 : 0,
+        wrong
+          ? 'The scale tipped: 4 bags on the left, 31 cubes on the right.'
+          : `Level: ${done ? '1 bag balances 6 cubes' : `4 bags and ${7 - t} cubes balance ${31 - t} cubes`}.`,
+      )}
+      <p class="scale-text" role="status">${wrong ? 'It tipped.' : done ? 'x = 6' : 'Level.'}</p>
+      ${wrong ? `<p class="note note--wrong">The 7 came off the left only, so it tipped. Take the same from both sides.</p>` : ''}
+      ${hinted ? `<p class="note note--hint"><b>Hint:</b> Undo the + 7 first, then divide by the number multiplying x.</p>` : ''}
+    </div>
+    ${
+      done
+        ? `<button class="btn btn--primary btn--block" data-go="p3">Next puzzle</button>`
+        : `
+    <div class="moves">
+      <label class="slider"><span>Take cubes off <b>both</b> sides: <b id="tv">${t}</b></span>
+        <input type="range" min="0" max="7" step="1" value="${t}" id="take" ${wrong ? 'disabled' : ''}
+          aria-valuetext="${t} cubes off each side"></label>
+      ${
+        t === 7 && !wrong
+          ? `<button class="btn chip" data-act="p2-div">Split both sides into 4 equal groups</button>`
+          : wrong
+            ? `<button class="btn chip" data-act="p2-undo">Undo</button>`
+            : `<button class="btn chip" data-act="p2-wrong">Take the 7 off the left only</button>`
+      }
+      <button class="btn chip" data-act="p2-hint" aria-pressed="${hinted ? 'true' : 'false'}">Hint</button>
+    </div>`
+    }`;
+        },
+
+        p3: () => {
+          const lines = ['7x − 4 = 3x + 20', '4x − 4 = 20', '4x = 24', 'x = 6'];
+          const moves = [['− 3x from both sides'], ['+ 4 to both sides'], ['÷ 4 on both sides']];
+          const n = step.p3;
+          return `
+    <div class="card">
+      ${dots(3)}
+      <h2>Now without the scale</h2>
+      <p class="muted">Bags on both sides. Pick a move: it happens to both sides at once.</p>
+      <div class="lines">${lines
+        .slice(0, n + 1)
+        .map((l, i) => `<p class="eq ${i === n && n ? 'new' : ''}">${l}</p>`)
+        .join('')}</div>
+    </div>
+    <div class="moves">
+      ${
+        n < 3
+          ? moves
+              .map(
+                ([m], i) =>
+                  `<button class="btn chip" data-act="p3-${i}" ${i !== n ? 'aria-disabled="true"' : ''}>${m}</button>`,
+              )
+              .join('') + `<p class="muted" id="p3say" role="status"></p>`
+          : `<button class="btn btn--primary btn--block" data-go="click">See what you did</button>`
+      }
+    </div>`;
+        },
+
+        click: () => `
+    <div class="card click">
+      <p class="big">It clicks!</p>
+      <p>You never needed the scale. Every move was the same on both sides, so the equation stayed balanced.</p>
+      <p class="eq">7 × 6 − 4 = 38<br>3 × 6 + 20 = 38</p>
+      <p class="muted">Both sides match, so x = 6 is right.</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn btn--primary btn--block" data-go="handoff">On to the questions</button>`,
+
+        handoff: () => {
+          const v = step.typed.trim().replace('−', '-');
+          const checked = step.checked;
+          const right = checked && v === '-3';
+          return `
+    <div class="card">
+      <p class="muted hand">Question 1 of 5</p>
+      <p class="eq">Solve 2 − 3x = 11</p>
+      <label class="answer"><span class="visually-hidden">Your answer</span><b>x =</b>
+        <input id="ans" inputmode="text" autocomplete="off" value="${step.typed}" ${checked && right ? 'disabled' : ''}></label>
+      ${
+        checked
+          ? right
+            ? `<div class="note note--ok"><b>Right!</b><div class="lines"><p class="eq">−3x = 9</p><p class="eq">x = −3</p></div></div>`
+            : `<p class="note note--wrong">Not quite. <b>Hint:</b> Take 2 from both sides, then divide by the number multiplying x. Watch the sign.</p>`
+          : ''
+      }
+    </div>
+    <div class="spacer"></div>
+    ${
+      right
+        ? `<button class="btn btn--primary btn--block" data-go="end">Continue</button>`
+        : `<button class="btn btn--primary btn--block" data-act="check" ${v ? '' : 'disabled'}>Check</button>`
+    }`;
+        },
+
+        end: () => `
+    <div class="card" style="text-align:center">
+      <h1>Lesson done</h1>
+      <p class="stars" aria-label="3 stars">★ ★ ★</p>
+      <p><b>+25 XP</b> · 5 of 5 right</p>
+      <p class="muted">Hands-on start done: balancing equations.</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn btn--primary btn--block" data-go="intro">Back to the map</button>`,
+      };
+
+      function render() {
+        const [base, mod] = state.split('-');
+        const v = views[base];
+        screen.innerHTML = v(mod === 'wrong', mod === 'hint');
+        const i = ORDER.indexOf(base === 'click' ? 'p3' : base);
+        $('#barfill').style.width = `${(Math.max(0, i) / 5) * 100}%`;
+        $('#bar').setAttribute('aria-valuenow', String(Math.max(0, i)));
+        $('#xp').textContent =
+          base === 'end' ? '25 XP' : base === 'handoff' && step.checked ? '5 XP' : '0 XP';
+        const take = $('#take');
+        if (take)
+          take.addEventListener('input', (e) => {
+            step.take = Number(e.target.value);
+            render();
+            $('#take')?.focus();
+          });
+        const ans = $('#ans');
+        if (ans)
+          ans.addEventListener('input', (e) => {
+            step.typed = e.target.value;
+            step.checked = false;
+            render();
+            const a = $('#ans');
+            a.focus();
+            a.setSelectionRange(a.value.length, a.value.length);
+          });
+        screen.querySelector('h1, h2')?.setAttribute('tabindex', '-1');
+      }
+
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-go], [data-act]');
+        if (!b) return;
+        if (b.id === 'theme') return;
+        if (b.dataset.go) {
+          state = b.dataset.go;
+          render();
+          screen.querySelector('h1, h2, .eq')?.focus?.();
+          return;
+        }
+        const a = b.dataset.act;
+        if (a === 'p1-split') {
+          step.p1done = true;
+          state = 'p1';
+        }
+        if (a === 'p1-wrong') state = 'p1-wrong';
+        if (a === 'p1-undo') state = 'p1';
+        if (a === 'p1-hint') state = state === 'p1-hint' ? 'p1' : 'p1-hint';
+        if (a === 'p2-wrong') state = 'p2-wrong';
+        if (a === 'p2-undo') state = 'p2';
+        if (a === 'p2-hint') state = state === 'p2-hint' ? 'p2' : 'p2-hint';
+        if (a === 'p2-div') {
+          step.p2done = true;
+          state = 'p2';
+        }
+        if (a && a.startsWith('p3-')) {
+          const i = Number(a.slice(3));
+          if (i === step.p3) step.p3++;
+          else {
+            render();
+            $('#p3say').textContent = [
+              'First, get the x terms on one side: take 3x from both sides.',
+              'Next, get the numbers on the other side: add 4 to both sides.',
+              'Last, divide both sides by 4.',
+            ][step.p3];
+            return;
+          }
+        }
+        if (a === 'check') step.checked = true;
+        render();
+      });
+      $('#theme').addEventListener('click', (e) => {
+        e.preventDefault();
+        const r = document.documentElement;
+        r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+      });
+      if (params.get('theme')) document.documentElement.dataset.theme = params.get('theme');
+      if (state === 'click') step.p3 = 3;
+      if (state === 'end' || state === 'handoff') {
+        /* fresh question */
+      }
+      render();
+    </script>
+  </body>
+</html>
