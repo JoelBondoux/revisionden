@@ -1,0 +1,499 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-nested-call-01",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-nested-call",
+    "expected_seconds": 120,
+    "prompt": "This program passes the result of one function straight into another. What does it print?",
+    "look_alike": "cs-function-nested",
+    "code": "function scale(n)\n    return n * 2\nendfunction\nfunction shift(n)\n    return n + 4\nendfunction\nprint(scale(shift(9)))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["26"] },
+    "marks": 1,
+    "hint": "Work out the inner call first, then give its result to the outer function.",
+    "explanation": "The inner call runs first: shift(9) returns 13, then scale(13) returns 26, so the program prints 26.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-nested-call", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-nested-call v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-nested-call (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the inner and outer return values the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-nested-call-02",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-nested-call",
+    "expected_seconds": 120,
+    "prompt": "This program passes the result of one function straight into another. What does it print?",
+    "look_alike": "cs-function-nested",
+    "code": "function scale(n)\n    return n * 4\nendfunction\nfunction shift(n)\n    return n + 7\nendfunction\nprint(scale(shift(9)))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["64"] },
+    "marks": 1,
+    "hint": "Work out the inner call first, then give its result to the outer function.",
+    "explanation": "The inner call runs first: shift(9) returns 16, then scale(16) returns 64, so the program prints 64.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-nested-call", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-nested-call v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-nested-call (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the inner and outer return values the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-nested-call-03",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-nested-call",
+    "expected_seconds": 120,
+    "prompt": "This program passes the result of one function straight into another. What does it print?",
+    "look_alike": "cs-function-nested",
+    "code": "function scale(n)\n    return n * 5\nendfunction\nfunction shift(n)\n    return n + 2\nendfunction\nprint(scale(shift(6)))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["40"] },
+    "marks": 1,
+    "hint": "Work out the inner call first, then give its result to the outer function.",
+    "explanation": "The inner call runs first: shift(6) returns 8, then scale(8) returns 40, so the program prints 40.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-nested-call", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-nested-call v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-nested-call (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the inner and outer return values the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-nested-call-04",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-nested-call",
+    "expected_seconds": 120,
+    "prompt": "This program passes the result of one function straight into another. What does it print?",
+    "look_alike": "cs-function-nested",
+    "code": "function scale(n)\n    return n * 4\nendfunction\nfunction shift(n)\n    return n + 7\nendfunction\nprint(shift(scale(5)))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["27"] },
+    "marks": 1,
+    "hint": "Work out the inner call first, then give its result to the outer function.",
+    "explanation": "The inner call runs first: scale(5) returns 20, then shift(20) returns 27, so the program prints 27.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-nested-call", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-nested-call v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-nested-call (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the inner and outer return values the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-nested-call-05",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-nested-call",
+    "expected_seconds": 120,
+    "prompt": "This program passes the result of one function straight into another. What does it print?",
+    "look_alike": "cs-function-nested",
+    "code": "function scale(n)\n    return n * 5\nendfunction\nfunction shift(n)\n    return n + 3\nendfunction\nprint(scale(shift(3)))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["30"] },
+    "marks": 1,
+    "hint": "Work out the inner call first, then give its result to the outer function.",
+    "explanation": "The inner call runs first: shift(3) returns 6, then scale(6) returns 30, so the program prints 30.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-nested-call", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-nested-call v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-nested-call (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the inner and outer return values the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-nested-call-06",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-nested-call",
+    "expected_seconds": 120,
+    "prompt": "This program passes the result of one function straight into another. What does it print?",
+    "look_alike": "cs-function-nested",
+    "code": "function scale(n)\n    return n * 5\nendfunction\nfunction shift(n)\n    return n + 7\nendfunction\nprint(scale(shift(6)))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["65"] },
+    "marks": 1,
+    "hint": "Work out the inner call first, then give its result to the outer function.",
+    "explanation": "The inner call runs first: shift(6) returns 13, then scale(13) returns 65, so the program prints 65.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-nested-call", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-nested-call v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-nested-call (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the inner and outer return values the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-nested-call-07",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-nested-call",
+    "expected_seconds": 120,
+    "prompt": "This program passes the result of one function straight into another. What does it print?",
+    "look_alike": "cs-function-nested",
+    "code": "function scale(n)\n    return n * 2\nendfunction\nfunction shift(n)\n    return n + 4\nendfunction\nprint(shift(scale(6)))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["16"] },
+    "marks": 1,
+    "hint": "Work out the inner call first, then give its result to the outer function.",
+    "explanation": "The inner call runs first: scale(6) returns 12, then shift(12) returns 16, so the program prints 16.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-nested-call", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-nested-call v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-nested-call (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the inner and outer return values the explanation gives are right."
+        }
+      ]
+    }
+  }
+]

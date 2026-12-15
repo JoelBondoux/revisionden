@@ -987,6 +987,130 @@ def _check_missing_arg(p, item):
     return errors
 
 
+# ---- more forms on 2.2.1 (d) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _swap_program(x: int, y: int, k: int) -> str:
+    return (f"procedure change(a:byRef, b:byVal)\n    a = a + b * {k}\nendprocedure\n"
+            f"x = {x}\ny = {y}\nchange(x, y)\nchange(y, x)\nprint(x)\nprint(y)")
+
+
+def _swap_text(x: int, y: int, k: int) -> tuple[str, str]:
+    x1 = x + y * k
+    y1 = y + x1 * k
+    return (f"In change(x, y), a refers to x, so x becomes {x} + {y} × {k} = {x1} and y stays "
+            f"{y}. In change(y, x), a refers to y, so y becomes {y} + {x1} × {k} = {y1} and x "
+            f"stays {x1}. The program prints {x1}, then {y1}."), f"{x1}, {y1}"
+
+
+def _write_swapped(p):
+    x, y, k = p["x"], p["y"], p["k"]
+    program = _swap_program(x, y, k)
+    out = _run(program)
+    explanation, _ = _swap_text(x, y, k)
+    return _short(
+        "The procedure change is called twice, with its arguments swapped the second time. What "
+        "does the program print? Give the two numbers in order, separated by commas.\n\n"
+        + program,
+        ", ".join(out),
+        "In each call, only the variable passed to a can change; b is a copy.",
+        explanation)
+
+
+def _check_swapped(p, item):
+    src = _program(item)
+    if not re.search(r"^procedure change\(a:byRef, b:byVal\)$", src, re.M):
+        return ["the parameters are not a:byRef, b:byVal"]
+    if "change(x, y)\nchange(y, x)" not in src:
+        return ["the calls are not change(x, y) then change(y, x)"]
+    k = int(_find(r"^    a = a \+ b \* (\d+)$", src).group(1))
+    x = int(_find(r"^x = (-?\d+)$", src).group(1))
+    y = int(_find(r"^y = (-?\d+)$", src).group(1))
+    explanation, answer = _swap_text(x, y, k)
+    errors = _same(item, answer)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's values after each call are wrong")
+    return errors
+
+
+def _nested_program(m: int, k: int, scale_inside: bool) -> str:
+    call = "shift(scale(n))" if scale_inside else "scale(shift(n))"
+    return (f"function scale(n)\n    return n * {m}\nendfunction\n"
+            f"function shift(n)\n    return n + {k}\nendfunction\nprint({call})")
+
+
+def _nested_text(m: int, k: int, n: int, scale_inside: bool) -> tuple[str, str]:
+    if scale_inside:
+        mid, out = n * m, n * m + k
+        steps = f"scale({n}) returns {mid}, then shift({mid}) returns {out}"
+    else:
+        mid, out = n + k, (n + k) * m
+        steps = f"shift({n}) returns {mid}, then scale({mid}) returns {out}"
+    return f"The inner call runs first: {steps}, so the program prints {out}.", str(out)
+
+
+def _write_nested(p):
+    m, k, n, inside = p["m"], p["k"], p["n"], bool(p["order"])
+    program = _nested_program(m, k, inside).replace("(n))", f"({n}))")
+    explanation, _ = _nested_text(m, k, n, inside)
+    return _short(
+        "This program passes the result of one function straight into another. What does it "
+        f"print?\n\n{program}",
+        _run(program)[-1],
+        "Work out the inner call first, then give its result to the outer function.",
+        explanation)
+
+
+def _check_nested(p, item):
+    src = _program(item)
+    m = int(_find(r"^    return n \* (\d+)$", src).group(1))
+    k = int(_find(r"^    return n \+ (\d+)$", src).group(1))
+    outer, inner, n = _find(r"^print\((\w+)\((\w+)\((\d+)\)\)\)$", src).groups()
+    if {outer, inner} != {"scale", "shift"}:
+        return ["the print does not nest scale and shift"]
+    explanation, out = _nested_text(m, k, int(n), inner == "scale")
+    errors = _same(item, out)
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's return values are wrong")
+    return errors
+
+
+def _count_program(k: int, r: int, top: int) -> str:
+    return (f"function check(n)\n    return n MOD {k} == {r}\nendfunction\ncount = 0\n"
+            f"for i = 1 to {top}\n    if check(i) then\n        count = count + 1\n"
+            f"    endif\nnext i\nprint(count)")
+
+
+def _count_text(k: int, r: int, top: int, hits) -> str:
+    return (f"check(i) is true when i MOD {k} is {r}, which for i from 1 to {top} means "
+            f"{_list([str(h) for h in hits])}, so the program prints {len(hits)}.")
+
+
+def _write_true_count(p):
+    k, r, top = p["k"], p["r"], p["top"]
+    program = _count_program(k, r, top)
+    # the engine traces which values pass: the same program printing i when check is true
+    traced = program.replace("        count = count + 1\n",
+                             "        count = count + 1\n        print(i)\n")
+    hits = [int(v) for v in _run(traced)[:-1]]
+    return _short(
+        "This program counts how many times the function check returns true. What does it "
+        f"print?\n\n{program}",
+        _run(program)[-1],
+        "Work out which values of i make check return true, then count them.",
+        _count_text(k, r, top, hits))
+
+
+def _check_true_count(p, item):
+    src = _program(item)
+    k, r = map(int, _find(r"^    return n MOD (\d+) == (\d+)$", src).groups())
+    top = int(_find(r"^for i = 1 to (\d+)$", src).group(1))
+    hits = list(range(r if r else k, top + 1, k))  # by a range of the right remainder
+    errors = _same(item, str(len(hits)))
+    if item.get("explanation") != _count_text(k, r, top, hits):
+        errors.append("the explanation's values of i are wrong")
+    return errors
+
+
 # ---- the templates ----
 
 # ---- more forms on 2.2.1 (c) (lead 2026-12-10, ceiling 6): each asks a different thing ----
@@ -1190,6 +1314,12 @@ ESTABLISHED = {
                          "states for x and y are right.",
     "byref-which-param": "only that parameter being byRef gives the stated output, and the values "
                          "the explanation gives for each case are right.",
+    "byref-swapped-calls": "the program prints those two numbers, and the value each call gives "
+                           "its byRef variable, as the explanation states, is right.",
+    "function-nested-call": "the program prints that number, and the inner and outer return "
+                            "values the explanation gives are right.",
+    "function-true-count": "the program prints that count, and the values of i the explanation "
+                           "lists are exactly those that make check return true.",
     "function-missing-arg": "that argument makes the program print the stated number, and the "
                             "working the explanation states is right.",
     "function-calls": "the program prints that number, and the two return values the "
@@ -1330,6 +1460,19 @@ TEMPLATES = [
     _t("byref-which-param", "d", "2-2-1", _write_byref_which, _check_byref_which,
        [_p("x", 2, 15), _p("y", 2, 9), _p("k", 2, 4), _p("ref", 0, 1)],
        facts=(BYREF_FACT,), difficulty=3, seconds=120),
+    _t("byref-swapped-calls", "d", "2-2-1", _write_swapped, _check_swapped,
+       [_p("x", 2, 12), _p("y", 2, 9), _p("k", 2, 3)],
+       [Rule("x and y start different", lambda p: p["x"] != p["y"])],
+       facts=(BYREF_FACT,), difficulty=3, seconds=150),
+    _t("function-nested-call", "d", "2-2-1", _write_nested, _check_nested,
+       [_p("m", 2, 5), _p("k", 2, 9), _p("n", 2, 9), _p("order", 0, 1)],
+       facts=(FUNCTION_FACT,)),
+    _t("function-true-count", "d", "2-2-1", _write_true_count, _check_true_count,
+       [_p("k", 3, 5), _p("r", 0, 4), _p("top", 10, 20)],
+       [Rule("the remainder is below the divisor and three to six values pass",
+             lambda p: p["r"] < p["k"]
+             and 3 <= len(range(p["r"] if p["r"] else p["k"], p["top"] + 1, p["k"])) <= 6)],
+       facts=(FUNCTION_FACT, MOD_FACT, FOR_FACT, IF_FACT)),
     _t("function-missing-arg", "d", "2-2-1", _write_missing_arg, _check_missing_arg,
        [_p("a", 2, 9), _p("k", 1, 20), _p("c", 2, 9), _p("d", 2, 9)],
        facts=(FUNCTION_FACT,), difficulty=2, seconds=90),
@@ -1384,4 +1527,7 @@ LOOK_ALIKE = {
     # 2.2.1 (d)
     "cs-byref-which": ("byref-which-param",),
     "cs-function-missing-arg": ("function-missing-arg",),
+    "cs-byref-swapped": ("byref-swapped-calls",),
+    "cs-function-nested": ("function-nested-call",),
+    "cs-function-true-count": ("function-true-count",),
 }

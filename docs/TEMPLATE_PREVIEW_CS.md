@@ -4031,6 +4031,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
 - Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-07`. Checks: grounded-writing pass, maths-engine pass.
 
+## alevel-cs-ocr-2-2-1-d-byref-swapped-calls (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 32, 103
+- **Explanation:** In change(x, y), a refers to x, so x becomes 11 + 7 × 3 = 32 and y stays 7. In change(y, x), a refers to y, so y becomes 7 + 32 × 3 = 103 and x stays 32. The program prints 32, then 103.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 17, 37
+- **Explanation:** In change(x, y), a refers to x, so x becomes 11 + 3 × 2 = 17 and y stays 3. In change(y, x), a refers to y, so y becomes 3 + 17 × 2 = 37 and x stays 17. The program prints 17, then 37.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 27, 86
+- **Explanation:** In change(x, y), a refers to x, so x becomes 12 + 5 × 3 = 27 and y stays 5. In change(y, x), a refers to y, so y becomes 5 + 27 × 3 = 86 and x stays 27. The program prints 27, then 86.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 8, 18
+- **Explanation:** In change(x, y), a refers to x, so x becomes 4 + 2 × 2 = 8 and y stays 2. In change(y, x), a refers to y, so y becomes 2 + 8 × 2 = 18 and x stays 8. The program prints 8, then 18.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 21, 67
+- **Explanation:** In change(x, y), a refers to x, so x becomes 9 + 4 × 3 = 21 and y stays 4. In change(y, x), a refers to y, so y becomes 4 + 21 × 3 = 67 and x stays 21. The program prints 21, then 67.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 16, 34
+- **Explanation:** In change(x, y), a refers to x, so x becomes 12 + 2 × 2 = 16 and y stays 2. In change(y, x), a refers to y, so y becomes 2 + 16 × 2 = 34 and x stays 16. The program prints 16, then 34.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. The procedure change is called twice, with its arguments swapped the second time. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 18, 40
+- **Explanation:** In change(x, y), a refers to x, so x becomes 10 + 4 × 2 = 18 and y stays 4. In change(y, x), a refers to y, so y becomes 4 + 18 × 2 = 40 and x stays 18. The program prints 18, then 40.
+- **Hint:** In each call, only the variable passed to a can change; b is a copy.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-swapped-calls-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-function-nested-call (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 26
+- **Explanation:** The inner call runs first: shift(9) returns 13, then scale(13) returns 26, so the program prints 26.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 64
+- **Explanation:** The inner call runs first: shift(9) returns 16, then scale(16) returns 64, so the program prints 64.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 40
+- **Explanation:** The inner call runs first: shift(6) returns 8, then scale(8) returns 40, so the program prints 40.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 27
+- **Explanation:** The inner call runs first: scale(5) returns 20, then shift(20) returns 27, so the program prints 27.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 30
+- **Explanation:** The inner call runs first: shift(3) returns 6, then scale(6) returns 30, so the program prints 30.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 65
+- **Explanation:** The inner call runs first: shift(6) returns 13, then scale(13) returns 65, so the program prints 65.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program passes the result of one function straight into another. What does it print?
+
+- **Answer:** 16
+- **Explanation:** The inner call runs first: scale(6) returns 12, then shift(12) returns 16, so the program prints 16.
+- **Hint:** Work out the inner call first, then give its result to the outer function.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-nested-call-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-function-true-count (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 4
+- **Explanation:** check(i) is true when i MOD 3 is 0, which for i from 1 to 13 means 3, 6, 9 and 12, so the program prints 4.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 6
+- **Explanation:** check(i) is true when i MOD 3 is 2, which for i from 1 to 17 means 2, 5, 8, 11, 14 and 17, so the program prints 6.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 4
+- **Explanation:** check(i) is true when i MOD 5 is 1, which for i from 1 to 16 means 1, 6, 11 and 16, so the program prints 4.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 3
+- **Explanation:** check(i) is true when i MOD 5 is 4, which for i from 1 to 16 means 4, 9 and 14, so the program prints 3.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 3
+- **Explanation:** check(i) is true when i MOD 5 is 4, which for i from 1 to 15 means 4, 9 and 14, so the program prints 3.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 4
+- **Explanation:** check(i) is true when i MOD 5 is 1, which for i from 1 to 18 means 1, 6, 11 and 16, so the program prints 4.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program counts how many times the function check returns true. What does it print?
+
+- **Answer:** 6
+- **Explanation:** check(i) is true when i MOD 3 is 0, which for i from 1 to 18 means 3, 6, 9, 12, 15 and 18, so the program prints 6.
+- **Hint:** Work out which values of i make check return true, then count them.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-true-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-2-2-1-d-function-missing-arg (alevel-cs-ocr-2-2-1-d, 7 questions)
 
 ### 1. This program prints 46. The variable k holds a whole number from 1 to 20. What is k?
