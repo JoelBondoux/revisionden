@@ -59,6 +59,13 @@ RR_FACT = _fact(
     "How does round robin scheduling share the processor between processes?")
 
 
+WAIT_FACT = _fact(
+    "A process's waiting time is the time from its arrival to its finish, less the processor "
+    "time it needs.",
+    "How is a process's waiting time worked out from its arrival, finish and the processor time "
+    "it needs?")
+
+
 # ---- reading a question back ----
 
 def _list(values) -> str:
@@ -72,7 +79,7 @@ def _ints(text: str) -> list[int]:
 
 def parse_processes(prompt: str) -> tuple[list[Process], str]:
     """The processes a question describes, and the process it asks about (or "" if none)."""
-    names = re.search(r"^Processes ([A-Z](?:, [A-Z])* and [A-Z]) ", prompt)
+    names = re.search(r"Processes ([A-Z](?:, [A-Z])* and [A-Z]) ", prompt)
     needs = re.search(r" need ([\d, ]+ and \d+) units of processor time", prompt)
     if not names or not needs:
         raise ValueError(f"the question does not list its processes: {prompt!r}")
@@ -326,6 +333,201 @@ def _check_rr(p, item):
     return _check(item, _round_robin(parse_processes(item["prompt"])[0], _quantum(item["prompt"])))
 
 
+# ---- more forms (lead 2026-12-11): each its own family; each text is built by one function
+# that the writer feeds the engine's schedule and the recheck feeds its own ----
+
+def _run_text(slices) -> str:
+    return _list(f"{n} from {a} to {b}" for n, a, b in slices)
+
+
+def _waiting_text(procs, target, slices):
+    me = next(p for p in procs if p.name == target)
+    end = max(e for n, _, e in slices if n == target)
+    wait = end - me.arrives - me.needs
+    return (f"{_stretches(slices)}, so process {target} finishes at time {end}; it arrived at "
+            f"{me.arrives} and needs {me.needs}, so it waits {end} - {me.arrives} - {me.needs} = "
+            f"{wait}."), str(wait)
+
+
+def _waiting_prompt(p):
+    procs = _processes(p)
+    target = NAMES[p["t"]]
+    return procs, target, (f"How many time units does process {target} spend waiting, between "
+                           f"arriving and finishing, with {SJF_RULE}, and {NO_SWITCH}? "
+                           f"{_describe(procs)}")
+
+
+def _write_waiting(p):
+    procs, target, prompt = _waiting_prompt(p)
+    explanation, wait = _waiting_text(procs, target, scheduling.sjf(procs).slices)
+    return {"prompt": prompt, "answer": {"accepted": [wait]},
+            "hint": "Draw the time line; the waiting time runs from arriving to finishing, less "
+                    "the time the process needs.",
+            "explanation": explanation}
+
+
+def _check_waiting(p, item):
+    procs, _ = parse_processes(item["prompt"])
+    target = re.search(r"does process ([A-Z]) spend waiting", item["prompt"]).group(1)
+    explanation, wait = _waiting_text(procs, target, _sjf(procs))
+    errors = [] if item["answer"]["accepted"] == [wait] else [
+        f"answer {item['answer']['accepted']}, recomputed {wait}"]
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's run times, finish, arrival or need are wrong")
+    return errors
+
+
+ALGORITHMS = (("first come first served", "FCFS"), ("shortest job first", "SJF"),
+              ("shortest remaining time", "SRT"))
+
+
+def _which_text(runs) -> str:
+    return (f"First come first served would run {_run_text(runs[0])}; shortest job first would "
+            f"run {_run_text(runs[1])}; shortest remaining time would run {_run_text(runs[2])}.")
+
+
+def _which_prompt(procs, slices) -> str:
+    return (f"Which scheduling algorithm, first come first served, shortest job first or shortest "
+            f"remaining time, gives this run: {_run_text(slices)}? {_describe(procs)} There is "
+            f"{NO_SWITCH}.")
+
+
+def _write_which(p):
+    procs = _processes(p)
+    runs = [scheduling.fcfs(procs).slices, scheduling.sjf(procs).slices,
+            scheduling.srt(procs).slices]
+    name, short = ALGORITHMS[p["alg"]]
+    return {"prompt": _which_prompt(procs, runs[p["alg"]]),
+            "answer": {"accepted": [name, short]},
+            "hint": "Work out the run each algorithm would give, then compare.",
+            "explanation": _which_text(runs) + f" Only {name} gives the run in the question."}
+
+
+def _check_which(p, item):
+    procs, _ = parse_processes(item["prompt"])
+    listed = re.search(r"gives this run: (.+?)\? Processes", item["prompt"]).group(1)
+    runs = [_fcfs(procs), _sjf(procs), _srt(procs)]
+    matches = [i for i, run in enumerate(runs) if _run_text(run) == listed]
+    if len(matches) != 1:
+        return [f"{len(matches)} algorithms give the listed run, not exactly one"]
+    name, short = ALGORITHMS[matches[0]]
+    errors = [] if item["answer"]["accepted"] == [name, short] else [
+        f"answer {item['answer']['accepted']}, recomputed {name}"]
+    if item.get("explanation") != _which_text(runs) + f" Only {name} gives the run in the question.":
+        errors.append("the runs the explanation gives for the algorithms are wrong")
+    return errors
+
+
+def _average(total: int, count: int) -> str:
+    return str(total // count) if total % count == 0 else f"{total / count:g}"
+
+
+def _saving_text(procs, first, second):
+    def waits(slices):
+        return [max(e for n, _, e in slices if n == q.name) - q.arrives - q.needs for q in procs]
+    a, b = waits(first), waits(second)
+    n = len(procs)
+    who = _list(q.name for q in procs)
+    drop = (sum(a) - sum(b)) // n
+    return (f"First come first served: {_stretches(first)}, so the waits of {who} are {_list(a)}, "
+            f"average {_average(sum(a), n)}. Shortest job first: {_stretches(second)}, so the "
+            f"waits of {who} are {_list(b)}, average {_average(sum(b), n)}. {_average(sum(a), n)} - "
+            f"{_average(sum(b), n)} = {drop}."), str(drop)
+
+
+def _saving_prompt(procs) -> str:
+    return (f"By how many time units does the average waiting time fall if {SJF_RULE}, replaces "
+            f"first come first served scheduling? "
+            f"{_describe(procs, all_at_zero=True, queued=True)} There is {NO_SWITCH}.")
+
+
+def _write_saving(p):
+    procs = _processes(p, all_at_zero=True)
+    explanation, drop = _saving_text(procs, scheduling.fcfs(procs).slices,
+                                     scheduling.sjf(procs).slices)
+    return {"prompt": _saving_prompt(procs), "answer": {"accepted": [drop]},
+            "hint": "Work out each process's wait under each algorithm, average each set, then "
+                    "subtract.",
+            "explanation": explanation}
+
+
+def _check_saving(p, item):
+    procs, _ = parse_processes(item["prompt"])
+    explanation, drop = _saving_text(procs, _fcfs(procs), _sjf(procs))
+    errors = [] if item["answer"]["accepted"] == [drop] else [
+        f"answer {item['answer']['accepted']}, recomputed {drop}"]
+    if item.get("explanation") != explanation:
+        errors.append("the explanation's runs, waits or averages are wrong")
+    return errors
+
+
+RR_RULES = ("where a process that still needs time joins the back of the queue, a process gives "
+            f"up the processor as soon as it finishes, and there is {NO_SWITCH}")
+
+
+def _switch_text(slices):
+    return (f"{_stretches(slices)}: {len(slices)} turns, so the processor switches "
+            f"{len(slices) - 1} times."), str(len(slices) - 1)
+
+
+def _write_switches(p):
+    procs = _processes(p, all_at_zero=True)
+    prompt = (f"How many times does the processor switch from one process to another, with round "
+              f"robin scheduling and a time quantum of {p['q']} units, {RR_RULES}? "
+              f"{_describe(procs, all_at_zero=True, queued=True)}")
+    explanation, k = _switch_text(scheduling.round_robin(procs, p["q"]).slices)
+    return {"prompt": prompt, "answer": {"accepted": [k]},
+            "hint": "List the turns in order; a switch happens wherever one turn ends and a "
+                    "different process's turn begins.",
+            "explanation": explanation}
+
+
+def _check_switches(p, item):
+    procs, _ = parse_processes(item["prompt"])
+    explanation, k = _switch_text(_round_robin(procs, _quantum(item["prompt"])))
+    errors = [] if item["answer"]["accepted"] == [k] else [
+        f"answer {item['answer']['accepted']}, recomputed {k}"]
+    if item.get("explanation") != explanation:
+        errors.append("the turns or the count the explanation gives are wrong")
+    return errors
+
+
+SRT_RULE = ("shortest remaining time scheduling, where the arrived process with the least time "
+            "left always runs, so a new arrival that needs less time than the running process has "
+            "left interrupts it")
+
+
+def _running_text(slices, t):
+    who = next(n for n, a, b in slices if a <= t < b)
+    return f"{_stretches(slices)}, so from {t} to {t + 1} process {who} runs.", who
+
+
+def _write_running(p):
+    procs = _processes(p)
+    prompt = (f"Which process is running from time {p['at']} to time {p['at'] + 1}, with "
+              f"{SRT_RULE}, and {NO_SWITCH}? {_describe(procs)}")
+    explanation, who = _running_text(scheduling.srt(procs).slices, p["at"])
+    return {"prompt": prompt, "answer": {"accepted": [who]},
+            "hint": "Track how much time each arrived process has left, and check again at "
+                    "every arrival.",
+            "explanation": explanation}
+
+
+def _check_running(p, item):
+    procs, _ = parse_processes(item["prompt"])
+    t = int(re.search(r"running from time (\d+) to time", item["prompt"]).group(1))
+    explanation, who = _running_text(_srt(procs), t)
+    errors = [] if item["answer"]["accepted"] == [who] else [
+        f"answer {item['answer']['accepted']}, recomputed {who}"]
+    if item.get("explanation") != explanation:
+        errors.append("the stretches or the running process the explanation gives are wrong")
+    return errors
+
+
+def _at(slices, t):
+    return next((n for n, a, b in slices if a <= t < b), None)
+
+
 # ---- the templates ----
 
 ESTABLISHED = {
@@ -339,6 +541,16 @@ ESTABLISHED = {
                   "explanation lists is right.",
     "round-robin-finish": "the process finishes at that time, and each turn the explanation "
                           "lists is right.",
+    "sched-waiting": "the process waits that long, and the run times, finish, arrival and need "
+                     "the explanation states are right.",
+    "sched-which-algorithm": "exactly one of the three algorithms gives the run the question "
+                             "lists, and the runs the explanation gives for each are right.",
+    "sched-sjf-saving": "the average waiting time falls by that much, and the runs and waiting "
+                        "times the explanation gives for both algorithms are right.",
+    "rr-switches": "the processor switches that many times, and each turn the explanation lists "
+                   "is right.",
+    "srt-running-at": "that process runs in that time unit, and each stretch of processor time "
+                      "the explanation lists is right.",
 }
 
 
@@ -351,8 +563,10 @@ def _checked(write, recheck):
 
 
 def _t(slug, write, recheck, params, rules, fact, difficulty=2, seconds=150):
+    facts = fact if isinstance(fact, tuple) else (fact,)
+
     def written(p):
-        return {**write(p), "facts": [dict(fact)]}
+        return {**write(p), "facts": [dict(f) for f in facts]}
     return Template(
         id=f"{TOPIC}-{slug}", version=1, topic=TOPIC, learning_point=f"{TOPIC}-lp-{slug}",
         type="short_answer", difficulty=difficulty, expected_seconds=seconds, marks=1,
@@ -415,4 +629,41 @@ TEMPLATES = [
              lambda p: p[f"n{p['t']}"] > p["q"]),
         Rule("at most ten turns", lambda p: _rr_turns(p) <= 10)],
        RR_FACT, seconds=180),
+    _t("sched-waiting", _write_waiting, _check_waiting,
+       _gaps(1, 2) + [_p("n0", 5, 9)] + [_p(f"n{i}", 1, 6) for i in range(1, 4)]
+       + [_p("t", 1, 3)],
+       [Rule("no two processes need the same time", _distinct),
+        Rule("the asked process waits",
+             lambda p: scheduling.sjf(_processes(p)).waiting[NAMES[p["t"]]] > 0)],
+       (SJF_FACT, WAIT_FACT)),
+    _t("sched-which-algorithm", _write_which, _check_which,
+       _gaps(1, 3) + _needs(1, 8) + [_p("alg", 0, 2)],
+       [Rule("no two processes need the same time", _distinct),
+        Rule("no tie ever decides the shortest remaining time run",
+             lambda p: not srt_has_tie(_processes(p))),
+        Rule("the three algorithms give three different runs",
+             lambda p: len({tuple(f(_processes(p)).slices) for f in
+                            (scheduling.fcfs, scheduling.sjf, scheduling.srt)}) == 3)],
+       (FCFS_FACT, SJF_FACT, SRT_FACT), difficulty=3, seconds=180),
+    _t("sched-sjf-saving", _write_saving, _check_saving, _needs(1, 9),
+       [Rule("no two processes need the same time", _distinct),
+        Rule("shortest job first saves a whole number of time units on average",
+             lambda p: (lambda f, s: f > s and (f - s) % 4 == 0)(
+                 sum(scheduling.fcfs(_processes(p, True)).waiting.values()),
+                 sum(scheduling.sjf(_processes(p, True)).waiting.values())))],
+       (FCFS_FACT, SJF_FACT, WAIT_FACT), difficulty=3, seconds=180),
+    _t("rr-switches", _write_switches, _check_switches, _needs(1, 9) + [_p("q", 2, 4)],
+       [Rule("some process needs more than one turn",
+             lambda p: max(p[f"n{i}"] for i in range(4)) > p["q"]),
+        Rule("at most ten turns", lambda p: _rr_turns(p) <= 10)],
+       RR_FACT),
+    _t("srt-running-at", _write_running, _check_running,
+       _gaps(1, 3) + _needs(1, 9) + [_p("at", 1, 20)],
+       [Rule("no tie ever decides the schedule", lambda p: not srt_has_tie(_processes(p))),
+        Rule("the time is inside the schedule and the running process differs from first come "
+             "first served",
+             lambda p: (lambda s, f: s is not None and s != f)(
+                 _at(scheduling.srt(_processes(p)).slices, p["at"]),
+                 _at(scheduling.fcfs(_processes(p)).slices, p["at"])))],
+       SRT_FACT, difficulty=3, seconds=180),
 ]
