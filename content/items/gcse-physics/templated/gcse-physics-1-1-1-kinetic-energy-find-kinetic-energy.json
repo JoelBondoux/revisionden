@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-01",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-substitute",
+    "expected_seconds": 90,
+    "prompt": "A trolley of mass 12 kg moves at a speed of 12 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "864", "unit": "J" },
+    "verify": { "expression": "(1/2) * 12 * 12**2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.5 × 12 × 12²", "A1 for 864"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed².",
+    "explanation": "Kinetic energy = 0.5 × mass × speed² = 0.5 × 12 × 12² = 864 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:04Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:05Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-02",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-substitute",
+    "expected_seconds": 90,
+    "prompt": "A trolley of mass 13 kg moves at a speed of 3 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "58.5", "unit": "J" },
+    "verify": { "expression": "(1/2) * 13 * 3**2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.5 × 13 × 3²", "A1 for 58.5"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed².",
+    "explanation": "Kinetic energy = 0.5 × mass × speed² = 0.5 × 13 × 3² = 58.5 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:06Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:07Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-03",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-substitute",
+    "expected_seconds": 90,
+    "prompt": "A trolley of mass 9 kg moves at a speed of 5 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "112.5", "unit": "J" },
+    "verify": { "expression": "(1/2) * 9 * 5**2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.5 × 9 × 5²", "A1 for 112.5"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed².",
+    "explanation": "Kinetic energy = 0.5 × mass × speed² = 0.5 × 9 × 5² = 112.5 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:07Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:08Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-04",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-substitute",
+    "expected_seconds": 90,
+    "prompt": "A trolley of mass 9 kg moves at a speed of 12 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "648", "unit": "J" },
+    "verify": { "expression": "(1/2) * 9 * 12**2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.5 × 9 × 12²", "A1 for 648"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed².",
+    "explanation": "Kinetic energy = 0.5 × mass × speed² = 0.5 × 9 × 12² = 648 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:09Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:10Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-05",
+    "topic": "gcse-physics-1-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-1-1-lp-kinetic-energy-substitute",
+    "expected_seconds": 90,
+    "prompt": "A trolley of mass 15 kg moves at a speed of 5 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).",
+    "look_alike": "kinetic-energy-three-ways",
+    "answer": { "value": "187.5", "unit": "J" },
+    "verify": { "expression": "(1/2) * 15 * 5**2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.5 × 15 × 5²", "A1 for 187.5"],
+    "hint": "Use the equation kinetic energy = 0.5 × mass × speed².",
+    "explanation": "Kinetic energy = 0.5 × mass × speed² = 0.5 × 15 × 5² = 187.5 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-kinetic-energy"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy v1",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Generated from template gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T08:15:51Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:11Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T08:16:12Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

@@ -3319,3 +3319,129 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
 - **Marks (2):** M1 for 26400 ÷ (2 × 1100); A1 for 12
 - Seed 5, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy (gcse-physics-1-1-1, 5 questions)
+
+### 1. A trolley of mass 12 kg moves at a speed of 12 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 864 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 12 × 12² = 864 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 12 × 12²; A1 for 864
+- Seed 1, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A trolley of mass 13 kg moves at a speed of 3 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 58.5 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 13 × 3² = 58.5 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 13 × 3²; A1 for 58.5
+- Seed 2, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A trolley of mass 9 kg moves at a speed of 5 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 112.5 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 9 × 5² = 112.5 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 9 × 5²; A1 for 112.5
+- Seed 3, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A trolley of mass 9 kg moves at a speed of 12 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 648 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 9 × 12² = 648 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 9 × 12²; A1 for 648
+- Seed 4, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A trolley of mass 15 kg moves at a speed of 5 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 187.5 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 15 × 5² = 187.5 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 15 × 5²; A1 for 187.5
+- Seed 5, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-kinetic-energy-find-mass (gcse-physics-1-1-1, 5 questions)
+
+### 1. A trolley moving at a speed of 9 m/s has a kinetic energy of 688.5 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 17 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 688.5 ÷ (0.5 × 9²) = 17 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 688.5 ÷ (0.5 × 9²); A1 for 17
+- Seed 1, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A trolley moving at a speed of 9 m/s has a kinetic energy of 567 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 14 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 567 ÷ (0.5 × 9²) = 14 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 567 ÷ (0.5 × 9²); A1 for 14
+- Seed 2, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A trolley moving at a speed of 2 m/s has a kinetic energy of 28 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 14 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 28 ÷ (0.5 × 2²) = 14 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 28 ÷ (0.5 × 2²); A1 for 14
+- Seed 3, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A trolley moving at a speed of 9 m/s has a kinetic energy of 729 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 18 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 729 ÷ (0.5 × 9²) = 18 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 729 ÷ (0.5 × 9²); A1 for 18
+- Seed 4, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A trolley moving at a speed of 7 m/s has a kinetic energy of 49 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 2 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 49 ÷ (0.5 × 7²) = 2 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 49 ÷ (0.5 × 7²); A1 for 2
+- Seed 5, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-kinetic-energy-find-speed (gcse-physics-1-1-1, 5 questions)
+
+### 1. A trolley of mass 8 kg has a kinetic energy of 576 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 12 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 576 ÷ (0.5 × 8) = 144, so speed = √144 = 12 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 576 ÷ (0.5 × 8); M1 for √144; A1 for 12
+- Seed 1, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A trolley of mass 18 kg has a kinetic energy of 729 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 9 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 729 ÷ (0.5 × 18) = 81, so speed = √81 = 9 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 729 ÷ (0.5 × 18); M1 for √81; A1 for 9
+- Seed 2, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A trolley of mass 19 kg has a kinetic energy of 237.5 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 5 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 237.5 ÷ (0.5 × 19) = 25, so speed = √25 = 5 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 237.5 ÷ (0.5 × 19); M1 for √25; A1 for 5
+- Seed 3, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A trolley of mass 18 kg has a kinetic energy of 81 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 3 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 81 ÷ (0.5 × 18) = 9, so speed = √9 = 3 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 81 ÷ (0.5 × 18); M1 for √9; A1 for 3
+- Seed 5, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A trolley of mass 2 kg has a kinetic energy of 100 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 10 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 100 ÷ (0.5 × 2) = 100, so speed = √100 = 10 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 100 ÷ (0.5 × 2); M1 for √100; A1 for 10
+- Seed 6, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
