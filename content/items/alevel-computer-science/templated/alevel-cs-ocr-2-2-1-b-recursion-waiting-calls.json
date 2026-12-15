@@ -1,0 +1,555 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-01",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-waiting-calls",
+    "expected_seconds": 150,
+    "prompt": "When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.",
+    "look_alike": "cs-recursion-waiting",
+    "code": "function f(n)\n    if n <= 3 then\n        return n\n    else\n        return n + f(n - 4)\n    endif\nendfunction\nprint(f(21))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["21, 17, 13, 9, 5"] },
+    "marks": 1,
+    "hint": "Follow the calls down: each one waits for the call it makes to return.",
+    "explanation": "A call with n <= 3 returns at once; any other call waits for f(n - 4). The calls are f(21), f(17), f(13), f(9), f(5) and f(1), and f(1) is the base case, so the calls waiting are 21, 17, 13, 9, 5.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-waiting-calls (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those calls are waiting, in that order, when the base case starts, and the base test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-02",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-waiting-calls",
+    "expected_seconds": 150,
+    "prompt": "When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.",
+    "look_alike": "cs-recursion-waiting",
+    "code": "function f(n)\n    if n <= 3 then\n        return n\n    else\n        return n + f(n - 2)\n    endif\nendfunction\nprint(f(11))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["11, 9, 7, 5"] },
+    "marks": 1,
+    "hint": "Follow the calls down: each one waits for the call it makes to return.",
+    "explanation": "A call with n <= 3 returns at once; any other call waits for f(n - 2). The calls are f(11), f(9), f(7), f(5) and f(3), and f(3) is the base case, so the calls waiting are 11, 9, 7, 5.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-waiting-calls (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those calls are waiting, in that order, when the base case starts, and the base test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-03",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-waiting-calls",
+    "expected_seconds": 150,
+    "prompt": "When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.",
+    "look_alike": "cs-recursion-waiting",
+    "code": "function f(n)\n    if n <= 1 then\n        return n\n    else\n        return n + f(n - 4)\n    endif\nendfunction\nprint(f(11))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["11, 7, 3"] },
+    "marks": 1,
+    "hint": "Follow the calls down: each one waits for the call it makes to return.",
+    "explanation": "A call with n <= 1 returns at once; any other call waits for f(n - 4). The calls are f(11), f(7), f(3) and f(-1), and f(-1) is the base case, so the calls waiting are 11, 7, 3.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-waiting-calls (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those calls are waiting, in that order, when the base case starts, and the base test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-04",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-waiting-calls",
+    "expected_seconds": 150,
+    "prompt": "When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.",
+    "look_alike": "cs-recursion-waiting",
+    "code": "function f(n)\n    if n <= 3 then\n        return n\n    else\n        return n + f(n - 4)\n    endif\nendfunction\nprint(f(18))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["18, 14, 10, 6"] },
+    "marks": 1,
+    "hint": "Follow the calls down: each one waits for the call it makes to return.",
+    "explanation": "A call with n <= 3 returns at once; any other call waits for f(n - 4). The calls are f(18), f(14), f(10), f(6) and f(2), and f(2) is the base case, so the calls waiting are 18, 14, 10, 6.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-waiting-calls (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those calls are waiting, in that order, when the base case starts, and the base test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-05",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-waiting-calls",
+    "expected_seconds": 150,
+    "prompt": "When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.",
+    "look_alike": "cs-recursion-waiting",
+    "code": "function f(n)\n    if n <= 2 then\n        return n\n    else\n        return n + f(n - 4)\n    endif\nendfunction\nprint(f(12))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["12, 8, 4"] },
+    "marks": 1,
+    "hint": "Follow the calls down: each one waits for the call it makes to return.",
+    "explanation": "A call with n <= 2 returns at once; any other call waits for f(n - 4). The calls are f(12), f(8), f(4) and f(0), and f(0) is the base case, so the calls waiting are 12, 8, 4.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-waiting-calls (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those calls are waiting, in that order, when the base case starts, and the base test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-06",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-waiting-calls",
+    "expected_seconds": 150,
+    "prompt": "When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.",
+    "look_alike": "cs-recursion-waiting",
+    "code": "function f(n)\n    if n <= 3 then\n        return n\n    else\n        return n + f(n - 2)\n    endif\nendfunction\nprint(f(10))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["10, 8, 6, 4"] },
+    "marks": 1,
+    "hint": "Follow the calls down: each one waits for the call it makes to return.",
+    "explanation": "A call with n <= 3 returns at once; any other call waits for f(n - 2). The calls are f(10), f(8), f(6), f(4) and f(2), and f(2) is the base case, so the calls waiting are 10, 8, 6, 4.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-waiting-calls (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those calls are waiting, in that order, when the base case starts, and the base test and step the explanation gives are right."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-b-t-recursion-waiting-calls-07",
+    "topic": "alevel-cs-ocr-2-2-1-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursion-waiting-calls",
+    "expected_seconds": 150,
+    "prompt": "When this program runs, which calls of f are still waiting to finish at the moment the call that reaches the base case starts? Give the numbers passed to them, first call first, separated by commas.",
+    "look_alike": "cs-recursion-waiting",
+    "code": "function f(n)\n    if n <= 2 then\n        return n\n    else\n        return n + f(n - 3)\n    endif\nendfunction\nprint(f(15))",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["15, 12, 9, 6, 3"] },
+    "marks": 1,
+    "hint": "Follow the calls down: each one waits for the call it makes to return.",
+    "explanation": "A call with n <= 2 returns at once; any other call waits for f(n - 3). The calls are f(15), f(12), f(9), f(6), f(3) and f(0), and f(0) is the base case, so the calls waiting are 15, 12, 9, 6, 3.",
+    "facts": [
+      {
+        "statement": "A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.",
+        "ask": "What is a recursive subroutine, and what stops the recursion?"
+      },
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "When a subroutine calls another subroutine, it waits until that call returns and then carries on from the statement after the call.",
+        "ask": "What does a subroutine do while a subroutine it has called is running?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-b-recursion-waiting-calls v1",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursion-waiting-calls (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T05:53:40Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that those calls are waiting, in that order, when the base case starts, and the base test and step the explanation gives are right."
+        }
+      ]
+    }
+  }
+]

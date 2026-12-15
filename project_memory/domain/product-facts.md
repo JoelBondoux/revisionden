@@ -1741,6 +1741,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A-Level CS recursion forms (S5, 2026-12-11): 2.2.1 (b) has three families, adding
   `recursion-call-count` and `recursion-missing-base`, each its own family (`cs-recursion-calls`,
   `cs-recursion-missing-base`); 14 draft items needing individual approval.
+- A-Level CS further recursion forms (S5, 2026-12-15): 2.2.1 (b) has six families, adding
+  `recursion-never-stops` (which of three calls never reaches its base case),
+  `recursion-waiting-calls` (the calls still waiting when the base case starts) and
+  `recursion-unwind` (the print order when each call prints after its recursive call), each its
+  own family (`cs-recursion-never-stops`, `cs-recursion-waiting`, `cs-recursion-unwind`); 21 draft
+  items needing individual approval, two declaring the new `CALL_FACT`.
 
 - A-Level CS parameter and function forms (S5, 2026-12-11): 2.2.1 (d) has three families, adding
   `byref-which-param` and `function-missing-arg`, each its own family (`cs-byref-which`,

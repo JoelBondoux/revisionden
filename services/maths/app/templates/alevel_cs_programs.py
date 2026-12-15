@@ -120,6 +120,10 @@ RECURSION_FACT = _fact(
     "A recursive subroutine calls itself on a smaller case until it reaches a base case, which "
     "does not call itself.",
     "What is a recursive subroutine, and what stops the recursion?")
+CALL_FACT = _fact(
+    "When a subroutine calls another subroutine, it waits until that call returns and then "
+    "carries on from the statement after the call.",
+    "What does a subroutine do while a subroutine it has called is running?")
 SCOPE_FACT = _fact(
     "A parameter is local to its subroutine: changing it does not change a global variable with "
     "the same name.",
@@ -894,6 +898,150 @@ def _check_missing_base(p, item):
     return errors
 
 
+# ---- more forms on 2.2.1 (b) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _never_program(base: int, k: int) -> str:
+    return (f"function f(n)\n    if n == {base} then\n        return 0\n    else\n"
+            f"        return n + f(n - {k})\n    endif\nendfunction")
+
+
+def _path(n: int, base: int, k: int) -> list[int]:
+    """n, n - k, ... down to the base value, or to the first value below it."""
+    out = [n]
+    while out[-1] > base:
+        out.append(out[-1] - k)
+    return out
+
+
+def _never_text(calls, base: int, k: int, stuck: int) -> str:
+    parts = []
+    for n in calls:
+        path = _path(n, base, k)
+        if path[-1] == base:
+            parts.append(f"f({n}) goes {_commas(path)}")
+        else:
+            parts.append(f"f({n}) goes {_commas(path)} and on, never equal to {base}")
+    return (f"Only a call with n = {base} stops, and each call takes {k} off n: "
+            f"{'; '.join(parts)}, so the call that never stops is f({stuck}).")
+
+
+def _never_calls(p) -> list[int]:
+    good = [p["base"] + p[g] * p["k"] for g in ("g1", "g2")]
+    return sorted(good + [p["base"] + p["q"] * p["k"] + p["r"]])
+
+
+def _write_never_stops(p):
+    base, k = p["base"], p["k"]
+    program = _never_program(base, k)
+    calls = _never_calls(p)
+    stuck = []
+    for n in calls:  # the engine runs each call; an endless recursion stops with an error
+        try:
+            pseudocode.run(program + f"\nprint(f({n}))")
+        except pseudocode.PseudocodeError:
+            stuck.append(n)
+    if len(stuck) != 1:
+        raise ValueError(f"{len(stuck)} calls never stop: {stuck}")
+    return _short(
+        f"Which of the calls f({calls[0]}), f({calls[1]}) and f({calls[2]}) never reaches its "
+        "base case? Give the number passed to f.\n\n" + program,
+        str(stuck[0]),
+        "Follow each call, taking the step off n each time, and see whether n ever equals the "
+        "value the base case tests for.",
+        _never_text(calls, base, k, stuck[0]))
+
+
+def _check_never_stops(p, item):
+    src = _program(item)
+    base = int(_find(r"^    if n == (-?\d+) then$", src).group(1))
+    k = int(_find(r"^        return n \+ f\(n - (\d+)\)$", src).group(1))
+    calls = [int(x) for x in re.search(r"Which of the calls f\((-?\d+)\), f\((-?\d+)\) and "
+                                       r"f\((-?\d+)\)", item["prompt"]).groups()]
+    stuck = [n for n in calls if n < base or (n - base) % k]  # by remainders, not by running
+    if len(stuck) != 1:
+        return [f"{len(stuck)} of the calls never reach the base case, not exactly one"]
+    errors = _same(item, str(stuck[0]))
+    if item.get("explanation") != _never_text(calls, base, k, stuck[0]):
+        errors.append("the explanation's values of n are wrong")
+    return errors
+
+
+def _waiting_program(base: int, k: int, n: int) -> str:
+    return (f"function f(n)\n    if n <= {base} then\n        return n\n    else\n"
+            f"        return n + f(n - {k})\n    endif\nendfunction\nprint(f({n}))")
+
+
+def _waiting_text(base: int, k: int, waiting, last: int) -> str:
+    return (f"A call with n <= {base} returns at once; any other call waits for f(n - {k}). The "
+            f"calls are f({'), f('.join(str(w) for w in waiting)}) and f({last}), and f({last}) "
+            f"is the base case, so the calls waiting are {_commas(waiting)}.")
+
+
+def _write_waiting(p):
+    base, k, n = p["base"], p["k"], p["n"]
+    program = _waiting_program(base, k, n)
+    # the engine traces the calls: the same program printing n as each call starts
+    traced = program.replace("function f(n)\n", "function f(n)\n    print(n)\n")
+    entered = [int(x) for x in _run(traced)[:-1]]
+    waiting, last = entered[:-1], entered[-1]
+    return _short(
+        "When this program runs, which calls of f are still waiting to finish at the moment the "
+        "call that reaches the base case starts? Give the numbers passed to them, first call "
+        "first, separated by commas.\n\n" + program,
+        _commas(waiting),
+        "Follow the calls down: each one waits for the call it makes to return.",
+        _waiting_text(base, k, waiting, last))
+
+
+def _check_waiting(p, item):
+    src = _program(item)
+    base = int(_find(r"^    if n <= (-?\d+) then$", src).group(1))
+    k = int(_find(r"^        return n \+ f\(n - (\d+)\)$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    waiting = list(range(n, base, -k))  # every value above the base, by a range
+    last = waiting[-1] - k if waiting else n
+    errors = _same(item, _commas(waiting))
+    if item.get("explanation") != _waiting_text(base, k, waiting, last):
+        errors.append("the explanation's calls or base test are wrong")
+    return errors
+
+
+def _unwind_program(k: int, n: int) -> str:
+    return (f"procedure up(n)\n    if n > 0 then\n        up(n - {k})\n        print(n)\n"
+            f"    endif\nendprocedure\nup({n})")
+
+
+def _unwind_text(k: int, printed, stop: int) -> str:
+    return (f"Each call with n > 0 calls up(n - {k}) before it prints, so nothing is printed "
+            f"until the call with n = {stop}, which is not more than 0, returns; the waiting "
+            f"calls then print on the way back, so the program prints {_commas(printed)}.")
+
+
+def _write_unwind(p):
+    k, n = p["k"], p["n"]
+    program = _unwind_program(k, n)
+    out = _run(program)
+    return _short(
+        "In what order does this program print its numbers? Give them in order, separated by "
+        "commas.\n\n" + program,
+        ", ".join(out),
+        "Each call makes its own call before it prints, so work out the deepest call first.",
+        _unwind_text(k, [int(x) for x in out], int(out[0]) - k))
+
+
+def _check_unwind(p, item):
+    src = _program(item)
+    k = int(_find(r"^        up\(n - (\d+)\)$", src).group(1))
+    n = int(_find(r"^up\((\d+)\)$", src).group(1))
+    if src.index("up(n - ") > src.index("print(n)"):
+        return ["the program prints before its recursive call"]
+    printed = sorted(range(n, 0, -k))  # every value above 0, smallest first
+    errors = _same(item, _commas(printed))
+    if item.get("explanation") != _unwind_text(k, printed, printed[0] - k):
+        errors.append("the explanation's stopping value or order is wrong")
+    return errors
+
+
 # ---- more forms on 2.2.1 (d) (lead 2026-12-11): each its own family ----
 
 def _change_program(x: int, y: int, k: int, header: str = "procedure change(amount, extra)") -> str:
@@ -1171,6 +1319,13 @@ ESTABLISHED = {
                             "explanation lists for each n are right.",
     "recursion-missing-base": "that base value makes the program print the stated number, and "
                               "the values of f the explanation lists are right.",
+    "recursion-never-stops": "exactly one of the calls never reaches the base case, it is the "
+                             "answer, and the values of n the explanation follows for each call "
+                             "are right.",
+    "recursion-waiting-calls": "those calls are waiting, in that order, when the base case starts, "
+                               "and the base test and step the explanation gives are right.",
+    "recursion-unwind": "the program prints those numbers in that order, and the stopping test "
+                        "and step the explanation gives are right.",
     "recursive-countdown": "the program prints those numbers in that order, and the call that "
                            "stops has the n the explanation states.",
     "local-and-global": "the program prints those two numbers, and the parameter's and the "
@@ -1296,6 +1451,20 @@ TEMPLATES = [
     _t("recursion-missing-base", "b", "2-2-1", _write_missing_base, _check_missing_base,
        [_p("m", 2, 5), _p("n", 3, 5), _p("start", 0, 60)],
        facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
+    _t("recursion-never-stops", "b", "2-2-1", _write_never_stops, _check_never_stops,
+       [_p("base", 0, 2), _p("k", 2, 4), _p("g1", 2, 6), _p("g2", 2, 6), _p("q", 1, 6),
+        _p("r", 1, 3)],
+       [Rule("the step leaves a remainder, and the three calls are different",
+             lambda p: p["r"] < p["k"] and len(set(_never_calls(p))) == 3)],
+       facts=(RECURSION_FACT, FUNCTION_FACT), difficulty=3, seconds=150),
+    _t("recursion-waiting-calls", "b", "2-2-1", _write_waiting, _check_waiting,
+       [_p("base", 1, 3), _p("k", 2, 4), _p("n", 10, 25)],
+       [Rule("three to five calls wait", lambda p: 3 <= len(range(p["n"], p["base"], -p["k"])) <= 5)],
+       facts=(RECURSION_FACT, FUNCTION_FACT, CALL_FACT), difficulty=3, seconds=150),
+    _t("recursion-unwind", "b", "2-2-1", _write_unwind, _check_unwind,
+       [_p("k", 2, 4), _p("n", 7, 18)],
+       [Rule("it prints three to six numbers", lambda p: 3 <= len(range(p["n"], 0, -p["k"])) <= 6)],
+       facts=(RECURSION_FACT, CALL_FACT), difficulty=3, seconds=150),
     _t("local-and-global", "c", "2-2-1", _write_shadow, _check_shadow,
        [_p("g", 2, 9), _p("add", 3, 12), _p("arg", 1, 9)],
        [Rule("the global and the argument differ", lambda p: p["g"] != p["arg"])],
@@ -1373,6 +1542,9 @@ LOOK_ALIKE = {
     # 2.2.1 (b)
     "cs-recursion-calls": ("recursion-call-count",),
     "cs-recursion-missing-base": ("recursion-missing-base",),
+    "cs-recursion-never-stops": ("recursion-never-stops",),
+    "cs-recursion-waiting": ("recursion-waiting-calls",),
+    "cs-recursion-unwind": ("recursion-unwind",),
 
     # 2.2.1 (c)
     "cs-scope-final-value": ("global-final-value",),
