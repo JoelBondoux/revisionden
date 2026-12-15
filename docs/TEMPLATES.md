@@ -403,6 +403,25 @@ different form). Each is a new template with its own look-alike family and reche
   candidate (it must be unique) and the recheck works it out by subtracting the additions.
 - No reversed form for floating point subtraction (it does not reverse cleanly).
 
+More binary forms on 1.4.1 (b) (lead 2026-12-15: topics furthest below 10 families first). Each
+asks a different thing and has its own family; binary place values are course content, so they
+declare no facts:
+
+- `binary-largest` (`cs-bin-largest`, multiple choice): "Which of these 8-bit unsigned binary
+  numbers has the largest value: 01000000, 00110010, 01000011 or 00010111?" The top two share
+  their left-hand four bits, so the right-hand four decide. The recheck reads the numbers back,
+  checks they are the options, works out each value by place values and checks the marked option
+  and the denary values the explanation gives.
+- `binary-leftmost-one` (`cs-bin-leftmost-one`, numeric): "In the 8-bit unsigned binary number
+  11001111, what is the leftmost 1 worth in denary?" Another 1 always sits to its right. The
+  recheck works out the place as a power of two and checks the explanation's place value.
+- `bits-needed` (`cs-bits-needed`): "How many bits are needed to write the denary number 27 in
+  unsigned binary?" (4 to 10 bits). The recheck converts by repeated division and checks the
+  reach of one bit fewer (all 1s, summed as powers of two) and the binary form the explanation
+  gives.
+- Not built: the largest number k bits can hold (it reads like the two's complement "largest
+  value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
+
 More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
 ceiling 6). Each asks a different thing and has its own family:
 
