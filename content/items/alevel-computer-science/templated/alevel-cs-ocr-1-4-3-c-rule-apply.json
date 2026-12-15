@@ -164,8 +164,8 @@
     "expected_seconds": 120,
     "prompt": "Applying association to (¬C ∧ A) ∧ B gives which of these?",
     "look_alike": "cs-rule-apply",
-    "answer": { "option": 0 },
-    "options": ["¬C ∧ (A ∧ B)", "C ∧ (¬A ∧ B)", "¬C ∨ (A ∧ B)", "C ∧ (A ∧ ¬B)"],
+    "answer": { "option": 2 },
+    "options": ["C ∧ (¬A ∧ B)", "¬C ∨ (A ∧ B)", "¬C ∧ (A ∧ B)", "C ∧ (A ∧ ¬B)"],
     "marks": 1,
     "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
     "explanation": "By association, (¬C ∧ A) ∧ B becomes ¬C ∧ (A ∧ B). The two have the same truth table, and each other option differs from it on at least one row.",
@@ -212,14 +212,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -227,7 +227,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
         }
       ]
@@ -242,8 +242,8 @@
     "expected_seconds": 120,
     "prompt": "Applying one of De Morgan's laws to ¬(B ∧ A) ∧ C gives which of these?",
     "look_alike": "cs-rule-apply",
-    "answer": { "option": 2 },
-    "options": ["(¬B ∧ ¬A) ∨ C", "(¬B ∨ ¬C) ∧ A", "(¬B ∨ ¬A) ∧ C", "(¬B ∧ ¬A) ∧ C"],
+    "answer": { "option": 3 },
+    "options": ["(¬B ∧ ¬A) ∨ C", "(¬B ∨ ¬C) ∧ A", "(¬B ∧ ¬A) ∧ C", "(¬B ∨ ¬A) ∧ C"],
     "marks": 1,
     "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
     "explanation": "By one of De Morgan's laws, ¬(B ∧ A) ∧ C becomes (¬B ∨ ¬A) ∧ C. The two have the same truth table, and each other option differs from it on at least one row.",
@@ -290,14 +290,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 8 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 8) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -305,7 +305,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
         }
       ]
@@ -320,8 +320,8 @@
     "expected_seconds": 120,
     "prompt": "Applying distribution to A ∧ (B ∨ C) gives which of these?",
     "look_alike": "cs-rule-apply",
-    "answer": { "option": 2 },
-    "options": ["(B ∧ A) ∨ (B ∧ C)", "(A ∧ B) ∧ (A ∧ C)", "(A ∧ B) ∨ (A ∧ C)", "(A ∧ B) ∨ (A ∨ C)"],
+    "answer": { "option": 0 },
+    "options": ["(A ∧ B) ∨ (A ∧ C)", "(B ∧ A) ∨ (B ∧ C)", "(A ∧ B) ∧ (A ∧ C)", "(A ∧ B) ∨ (A ∨ C)"],
     "marks": 1,
     "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
     "explanation": "By distribution, A ∧ (B ∨ C) becomes (A ∧ B) ∨ (A ∧ C). The two have the same truth table, and each other option differs from it on at least one row.",
@@ -368,14 +368,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 10 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 10) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -383,7 +383,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
         }
       ]
@@ -398,8 +398,8 @@
     "expected_seconds": 120,
     "prompt": "Applying association to (¬C ∨ B) ∨ A gives which of these?",
     "look_alike": "cs-rule-apply",
-    "answer": { "option": 3 },
-    "options": ["¬C ∧ (B ∨ A)", "C ∨ (B ∨ ¬A)", "¬C ∨ (B ∧ A)", "¬C ∨ (B ∨ A)"],
+    "answer": { "option": 1 },
+    "options": ["¬C ∧ (B ∨ A)", "¬C ∨ (B ∨ A)", "C ∨ (B ∨ ¬A)", "¬C ∨ (B ∧ A)"],
     "marks": 1,
     "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
     "explanation": "By association, (¬C ∨ B) ∨ A becomes ¬C ∨ (B ∨ A). The two have the same truth table, and each other option differs from it on at least one row.",
@@ -446,14 +446,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 12 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 12) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -461,7 +461,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
         }
       ]
@@ -476,8 +476,8 @@
     "expected_seconds": 120,
     "prompt": "Applying one of De Morgan's laws to ¬(B ∨ C) ∨ A gives which of these?",
     "look_alike": "cs-rule-apply",
-    "answer": { "option": 0 },
-    "options": ["(¬B ∧ ¬C) ∨ A", "(¬B ∨ ¬C) ∧ A", "(¬B ∧ ¬A) ∨ C", "(¬B ∨ ¬C) ∨ A"],
+    "answer": { "option": 2 },
+    "options": ["(¬B ∨ ¬C) ∧ A", "(¬B ∧ ¬A) ∨ C", "(¬B ∧ ¬C) ∨ A", "(¬B ∨ ¬C) ∨ A"],
     "marks": 1,
     "hint": "Write down what the rule says, then match each letter and operation of the expression to it.",
     "explanation": "By one of De Morgan's laws, ¬(B ∨ C) ∨ A becomes (¬B ∧ ¬C) ∨ A. The two have the same truth table, and each other option differs from it on at least one row.",
@@ -524,14 +524,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-apply", "version": 2, "seed": 16 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-apply v2",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-apply (version 2, seed 16) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -539,7 +539,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T16:03:43Z",
+          "at": "2026-12-15T16:40:58Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, has the same truth table as the given expression."
         }
       ]

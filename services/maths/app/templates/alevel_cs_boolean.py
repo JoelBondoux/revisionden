@@ -584,10 +584,15 @@ def _operators(text: str) -> list[str]:
     return sorted(ch for ch in text if ch in "¬∧∨")
 
 
+# Where the right option goes, by shape, so across the seven items no place holds it more than
+# twice (lead, 2026-12-15). The "pos" parameter is still drawn, so each seed keeps its shape.
+_APPLY_PLACE = (0, 3, 0, 1, 2, 1, 3, 1, 3, 2)
+
+
 def _apply_parts(p):
     rule, before, right, candidates = _apply_shape(p["shape"])
     wrong = _wrong_options(right, before, candidates, p["turn"])
-    return rule, before, right, _place(right, wrong, p["pos"])
+    return rule, before, right, _place(right, wrong, _APPLY_PLACE[p["shape"]])
 
 
 def _same_operators_option(p) -> bool:

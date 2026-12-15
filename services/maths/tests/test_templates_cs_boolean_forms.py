@@ -249,3 +249,9 @@ def test_a_wrong_value_or_rewrite_in_the_explanation_is_caught(seed):
         return {**item, "explanation": text}
     assert _recheck(_template("rule-wrong-row"), seed, flip_value)
     assert _recheck(_template("rule-wrong-row"), seed, wrong_rewrite)
+
+
+def test_no_answer_slot_holds_more_than_two_of_the_seven():
+    # Lead 2026-12-15: an answer slot used three or more times out of seven can be learnt.
+    places = [i["answer"]["option"] for i in generate(_template("rule-apply"), 7, NOW)]
+    assert max(places.count(k) for k in range(4)) <= 2, places

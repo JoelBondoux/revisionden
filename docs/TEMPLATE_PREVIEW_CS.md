@@ -2519,35 +2519,35 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ### 3. Applying association to (¬C ∧ A) ∧ B gives which of these?
 
-- **Answer:** **¬C ∧ (A ∧ B)** | C ∧ (¬A ∧ B) | ¬C ∨ (A ∧ B) | C ∧ (A ∧ ¬B)
+- **Answer:** C ∧ (¬A ∧ B) | ¬C ∨ (A ∧ B) | **¬C ∧ (A ∧ B)** | C ∧ (A ∧ ¬B)
 - **Explanation:** By association, (¬C ∧ A) ∧ B becomes ¬C ∧ (A ∧ B). The two have the same truth table, and each other option differs from it on at least one row.
 - **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. Applying one of De Morgan's laws to ¬(B ∧ A) ∧ C gives which of these?
 
-- **Answer:** (¬B ∧ ¬A) ∨ C | (¬B ∨ ¬C) ∧ A | **(¬B ∨ ¬A) ∧ C** | (¬B ∧ ¬A) ∧ C
+- **Answer:** (¬B ∧ ¬A) ∨ C | (¬B ∨ ¬C) ∧ A | (¬B ∧ ¬A) ∧ C | **(¬B ∨ ¬A) ∧ C**
 - **Explanation:** By one of De Morgan's laws, ¬(B ∧ A) ∧ C becomes (¬B ∨ ¬A) ∧ C. The two have the same truth table, and each other option differs from it on at least one row.
 - **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
 - Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-08`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. Applying distribution to A ∧ (B ∨ C) gives which of these?
 
-- **Answer:** (B ∧ A) ∨ (B ∧ C) | (A ∧ B) ∧ (A ∧ C) | **(A ∧ B) ∨ (A ∧ C)** | (A ∧ B) ∨ (A ∨ C)
+- **Answer:** **(A ∧ B) ∨ (A ∧ C)** | (B ∧ A) ∨ (B ∧ C) | (A ∧ B) ∧ (A ∧ C) | (A ∧ B) ∨ (A ∨ C)
 - **Explanation:** By distribution, A ∧ (B ∨ C) becomes (A ∧ B) ∨ (A ∧ C). The two have the same truth table, and each other option differs from it on at least one row.
 - **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
 - Seed 10, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-10`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. Applying association to (¬C ∨ B) ∨ A gives which of these?
 
-- **Answer:** ¬C ∧ (B ∨ A) | C ∨ (B ∨ ¬A) | ¬C ∨ (B ∧ A) | **¬C ∨ (B ∨ A)**
+- **Answer:** ¬C ∧ (B ∨ A) | **¬C ∨ (B ∨ A)** | C ∨ (B ∨ ¬A) | ¬C ∨ (B ∧ A)
 - **Explanation:** By association, (¬C ∨ B) ∨ A becomes ¬C ∨ (B ∨ A). The two have the same truth table, and each other option differs from it on at least one row.
 - **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
 - Seed 12, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-12`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. Applying one of De Morgan's laws to ¬(B ∨ C) ∨ A gives which of these?
 
-- **Answer:** **(¬B ∧ ¬C) ∨ A** | (¬B ∨ ¬C) ∧ A | (¬B ∧ ¬A) ∨ C | (¬B ∨ ¬C) ∨ A
+- **Answer:** (¬B ∨ ¬C) ∧ A | (¬B ∧ ¬A) ∨ C | **(¬B ∧ ¬C) ∨ A** | (¬B ∨ ¬C) ∨ A
 - **Explanation:** By one of De Morgan's laws, ¬(B ∨ C) ∨ A becomes (¬B ∧ ¬C) ∨ A. The two have the same truth table, and each other option differs from it on at least one row.
 - **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
 - Seed 16, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-16`. Checks: grounded-writing pass, maths-engine pass.
