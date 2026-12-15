@@ -11,7 +11,7 @@
         "equation": "(sin(pi/6) - 1/2)^2 + (cos(pi/6) - sqrt(3)/2)^2 + (tan(pi/6) - 1/sqrt(3))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -29,6 +29,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:14Z",
             "notes": "identity proved: (sin(pi/6) - 1/2)^2 + (cos(pi/6) - sqrt(3)/2)^2 + (tan(pi/6) - 1/sqrt(3))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -43,7 +51,7 @@
         "equation": "(sin(pi/4) - sqrt(2)/2)^2 + (cos(pi/4) - sqrt(2)/2)^2 + (tan(pi/4) - 1)^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -61,6 +69,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:14Z",
             "notes": "identity proved: (sin(pi/4) - sqrt(2)/2)^2 + (cos(pi/4) - sqrt(2)/2)^2 + (tan(pi/4) - 1)^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -75,7 +91,7 @@
         "equation": "(sin(pi/3) - sqrt(3)/2)^2 + (cos(pi/3) - 1/2)^2 + (tan(pi/3) - sqrt(3))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -93,6 +109,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:14Z",
             "notes": "identity proved: (sin(pi/3) - sqrt(3)/2)^2 + (cos(pi/3) - 1/2)^2 + (tan(pi/3) - sqrt(3))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -107,7 +131,7 @@
         "equation": "sin(0)^2 + (cos(0) - 1)^2 + (sin(pi/2) - 1)^2 + cos(pi/2)^2 + sin(pi)^2 + (cos(pi) + 1)^2 + (sin(3pi/2) + 1)^2 + cos(3pi/2)^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -125,6 +149,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:15Z",
             "notes": "identity proved: sin(0)^2 + (cos(0) - 1)^2 + (sin(pi/2) - 1)^2 + cos(pi/2)^2 + sin(pi)^2 + (cos(pi) + 1)^2 + (sin(3pi/2) + 1)^2 + cos(3pi/2)^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -139,7 +171,7 @@
         "equation": "(sin(pi - x) - sin(x))^2 + (cos(pi - x) + cos(x))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -157,6 +189,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:15Z",
             "notes": "identity proved: (sin(pi - x) - sin(x))^2 + (cos(pi - x) + cos(x))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -171,7 +211,7 @@
         "equation": "(sin(pi + x) + sin(x))^2 + (cos(pi + x) + cos(x))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -189,6 +229,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:15Z",
             "notes": "identity proved: (sin(pi + x) + sin(x))^2 + (cos(pi + x) + cos(x))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -203,7 +251,7 @@
         "equation": "(sin(2pi - x) + sin(x))^2 + (cos(2pi - x) - cos(x))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -221,6 +269,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:16Z",
             "notes": "identity proved: (sin(2pi - x) + sin(x))^2 + (cos(2pi - x) - cos(x))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -235,7 +291,7 @@
         "equation": "(sin(-x) + sin(x))^2 + (cos(-x) - cos(x))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -253,6 +309,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:16Z",
             "notes": "identity proved: (sin(-x) + sin(x))^2 + (cos(-x) - cos(x))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -267,7 +331,7 @@
         "equation": "(sin(x + 2pi) - sin(x))^2 + (cos(x + 2pi) - cos(x))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -285,6 +349,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:16Z",
             "notes": "identity proved: (sin(x + 2pi) - sin(x))^2 + (cos(x + 2pi) - cos(x))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -296,7 +368,7 @@
       "route": "engine",
       "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -314,6 +386,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:17Z",
             "notes": "identity proved: sin(x)^2 + cos(x)^2 = 1"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -325,7 +405,7 @@
       "route": "engine",
       "engine": { "kind": "identity", "equation": "tan(x) = sin(x)/cos(x)" },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -343,6 +423,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:17Z",
             "notes": "identity proved: tan(x) = sin(x)/cos(x)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -354,7 +442,7 @@
       "route": "engine",
       "engine": { "kind": "identity", "equation": "sec(x)^2 = 1 + tan(x)^2" },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -372,6 +460,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:18Z",
             "notes": "identity proved: sec(x)^2 = 1 + tan(x)^2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -383,7 +479,7 @@
       "route": "engine",
       "engine": { "kind": "identity", "equation": "cosec(x)^2 = 1 + cot(x)^2" },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -401,6 +497,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:18Z",
             "notes": "identity proved: cosec(x)^2 = 1 + cot(x)^2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -412,7 +516,7 @@
       "route": "engine",
       "engine": { "kind": "identity", "equation": "sin(2x) = 2sin(x)cos(x)" },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -430,6 +534,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:19Z",
             "notes": "identity proved: sin(2x) = 2sin(x)cos(x)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -444,7 +556,7 @@
         "equation": "(cos(2x) - (cos(x)^2 - sin(x)^2))^2 + (cos(2x) - (2cos(x)^2 - 1))^2 + (cos(2x) - (1 - 2sin(x)^2))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -462,6 +574,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:19Z",
             "notes": "identity proved: (cos(2x) - (cos(x)^2 - sin(x)^2))^2 + (cos(2x) - (2cos(x)^2 - 1))^2 + (cos(2x) - (1 - 2sin(x)^2))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -476,7 +596,7 @@
         "equation": "(sin(x + y) - (sin(x)cos(y) + cos(x)sin(y)))^2 + (sin(x - y) - (sin(x)cos(y) - cos(x)sin(y)))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -494,6 +614,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:20Z",
             "notes": "identity proved: (sin(x + y) - (sin(x)cos(y) + cos(x)sin(y)))^2 + (sin(x - y) - (sin(x)cos(y) - cos(x)sin(y)))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -508,7 +636,7 @@
         "equation": "(cos(x + y) - (cos(x)cos(y) - sin(x)sin(y)))^2 + (cos(x - y) - (cos(x)cos(y) + sin(x)sin(y)))^2 = 0"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -526,6 +654,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:20Z",
             "notes": "identity proved: (cos(x + y) - (cos(x)cos(y) - sin(x)sin(y)))^2 + (cos(x - y) - (cos(x)cos(y) + sin(x)sin(y)))^2 = 0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -540,7 +676,7 @@
         "equation": "tan(x + y) = (tan(x) + tan(y))/(1 - tan(x)tan(y))"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -558,6 +694,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:21Z",
             "notes": "identity proved: tan(x + y) = (tan(x) + tan(y))/(1 - tan(x)tan(y))"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -572,7 +716,7 @@
         "equation": "(a - b cos(x))^2 + (b sin(x))^2 = a^2 + b^2 - 2a b cos(x)"
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -590,6 +734,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:21Z",
             "notes": "identity proved: (a - b cos(x))^2 + (b sin(x))^2 = a^2 + b^2 - 2a b cos(x)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -601,7 +753,7 @@
       "route": "engine",
       "engine": { "kind": "identity", "equation": "a^2 - b^2 = (a - b)(a + b)" },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -619,6 +771,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T05:52:21Z",
             "notes": "identity proved: a^2 - b^2 = (a - b)(a + b)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -630,7 +790,7 @@
       "route": "definition",
       "needs_human_approval": true,
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -640,6 +800,14 @@
             "tool_version": "S6 2026-12-08",
             "at": "2026-12-08T06:30:00Z",
             "notes": "Declaration pass (S6, lead ruling 2026-12-08): a standard result the trigonometry items lean on that the short DfE quotes do not state. Definition route: this is what the words mean, so it needs individual approval. No Pearson document was read. No paid model check was run."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }
@@ -651,7 +819,7 @@
       "route": "definition",
       "needs_human_approval": true,
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -661,6 +829,14 @@
             "tool_version": "S6 2026-12-08",
             "at": "2026-12-08T06:30:00Z",
             "notes": "Declaration pass (S6, lead ruling 2026-12-08): a standard result the trigonometry items lean on that the short DfE quotes do not state. Definition route: this is what the words mean, so it needs individual approval. No Pearson document was read. No paid model check was run."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T07:20:00Z",
+            "notes": "Owner sign-off in the lead session, 2026-12-08: the lead showed the 22 trigonometry results word for word (with the inverse trig ranges reworded as principal values) and the owner confirmed each statement as worded is true. Wording unchanged since the owner read it."
           }
         ]
       }

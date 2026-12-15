@@ -1835,8 +1835,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
   regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, were signed off by the owner as worded on 2026-12-09 and are verified, and are relied on by g3-0105, g3-0112 and g6-0107.
   A-Level Maths has its own file, `content/standard-results/alevel-maths.json` (S6, 2026-12-08): 22
-  trigonometry results, 20 by engine proof and 2 definitions, all draft until the owner signs off
-  the list; 51 trigonometry items rely on them. No paid check was run for them.
+  trigonometry results, 20 by engine proof and 2 definitions; the owner signed off all 22 as worded
+  on 2026-12-08 (`human-approval`, tool `human:owner`, recorded 2026-12-15), so all 22 are verified;
+  51 trigonometry items rely on them. No paid check was run for them.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
