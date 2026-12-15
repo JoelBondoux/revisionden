@@ -57,9 +57,12 @@ const words = (text: string) => text.trim().toLowerCase().replace(/\s+/g, ' ');
 const isMaths = (text: string, options: AnswerOptions) =>
   MATHS.test(text) || (options.anyOrder === true && /^[a-z]{1,4}$/i.test(text.trim()));
 
+/** Superscript digits as ^ powers ("⁻¹" -> "⁻^1"), the same way for answers and units. */
+const caretPowers = (text: string) =>
+  text.replace(/[⁰¹²³⁴-⁹]+/g, (run) => `^${[...run].map((c) => SUPERSCRIPTS[c]).join('')}`);
+
 /** A unit spelling in the same written form as a normalised answer (no spaces, ^ powers). */
-const squashUnit = (spelling: string) =>
-  spelling.toLowerCase().replace(/\s+/g, '').replace(/²/g, '^2').replace(/³/g, '^3');
+const squashUnit = (spelling: string) => caretPowers(spelling.toLowerCase().replace(/\s+/g, ''));
 
 function withoutUnit(text: string, units: readonly string[] | undefined): string {
   // F25: callers pass each unit's spellings too (`unitSpellings` in answer-format.ts); this file
@@ -74,10 +77,7 @@ function withoutUnit(text: string, units: readonly string[] | undefined): string
 /** One written form of an answer; equal forms mean equal answers (see the rules above). */
 export function normaliseAnswer(text: string, options: AnswerOptions = {}): string {
   if (!isMaths(text, options)) return words(text);
-  let s = text
-    .toLowerCase()
-    .replace(/[−–—‒]/g, '-')
-    .replace(/[⁰¹²³⁴-⁹]+/g, (run) => `^${[...run].map((c) => SUPERSCRIPTS[c]).join('')}`)
+  let s = caretPowers(text.toLowerCase().replace(/[−–—‒]/g, '-'))
     .replace(/≤/g, '<=')
     .replace(/≥/g, '>=')
     .replace(/÷/g, '/')
