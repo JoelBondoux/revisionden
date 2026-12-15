@@ -183,7 +183,9 @@ def test_a_from_rest_question_says_so_and_never_shows_a_zero(template):
         if _motion(template) is REST:
             assert "starts from rest" in question
             assert not re.search(r"(?<!\d)0(?!\d)", question), question
-            assert "starts from rest" in item["explanation"]
+            # The explanation names the question's own object (lead, 2026-12-15).
+            assert "The car starts from rest, so initial velocity² is 0" in item["explanation"]
+            assert "object" not in item["explanation"]
         else:
             assert "rest" not in question
         assert "speeds up" in question or "reaches" in question

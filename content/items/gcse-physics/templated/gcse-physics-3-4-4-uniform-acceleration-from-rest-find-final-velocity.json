@@ -13,7 +13,7 @@
     "marks": 3,
     "mark_scheme": ["M1 for 2 × 4 × 32", "M1 for √256", "A1 for 16"],
     "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.",
-    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 4 × 32 = 256, so final velocity = √256 = 16 m/s.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 4 × 32 = 256, so final velocity = √256 = 16 m/s.",
     "exact": { "quantity": "velocity" },
     "relies_on": ["gcse-physics-result-uniform-acceleration"],
     "tags": ["calculation", "rearrange"],
@@ -59,7 +59,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity v1",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -67,7 +67,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -75,7 +75,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:02:53Z",
+          "at": "2026-12-15T09:08:13Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -83,7 +83,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:02:55Z",
+          "at": "2026-12-15T09:08:14Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -103,7 +103,7 @@
     "marks": 3,
     "mark_scheme": ["M1 for 2 × 1 × 50", "M1 for √100", "A1 for 10"],
     "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.",
-    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 50 = 100, so final velocity = √100 = 10 m/s.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 50 = 100, so final velocity = √100 = 10 m/s.",
     "exact": { "quantity": "velocity" },
     "relies_on": ["gcse-physics-result-uniform-acceleration"],
     "tags": ["calculation", "rearrange"],
@@ -149,7 +149,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity v1",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -157,7 +157,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -165,7 +165,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:02:56Z",
+          "at": "2026-12-15T09:08:15Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -173,7 +173,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:02:57Z",
+          "at": "2026-12-15T09:08:16Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -193,7 +193,7 @@
     "marks": 3,
     "mark_scheme": ["M1 for 2 × 5 × 90", "M1 for √900", "A1 for 30"],
     "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.",
-    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 5 × 90 = 900, so final velocity = √900 = 30 m/s.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 5 × 90 = 900, so final velocity = √900 = 30 m/s.",
     "exact": { "quantity": "velocity" },
     "relies_on": ["gcse-physics-result-uniform-acceleration"],
     "tags": ["calculation", "rearrange"],
@@ -239,7 +239,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity v1",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -247,7 +247,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -255,7 +255,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:02:58Z",
+          "at": "2026-12-15T09:08:17Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -263,7 +263,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:02:59Z",
+          "at": "2026-12-15T09:08:18Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -283,7 +283,7 @@
     "marks": 3,
     "mark_scheme": ["M1 for 2 × 2 × 169", "M1 for √676", "A1 for 26"],
     "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.",
-    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 2 × 169 = 676, so final velocity = √676 = 26 m/s.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 2 × 169 = 676, so final velocity = √676 = 26 m/s.",
     "exact": { "quantity": "velocity" },
     "relies_on": ["gcse-physics-result-uniform-acceleration"],
     "tags": ["calculation", "rearrange"],
@@ -329,7 +329,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity v1",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -337,7 +337,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -345,7 +345,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:03:00Z",
+          "at": "2026-12-15T09:08:19Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -353,7 +353,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:03:02Z",
+          "at": "2026-12-15T09:08:21Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -373,7 +373,7 @@
     "marks": 3,
     "mark_scheme": ["M1 for 2 × 1 × 8", "M1 for √16", "A1 for 4"],
     "hint": "Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.",
-    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 8 = 16, so final velocity = √16 = 4 m/s.",
+    "explanation": "Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 8 = 16, so final velocity = √16 = 4 m/s.",
     "exact": { "quantity": "velocity" },
     "relies_on": ["gcse-physics-result-uniform-acceleration"],
     "tags": ["calculation", "rearrange"],
@@ -419,7 +419,7 @@
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity v1",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Generated from template gcse-physics-3-4-4-uniform-acceleration-from-rest-find-final-velocity (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -427,7 +427,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T09:01:39Z",
+          "at": "2026-12-15T09:07:42Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -435,7 +435,7 @@
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:03:03Z",
+          "at": "2026-12-15T09:08:21Z",
           "notes": "m/s is a unit of velocity"
         },
         {
@@ -443,7 +443,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-15T09:03:05Z",
+          "at": "2026-12-15T09:08:23Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

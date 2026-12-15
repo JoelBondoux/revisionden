@@ -48,6 +48,7 @@ class Motion:
     family: str
     moving: bool
     ask: dict
+    thing: str = "car"  # what moves, as the questions call it
     top_velocity: int = 20
     top_acceleration: int = 5
     low_distance: int = 4
@@ -113,7 +114,7 @@ def _template(rel: Motion, unknown: str) -> Template:
     src = _source(rel)
     name, unit, unit_words, kind = _ASKED[unknown]
     sentence = rel.ask[unknown] + f" Give your answer in {unit_words}."
-    rest = "The object starts from rest, so initial velocity² is 0 and "
+    rest = f"The {rel.thing} starts from rest, so initial velocity² is 0 and "
 
     def values(p: dict) -> dict:
         return {"u": p.get("u", 0), "v": p["v"], "a": p["a"], "s": rel.distance(p)}

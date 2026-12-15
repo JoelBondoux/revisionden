@@ -3577,7 +3577,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 1. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 12 m/s after travelling 18 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
 
 - **Answer:** 4 m/s²
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 12² ÷ (2 × 18) = 4 m/s².
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 12² ÷ (2 × 18) = 4 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
 - **Marks (2):** M1 for 12² ÷ (2 × 18); A1 for 4
 - Seed 1, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3585,7 +3585,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 2. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 10 m/s after travelling 10 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
 
 - **Answer:** 5 m/s²
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 10² ÷ (2 × 10) = 5 m/s².
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 10² ÷ (2 × 10) = 5 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
 - **Marks (2):** M1 for 10² ÷ (2 × 10); A1 for 5
 - Seed 2, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3593,7 +3593,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 3. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 14 m/s after travelling 98 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
 
 - **Answer:** 1 m/s²
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 14² ÷ (2 × 98) = 1 m/s².
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 14² ÷ (2 × 98) = 1 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
 - **Marks (2):** M1 for 14² ÷ (2 × 98); A1 for 1
 - Seed 3, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3601,7 +3601,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 4. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 16 m/s after travelling 128 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
 
 - **Answer:** 1 m/s²
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 16² ÷ (2 × 128) = 1 m/s².
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 16² ÷ (2 × 128) = 1 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
 - **Marks (2):** M1 for 16² ÷ (2 × 128); A1 for 1
 - Seed 5, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3609,7 +3609,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 5. A car starts from rest and speeds up along a straight road with uniform acceleration. It reaches 4 m/s after travelling 8 m. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
 
 - **Answer:** 1 m/s²
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 4² ÷ (2 × 8) = 1 m/s².
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and acceleration = final velocity² ÷ (2 × distance) = 4² ÷ (2 × 8) = 1 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make acceleration the subject.
 - **Marks (2):** M1 for 4² ÷ (2 × 8); A1 for 1
 - Seed 6, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-acceleration-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3619,7 +3619,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 1. A car starts from rest and speeds up along a straight road with a uniform acceleration of 2 m/s² until it reaches 8 m/s. Calculate the distance the car travels. Give your answer in metres (m).
 
 - **Answer:** 16 m
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 8² ÷ (2 × 2) = 16 m.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 8² ÷ (2 × 2) = 16 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
 - **Marks (2):** M1 for 8² ÷ (2 × 2); A1 for 16
 - Seed 1, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3627,7 +3627,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 2. A car starts from rest and speeds up along a straight road with a uniform acceleration of 5 m/s² until it reaches 30 m/s. Calculate the distance the car travels. Give your answer in metres (m).
 
 - **Answer:** 90 m
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 30² ÷ (2 × 5) = 90 m.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 30² ÷ (2 × 5) = 90 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
 - **Marks (2):** M1 for 30² ÷ (2 × 5); A1 for 90
 - Seed 2, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3635,7 +3635,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 3. A car starts from rest and speeds up along a straight road with a uniform acceleration of 4 m/s² until it reaches 16 m/s. Calculate the distance the car travels. Give your answer in metres (m).
 
 - **Answer:** 32 m
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 16² ÷ (2 × 4) = 32 m.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 16² ÷ (2 × 4) = 32 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
 - **Marks (2):** M1 for 16² ÷ (2 × 4); A1 for 32
 - Seed 3, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3643,7 +3643,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 4. A car starts from rest and speeds up along a straight road with a uniform acceleration of 3 m/s² until it reaches 12 m/s. Calculate the distance the car travels. Give your answer in metres (m).
 
 - **Answer:** 24 m
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 12² ÷ (2 × 3) = 24 m.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 12² ÷ (2 × 3) = 24 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
 - **Marks (2):** M1 for 12² ÷ (2 × 3); A1 for 24
 - Seed 5, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3651,7 +3651,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 5. A car starts from rest and speeds up along a straight road with a uniform acceleration of 3 m/s² until it reaches 6 m/s. Calculate the distance the car travels. Give your answer in metres (m).
 
 - **Answer:** 6 m
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 6² ÷ (2 × 3) = 6 m.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and distance = final velocity² ÷ (2 × acceleration) = 6² ÷ (2 × 3) = 6 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, then rearrange it to make distance the subject.
 - **Marks (2):** M1 for 6² ÷ (2 × 3); A1 for 6
 - Seed 6, difficulty 2, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-distance-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3661,7 +3661,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 1. A car starts from rest and speeds up along a straight road with a uniform acceleration of 4 m/s² over a distance of 32 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
 
 - **Answer:** 16 m/s
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 4 × 32 = 256, so final velocity = √256 = 16 m/s.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 4 × 32 = 256, so final velocity = √256 = 16 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 4 × 32; M1 for √256; A1 for 16
 - Seed 1, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3669,7 +3669,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 2. A car starts from rest and speeds up along a straight road with a uniform acceleration of 1 m/s² over a distance of 50 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
 
 - **Answer:** 10 m/s
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 50 = 100, so final velocity = √100 = 10 m/s.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 50 = 100, so final velocity = √100 = 10 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 1 × 50; M1 for √100; A1 for 10
 - Seed 2, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3677,7 +3677,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 3. A car starts from rest and speeds up along a straight road with a uniform acceleration of 5 m/s² over a distance of 90 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
 
 - **Answer:** 30 m/s
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 5 × 90 = 900, so final velocity = √900 = 30 m/s.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 5 × 90 = 900, so final velocity = √900 = 30 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 5 × 90; M1 for √900; A1 for 30
 - Seed 3, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3685,7 +3685,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 4. A car starts from rest and speeds up along a straight road with a uniform acceleration of 2 m/s² over a distance of 169 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
 
 - **Answer:** 26 m/s
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 2 × 169 = 676, so final velocity = √676 = 26 m/s.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 2 × 169 = 676, so final velocity = √676 = 26 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 2 × 169; M1 for √676; A1 for 26
 - Seed 4, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
@@ -3693,7 +3693,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 ### 5. A car starts from rest and speeds up along a straight road with a uniform acceleration of 1 m/s² over a distance of 8 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
 
 - **Answer:** 4 m/s
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The object starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 8 = 16, so final velocity = √16 = 4 m/s.
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car starts from rest, so initial velocity² is 0 and final velocity² = 2 × acceleration × distance = 2 × 1 × 8 = 16, so final velocity = √16 = 4 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find final velocity², then take the square root.
 - **Marks (3):** M1 for 2 × 1 × 8; M1 for √16; A1 for 4
 - Seed 5, difficulty 3, `gcse-physics-3-4-4-t-uniform-acceleration-from-rest-find-final-velocity-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
