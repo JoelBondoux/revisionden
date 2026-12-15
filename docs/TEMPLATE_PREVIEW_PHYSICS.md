@@ -3910,23 +3910,15 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 
 ## gcse-physics-6-4-1-power-current-squared-find-current (gcse-physics-6-4-1, 5 questions)
 
-### 1. A resistor of resistance 7 Ω has a power of 343 W. Calculate the current through the resistor. Give your answer in amperes (A).
+### 1. A resistor of resistance 30 Ω has a power of 1470 W. Calculate the current through the resistor. Give your answer in amperes (A).
 
 - **Answer:** 7 A
-- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 343 ÷ 7 = 49, so current = √49 = 7 A.
+- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 1470 ÷ 30 = 49, so current = √49 = 7 A.
 - **Hint:** Use the equation power = current² × resistance, rearrange it to find current², then take the square root.
-- **Marks (3):** M1 for 343 ÷ 7; M1 for √49; A1 for 7
+- **Marks (3):** M1 for 1470 ÷ 30; M1 for √49; A1 for 7
 - Seed 1, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
-### 2. A resistor of resistance 21 Ω has a power of 1029 W. Calculate the current through the resistor. Give your answer in amperes (A).
-
-- **Answer:** 7 A
-- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 1029 ÷ 21 = 49, so current = √49 = 7 A.
-- **Hint:** Use the equation power = current² × resistance, rearrange it to find current², then take the square root.
-- **Marks (3):** M1 for 1029 ÷ 21; M1 for √49; A1 for 7
-- Seed 2, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
-
-### 3. A resistor of resistance 5 Ω has a power of 45 W. Calculate the current through the resistor. Give your answer in amperes (A).
+### 2. A resistor of resistance 5 Ω has a power of 45 W. Calculate the current through the resistor. Give your answer in amperes (A).
 
 - **Answer:** 3 A
 - **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 45 ÷ 5 = 9, so current = √9 = 3 A.
@@ -3934,7 +3926,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Marks (3):** M1 for 45 ÷ 5; M1 for √9; A1 for 3
 - Seed 3, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
-### 4. A resistor of resistance 16 Ω has a power of 256 W. Calculate the current through the resistor. Give your answer in amperes (A).
+### 3. A resistor of resistance 16 Ω has a power of 256 W. Calculate the current through the resistor. Give your answer in amperes (A).
 
 - **Answer:** 4 A
 - **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 256 ÷ 16 = 16, so current = √16 = 4 A.
@@ -3942,10 +3934,18 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Marks (3):** M1 for 256 ÷ 16; M1 for √16; A1 for 4
 - Seed 4, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
-### 5. A resistor of resistance 5 Ω has a power of 125 W. Calculate the current through the resistor. Give your answer in amperes (A).
+### 4. A resistor of resistance 14 Ω has a power of 1134 W. Calculate the current through the resistor. Give your answer in amperes (A).
 
-- **Answer:** 5 A
-- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 125 ÷ 5 = 25, so current = √25 = 5 A.
+- **Answer:** 9 A
+- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 1134 ÷ 14 = 81, so current = √81 = 9 A.
 - **Hint:** Use the equation power = current² × resistance, rearrange it to find current², then take the square root.
-- **Marks (3):** M1 for 125 ÷ 5; M1 for √25; A1 for 5
-- Seed 5, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- **Marks (3):** M1 for 1134 ÷ 14; M1 for √81; A1 for 9
+- Seed 9, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-09`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A resistor of resistance 25 Ω has a power of 1600 W. Calculate the current through the resistor. Give your answer in amperes (A).
+
+- **Answer:** 8 A
+- **Explanation:** Power = current² × resistance, so current² = power ÷ resistance = 1600 ÷ 25 = 64, so current = √64 = 8 A.
+- **Hint:** Use the equation power = current² × resistance, rearrange it to find current², then take the square root.
+- **Marks (3):** M1 for 1600 ÷ 25; M1 for √64; A1 for 8
+- Seed 10, difficulty 4, `gcse-physics-6-4-1-t-power-current-squared-find-current-10`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

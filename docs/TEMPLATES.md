@@ -843,7 +843,10 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   40), so every answer is a whole number, at most 4000 W. No half is shown or worked with, so
   the one-half guard does not apply. One look-alike family
   (`power-current-squared-three-ways`), 3 templates, 15 items. The 30 items with a half are
-  unchanged.
+  unchanged. The current and the resistance are never the same number (`apart=True`), so no
+  answer can be copied from its question, and no two items of a template share an answer: a
+  template may set `distinct_answers`, and the generator then skips a seed whose answer an
+  earlier item already has, just as it skips a repeated question.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever

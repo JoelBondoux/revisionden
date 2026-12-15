@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from app.templates.core import Template
+from app.templates.core import Rule, Template
 from app.templates.gcse_physics import (
     Quantity, Source, _fraction, _leaf, _param, _result, _show, _times,
 )
@@ -49,6 +49,10 @@ class Square:
     b: Quantity
     ask: dict
     half: bool = True
+    # True where a and b must never show the same number, so that no answer can be copied
+    # from the question (a resistor of 7 Ω carrying 7 A), and no two of a template's items
+    # may share an answer.
+    apart: bool = False
 
     def __post_init__(self):
         if self.y.places:
@@ -242,11 +246,13 @@ def _template(rel: Square, unknown: str) -> Template:
         source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
         citations=src.citations,
         params=tuple(replace(_param(q), name=key) for key, q in (("a", rel.a), ("b", rel.b))),
-        rules=(),
+        rules=(Rule(f"the {names['b']} and the {names['a']} are different numbers",
+                    lambda p: p["a"] != p["b"]),) if rel.apart else (),
         write=write,
         recheck=recheck,
         tags=("calculation", kind),
         look_alike=rel.family,
+        distinct_answers=rel.apart,
     )
 
 
@@ -294,7 +300,7 @@ SQUARES = (
 # (current)² x resistance". Whole amperes and ohms, so every answer is a whole number.
 WHOLE_SQUARES = (
     Square(
-        slug="power-current-squared", topic="gcse-physics-6-4-1", half=False,
+        slug="power-current-squared", topic="gcse-physics-6-4-1", half=False, apart=True,
         result="gcse-physics-result-electrical-power",
         family="power-current-squared-three-ways",
         y=Quantity("power", "W", "watts (W)", "power"),

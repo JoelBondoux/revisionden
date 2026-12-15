@@ -152,6 +152,53 @@ def test_the_equation_is_written_with_no_half_the_way_the_dfe_line_orders_it(tem
         assert re.fullmatch(r"(?:sqrt)?[\d()/ *]+", item["verify"]["expression"])
 
 
+@ALL
+def test_no_answer_is_a_number_given_in_its_question(template):
+    """A resistor of 7 Ω carrying 7 A would let a student copy a number from the question
+    (lead, 2026-12-15), so the current and the resistance never show the same number."""
+    assert [r.description for r in template.rules] == [
+        "the current and the resistance are different numbers"]
+    a, b = template.params
+    for x in a.values():
+        for z in b.values():
+            if not all(rule.holds({"a": x, "b": z}) for rule in template.rules):
+                assert x == z
+                continue
+            q = template.write({"a": x, "b": z})
+            shown = re.findall(r"\d+(?:\.\d+)?", q["prompt"].split("Give your")[0])
+            assert q["answer"]["value"] not in shown, q["prompt"]
+    for item in generate(template, COURSE.count, NOW):
+        shown = re.findall(r"\d+(?:\.\d+)?", item["prompt"].split("Give your")[0])
+        assert item["answer"]["value"] not in shown, item["prompt"]
+
+
+@ALL
+def test_the_answers_within_a_template_are_all_different(template):
+    answers = [item["answer"]["value"] for item in generate(template, COURSE.count, NOW)]
+    assert len(set(answers)) == COURSE.count, answers
+
+
+def test_a_seed_whose_answer_repeats_an_earlier_one_is_skipped_only_where_asked():
+    """Standing rows: the skipping is bounded by the generator's seed limit, and an answer is
+    compared as stored text and unit, never worked with."""
+    assert all(t.distinct_answers for t in WHOLE_TEMPLATES)
+    loose = replace(FIND_CURRENT, distinct_answers=False)
+    repeated = [item["answer"]["value"] for item in generate(loose, COURSE.count, NOW)]
+    assert len(set(repeated)) < COURSE.count, "without the switch these seeds repeat an answer"
+    items = generate(FIND_CURRENT, COURSE.count, NOW)
+    seeds = [item["template"]["seed"] for item in items]
+    assert seeds == sorted(seeds) and seeds[-1] > COURSE.count, "later seeds fill the gaps"
+    for item in items:
+        assert make_item(FIND_CURRENT, item["template"]["seed"], NOW)["prompt"] == item["prompt"]
+    # Only nine currents exist, so ten different answers cannot be made: it stops, bounded.
+    with pytest.raises(GenerationError, match="fewer than 10"):
+        generate(FIND_CURRENT, 10, NOW)
+
+
+def test_the_relations_with_a_half_have_no_such_rule_so_their_items_do_not_change():
+    assert all(t.rules == () and not t.distinct_answers for t in TEMPLATES)
+
+
 def test_the_working_shows_each_step():
     power = FIND_POWER.write({"a": 5, "b": 3})
     assert power["prompt"].startswith("A current of 3 A flows through a resistor of resistance 5 Ω.")

@@ -468,7 +468,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   look-alike family `power-current-squared-three-ways`: find the power (difficulty 2), the
   resistance (3) or the current by an exact square root (4, three marks). Current 2 to 10 A,
   resistance 2 to 40 Ω, whole numbers only, power at most 4000 W, nothing rounded. The 30
-  items with a half were not changed.
+  items with a half were not changed. Lead ruling (2026-12-15): no answer may equal a number
+  given in its question (the current and the resistance are never the same number), and the
+  answers within a template are all different (`Template.distinct_answers` in
+  `services/maths/app/templates/core.py`: the generator skips a seed whose answer repeats an
+  earlier item's; off by default, so no other template changes).
 - GCSE Physics uniform-acceleration questions (S8, 2026-12-15): final velocity² − initial
   velocity² = 2 × acceleration × distance, from
   `services/maths/app/templates/gcse_physics_motion.py` on leaf `gcse-physics-3-4-4` (both
