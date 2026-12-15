@@ -1495,6 +1495,107 @@ def _check_shift_before(p, item):
     return errors
 
 
+# ---- further forms on 1.4.1 (g) (lead 2026-12-15: toward 10 families), each its own family ----
+
+def _missing_exp_text(mantissa: str, mval: Fraction, value: Fraction, e: int) -> str:
+    return (f"The mantissa {mantissa} is worth {_decimal(mval)}; {_decimal(value)} ÷ "
+            f"{_decimal(mval)} = {_decimal(Fraction(2) ** e)} = 2^{e}, so the exponent is {e}.")
+
+
+def _write_fp_missing_exp(p):
+    mantissa, exponent = _fp(p["m"], p["e"])
+    value = floating.decode(mantissa, exponent)
+    # the engine tries every 4-bit exponent and needs exactly one to give the value
+    fits = [e for e in range(-8, 8)
+            if floating.decode(mantissa, bases.to_twos_complement(e, 4)) == value]
+    if fits != [p["e"]]:
+        raise ValueError(f"the exponent is not unique: {fits}")
+    return _short(
+        f"A floating point number has mantissa {mantissa}. What exponent, in denary, makes it "
+        f"worth {_decimal(value)}? {FP_FORMAT}",
+        [str(p["e"])],
+        "Work out what the mantissa alone is worth, then the power of two that scales it to the "
+        "value.",
+        _missing_exp_text(mantissa, floating.decode(mantissa, "0000"), value, p["e"]))
+
+
+def _check_fp_missing_exp(p, item):
+    mantissa, value = _match(r"A floating point number has mantissa ([01]{8})\. What exponent, "
+                             r"in denary, makes it worth (-?[\d.]+)\? " + re.escape(FP_FORMAT),
+                             item["prompt"]).groups()
+    mval, target = _mantissa_value(mantissa), Fraction(value)
+    if mval == 0:
+        return ["a zero mantissa cannot be scaled to the value"]
+    fits = [e for e in range(-8, 8) if mval * Fraction(2) ** e == target]
+    if len(fits) != 1:
+        return [f"{len(fits)} exponents give the value, not exactly one"]
+    errors = _answer_errors(item, str(fits[0]))
+    if item.get("explanation") != _missing_exp_text(mantissa, mval, target, fits[0]):
+        errors.append("the explanation's mantissa value, ratio or power is wrong")
+    return errors
+
+
+_SAME_ORDERS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
+
+
+def _same_value_options(p) -> tuple[list[str], int]:
+    m, e, k = p["m"], p["e"], p["k"]
+    small = bases.to_twos_complement(m >> k, 8)
+    right = f"{small} {bases.to_twos_complement(e + k, 4)}"
+    wrong = [f"{small} {bases.to_twos_complement(e, 4)}",
+             f"{small} {bases.to_twos_complement(e - k, 4)}"]
+    order = _SAME_ORDERS[p["order"]]
+    options = [([right] + wrong)[i] for i in order]
+    return options, options.index(right)
+
+
+def _same_value_text(number: str, value: Fraction, options, values, answer: str) -> str:
+    listed = "; ".join(f"{o} is worth {_decimal(v)}" for o, v in zip(options, values))
+    return (f"The number is worth {_decimal(value)}. {listed}, so the option worth "
+            f"{_decimal(value)} is {answer}.")
+
+
+def _write_fp_same_value(p):
+    mantissa, exponent = _fp(p["m"], p["e"])
+    value = floating.decode(mantissa, exponent)
+    options, answer = _same_value_options(p)
+    values = [floating.decode(*o.split()) for o in options]
+    if values.count(value) != 1:
+        raise ValueError("not exactly one option has the same value")
+    return {
+        "prompt": f"Which of these is worth the same as the floating point number with mantissa "
+                  f"{mantissa} and exponent {exponent}: {options[0]}, {options[1]} or "
+                  f"{options[2]}? Each option is a mantissa, then an exponent. {FP_FORMAT}",
+        "options": options,
+        "answer": {"option": answer},
+        "hint": "Work out the value of the number, then of each option; a mantissa that is not "
+                "normalised can still give the same value.",
+        "explanation": _same_value_text(f"{mantissa} {exponent}", value, options, values,
+                                        options[answer]),
+    }
+
+
+def _check_fp_same_value(p, item):
+    m = _match(r"Which of these is worth the same as the floating point number with mantissa "
+               r"([01]{8}) and exponent ([01]{4}): ([01]{8} [01]{4}), ([01]{8} [01]{4}) or "
+               r"([01]{8} [01]{4})\? Each option is a mantissa, then an exponent\. "
+               + re.escape(FP_FORMAT), item["prompt"])
+    value = _fp_value(m.group(1), m.group(2))
+    options = [m.group(3), m.group(4), m.group(5)]
+    if item.get("options") != options:
+        return ["the options are not the three the question gives"]
+    values = [_fp_value(*o.split()) for o in options]
+    if values.count(value) != 1:
+        return [f"{values.count(value)} options have the same value, not exactly one"]
+    answer = values.index(value)
+    errors = ([] if item["answer"].get("option") == answer
+              else ["the marked option is not the one with the same value"])
+    expected = _same_value_text("", value, options, values, options[answer])
+    if item.get("explanation") != expected:
+        errors.append("the explanation's values are wrong")
+    return errors
+
+
 # ---- the templates ----
 
 ENGINE_NOTE = ("Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and "
@@ -1593,6 +1694,11 @@ FORM_ESTABLISHED = {
                   "states are right.",
     "fp-precision-gap": "the answer is the last mantissa bit's worth after the exponent is "
                         "applied, and the exponent and gap the explanation states are right.",
+    "fp-missing-exponent": "the answer is the only exponent that makes the mantissa worth the "
+                           "stated value, and the mantissa's value, the ratio and the power the "
+                           "explanation states are right.",
+    "fp-same-value": "exactly one option is worth the same as the given number, it is the marked "
+                     "option, and every value the explanation states is right.",
 }
 
 
@@ -1790,6 +1896,15 @@ TEMPLATES = [
              lambda p: (p["m"] > p["m2"]) != (_value_of(p) > _value_of(p, "m2", "e2"))
              and _value_of(p) != _value_of(p, "m2", "e2"))],
        difficulty=3, seconds=120, facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
+    _t("fp-missing-exponent", "g", _write_fp_missing_exp, _check_fp_missing_exp,
+       [_MANTISSA, IntParam("e", -4, 5)], [_NORMALISED],
+       difficulty=3, seconds=120, facts=(MANTISSA_PLACES, EXPONENT_PLACES)),
+    _t("fp-same-value", "g", _write_fp_same_value, _check_fp_same_value,
+       [IntParam("m", 64, 127), IntParam("e", -3, 4), IntParam("k", 1, 2), IntParam("order", 0, 5)],
+       [Rule("the mantissa can move right without losing bits", lambda p: p["m"] % 2 ** p["k"] == 0),
+        Rule("all three exponents fit in 4 bits", lambda p: -8 <= p["e"] - p["k"] and p["e"] + p["k"] <= 7)],
+       difficulty=3, seconds=150, kind="multiple_choice",
+       facts=(MANTISSA_PLACES, EXPONENT_PLACES, NORMALISED)),
     _t("fp-precision-gap", "g", _write_fp_gap, _check_fp_gap,
        [IntParam("m", 64, 126), IntParam("e", -3, 5)], difficulty=4, seconds=150,
        kind="numeric"),
@@ -1862,6 +1977,8 @@ OWN_LOOK_ALIKE = {
     "cs-fp-largest": ("fp-largest-value",),
     "cs-fp-compare": ("fp-compare",),
     "cs-fp-gap": ("fp-precision-gap",),
+    "cs-fp-missing-exponent": ("fp-missing-exponent",),
+    "cs-fp-same-value": ("fp-same-value",),
 
     # 1.4.1 (h)
     "cs-fp-align": ("fp-align-shift",),

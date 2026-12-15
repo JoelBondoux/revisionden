@@ -194,6 +194,7 @@ RULE_TEMPLATES = {
     "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "floating-point-subtraction",
     "fp-align-shift", "fp-precision-loss", "fp-sum-denary", "fp-which-normalised",
+    "fp-missing-exponent", "fp-same-value",
     "fp-largest-value", "fp-compare", "fp-precision-gap",
     "hexadecimal-addition", "hexadecimal-missing-addend", "shifts", "masks",
     "mask-which-op", "shift-before",
@@ -492,6 +493,8 @@ LOOK_ALIKE = {
     "cs-fp-largest": {"fp-largest-value"},
     "cs-fp-compare": {"fp-compare"},
     "cs-fp-gap": {"fp-precision-gap"},
+    "cs-fp-missing-exponent": {"fp-missing-exponent"},
+    "cs-fp-same-value": {"fp-same-value"},
 
     # 1.4.1 (h)
     "cs-fp-align": {"fp-align-shift"},
@@ -1248,3 +1251,59 @@ def test_a_wrong_value_in_a_further_arithmetic_explanation_is_caught(slug, chang
         changed = change(make_item(_template(slug), seed, NOW))
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
         assert _recheck_with(slug, seed, lambda _: changed), seed
+
+
+# Lead 2026-12-15: more forms on 1.4.1 (g) toward 10 families, each its own family and opening.
+FP_G_MORE = {"fp-missing-exponent": "cs-fp-missing-exponent", "fp-same-value": "cs-fp-same-value"}
+FP_G_RECORDS = {
+    "fp-missing-exponent": "the answer is the only exponent that makes the mantissa worth the "
+                           "stated value, and the mantissa's value, the ratio and the power the "
+                           "explanation states are right.",
+    "fp-same-value": "exactly one option is worth the same as the given number, it is the marked "
+                     "option, and every value the explanation states is right.",
+}
+
+
+@pytest.mark.parametrize("slug", list(FP_G_MORE))
+def test_each_further_fp_representation_form_has_its_own_family_opening_and_record(slug):
+    template = _fp_template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-g" and template.look_alike == FP_G_MORE[slug]
+    # the original forms share one family and one opening; each new form opens differently
+    others = [t for t in TEMPLATES if t.topic == template.topic and t is not template]
+    assert _opening(template) not in {_opening(t) for t in others}
+    for item in generate(template, 3, NOW):
+        assert FP_FORMAT_WORDS in item["prompt"]
+        assert item["facts"] and item["needs_human_approval"] is True
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert engine["notes"].endswith("The recheck established that " + FP_G_RECORDS[slug])
+
+
+def test_the_missing_exponent_makes_the_mantissa_worth_the_value():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-missing-exponent"), 7, NOW):
+        mantissa, value = re.search(r"has mantissa ([01]{8})\. What exponent, in denary, makes it "
+                                    r"worth (-?[\d.]+)\?", item["prompt"]).groups()
+        e = int(item["answer"]["accepted"][0])
+        assert -8 <= e <= 7
+        assert floating.decode(mantissa, format(e % 16, "04b")) == Fraction(value)
+
+
+def test_exactly_one_option_has_the_same_value_and_it_is_marked():
+    from app.cs import floating
+    for item in generate(_fp_template("fp-same-value"), 7, NOW):
+        m, e = re.search(r"with mantissa ([01]{8}) and exponent ([01]{4}):", item["prompt"]).groups()
+        target = floating.decode(m, e)
+        values = [floating.decode(*o.split()) for o in item["options"]]
+        assert [v == target for v in values].count(True) == 1
+        assert values.index(target) == item["answer"]["option"]
+        assert not floating.is_normalised(item["options"][item["answer"]["option"]].split()[0])
+
+
+@pytest.mark.parametrize("slug,pattern", [("fp-missing-exponent", r"is worth (-?[\d.]+);"),
+                                          ("fp-same-value", r"is worth (-?[\d.]+)\.")])
+def test_a_wrong_number_in_a_further_fp_representation_explanation_is_caught(slug, pattern):
+    from app.templates.core import cross_check
+    template = _fp_template(slug)
+    for seed in range(1, 6):
+        item = _bump_first(pattern)(make_item(template, seed, NOW))
+        assert cross_check(template, draw_params(template, seed), item), (seed, pattern)

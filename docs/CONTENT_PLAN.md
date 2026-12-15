@@ -323,6 +323,11 @@ operation (AND, OR or XOR) a mask used (multiple choice) and what a register hel
 logical shift, taking 1.4.1 (i) from two families to four. Both declare facts and need
 individual human approval.
 
+Further floating point representation forms (lead 2026-12-15, 1.4.1 (g) from five families to
+seven): 14 draft items, the exponent that makes a mantissa worth a stated value, and which of
+three mantissa and exponent pairs is worth the same as a normalised number (multiple choice).
+All list `facts` and need individual human approval.
+
 Floating point representation forms (lead 2026-12-11, 1.4.1 (g) from 1 family to 5): 28 draft
 items, which mantissa is normalised, the largest number a format holds, which of two numbers is
 larger, and the gap to the next larger number. All list `facts` and need individual human

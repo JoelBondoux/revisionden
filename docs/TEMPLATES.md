@@ -524,6 +524,19 @@ More floating point representation forms on 1.4.1 (g) (lead 2026-12-11: topics f
   one with the same exponent (one unit of the last mantissa place, 1/128 x 2^e; Codex on #851: adding one can carry, so it is not a one-bit change). The explanation names
   the next mantissa, so a changed question mantissa is caught.
 
+Further floating point representation forms on 1.4.1 (g) (lead 2026-12-15: (g) targets 10
+families). Each has its own family and opening, records what its recheck established
+(`FORM_ESTABLISHED`) and declares the place-value facts:
+
+- `fp-missing-exponent` (`cs-fp-missing-exponent`): "A floating point number has mantissa
+  10001111. What exponent, in denary, makes it worth -0.220703125?" The engine tries all 16
+  exponents and needs exactly one; the recheck divides the value by the mantissa's own value and
+  checks the ratio and power the explanation gives.
+- `fp-same-value` (`cs-fp-same-value`, multiple choice): which of three mantissa and exponent
+  pairs is worth the same as a normalised number. The right one is the number with its mantissa
+  moved right 1 or 2 places (no bits lost) and its exponent raised to match; the others move the
+  mantissa but keep or lower the exponent. The recheck values every option itself.
+
 More scheduling forms on 1.2.1 (d) (lead 2026-12-11: topics furthest below 10 families first),
 in `alevel_cs_scheduling.py`. Each has its own family; each answer and explanation is built by one
 function that the writer feeds the engine's schedule and the recheck feeds its own:
