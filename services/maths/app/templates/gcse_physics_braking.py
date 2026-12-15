@@ -3,10 +3,11 @@
 Decision 0014: built from the DfE subject content only (Open Government Licence v3.0); no AQA
 document is read or cited. The DfE Appendix 1 equation final velocity² − initial velocity² =
 2 x acceleration x distance, with a final velocity of zero and a negative acceleration (the
-deceleration definition), gives initial velocity² = 2 x deceleration x distance. Two ways of
-asking: the distance travelled while braking, and the initial velocity. Finding the
-deceleration is not built: it waits until the marker can accept a negative answer with a note
-(owner ruling, 2026-12-15).
+deceleration definition), gives initial velocity² = 2 x deceleration x distance. Three ways
+of asking: the distance travelled while braking, the initial velocity, and the deceleration.
+The deceleration is stored as a positive number; the same number with a minus sign is also
+marked right, with a note (owner ruling, 2026-12-15; ``answer.also_accept``, F53). No question
+asks for a magnitude or size, which is the only wording that would require a positive answer.
 
 Nothing is ever rounded. The initial velocity and the deceleration are drawn as whole numbers
 and the distance is worked out from them; a draw is allowed only if the distance is a whole
@@ -32,7 +33,10 @@ _EQUATION = "final velocity² − initial velocity² = 2 × acceleration × dist
 _ASKED = {
     "s": ("distance", "m", "metres (m)", "length"),
     "u": ("initial velocity", "m/s", "metres per second (m/s)", "velocity"),
+    "d": ("deceleration", "m/s²", "metres per second squared (m/s²)", "acceleration"),
 }
+# Shown with the mark when the deceleration is typed with a minus sign (owner, 2026-12-15).
+_NOTE = "A deceleration is written as a positive number: {d} m/s², not −{d} m/s²."
 # The most raw draws a family may have: each is looked at once when it is declared.
 _MOST = 5000
 _FEWEST = 20
@@ -55,7 +59,7 @@ class Braking:
     low_distance: int = 4
     top_distance: int = 200
     count: int = 5  # how many items each way of asking gets
-    most_alike: int = 2  # how many of a template's items may share a deceleration
+    most_alike: int = 2  # how many of a template's items may share a given number
 
     def __post_init__(self):
         if self.top_velocity * self.top_deceleration > _MOST:
@@ -75,13 +79,18 @@ class Braking:
         return None if square % (2 * p["d"]) else square // (2 * p["d"])
 
     def allows(self, p: dict, unknown: str) -> bool:
-        """A draw is allowed if the distance is a whole number in range, and the answer is
-        neither 2 (which every hint shows) nor a number the question gives."""
+        """A draw is allowed if the distance is a whole number in range, the answer is
+        neither 2 (which every hint shows) nor a number the question gives, and the question
+        does not give one number twice."""
         s = self.distance(p)
         if s is None or not self.low_distance <= s <= self.top_distance:
             return False
         numbers = {"u": p["u"], "d": p["d"], "s": s}
         answer = numbers.pop(unknown)
+        # Finding the deceleration, the velocity and the distance are both given: never the
+        # same number twice ("at 10 m/s ... after travelling 10 m").
+        if unknown == "d" and p["u"] == s:
+            return False
         return answer != 2 and answer not in numbers.values()
 
     def draws(self, unknown: str) -> list[dict]:
@@ -125,7 +134,20 @@ def _template(rel: Braking, unknown: str, taken: frozenset = frozenset()) -> Tem
         answer = str(n[unknown])
         lead = (f"{_EQUATION}. The car comes to rest, so final velocity² is 0, and a "
                 f"deceleration of {n['d']} m/s² is an acceleration of −{n['d']} m/s². So {form}")
-        if unknown == "s":
+        also = None
+        if unknown == "d":
+            # The deceleration is the unknown, so the working cannot quote its value first.
+            lead = (f"{_EQUATION}. The car comes to rest, so final velocity² is 0, and it is "
+                    "slowing down, so its acceleration is negative: the deceleration is its "
+                    f"size. So {form}")
+            sum_ = f"{n['u']}² ÷ (2 × {n['s']})"
+            expression = f"{n['u']}**2 / (2 * {n['s']})"
+            working = (f"{lead}, and deceleration = initial velocity² ÷ (2 × distance) = "
+                       f"{sum_} = {answer} {unit}")
+            ending = "Rearrange to make deceleration the subject."
+            marks = [f"M1 for {sum_}", f"A1 for {answer}"]
+            also = [{"value": f"-{answer}", "note": _NOTE.format(d=answer)}]
+        elif unknown == "s":
             sum_ = f"{n['u']}² ÷ (2 × {n['d']})"
             expression = f"{n['u']}**2 / (2 * {n['d']})"
             working = (f"{lead}, and distance = initial velocity² ÷ (2 × deceleration) = "
@@ -142,7 +164,7 @@ def _template(rel: Braking, unknown: str, taken: frozenset = frozenset()) -> Tem
             marks = [f"M1 for {sum_}", f"M1 for √{square}", f"A1 for {answer}"]
         return {
             "prompt": sentence.format(**n),
-            "answer": {"value": answer, "unit": unit},
+            "answer": {"value": answer, "unit": unit, **({"also_accept": also} if also else {})},
             "verify": {"expression": expression},
             "mark_scheme": marks,
             "hint": hint + ending,
@@ -163,9 +185,10 @@ def _template(rel: Braking, unknown: str, taken: frozenset = frozenset()) -> Tem
         if given != {key: expected[key] for key in given}:
             errors.append("the question's numbers are not the parameters")
         answer = None
-        if unknown == "s":
+        if unknown in ("s", "d"):
+            other = "d" if unknown == "s" else "s"
             square = _times(given["u"], given["u"])
-            divisor = _times(2, given["d"])
+            divisor = _times(2, given[other])
             answer, left_over = divmod(square, divisor)
             if left_over or _times(answer, divisor) != square:
                 errors.append("dividing and multiplying back do not agree")
@@ -182,6 +205,12 @@ def _template(rel: Braking, unknown: str, taken: frozenset = frozenset()) -> Tem
             errors.append(f"answer {value!r} is not {answer}")
         if item["answer"].get("unit") != unit:
             errors.append(f"the answer's unit is not {unit}")
+        # Compared as text, never worked out: only the deceleration may list one other value,
+        # the stored answer with a minus sign, with exactly the agreed note.
+        allowed = ([{"value": f"-{value}", "note": _NOTE.format(d=value)}]
+                   if unknown == "d" else None)
+        if item["answer"].get("also_accept") != allowed:
+            errors.append("the also-accepted values are not the ones agreed")
         return errors
 
     return Template(
@@ -192,9 +221,9 @@ def _template(rel: Braking, unknown: str, taken: frozenset = frozenset()) -> Tem
         type="numeric",
         # Two ideas before the sum (rest, and the sign), so one step harder than speeding up
         # from rest; the root is the hardest (lead, 2026-12-15).
-        difficulty={"s": 3, "u": 4}[unknown],
-        expected_seconds={"s": 120, "u": 150}[unknown],
-        marks={"s": 2, "u": 3}[unknown],
+        difficulty={"s": 3, "u": 4, "d": 3}[unknown],
+        expected_seconds={"s": 120, "u": 150, "d": 120}[unknown],
+        marks={"s": 2, "u": 3, "d": 2}[unknown],
         source_ref=f"DfE GCSE {src.subject} subject content {src.leaf['spec_ref'][0]}",
         citations=src.citations,
         params=rel.params(),
@@ -221,15 +250,19 @@ BRAKING = Braking(
         "u": ("A car travelling along a straight road brakes with a uniform deceleration of "
               "{d} m/s² and comes to rest after travelling {s} m. Calculate the initial "
               "velocity of the car."),
+        "d": ("A car travelling along a straight road at {u} m/s brakes with uniform "
+              "deceleration and comes to rest after travelling {s} m. Calculate the "
+              "deceleration of the car."),
     },
 )
 
 
 
 def _settled(rel: Braking, unknown: str, taken: set) -> tuple[Template, list]:
-    """One template and the draws its items use, with no deceleration in more than
-    ``most_alike`` of them. The items are worked out (a few per template); if a deceleration
-    turns up once too often that draw is refused and the items are worked out again. Each
+    """One template and the draws its items use, with no deceleration (or, when finding the
+    deceleration, no initial velocity) in more than ``most_alike`` of them. The items are
+    worked out (a few per template); if one turns up once too often that draw is refused and
+    the items are worked out again. Each
     round refuses one more of a finite list of draws, so it ends: with a template, or with
     an error once too few draws are left."""
     refused = set(taken)
@@ -237,9 +270,12 @@ def _settled(rel: Braking, unknown: str, taken: set) -> tuple[Template, list]:
         template = _template(rel, unknown, frozenset(refused))
         used = [draw_params(template, item["template"]["seed"])
                 for item in generate(template, rel.count, "2026-12-15T00:00:00Z")]
-        seen = [p["d"] for p in used]
+        # The given number kept apart: the deceleration, or the initial velocity where the
+        # deceleration is the answer (and so already different every time).
+        key = "u" if unknown == "d" else "d"
+        seen = [p[key] for p in used]
         extra = next((p for n, p in enumerate(used)
-                      if seen[:n + 1].count(p["d"]) > rel.most_alike), None)
+                      if seen[:n + 1].count(p[key]) > rel.most_alike), None)
         if extra is None:
             return template, used
         refused.add((extra["u"], extra["d"]))
