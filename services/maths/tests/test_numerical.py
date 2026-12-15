@@ -230,10 +230,10 @@ def test_a_numerical_value_on_a_rounding_boundary_is_not_decided():
     from sympy import Float
     from app import numerical
     with pytest.raises(ValueError, match="rounding boundary"):
-        numerical._decided(Float("0.12345", 60), {"decimal_places": 4})
+        numerical._comparable(Float("0.12345", 60), {"decimal_places": 4})
     with pytest.raises(ValueError, match="rounding boundary"):
-        numerical._decided(Float("123.5", 60), {"significant_figures": 3})
-    assert numerical._decided(Float("0.12346", 60), {"decimal_places": 4}) == Float("0.12346", 60)
+        numerical._comparable(Float("123.5", 60), {"significant_figures": 3})
+    assert numerical._comparable(Float("0.12346", 60), {"decimal_places": 4}) == Float("0.12346", 60)
 
 
 def test_a_tolerance_compares_a_numerical_value_too():
@@ -251,3 +251,32 @@ def test_both_are_a_level_methods_with_a_value_for_rounding():
 def test_the_variable_cannot_be_e():
     assert refused(newton("1", function="e^x - 2", start="0", variable="e"))
     assert refused(trapezium("1", function="e^2", lower="0", upper="1", strips=1, variable="e"))
+
+
+# --- accuracy (Codex on #957, second pass) -------------------------------------------------------
+
+def test_a_step_between_fractions_is_exact_however_long_they_are():
+    # x - 1 from 32^50: the height 2^250 - 1 was rounded to 60 figures before the subtraction,
+    # so the step gave 0 and the wrong answer passed.
+    fields = {"function": "x - 1", "start": "32^50", "steps": 1}
+    assert newton("1", decimal_places=0, **fields)["ok"]
+    assert newton("1", **fields)["ok"]
+    assert wrong(newton("0", decimal_places=0, **fields))
+
+
+def test_a_value_whose_accuracy_cannot_be_established_is_refused():
+    # x - e from 10^70 (written 100^35): the step is 10^70 - (10^70 - e). Followed to 60 figures it is 0; followed
+    # to 120 it is e. The two disagree, so nothing is claimed.
+    fields = {"function": "x - e", "start": "100^35", "steps": 1}
+    for answer in ("0", "3"):
+        result = newton(answer, decimal_places=0, **fields)
+        assert refused(result) and "accurately" in result["error"], result
+
+
+def test_a_value_too_large_for_the_rounding_asked_for_is_refused():
+    # Rounding is decided on 50 significant figures: a value with more than that before the
+    # rounded digit is not compared.
+    assert refused(trapezium("2000000000000000000000000000000000000000000000",
+                             ordinates=["10^45", "10^45"], width="2", decimal_places=0))
+    assert refused(newton("1", function="cos(x) + x - 10^12", start="10^12", decimal_places=5))
+    assert trapezium("2000000", ordinates=["10^6", "10^6"], width="2", decimal_places=0)["ok"]
