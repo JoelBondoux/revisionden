@@ -482,9 +482,30 @@ RELATIONS += (
     ),
 )
 
+# Seventh batch (2026-12-15, lead's go-ahead): weight. The gravitational field strength is given
+# as a number for "a planet": the value on a named planet is a fact that would need its own
+# source, so no planet is named.
+RELATIONS += (
+    Relation(
+        slug="weight", topic="gcse-physics-2-1-2",
+        result="gcse-physics-result-gravity-force",
+        y=Quantity("weight", "N", "newtons (N)", "weight"),
+        a=Quantity("mass", low=2, high=60, step=2, **_KG),
+        b=Quantity("gravitational field strength", "N/kg", "newtons per kilogram (N/kg)",
+                   "gravitational_field_strength", 2, 25),
+        ask_y=("The gravitational field strength at a planet's surface is {b} N/kg. Calculate "
+               "the weight of an object of mass {a} kg there."),
+        ask_a=("The gravitational field strength at a planet's surface is {b} N/kg. An object "
+               "there has a weight of {y} N. Calculate the mass of the object."),
+        ask_b=("An object of mass {a} kg has a weight of {y} N at a planet's surface. Calculate "
+               "the gravitational field strength there."),
+    ),
+)
+
 # Look-alike families (lead, 2026-12-11): one relation asked three ways reads alike, so its
 # three templates share a family and the app does not serve them back to back.
-_FAMILY = {"moment": "moment-three-ways", "latent-heat": "latent-heat-three-ways"}
+_FAMILY = {"moment": "moment-three-ways", "latent-heat": "latent-heat-three-ways",
+           "weight": "weight-three-ways"}
 
 TEMPLATES = [replace(_template(rel, unknown), look_alike=_FAMILY.get(rel.slug))
              for rel in RELATIONS for unknown in ("y", "a", "b")]

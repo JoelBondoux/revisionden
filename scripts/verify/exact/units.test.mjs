@@ -189,3 +189,12 @@ test('knows a specific latent heat (J/kg, kJ/kg) and tells it from an energy', (
   assert.equal(checkUnit('kg', 'specific_latent_heat').ok, false);
   assert.deepEqual(checkUnit('kJ', 'energy'), { ok: true });
 });
+
+// S8 (2026-12-15): GCSE Physics asks for a gravitational field strength, in N/kg.
+test('knows a gravitational field strength (N/kg) and tells it from a force', () => {
+  assert.deepEqual(checkUnit('N/kg', 'gravitational_field_strength'), { ok: true });
+  assert.deepEqual(checkUnit('m/s^2', 'gravitational_field_strength'), { ok: true });
+  assert.equal(checkUnit('N', 'gravitational_field_strength').ok, false);
+  assert.equal(checkUnit('kg', 'gravitational_field_strength').ok, false);
+  assert.deepEqual(checkUnit('N', 'weight'), { ok: true });
+});
