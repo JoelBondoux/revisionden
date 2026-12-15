@@ -282,3 +282,11 @@ def test_a_plane_answer_may_divide_by_a_number(answer):
 def test_a_stated_plane_that_is_not_a_number_everywhere_is_refused(stated):
     assert refused(run_check({"id": "p", "kind": "plane_equation", "plane": stated,
                               "answer": "2x + 3y - z = 5"}))
+
+
+@pytest.mark.parametrize("answer", [
+    "(x+y+z+1)^50*(x+2y+z+2)^50*(x+y+3z+3)^50 = 1",      # multiplying this out does not finish
+    "(x+y+z)^20*(x+y+z)^20 = 1",
+])
+def test_a_plane_answer_too_large_to_multiply_out_is_refused_before_any_work(answer):
+    assert refused(plane(answer))

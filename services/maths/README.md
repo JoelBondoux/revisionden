@@ -218,7 +218,8 @@ worked maths with `method: "expression"`).
   or `normal` and `point` (vectors of three numbers, which may be named with `where`). The answer
   is a typed equation in x, y and z, arranged any way. It is right when it is of degree one and is
   the expected equation times a number that is not zero. An equation that divides by a letter
-  (`x/x`) or holds a number that is not real is refused, not marked.
+  (`x/x`) or holds a number that is not real is refused, not marked. So is one too large to
+  multiply out (the size rule of the `equation` check: 500 terms, degree 50, counted as written).
 - Not checked here: a line as a Cartesian equation or as `(r - a) x b = 0`, and a plane in vector
   form (`r . n = d`, or a point plus two parameters). Those are not accepted as typed answers yet.
 

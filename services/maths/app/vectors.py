@@ -25,6 +25,7 @@ from sympy import Expr, ImmutableMatrix, Poly, Symbol, nan, oo, preorder_travers
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import letter, read, worked_out
+from app.equation import refuse_too_large
 from app.equivalence import is_zero
 from app.matrices import evaluate, named
 
@@ -119,6 +120,9 @@ def _plane(text: str) -> list[Expr] | None:
     if text.count("=") != 1:
         return None
     left, right = text.split("=")
+    # What bounds the work: the one size rule of app/equation.py, on the sides as written,
+    # before anything is multiplied out.
+    refuse_too_large((read(left, evaluate=False), read(right, evaluate=False)))
     difference = _side(left) - _side(right)
     if not difference.free_symbols <= set(AXES):
         return None
