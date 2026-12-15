@@ -252,6 +252,18 @@
   text-align: center;
 }
 
+.main-nav__dot {
+  /* W10: something new in "What's new for you"; the Me link's name says so for screen readers. */
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-danger);
+}
+
 .main-nav__avatar {
   display: inline-flex;
   align-items: center;
