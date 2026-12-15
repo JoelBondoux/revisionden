@@ -15,7 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app.templates import (alevel_cs, gcse_chemistry, gcse_maths_higher, gcse_physics,
-                           gcse_physics_products, gcse_physics_squares)
+                           gcse_physics_motion, gcse_physics_products,
+                           gcse_physics_squares)
 from app.templates.core import GenerationError, generate
 
 REPO = Path(__file__).resolve().parents[4]
@@ -41,7 +42,8 @@ COURSES = {
                         "A-Level Computer Science (OCR H446)"),
     "gcse-physics": Course("gcse-physics",
                            tuple(gcse_physics.TEMPLATES) + tuple(gcse_physics_products.TEMPLATES)
-                           + tuple(gcse_physics_squares.TEMPLATES),
+                           + tuple(gcse_physics_squares.TEMPLATES)
+                           + tuple(gcse_physics_motion.TEMPLATES),
                            Path("content/items/gcse-physics/templated"), 5,
                            "GCSE Physics"),
     "gcse-chemistry": Course("gcse-chemistry", tuple(gcse_chemistry.TEMPLATES),
