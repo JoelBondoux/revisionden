@@ -363,19 +363,17 @@ Two rules hold for every one of these methods:
   content checking uses (`app.equivalence.reader`). Request contract for the app (F27 part two):
   for a `worked_maths` item whose `verify.method` is one of the A-Level methods in this
   section, send `expected: { expression, form?, subject?, euler: true, real: true }`; for every
-  other item send what is sent today. **Until F27 part two lands the app does not send these
-  options, so A-Level items are not live-markable**: a learner's exp(x) for e^x would be marked
-  wrong. They stay drafts until then. For a `partial_fractions` item the app also sends
-  `form: "partial_fractions"` (and `variable` when it is not x): the route then marks the final
-  line with the content check itself, so the unsplit fraction is not accepted (engine side
-  S6, 2026-12-15; the app side is F48).
   other item send what is sent today. **F47 (2026-12-15): the app now sends these**, and an
   item's `verify.mode` (complex, matrix, roots) too, from one function shared with content
   checking (`liveExpectedAnswer` in `packages/core/src/live-expected.ts`, used by the API's
   `markItem` and by `liveAnswerChecks` here), so a model answer that passes content checking is
   marked right live. Before F47 the app sent only the answer key, so complex, matrix and roots
   answers, and A-Level answers with e, were read as ordinary algebra. A complex-mode equation and
-  a typed line or plane have no live check: the answer is left unmarked, never marked wrong.
+  a typed line or plane have no live check: the answer is left unmarked, never marked wrong. For a
+  `partial_fractions` item the app also sends `form: "partial_fractions"` and the question's
+  fraction (`verify.expression`), with `variable` when it is not x (engine side S6 #910; app side
+  F48): the route marks the final line with the content check itself, so the unsplit fraction is
+  not accepted.
 - **An answer with a point removed is not the answer.** The answer as written must be defined
   wherever the right answer is, for every method that compares an expression (`derivative`,
   `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,

@@ -76,6 +76,8 @@ export interface LiveExpected {
   equation?: string;
   form?: string;
   subject?: string;
+  /** F48: the fraction's letter, with form partial_fractions, when it is not x. */
+  variable?: string;
   mode?: string;
   euler?: true;
   real?: true;
@@ -110,6 +112,19 @@ export function liveExpectedAnswer(answer: LiveAnswer, verify: LiveVerify): Live
       solutions: answer.solutions,
       ...(verify.euler ? { euler: true as const } : {}),
       ...(answer.form ? { form: answer.form } : {}),
+    };
+  }
+  if (method === 'partial_fractions' && typeof verify.expression === 'string') {
+    // F48 (S6 #910): the engine marks the final line with the partial_fractions content check
+    // against the question's fraction, so the unsplit fraction is not accepted.
+    const variable = typeof verify.variable === 'string' ? verify.variable : undefined;
+    return {
+      expression: verify.expression,
+      form: 'partial_fractions',
+      ...(variable && variable !== 'x' ? { variable } : {}),
+      ...(answer.subject ? { subject: answer.subject } : {}),
+      euler: true,
+      real: true,
     };
   }
   const expression = answer.expression ?? '';
