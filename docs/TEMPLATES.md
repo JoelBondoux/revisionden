@@ -689,8 +689,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 20 relations, 60
-  templates, 300 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 21 relations, 63
+  templates, 315 items:
 
   | Relation                                    | Topic leaf           | Tier        |
   | ------------------------------------------- | -------------------- | ----------- |
@@ -725,6 +725,7 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   units checker gained `specific_latent_heat` (J/kg, kJ/kg).
 
   | weight = mass × gravitational field strength (N, N/kg) | `gcse-physics-2-1-2` | both |
+  | efficiency = output energy transfer ÷ input energy transfer (efficiency to 1 decimal place, no unit) | `gcse-physics-1-2-4` | both |
 
   Seventh batch (2026-12-15): the question gives the gravitational field strength as a number
   for "a planet's surface" and names no real planet (a planet's value is a fact that needs its
@@ -732,12 +733,20 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   ways of asking are one look-alike family (`weight-three-ways`). The units checker gained
   `gravitational_field_strength` (N/kg).
 
+  Efficiency (2026-12-15): the efficiency is a decimal from 0.1 to 0.9 with no unit, so that
+  answer carries no unit and no units check, and its question ends "Give your answer as a
+  decimal." The input energy is a multiple of 10 J, so every energy is a whole number of
+  joules and the output is always less than the input. The three ways of asking are one
+  look-alike family (`efficiency-three-ways`). This leaf declares its learning points in the
+  topic tree, so the items use `gcse-physics-1-2-4-lp-core` (a relation can name its learning
+  point).
+
   Three-factor relations (`services/maths/app/templates/gcse_physics_products.py`, 2026-12-15):
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 76 templates
-     and 380 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 79 templates
+     and 395 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
