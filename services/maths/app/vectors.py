@@ -162,8 +162,8 @@ def _expected_plane(check: dict) -> list[Expr]:
     normal, point = (evaluate(check[key], names, conditions) for key in ("normal", "point"))
     for vector in (normal, point):
         if (conditions or not isinstance(vector, ImmutableMatrix) or sorted(vector.shape) != [1, 3]
-                or vector.free_symbols):
-            raise ValueError("normal and point must each be a vector of three numbers")
+                or vector.free_symbols or any(entry.is_real is not True for entry in vector)):
+            raise ValueError("normal and point must each be a vector of three real numbers")
     if all(is_zero(part) for part in normal):
         raise ValueError("the normal of a plane is not the zero vector")
     return [*normal, sum(n * p for n, p in zip(normal, point))]

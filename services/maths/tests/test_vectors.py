@@ -333,3 +333,18 @@ def test_the_magnitude_of_a_vector_with_an_entry_that_is_not_real_has_no_value(e
 def test_a_line_answer_with_numbers_that_are_not_real_is_not_the_line(answer):
     assert not run_check({"id": "l", "kind": "line_equation",
                           "line": "[[1], [2], [3]] + t*[[2], [0], [-1]]", "answer": answer})["ok"]
+
+
+@pytest.mark.parametrize("fields", [
+    {"normal": "[[1], [0], [0]]", "point": "[[1], [sqrt(-1)], [0]]"},      # vanishes in the dot product
+    {"normal": "[[1], [sqrt(-1)], [0]]", "point": "[[1], [0], [0]]"},
+    {"normal": "n", "point": "a", "where": {"n": "[[1], [0], [0]]", "a": "[[1], [ln(-1)], [0]]"}},
+])
+def test_a_plane_stated_with_a_normal_or_point_that_is_not_real_is_refused(fields):
+    assert refused(run_check({"id": "p", "kind": "plane_equation", "answer": "x = 1", **fields}))
+
+
+def test_a_line_stated_with_numbers_that_are_not_real_is_refused():
+    assert refused(run_check({"id": "l", "kind": "line_equation",
+                              "line": "[[1], [sqrt(-1)], [3]] + t*[[2], [0], [-1]]",
+                              "answer": "[[1], [2], [3]] + s*[[2], [0], [-1]]"}))
