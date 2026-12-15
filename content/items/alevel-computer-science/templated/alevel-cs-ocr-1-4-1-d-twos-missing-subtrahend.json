@@ -1,0 +1,485 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-01",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-missing-subtrahend",
+    "expected_seconds": 180,
+    "prompt": "11000111 minus which 8-bit two's complement number gives 11110000? Give the answer as 8 bits.",
+    "look_alike": "cs-twos-missing-subtrahend",
+    "answer": { "accepted": ["11010111", "1101 0111"] },
+    "marks": 1,
+    "hint": "Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.",
+    "explanation": "11000111 is -57 and 11110000 is -16 in denary; -57 - (-16) = -41, which is 11010111 in 8-bit two's complement.",
+    "facts": [
+      {
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
+        "ask": "How do you find the two's complement negative of a binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend v1",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-02",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-missing-subtrahend",
+    "expected_seconds": 180,
+    "prompt": "00001010 minus which 8-bit two's complement number gives 11100001? Give the answer as 8 bits.",
+    "look_alike": "cs-twos-missing-subtrahend",
+    "answer": { "accepted": ["00101001", "0010 1001"] },
+    "marks": 1,
+    "hint": "Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.",
+    "explanation": "00001010 is 10 and 11100001 is -31 in denary; 10 - (-31) = 41, which is 00101001 in 8-bit two's complement.",
+    "facts": [
+      {
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
+        "ask": "How do you find the two's complement negative of a binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend v1",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-03",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-missing-subtrahend",
+    "expected_seconds": 180,
+    "prompt": "00110100 minus which 8-bit two's complement number gives 01000101? Give the answer as 8 bits.",
+    "look_alike": "cs-twos-missing-subtrahend",
+    "answer": { "accepted": ["11101111", "1110 1111"] },
+    "marks": 1,
+    "hint": "Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.",
+    "explanation": "00110100 is 52 and 01000101 is 69 in denary; 52 - 69 = -17, which is 11101111 in 8-bit two's complement.",
+    "facts": [
+      {
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
+        "ask": "How do you find the two's complement negative of a binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend v1",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-04",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-missing-subtrahend",
+    "expected_seconds": 180,
+    "prompt": "11010111 minus which 8-bit two's complement number gives 11101101? Give the answer as 8 bits.",
+    "look_alike": "cs-twos-missing-subtrahend",
+    "answer": { "accepted": ["11101010", "1110 1010"] },
+    "marks": 1,
+    "hint": "Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.",
+    "explanation": "11010111 is -41 and 11101101 is -19 in denary; -41 - (-19) = -22, which is 11101010 in 8-bit two's complement.",
+    "facts": [
+      {
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
+        "ask": "How do you find the two's complement negative of a binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend v1",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-05",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-missing-subtrahend",
+    "expected_seconds": 180,
+    "prompt": "00000101 minus which 8-bit two's complement number gives 00000010? Give the answer as 8 bits.",
+    "look_alike": "cs-twos-missing-subtrahend",
+    "answer": { "accepted": ["00000011", "0000 0011"] },
+    "marks": 1,
+    "hint": "Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.",
+    "explanation": "00000101 is 5 and 00000010 is 2 in denary; 5 - 2 = 3, which is 00000011 in 8-bit two's complement.",
+    "facts": [
+      {
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
+        "ask": "How do you find the two's complement negative of a binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend v1",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-06",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-missing-subtrahend",
+    "expected_seconds": 180,
+    "prompt": "11111111 minus which 8-bit two's complement number gives 11010100? Give the answer as 8 bits.",
+    "look_alike": "cs-twos-missing-subtrahend",
+    "answer": { "accepted": ["00101011", "0010 1011"] },
+    "marks": 1,
+    "hint": "Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.",
+    "explanation": "11111111 is -1 and 11010100 is -44 in denary; -1 - (-44) = 43, which is 00101011 in 8-bit two's complement.",
+    "facts": [
+      {
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
+        "ask": "How do you find the two's complement negative of a binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend v1",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-d-t-twos-missing-subtrahend-07",
+    "topic": "alevel-cs-ocr-1-4-1-d",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-missing-subtrahend",
+    "expected_seconds": 180,
+    "prompt": "00001111 minus which 8-bit two's complement number gives 00010010? Give the answer as 8 bits.",
+    "look_alike": "cs-twos-missing-subtrahend",
+    "answer": { "accepted": ["11111101", "1111 1101"] },
+    "marks": 1,
+    "hint": "Change both numbers to denary, take the result away from the first number, then write the answer in two's complement.",
+    "explanation": "00001111 is 15 and 00010010 is 18 in denary; 15 - 18 = -3, which is 11111101 in 8-bit two's complement.",
+    "facts": [
+      {
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
+        "ask": "How do you find the two's complement negative of a binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend v1",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-missing-subtrahend (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:59:13Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  }
+]

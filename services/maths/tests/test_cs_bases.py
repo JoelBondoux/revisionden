@@ -150,3 +150,16 @@ def test_hexadecimal_and_masks_check_their_input():
         bases.to_hex(-1)
     with pytest.raises(ValueError):
         bases.apply_mask("1011", "01", "AND")
+
+
+def test_unsigned_subtraction_records_which_columns_borrow():
+    # 00010100 (20) - 00000111 (7) = 00001101 (13): the 1s, 2s, 4s and 8s columns borrow (the 8s
+    # column has 0 and must lend to the 4s, so it borrows from the 16s).
+    diff = bases.subtract_unsigned("00010100", "00000111")
+    assert diff.result == "00001101"
+    assert diff.borrows == "00001111"
+
+
+def test_unsigned_subtraction_refuses_a_larger_second_number():
+    with pytest.raises(ValueError):
+        bases.subtract_unsigned("00000011", "00000100")
