@@ -102,7 +102,7 @@ of working); matrices, opt-in (`verify.mode: "matrix"`); and the names `sinh`, `
 
 Still not checkable, so such items stay multiple choice and are reviewed individually:
 
-- loci and regions, polar curves, and anything read from a diagram;
+- loci and regions, the shape of a polar curve, and anything read from a diagram;
 - an equation of a line or a plane typed as an answer (numbers about lines and planes are
   checked: see strand F below);
 - an answer that must be "in terms of" something (the engine checks equality, not that form);
@@ -413,6 +413,42 @@ engine.
   the roots -b/a, sum of products of pairs c/a, and so on with alternating signs), and that
   substituting x = (w - c)/m gives the equation whose roots are m x + c.
 
+## Items: polar coordinates (strand G, G1 to G3)
+
+40 draft items in `content/items/alevel-further-maths/polar-coordinates/` (`g1.json` to
+`g3.json`, 2026-12-11), 9 learning points, at least 3 items each, every item with a hint and an
+explanation. Each item quotes its leaf's DfE content statement (G2 uses the leaf's shortened
+quote); 40 of 40 quotes exact (`pnpm content:quote-check`, 2026-12-11).
+
+| Topic | Items | Learning points | Numeric (engine) | Multiple choice (not engine-checked) |
+| ----- | ----- | --------------- | ---------------- | ------------------------------------ |
+| G1    | 16    | 3               | 12               | 4                                    |
+| G2    | 13    | 3               | 9                | 4                                    |
+| G3    | 11    | 3               | 11               | 0                                    |
+| Total | 40    | 9               | 32               | 8                                    |
+
+- **32 are worked out by the maths engine.** 21 are numbers from an expression (a Cartesian
+  coordinate from r and θ, r from x and y, the angle as a multiple of π, r at a given angle, the
+  first angle at which a curve reaches the pole). The 11 areas use the `integral` method: the
+  engine is given half of r squared and the limits and does the integration itself, so no
+  antiderivative is typed in. An exact area is asked as "the area is kπ, find k" (or kπ³), so the
+  answer is a fraction; two are asked to 3 significant figures.
+- **Second method.** Every one of the 32 keys was written by hand and checked numerically to 40
+  digits with a separate library (mpmath, areas by quadrature) when the items were written: all
+  agree. A test changes every keyed answer and checks that the engine refuses it.
+- **Not engine-checked: 8 multiple-choice items (strand G)**, listed for individual review. An
+  equation converted between polar and Cartesian form: G1-0013, G1-0014, G1-0015, G1-0016 (the
+  three with a squared term were checked by substitution with a computer algebra system when
+  written). Recognising a curve from its equation: G2-0010, G2-0011, G2-0012, G2-0013.
+- **No sketching item.** The app has no way to draw or mark a sketch, and nothing here is read
+  from a diagram: G2 is covered by values of r, where a curve meets the pole, and recognising a
+  curve in words.
+- **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
+  recorded owner approval and a ledger; lead, 2026-12-11).
+- **Standard facts the cited DfE quotes name but do not state**: x = r cos θ, y = r sin θ and
+  r² = x² + y²; the area formula (1/2)∫ r² dθ; and the double-angle identities used to integrate a
+  squared sine or cosine.
+
 ## Items: hyperbolic functions (strand H, H1 to H5)
 
 74 draft items in `content/items/alevel-further-maths/hyperbolic-functions/` (`h1.json` to
@@ -553,6 +589,8 @@ the wording of the day ("verify.domain: ...") in their notes: they record what w
   and fact check not run; D3 to D6 not written.
 - Further vectors: blind answer, adversarial review and fact check not run; an equation of a
   line or plane cannot be checked as a typed answer.
+- Polar coordinates: 8 multiple-choice items for individual review; no sketching item; blind
+  answer, adversarial review and fact check not run.
 - Hyperbolic functions: 13 multiple-choice items for individual review; blind answer,
   adversarial review and fact check not run; the engine does not accept the arcosh form of an
   integral or derivative.
