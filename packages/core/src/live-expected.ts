@@ -9,6 +9,7 @@ export const ENGINE_SOLUTION_METHODS: readonly string[] = [
   'solve',
   'derivative_roots',
   'intersection',
+  'trig_solve',
 ];
 
 /**
@@ -41,6 +42,9 @@ export const ENGINE_COMPUTED_METHODS: readonly string[] = [
   'triangle',
   'sector',
   'trig_graph',
+  'trig_solve',
+  'harmonic_form',
+  'small_angle',
   // S6 (#890): a typed vector line or plane, checked in content only.
   'line_equation',
   'plane_equation',

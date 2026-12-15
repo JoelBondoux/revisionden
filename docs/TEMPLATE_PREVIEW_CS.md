@@ -104,6 +104,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
 - Seed 8, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-b-binary-largest (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. Which of these 8-bit unsigned binary numbers has the largest value: 01000000, 00110010, 01000011 or 00010111?
+
+- **Answer:** 01000000 | 00110010 | **01000011** | 00010111
+- **Explanation:** In denary they are 64, 50, 67 and 23, so 01000011 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of these 8-bit unsigned binary numbers has the largest value: 10010110, 10011011, 00110110 or 01111010?
+
+- **Answer:** 10010110 | **10011011** | 00110110 | 01111010
+- **Explanation:** In denary they are 150, 155, 54 and 122, so 10011011 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of these 8-bit unsigned binary numbers has the largest value: 00100101, 10010010, 00100000 or 10011011?
+
+- **Answer:** 00100101 | 10010010 | 00100000 | **10011011**
+- **Explanation:** In denary they are 37, 146, 32 and 155, so 10011011 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of these 8-bit unsigned binary numbers has the largest value: 01001010, 01000011, 00000100 or 00000111?
+
+- **Answer:** **01001010** | 01000011 | 00000100 | 00000111
+- **Explanation:** In denary they are 74, 67, 4 and 7, so 01001010 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of these 8-bit unsigned binary numbers has the largest value: 01111011, 11110001, 10101000 or 11110101?
+
+- **Answer:** 01111011 | 11110001 | 10101000 | **11110101**
+- **Explanation:** In denary they are 123, 241, 168 and 245, so 11110101 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of these 8-bit unsigned binary numbers has the largest value: 10110010, 00011111, 01111111 or 10111111?
+
+- **Answer:** 10110010 | 00011111 | 01111111 | **10111111**
+- **Explanation:** In denary they are 178, 31, 127 and 191, so 10111111 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of these 8-bit unsigned binary numbers has the largest value: 01011101, 01000001, 00001111 or 01011001?
+
+- **Answer:** **01011101** | 01000001 | 00001111 | 01011001
+- **Explanation:** In denary they are 93, 65, 15 and 89, so 01011101 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-b-binary-leftmost-one (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. In the 8-bit unsigned binary number 11001111, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 11001111 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. In the 8-bit unsigned binary number 11010011, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 11010011 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. In the 8-bit unsigned binary number 11110001, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 11110001 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. In the 8-bit unsigned binary number 01001101, what is the leftmost 1 worth in denary?
+
+- **Answer:** 64
+- **Explanation:** The leftmost 1 in 01001101 is in the 64s place, so it is worth 64.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. In the 8-bit unsigned binary number 10011101, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 10011101 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. In the 8-bit unsigned binary number 00110110, what is the leftmost 1 worth in denary?
+
+- **Answer:** 32
+- **Explanation:** The leftmost 1 in 00110110 is in the 32s place, so it is worth 32.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. In the 8-bit unsigned binary number 10011000, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 10011000 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-b-bits-needed (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. How many bits are needed to write the denary number 27 in unsigned binary?
+
+- **Answer:** 5
+- **Explanation:** 4 bits reach only 1111, which is 15, so 27 needs 5 bits: 11011.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many bits are needed to write the denary number 13 in unsigned binary?
+
+- **Answer:** 4
+- **Explanation:** 3 bits reach only 111, which is 7, so 13 needs 4 bits: 1101.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many bits are needed to write the denary number 14 in unsigned binary?
+
+- **Answer:** 4
+- **Explanation:** 3 bits reach only 111, which is 7, so 14 needs 4 bits: 1110.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many bits are needed to write the denary number 15 in unsigned binary?
+
+- **Answer:** 4
+- **Explanation:** 3 bits reach only 111, which is 7, so 15 needs 4 bits: 1111.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many bits are needed to write the denary number 29 in unsigned binary?
+
+- **Answer:** 5
+- **Explanation:** 4 bits reach only 1111, which is 15, so 29 needs 5 bits: 11101.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many bits are needed to write the denary number 50 in unsigned binary?
+
+- **Answer:** 6
+- **Explanation:** 5 bits reach only 11111, which is 31, so 50 needs 6 bits: 110010.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many bits are needed to write the denary number 968 in unsigned binary?
+
+- **Answer:** 10
+- **Explanation:** 9 bits reach only 111111111, which is 511, so 968 needs 10 bits: 1111001000.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-c-denary-to-twos-complement (alevel-cs-ocr-1-4-1-c, 7 questions)
 
 ### 1. Write the denary number -10 as an 8-bit two's complement binary number.

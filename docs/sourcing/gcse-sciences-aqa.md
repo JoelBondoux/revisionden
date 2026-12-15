@@ -157,7 +157,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 300 draft template items from 60 templates (20 relations, each asked three ways). Batch 1:
+- 320 draft template items from 64 templates (20 two-factor relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
@@ -169,7 +169,8 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   (2026-12-11): moment = force × distance (separate-only) and thermal energy for a change of
   state = mass × specific latent heat, with no material named. Seventh batch (2026-12-15):
   weight = mass × gravitational field strength, with the field strength given in the question
-  and no planet named. `docs/TEMPLATES.md`, preview
+  and no planet named. Three-factor batch (2026-12-15): gravitational potential energy = mass ×
+  height × gravitational field strength, asked four ways, whole numbers only. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
   exact on all 255. Engine check, recheck and units check pass on all 255.
