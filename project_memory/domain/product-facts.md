@@ -1223,7 +1223,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   learning points with at least 3 items each; trigonometry (E1 to E9), 73 draft items in
   `content/items/alevel-maths/pure/trigonometry/`, 24 learning points with at least 3 items each;
   vectors (J1 to J5), 48 draft items in `content/items/alevel-maths/pure/vectors/`, 15 learning
-  points with at least 3 items each (37 numeric answers worked out by the engine in matrix mode
+  points with at least 3 items each (the owner approved all 48 on 2026-12-15, a `human-approval`
+  check on each; they stay draft until the rest of the verification pipeline runs; 37 numeric
+  answers worked out by the engine in matrix mode
   from the question's own vectors, 10 multiple choice items whose key the engine proves and whose
   other options it proves false, 1 multiple choice item checked by the writer only; questions may
   be written in i, j, k, but the engine reads an answer as a number or a column vector, so they ask
