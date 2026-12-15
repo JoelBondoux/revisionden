@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gcse-physics-2-5-3-t-liquid-pressure-find-density-01",
+    "topic": "gcse-physics-2-5-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-5-3-lp-liquid-pressure-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, the pressure due to a column of liquid 3 m high is 54000 Pa. The gravitational field strength is 18 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).",
+    "look_alike": "liquid-pressure-four-ways",
+    "answer": { "value": "1000", "unit": "kg/m³" },
+    "verify": { "expression": "54000 / (3 * 18)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 54000 ÷ (3 × 18)", "A1 for 1000"],
+    "hint": "Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.",
+    "explanation": "Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 54000 ÷ (3 × 18) = 1000 kg/m³.",
+    "exact": { "quantity": "density" },
+    "relies_on": ["gcse-physics-result-liquid-column-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.5.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "calculate the differences in pressure at different depths in a liquid (1c, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "pressure due to a column of liquid = height of column x density of liquid x g",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-2-5-3-liquid-pressure-find-density",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-5-3-liquid-pressure-find-density v1",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Generated from template gcse-physics-2-5-3-liquid-pressure-find-density (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:13Z",
+          "notes": "kg/m³ is a unit of density"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:14Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-5-3-t-liquid-pressure-find-density-02",
+    "topic": "gcse-physics-2-5-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-5-3-lp-liquid-pressure-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, the pressure due to a column of liquid 7 m high is 46200 Pa. The gravitational field strength is 6 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).",
+    "look_alike": "liquid-pressure-four-ways",
+    "answer": { "value": "1100", "unit": "kg/m³" },
+    "verify": { "expression": "46200 / (7 * 6)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 46200 ÷ (7 × 6)", "A1 for 1100"],
+    "hint": "Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.",
+    "explanation": "Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 46200 ÷ (7 × 6) = 1100 kg/m³.",
+    "exact": { "quantity": "density" },
+    "relies_on": ["gcse-physics-result-liquid-column-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.5.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "calculate the differences in pressure at different depths in a liquid (1c, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "pressure due to a column of liquid = height of column x density of liquid x g",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-2-5-3-liquid-pressure-find-density",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-5-3-liquid-pressure-find-density v1",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Generated from template gcse-physics-2-5-3-liquid-pressure-find-density (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:14Z",
+          "notes": "kg/m³ is a unit of density"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:15Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-5-3-t-liquid-pressure-find-density-03",
+    "topic": "gcse-physics-2-5-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-5-3-lp-liquid-pressure-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, the pressure due to a column of liquid 5 m high is 99000 Pa. The gravitational field strength is 18 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).",
+    "look_alike": "liquid-pressure-four-ways",
+    "answer": { "value": "1100", "unit": "kg/m³" },
+    "verify": { "expression": "99000 / (5 * 18)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 99000 ÷ (5 × 18)", "A1 for 1100"],
+    "hint": "Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.",
+    "explanation": "Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 99000 ÷ (5 × 18) = 1100 kg/m³.",
+    "exact": { "quantity": "density" },
+    "relies_on": ["gcse-physics-result-liquid-column-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.5.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "calculate the differences in pressure at different depths in a liquid (1c, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "pressure due to a column of liquid = height of column x density of liquid x g",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-2-5-3-liquid-pressure-find-density",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-5-3-liquid-pressure-find-density v1",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Generated from template gcse-physics-2-5-3-liquid-pressure-find-density (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:16Z",
+          "notes": "kg/m³ is a unit of density"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:17Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-5-3-t-liquid-pressure-find-density-04",
+    "topic": "gcse-physics-2-5-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-5-3-lp-liquid-pressure-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, the pressure due to a column of liquid 2 m high is 13200 Pa. The gravitational field strength is 6 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).",
+    "look_alike": "liquid-pressure-four-ways",
+    "answer": { "value": "1100", "unit": "kg/m³" },
+    "verify": { "expression": "13200 / (2 * 6)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 13200 ÷ (2 × 6)", "A1 for 1100"],
+    "hint": "Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.",
+    "explanation": "Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 13200 ÷ (2 × 6) = 1100 kg/m³.",
+    "exact": { "quantity": "density" },
+    "relies_on": ["gcse-physics-result-liquid-column-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.5.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "calculate the differences in pressure at different depths in a liquid (1c, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "pressure due to a column of liquid = height of column x density of liquid x g",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-2-5-3-liquid-pressure-find-density",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-5-3-liquid-pressure-find-density v1",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Generated from template gcse-physics-2-5-3-liquid-pressure-find-density (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:18Z",
+          "notes": "kg/m³ is a unit of density"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:19Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-5-3-t-liquid-pressure-find-density-05",
+    "topic": "gcse-physics-2-5-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-5-3-lp-liquid-pressure-rearrange",
+    "expected_seconds": 120,
+    "prompt": "On a planet, the pressure due to a column of liquid 9 m high is 54000 Pa. The gravitational field strength is 6 N/kg. Calculate the density of the liquid. Give your answer in kilograms per cubic metre (kg/m³).",
+    "look_alike": "liquid-pressure-four-ways",
+    "answer": { "value": "1000", "unit": "kg/m³" },
+    "verify": { "expression": "54000 / (9 * 6)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 54000 ÷ (9 × 6)", "A1 for 1000"],
+    "hint": "Use the equation pressure = height × density × gravitational field strength, then rearrange it to make density the subject.",
+    "explanation": "Pressure = height × density × gravitational field strength, so density = pressure ÷ (height × gravitational field strength) = 54000 ÷ (9 × 6) = 1000 kg/m³.",
+    "exact": { "quantity": "density" },
+    "relies_on": ["gcse-physics-result-liquid-column-pressure"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.5.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "calculate the differences in pressure at different depths in a liquid (1c, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "pressure due to a column of liquid = height of column x density of liquid x g",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-2-5-3-liquid-pressure-find-density",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-5-3-liquid-pressure-find-density v1",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Generated from template gcse-physics-2-5-3-liquid-pressure-find-density (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:09:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:19Z",
+          "notes": "kg/m³ is a unit of density"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:09:20Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

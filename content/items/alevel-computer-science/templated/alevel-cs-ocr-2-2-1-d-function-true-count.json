@@ -1,0 +1,583 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-true-count-01",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-true-count",
+    "expected_seconds": 120,
+    "prompt": "This program counts how many times the function check returns true. What does it print?",
+    "look_alike": "cs-function-true-count",
+    "code": "function check(n)\n    return n MOD 3 == 0\nendfunction\ncount = 0\nfor i = 1 to 13\n    if check(i) then\n        count = count + 1\n    endif\nnext i\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Work out which values of i make check return true, then count them.",
+    "explanation": "check(i) is true when i MOD 3 is 0, which for i from 1 to 13 means 3, 6, 9 and 12, so the program prints 4.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "For whole numbers, MOD gives the remainder of a division and DIV gives the whole-number quotient.",
+        "ask": "In OCR pseudocode, what do MOD and DIV give for whole numbers?"
+      },
+      {
+        "statement": "In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.",
+        "ask": "In OCR exam reference pseudocode, which values does i take in for i = a to b?"
+      },
+      {
+        "statement": "In an if ... elseif ... else statement only the first branch whose condition is true runs; the else branch runs when none is true.",
+        "ask": "In an if ... elseif ... else statement, which branch runs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-true-count", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-true-count v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-true-count (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and the values of i the explanation lists are exactly those that make check return true."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-true-count-02",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-true-count",
+    "expected_seconds": 120,
+    "prompt": "This program counts how many times the function check returns true. What does it print?",
+    "look_alike": "cs-function-true-count",
+    "code": "function check(n)\n    return n MOD 3 == 2\nendfunction\ncount = 0\nfor i = 1 to 17\n    if check(i) then\n        count = count + 1\n    endif\nnext i\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["6"] },
+    "marks": 1,
+    "hint": "Work out which values of i make check return true, then count them.",
+    "explanation": "check(i) is true when i MOD 3 is 2, which for i from 1 to 17 means 2, 5, 8, 11, 14 and 17, so the program prints 6.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "For whole numbers, MOD gives the remainder of a division and DIV gives the whole-number quotient.",
+        "ask": "In OCR pseudocode, what do MOD and DIV give for whole numbers?"
+      },
+      {
+        "statement": "In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.",
+        "ask": "In OCR exam reference pseudocode, which values does i take in for i = a to b?"
+      },
+      {
+        "statement": "In an if ... elseif ... else statement only the first branch whose condition is true runs; the else branch runs when none is true.",
+        "ask": "In an if ... elseif ... else statement, which branch runs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-true-count", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-true-count v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-true-count (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and the values of i the explanation lists are exactly those that make check return true."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-true-count-03",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-true-count",
+    "expected_seconds": 120,
+    "prompt": "This program counts how many times the function check returns true. What does it print?",
+    "look_alike": "cs-function-true-count",
+    "code": "function check(n)\n    return n MOD 5 == 1\nendfunction\ncount = 0\nfor i = 1 to 16\n    if check(i) then\n        count = count + 1\n    endif\nnext i\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Work out which values of i make check return true, then count them.",
+    "explanation": "check(i) is true when i MOD 5 is 1, which for i from 1 to 16 means 1, 6, 11 and 16, so the program prints 4.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "For whole numbers, MOD gives the remainder of a division and DIV gives the whole-number quotient.",
+        "ask": "In OCR pseudocode, what do MOD and DIV give for whole numbers?"
+      },
+      {
+        "statement": "In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.",
+        "ask": "In OCR exam reference pseudocode, which values does i take in for i = a to b?"
+      },
+      {
+        "statement": "In an if ... elseif ... else statement only the first branch whose condition is true runs; the else branch runs when none is true.",
+        "ask": "In an if ... elseif ... else statement, which branch runs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-true-count", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-true-count v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-true-count (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and the values of i the explanation lists are exactly those that make check return true."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-true-count-04",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-true-count",
+    "expected_seconds": 120,
+    "prompt": "This program counts how many times the function check returns true. What does it print?",
+    "look_alike": "cs-function-true-count",
+    "code": "function check(n)\n    return n MOD 5 == 4\nendfunction\ncount = 0\nfor i = 1 to 16\n    if check(i) then\n        count = count + 1\n    endif\nnext i\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Work out which values of i make check return true, then count them.",
+    "explanation": "check(i) is true when i MOD 5 is 4, which for i from 1 to 16 means 4, 9 and 14, so the program prints 3.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "For whole numbers, MOD gives the remainder of a division and DIV gives the whole-number quotient.",
+        "ask": "In OCR pseudocode, what do MOD and DIV give for whole numbers?"
+      },
+      {
+        "statement": "In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.",
+        "ask": "In OCR exam reference pseudocode, which values does i take in for i = a to b?"
+      },
+      {
+        "statement": "In an if ... elseif ... else statement only the first branch whose condition is true runs; the else branch runs when none is true.",
+        "ask": "In an if ... elseif ... else statement, which branch runs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-true-count", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-true-count v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-true-count (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and the values of i the explanation lists are exactly those that make check return true."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-true-count-05",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-true-count",
+    "expected_seconds": 120,
+    "prompt": "This program counts how many times the function check returns true. What does it print?",
+    "look_alike": "cs-function-true-count",
+    "code": "function check(n)\n    return n MOD 5 == 4\nendfunction\ncount = 0\nfor i = 1 to 15\n    if check(i) then\n        count = count + 1\n    endif\nnext i\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Work out which values of i make check return true, then count them.",
+    "explanation": "check(i) is true when i MOD 5 is 4, which for i from 1 to 15 means 4, 9 and 14, so the program prints 3.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "For whole numbers, MOD gives the remainder of a division and DIV gives the whole-number quotient.",
+        "ask": "In OCR pseudocode, what do MOD and DIV give for whole numbers?"
+      },
+      {
+        "statement": "In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.",
+        "ask": "In OCR exam reference pseudocode, which values does i take in for i = a to b?"
+      },
+      {
+        "statement": "In an if ... elseif ... else statement only the first branch whose condition is true runs; the else branch runs when none is true.",
+        "ask": "In an if ... elseif ... else statement, which branch runs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-true-count", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-true-count v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-true-count (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and the values of i the explanation lists are exactly those that make check return true."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-true-count-06",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-true-count",
+    "expected_seconds": 120,
+    "prompt": "This program counts how many times the function check returns true. What does it print?",
+    "look_alike": "cs-function-true-count",
+    "code": "function check(n)\n    return n MOD 5 == 1\nendfunction\ncount = 0\nfor i = 1 to 18\n    if check(i) then\n        count = count + 1\n    endif\nnext i\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Work out which values of i make check return true, then count them.",
+    "explanation": "check(i) is true when i MOD 5 is 1, which for i from 1 to 18 means 1, 6, 11 and 16, so the program prints 4.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "For whole numbers, MOD gives the remainder of a division and DIV gives the whole-number quotient.",
+        "ask": "In OCR pseudocode, what do MOD and DIV give for whole numbers?"
+      },
+      {
+        "statement": "In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.",
+        "ask": "In OCR exam reference pseudocode, which values does i take in for i = a to b?"
+      },
+      {
+        "statement": "In an if ... elseif ... else statement only the first branch whose condition is true runs; the else branch runs when none is true.",
+        "ask": "In an if ... elseif ... else statement, which branch runs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-true-count", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-true-count v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-true-count (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and the values of i the explanation lists are exactly those that make check return true."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-d-t-function-true-count-07",
+    "topic": "alevel-cs-ocr-2-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-d-lp-function-true-count",
+    "expected_seconds": 120,
+    "prompt": "This program counts how many times the function check returns true. What does it print?",
+    "look_alike": "cs-function-true-count",
+    "code": "function check(n)\n    return n MOD 3 == 0\nendfunction\ncount = 0\nfor i = 1 to 18\n    if check(i) then\n        count = count + 1\n    endif\nnext i\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["6"] },
+    "marks": 1,
+    "hint": "Work out which values of i make check return true, then count them.",
+    "explanation": "check(i) is true when i MOD 3 is 0, which for i from 1 to 18 means 3, 6, 9, 12, 15 and 18, so the program prints 6.",
+    "facts": [
+      {
+        "statement": "A function returns a value to the place where it was called.",
+        "ask": "What does a function do with the value it returns?"
+      },
+      {
+        "statement": "For whole numbers, MOD gives the remainder of a division and DIV gives the whole-number quotient.",
+        "ask": "In OCR pseudocode, what do MOD and DIV give for whole numbers?"
+      },
+      {
+        "statement": "In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.",
+        "ask": "In OCR exam reference pseudocode, which values does i take in for i = a to b?"
+      },
+      {
+        "statement": "In an if ... elseif ... else statement only the first branch whose condition is true runs; the else branch runs when none is true.",
+        "ask": "In an if ... elseif ... else statement, which branch runs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-true-count", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-d-function-true-count v1",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-d-function-true-count (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T10:19:29Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and the values of i the explanation lists are exactly those that make check return true."
+        }
+      ]
+    }
+  }
+]

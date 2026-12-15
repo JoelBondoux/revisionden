@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   meetsRounding,
+  percentAsDecimal,
   roundingOf,
   shownPrecision,
   indexForm,
@@ -346,5 +347,22 @@ describe('magnetic flux density (F49)', () => {
 
   it('does not accept a lower-case t for T', () => {
     expect(withoutUnit('0.5 t', 'T')).toBe('0.5 t');
+  });
+});
+
+describe('a percentage as the decimal it stands for (F51)', () => {
+  it('moves the point two places and keeps the accuracy typed', () => {
+    expect(percentAsDecimal('80%')).toBe('0.80');
+    expect(percentAsDecimal('80 %')).toBe('0.80');
+    expect(percentAsDecimal('12.5%')).toBe('0.125');
+    expect(percentAsDecimal('8%')).toBe('0.08');
+    expect(percentAsDecimal('100%')).toBe('1.00');
+    expect(percentAsDecimal('0%')).toBe('0.00');
+  });
+
+  it('is null for anything that is not a percentage', () => {
+    for (const text of ['80', '0.8', '%', '-50%', 'eighty%', '80%%']) {
+      expect(percentAsDecimal(text), text).toBeNull();
+    }
   });
 });
