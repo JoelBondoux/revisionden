@@ -1,0 +1,387 @@
+[
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-efficiency-01",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 60,
+    "prompt": "A machine has an input energy transfer of 160 J and an output energy transfer of 128 J. Calculate the efficiency of the machine. Give your answer as a decimal.",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "0.8" },
+    "verify": { "expression": "128 / 160" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 128 ÷ 160", "A1 for 0.8"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer = 128 ÷ 160 = 0.8.",
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-2-4-efficiency-find-efficiency", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-efficiency v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-efficiency (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:01Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-efficiency-02",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 60,
+    "prompt": "A machine has an input energy transfer of 240 J and an output energy transfer of 96 J. Calculate the efficiency of the machine. Give your answer as a decimal.",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "0.4" },
+    "verify": { "expression": "96 / 240" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 96 ÷ 240", "A1 for 0.4"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer = 96 ÷ 240 = 0.4.",
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-2-4-efficiency-find-efficiency", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-efficiency v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-efficiency (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:02Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-efficiency-03",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 60,
+    "prompt": "A machine has an input energy transfer of 110 J and an output energy transfer of 66 J. Calculate the efficiency of the machine. Give your answer as a decimal.",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "0.6" },
+    "verify": { "expression": "66 / 110" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 66 ÷ 110", "A1 for 0.6"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer = 66 ÷ 110 = 0.6.",
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-2-4-efficiency-find-efficiency", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-efficiency v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-efficiency (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:04Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-efficiency-04",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 60,
+    "prompt": "A machine has an input energy transfer of 120 J and an output energy transfer of 48 J. Calculate the efficiency of the machine. Give your answer as a decimal.",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "0.4" },
+    "verify": { "expression": "48 / 120" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 48 ÷ 120", "A1 for 0.4"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer = 48 ÷ 120 = 0.4.",
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-2-4-efficiency-find-efficiency", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-efficiency v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-efficiency (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:06Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-efficiency-05",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 60,
+    "prompt": "A machine has an input energy transfer of 240 J and an output energy transfer of 72 J. Calculate the efficiency of the machine. Give your answer as a decimal.",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "0.3" },
+    "verify": { "expression": "72 / 240" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 72 ÷ 240", "A1 for 0.3"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer = 72 ÷ 240 = 0.3.",
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-1-2-4-efficiency-find-efficiency", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-efficiency v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-efficiency (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:07Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

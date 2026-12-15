@@ -61,6 +61,9 @@ class Relation:
     # True where the DfE writes the relation as a = y ÷ b (power = work done ÷ time): then
     # finding a is the substitution, and y and b are the rearrangements.
     quotient: bool = False
+    # Set where the leaf declares its learning points in the topic tree: an item must then
+    # name one of them. Otherwise each relation gets a substitute and a rearrange point.
+    learning_point: str = ""
 
 
 def _leaf(topic: str) -> dict:
@@ -145,7 +148,10 @@ def _template(rel: Relation, unknown: str, source: Source | None = None) -> Temp
     src = source or _physics_source(rel)
     target: Quantity = getattr(rel, unknown)
     sentence: str = getattr(rel, f"ask_{unknown}")
-    ending = f" Give your answer in {target.unit_words}."
+    # A quantity with no unit (an efficiency) is answered as a plain decimal.
+    ending = (f" Give your answer in {target.unit_words}." if target.unit
+              else " Give your answer as a decimal.")
+    measure = f" {target.unit}" if target.unit else ""
     forms = {
         "y": f"{rel.y.name} = {rel.a.name} × {rel.b.name}",
         "a": f"{rel.a.name} = {rel.y.name} ÷ {rel.b.name}",
@@ -172,21 +178,24 @@ def _template(rel: Relation, unknown: str, source: Source | None = None) -> Temp
             expression = f"{_fraction(v['y'])} / {_fraction(v[divisor])}"
             sum_ = f"{shown['y']} ÷ {shown[divisor]}"
         if substitutes:
-            working = f"{equation} = {sum_} = {answer} {target.unit}"
+            working = f"{equation} = {sum_} = {answer}{measure}"
             hint = f"Use the equation {equation}."
         else:
-            working = f"{equation}, so {forms[unknown]} = {sum_} = {answer} {target.unit}"
+            working = f"{equation}, so {forms[unknown]} = {sum_} = {answer}{measure}"
             hint = f"Use the equation {equation}, then rearrange it to make {target.name} the subject."
-        return {
+        question = {
             "prompt": sentence.format(**shown) + ending,
-            "answer": {"value": answer, "unit": target.unit},
+            "answer": {"value": answer},
             "verify": {"expression": expression},
             "mark_scheme": [f"M1 for {sum_}", f"A1 for {answer}"],
             "hint": hint,
             "explanation": working[0].upper() + working[1:] + ".",
-            "exact": {"quantity": target.kind},
             "relies_on": list(src.relies_on),
         }
+        if target.unit:  # the units checker confirms the unit measures this quantity
+            question["answer"]["unit"] = target.unit
+            question["exact"] = {"quantity": target.kind}
+        return question
 
     pattern = _pattern(sentence + ending)
 
@@ -212,8 +221,9 @@ def _template(rel: Relation, unknown: str, source: Source | None = None) -> Temp
         value = item["answer"]["value"]
         if not re.fullmatch(_DECIMAL, value) or Fraction(value) != answer:
             errors.append(f"answer {value!r} is not {answer}")
-        if item["answer"].get("unit") != target.unit:
-            errors.append(f"the answer's unit is not {target.unit}")
+        if item["answer"].get("unit", "") != target.unit:
+            errors.append(f"the answer's unit is not {target.unit}" if target.unit
+                          else "the answer has a unit but an efficiency has none")
         return errors
 
     kind = "substitute" if substitutes else "rearrange"
@@ -222,7 +232,7 @@ def _template(rel: Relation, unknown: str, source: Source | None = None) -> Temp
         id=f"{rel.topic}-{rel.slug}-find-{target.name.replace(' ', '-')}",
         version=1,
         topic=rel.topic,
-        learning_point=f"{rel.topic}-lp-{rel.slug}-{kind}",
+        learning_point=rel.learning_point or f"{rel.topic}-lp-{rel.slug}-{kind}",
         type="numeric",
         difficulty=(1 if substitutes else 2) + decimal,
         expected_seconds=60 if substitutes else 90,
@@ -502,10 +512,30 @@ RELATIONS += (
     ),
 )
 
+# Efficiency (2026-12-15, lead's go-ahead). The DfE gives the division, so finding the
+# efficiency is the substitution. An efficiency is a decimal from one tenth to nine tenths with
+# no unit; the input energy is a multiple of ten joules, so the output energy is a whole number.
+RELATIONS += (
+    Relation(
+        slug="efficiency", topic="gcse-physics-1-2-4", quotient=True,
+        result="gcse-physics-result-efficiency",
+        learning_point="gcse-physics-1-2-4-lp-core",  # the leaf declares its learning points
+        y=Quantity("output energy transfer", "J", "joules (J)", "energy"),
+        a=Quantity("efficiency", "", "", "ratio", 1, 9, 1, places=1),
+        b=Quantity("input energy transfer", "J", "joules (J)", "energy", 20, 500, 10),
+        ask_a=("A machine has an input energy transfer of {b} J and an output energy transfer "
+               "of {y} J. Calculate the efficiency of the machine."),
+        ask_y=("A machine has an efficiency of {a}. Its input energy transfer is {b} J. "
+               "Calculate the output energy transfer."),
+        ask_b=("A machine has an efficiency of {a}. Its output energy transfer is {y} J. "
+               "Calculate the input energy transfer."),
+    ),
+)
+
 # Look-alike families (lead, 2026-12-11): one relation asked three ways reads alike, so its
 # three templates share a family and the app does not serve them back to back.
 _FAMILY = {"moment": "moment-three-ways", "latent-heat": "latent-heat-three-ways",
-           "weight": "weight-three-ways"}
+           "weight": "weight-three-ways", "efficiency": "efficiency-three-ways"}
 
 TEMPLATES = [replace(_template(rel, unknown), look_alike=_FAMILY.get(rel.slug))
              for rel in RELATIONS for unknown in ("y", "a", "b")]

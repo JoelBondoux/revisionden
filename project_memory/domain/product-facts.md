@@ -453,13 +453,20 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
   planet is named, because a planet's value would be a new fact needing its own source. The
   units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
+- GCSE Physics efficiency questions (S8, 2026-12-15): efficiency = output energy transfer ÷
+  input energy transfer on leaf `gcse-physics-1-2-4`, asked three ways (3 templates, 15 draft
+  items, family `efficiency-three-ways`), relying on `gcse-physics-result-efficiency`. The
+  efficiency is a decimal from 0.1 to 0.9 with no unit (not a percentage): that answer has no
+  unit and no units check, and the question ends "Give your answer as a decimal." Energies are
+  whole joules; the input is a multiple of 10 J. The leaf declares its learning points, so the
+  items use `gcse-physics-1-2-4-lp-core`.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 76 templates, 380 draft items. Second relation (2026-12-15): change in thermal energy =
+  lists: 79 templates, 395 draft items. Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
@@ -481,8 +488,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
-- GCSE Physics calculation items (S8, 2026-12-08; seventh batch 2026-12-15): 300 draft template items in
-  `content/items/gcse-physics/templated/` from 60 templates (`services/maths/app/templates/gcse_physics.py`,
+- GCSE Physics calculation items (S8, 2026-12-08; efficiency 2026-12-15): 315 draft template items in
+  `content/items/gcse-physics/templated/` from 63 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
   a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
   flow, potential difference, electrical power, energy transferred, power from work done,

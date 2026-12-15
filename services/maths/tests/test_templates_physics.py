@@ -42,7 +42,9 @@ LEAVES = {leaf["id"]: leaf for leaf in _leaves(TREE["topics"])}
 ALL = pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
 # How a number is shown: digits, then at most two decimal places with no trailing zero.
 DECIMAL = r"\d+(\.\d|\.\d[1-9])?"
-DECIMALS = {"spring", "pd-decimal", "charge-decimal", "moment"}
+DECIMALS = {"spring", "pd-decimal", "charge-decimal", "moment", "efficiency"}
+# An efficiency is a plain number with no unit: the one answer that carries none.
+NO_UNIT = "gcse-physics-1-2-4-efficiency-find-efficiency"
 
 
 def _relation(template):
@@ -57,11 +59,11 @@ def test_the_relations_built_so_far():
         "power", "acceleration", "density", "pressure",
         "energy-charge-pd",
         "spring", "pd-decimal", "charge-decimal",
-        "moment", "latent-heat",
-        "weight"]
+        "moment", "latent-heat", "weight",
+        "efficiency"]
 
 
-QUOTIENTS = {"power", "acceleration", "density", "pressure"}
+QUOTIENTS = {"power", "acceleration", "density", "pressure", "efficiency"}
 
 
 @ALL
@@ -109,13 +111,17 @@ def test_items_have_the_content_item_shape_and_name_the_equation_they_rely_on(te
     assert item["type"] == "numeric"
     assert item["topic"] == template.topic and item["learning_point"] == template.learning_point
     assert item["relies_on"][0] in RESULTS
-    assert set(item["answer"]) == {"value", "unit"}
+    if template.id == NO_UNIT:
+        assert set(item["answer"]) == {"value"} and "exact" not in item
+    else:
+        assert set(item["answer"]) == {"value", "unit"}
     assert re.fullmatch(DECIMAL, item["answer"]["value"]), "an exact decimal, no trailing zero"
     assert item["template"] == {"id": template.id, "version": template.version, "seed": 1}
     assert item["verification"]["status"] == "draft"
     assert "facts" not in item
     # The units checker (scripts/verify/exact/units.mjs) confirms the unit measures this quantity.
-    assert item["exact"]["quantity"] in QUANTITY_KINDS
+    if template.id != NO_UNIT:
+        assert item["exact"]["quantity"] in QUANTITY_KINDS
 
 
 @ALL
@@ -130,6 +136,9 @@ def test_every_instance_passes_the_independent_cross_check(template):
 @ALL
 def test_every_question_says_which_unit_to_answer_in(template):
     item = make_item(template, 1, NOW)
+    if template.id == NO_UNIT:
+        assert item["prompt"].endswith(" Give your answer as a decimal.")
+        return
     assert f"Give your answer in " in item["prompt"]
     assert item["answer"]["unit"] in item["prompt"].split("Give your answer in ")[1]
 
@@ -225,7 +234,11 @@ def test_the_owner_preview_writes_the_unit_after_the_number():
     text = build.preview(REPO / COURSE.out_dir, COURSE)
     answers = re.findall(r"^- \*\*Answer:\*\* (.+)$", text, flags=re.M)
     assert len(answers) == len(COURSE.templates) * COURSE.count
-    assert all(re.fullmatch(DECIMAL + r" [^\d ].*", a) for a in answers), answers[:3]
+    # An efficiency is the one answer with no unit: five plain decimals below one.
+    plain = [a for a in answers if re.fullmatch(r"0\.[1-9]", a)]
+    assert len(plain) == COURSE.count
+    united = [a for a in answers if a not in plain]
+    assert all(re.fullmatch(DECIMAL + r" [^\d ].*", a) for a in united), united[:3]
 
 
 def test_the_owner_preview_still_writes_a_currency_sign_before_the_number():
@@ -316,7 +329,8 @@ def test_each_new_relation_asked_three_ways_is_its_own_look_alike_family():
         assert make_item(template, 1, NOW)["look_alike"] == template.look_alike
     assert sorted(families) == ["latent-heat-three-ways", "moment-three-ways"]
     assert all(len(ids) == 3 for ids in families.values())
-    older = [t for t in TEMPLATES if t not in NEW and "-weight-find-" not in t.id]
+    older = [t for t in TEMPLATES if t not in NEW and "-weight-find-" not in t.id
+             and "-efficiency-find-" not in t.id]
     assert all(t.look_alike is None for t in older), "the earlier items are not changed"
 
 
@@ -381,3 +395,80 @@ def test_weight_questions_give_the_field_strength_and_name_no_real_planet():
             if template.id.endswith("find-gravitational-field-strength"):
                 assert item["answer"]["unit"] == "N/kg"
                 assert item["exact"] == {"quantity": "gravitational_field_strength"}
+
+
+# Efficiency (2026-12-15, lead's go-ahead): efficiency = output energy transfer ÷ input energy
+# transfer, with the efficiency as a decimal from 0.1 to 0.9 and no unit.
+
+EFFICIENCY = [t for t in TEMPLATES if "-efficiency-find-" in t.id]
+
+
+def test_the_efficiency_templates_rely_on_their_signed_off_result_and_share_a_family():
+    assert [t.id for t in EFFICIENCY] == [
+        "gcse-physics-1-2-4-efficiency-find-output-energy-transfer",
+        "gcse-physics-1-2-4-efficiency-find-efficiency",
+        "gcse-physics-1-2-4-efficiency-find-input-energy-transfer",
+    ]
+    for template in EFFICIENCY:
+        item = make_item(template, 1, NOW)
+        assert item["relies_on"] == ["gcse-physics-result-efficiency"]
+        assert RESULTS["gcse-physics-result-efficiency"]["verification"]["status"] == "verified"
+        assert item["verification"]["status"] == "draft"
+        assert template.look_alike == "efficiency-three-ways" == item["look_alike"]
+        leaf = LEAVES[template.topic]
+        assert not leaf.get("higher_only") and not leaf.get("separate_only")
+        # The DfE gives the division, so finding the efficiency is the substitution.
+        assert ("substitute" in template.tags) == (template.id == NO_UNIT)
+
+
+def test_an_efficiency_is_a_decimal_below_one_with_no_unit():
+    template = next(t for t in EFFICIENCY if t.id == NO_UNIT)
+    for seed in range(1, COURSE.count + 1):
+        item = make_item(template, seed, NOW)
+        assert item["answer"] == {"value": item["answer"]["value"]}
+        assert re.fullmatch(r"0\.[1-9]", item["answer"]["value"])
+        assert item["explanation"].endswith(f" = {item['answer']['value']}.")
+        assert "exact" not in item, "no unit, so nothing for the units checker"
+        assert "%" not in item["prompt"] and "per cent" not in item["prompt"]
+
+
+def test_an_efficiency_question_never_has_more_energy_out_than_in():
+    for template in EFFICIENCY:
+        a, b = template.params
+        for x in a.values():
+            for y in b.values():
+                q = template.write({"a": x, "b": y})
+                assert Fraction(x, 10) < 1
+                assert Fraction(x, 10) * y < y
+                energies = [q["answer"]] if q["answer"].get("unit") == "J" else []
+                assert all(re.fullmatch(r"[1-9]\d*", e["value"]) for e in energies), q["prompt"]
+
+
+def test_a_unit_added_to_an_efficiency_is_caught():
+    template = next(t for t in EFFICIENCY if t.id == NO_UNIT)
+
+    def wrong(q):
+        return {**q, "answer": {**q["answer"], "unit": "%"}}
+    with pytest.raises(GenerationError, match="unit"):
+        make_item(_broken(template, wrong), 1, NOW)
+
+
+def test_the_two_energy_answers_are_in_joules():
+    for template in EFFICIENCY:
+        if template.id != NO_UNIT:
+            item = make_item(template, 1, NOW)
+            assert item["answer"]["unit"] == "J" and item["exact"] == {"quantity": "energy"}
+            assert item["prompt"].endswith(" Give your answer in joules (J).")
+
+
+def test_efficiency_items_use_the_learning_point_their_leaf_declares():
+    """This leaf declares its learning points in the topic tree, so an item must name one of
+    them (content validation refuses any other). The calculation is core tier."""
+    declared = [lp["id"] for lp in LEAVES["gcse-physics-1-2-4"]["learning_points"]]
+    for template in EFFICIENCY:
+        assert template.learning_point == "gcse-physics-1-2-4-lp-core"
+        assert template.learning_point in declared
+    for template in TEMPLATES:
+        points = LEAVES[template.topic].get("learning_points")
+        if points:
+            assert template.learning_point in [lp["id"] for lp in points], template.id
