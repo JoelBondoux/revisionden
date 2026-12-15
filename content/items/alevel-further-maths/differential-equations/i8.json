@@ -1,0 +1,508 @@
+[
+  {
+    "id": "alevel-fm-i8-0001",
+    "topic": "alevel-fm-core-i8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i8-lp-type-of-damping",
+    "expected_seconds": 75,
+    "prompt": "The displacement x of a particle satisfies d²x/dt² + 2 dx/dt + 10x = 0. How does the particle move?",
+    "options": [
+      "Light damping: it oscillates with decreasing amplitude",
+      "Critical damping: it returns to rest without oscillating, as quickly as possible",
+      "Heavy damping: it returns to rest slowly without oscillating",
+      "No damping: it oscillates with constant amplitude"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation is m² + 2m + 10 = 0. The discriminant is 4 - 40 = -36, negative: complex roots, so the solution is a decaying exponential times a sine and cosine.",
+    "hint": "Look at the discriminant of the auxiliary equation, and whether there is a dx/dt term at all.",
+    "relies_on": [
+      "alevel-further-maths-result-damped-oscillations",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
+        "quote": "Model damped oscillations using",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I8). The discriminant is -36. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:44Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i8-0002",
+    "topic": "alevel-fm-core-i8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i8-lp-type-of-damping",
+    "expected_seconds": 75,
+    "prompt": "The displacement x of a particle satisfies d²x/dt² + 6 dx/dt + 9x = 0. How does the particle move?",
+    "options": [
+      "Light damping: it oscillates with decreasing amplitude",
+      "Critical damping: it returns to rest without oscillating, as quickly as possible",
+      "Heavy damping: it returns to rest slowly without oscillating",
+      "No damping: it oscillates with constant amplitude"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation is m² + 6m + 9 = 0. The discriminant is 36 - 36 = 0: a repeated root, which is critical damping.",
+    "hint": "Look at the discriminant of the auxiliary equation, and whether there is a dx/dt term at all.",
+    "relies_on": [
+      "alevel-further-maths-result-damped-oscillations",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
+        "quote": "Model damped oscillations using",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I8). The discriminant is 0. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:45Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i8-0003",
+    "topic": "alevel-fm-core-i8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i8-lp-type-of-damping",
+    "expected_seconds": 75,
+    "prompt": "The displacement x of a particle satisfies d²x/dt² + 10 dx/dt + 9x = 0. How does the particle move?",
+    "options": [
+      "Light damping: it oscillates with decreasing amplitude",
+      "Critical damping: it returns to rest without oscillating, as quickly as possible",
+      "Heavy damping: it returns to rest slowly without oscillating",
+      "No damping: it oscillates with constant amplitude"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation is m² + 10m + 9 = 0. The discriminant is 100 - 36 = 64, positive: two real negative roots, so two decaying exponentials and no oscillation.",
+    "hint": "Look at the discriminant of the auxiliary equation, and whether there is a dx/dt term at all.",
+    "relies_on": [
+      "alevel-further-maths-result-damped-oscillations",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
+        "quote": "Model damped oscillations using",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I8). The discriminant is 64. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:46Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i8-0004",
+    "topic": "alevel-fm-core-i8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i8-lp-type-of-damping",
+    "expected_seconds": 75,
+    "prompt": "The displacement x of a particle satisfies d²x/dt² + 9x = 0. How does the particle move?",
+    "options": [
+      "Light damping: it oscillates with decreasing amplitude",
+      "Critical damping: it returns to rest without oscillating, as quickly as possible",
+      "Heavy damping: it returns to rest slowly without oscillating",
+      "No damping: it oscillates with constant amplitude"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "The auxiliary equation is m² + 9 = 0. There is no dx/dt term, so nothing takes energy out: this is simple harmonic motion.",
+    "hint": "Look at the discriminant of the auxiliary equation, and whether there is a dx/dt term at all.",
+    "relies_on": [
+      "alevel-further-maths-result-damped-oscillations",
+      "alevel-further-maths-result-auxiliary-equation-solution-forms"
+    ],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
+        "quote": "Model damped oscillations using",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I8). The discriminant is -36. The maths engine cannot decide this item, so it is listed for individual review.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:47Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i8-0005",
+    "topic": "alevel-fm-core-i8",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i8-lp-critical-damping",
+    "expected_seconds": 120,
+    "prompt": "The displacement x of a particle satisfies d²x/dt² + k dx/dt + 25x = 0, where k > 0. The motion is critically damped. Find the value of k.",
+    "answer": {
+      "value": "10",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "2*sqrt(25)"
+    },
+    "marks": 1,
+    "explanation": "Critical damping means the auxiliary equation m² + km + 25 = 0 has a repeated root, so k² - 100 = 0. With k > 0, k = 10.",
+    "hint": "Critical damping means the discriminant of the auxiliary equation is 0.",
+    "relies_on": ["alevel-further-maths-result-damped-oscillations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
+        "quote": "Model damped oscillations using",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I8). k² = 100 with k > 0 gives k = 10. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:49Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i8-0006",
+    "topic": "alevel-fm-core-i8",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i8-lp-critical-damping",
+    "expected_seconds": 120,
+    "prompt": "The displacement x of a particle satisfies d²x/dt² + k dx/dt + 9x = 0, where k > 0. The motion is critically damped. Find the value of k.",
+    "answer": {
+      "value": "6",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "2*sqrt(9)"
+    },
+    "marks": 1,
+    "explanation": "Critical damping means the auxiliary equation m² + km + 9 = 0 has a repeated root, so k² - 36 = 0. With k > 0, k = 6.",
+    "hint": "Critical damping means the discriminant of the auxiliary equation is 0.",
+    "relies_on": ["alevel-further-maths-result-damped-oscillations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
+        "quote": "Model damped oscillations using",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I8). k² = 36 with k > 0 gives k = 6. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:50Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-i8-0007",
+    "topic": "alevel-fm-core-i8",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-i8-lp-critical-damping",
+    "expected_seconds": 120,
+    "prompt": "The displacement x of a particle satisfies d²x/dt² + k dx/dt + 4x = 0, where k > 0. The motion is critically damped. Find the value of k.",
+    "answer": {
+      "value": "4",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "2*sqrt(4)"
+    },
+    "marks": 1,
+    "explanation": "Critical damping means the auxiliary equation m² + km + 4 = 0 has a repeated root, so k² - 16 = 0. With k > 0, k = 4.",
+    "hint": "Critical damping means the discriminant of the auxiliary equation is 0.",
+    "relies_on": ["alevel-further-maths-result-damped-oscillations"],
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement I8 (Differential equations); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
+        "quote": "Model damped oscillations using",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE I8). k² = 16 with k > 0 gives k = 4. The maths engine checks the answer from the verify block.",
+          "at": "2026-12-11T07:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T06:12:51Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T06:13:16Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (value)",
+          "at": "2026-12-11T06:13:16Z"
+        }
+      ]
+    }
+  }
+]
