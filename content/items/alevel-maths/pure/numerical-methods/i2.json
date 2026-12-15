@@ -669,7 +669,7 @@
     "answer": { "option": 2 },
     "marks": 1,
     "hint": "Think about where an almost horizontal tangent meets the x-axis.",
-    "explanation": "Close to a stationary point the gradient f'(x) is close to zero, so the tangent is almost horizontal and meets the x-axis a long way off. Dividing by a very small f'(x) in the formula gives a very large step, so the next value can be far from the root being looked for.",
+    "explanation": "Close to a stationary point the gradient f'(x) is close to zero, so the tangent is almost horizontal and meets the x-axis a long way off. This happens unless f(x) is also very close to zero there. Dividing by a very small f'(x) in the formula can give a very large step, so the next value can be far from the root being looked for.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference I2",
     "checked_by": ["author"],
     "facts": [
