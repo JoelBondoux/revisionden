@@ -45,7 +45,7 @@ const engineWorked = (item) =>
 // Verify methods whose answer is a list of solutions, not one expression.
 const SOLUTION_METHODS = new Set(['solve', 'derivative_roots', 'intersection', 'trig_solve']);
 // A-Level methods the engine works out from the function itself (services/maths: calculus.py,
-// functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py). The verify block is sent as it is, under
+// functions.py, partial_fractions.py, coordinate.py, sequences.py, trigonometry.py, differential.py). The verify block is sent as it is, under
 // kind = method.
 const COMPUTED_METHODS = new Set([
   'derivative',
@@ -58,6 +58,8 @@ const COMPUTED_METHODS = new Set([
   'implicit_derivative',
   'parametric_derivative',
   'differential_equation',
+  'second_order_equation',
+  'coupled_equations',
   'line',
   'circle',
   'circle_tangent',
