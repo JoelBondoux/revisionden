@@ -218,7 +218,7 @@ RULE_TEMPLATES = {
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
     "scope-error-variable", "scope-which-changes",
     # 2.2.1 (d)
-    "by-ref-and-by-val", "function-calls",
+    "by-ref-and-by-val", "function-calls", "byref-which-param", "function-missing-arg",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
     "sched-waiting", "sched-which-algorithm", "sched-sjf-saving", "rr-switches",
@@ -505,6 +505,10 @@ LOOK_ALIKE = {
     "cs-scope-local-names": {"scope-local-names"},
     "cs-scope-error-variable": {"scope-error-variable"},
     "cs-scope-which-changes": {"scope-which-changes"},
+
+    # 2.2.1 (d)
+    "cs-byref-which": {"byref-which-param"},
+    "cs-function-missing-arg": {"function-missing-arg"},
 
     # 2.3.1 (f)
     "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},

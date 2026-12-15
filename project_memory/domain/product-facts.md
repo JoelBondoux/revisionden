@@ -447,11 +447,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
+  field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
+  look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
+  question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
+  planet is named, because a planet's value would be a new fact needing its own source. The
+  units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
-- GCSE Physics calculation items (S8, 2026-12-08; sixth batch 2026-12-11): 285 draft template items in
-  `content/items/gcse-physics/templated/` from 57 templates (`services/maths/app/templates/gcse_physics.py`,
+- GCSE Physics calculation items (S8, 2026-12-08; seventh batch 2026-12-15): 300 draft template items in
+  `content/items/gcse-physics/templated/` from 60 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
   a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
   flow, potential difference, electrical power, energy transferred, power from work done,
@@ -1069,6 +1075,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   owner approval). The engine cannot check an equation of a line or plane typed as an answer, so
   those questions ask for a number or are multiple choice. Detail:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, polar coordinates (S7, 2026-12-11): 40 draft items for G1 to G3
+  in `content/items/alevel-further-maths/polar-coordinates/`, 9 learning points, each item with a
+  hint and an explanation. 32 are worked out by the maths engine (conversions, values of r, and
+  11 areas that the engine integrates itself from half of r squared); 8 multiple-choice items
+  (converting an equation, recognising a curve) are listed for individual review. There is no
+  sketching item: the app cannot draw or mark a sketch. No blind answer, adversarial review or
+  fact check was run (no model-paid run without a recorded owner approval). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
   in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
   with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,
@@ -1661,6 +1675,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A-Level CS recursion forms (S5, 2026-12-11): 2.2.1 (b) has three families, adding
   `recursion-call-count` and `recursion-missing-base`, each its own family (`cs-recursion-calls`,
   `cs-recursion-missing-base`); 14 draft items needing individual approval.
+
+- A-Level CS parameter and function forms (S5, 2026-12-11): 2.2.1 (d) has three families, adding
+  `byref-which-param` and `function-missing-arg`, each its own family (`cs-byref-which`,
+  `cs-function-missing-arg`); 14 draft items needing individual approval.
 - A-Level CS scope forms (S5, 2026-12-11): 2.2.1 (c) has six families, adding `scope-local-names`
   (which variables are local to a procedure), `scope-error-variable` (which variable stops a
   program because it is out of scope) and `scope-which-changes` (which of three procedures changes

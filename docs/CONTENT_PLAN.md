@@ -249,7 +249,7 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 285 draft physics calculation items (57
+`content/items/gcse-physics/templated/` holds the first 300 draft physics calculation items (60
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
@@ -326,6 +326,10 @@ and need individual human approval.
 Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items, how many calls a
 two-branch recursion makes and the base value worked back from the output. All list `facts` and
 need individual human approval.
+
+Parameter and function forms (lead 2026-12-11, 2.2.1 (d) from 1 family to 3): 14 draft items,
+which parameter is byRef given the output and a missing argument worked back from the output.
+All list `facts` and need individual human approval.
 
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,
