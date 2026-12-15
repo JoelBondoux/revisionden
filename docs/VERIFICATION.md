@@ -365,7 +365,17 @@ Two rules hold for every one of these methods:
   section, send `expected: { expression, form?, subject?, euler: true, real: true }`; for every
   other item send what is sent today. **Until F27 part two lands the app does not send these
   options, so A-Level items are not live-markable**: a learner's exp(x) for e^x would be marked
-  wrong. They stay drafts until then.
+  wrong. They stay drafts until then. For a `partial_fractions` item the app also sends
+  `form: "partial_fractions"` (and `variable` when it is not x): the route then marks the final
+  line with the content check itself, so the unsplit fraction is not accepted (engine side
+  S6, 2026-12-15; the app side is F48).
+  other item send what is sent today. **F47 (2026-12-15): the app now sends these**, and an
+  item's `verify.mode` (complex, matrix, roots) too, from one function shared with content
+  checking (`liveExpectedAnswer` in `packages/core/src/live-expected.ts`, used by the API's
+  `markItem` and by `liveAnswerChecks` here), so a model answer that passes content checking is
+  marked right live. Before F47 the app sent only the answer key, so complex, matrix and roots
+  answers, and A-Level answers with e, were read as ordinary algebra. A complex-mode equation and
+  a typed line or plane have no live check: the answer is left unmarked, never marked wrong.
 - **An answer with a point removed is not the answer.** The answer as written must be defined
   wherever the right answer is, for every method that compares an expression (`derivative`,
   `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,
@@ -919,9 +929,15 @@ magnitude of a vector of numbers, and `abs` and every function the ordinary read
 `arccos`, ...) take a number, so a length, a distance or an angle can be worked from the vectors. Two more check kinds take a typed answer:
 `line_equation` (a point plus a parameter times a direction: any point on the line, any multiple
 of the direction but zero) and `plane_equation` (an equation of degree one in x, y and z: the
-expected one times any number but zero). The item schema and the content validator do not offer
-these to items yet (`verify.where` on a matrix-mode item, and the two kinds as methods): that
-wiring is outside this workstream's paths and is not done.
+expected one times any number but zero). F47 (2026-12-15) wires these to items: `verify.where`
+(single letters, at most 10) beside `mode: "matrix"` on a numeric item or a worked `expression`
+item, sent with `matrix_value` and with the steps' expected answer; and `verify.method:
+"line_equation"` (`line`, optional `parameter`, optional `where`) and `"plane_equation"` (`plane`,
+or `normal` and `point` with optional `where`) on a worked item, sent as checks of those kinds.
+Live marking sends a matrix item its answer (which has no names) in matrix mode, so it does not
+need `where`; the engine's `/check-working` route does not take `where` today (its request model
+drops it). A typed line or plane is checked in content only: the app leaves it unmarked live
+until the engine has a route for those two kinds.
 
 **Roots of polynomial equations (step 5, S7).** A numeric item or a worked-maths item with
 `method: expression` opts in with `verify.mode: "roots"`. `verify.expression` may then use

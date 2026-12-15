@@ -867,5 +867,245 @@
         }
       ]
     }
+  },
+  {
+    "id": "alevel-fm-h5-0012",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-minus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the integral of 1/√(x^2 - 16) with respect to x, for x > 4.",
+    "answer": {
+      "expression": "arcosh(x/4) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 - 16)",
+      "variable": "x",
+      "domain": ["4", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a cosh substitution, or for recognising the arcosh form",
+      "M1 for reducing the integral to a constant in u",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 4 cosh u, so dx = 4 sinh u du and √(x^2 - 16) = √(16 cosh^2 u - 16) = 4 sinh u (using cosh^2 u - sinh^2 u = 1). The integral becomes the integral of 1 du = u + c = arcosh(x/4) + c.",
+    "hint": "A substitution with cosh turns x^2 - a^2 into a multiple of sinh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(x/4) + c gives 1/√(x^2 - 16) for x > 4. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T05:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T05:08:09Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T05:08:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T05:08:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0013",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-minus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the integral of 1/√(x^2 - 9) with respect to x, for x > 3.",
+    "answer": {
+      "expression": "arcosh(x/3) + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(x^2 - 9)",
+      "variable": "x",
+      "domain": ["3", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a cosh substitution, or for recognising the arcosh form",
+      "M1 for reducing the integral to a constant in u",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute x = 3 cosh u, so dx = 3 sinh u du and √(x^2 - 9) = 3 sinh u. The integral becomes the integral of 1 du = u + c = arcosh(x/3) + c.",
+    "hint": "A substitution with cosh turns x^2 - a^2 into a multiple of sinh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(x/3) + c gives 1/√(x^2 - 9) for x > 3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T05:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T05:08:10Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T05:08:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T05:08:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-h5-0014",
+    "topic": "alevel-fm-core-h5",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-h5-lp-one-over-root-x-squared-minus-a-squared",
+    "expected_seconds": 180,
+    "prompt": "Find the integral of 1/√(4x^2 - 25) with respect to x, for x > 5/2.",
+    "answer": {
+      "expression": "arcosh(2*x/5)/2 + c"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "1/sqrt(4*x^2 - 25)",
+      "variable": "x",
+      "domain": ["5/2", null]
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for a cosh substitution, or for recognising the arcosh form",
+      "M1 for reducing the integral to a constant in u",
+      "A1 for the answer with a constant of integration"
+    ],
+    "explanation": "Substitute 2x = 5 cosh u, so dx = (5/2) sinh u du and √(4x^2 - 25) = 5 sinh u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arcosh(2x/5) + c.",
+    "hint": "A substitution with cosh turns x^2 - a^2 into a multiple of sinh^2 u, because cosh^2 u - sinh^2 u = 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement H5 (Hyperbolic functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+        "quote": "choose substitutions to integrate associated functions",
+        "retrieved_at": "2026-12-11",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-11",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(2*x/5)/2 + c gives 1/√(4x^2 - 25) for x > 5/2. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "at": "2026-12-11T05:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-11T05:08:12Z",
+          "notes": "citation 1: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-11T05:08:12Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (integral)",
+          "at": "2026-12-11T05:08:12Z"
+        }
+      ]
+    }
   }
 ]

@@ -22,7 +22,10 @@ TREE = json.loads((REPO / "content/topic-trees/gcse-physics-aqa.json").read_text
 RESULTS = {r["id"]: r for r in json.loads(
     (REPO / "content/standard-results/gcse-physics.json").read_text())["results"]}
 COURSE = build.COURSES["gcse-physics"]
-QUANTITY_KINDS = {"energy", "mass", "length", "gravitational_field_strength"}
+QUANTITY_KINDS = {"energy", "mass", "length", "gravitational_field_strength",
+                  "specific_heat_capacity", "temperature"}
+# The largest number a question of each relation may show.
+LARGEST = {"gpe": 5000, "heat-capacity": 300000}
 WHOLE = r"[1-9]\d*"
 
 
@@ -46,7 +49,7 @@ def _broken(template, change):
 
 
 def test_the_three_factor_relations_built_so_far():
-    assert [p.slug for p in PRODUCTS] == ["gpe"]
+    assert [p.slug for p in PRODUCTS] == ["gpe", "heat-capacity"]
 
 
 def test_each_relation_gives_four_templates_with_their_own_ids():
@@ -55,6 +58,10 @@ def test_each_relation_gives_four_templates_with_their_own_ids():
         "gcse-physics-1-1-1-gpe-find-mass",
         "gcse-physics-1-1-1-gpe-find-height",
         "gcse-physics-1-1-1-gpe-find-gravitational-field-strength",
+        "gcse-physics-8-4-2-heat-capacity-find-change-in-thermal-energy",
+        "gcse-physics-8-4-2-heat-capacity-find-mass",
+        "gcse-physics-8-4-2-heat-capacity-find-specific-heat-capacity",
+        "gcse-physics-8-4-2-heat-capacity-find-change-in-temperature",
     ]
     assert not {t.id for t in TEMPLATES} & {t.id for t in TWO_FACTOR}
 
@@ -130,11 +137,46 @@ def test_a_hint_never_gives_the_answer_away(template):
 
 
 def test_the_four_ways_of_asking_one_relation_share_a_look_alike_family():
-    assert {t.look_alike for t in TEMPLATES} == {"gpe-four-ways"}
-    assert all(make_item(t, 1, NOW)["look_alike"] == "gpe-four-ways" for t in TEMPLATES)
+    families = {}
+    for template in TEMPLATES:
+        families.setdefault(template.look_alike, []).append(template.id)
+        assert make_item(template, 1, NOW)["look_alike"] == template.look_alike
+    assert sorted(families) == ["gpe-four-ways", "heat-capacity-four-ways"]
+    assert all(len(ids) == 4 for ids in families.values())
 
 
+GPE = pytest.mark.parametrize("template", [t for t in TEMPLATES if "-gpe-find-" in t.id],
+                              ids=lambda t: t.id)
+HEAT = pytest.mark.parametrize("template", [t for t in TEMPLATES if "-heat-capacity-" in t.id],
+                               ids=lambda t: t.id)
+
+
+@HEAT
+def test_a_heat_capacity_question_names_no_material_and_uses_the_school_units(template):
+    """A named material's specific heat capacity is a fact that would need its own source."""
+    asks_for_c = template.id.endswith("find-specific-heat-capacity")
+    for seed in range(1, COURSE.count + 1):
+        item = make_item(template, seed, NOW)
+        question = item["prompt"].split("Give your answer")[0]
+        assert ("J/kg °C" in question) == (not asks_for_c)
+        assert "block" in question and "temperature" in item["prompt"]
+        for name in ("water", "copper", "iron", "aluminium", "oil", "steel", "lead", "glass"):
+            assert name not in item["prompt"].lower()
+    unit = {"change-in-thermal-energy": ("J", "energy"), "mass": ("kg", "mass"),
+            "specific-heat-capacity": ("J/kg °C", "specific_heat_capacity"),
+            "change-in-temperature": ("°C", "temperature")}[template.id.split("-find-")[1]]
+    item = make_item(template, 1, NOW)
+    assert (item["answer"]["unit"], item["exact"]["quantity"]) == unit
+
+
+# Standing row: what bounds the work? The second check multiplies by repeated addition.
 @ALL
+def test_the_repeated_addition_of_the_second_check_is_bounded(template):
+    high = sorted(p.high for p in template.params)
+    assert high[1] * high[2] <= 30000, "steps of the longest repeated addition"
+
+
+@GPE
 def test_the_field_strength_is_given_in_the_question_and_no_real_planet_is_named(template):
     for seed in range(1, COURSE.count + 1):
         prompt = make_item(template, seed, NOW)["prompt"]
@@ -217,7 +259,8 @@ def test_every_possible_draw_gives_whole_numbers_within_school_sizes(template):
                 shown.append(q["answer"]["value"])
                 assert len(shown) == 4, q["prompt"]
                 assert all(re.fullmatch(WHOLE, n) for n in shown), q["prompt"]
-                assert all(2 <= int(n) <= 5000 for n in shown), q["prompt"]
+                largest = LARGEST[_product(template).slug]
+                assert all(2 <= int(n) <= largest for n in shown), q["prompt"]
 
 
 def test_the_engine_expression_is_whole_numbers_only():

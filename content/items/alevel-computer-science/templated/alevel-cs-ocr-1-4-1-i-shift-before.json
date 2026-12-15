@@ -64,6 +64,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T01:26:37Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner (JoelBondoux.net) read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
         }
       ]
     }
@@ -133,6 +141,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T01:26:37Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner (JoelBondoux.net) read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
         }
       ]
     }
@@ -202,6 +218,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T01:26:37Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner (JoelBondoux.net) read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
         }
       ]
     }
@@ -271,6 +295,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T01:26:37Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner (JoelBondoux.net) read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
         }
       ]
     }
@@ -340,6 +372,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T01:26:37Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner (JoelBondoux.net) read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
         }
       ]
     }
@@ -409,6 +449,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T01:26:37Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner (JoelBondoux.net) read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
         }
       ]
     }
@@ -478,6 +526,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-15T01:26:37Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T04:33:00Z",
+          "notes": "The owner (JoelBondoux.net) read all 14 questions of the 1.4.1(i) 'which operation' and 'number before the shift' templates, with their answers, explanations and the shift and mask rules they state, and replied \"Approve all 14\". Wording unchanged since the owner read it."
         }
       ]
     }

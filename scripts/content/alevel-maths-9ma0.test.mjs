@@ -189,8 +189,179 @@ test('no differentiation answer is checked against a derivative the writer wrote
   }
 });
 
+test('integration (H1 to H8) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 8; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-h${n}`) >= 3, `H${n} has too few items`);
+  }
+});
+
+test('every integration answer is worked out by the engine from the question', () => {
+  // These evaluate a model that the question itself states in full.
+  const fromTheQuestion = /-lp-using-a-solution$/;
+  const methods = new Set(['integral', 'differential_equation']);
+  const checked = items.filter(
+    (d) =>
+      /^alevel-maths-h\d$/.test(d.topic) && (d.type === 'numeric' || d.type === 'worked_maths'),
+  );
+  assert.ok(checked.length >= 40, `only ${checked.length} items`);
+  for (const d of checked) {
+    if (fromTheQuestion.test(d.learning_point)) continue;
+    assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+  }
+});
+
 test('modulus items give the engine the equation as the question writes it', () => {
   const modulus = items.filter((d) => d.learning_point.endsWith('-lp-modulus-equations'));
   assert.equal(modulus.length, 3);
   for (const d of modulus) assert.match(d.verify.equation, /^\|.+\| = \d+$/, d.id);
+});
+
+test('coordinate geometry (C1 to C4) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 4; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-c${n}`) >= 9, `C${n} has too few items`);
+  }
+});
+
+test('every coordinate geometry answer is worked out by the engine from the question', () => {
+  // These substitute into, or solve, an equation that the question itself states in full.
+  const fromTheQuestion =
+    /-lp-(points-on-a-parametric-curve|cartesian-to-parametric|position-at-a-time|times-from-the-model)$/;
+  const methods = new Set(['line', 'circle', 'circle_tangent', 'intersection', 'cartesian']);
+  const checked = items.filter(
+    (d) =>
+      /^alevel-maths-c\d$/.test(d.topic) && (d.type === 'numeric' || d.type === 'worked_maths'),
+  );
+  assert.ok(checked.length >= 50, `only ${checked.length} items`);
+  for (const d of checked) {
+    if (fromTheQuestion.test(d.learning_point)) continue;
+    assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+  }
+});
+
+test('a Cartesian item for part of a curve asks for the equation only and explains which part', () => {
+  const partial = items.filter((d) => d.verify?.x_range || d.verify?.y_range);
+  assert.ok(partial.length >= 3, `only ${partial.length} items`);
+  for (const d of partial) {
+    assert.match(d.prompt, /Give the equation only/, d.id);
+    assert.match(d.explanation, /[≤≥]/, d.id);
+  }
+});
+
+test('sequences and series (D1 to D6) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 6; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-d${n}`) >= 6, `D${n} has too few items`);
+  }
+});
+
+test('every sequences and series answer is worked out by the engine from the question', () => {
+  const methods = new Set([
+    'binomial',
+    'choose',
+    'sequence',
+    'series_sum',
+    'arithmetic',
+    'geometric',
+  ]);
+  const strand = items.filter((d) => /^alevel-maths-d\d$/.test(d.topic));
+  const checked = strand.filter((d) => d.type === 'numeric' || d.type === 'worked_maths');
+  assert.ok(checked.length >= 50, `only ${checked.length} items`);
+  for (const d of checked) {
+    assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+  }
+  // A multiple choice item about how a sequence behaves carries an engine proof of it.
+  for (const d of strand.filter((i) => i.type === 'multiple_choice')) {
+    assert.ok(
+      d.facts?.some((f) => f.engine?.kind === 'sequence' && f.engine.behaviour),
+      `${d.id} has no engine proof of the behaviour`,
+    );
+  }
+});
+
+test('a sum to infinity or an approximation item states its condition', () => {
+  const infinite = items.filter((d) => d.verify?.find === 'sum_to_infinity');
+  assert.ok(infinite.length >= 3);
+  for (const d of infinite) assert.match(d.explanation, /between -1 and 1/, d.id);
+  const approximations = items.filter((d) => d.verify?.find === 'approximation');
+  assert.ok(approximations.length >= 3);
+  for (const d of approximations) {
+    assert.match(d.prompt, /valid for \|x\| </, d.id);
+    assert.match(d.explanation, /is inside \|x\| </, d.id);
+  }
+});
+
+test('trigonometry (E1 to E9) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 9; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-e${n}`) >= 3, `E${n} has too few items`);
+  }
+});
+
+test('every trigonometry answer is worked out by the engine from the question', () => {
+  const methods = new Set([
+    'triangle',
+    'sector',
+    'trig_graph',
+    'small_angle',
+    'harmonic_form',
+    'trig_solve',
+  ]);
+  // These ask for the value of an expression the question writes out; the engine evaluates it.
+  const valueOfAnExpression = /-lp-(exact-values|reciprocal-functions|inverse-functions)$/;
+  const strand = items.filter((d) => /^alevel-maths-e\d$/.test(d.topic));
+  const checked = strand.filter((d) => d.type === 'numeric' || d.type === 'worked_maths');
+  assert.ok(checked.length >= 50, `only ${checked.length} items`);
+  for (const d of checked) {
+    if (valueOfAnExpression.test(d.learning_point)) {
+      assert.ok(d.verify.expression && !d.verify.method, `${d.id} is not a plain expression`);
+      // The question writes π; the engine reads it typed as pi.
+      const typed = d.prompt.replaceAll('π', 'pi');
+      assert.ok(typed.includes(d.verify.expression), `${d.id} checks another expression`);
+      continue;
+    }
+    assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+  }
+  // A multiple choice item about an identity carries an engine proof of it.
+  for (const d of strand.filter((i) => i.type === 'multiple_choice')) {
+    assert.ok(
+      d.facts?.some((f) => f.engine?.kind === 'identity'),
+      `${d.id} has no engine proof of the identity`,
+    );
+  }
+});
+
+test('a trigonometric equation item states its interval and the unit of the angle', () => {
+  const solved = items.filter((d) => d.verify?.method === 'trig_solve');
+  assert.ok(solved.length >= 15, `only ${solved.length} items`);
+  for (const d of solved) {
+    assert.match(d.prompt, /≤|</, `${d.id} states no interval`);
+    assert.match(d.prompt, d.verify.unit === 'degrees' ? /°/ : /π|radians/, d.id);
+  }
+});
+
+test('A-Level Maths standard results are engine proofs or definitions, and trigonometry items name them', () => {
+  const file = content.standardResults.find(({ data }) => data.subject === 'alevel-maths');
+  assert.ok(file, 'no content/standard-results/alevel-maths.json');
+  const results = new Map(file.data.results.map((r) => [r.id, r]));
+  assert.ok(results.size >= 20, `only ${results.size} results`);
+  for (const r of results.values()) {
+    assert.match(r.id, /^alevel-maths-result-/, r.id);
+    // No paid check stands behind any of them: an engine proof, or a definition a person approves.
+    assert.ok(['engine', 'definition'].includes(r.route), `${r.id} uses route ${r.route}`);
+    if (r.route === 'engine') assert.ok(r.engine?.kind, `${r.id} has no engine proof`);
+    else assert.equal(r.needs_human_approval, true, r.id);
+    const shown = [r.statement, r.ask, r.engine, r.citations];
+    assert.doesNotMatch(JSON.stringify(shown), /pearson|edexcel/i, `${r.id} names the board`);
+  }
+  const strand = items.filter((d) => /^alevel-maths-e\d$/.test(d.topic));
+  const relying = strand.filter((d) => d.relies_on?.length);
+  assert.ok(relying.length >= 45, `only ${relying.length} items rely on a standard result`);
+  for (const d of relying) {
+    for (const id of d.relies_on) assert.ok(results.has(id), `${d.id} relies on unknown ${id}`);
+  }
+  // Every result is used: none is declared for its own sake.
+  const used = new Set(relying.flatMap((d) => d.relies_on));
+  for (const id of results.keys()) assert.ok(used.has(id), `${id} backs no item`);
 });
