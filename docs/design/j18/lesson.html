@@ -3,61 +3,307 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>J18 mockup: Linear equations, interactive-first lesson</title>
+    <title>J18 mockup v2: Linear equations, hands-on lesson</title>
     <link rel="stylesheet" href="mock.css" />
     <style>
-      .scale {
-        width: 100%;
-        max-width: 340px;
-        margin: 0 auto;
-        display: block;
+      /* Scene colours: the Doodle Diary page plus a workbench. Original drawings, mockup only. */
+      :root {
+        --wall: #efe6cc;
+        --peg: #d6c79f;
+        --wood: #c8955a;
+        --wood-top: #ddb077;
+        --grain: #a3733f;
+        --brass: #d9b04a;
+        --brass-dark: #a7802a;
+        --brass-hi: #f6e09a;
+        --cube: #86a5f7;
+        --cube-top: #c2d3ff;
+        --cube-side: #4e6fd1;
+        --sack: #dcb87f;
+        --sack-shade: #b48a50;
+        --tag: #fffdf3;
+        --string: #6b6255;
+        --line: #2b2a3a;
       }
-      .beam {
-        transition: transform 400ms ease;
-        transform-origin: 170px 70px;
+      :root[data-theme='dark'] {
+        --wall: #2a2840;
+        --peg: #3b3858;
+        --wood: #6e4c2c;
+        --wood-top: #87633b;
+        --grain: #533820;
+        --brass: #b48d30;
+        --brass-dark: #7d621d;
+        --brass-hi: #dcc271;
+        --cube: #5f80ea;
+        --cube-top: #93acf6;
+        --cube-side: #3a54ad;
+        --sack: #b8925a;
+        --sack-shade: #8a6a3c;
+        --tag: #ece7d6;
+        --string: #c2b89f;
+        --line: #0f0e18;
       }
-      .scale-text {
-        text-align: center;
-        font-weight: 700;
+      .card {
+        padding: 12px;
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .head .hand {
+        margin: 0;
+      }
+      .eq {
+        margin: 2px 0 6px;
         min-height: 1.5em;
+      }
+      .eq .ne {
+        color: var(--red);
+      }
+      .stage {
+        position: relative;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+        background: var(--wall);
+        touch-action: none;
+        user-select: none;
+      }
+      .scene .item {
+        cursor: grab;
+      }
+      .scene .item.held {
+        cursor: grabbing;
+      }
+      .scene.static .item {
+        cursor: default;
+      }
+      /* Pip talks in a bubble under the scene. The tail points up at Pip on the shelf. */
+      .say {
+        position: relative;
+        margin: 12px 0 0;
+        padding: 8px 12px;
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+        background: var(--surface);
+        min-height: 3.1em;
+      }
+      .say::before {
+        content: '';
+        position: absolute;
+        top: -9px;
+        left: 26px;
+        width: 14px;
+        height: 14px;
+        background: inherit;
+        border-left: 2px solid var(--ink);
+        border-top: 2px solid var(--ink);
+        transform: rotate(45deg);
+      }
+      .say--hint {
+        background: var(--hi-soft);
+      }
+      .say--yay {
+        background: var(--ok-soft);
+      }
+      .say--oops {
+        border-style: dashed;
+      }
+      .say.pop {
+        animation: pop 260ms ease-out;
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.96);
+        }
+        to {
+          transform: scale(1);
+        }
       }
       .moves {
         display: grid;
         gap: 10px;
       }
+      .moves .tip {
+        margin: 0;
+        font-size: 0.9rem;
+        text-align: center;
+      }
       .slider {
         display: grid;
-        gap: 6px;
+        gap: 4px;
       }
       .slider input {
         width: 100%;
         min-height: 44px;
         accent-color: var(--biro);
       }
+      .slider input:disabled {
+        opacity: 0.5;
+      }
+      .btn.shake {
+        animation: shake 360ms ease-in-out;
+      }
+      @keyframes shake {
+        25% {
+          transform: translateX(-6px) rotate(-1deg);
+        }
+        50% {
+          transform: translateX(5px) rotate(1deg);
+        }
+        75% {
+          transform: translateX(-3px);
+        }
+      }
+      .btn .done {
+        font-weight: 400;
+      }
+      /* Puzzle 3: the equation lines, each with a little level scale. */
       .lines {
         display: grid;
-        gap: 4px;
-        margin: 6px 0;
+        gap: 2px;
+        margin: 4px 0;
       }
-      .lines .eq {
+      .line {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr 34px;
+        align-items: center;
+        gap: 8px;
+        font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        font-weight: 700;
         font-size: 1.2rem;
       }
-      .lines .eq.new {
+      .line .l {
+        text-align: right;
+      }
+      .line.new {
+        animation: slidein 420ms cubic-bezier(0.2, 0.8, 0.3, 1.2);
+      }
+      .line.new .l,
+      .line.new .r {
         background: var(--hi-soft);
-        border-radius: 8px;
+        border-radius: 6px;
+        padding: 0 4px;
       }
-      .click {
-        text-align: center;
+      @keyframes slidein {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
       }
-      .click .big {
+      .ops {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr 34px;
+        gap: 8px;
         font-family: var(--hand);
-        font-size: 2rem;
+        font-size: 1.1rem;
         color: var(--biro-edge);
+        min-height: 0;
+      }
+      .ops span:first-child {
+        text-align: right;
+      }
+      .ops .ghost {
+        visibility: hidden;
+      }
+      .ops.in span {
+        animation: write 380ms ease-out both;
+      }
+      .ops.in span:nth-child(3) {
+        animation-delay: 120ms;
+      }
+      @keyframes write {
+        from {
+          opacity: 0;
+          clip-path: inset(0 100% 0 0);
+        }
+        to {
+          opacity: 1;
+          clip-path: inset(0 0 0 0);
+        }
+      }
+      .mini {
+        width: 34px;
+        height: 22px;
+      }
+      .line.new .mini .bm {
+        animation: wob 900ms ease-out;
+        transform-origin: 17px 8px;
+      }
+      @keyframes wob {
+        0% {
+          transform: rotate(9deg);
+        }
+        35% {
+          transform: rotate(-5deg);
+        }
+        65% {
+          transform: rotate(2deg);
+        }
+        100% {
+          transform: rotate(0);
+        }
+      }
+      /* The "it clicks" stamp sits over the scene. */
+      .stamp {
+        position: absolute;
+        left: 50%;
+        top: 18%;
+        translate: -50% 0;
+        padding: 2px 16px;
+        font-family: var(--hand);
+        font-size: 2.3rem;
+        color: var(--ink);
+        background: var(--hi);
+        border: 3px solid var(--ink);
+        border-radius: var(--sketch);
+        box-shadow: var(--lift);
+        rotate: -6deg;
+        white-space: nowrap;
+        pointer-events: none;
+        animation: stamp 520ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+      }
+      @keyframes stamp {
+        from {
+          opacity: 0;
+          scale: 2.2;
+          rotate: -20deg;
+        }
+      }
+      .reveal > * {
+        animation: fadeup 420ms ease-out both;
+      }
+      .reveal > :nth-child(2) {
+        animation-delay: 300ms;
+      }
+      .reveal > :nth-child(3) {
+        animation-delay: 600ms;
+      }
+      @keyframes fadeup {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 14px;
+        font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        font-weight: 700;
       }
       .answer {
         display: flex;
         gap: 8px;
         align-items: center;
+        margin-top: 6px;
       }
       .answer input {
         flex: 1;
@@ -71,17 +317,57 @@
         background: var(--surface);
         color: var(--ink);
       }
+      .work {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        margin-top: 4px;
+      }
       .stars {
-        font-family: var(--hand);
-        font-size: 1.6rem;
-        text-align: center;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 8px 0;
+      }
+      .stars svg {
+        width: 46px;
+        height: 46px;
+        animation: starpop 480ms cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+      }
+      .stars svg:nth-child(2) {
+        animation-delay: 220ms;
+      }
+      .stars svg:nth-child(3) {
+        animation-delay: 440ms;
+      }
+      @keyframes starpop {
+        from {
+          opacity: 0;
+          transform: scale(0.2) rotate(-40deg);
+        }
+      }
+      .burst {
+        position: fixed;
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+        z-index: 5;
       }
       .jump {
         font-size: 0.8rem;
         text-align: center;
+        margin: 0;
       }
       .jump a {
         color: var(--biro-edge);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .stamp,
+        .stars svg,
+        .line.new,
+        .reveal > * {
+          animation: none !important;
+        }
       }
     </style>
   </head>
@@ -112,7 +398,7 @@
         </div>
         <span class="xp" id="xp">0 XP</span>
       </div>
-      <main id="screen" class="stack" aria-live="polite"></main>
+      <main id="screen" class="stack"></main>
       <p class="jump muted">
         Mockup states: <a href="?s=intro">intro</a> · <a href="?s=p1">puzzle 1</a> ·
         <a href="?s=p1-wrong">wrong move</a> · <a href="?s=p2">puzzle 2</a> ·
@@ -123,314 +409,1290 @@
     </div>
     <script>
       /*
-       * Mockup only. Maths is from verified-pipeline items in content/items/gcse-maths-higher/algebra/a17.json
-       * (status: draft until the owner signs them off):
+       * Mockup only (v2, after the owner's notes). The maths is only from these A17 items in
+       * content/items/gcse-maths-higher/algebra/a17.json (status: draft until the owner signs them off):
        *   puzzle 1  gcse-maths-h-a17-0110  Solve 3x = 18            hint and check from the item
        *   puzzle 2  gcse-maths-h-a17-0101  Solve 4x + 7 = 31         steps 4x = 24, x = 6; hint from the item
        *   puzzle 3  gcse-maths-h-a17-0103  Solve 7x - 4 = 3x + 20    steps 4x - 4 = 20, 4x = 24, x = 6
        *   question  gcse-maths-h-a17-0105  Solve 2 - 3x = 11         steps -3x = 9, x = -3; hint from the item
+       * The scale's physics weighs a bag as 6 cubes because x = 6 in all three puzzle items.
+       * Checks such as 4 × 6 + 7 = 31 are plain arithmetic on those answers.
        * Puzzle moves are not stored: only the normal question afterwards counts, as today.
        */
-      const $ = (s) => document.querySelector(s);
-      const screen = $('#screen');
+      const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const NS = 'http://www.w3.org/2000/svg';
+      const $ = (s, r = document) => r.querySelector(s);
       const params = new URLSearchParams(location.search);
-      let state = params.get('s') || 'intro';
-      let step = { take: 0, p3: 0, typed: '' };
-      const ORDER = ['intro', 'p1', 'p2', 'p3', 'handoff', 'end'];
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      let FAST = false; // set while a mockup state is being prepared, so moves happen at once
+      const sleep = (ms) =>
+        new Promise((r) => setTimeout(r, FAST ? 0 : RM ? Math.min(ms, 80) : ms));
+      const BAG_W = 6;
 
-      // A balance scale: left and right are lists of 'x' (a bag) or a number of cubes. tilt: -1 left down, 0 level, 1 right down.
-      function scaleSvg(left, right, tilt, label) {
-        const draw = (items, x0) => {
-          let out = '',
-            col = 0,
+      /* ---------- Drawings (original, doodle style). Each item's origin is its bottom centre. ---------- */
+      const CUBE = `<rect x="-9" y="-19" width="20" height="22" fill="transparent"/>
+        <path d="M-6 0 L5 0 L5 -11 L-6 -11 Z" fill="var(--cube)" stroke="var(--line)" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M-6 -11 L-3 -14 L8 -14 L5 -11 Z" fill="var(--cube-top)" stroke="var(--line)" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M5 0 L8 -3 L8 -14 L5 -11 Z" fill="var(--cube-side)" stroke="var(--line)" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M-3.8 -2.5 v-6" stroke="var(--cube-top)" stroke-width="1.5" stroke-linecap="round"/>`;
+      const BAG = `<rect x="-14" y="-35" width="30" height="37" fill="transparent"/>
+        <path d="M-12 0 C-15 -9 -13 -18 -6 -23 L-4 -25 L4 -25 L6 -23 C13 -18 15 -9 12 0 Q0 3 -12 0 Z" fill="var(--sack)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M5 -22 C11 -17 13 -9 10 1 L12 0 C15 -9 13 -18 6 -23 Z" fill="var(--sack-shade)"/>
+        <path d="M-8 -6 l3 1.5 M-3 -13 l3 1.5 M3 -6 l3 1.5 M-7.5 -16 l3 1.5 M4 -15 l2 1" stroke="var(--sack-shade)" stroke-width="1.3" stroke-linecap="round"/>
+        <g class="shut"><path d="M-4 -25 L-8 -31 L-3 -28.5 L-1 -33 L1 -28.5 L5 -32 L4 -25" fill="var(--sack)" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M-5.5 -25 Q0 -23 5.5 -25" fill="none" stroke="var(--string)" stroke-width="2.4" stroke-linecap="round"/></g>
+        <path class="mouth" style="display:none" d="M-9 -24 Q0 -31 9 -24 Q0 -19 -9 -24 Z" fill="var(--sack-shade)" stroke="var(--line)" stroke-width="1.5"/>
+        <path d="M4 -25 Q10 -24 12 -18" fill="none" stroke="var(--string)" stroke-width="1"/>
+        <g class="tag" transform="translate(13 -17) rotate(14)"><path d="M-5.5 -1 L0 -5 L5.5 -1 L5.5 11 L-5.5 11 Z" fill="var(--tag)" stroke="var(--line)" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="0" cy="-2" r="1.1" fill="var(--line)"/><text x="0" y="8.6" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="10" fill="#2b2a3a">x</text></g>`;
+      const PIP_FACE = `
+        <polygon points="18,52 30,8 54,36" fill="#FF7A2F"/><polygon points="27,42 31,20 45,35" fill="#3A2622"/>
+        <polygon points="102,52 90,8 66,36" fill="#E35F17"/><polygon points="93,42 89,20 75,35" fill="#3A2622"/>
+        <polygon points="18,52 54,36 60,36 60,106 32,82" fill="#FF7A2F"/><polygon points="60,36 66,36 102,52 88,82 60,106" fill="#E35F17"/>
+        <polygon points="36,74 60,64 84,74 60,106" fill="#F7F3EE"/>
+        <g class="e-watch"><polygon points="40,58 47,52 52,59 45,63" fill="#3A2622"/><polygon points="80,58 73,52 68,59 75,63" fill="#3A2622"/></g>
+        <g class="e-wince" style="display:none" stroke="#3A2622" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M39 53 l11 5 l-11 5"/><path d="M81 53 l-11 5 l11 5"/></g>
+        <g class="e-cheer" style="display:none" stroke="#3A2622" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M39 61 q6 -10 12 0"/><path d="M69 61 q6 -10 12 0"/></g>
+        <polygon points="53,90 67,90 60,98" fill="#3A2622"/>
+        <path class="e-cheer" style="display:none" d="M54 100 q6 6 12 0" stroke="#3A2622" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+      const PX = 190,
+        PY = 72,
+        ARM = 112,
+        STR = 70;
+      const SCENE = `
+      <svg class="scene" viewBox="0 0 380 250" role="img" aria-label="">
+        <defs>
+          <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+          <pattern id="pegs" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.6" fill="var(--peg)"/></pattern>
+        </defs>
+        <rect width="380" height="250" fill="var(--wall)"/><rect width="380" height="205" fill="url(#pegs)"/>
+        <g filter="url(#wob)">
+          <path d="M14 57 l9 13 M58 57 l-9 13" stroke="var(--line)" stroke-width="2.2"/>
+          <path d="M-2 49 h78 v8 h-78 z" fill="var(--wood-top)" stroke="var(--line)" stroke-width="2"/>
+          <g transform="translate(322 8) rotate(5)"><path d="M0 0 h46 v34 h-46 z" fill="var(--tag)" stroke="var(--line)" stroke-width="1.6"/>
+            <circle cx="23" cy="4" r="3.2" fill="var(--red)" stroke="var(--line)" stroke-width="1.2"/>
+            <text x="23" y="26" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="15" fill="#2b2a3a">x = ?</text></g>
+          <path d="M-2 204 h384 v48 h-384 z" fill="var(--wood)" stroke="var(--line)" stroke-width="2"/>
+          <path d="M-2 204 h384 v9 h-384 z" fill="var(--wood-top)" stroke="var(--line)" stroke-width="2"/>
+          <path d="M18 224 q40 -4 80 0 t90 2 M204 236 q50 4 100 0 M36 244 q30 -3 70 0 M300 222 q30 -3 60 1" stroke="var(--grain)" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M160 214 h60 l-9 -13 h-42 z" fill="var(--brass)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M185 80 h10 v122 h-10 z" fill="var(--brass)" stroke="var(--line)" stroke-width="2"/>
+          <path d="M188 84 v114" stroke="var(--brass-hi)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M170 99.5 A34 34 0 0 0 210 99.5" fill="none" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M170 99.5 A34 34 0 0 0 210 99.5" fill="none" stroke="var(--tag)" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M190 102 v8" stroke="var(--line)" stroke-width="2"/>
+        </g>
+        <g transform="translate(4 -2) scale(0.46)"><g id="pipIn">${PIP_FACE}</g></g>
+        <g id="beam">
+          <path d="M190 72 L190 105" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M184 66 l6 -13 l6 13 z" fill="var(--brass)" stroke="var(--line)" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M80 68.5 h220 l3 3.5 l-3 3.5 h-220 l-3 -3.5 z" fill="var(--brass)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M84 70.5 h212" stroke="var(--brass-hi)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M110 72 v3 M140 72 v3 M240 72 v3 M270 72 v3" stroke="var(--brass-dark)" stroke-width="1.4"/>
+          <circle cx="190" cy="72" r="8" fill="var(--brass-dark)" stroke="var(--line)" stroke-width="2"/><circle cx="190" cy="72" r="2.6" fill="var(--line)"/>
+        </g>
+        <g id="panL"></g><g id="panR"></g><g id="items"></g><g id="lipL"></g><g id="lipR"></g><g id="fx"></g>
+      </svg>`;
+      const PAN_BACK = `<path d="M0 0 L-72 ${STR} M0 0 L72 ${STR}" stroke="var(--string)" stroke-width="1.4"/>
+        <circle cx="0" cy="0" r="3.4" fill="none" stroke="var(--line)" stroke-width="1.8"/>
+        <ellipse cx="0" cy="${STR + 1}" rx="77" ry="6" fill="var(--brass-dark)" stroke="var(--line)" stroke-width="1.8"/><g class="dividers"></g>`;
+      const PAN_LIP = `<path d="M-80 ${STR + 1} Q0 ${STR + 22} 80 ${STR + 1} Q0 ${STR + 8} -80 ${STR + 1} Z" fill="var(--brass)" stroke="var(--line)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M-52 ${STR + 9} Q0 ${STR + 16} 44 ${STR + 10}" stroke="var(--brass-hi)" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+
+      /* ---------- The scale: a small spring simulation, so the beam swings, overshoots and settles. ---------- */
+      function makeScene(host, init, opt = {}) {
+        host.innerHTML = SCENE;
+        const svg = host.querySelector('svg');
+        if (!opt.drag) svg.classList.add('static');
+        const beam = $('#beam', svg),
+          layer = $('#items', svg),
+          fxl = $('#fx', svg),
+          pipIn = $('#pipIn', svg);
+        const pan = { L: $('#panL', svg), R: $('#panR', svg) },
+          lip = { L: $('#lipL', svg), R: $('#lipR', svg) };
+        for (const s of ['L', 'R']) {
+          pan[s].innerHTML = PAN_BACK;
+          lip[s].innerHTML = PAN_LIP;
+        }
+        let th = 0,
+          thv = 0,
+          tgt = 0;
+        const ph = { L: 0, R: 0 },
+          phv = { L: 0, R: 0 },
+          mode = { L: 0, R: 0 };
+        const items = [];
+        let nid = 0,
+          held = null,
+          mood = 'watch',
+          moodUntil = 0,
+          bounce = 0,
+          bounceV = 0,
+          hops = 0,
+          last = performance.now(),
+          alive = true;
+        const S = { svg, items, busy: false, onChange: null, drag: !!opt.drag, poke: !!opt.poke };
+
+        function add(kind, side) {
+          const it = {
+            id: nid++,
+            kind,
+            w: kind === 'bag' ? BAG_W : 1,
+            home: { side },
+            lx: 0,
+            ly: 0,
+            fl: null,
+            jy: 0,
+            jv: 0,
+            tilt: (Math.random() - 0.5) * 6,
+            x: PX,
+            y: 0,
+          };
+          it.el = document.createElementNS(NS, 'g');
+          it.el.setAttribute('class', `item ${kind}`);
+          it.el.innerHTML = `<g transform="scale(1.3)">${kind === 'bag' ? BAG : CUBE}</g>`;
+          it.el.dataset.id = it.id;
+          layer.appendChild(it.el);
+          items.push(it);
+          return it;
+        }
+        const end = (s) => {
+          const a = (th * Math.PI) / 180,
+            g = s === 'L' ? -1 : 1;
+          return [PX + g * ARM * Math.cos(a), PY + g * ARM * Math.sin(a)];
+        };
+        const onPan = (s, lx, ly) => {
+          const [ex, ey] = end(s),
+            p = (ph[s] * Math.PI) / 180,
+            y = STR + ly;
+          return [ex + lx * Math.cos(p) - y * Math.sin(p), ey + lx * Math.sin(p) + y * Math.cos(p)];
+        };
+        const homePos = (it) =>
+          it.home.side === 'T' ? [it.home.x, it.home.y] : onPan(it.home.side, it.lx, it.ly);
+        const onSide = (s) =>
+          items
+            .filter((i) => i.home.side === s && i !== held)
+            .sort((a, b) => (a.kind === b.kind ? a.id - b.id : a.kind === 'bag' ? -1 : 1));
+
+        function pile(list) {
+          const rows = [];
+          let row = { w: 0, h: 0, its: [] };
+          for (const it of list) {
+            const w = it.kind === 'bag' ? 35 : 15,
+              h = it.kind === 'bag' ? 40 : 15;
+            if (row.w + w > 146 && row.its.length) {
+              rows.push(row);
+              row = { w: 0, h: 0, its: [] };
+            }
+            row.its.push([it, w]);
+            row.w += w;
+            row.h = Math.max(row.h, h);
+          }
+          if (row.its.length) rows.push(row);
+          let y = 0;
+          for (const r of rows) {
+            let x = -r.w / 2;
+            for (const [it, w] of r.its) {
+              it.lx = x + w / 2 - (it.kind === 'cube' ? 1.5 : 0);
+              it.ly = -y;
+              x += w;
+            }
+            y += r.h;
+          }
+        }
+        function groups(list, n, s) {
+          const per = list.length / n,
+            bag = list[0]?.kind === 'bag',
+            cw = bag ? 35 : 30;
+          const gap = Math.min(18, (150 - n * cw) / Math.max(1, n - 1)),
+            total = n * cw + (n - 1) * gap;
+          list.forEach((it, i) => {
+            const g = Math.floor(i / per),
+              k = i % per,
+              cx = -total / 2 + g * (cw + gap) + cw / 2;
+            it.group = g;
+            if (bag) {
+              it.lx = cx;
+              it.ly = 0;
+            } else {
+              it.lx = cx + ((k % 2) - 0.5) * 15 - 1.5;
+              it.ly = -Math.floor(k / 2) * 15;
+            }
+          });
+          const dv = $('.dividers', pan[s]);
+          dv.innerHTML = '';
+          for (let g = 1; g < n; g++) {
+            const x = -total / 2 + g * (cw + gap) - gap / 2;
+            const l = document.createElementNS(NS, 'path');
+            l.setAttribute('d', `M${x} ${STR - 2} v-50`);
+            l.setAttribute('stroke', 'var(--biro-edge)');
+            l.setAttribute('stroke-width', '1.8');
+            l.setAttribute('stroke-dasharray', '4 4');
+            l.setAttribute('stroke-linecap', 'round');
+            dv.appendChild(l);
+            if (!RM && !FAST)
+              l.animate([{ opacity: 0 }, { opacity: 1 }], {
+                duration: 400,
+                delay: 300,
+                fill: 'backwards',
+              });
+          }
+        }
+        function relayout(s, o = {}) {
+          if (s !== 'L' && s !== 'R') return;
+          const list = onSide(s),
+            before = list.map((i) => [i.lx, i.ly]);
+          if (mode[s]) groups(list, mode[s], s);
+          else {
+            $('.dividers', pan[s]).innerHTML = '';
+            pile(list);
+          }
+          list.forEach((it, k) => {
+            const moved = Math.abs(before[k][0] - it.lx) + Math.abs(before[k][1] - it.ly) > 0.6;
+            if (!it.fl && moved && !o.instant)
+              fly(it, {
+                from: onPan(s, before[k][0], before[k][1]),
+                dur: o.dur ?? 360,
+                arc: o.arc ?? 8,
+                keep: true,
+                delay: (o.stagger || 0) * k,
+              });
+          });
+        }
+        function fly(it, o) {
+          const st = o.from || [it.x, it.y];
+          it.fl = {
+            sx: st[0],
+            sy: st[1],
+            t0: performance.now() + (FAST ? 0 : o.delay || 0),
+            dur: FAST || RM ? 0 : o.dur || 520,
+            arc: o.arc ?? 34,
+            keep: !!o.keep,
+            spin: o.spin || 0,
+            fromSide: o.fromSide,
+            onland: o.onland,
+          };
+          if (!it.fl.dur) land(it);
+        }
+        function land(it) {
+          const f = it.fl;
+          it.fl = null;
+          if (it.home.side !== 'T' && !f.keep && !RM) {
+            phv[it.home.side] += (Math.random() - 0.5) * 40;
+            it.jv = -30;
+          }
+          f.onland?.(it);
+        }
+        function tableHome(from, it) {
+          const onT = items.filter((i) => i.home.side === 'T' && i.home.from === from && i !== it);
+          let x = 0,
             row = 0;
-          const put = (w) => {
-            if (col + w > 9) {
-              col = 0;
+          const wOf = (i) => (i.kind === 'bag' ? 35 : 15);
+          for (const i of onT) {
+            if (x + wOf(i) > 160) {
+              x = 0;
               row++;
             }
-            const px = x0 + col * 12,
-              py = 58 - row * 12;
-            col += w;
-            return [px, py];
-          };
-          for (const it of items) {
-            if (it === 'x') {
-              const [px, py] = put(2);
-              out += `<g><rect x="${px}" y="${py - 10}" width="22" height="22" rx="6" fill="var(--hi)" stroke="var(--ink)" stroke-width="2"/><text x="${px + 11}" y="${py + 6}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">x</text></g>`;
-            } else
-              for (let i = 0; i < it; i++) {
-                const [px, py] = put(1);
-                out += `<rect x="${px}" y="${py}" width="10" height="10" fill="var(--biro-soft)" stroke="var(--biro-edge)" stroke-width="1.5"/>`;
-              }
+            x += wOf(i);
           }
-          return out;
+          const w = wOf(it);
+          if (x + w > 160) {
+            x = 0;
+            row++;
+          }
+          return {
+            side: 'T',
+            from,
+            x: from === 'L' ? 14 + x + w / 2 : 366 - x - w / 2,
+            y: 246 - row * 14,
+          };
+        }
+        // Move an item to a new home (a pan, or the table under a pan) along an arc.
+        function send(it, dest, o = {}) {
+          const fromSide = it.home.side;
+          it.home = dest === 'L' || dest === 'R' ? { side: dest } : tableHome(dest.from, it);
+          if (dest.rot) it.home.rot = dest.rot;
+          relayout(it.home.side, { instant: true });
+          fly(it, { arc: 34, dur: 560, ...o, fromSide, from: o.from || [it.x, it.y] });
+          if (!o.noRelayout) relayout(fromSide, { dur: 300 });
+        }
+        function weights() {
+          const now = performance.now();
+          let L = 0,
+            R = 0;
+          for (const it of items) {
+            if (it === held) continue;
+            const s = it.fl
+              ? it.fl.keep
+                ? it.home.side
+                : now < it.fl.t0
+                  ? it.fl.fromSide
+                  : null
+              : it.home.side;
+            if (s === 'L') L += it.w;
+            else if (s === 'R') R += it.w;
+          }
+          return [L, R];
+        }
+        function counts() {
+          const c = { L: { bags: 0, cubes: 0 }, R: { bags: 0, cubes: 0 } };
+          for (const it of items) {
+            if (it === held || !c[it.home.side]) continue;
+            c[it.home.side][it.kind === 'bag' ? 'bags' : 'cubes']++;
+          }
+          c.diff = c.R.bags * BAG_W + c.R.cubes - (c.L.bags * BAG_W + c.L.cubes);
+          return c;
+        }
+        function setMood(m, ms = 0) {
+          mood = m;
+          moodUntil = ms ? performance.now() + ms : 0;
+          for (const k of ['watch', 'wince', 'cheer'])
+            svg
+              .querySelectorAll(`.e-${k}`)
+              .forEach((e) => (e.style.display = k === m ? '' : 'none'));
+          if (m === 'cheer' && !RM) {
+            bounceV = -170;
+            hops = 2;
+          }
+        }
+        function fxText(x, y, txt) {
+          const t = document.createElementNS(NS, 'text');
+          t.textContent = txt;
+          t.setAttribute('font-family', 'Patrick Hand, cursive');
+          t.setAttribute('font-size', '20');
+          t.setAttribute('text-anchor', 'middle');
+          t.setAttribute('fill', 'var(--red)');
+          t.setAttribute('stroke', 'var(--wall)');
+          t.setAttribute('stroke-width', '4');
+          t.setAttribute('paint-order', 'stroke');
+          t.setAttribute('aria-hidden', 'true');
+          fxl.appendChild(t);
+          const at = (dy, sc, r) => `translate(${x}px, ${y + dy}px) scale(${sc}) rotate(${r}deg)`;
+          t.animate(
+            RM
+              ? [
+                  { opacity: 1, transform: at(0, 1, -6) },
+                  { opacity: 0, transform: at(0, 1, -6) },
+                ]
+              : [
+                  { opacity: 0, transform: at(0, 0.5, -14) },
+                  { opacity: 1, transform: at(-8, 1.15, -6), offset: 0.25 },
+                  { opacity: 0, transform: at(-24, 1, -4) },
+                ],
+            { duration: 1000, easing: 'ease-out', fill: 'forwards' },
+          ).onfinish = () => t.remove();
+        }
+        function sparkle(x, y, n = 12, spread = 60) {
+          for (let i = 0; i < n; i++) {
+            const s = document.createElementNS(NS, 'path');
+            s.setAttribute('d', 'M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z');
+            s.setAttribute('fill', i % 3 ? 'var(--hi)' : 'var(--tag)');
+            s.setAttribute('stroke', 'var(--line)');
+            s.setAttribute('stroke-width', '1.2');
+            fxl.appendChild(s);
+            const a = (i / n) * Math.PI * 2 + Math.random() * 0.5,
+              d = spread * (0.6 + Math.random() * 0.5);
+            const X = x + Math.cos(a) * d,
+              Y = y + Math.sin(a) * d * 0.7;
+            s.animate(
+              RM
+                ? [
+                    { transform: `translate(${X}px, ${Y}px)`, opacity: 1 },
+                    { transform: `translate(${X}px, ${Y}px)`, opacity: 0 },
+                  ]
+                : [
+                    { transform: `translate(${x}px, ${y}px) scale(0.2)`, opacity: 1 },
+                    {
+                      transform: `translate(${X}px, ${Y}px) scale(1) rotate(160deg)`,
+                      opacity: 1,
+                      offset: 0.65,
+                    },
+                    {
+                      transform: `translate(${X}px, ${Y + 12}px) scale(0.7) rotate(220deg)`,
+                      opacity: 0,
+                    },
+                  ],
+              {
+                duration: 1300,
+                delay: RM ? 0 : i * 18,
+                easing: 'cubic-bezier(.2,.7,.3,1)',
+                fill: 'both',
+              },
+            ).onfinish = () => s.remove();
+          }
+        }
+        function clatter(heavy) {
+          if (!RM) thv += (heavy === 'R' ? 1 : -1) * 170;
+          for (const it of items)
+            if (it.home.side !== 'T' && !it.fl && !RM) it.jv = -(70 + Math.random() * 110);
+          const [ex, ey] = end(heavy);
+          fxText(ex + (heavy === 'R' ? 34 : -34), ey + 18, 'clonk!');
+          setMood('wince', 1300);
+        }
+        const settled = async () => {
+          for (let i = 0; i < 80 && (Math.abs(thv) > 3 || Math.abs(tgt - th) > 0.4); i++)
+            await sleep(50);
         };
-        const deg = tilt * 8;
-        return `<svg class="scale" viewBox="0 0 340 190" role="img" aria-label="${label}">
-    <polygon points="160,184 180,184 170,76" fill="var(--ink-soft)"/>
-    <g class="beam" style="transform: rotate(${deg}deg)">
-      <line x1="40" y1="70" x2="300" y2="70" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="170" cy="70" r="7" fill="var(--ink)"/>
-      <g transform="translate(14 6)">${draw(left, 0)}</g>
-      <g transform="translate(214 6)">${draw(right, 0)}</g>
-      <path d="M8 76 h124 l-10 16 h-104 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
-      <path d="M208 76 h124 l-10 16 h-104 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
-    </g></svg>`;
+        const flown = async () => {
+          for (let i = 0; i < 80 && items.some((i) => i.fl); i++) await sleep(40);
+        };
+
+        function frame(now) {
+          if (!alive) return;
+          const dt = Math.min(0.033, (now - last) / 1000);
+          last = now;
+          const [L, R] = weights();
+          tgt = clamp((R - L) * 2.4, -13, 13);
+          if (RM || FAST) {
+            th = tgt;
+            thv = 0;
+            ph.L = ph.R = 0;
+          } else {
+            const a = 80 * (tgt - th) - 8 * thv;
+            thv += a * dt;
+            th += thv * dt;
+            for (const s of ['L', 'R']) {
+              const pa = -55 * ph[s] - 3.6 * phv[s] - 0.05 * a * (s === 'L' ? -1 : 1);
+              phv[s] += pa * dt;
+              ph[s] += phv[s] * dt;
+            }
+          }
+          beam.setAttribute('transform', `rotate(${th.toFixed(2)} ${PX} ${PY})`);
+          for (const s of ['L', 'R']) {
+            const [ex, ey] = end(s),
+              t = `translate(${ex.toFixed(1)} ${ey.toFixed(1)}) rotate(${ph[s].toFixed(2)})`;
+            pan[s].setAttribute('transform', t);
+            lip[s].setAttribute('transform', t);
+          }
+          for (const it of items) {
+            if (it.jv || it.jy) {
+              it.jv += 900 * dt;
+              it.jy += it.jv * dt;
+              if (it.jy > 0) {
+                it.jy = 0;
+                it.jv = Math.abs(it.jv) > 70 ? -it.jv * 0.3 : 0;
+              }
+            }
+            let x,
+              y,
+              r = 0;
+            if (it === held) [x, y] = held.p;
+            else {
+              const [hx, hy] = homePos(it);
+              if (it.fl) {
+                const t = clamp((now - it.fl.t0) / Math.max(1, it.fl.dur), 0, 1),
+                  e = ease(t);
+                x = it.fl.sx + (hx - it.fl.sx) * e;
+                y = it.fl.sy + (hy - it.fl.sy) * e - it.fl.arc * 4 * t * (1 - t);
+                r = it.fl.spin * Math.sin(t * Math.PI);
+                if (t >= 1) land(it);
+              } else [x, y] = [hx, hy];
+              const onP = it.home.side !== 'T';
+              r += (onP ? ph[it.home.side] : 0) + it.tilt * (onP ? 0.4 : 1) + (it.home.rot || 0);
+            }
+            y += it.jy;
+            it.x = x;
+            it.y = y;
+            it.el.setAttribute(
+              'transform',
+              `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)})`,
+            );
+          }
+          if (moodUntil && now > moodUntil) setMood('watch');
+          if (!RM) {
+            bounceV += 1100 * dt;
+            bounce += bounceV * dt;
+            if (bounce > 0) {
+              bounce = 0;
+              bounceV = hops-- > 0 ? -150 : 0;
+            }
+          }
+          const tilt = mood === 'wince' ? -10 : th * 0.7;
+          pipIn.setAttribute(
+            'transform',
+            `translate(0 ${bounce.toFixed(1)}) rotate(${tilt.toFixed(1)} 60 100)`,
+          );
+          requestAnimationFrame(frame);
+        }
+
+        // Dragging: pick up any cube or bag on a pan and drop it on the table (or the other pan).
+        const pt = (e) => {
+          const p = svg.createSVGPoint();
+          p.x = e.clientX;
+          p.y = e.clientY;
+          const q = p.matrixTransform(svg.getScreenCTM().inverse());
+          return [q.x, q.y];
+        };
+        const panAt = ([x, y]) => {
+          for (const s of ['L', 'R']) {
+            const [ex, ey] = end(s);
+            if (Math.abs(x - ex) < 84 && y > ey + STR - 80 && y < ey + STR + 18) return s;
+          }
+          return null;
+        };
+        svg.addEventListener('pointerdown', (e) => {
+          const el = e.target.closest('.item');
+          const p = pt(e);
+          if (el && S.drag && !S.busy) {
+            const it = items.find((i) => i.id === Number(el.dataset.id));
+            if (!it || it.fl || it.home.side === 'T' || mode[it.home.side]) return;
+            held = it;
+            it.p = p;
+            it.from = it.home.side;
+            it.el.classList.add('held');
+            layer.appendChild(it.el);
+            svg.setPointerCapture(e.pointerId);
+            relayout(it.from, { dur: 260 });
+            setMood('watch');
+            e.preventDefault();
+          } else if (S.poke && !S.busy && !RM) {
+            thv += (p[0] < PX ? -1 : 1) * 110;
+            phv[p[0] < PX ? 'L' : 'R'] += 60;
+          }
+        });
+        svg.addEventListener('pointermove', (e) => {
+          if (held) held.p = pt(e);
+        });
+        const drop = (e) => {
+          if (!held) return;
+          const it = held,
+            p = pt(e),
+            to = panAt(p);
+          held = null;
+          it.el.classList.remove('held');
+          if (to) {
+            it.home = { side: to };
+            relayout(to, { instant: true });
+            fly(it, { from: p, dur: 220, arc: 4, fromSide: null });
+            relayout(to === it.from ? to : it.from, { dur: 260 });
+          } else {
+            it.home = tableHome(p[0] < PX ? 'L' : 'R', it);
+            fly(it, { from: p, dur: 380, arc: 10, spin: 30 });
+          }
+          relayout(it.from, { dur: 260 });
+          S.onChange?.({ type: 'drag' });
+        };
+        svg.addEventListener('pointerup', drop);
+        svg.addEventListener('pointercancel', drop);
+
+        Object.assign(S, {
+          add,
+          send,
+          relayout,
+          counts,
+          setMood,
+          clatter,
+          sparkle,
+          fxText,
+          settled,
+          flown,
+          end,
+          onSide,
+          mode,
+          kick: (v) => {
+            if (!RM) thv += v;
+          },
+          label: (t) => svg.setAttribute('aria-label', t),
+          stop: () => (alive = false),
+        });
+        for (const s of ['L', 'R']) {
+          for (let i = 0; i < (init[s].bags || 0); i++) add('bag', s);
+          for (let i = 0; i < (init[s].cubes || 0); i++) add('cube', s);
+          relayout(s, { instant: true });
+        }
+        requestAnimationFrame(frame);
+        return S;
       }
 
-      function dots(i) {
-        return `<div class="steps" aria-label="Step ${i} of 3">${[1, 2, 3].map((n) => `<i class="${n < i ? 'on' : n === i ? 'now' : ''}"></i>`).join('')}</div>`;
-      }
-
-      const views = {
-        intro: () => `
-    <div class="card">
-      <p class="muted hand">Linear equations · hands-on start</p>
-      <h1>Keep it balanced</h1>
-      ${scaleSvg(['x', 'x', 'x'], [18], 0, 'A level scale: 3 bags of x on the left, 18 cubes on the right.')}
-      <p>An equation is a balance. Three short puzzles, then the usual questions.</p>
-      <p class="muted">Each bag holds the same unknown number of cubes: x.</p>
-    </div>
-    <div class="spacer"></div>
-    <button class="btn btn--primary btn--block" data-go="p1">Start</button>`,
-
-        p1: (wrong, hinted) => `
-    <div class="card">
-      ${dots(1)}
-      <h2>3 bags balance 18 cubes</h2>
-      <p class="eq">3x = 18</p>
-      ${scaleSvg(
-        wrong ? ['x', 'x', 'x'] : step.p1done ? ['x'] : ['x', 'x', 'x'],
-        wrong ? [15] : step.p1done ? [6] : [18],
-        wrong ? -1 : 0,
-        wrong
-          ? 'The scale tipped: 3 bags on the left, 15 cubes on the right.'
-          : step.p1done
-            ? 'Level: 1 bag balances 6 cubes.'
-            : 'Level: 3 bags balance 18 cubes.',
-      )}
-      <p class="scale-text" role="status">${wrong ? 'It tipped.' : step.p1done ? 'x = 6. Check: 3 × 6 = 18.' : 'Level.'}</p>
-      ${wrong ? `<p class="note note--wrong">You changed one side only, so it tipped. Do the same to both sides.</p>` : ''}
-      ${hinted ? `<p class="note note--hint"><b>Hint:</b> Do the inverse of multiplying by 3 to both sides.</p>` : ''}
-    </div>
-    ${
-      step.p1done
-        ? `<button class="btn btn--primary btn--block" data-go="p2">Next puzzle</button>`
-        : `
-    <div class="moves">
-      <button class="btn chip" data-act="p1-split">Split both sides into 3 equal groups</button>
-      <button class="btn chip" data-act="p1-wrong">Take 3 cubes off the right only</button>
-      ${wrong ? `<button class="btn chip" data-act="p1-undo">Undo</button>` : ''}
-      <button class="btn chip" data-act="p1-hint" aria-pressed="${hinted ? 'true' : 'false'}">Hint</button>
-    </div>`
-    }`,
-
-        p2: (wrong, hinted) => {
-          const t = step.take,
-            done = step.p2done;
-          const left = done ? ['x'] : ['x', 'x', 'x', 'x', 7 - t],
-            right = done ? [6] : [31 - t];
-          const eq = done
-            ? 'x = 6'
-            : t === 7
-              ? '4x = 24'
-              : t === 0
-                ? '4x + 7 = 31'
-                : `4x + ${7 - t} = ${31 - t}`;
-          return `
-    <div class="card">
-      ${dots(2)}
-      <h2>Clear the loose cubes</h2>
-      <p class="eq">${eq}</p>
-      ${scaleSvg(
-        wrong ? ['x', 'x', 'x', 'x'] : left,
-        wrong ? [31] : right,
-        wrong ? 1 : 0,
-        wrong
-          ? 'The scale tipped: 4 bags on the left, 31 cubes on the right.'
-          : `Level: ${done ? '1 bag balances 6 cubes' : `4 bags and ${7 - t} cubes balance ${31 - t} cubes`}.`,
-      )}
-      <p class="scale-text" role="status">${wrong ? 'It tipped.' : done ? 'x = 6' : 'Level.'}</p>
-      ${wrong ? `<p class="note note--wrong">The 7 came off the left only, so it tipped. Take the same from both sides.</p>` : ''}
-      ${hinted ? `<p class="note note--hint"><b>Hint:</b> Undo the + 7 first, then divide by the number multiplying x.</p>` : ''}
-    </div>
-    ${
-      done
-        ? `<button class="btn btn--primary btn--block" data-go="p3">Next puzzle</button>`
-        : `
-    <div class="moves">
-      <label class="slider"><span>Take cubes off <b>both</b> sides: <b id="tv">${t}</b></span>
-        <input type="range" min="0" max="7" step="1" value="${t}" id="take" ${wrong ? 'disabled' : ''}
-          aria-valuetext="${t} cubes off each side"></label>
-      ${
-        t === 7 && !wrong
-          ? `<button class="btn chip" data-act="p2-div">Split both sides into 4 equal groups</button>`
-          : wrong
-            ? `<button class="btn chip" data-act="p2-undo">Undo</button>`
-            : `<button class="btn chip" data-act="p2-wrong">Take the 7 off the left only</button>`
-      }
-      <button class="btn chip" data-act="p2-hint" aria-pressed="${hinted ? 'true' : 'false'}">Hint</button>
-    </div>`
-    }`;
-        },
-
-        p3: () => {
-          const lines = ['7x − 4 = 3x + 20', '4x − 4 = 20', '4x = 24', 'x = 6'];
-          const moves = [['− 3x from both sides'], ['+ 4 to both sides'], ['÷ 4 on both sides']];
-          const n = step.p3;
-          return `
-    <div class="card">
-      ${dots(3)}
-      <h2>Now without the scale</h2>
-      <p class="muted">Bags on both sides. Pick a move: it happens to both sides at once.</p>
-      <div class="lines">${lines
-        .slice(0, n + 1)
-        .map((l, i) => `<p class="eq ${i === n && n ? 'new' : ''}">${l}</p>`)
-        .join('')}</div>
-    </div>
-    <div class="moves">
-      ${
-        n < 3
-          ? moves
-              .map(
-                ([m], i) =>
-                  `<button class="btn chip" data-act="p3-${i}" ${i !== n ? 'aria-disabled="true"' : ''}>${m}</button>`,
-              )
-              .join('') + `<p class="muted" id="p3say" role="status"></p>`
-          : `<button class="btn btn--primary btn--block" data-go="click">See what you did</button>`
-      }
-    </div>`;
-        },
-
-        click: () => `
-    <div class="card click">
-      <p class="big">It clicks!</p>
-      <p>You never needed the scale. Every move was the same on both sides, so the equation stayed balanced.</p>
-      <p class="eq">7 × 6 − 4 = 38<br>3 × 6 + 20 = 38</p>
-      <p class="muted">Both sides match, so x = 6 is right.</p>
-    </div>
-    <div class="spacer"></div>
-    <button class="btn btn--primary btn--block" data-go="handoff">On to the questions</button>`,
-
-        handoff: () => {
-          const v = step.typed.trim().replace('−', '-');
-          const checked = step.checked;
-          const right = checked && v === '-3';
-          return `
-    <div class="card">
-      <p class="muted hand">Question 1 of 5</p>
-      <p class="eq">Solve 2 − 3x = 11</p>
-      <label class="answer"><span class="visually-hidden">Your answer</span><b>x =</b>
-        <input id="ans" inputmode="text" autocomplete="off" value="${step.typed}" ${checked && right ? 'disabled' : ''}></label>
-      ${
-        checked
-          ? right
-            ? `<div class="note note--ok"><b>Right!</b><div class="lines"><p class="eq">−3x = 9</p><p class="eq">x = −3</p></div></div>`
-            : `<p class="note note--wrong">Not quite. <b>Hint:</b> Take 2 from both sides, then divide by the number multiplying x. Watch the sign.</p>`
-          : ''
-      }
-    </div>
-    <div class="spacer"></div>
-    ${
-      right
-        ? `<button class="btn btn--primary btn--block" data-go="end">Continue</button>`
-        : `<button class="btn btn--primary btn--block" data-act="check" ${v ? '' : 'disabled'}>Check</button>`
-    }`;
-        },
-
-        end: () => `
-    <div class="card" style="text-align:center">
-      <h1>Lesson done</h1>
-      <p class="stars" aria-label="3 stars">★ ★ ★</p>
-      <p><b>+25 XP</b> · 5 of 5 right</p>
-      <p class="muted">Hands-on start done: balancing equations.</p>
-    </div>
-    <div class="spacer"></div>
-    <button class="btn btn--primary btn--block" data-go="intro">Back to the map</button>`,
+      /* ---------- Words ---------- */
+      const lighter = (c) => (c.diff > 0 ? 'left' : 'right');
+      const heavier = (c) => (c.diff > 0 ? 'right' : 'left');
+      const side = (n, k) =>
+        [n.bags ? (n.bags === 1 ? 'x' : `${n.bags}x`) : '', n.cubes ? `${n.cubes}` : '']
+          .filter(Boolean)
+          .join(' + ') || '0';
+      const eqHtml = (c) =>
+        `${side(c.L)} ${c.diff ? '<span class="ne" aria-label="does not equal">≠</span>' : '='} ${side(c.R)}`;
+      const describe = (c) => {
+        const d = (n) =>
+          [
+            n.bags ? `${n.bags} bag${n.bags > 1 ? 's' : ''}` : '',
+            n.cubes ? `${n.cubes} cube${n.cubes > 1 ? 's' : ''}` : '',
+          ]
+            .filter(Boolean)
+            .join(' and ') || 'nothing';
+        return `Balance scale. Left pan: ${d(c.L)}. Right pan: ${d(c.R)}. ${c.diff ? `Tipped, heavier on the ${heavier(c)}.` : 'Level.'}`;
       };
+      let oopsN = 0;
+      const OOPS = [
+        (c) =>
+          `Clonk! The ${heavier(c)} side's heavier now. Whatever you do to one side, do to the other.`,
+        (c) => `Whoa, it's lurched to the ${heavier(c)}. Even it up and it'll settle down.`,
+        (c) =>
+          `The scale is sulking. Too much on the ${heavier(c)}. Same off both sides keeps it happy.`,
+      ];
+      const LEAN = (c) =>
+        `Ooh, it's leaning. The ${lighter(c)} side is lighter now. Take the same off the ${heavier(c)} as well?`;
 
-      function render() {
-        const [base, mod] = state.split('-');
-        const v = views[base];
-        screen.innerHTML = v(mod === 'wrong', mod === 'hint');
-        const i = ORDER.indexOf(base === 'click' ? 'p3' : base);
-        $('#barfill').style.width = `${(Math.max(0, i) / 5) * 100}%`;
-        $('#bar').setAttribute('aria-valuenow', String(Math.max(0, i)));
+      /* ---------- Screens ---------- */
+      const screen = $('#screen');
+      let CTL = {};
+      let sc = null,
+        state = params.get('s') || 'intro',
+        typed = '',
+        checked = false;
+      const ORDER = { intro: 0, p1: 1, p2: 2, p3: 3, click: 3, handoff: 4, end: 5 };
+      const dots = (i) =>
+        `<div class="steps" aria-label="Puzzle ${i} of 3">${[1, 2, 3].map((n) => `<i class="${n < i ? 'on' : n === i ? 'now' : ''}"></i>`).join('')}</div>`;
+      function say(text, kind = '') {
+        const el = $('#say');
+        if (!el) return;
+        el.className = `say ${kind ? `say--${kind}` : ''}`;
+        el.innerHTML = text;
+        if (!RM) {
+          void el.offsetWidth;
+          el.classList.add('pop');
+        }
+      }
+      function moves(html) {
+        const m = $('#moves'),
+          had = m.contains(document.activeElement);
+        m.innerHTML = html;
+        if (had) m.querySelector('button:not([disabled]), input:not([disabled])')?.focus();
+      }
+      function burst(el, n = 14) {
+        const r = el.getBoundingClientRect();
+        for (let i = 0; i < n; i++) {
+          const s = document.createElementNS(NS, 'svg');
+          s.setAttribute('viewBox', '-8 -8 16 16');
+          s.setAttribute('class', 'burst');
+          s.setAttribute('aria-hidden', 'true');
+          s.innerHTML = `<path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="${i % 3 ? 'var(--hi)' : 'var(--biro-soft)'}" stroke="var(--ink)" stroke-width="1.2"/>`;
+          document.body.appendChild(s);
+          const x = r.left + r.width / 2,
+            y = r.top + r.height / 2,
+            a = (i / n) * Math.PI * 2,
+            d = 70 + Math.random() * 50;
+          s.style.left = `${x - 8}px`;
+          s.style.top = `${y - 8}px`;
+          s.animate(
+            RM
+              ? [{ opacity: 1 }, { opacity: 0 }]
+              : [
+                  { transform: 'translate(0,0) scale(.3)', opacity: 1 },
+                  {
+                    transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px) scale(1) rotate(180deg)`,
+                    opacity: 1,
+                    offset: 0.7,
+                  },
+                  {
+                    transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 16}px) scale(.8) rotate(240deg)`,
+                    opacity: 0,
+                  },
+                ],
+            { duration: 1100, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' },
+          ).onfinish = () => s.remove();
+        }
+      }
+      function show(name) {
+        sc?.stop();
+        sc = null;
+        state = name;
+        const i = ORDER[name] ?? 0;
+        $('#barfill').style.width = `${(i / 5) * 100}%`;
+        $('#bar').setAttribute('aria-valuenow', String(i));
         $('#xp').textContent =
-          base === 'end' ? '25 XP' : base === 'handoff' && step.checked ? '5 XP' : '0 XP';
-        const take = $('#take');
-        if (take)
-          take.addEventListener('input', (e) => {
-            step.take = Number(e.target.value);
-            render();
-            $('#take')?.focus();
-          });
-        const ans = $('#ans');
-        if (ans)
-          ans.addEventListener('input', (e) => {
-            step.typed = e.target.value;
-            step.checked = false;
-            render();
-            const a = $('#ans');
-            a.focus();
-            a.setSelectionRange(a.value.length, a.value.length);
-          });
+          name === 'end' ? '25 XP' : name === 'handoff' && checked ? '5 XP' : '0 XP';
+        CTL = SCREENS[name]() || {};
         screen.querySelector('h1, h2')?.setAttribute('tabindex', '-1');
       }
+      const go = (n) => {
+        show(n);
+        screen.querySelector('h1, h2')?.focus();
+      };
 
-      document.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-go], [data-act]');
-        if (!b) return;
-        if (b.id === 'theme') return;
-        if (b.dataset.go) {
-          state = b.dataset.go;
-          render();
-          screen.querySelector('h1, h2, .eq')?.focus?.();
-          return;
+      /* A scale puzzle: bags on the left, cubes on the right, find what one bag weighs. */
+      function scalePuzzle(cfg) {
+        screen.innerHTML = `
+          <div class="card">
+            <div class="head">${dots(cfg.n)}<p class="muted hand">Puzzle ${cfg.n} of 3</p></div>
+            <h2>${cfg.title}</h2>
+            <p class="eq" id="eq" aria-live="off"></p>
+            <div class="stage" id="stage"></div>
+            <p class="say" id="say" role="status"></p>
+          </div>
+          <div class="moves" id="moves"></div>`;
+        sc = makeScene($('#stage'), cfg.start, { drag: true });
+        let phase = 'play',
+          hinted = false;
+        const refresh = () => {
+          const c = sc.counts();
+          $('#eq').innerHTML = phase === 'done' ? 'x = 6' : eqHtml(c);
+          sc.label(describe(c));
+          return c;
+        };
+        const canonical = (c) => c.L.bags === cfg.start.L.bags && c.R.bags === 0 && c.diff === 0;
+        const solved = (c) =>
+          c.diff === 0 && c.L.bags === 1 && !c.L.cubes && !c.R.bags && c.R.cubes === BAG_W;
+        const hintBtn = () =>
+          `<button class="btn chip" data-act="hint" aria-pressed="${hinted}">Hint</button>`;
+        function render() {
+          const c = refresh();
+          if (phase === 'done')
+            return moves(
+              `<button class="btn btn--primary btn--block" data-act="next">${cfg.nextLabel}</button>`,
+            );
+          if (phase === 'grouped')
+            return moves(
+              `<button class="btn chip" data-act="keep">Keep one group on each side</button>`,
+            );
+          if (phase === 'busy') return;
+          if (phase === 'free')
+            return moves(
+              `<button class="btn chip" data-act="reset">Put it all back</button>${hintBtn()}`,
+            );
+          moves(cfg.playMoves(c, hintBtn()));
+          const r = $('#take');
+          if (r)
+            r.addEventListener('input', () => {
+              want = Number(r.value);
+              $('#tv').textContent = want;
+              r.setAttribute(
+                'aria-valuetext',
+                `${want} cube${want === 1 ? '' : 's'} off each side`,
+              );
+              syncTake();
+            });
         }
-        const a = b.dataset.act;
-        if (a === 'p1-split') {
-          step.p1done = true;
-          state = 'p1';
-        }
-        if (a === 'p1-wrong') state = 'p1-wrong';
-        if (a === 'p1-undo') state = 'p1';
-        if (a === 'p1-hint') state = state === 'p1-hint' ? 'p1' : 'p1-hint';
-        if (a === 'p2-wrong') state = 'p2-wrong';
-        if (a === 'p2-undo') state = 'p2';
-        if (a === 'p2-hint') state = state === 'p2-hint' ? 'p2' : 'p2-hint';
-        if (a === 'p2-div') {
-          step.p2done = true;
-          state = 'p2';
-        }
-        if (a && a.startsWith('p3-')) {
-          const i = Number(a.slice(3));
-          if (i === step.p3) step.p3++;
-          else {
-            render();
-            $('#p3say').textContent = [
-              'First, get the x terms on one side: take 3x from both sides.',
-              'Next, get the numbers on the other side: add 4 to both sides.',
-              'Last, divide both sides by 4.',
-            ][step.p3];
-            return;
+        // Puzzle 2's slider: take pairs of loose cubes off both pans together.
+        let want = 0,
+          syncing = false;
+        async function syncTake() {
+          if (syncing) return;
+          syncing = true;
+          for (let guard = 0; guard < 20; guard++) {
+            const c = sc.counts(),
+              taken = cfg.start.L.cubes - c.L.cubes;
+            if (taken === want) break;
+            if (taken < want) {
+              const l = sc
+                  .onSide('L')
+                  .filter((i) => i.kind === 'cube')
+                  .pop(),
+                r = sc.onSide('R').pop();
+              sc.send(l, { from: 'L' }, { dur: 520, spin: 40 });
+              sc.send(r, { from: 'R' }, { dur: 560, spin: -40 });
+            } else {
+              const back = (f) =>
+                sc.items
+                  .filter((i) => i.home.side === 'T' && i.home.from === f && i.kind === 'cube')
+                  .pop();
+              sc.send(back('L'), 'L', { dur: 480 });
+              sc.send(back('R'), 'R', { dur: 520 });
+            }
+            await sleep(170);
           }
+          syncing = false;
+          refresh();
+          const c = sc.counts();
+          if (!c.L.cubes && canonical(c)) {
+            say(cfg.clearedLine);
+            sc.setMood('cheer', 900);
+          } else
+            say(
+              `${c.L.cubes ? `${eqHtml(c)}. Still level, because both sides lost the same.` : ''}`,
+            );
+          render();
         }
-        if (a === 'check') step.checked = true;
+        async function wrong() {
+          phase = 'busy';
+          sc.busy = true;
+          moves('');
+          await cfg.wrongMove(sc);
+          await sleep(260);
+          const c = sc.counts();
+          sc.clatter(heavier(c) === 'right' ? 'R' : 'L');
+          refresh();
+          say(cfg.wrongLine, 'oops');
+          await sleep(2600);
+          const away = sc.items.filter((i) => i.home.side === 'T');
+          away.forEach((it, k) => sc.send(it, it.home.from, { dur: 520, delay: k * 50 }));
+          await sc.flown();
+          await sc.settled();
+          say(`There, back how it was. Try a move that treats both sides the same.`);
+          phase = 'play';
+          sc.busy = false;
+          render();
+        }
+        async function split() {
+          phase = 'busy';
+          sc.busy = true;
+          moves('');
+          say(`${cfg.groupsWord} equal groups on each side…`);
+          sc.mode.L = sc.mode.R = cfg.groups;
+          sc.relayout('L', { dur: 520, stagger: 60, arc: 14 });
+          sc.relayout('R', { dur: 520, stagger: 22, arc: 14 });
+          await sleep(cfg.groups * 160 + 700);
+          await sc.flown();
+          phase = 'grouped';
+          say(
+            `Every group on the left balances a group on the right. So what can you take away, and still keep it level?`,
+          );
+          sc.busy = false;
+          render();
+        }
+        async function keep() {
+          phase = 'busy';
+          sc.busy = true;
+          moves('');
+          for (let g = cfg.groups - 1; g >= 1; g--) {
+            for (const s of ['L', 'R'])
+              sc.onSide(s)
+                .filter((i) => i.group === g)
+                .forEach((it) =>
+                  sc.send(
+                    it,
+                    { from: s },
+                    {
+                      dur: 600 + Math.random() * 120,
+                      spin: (Math.random() - 0.5) * 80,
+                      noRelayout: true,
+                    },
+                  ),
+                );
+            await sleep(330);
+          }
+          await sc.flown();
+          sc.mode.L = sc.mode.R = 0;
+          sc.relayout('L', { dur: 420 });
+          sc.relayout('R', { dur: 420 });
+          await sc.flown();
+          await success();
+        }
+        async function success() {
+          await sc.settled();
+          phase = 'done';
+          sc.busy = false;
+          sc.drag = false;
+          sc.svg.classList.add('static');
+          sc.sparkle(PX, PY - 4, 14, 70);
+          sc.setMood('cheer', 2200);
+          say(cfg.winLine, 'yay');
+          render();
+        }
+        function evaluate() {
+          const c = refresh();
+          hinted = false;
+          if (solved(c)) return success();
+          if (c.diff) {
+            phase = 'free';
+            sc.setMood('wince', 900);
+            say(Math.abs(c.diff) <= 2 ? LEAN(c) : OOPS[oopsN++ % OOPS.length](c), 'oops');
+          } else if (canonical(c)) {
+            phase = 'play';
+            want = cfg.start.L.cubes - c.L.cubes;
+            say(
+              c.L.cubes || !cfg.clearedLine
+                ? `Level again. Same off both sides, so it stays put.`
+                : cfg.clearedLine,
+            );
+            sc.setMood('cheer', 800);
+          } else {
+            phase = 'free';
+            say(`Level again. Same off both sides, so it stays put. Keep going?`);
+            sc.setMood('cheer', 800);
+          }
+          render();
+        }
+        sc.onChange = () => setTimeout(evaluate, 420);
+        screen.onclick = async (e) => {
+          const b = e.target.closest('[data-act]');
+          if (!b || sc.busy) return;
+          const a = b.dataset.act;
+          if (a === 'hint') {
+            hinted = !hinted;
+            say(hinted ? `<b>Hint:</b> ${cfg.hint}` : cfg.prompt, hinted ? 'hint' : '');
+            b.setAttribute('aria-pressed', String(hinted));
+          }
+          if (a === 'wrong') wrong();
+          if (a === 'split') split();
+          if (a === 'keep') keep();
+          if (a === 'next') go(cfg.next);
+          if (a === 'reset') {
+            sc.busy = true;
+            for (const it of sc.items) {
+              const home =
+                it.kind === 'bag'
+                  ? 'L'
+                  : sc.items.indexOf(it) < cfg.start.L.bags + cfg.start.L.cubes
+                    ? 'L'
+                    : 'R';
+              if (it.home.side !== home) sc.send(it, home, { dur: 480 });
+            }
+            await sc.flown();
+            sc.busy = false;
+            want = 0;
+            evaluate();
+            say(`All back. Fresh start.`);
+          }
+        };
+        say(cfg.prompt);
         render();
-      });
+        return {
+          sc,
+          wrong,
+          split,
+          keep,
+          hint: () => $('[data-act="hint"]').click(),
+          setWant: (n) => {
+            want = n;
+            return syncTake();
+          },
+        };
+      }
+
+      const SCREENS = {
+        intro() {
+          screen.innerHTML = `
+            <div class="card">
+              <p class="muted hand">Linear equations · hands-on start</p>
+              <h1>What's in the bag?</h1>
+              <div class="stage" id="stage" style="margin-top:8px"></div>
+              <p class="say" id="say" role="status">Every bag holds the same secret number of cubes. We'll call it <b>x</b>. Go on, poke the scale.</p>
+            </div>
+            <p>The scale is level, so both sides weigh the same. Keep it level and it'll give the secret away.</p>
+            <p class="muted">Three quick puzzles, then the usual questions.</p>
+            <div class="spacer"></div>
+            <button class="btn btn--primary btn--block" id="start">Let's find out</button>`;
+          sc = makeScene($('#stage'), { L: { bags: 3 }, R: { cubes: 18 } }, { poke: true });
+          sc.label('Balance scale. Left pan: 3 bags. Right pan: 18 cubes. Level.');
+          $('#start').onclick = () => go('p1');
+        },
+        p1() {
+          return scalePuzzle({
+            n: 1,
+            title: 'Three bags, 18 cubes',
+            start: { L: { bags: 3, cubes: 0 }, R: { bags: 0, cubes: 18 } },
+            prompt: 'Can you get one bag on its own, and keep the scale level?',
+            hint: 'Do the inverse of multiplying by 3 to both sides.',
+            groups: 3,
+            groupsWord: 'Three',
+            playMoves: (c, hint) => `
+              <button class="btn chip" data-act="split">Split both sides into 3 groups</button>
+              <button class="btn chip" data-act="wrong">Lift 3 cubes off the right</button>
+              ${hint}
+              <p class="tip muted">Or drag cubes and bags off the pans yourself.</p>`,
+            wrongMove: async (sc) => {
+              sc.onSide('R')
+                .slice(-3)
+                .forEach((it, k) =>
+                  sc.send(it, { from: 'R' }, { dur: 520, delay: k * 70, spin: 50 }),
+                );
+              await sleep(420);
+            },
+            wrongLine: `Clonk! Lighter on the right, so the bags win. Whatever you do to one side, do to the other.`,
+            winLine: `There it is. One bag balances 6 cubes, so <b>x = 6</b>. Check: 3 × 6 = 18.`,
+            nextLabel: 'Next puzzle',
+            next: 'p2',
+          });
+        },
+        p2() {
+          return scalePuzzle({
+            n: 2,
+            title: 'Loose cubes in the way',
+            start: { L: { bags: 4, cubes: 7 }, R: { bags: 0, cubes: 31 } },
+            prompt:
+              'Those 7 loose cubes are hiding the answer. Clear them off without tipping the scale.',
+            hint: 'Undo the + 7 first, then divide by the number multiplying x.',
+            groups: 4,
+            groupsWord: 'Four',
+            clearedLine: `Loose cubes gone, still level: 4x = 24. Now get one bag on its own.`,
+            playMoves: (c, hint) => {
+              const t = 7 - c.L.cubes;
+              return `
+              <label class="slider"><span>Take cubes off <b>both</b> sides: <b id="tv">${t}</b></span>
+                <input type="range" min="0" max="7" step="1" value="${t}" id="take" aria-valuetext="${t} cube${t === 1 ? '' : 's'} off each side"></label>
+              ${
+                c.L.cubes
+                  ? `<button class="btn chip" data-act="wrong">Sweep the 7 off the left only</button>`
+                  : `<button class="btn chip" data-act="split">Split both sides into 4 groups</button>`
+              }
+              ${hint}`;
+            },
+            wrongMove: async (sc) => {
+              sc.onSide('L')
+                .filter((i) => i.kind === 'cube')
+                .forEach((it, k) =>
+                  sc.send(it, { from: 'L' }, { dur: 480, delay: k * 35, spin: 60 }),
+                );
+              await sleep(520);
+            },
+            wrongLine: `Whoa. The right side dropped like a stone. Take the same off both sides and it stays put.`,
+            winLine: `x = 6 again. Check: 4 × 6 + 7 = 31.`,
+            nextLabel: 'Next puzzle',
+            next: 'p3',
+          });
+        },
+        p3() {
+          const L = [
+            ['7x − 4', '3x + 20'],
+            ['4x − 4', '20'],
+            ['4x', '24'],
+            ['x', '6'],
+          ];
+          const OPS = [
+            ['− 3x', '− 3x'],
+            ['+ 4', '+ 4'],
+            ['÷ 4', '÷ 4'],
+          ];
+          const NAMES = [
+            'Take 3x from both sides',
+            'Add 4 to both sides',
+            'Divide both sides by 4',
+          ];
+          const PRAISE = [
+            'All the x’s on one side now.',
+            'Loose numbers off the left. Nearly there.',
+            'And there’s x on its own: <b>x = 6</b>. You never touched a cube.',
+          ];
+          const GUIDE = [
+            'Ooh, bold. But first, gather the x’s on one side: take 3x from both sides.',
+            'Nearly. Clear the − 4 first: add 4 to both sides.',
+            'Last one: divide both sides by 4.',
+          ];
+          let k = 0;
+          const mini = `<svg class="mini" viewBox="0 0 34 22" aria-hidden="true"><path d="M17 8 v12 M11 21 h12" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><g class="bm"><path d="M3 8 h28" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><path d="M3 8 l-3 6 h6 z M31 8 l-3 6 h6 z" fill="var(--hi)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/></g></svg>`;
+          const line = (i, fresh) =>
+            `<div class="line ${fresh ? 'new' : ''}" role="listitem"><span class="l">${L[i][0]}</span><span>=</span><span class="r">${L[i][1]}</span>${mini}</div>`;
+          screen.innerHTML = `
+            <div class="card">
+              <div class="head">${dots(3)}<p class="muted hand">Puzzle 3 of 3</p></div>
+              <h2>x on both sides</h2>
+              <div class="lines" id="lines" role="list" aria-label="Your working">${line(0)}</div>
+              <p class="say" id="say" role="status">No scale this time. Picture it, and keep it level. Each move happens to both sides at once.</p>
+            </div>
+            <div class="moves" id="moves"></div>`;
+          const render = () =>
+            moves(
+              k < 3
+                ? NAMES.map(
+                    (n, i) =>
+                      `<button class="btn chip" data-i="${i}" ${i < k ? 'disabled' : ''}>${i < k ? `<span class="done">Done:</span> ` : ''}${n}</button>`,
+                  ).join('')
+                : `<button class="btn btn--primary btn--block" data-act="next">Hang on. Is it really 6?</button>`,
+            );
+          async function move(i, b) {
+            if (i !== k) {
+              b?.classList.remove('shake');
+              void b?.offsetWidth;
+              b?.classList.add('shake');
+              say(GUIDE[k], 'hint');
+              return;
+            }
+            const lines = $('#lines');
+            lines.querySelectorAll('.line.new').forEach((l) => l.classList.remove('new'));
+            const ops = document.createElement('div');
+            ops.className = 'ops in';
+            ops.setAttribute('aria-hidden', 'true');
+            ops.innerHTML = `<span>${OPS[i][0]}</span><span class="ghost">=</span><span>${OPS[i][1]}</span><span></span>`;
+            lines.appendChild(ops);
+            await sleep(520);
+            lines.insertAdjacentHTML('beforeend', line(i + 1, true));
+            k++;
+            say(PRAISE[i], k === 3 ? 'yay' : '');
+            if (k === 3) burst($('#lines .line:last-child'));
+            render();
+          }
+          screen.onclick = (e) => {
+            const b = e.target.closest('[data-i], [data-act]');
+            if (!b) return;
+            if (b.dataset.act === 'next') return go('click');
+            move(Number(b.dataset.i), b);
+          };
+          render();
+          return {
+            solve: async () => {
+              for (let i = 0; i < 3; i++) await move(i);
+            },
+          };
+        },
+        click() {
+          screen.innerHTML = `
+            <div class="card">
+              <h2>Let's check</h2>
+              <div class="stage" id="stage"></div>
+              <p class="say" id="say" role="status">One bag, 6 cubes, perfectly level. Go on, open the bag.</p>
+            </div>
+            <div id="after" class="stack"></div>
+            <div class="spacer"></div>
+            <div class="moves" id="moves"><button class="btn btn--primary btn--block" data-act="open">Open the bag</button></div>`;
+          sc = makeScene($('#stage'), { L: { bags: 1 }, R: { cubes: 6 } }, {});
+          sc.label('Balance scale. Left pan: 1 bag. Right pan: 6 cubes. Level.');
+          let opened = false;
+          async function open() {
+            if (opened) return;
+            opened = true;
+            sc.busy = true;
+            moves('');
+            const bag = sc.onSide('L')[0];
+            const tag = bag.el.querySelector('.tag');
+            if (!RM && !FAST)
+              await tag.animate(
+                [
+                  { transform: 'translate(13px,-17px) rotate(14deg) scaleX(1)' },
+                  { transform: 'translate(13px,-17px) rotate(14deg) scaleX(0)' },
+                ],
+                { duration: 220 },
+              ).finished;
+            tag.querySelector('text').textContent = '6';
+            bag.el.querySelector('.shut').style.display = 'none';
+            bag.el.querySelector('.mouth').style.display = '';
+            sc.kick(-30);
+            await sleep(260);
+            for (let i = 0; i < 6; i++) {
+              const cube = sc.add('cube', 'T');
+              cube.home = { side: 'L' };
+              bag.w -= 1;
+              cube.x = bag.x;
+              cube.y = bag.y - 26;
+              sc.send(cube, 'L', { from: [bag.x, bag.y - 26], dur: 520, arc: 46, spin: 90 });
+              await sleep(170);
+            }
+            sc.send(bag, { from: 'L', rot: 78 }, { dur: 560, arc: 24 });
+            await sc.flown();
+            await sc.settled();
+            sc.label(
+              'Balance scale. Left pan: 6 cubes, out of the bag. Right pan: 6 cubes. Level.',
+            );
+            $('#stage').insertAdjacentHTML(
+              'beforeend',
+              '<div class="stamp" aria-hidden="true">It clicks!</div>',
+            );
+            sc.sparkle(PX, 110, 20, 110);
+            sc.setMood('cheer', 2600);
+            say('Exactly 6. Told you.', 'yay');
+            $('#after').innerHTML = `
+              <div class="card reveal">
+                <p>Every move you made happened to both sides, so the scale never tipped.</p>
+                <div class="checks" aria-label="Checking x = 6 in 7x − 4 = 3x + 20"><span>7 × 6 − 4 = 38</span><span>3 × 6 + 20 = 38</span></div>
+                <p class="muted" style="margin:6px 0 0">x was 6 in every puzzle today. Coincidence? Yes, actually. The next one's different.</p>
+              </div>`;
+            moves(
+              `<button class="btn btn--primary btn--block" data-act="go">Try one yourself</button>`,
+            );
+          }
+          sc.svg.addEventListener('click', (e) => e.target.closest('.bag') && open());
+          screen.onclick = (e) => {
+            const b = e.target.closest('[data-act]');
+            if (b?.dataset.act === 'open') open();
+            if (b?.dataset.act === 'go') go('handoff');
+          };
+          return { open };
+        },
+        handoff() {
+          const v = typed.trim().replace('−', '-');
+          const right = checked && v === '-3';
+          screen.innerHTML = `
+            <div class="card">
+              <p class="muted hand">Question 1 of 5 · your turn</p>
+              <h2>No scale, no bags. Just you.</h2>
+              <p class="eq">Solve 2 − 3x = 11</p>
+              <label class="answer"><span class="visually-hidden">Your answer</span><b>x =</b>
+                <input id="ans" inputmode="text" autocomplete="off" value="${typed}" ${right ? 'disabled' : ''}></label>
+              <div class="say" id="say" role="status">${
+                !checked
+                  ? 'Same trick as before: whatever you do, do it to both sides.'
+                  : right
+                    ? '<b>Spot on.</b> x = −3. Told you it wouldn’t always be 6.<div class="work eq"><span>−3x = 9</span><span>x = −3</span></div>'
+                    : '<b>Not quite.</b> Here’s a nudge. <b>Hint:</b> Take 2 from both sides, then divide by the number multiplying x. Watch the sign.'
+              }</div>
+            </div>
+            <div class="spacer"></div>
+            ${
+              right
+                ? '<button class="btn btn--primary btn--block" data-act="end">Continue</button>'
+                : `<button class="btn btn--primary btn--block" data-act="check" ${v ? '' : 'disabled'}>Check</button>`
+            }`;
+          if (checked) $('#say').className = `say say--${right ? 'yay' : 'hint'}`;
+          if (right && !FAST) burst($('#say'));
+          $('#ans').addEventListener('input', (e) => {
+            typed = e.target.value;
+            checked = false;
+            const btn = $('[data-act="check"]');
+            if (btn) btn.disabled = !typed.trim();
+          });
+          screen.onclick = (e) => {
+            const b = e.target.closest('[data-act]');
+            if (b?.dataset.act === 'check') {
+              checked = true;
+              show('handoff');
+              $('#ans').focus();
+            }
+            if (b?.dataset.act === 'end') go('end');
+          };
+        },
+        end() {
+          const star = `<svg viewBox="-24 -24 48 48" aria-hidden="true"><path d="M0 -20 L6 -6 L21 -6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21 -6 L-6 -6 Z" fill="var(--hi)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+          screen.innerHTML = `
+            <div class="card" style="text-align:center">
+              <h1>Lesson done</h1>
+              <div class="stars" role="img" aria-label="3 stars">${star}${star}${star}</div>
+              <p><b>+25 XP</b> · 5 of 5 right</p>
+              <p>You balanced it by hand, then in your head.</p>
+              <p class="muted">Hands-on start done: balancing equations.</p>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn--primary btn--block" data-act="map">Back to the map</button>`;
+          if (!FAST) setTimeout(() => burst($('.stars'), 18), 600);
+          screen.onclick = (e) => e.target.closest('[data-act="map"]') && go('intro');
+        },
+      };
+
       $('#theme').addEventListener('click', (e) => {
         e.preventDefault();
         const r = document.documentElement;
         r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
       });
       if (params.get('theme')) document.documentElement.dataset.theme = params.get('theme');
-      if (state === 'click') step.p3 = 3;
-      if (state === 'end' || state === 'handoff') {
-        /* fresh question */
-      }
-      render();
+
+      // Mockup states (?s=...) for the screenshots: set up instantly, then let the scale settle.
+      (async () => {
+        const s = state;
+        const base = s.split('-')[0];
+        if (base === 'handoff' && s === 'handoff-right') {
+          typed = '-3';
+          checked = true;
+        }
+        if (base === 'handoff' && s === 'handoff-wrong') {
+          typed = '3';
+          checked = true;
+        }
+        show(base in SCREENS ? base : 'intro');
+        if (s === 'p1-wrong' || s === 'p2-wrong') return CTL.wrong();
+        FAST = true;
+        try {
+          if (s === 'p1-groups') await CTL.split();
+          if (s === 'p1-done' || s === 'p2-done') {
+            if (s === 'p2-done') await CTL.setWant(7);
+            await CTL.split();
+            await CTL.keep();
+          }
+          if (s === 'p2-lean') {
+            const it = sc
+              .onSide('L')
+              .filter((i) => i.kind === 'cube')
+              .pop();
+            sc.send(it, { from: 'L' }, {});
+            sc.onChange();
+          }
+          if (s === 'p2-cleared') await CTL.setWant(7);
+          if (s === 'p2-hint' || s === 'p1-hint') CTL.hint();
+          if (s === 'p3-done') await CTL.solve();
+          if (s === 'click-open') await CTL.open();
+        } finally {
+          FAST = false;
+        }
+      })();
     </script>
   </body>
 </html>

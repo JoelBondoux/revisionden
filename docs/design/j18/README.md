@@ -18,29 +18,68 @@ jump to a state, and `&theme=dark` for the dark look.
 - Every state was checked for: page height, sideways scroll, and buttons, links or inputs smaller
   than 44 × 44 px.
 
-## 1. One full lesson: Linear equations (A17)
+## 1. One full lesson: Linear equations (A17), v2
 
-[lesson.html](lesson.html). A17 is a live GCSE Higher Algebra topic. The puzzle type is a balance
-scale (cubes for numbers, bags for x).
+[lesson.html](lesson.html). A17 is a live GCSE Higher Algebra topic. The puzzle is a balance scale:
+cubes are numbers, and a sack with an "x" tag hides x cubes.
 
-| State      | What the pupil sees                                                                                 | Screenshot                     |
-| ---------- | --------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `intro`    | Pip, a level scale and one line: an equation is a balance. Three short puzzles, then the questions. | `lesson-intro-390.png`         |
-| `p1`       | 3x = 18 on the scale. Two moves to choose from.                                                     | `lesson-p1-390.png`            |
-| `p1-wrong` | Wrong move: cubes off one side only. The scale tips, a note says why, the move undoes itself.       | `lesson-p1-wrong-390.png`      |
-| `p2`       | 4x + 7 = 31. A slider takes cubes off both sides, then split into 4 groups.                         | `lesson-p2-390.png`            |
-| `p2-hint`  | Hint: undo the + 7 first, then divide by the number multiplying x.                                  | `lesson-p2-hint-390.png`       |
-| `p2-wrong` | Wrong move in the dark look: the 7 taken off the left only, the scale tips right.                   | `lesson-p2-wrong-390-dark.png` |
-| `p3`       | 7x − 4 = 3x + 20. Move cards; out-of-order moves get a gentle "first, ..." note.                    | `lesson-p3-390.png`            |
-| `click`    | "It clicks!": x = 6, checked on both sides (7 × 6 − 4 = 38 and 3 × 6 + 20 = 38).                    | `lesson-click-390.png`         |
-| `handoff`  | Normal question, typed answer: Solve 2 − 3x = 11. Wrong answer gets the item's hint.                | `lesson-handoff-390.png`       |
-| `end`      | Lesson done, stars, XP, "Hands-on start done: balancing equations."                                 | `lesson-end-390.png`           |
+**v2, after the owner's notes** ("sterile in both language and interest; animation and graphics
+need significant work"). The maths and the four items are the same. What changed:
 
-Also `lesson-p2-320-2-light.png` (320 at 200% text).
+- **A real object.** The scale stands on a workbench in front of a pegboard wall, with Pip on a
+  shelf and an "x = ?" note pinned up. The beam is brass, with a needle and a dial. The pans hang on
+  strings. Cubes are shaded blocks; bags are tied sacks with a luggage tag. Everything is drawn here,
+  in the doodle style.
+- **Weight and physics.** A small spring simulation drives the beam. It swings, overshoots a
+  little and settles. The pans sway on their strings. The tilt follows the real weights: a bag weighs
+  6 cubes, because x = 6 in all three puzzle items.
+- **Every move is visible.** Cubes lift off and arc onto the table. "Split into groups" moves the
+  cubes into groups, with dashed lines between them. "Keep one group" sends the other groups off in
+  pairs, so the scale stays level. A wrong move makes the scale lurch with a "clonk!", and the cubes
+  hop. Then it puts itself back.
+- **Pip reacts** (same Pip, only the eyes change): he tilts his head to follow the beam, winces at a
+  tip and cheers, with a little hop, when it settles level.
+- **Drag it yourself.** Cubes and bags can be dragged off a pan, onto the table or onto the other
+  pan. The scale answers each drop. Take a cube off one side and it leans; take one off the other and
+  it settles. The buttons and the slider are still there, for keyboard and screen-reader users.
+- **The "it clicks" moment.** On the check screen the pupil opens the bag. The tag flips to 6, the
+  sack opens, and six cubes tumble out onto the pan. The scale stays level, an "It clicks!" stamp
+  lands and stars burst.
+- **Language.** Pip talks in a speech bubble, like a tutor, with a little tension and payoff: "Can
+  you get one bag on its own, and keep the scale level?", "Clonk! Lighter on the right, so the bags
+  win.", "Exactly 6. Told you." UK English for ages 14 to 18. Wrong moves get a kind joke, never a
+  telling-off. The equation above the scale updates with every move, and shows ≠ when the scale tips.
 
-**Results.** Every state at 390 × 844 is exactly one screen (scroll height 844), with the main
-task and the primary button in view. Nothing scrolls sideways at 390, at 320, or at 320 with 200%
-text; at the smaller sizes the page grows downwards only. No target is under 44 px.
+`lesson-animations.gif` is a recording of the key moves: the wrong move, splitting into groups,
+keeping one group, dragging cubes, and opening the bag. `lesson-frames.png` shows six frames from
+it.
+
+| State           | What the pupil sees                                                                    | Screenshot                     |
+| --------------- | -------------------------------------------------------------------------------------- | ------------------------------ |
+| `intro`         | "What's in the bag?" The scale is level; poke it and it swings.                        | `lesson-intro-390.png`         |
+| `p1`            | 3 bags and 18 cubes. "Can you get one bag on its own, and keep the scale level?"       | `lesson-p1-390.png`            |
+| `p1-wrong`      | 3 cubes lifted off the right only: lurch, "clonk!", Pip winces, 3x ≠ 15.               | `lesson-p1-wrong-390.png`      |
+| `p1-groups`     | Both sides split into 3 groups, with dashed lines between them.                        | `lesson-p1-groups-390.png`     |
+| `p1-done`       | One bag balances 6 cubes. Stars, Pip cheers. "Check: 3 × 6 = 18."                      | `lesson-p1-done-390.png`       |
+| `p2`            | 4x + 7 = 31. A slider takes cubes off both sides, or drag them.                        | `lesson-p2-390.png`            |
+| `p2-lean`       | One cube dragged off the left: it leans, 4x + 6 ≠ 31. "Take the same off the right?"   | `lesson-p2-lean-390.png`       |
+| `p2-hint`       | Hint, in Pip's bubble: "Undo the + 7 first, then divide by the number multiplying x."  | `lesson-p2-hint-390.png`       |
+| `p2-wrong`      | The 7 swept off the left only, in the dark look. "Dropped like a stone."               | `lesson-p2-wrong-390-dark.png` |
+| `p3-done`       | 7x − 4 = 3x + 20 without the scale. Each move is written under both sides.             | `lesson-p3-done-390.png`       |
+| `click`         | "One bag, 6 cubes, perfectly level. Go on, open the bag."                              | `lesson-click-390.png`         |
+| `click-open`    | Six cubes out of the bag, still level. "It clicks!", with 7 × 6 − 4 = 38 = 3 × 6 + 20. | `lesson-click-open-390.png`    |
+| `handoff-wrong` | Normal question, Solve 2 − 3x = 11. A wrong answer gets the item's hint.               | `lesson-handoff-wrong-390.png` |
+| `end`           | Lesson done. Three stars pop in.                                                       | `lesson-end-390.png`           |
+
+Also `lesson-p2-320-2-light.png` (320 at 200% text). Other states: `handoff`, `handoff-right`,
+`p1-hint`, `p2-cleared`, `p2-done`, `p3`.
+
+**Results.** Every state at 390 × 844 is exactly one screen, with the main task and the primary
+button in view. Nothing scrolls sideways at 390, at 320, or at 320 with 200% text; at the smaller
+sizes the page grows downwards only. No button, slider or input is under 44 px.
+
+Puzzles 1 and 2 were solved start to finish with the keyboard only (Tab, Enter and the arrow keys
+on the slider), with reduced motion off and on, and nothing went wrong.
 
 ### Where the maths comes from
 
@@ -53,8 +92,8 @@ Every equation and answer is from an existing A17 item in the question bank:
 | Puzzle 3 | 0103 | 7x − 4 = 3x + 20 | x = 6  |
 | Hand-off | 0105 | 2 − 3x = 11      | x = −3 |
 
-The check on the "click" screen (7 × 6 − 4 = 38, 3 × 6 + 20 = 38) is plain arithmetic from item
-0103's answer. The step-by-step moves are the standard inverse-operation steps for these items.
+The checks (3 × 6 = 18 from item 0110; 4 × 6 + 7 = 31; 7 × 6 − 4 = 38 and 3 × 6 + 20 = 38) are
+plain arithmetic on the items' answers. Opening the bag to find 6 cubes shows the same answer, x = 6. The step-by-step moves are the standard inverse-operation steps for these items.
 
 **Status of these items.** Like every GCSE Maths item today, they are `draft`: they pass every
 automated check (schema, maths engine, blind answer, adversarial review, grounded writing, quote
@@ -104,14 +143,16 @@ puzzle follows.
 
 ## Accessibility and privacy
 
-- **Keyboard and screen reader.** Every move is a real button or a native range slider. The scale
-  has a text description that updates after each move (for example "Level: 3 bags balance 18
-  cubes."), and the result of each move is announced through a status message.
-- **Targets** are at least 44 × 44 px. **Focus** shows the standard two-ring outline.
-- **Reduced motion.** With reduced motion on, the scale changes position without the tilt
-  animation.
-- **No colour-only signals.** Wrong, hint and correct notes say which they are in words, and the
-  scale's tilt is also said in words ("It tipped.").
+- **Keyboard and screen reader.** Every move is a real button or a native range slider; dragging
+  is an extra, never the only way. The scene has a text description that updates after each move
+  (for example "Balance scale. Left pan: 3 bags. Right pan: 15 cubes. Tipped, heavier on the
+  left."), and Pip's bubble is a status message, so each result is read out.
+- **Targets** are at least 44 × 44 px. **Focus** shows the standard two-ring outline and moves to the
+  next button when the moves change.
+- **Reduced motion.** With reduced motion on, the beam goes straight to its new angle with no
+  swing, items move at once, and the stamp, stars and slide-ins appear without movement.
+- **No colour-only signals.** Pip's bubble says what happened in words, the equation shows ≠ when
+  the scale tips, and the scene description says "Tipped" or "Level".
 - **No tracking of puzzle moves.** Only the lesson's normal question answers count towards
   mastery, the same as today. Puzzle moves are not stored or sent anywhere.
 
