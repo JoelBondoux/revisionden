@@ -4026,10 +4026,10 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Marks (3):** M1 for 2 × 1 × 50; M1 for √100; A1 for 10
 - Seed 4, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
-### 5. A car travelling along a straight road brakes with a uniform deceleration of 1 m/s² and comes to rest after travelling 72 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
+### 5. A car travelling along a straight road brakes with a uniform deceleration of 2 m/s² and comes to rest after travelling 81 m. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
 
-- **Answer:** 12 m/s
-- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 1 m/s² is an acceleration of −1 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 1 × 72 = 144, so initial velocity = √144 = 12 m/s.
+- **Answer:** 18 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so final velocity² is 0, and a deceleration of 2 m/s² is an acceleration of −2 m/s². So initial velocity² = 2 × deceleration × distance = 2 × 2 × 81 = 324, so initial velocity = √324 = 18 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car comes to rest, so its final velocity is zero, and it is slowing down, so its acceleration is negative. Rearrange to find initial velocity², then take the square root.
-- **Marks (3):** M1 for 2 × 1 × 72; M1 for √144; A1 for 12
+- **Marks (3):** M1 for 2 × 2 × 81; M1 for √324; A1 for 18
 - Seed 5, difficulty 4, `gcse-physics-3-4-4-t-braking-to-rest-find-initial-velocity-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

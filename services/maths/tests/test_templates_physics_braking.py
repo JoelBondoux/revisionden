@@ -190,6 +190,22 @@ def test_no_question_is_another_one_of_the_family_run_backwards():
         assert FIND_DISTANCE.rules[0].holds({"u": u, "d": d})
 
 
+@ALL
+def test_a_deceleration_appears_at_most_twice_within_a_template(template):
+    """Three questions at 1 m/s² feel samey (lead, 2026-12-15)."""
+    used = [draw_params(template, item["template"]["seed"])["d"]
+            for item in generate(template, COURSE.count, NOW)]
+    assert max(used.count(d) for d in used) <= 2 == BRAKING.most_alike, used
+
+
+def test_a_family_that_cannot_keep_its_decelerations_apart_is_refused():
+    """Standing row (what bounds the work?): settling the draws stops, with an error, when
+    every draw has been refused; it cannot loop."""
+    from app.templates.gcse_physics_braking import _family
+    with pytest.raises((ValueError, GenerationError)):
+        _family(replace(BRAKING, slug="bad", top_deceleration=1, most_alike=2, top_distance=450))
+
+
 def test_the_working_shows_why_the_signs_cancel():
     distance = FIND_DISTANCE.write({"u": 12, "d": 4})
     assert distance["prompt"] == (

@@ -857,7 +857,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   distance a whole number of metres from 4 to 200. The question never shows a zero or a minus
   sign; the working explains both. No answer is 2 or a number the question gives, the
   answers within a template are all different, and no question is another one run backwards
-  (a later template refuses the pairs of numbers the family's earlier items use). One look-alike family (`braking-to-rest`), 2
+  (a later template refuses the pairs of numbers the family's earlier items use). A
+  deceleration appears in at most two of a template's items. One look-alike family (`braking-to-rest`), 2
   templates, 10 items on leaf `gcse-physics-3-4-4`. Each item relies on two results: the
   uniform-acceleration equation and the deceleration definition, which is still draft. Finding
   the deceleration is not built: by the owner's ruling (2026-12-15) an answer of −4 m/s² must

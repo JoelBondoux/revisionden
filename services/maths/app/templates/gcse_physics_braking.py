@@ -55,6 +55,7 @@ class Braking:
     low_distance: int = 4
     top_distance: int = 200
     count: int = 5  # how many items each way of asking gets
+    most_alike: int = 2  # how many of a template's items may share a deceleration
 
     def __post_init__(self):
         if self.top_velocity * self.top_deceleration > _MOST:
@@ -107,7 +108,8 @@ def _pattern(sentence: str) -> re.Pattern:
 
 def _template(rel: Braking, unknown: str, taken: frozenset = frozenset()) -> Template:
     """``taken`` holds the (initial velocity, deceleration) pairs the family's earlier items
-    use: this template never draws them, so no question is another one run backwards."""
+    use, and the draws refused to keep its own decelerations apart: this template never
+    draws them, so no question is another one run backwards."""
     src = _source(rel)
     name, unit, unit_words, kind = _ASKED[unknown]
     sentence = rel.ask[unknown] + f" Give your answer in {unit_words}."
@@ -224,16 +226,34 @@ BRAKING = Braking(
 
 
 
+def _settled(rel: Braking, unknown: str, taken: set) -> tuple[Template, list]:
+    """One template and the draws its items use, with no deceleration in more than
+    ``most_alike`` of them. The items are worked out (a few per template); if a deceleration
+    turns up once too often that draw is refused and the items are worked out again. Each
+    round refuses one more of a finite list of draws, so it ends: with a template, or with
+    an error once too few draws are left."""
+    refused = set(taken)
+    for _ in range(_MOST):
+        template = _template(rel, unknown, frozenset(refused))
+        used = [draw_params(template, item["template"]["seed"])
+                for item in generate(template, rel.count, "2026-12-15T00:00:00Z")]
+        seen = [p["d"] for p in used]
+        extra = next((p for n, p in enumerate(used)
+                      if seen[:n + 1].count(p["d"]) > rel.most_alike), None)
+        if extra is None:
+            return template, used
+        refused.add((extra["u"], extra["d"]))
+    raise ValueError(f"{rel.slug}: the draws could not be settled")
+
+
 def _family(rel: Braking) -> list[Template]:
-    """The family's templates, each refusing the draws its earlier ones' items use. The items
-    are worked out here once (a few per template) only to learn which draws they take."""
+    """The family's templates, each refusing the draws its earlier ones' items use, so no
+    question is another one run backwards."""
     templates, taken = [], set()
     for unknown in rel.ask:
-        template = _template(rel, unknown, frozenset(taken))
+        template, used = _settled(rel, unknown, taken)
         templates.append(template)
-        for item in generate(template, rel.count, "2026-12-15T00:00:00Z"):
-            p = draw_params(template, item["template"]["seed"])
-            taken.add((p["u"], p["d"]))
+        taken.update((p["u"], p["d"]) for p in used)
     return templates
 
 
