@@ -228,9 +228,10 @@ ESTABLISHED = {
                        "output the explanation gives is right.",
     "rule-apply": "the marked option, and no other option, has the same truth table as the given "
                   "expression.",
-    "rule-wrong-row": "the accepted rows are exactly the rows on which the two expressions differ, "
-                      "the values the explanation gives on those rows are right, and the rewrite "
-                      "the explanation gives has the same truth table as the first expression.",
+    "rule-wrong-row": "exactly one combination of the other two letters makes the two "
+                      "expressions differ, it is the answer, the values the explanation gives for "
+                      "every combination are right, and the rewrite the explanation gives has the "
+                      "same truth table as the first expression.",
 }
 
 

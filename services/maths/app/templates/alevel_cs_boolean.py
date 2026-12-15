@@ -529,7 +529,9 @@ def _check_rule(p, item):
 
 # ---- further forms on 1.4.3 (c) (lead 2026-12-15: toward 10 families), each its own family ----
 
-# rule-apply: the rule is named, and the student picks what it turns the expression into.
+# rule-apply: the rule is named, and the student picks what it turns the expression into. Every
+# option is written with the same letters, brackets and number of operations as the right one, so
+# no option stands out by its length or shape (lead, 2026-12-15).
 _APPLY_RULES = ("distribution", "association", "one of De Morgan's laws")
 
 
@@ -539,21 +541,23 @@ def _apply_parts(p):
     if p["rule"] == 0:
         before = f"{x} {op} ({y} {other} {z})"
         right = f"({x} {op} {y}) {other} ({x} {op} {z})"
-        candidates = [f"({x} {op} {y}) {other} {z}", f"({x} {other} {y}) {op} ({x} {other} {z})",
-                      f"({x} {op} {y}) {op} ({x} {op} {z})", f"({x} {other} {y}) {op} {z}",
-                      f"{x} {other} ({y} {op} {z})"]
+        candidates = [f"({x} {other} {y}) {op} ({x} {other} {z})",
+                      f"({x} {op} {y}) {op} ({x} {op} {z})",
+                      f"({x} {op} {y}) {other} ({y} {op} {z})",
+                      f"({x} {op} {y}) {other} ({x} {other} {z})",
+                      f"({y} {op} {x}) {other} ({y} {op} {z})"]
     elif p["rule"] == 1:
         before = f"({x} {op} {y}) {op} {z}"
         right = f"{x} {op} ({y} {op} {z})"
-        candidates = [f"{x} {other} ({y} {op} {z})", f"({x} {other} {y}) {op} {z}",
-                      f"{x} {op} ({y} {other} {z})", f"({x} {op} {y}) {other} {z}",
-                      f"{x} {other} ({y} {other} {z})"]
+        candidates = [f"{x} {other} ({y} {op} {z})", f"{x} {op} ({y} {other} {z})",
+                      f"{x} {other} ({y} {other} {z})", f"{y} {op} ({x} {other} {z})",
+                      f"{z} {other} ({x} {op} {y})"]
     else:
         before = f"¬({x} {op} {y}) {other} {z}"
         right = f"(¬{x} {other} ¬{y}) {other} {z}"
-        candidates = [f"(¬{x} {op} ¬{y}) {other} {z}", f"({x} {other} {y}) {other} {z}",
-                      f"(¬{x} {other} {y}) {other} {z}", f"({x} {other} ¬{y}) {other} {z}",
-                      f"(¬{x} {op} ¬{y}) {op} {z}"]
+        candidates = [f"(¬{x} {op} ¬{y}) {other} {z}", f"(¬{x} {other} ¬{y}) {op} {z}",
+                      f"(¬{x} {op} ¬{y}) {op} {z}", f"(¬{x} {other} ¬{z}) {other} {y}",
+                      f"(¬{y} {op} ¬{z}) {other} {x}"]
     wrong = _wrong_options(right, before, candidates, p["perm"] + p["op"])
     return _APPLY_RULES[p["rule"]], before, right, _place(right, wrong, p["pos"])
 
@@ -577,7 +581,9 @@ def _check_rule_apply(p, item):
     return _only_right_option(item, _column(m.group(1), "ABC"), "ABC")
 
 
-# rule-wrong-row: a student misapplies a rule; any row where the two differ shows it.
+# rule-wrong-row: a student misapplies a rule. One letter's value is given, chosen so that exactly
+# one combination of the other two letters shows the two expressions differ (lead, 2026-12-15:
+# exactly one right answer).
 _WRONG_RULES = ("distribution", "distribution", "one of De Morgan's laws",
                 "one of De Morgan's laws")
 
@@ -597,46 +603,70 @@ def _wrong_row_parts(p):
     }[p["rule"]]
 
 
-def _differing_rows(first: str, second: str) -> list[str]:
-    a, b = _column(first, "ABC"), _column(second, "ABC")
-    return [_bits(r) for r, u, v in zip(product((0, 1), repeat=3), a, b) if u != v]
+def _given(p) -> tuple[str, int, str, str]:
+    fixed = "ABC"[p["fixed"]]
+    first, second = (k for k in "ABC" if k != fixed)
+    return fixed, p["value"], first, second
 
 
-def _wrong_row_text(first, second, right, rule):
-    a, b = _column(first, "ABC"), _column(second, "ABC")
-    rows = [_bits(r) for r in product((0, 1), repeat=3)]
-    shown = "; ".join(f"{r}: {first} is {u} but {second} is {v}"
-                      for r, u, v in zip(rows, a, b) if u != v)
-    return (f"Writing A, B and C as three bits, the two differ for: {shown}. Any of these "
-            f"shows the rewrite is wrong. By {rule}, {first} is equivalent to {right}.")
+def _combinations(x, y, fixed, value, first, second):
+    """Each pair of bits for the two asked letters, with the two expressions' values."""
+    out = []
+    for bits in ("00", "01", "10", "11"):
+        row = {fixed: value, first: int(bits[0]), second: int(bits[1])}
+        values = {k: row[k] for k in "ABC"}
+        out.append((bits, _value(_tree(x), values), _value(_tree(y), values)))
+    return out
+
+
+def _one_combination(p) -> bool:
+    x, y, _ = _wrong_row_parts(p)
+    return sum(u != v for _, u, v in _combinations(x, y, *_given(p))) == 1
+
+
+def _wrong_row_text(x, y, right, rule, fixed, value, first, second):
+    combos = _combinations(x, y, fixed, value, first, second)
+    shown = "; ".join(f"{b} gives {u} and {v}" for b, u, v in combos)
+    [answer] = [b for b, u, v in combos if u != v]
+    return (f"With {fixed} = {value}, taking {first} then {second} as two bits, the two "
+            f"expressions give: {shown}. They differ only for {answer}. By {rule}, {x} is "
+            f"equivalent to {right}.")
 
 
 def _write_rule_wrong_row(p):
-    first, second, right = _wrong_row_parts(p)
+    x, y, right = _wrong_row_parts(p)
+    fixed, value, first, second = _given(p)
+    [answer] = [b for b, u, v in _combinations(x, y, fixed, value, first, second) if u != v]
     return {
-        "prompt": f"A student rewrites {first} as {second}. Give values of A, B and C for which "
-                  "the two give different results, as three bits in the order A, B, C (for "
-                  "example 010).",
-        "answer": {"accepted": _differing_rows(first, second)},
-        "hint": "Try the eight combinations of A, B and C one at a time, working out both "
-                "expressions, until they give different results.",
-        "explanation": _wrong_row_text(first, second, right, _WRONG_RULES[p["rule"]]),
+        "prompt": f"A student rewrites {x} as {y}. When {fixed} = {value}, what values of {first} "
+                  f"and {second} make the two give different results? Give {first} then "
+                  f"{second} as two bits (for example 01).",
+        "answer": {"accepted": [answer]},
+        "hint": f"Keep {fixed} = {value} and try the four pairs of values for {first} and "
+                f"{second}, working out both expressions each time.",
+        "explanation": _wrong_row_text(x, y, right, _WRONG_RULES[p["rule"]], fixed, value, first,
+                                       second),
     }
 
 
 def _check_rule_wrong_row(p, item):
-    m = _match(r"A student rewrites (.+) as (.+)\. Give values of A, B and C for which the two "
-               r"give different results, as three bits in the order A, B, C \(for example "
-               r"010\)\.", item["prompt"])
-    first, second = m.group(1), m.group(2)
-    differ = _differing_rows(first, second)
-    errors = [] if sorted(item["answer"]["accepted"]) == differ else [
-        f"accepted {item['answer']['accepted']}, the rows that differ are {differ}"]
-    right = re.search(r"is equivalent to (.+)\.$", item.get("explanation", ""))
-    if not right or _column(right.group(1), "ABC") != _column(first, "ABC"):
+    m = _match(r"A student rewrites (.+) as (.+)\. When ([ABC]) = ([01]), what values of ([ABC]) "
+               r"and ([ABC]) make the two give different results\? Give \5 then \6 as two bits "
+               r"\(for example 01\)\.", item["prompt"])
+    x, y, fixed, value, first, second = m.groups()
+    if sorted(fixed + first + second) != ["A", "B", "C"]:
+        return ["the question does not use each of A, B and C once"]
+    combos = _combinations(x, y, fixed, int(value), first, second)
+    differ = [b for b, u, v in combos if u != v]
+    if len(differ) != 1:
+        return [f"{len(differ)} combinations make the two differ, not exactly one"]
+    errors = [] if item["answer"]["accepted"] == differ else [
+        f"answer {item['answer']['accepted']}, recomputed {differ}"]
+    right = re.search(r"By (.+?), .+ is equivalent to (.+)\.$", item.get("explanation", ""))
+    if not right or _column(right.group(2), "ABC") != _column(x, "ABC"):
         return errors + ["the explanation's rewrite is not equivalent to the first expression"]
-    rule = re.search(r"By (.+?), ", item["explanation"]).group(1)
-    if item["explanation"] != _wrong_row_text(first, second, right.group(1), rule):
+    if item["explanation"] != _wrong_row_text(x, y, right.group(2), right.group(1), fixed,
+                                              int(value), first, second):
         errors.append("the explanation's values are wrong")
     return errors
 
@@ -1080,9 +1110,10 @@ ESTABLISHED = {
     "d-type-flip-flop": "the answer follows from simulating Q at each rising edge.",
     "rule-apply": "the marked option, and no other option, has the same truth table as the given "
                   "expression.",
-    "rule-wrong-row": "the accepted rows are exactly the rows on which the two expressions differ, "
-                      "the values the explanation gives on those rows are right, and the rewrite "
-                      "the explanation gives has the same truth table as the first expression.",
+    "rule-wrong-row": "exactly one combination of the other two letters makes the two "
+                      "expressions differ, it is the answer, the values the explanation gives for "
+                      "every combination are right, and the rewrite the explanation gives has the "
+                      "same truth table as the first expression.",
 }
 METHOD = {slug: _AST for slug in ESTABLISHED}
 # 3: exhaustive fewest-letters check (Karnaugh) and the De Morgan wording (lead, 2026-12-01)
@@ -1169,9 +1200,10 @@ TEMPLATES = [
        [IntParam("rule", 0, 2), _PERM, IntParam("op", 1, 2), _POS],
        [_options_exist(_apply_parts)], seconds=120, facts=(NOTATION, RULES, DE_MORGAN)),
     _t("rule-wrong-row", "c", _write_rule_wrong_row, _check_rule_wrong_row,
-       [IntParam("rule", 0, 3), _PERM, IntParam("op", 1, 2)],
-       [Rule("the two expressions differ on one to four rows",
-             lambda p: 1 <= len(_differing_rows(*_wrong_row_parts(p)[:2])) <= 4)],
+       [IntParam("rule", 0, 3), _PERM, IntParam("op", 1, 2), IntParam("fixed", 0, 2),
+        IntParam("value", 0, 1)],
+       [Rule("exactly one combination of the other two letters makes the two differ",
+             _one_combination)],
        seconds=120, kind="short_answer", facts=(NOTATION, RULES, DE_MORGAN)),
     _t("truth-table", "d", _write_truth_table, _check_truth_table,
        [IntParam("shape", 0, len(SHAPES) - 1), IntParam("nots", 0, 7)],

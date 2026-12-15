@@ -402,9 +402,9 @@ how many keys linear probing moves, and which key ends up in a given place, taki
 two families to six. All 28 list `facts` and need individual human approval.
 
 Boolean rules forms (lead 2026-12-15, toward 10 families on 1.4.3 (c)): 14 draft items, which
-option distribution, association or De Morgan's laws turns an expression into, and the values of
-A, B and C that show a student's misapplied rule is wrong, taking 1.4.3 (c) from two families to
-four. All 14 list `facts` and need individual human approval.
+option distribution, association or De Morgan's laws turns an expression into, and, with one
+letter given, the values of the other two that show a student's misapplied rule is wrong, taking
+1.4.3 (c) from two families to four. All 14 list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

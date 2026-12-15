@@ -22,9 +22,10 @@ FORMS = {"rule-apply": "cs-rule-apply", "rule-wrong-row": "cs-rule-wrong-row"}
 RECORDS = {
     "rule-apply": "the marked option, and no other option, has the same truth table as the given "
                   "expression.",
-    "rule-wrong-row": "the accepted rows are exactly the rows on which the two expressions differ, "
-                      "the values the explanation gives on those rows are right, and the rewrite "
-                      "the explanation gives has the same truth table as the first expression.",
+    "rule-wrong-row": "exactly one combination of the other two letters makes the two "
+                      "expressions differ, it is the answer, the values the explanation gives for "
+                      "every combination are right, and the rewrite the explanation gives has the "
+                      "same truth table as the first expression.",
 }
 ROWS = ["".join(map(str, r)) for r in product((0, 1), repeat=3)]
 _OPS = {ast.BitAnd: lambda a, b: a & b, ast.BitOr: lambda a, b: a | b}
@@ -123,6 +124,13 @@ def test_exactly_one_option_has_the_same_truth_table_and_it_is_marked():
     assert len(rules) >= 2, rules
 
 
+def test_no_option_stands_out_by_its_length():
+    # Lead 2026-12-15: the right option must not be findable by pattern, so every option of an
+    # item is written with the same letters, brackets and operations count.
+    for item in generate(_template("rule-apply"), 7, NOW):
+        assert len({len(o) for o in item["options"]}) == 1, item["options"]
+
+
 def test_the_right_option_is_not_always_in_the_same_place():
     places = {item["answer"]["option"] for item in generate(_template("rule-apply"), 7, NOW)}
     assert len(places) >= 3, places
@@ -146,48 +154,61 @@ def test_a_second_equivalent_option_is_caught(seed):
     assert _recheck(_template("rule-apply"), seed, copy_right)
 
 
-# ---- rule-wrong-row: a row that shows a student's rewrite is wrong ----
+# ---- rule-wrong-row: the values that show a student's rewrite is wrong ----
 
-WRONG = (r"A student rewrites (.+) as (.+)\. Give values of A, B and C for which the two give "
-         r"different results, as three bits in the order A, B, C \(for example 010\)\.")
+WRONG = (r"A student rewrites (.+) as (.+)\. When ([ABC]) = ([01]), what values of ([ABC]) and "
+         r"([ABC]) make the two give different results\? Give \5 then \6 as two bits \(for "
+         r"example 01\)\.")
 
 
-def test_the_accepted_rows_are_exactly_where_the_two_expressions_differ():
+def _full_row(fixed, value, first, second, bits):
+    row = {fixed: value, first: bits[0], second: bits[1]}
+    return "".join(row[k] for k in "ABC")
+
+
+def test_exactly_one_combination_shows_the_difference_and_it_is_the_answer():
+    asked = set()
     for item in generate(_template("rule-wrong-row"), 7, NOW):
-        first, second = re.fullmatch(WRONG, item["prompt"]).groups()
-        differ = [r for r in ROWS if _value(first, r) != _value(second, r)]
-        assert 1 <= len(differ) <= 4
-        assert sorted(item["answer"]["accepted"]) == differ, item["id"]
+        x, y, fixed, value, first, second = re.fullmatch(WRONG, item["prompt"]).groups()
+        assert sorted({fixed, first, second}) == ["A", "B", "C"] and first < second
+        asked.add(fixed)
+        differ = [b for b in ("00", "01", "10", "11")
+                  if _value(x, _full_row(fixed, value, first, second, b))
+                  != _value(y, _full_row(fixed, value, first, second, b))]
+        assert differ == item["answer"]["accepted"], item["id"]
+    assert len(asked) >= 2, asked
 
 
 def test_the_explanation_gives_a_rewrite_that_is_right():
     for item in generate(_template("rule-wrong-row"), 7, NOW):
-        first, _ = re.fullmatch(WRONG, item["prompt"]).groups()
+        first = re.fullmatch(WRONG, item["prompt"]).group(1)
         right = re.search(r"is equivalent to (.+)\.$", item["explanation"]).group(1)
         assert _table(right) == _table(first), item["id"]
 
 
 @pytest.mark.parametrize("seed", range(1, 6))
-def test_a_row_where_they_agree_is_caught(seed):
-    def add_agreeing(item):
-        first, second = re.fullmatch(WRONG, item["prompt"]).groups()
-        agree = next(r for r in ROWS if _value(first, r) == _value(second, r))
-        return {**item, "answer": {"accepted": item["answer"]["accepted"] + [agree]}}
-    assert _recheck(_template("rule-wrong-row"), seed, add_agreeing)
+def test_a_wrong_answer_is_caught(seed):
+    def other(item):
+        given = item["answer"]["accepted"][0]
+        return {**item, "answer": {"accepted": [next(b for b in ("00", "01", "10", "11")
+                                                     if b != given)]}}
+    assert _recheck(_template("rule-wrong-row"), seed, other)
 
 
 @pytest.mark.parametrize("seed", range(1, 6))
-def test_a_missing_row_is_caught(seed):
-    def drop(item):
-        return {**item, "answer": {"accepted": item["answer"]["accepted"][1:] or ["000"]}}
-    assert _recheck(_template("rule-wrong-row"), seed, drop)
+def test_a_question_with_more_than_one_answer_is_caught(seed):
+    # a rewrite that is wrong on every row: all four combinations would be right answers
+    def everywhere(item):
+        x, y = re.fullmatch(WRONG, item["prompt"]).groups()[:2]
+        return {**item, "prompt": item["prompt"].replace(f" as {y}.", f" as ¬({x}).")}
+    assert _recheck(_template("rule-wrong-row"), seed, everywhere)
 
 
 @pytest.mark.parametrize("seed", range(1, 6))
 def test_a_wrong_value_or_rewrite_in_the_explanation_is_caught(seed):
     def flip_value(item):
-        text = re.sub(r" is ([01])", lambda m: f" is {1 - int(m.group(1))}", item["explanation"],
-                      count=1)
+        text = re.sub(r" gives ([01])", lambda m: f" gives {1 - int(m.group(1))}",
+                      item["explanation"], count=1)
         return {**item, "explanation": text}
 
     def wrong_rewrite(item):

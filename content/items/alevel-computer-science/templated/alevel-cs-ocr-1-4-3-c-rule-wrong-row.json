@@ -6,12 +6,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
     "expected_seconds": 120,
-    "prompt": "A student rewrites ¬(A ∨ C) ∨ B as (¬A ∨ ¬C) ∨ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).",
+    "prompt": "A student rewrites ¬(A ∨ C) ∨ B as (¬A ∨ ¬C) ∨ B. When A = 0, what values of B and C make the two give different results? Give B then C as two bits (for example 01).",
     "look_alike": "cs-rule-wrong-row",
-    "answer": { "accepted": ["001", "100"] },
+    "answer": { "accepted": ["01"] },
     "marks": 1,
-    "hint": "Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.",
-    "explanation": "Writing A, B and C as three bits, the two differ for: 001: ¬(A ∨ C) ∨ B is 0 but (¬A ∨ ¬C) ∨ B is 1; 100: ¬(A ∨ C) ∨ B is 0 but (¬A ∨ ¬C) ∨ B is 1. Any of these shows the rewrite is wrong. By one of De Morgan's laws, ¬(A ∨ C) ∨ B is equivalent to (¬A ∧ ¬C) ∨ B.",
+    "hint": "Keep A = 0 and try the four pairs of values for B and C, working out both expressions each time.",
+    "explanation": "With A = 0, taking B then C as two bits, the two expressions give: 00 gives 1 and 1; 01 gives 0 and 1; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By one of De Morgan's laws, ¬(A ∨ C) ∨ B is equivalent to (¬A ∧ ¬C) ∨ B.",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -55,14 +55,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
-          "at": "2026-12-15T15:22:55Z",
+          "at": "2026-12-15T15:28:35Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -70,8 +70,8 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:22:55Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the accepted rows are exactly the rows on which the two expressions differ, the values the explanation gives on those rows are right, and the rewrite the explanation gives has the same truth table as the first expression."
+          "at": "2026-12-15T15:28:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
         }
       ]
     }
@@ -83,12 +83,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
     "expected_seconds": 120,
-    "prompt": "A student rewrites ¬(C ∨ A) ∨ B as (¬C ∧ A) ∨ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).",
+    "prompt": "A student rewrites ¬(B ∧ A) ∧ C as (¬B ∧ ¬A) ∧ C. When A = 0, what values of B and C make the two give different results? Give B then C as two bits (for example 01).",
     "look_alike": "cs-rule-wrong-row",
-    "answer": { "accepted": ["000", "100"] },
+    "answer": { "accepted": ["11"] },
     "marks": 1,
-    "hint": "Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.",
-    "explanation": "Writing A, B and C as three bits, the two differ for: 000: ¬(C ∨ A) ∨ B is 1 but (¬C ∧ A) ∨ B is 0; 100: ¬(C ∨ A) ∨ B is 0 but (¬C ∧ A) ∨ B is 1. Any of these shows the rewrite is wrong. By one of De Morgan's laws, ¬(C ∨ A) ∨ B is equivalent to (¬C ∧ ¬A) ∨ B.",
+    "hint": "Keep A = 0 and try the four pairs of values for B and C, working out both expressions each time.",
+    "explanation": "With A = 0, taking B then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 1; 10 gives 0 and 0; 11 gives 1 and 0. They differ only for 11. By one of De Morgan's laws, ¬(B ∧ A) ∧ C is equivalent to (¬B ∨ ¬A) ∧ C.",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -132,14 +132,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
-          "at": "2026-12-15T15:22:55Z",
+          "at": "2026-12-15T15:28:35Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -147,8 +147,8 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:22:55Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the accepted rows are exactly the rows on which the two expressions differ, the values the explanation gives on those rows are right, and the rewrite the explanation gives has the same truth table as the first expression."
+          "at": "2026-12-15T15:28:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
         }
       ]
     }
@@ -160,12 +160,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
     "expected_seconds": 120,
-    "prompt": "A student rewrites C ∧ (A ∨ B) as (C ∧ A) ∨ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).",
+    "prompt": "A student rewrites C ∧ (B ∨ A) as (C ∧ B) ∨ A. When B = 1, what values of A and C make the two give different results? Give A then C as two bits (for example 01).",
     "look_alike": "cs-rule-wrong-row",
-    "answer": { "accepted": ["010", "110"] },
+    "answer": { "accepted": ["10"] },
     "marks": 1,
-    "hint": "Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.",
-    "explanation": "Writing A, B and C as three bits, the two differ for: 010: C ∧ (A ∨ B) is 0 but (C ∧ A) ∨ B is 1; 110: C ∧ (A ∨ B) is 0 but (C ∧ A) ∨ B is 1. Any of these shows the rewrite is wrong. By distribution, C ∧ (A ∨ B) is equivalent to (C ∧ A) ∨ (C ∧ B).",
+    "hint": "Keep B = 1 and try the four pairs of values for A and C, working out both expressions each time.",
+    "explanation": "With B = 1, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 1; 10 gives 0 and 1; 11 gives 1 and 1. They differ only for 10. By distribution, C ∧ (B ∨ A) is equivalent to (C ∧ B) ∨ (C ∧ A).",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -209,14 +209,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
-          "at": "2026-12-15T15:22:55Z",
+          "at": "2026-12-15T15:28:35Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -224,8 +224,8 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:22:55Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the accepted rows are exactly the rows on which the two expressions differ, the values the explanation gives on those rows are right, and the rewrite the explanation gives has the same truth table as the first expression."
+          "at": "2026-12-15T15:28:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
         }
       ]
     }
@@ -237,12 +237,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
     "expected_seconds": 120,
-    "prompt": "A student rewrites A ∧ (C ∨ B) as (A ∧ C) ∨ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).",
+    "prompt": "A student rewrites ¬(C ∧ A) ∧ B as (¬C ∧ ¬A) ∧ B. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).",
     "look_alike": "cs-rule-wrong-row",
-    "answer": { "accepted": ["010", "011"] },
+    "answer": { "accepted": ["11"] },
     "marks": 1,
-    "hint": "Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.",
-    "explanation": "Writing A, B and C as three bits, the two differ for: 010: A ∧ (C ∨ B) is 0 but (A ∧ C) ∨ B is 1; 011: A ∧ (C ∨ B) is 0 but (A ∧ C) ∨ B is 1. Any of these shows the rewrite is wrong. By distribution, A ∧ (C ∨ B) is equivalent to (A ∧ C) ∨ (A ∧ B).",
+    "hint": "Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.",
+    "explanation": "With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 1; 10 gives 0 and 0; 11 gives 1 and 0. They differ only for 11. By one of De Morgan's laws, ¬(C ∧ A) ∧ B is equivalent to (¬C ∨ ¬A) ∧ B.",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -286,14 +286,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
-          "at": "2026-12-15T15:22:55Z",
+          "at": "2026-12-15T15:28:35Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -301,8 +301,8 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:22:55Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the accepted rows are exactly the rows on which the two expressions differ, the values the explanation gives on those rows are right, and the rewrite the explanation gives has the same truth table as the first expression."
+          "at": "2026-12-15T15:28:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
         }
       ]
     }
@@ -314,12 +314,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
     "expected_seconds": 120,
-    "prompt": "A student rewrites C ∧ (B ∨ A) as (C ∧ B) ∨ A. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).",
+    "prompt": "A student rewrites A ∧ (B ∨ C) as (A ∧ B) ∨ C. When B = 1, what values of A and C make the two give different results? Give A then C as two bits (for example 01).",
     "look_alike": "cs-rule-wrong-row",
-    "answer": { "accepted": ["100", "110"] },
+    "answer": { "accepted": ["01"] },
     "marks": 1,
-    "hint": "Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.",
-    "explanation": "Writing A, B and C as three bits, the two differ for: 100: C ∧ (B ∨ A) is 0 but (C ∧ B) ∨ A is 1; 110: C ∧ (B ∨ A) is 0 but (C ∧ B) ∨ A is 1. Any of these shows the rewrite is wrong. By distribution, C ∧ (B ∨ A) is equivalent to (C ∧ B) ∨ (C ∧ A).",
+    "hint": "Keep B = 1 and try the four pairs of values for A and C, working out both expressions each time.",
+    "explanation": "With B = 1, taking A then C as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 1; 10 gives 1 and 1; 11 gives 1 and 1. They differ only for 01. By distribution, A ∧ (B ∨ C) is equivalent to (A ∧ B) ∨ (A ∧ C).",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -363,14 +363,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
-          "at": "2026-12-15T15:22:55Z",
+          "at": "2026-12-15T15:28:35Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -378,8 +378,8 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:22:55Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the accepted rows are exactly the rows on which the two expressions differ, the values the explanation gives on those rows are right, and the rewrite the explanation gives has the same truth table as the first expression."
+          "at": "2026-12-15T15:28:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
         }
       ]
     }
@@ -391,12 +391,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
     "expected_seconds": 120,
-    "prompt": "A student rewrites C ∨ (B ∧ A) as (C ∨ B) ∧ A. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).",
+    "prompt": "A student rewrites ¬(C ∧ A) ∧ B as (¬C ∧ ¬A) ∧ B. When C = 1, what values of A and B make the two give different results? Give A then B as two bits (for example 01).",
     "look_alike": "cs-rule-wrong-row",
-    "answer": { "accepted": ["001", "011"] },
+    "answer": { "accepted": ["01"] },
     "marks": 1,
-    "hint": "Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.",
-    "explanation": "Writing A, B and C as three bits, the two differ for: 001: C ∨ (B ∧ A) is 1 but (C ∨ B) ∧ A is 0; 011: C ∨ (B ∧ A) is 1 but (C ∨ B) ∧ A is 0. Any of these shows the rewrite is wrong. By distribution, C ∨ (B ∧ A) is equivalent to (C ∨ B) ∧ (C ∨ A).",
+    "hint": "Keep C = 1 and try the four pairs of values for A and B, working out both expressions each time.",
+    "explanation": "With C = 1, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 1 and 0; 10 gives 0 and 0; 11 gives 0 and 0. They differ only for 01. By one of De Morgan's laws, ¬(C ∧ A) ∧ B is equivalent to (¬C ∨ ¬A) ∧ B.",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -440,14 +440,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
-          "at": "2026-12-15T15:22:55Z",
+          "at": "2026-12-15T15:28:35Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -455,8 +455,8 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:22:55Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the accepted rows are exactly the rows on which the two expressions differ, the values the explanation gives on those rows are right, and the rewrite the explanation gives has the same truth table as the first expression."
+          "at": "2026-12-15T15:28:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
         }
       ]
     }
@@ -468,12 +468,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-4-3-c-lp-rule-wrong-row",
     "expected_seconds": 120,
-    "prompt": "A student rewrites A ∨ (C ∧ B) as (A ∨ C) ∧ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).",
+    "prompt": "A student rewrites A ∨ (C ∧ B) as (A ∨ C) ∧ B. When C = 0, what values of A and B make the two give different results? Give A then B as two bits (for example 01).",
     "look_alike": "cs-rule-wrong-row",
-    "answer": { "accepted": ["100", "101"] },
+    "answer": { "accepted": ["10"] },
     "marks": 1,
-    "hint": "Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.",
-    "explanation": "Writing A, B and C as three bits, the two differ for: 100: A ∨ (C ∧ B) is 1 but (A ∨ C) ∧ B is 0; 101: A ∨ (C ∧ B) is 1 but (A ∨ C) ∧ B is 0. Any of these shows the rewrite is wrong. By distribution, A ∨ (C ∧ B) is equivalent to (A ∨ C) ∧ (A ∨ B).",
+    "hint": "Keep C = 0 and try the four pairs of values for A and B, working out both expressions each time.",
+    "explanation": "With C = 0, taking A then B as two bits, the two expressions give: 00 gives 0 and 0; 01 gives 0 and 0; 10 gives 1 and 0; 11 gives 1 and 1. They differ only for 10. By distribution, A ∨ (C ∧ B) is equivalent to (A ∨ C) ∧ (A ∨ B).",
     "facts": [
       {
         "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
@@ -517,14 +517,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-3-c-rule-wrong-row", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-c-rule-wrong-row v2",
-          "at": "2026-12-15T15:22:55Z",
+          "at": "2026-12-15T15:28:35Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-c-rule-wrong-row (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -532,8 +532,8 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T15:22:55Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the accepted rows are exactly the rows on which the two expressions differ, the values the explanation gives on those rows are right, and the rewrite the explanation gives has the same truth table as the first expression."
+          "at": "2026-12-15T15:28:35Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that exactly one combination of the other two letters makes the two expressions differ, it is the answer, the values the explanation gives for every combination are right, and the rewrite the explanation gives has the same truth table as the first expression."
         }
       ]
     }
