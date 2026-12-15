@@ -1072,6 +1072,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   wait for one blind run each, which needs a recorded owner approval. Adversarial
   review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
   a roots-mode answer with the maths engine and fails closed if it cannot be read.
+- A-Level Further Maths items, further calculus (S7, 2026-12-11): 52 draft items for E1 to E6 in
+  `content/items/alevel-further-maths/further-calculus/`, 13 learning points, each item with a
+  hint and an explanation. For all 52 the maths engine differentiates or integrates the function
+  in the question itself (improper integrals, volumes of revolution, mean values, partial
+  fractions with a quadratic factor, inverse trigonometric derivatives, trigonometric
+  substitution). The 8 improper integrals moved to the engine's own integral on 2026-12-15, once
+  it could take an infinite limit or a limit where the function has no value; before that it
+  only evaluated a limiting value written for it. Every key was also checked numerically
+  by a second method. No blind answer, adversarial review or fact check was run (no model-paid
+  run without a recorded owner approval). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, further vectors (S7, 2026-12-11): 71 draft items for F1 to F5 in
   `content/items/alevel-further-maths/vectors/`, 16 learning points, each item with a hint and an
   explanation. All 71 are worked out by the maths engine: 23 numbers in matrix mode (a vector is
