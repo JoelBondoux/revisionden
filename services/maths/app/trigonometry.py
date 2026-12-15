@@ -41,7 +41,7 @@ from sympy import (
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import (
-    SCAN, CompletenessNotProved, defined_wherever, highest_power, letter, number_as_written,
+    SCAN, CompletenessNotProved, as_written, defined_wherever, highest_power, letter, number_as_written,
     parts_domain, read, roots_in, scanned_roots, worked_out, written_domain,
 )
 from app.equivalence import restricted_parts, same_value
@@ -349,7 +349,12 @@ def _worked_in_radians(tree: Expr, unit: str) -> Expr:
     parts = [_worked_in_radians(part, unit) for part in tree.args]
     if isinstance(tree, TRIG) and unit == "degrees":
         parts = [parts[0] * pi / 180]
-    return tree.func(*parts).replace(cot, lambda angle: cos(angle) / sin(angle))
+    worked = tree.func(*parts)
+    # Not a number anywhere: asked of every part once its angles are converted, since a part
+    # that is infinite can vanish from the whole (1/tan(90) in degrees works out to 0).
+    if worked.has(zoo, nan, oo, -oo):
+        raise ValueError("the equation is not a number everywhere: it divides by zero")
+    return worked.replace(cot, lambda angle: cos(angle) / sin(angle))
 
 
 def trig_solutions(check: dict) -> list[Expr]:
@@ -367,12 +372,14 @@ def _solutions(check: dict):
     if not isinstance(text, str) or text.count("=") != 1:
         raise ValueError("equation must have exactly one = sign")
     left, _, right = text.partition("=")
-    read(left), read(right)                      # the reader's own refusals, in its own words
     # The equation in radians, from what is written: angles are converted before anything is
-    # worked out, so no radian identity is used on an angle given in degrees.
-    in_radians = (_worked_in_radians(read(left, evaluate=False), unit)
-                  - _worked_in_radians(read(right, evaluate=False), unit))
-    if not in_radians.free_symbols <= {x} or not in_radians.has(*TRIG):
+    # worked out, so no radian identity is used on an angle given in degrees, and no constant is
+    # called zero because it would be zero in radians (sin(pi) in degrees is not). The refusal
+    # of what is not a number is made there too, on every part after the conversion.
+    written = as_written(left), as_written(right)
+    in_radians = _worked_in_radians(written[0], unit) - _worked_in_radians(written[1], unit)
+    if not in_radians.free_symbols <= {x} or not any(
+            x in wave.free_symbols for wave in in_radians.atoms(*TRIG)):
         raise ValueError(f"equation must be a trigonometric equation in {x} only")
     stand_ins = {wave: Symbol(f"w{n}_") for n, wave in enumerate(in_radians.atoms(*TRIG))}
     if unit == "degrees" and x in in_radians.subs(stand_ins).free_symbols:
@@ -393,6 +400,8 @@ def _solutions(check: dict):
     # plus a constant; the interval holds only so many turns of any wave (each turn is a few
     # solutions, and the scan must be fine enough to see them all); and powers stay small.
     for wave in in_radians.atoms(*TRIG):
+        if not wave.free_symbols:
+            continue                            # sin(1) is a number, not a wave
         try:
             inside = Poly(wave.args[0], x)
         except BasePolynomialError as err:
@@ -416,8 +425,8 @@ def _solutions(check: dict):
         raise ValueError("the engine could not solve this equation completely on the "
                          f"interval: {err}") from err
     # A solution must satisfy the equation as written: every part real and finite there.
-    parts = [_worked_in_radians(piece, unit) for side in (left, right)
-             for piece in _restricted_as_written(read(side, evaluate=False))]
+    parts = [_worked_in_radians(piece, unit) for side in written
+             for piece in _restricted_as_written(side)]
     kept, ruled_out = [], []
     for solution in found:
         values = [part.subs(x, solution) for part in parts]
@@ -543,6 +552,10 @@ def small_angle_approximation(check: dict) -> Expr:
     """The expression with sin kx and tan kx replaced by kx, and cos kx by 1 - (kx)^2/2."""
     x = _letter(check)
     expression = read(check["expression"])
+    # The expression as written is real somewhere among small angles: asked here, so that the
+    # exact answer and the rounded one (which never reaches ``small_angle``) are held to it alike.
+    if written_domain(check["expression"], x, SMALL) is S.EmptySet:
+        raise ValueError(f"{check['expression']} is not defined for any small angle")
     waves = expression.atoms(*TRIG)
     if not expression.free_symbols <= {x} or not waves:
         raise ValueError(f"expression must contain sin, cos or tan of a multiple of {x}")

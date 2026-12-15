@@ -563,3 +563,48 @@ def test_a_shifted_angle_is_not_a_multiple_of_the_letter_as_written(expression, 
     """Found in review: sin(x + pi) is worked out to -sin(x), whose angle is a multiple of x. As
     written the angle is x + pi, and only multiples of the letter are approximated."""
     assert "as written" in error("small_angle", expression=expression, answer=answer)
+
+
+# --- degrees: nothing is worked out in radians first, not even to refuse it ------------------------
+
+def test_a_constant_that_is_zero_only_in_radians_does_not_refuse_an_equation_in_degrees():
+    # sin(pi) is the sine of 3.14 degrees here, not zero: the equation is sin(x) = 0.
+    assert ok("trig_solve", equation="sin(x)/sin(pi) = 0", **DEG, solutions=["0", "180", "360"])
+    assert not ok("trig_solve", equation="sin(x)/sin(pi) = 0", **DEG, solutions=["0", "180"])
+    assert ok("trig_solve", equation="sin(x) = 0*cos(pi/2)/cos(pi/2)", **DEG,
+              solutions=["0", "180", "360"])
+
+
+@pytest.mark.parametrize("equation", ["sin(x)/sin(180) = 0", "sin(x) = 1/cos(90)", "sin(x)/tan(90) = 0"])
+def test_a_constant_that_is_not_a_number_in_degrees_is_refused(equation):
+    assert "not a number" in error("trig_solve", equation=equation, **DEG, solutions=["0"])
+
+
+def test_in_radians_the_same_constants_are_judged_in_radians():
+    assert "not a number" in error("trig_solve", equation="sin(x)/sin(pi) = 0", **RAD, solutions=["0"])
+    assert ok("trig_solve", equation="sin(x)/sin(180) = 0", **RAD, solutions=["0", "pi", "2pi"])
+
+
+# --- small angles: rounding does not skip what the expression says as written ---------------------
+
+@pytest.mark.parametrize("expression", [
+    "sin(x)/x + sqrt(-1) - sqrt(-1)",       # parts that are not real, cancelling
+    "sin(x)/x + ln(-2) - ln(-2)",
+    "sin(x)/x + 0*sqrt(-1 - x^2)",          # defined for no small angle at all
+])
+@pytest.mark.parametrize("rounding", [{"decimal_places": 0}, {"significant_figures": 2}, {"tolerance": "0.01"}, {}])
+def test_an_expression_not_real_as_written_is_refused_with_or_without_rounding(expression, rounding):
+    error("small_angle", expression=expression, answer="1", **rounding)
+
+
+def test_a_rounded_small_angle_value_is_still_checked():
+    assert ok("small_angle", expression="sin(3x)/x", answer="3", decimal_places=0)
+    assert not ok("small_angle", expression="sin(3x)/x", answer="2", decimal_places=0)
+
+
+def test_a_constant_wave_is_a_number_but_the_equation_still_needs_a_wave_of_the_unknown():
+    assert ok("trig_solve", equation="sin(x)*cos(60) = 1/4", **DEG, solutions=["30", "150"])
+    assert ok("trig_solve", equation="sin(x) = sin(30)", **DEG, solutions=["30", "150"])
+    assert not ok("trig_solve", equation="sin(x) = sin(30)", **DEG, solutions=["30"])
+    for equation in ("sin(1) = cos(1)", "x = sin(1)", "x*sin(1) = 1"):
+        assert "trigonometric equation" in error("trig_solve", equation=equation, **RAD, solutions=[])

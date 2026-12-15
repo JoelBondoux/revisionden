@@ -107,6 +107,15 @@ def read(text: str, evaluate: bool = True) -> Expr:
 _READ = reader(euler=True, real=True)
 
 
+def as_written(text: str) -> Expr:
+    """The tree as written and nothing else: no refusal that comes from working the text out.
+
+    For a caller that must change what is written before anything is worked out (an angle in
+    degrees is converted first: sin(pi) is not zero there) and then makes the not-a-number
+    refusal itself, on what it converted. Everyone else uses ``read``."""
+    return _READ(text, False)
+
+
 def piece_domain(piece: Expr, x: Symbol, within=S.Reals):
     """Where one evaluated piece is defined: the only place SymPy is asked for a domain.
 
