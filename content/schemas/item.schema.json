@@ -240,6 +240,8 @@
                   "trig_solve",
                   "harmonic_form",
                   "small_angle",
+                  "trapezium",
+                  "newton_raphson",
                   "matrix_value",
                   "matrix_choice",
                   "line_equation",
@@ -1292,6 +1294,116 @@
               },
               "additionalProperties": false,
               "description": "The engine replaces sin kx and tan kx by kx and cos kx by 1 - (kx)^2/2; answer.value is the number that results."
+            },
+            {
+              "type": "object",
+              "required": ["method"],
+              "properties": {
+                "method": {
+                  "const": "trapezium"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths",
+                  "description": "The function being integrated, in the variable (default x)."
+                },
+                "lower": {
+                  "$ref": "#/$defs/maths"
+                },
+                "upper": {
+                  "$ref": "#/$defs/maths"
+                },
+                "strips": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100,
+                  "description": "The number of equal strips."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "ordinates": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 101,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "The y values in order, when the question gives a table instead of a function."
+                },
+                "width": {
+                  "$ref": "#/$defs/maths",
+                  "description": "The width of each strip, with ordinates."
+                }
+              },
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "required": ["function", "lower", "upper", "strips"],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["ordinates"]
+                      },
+                      {
+                        "required": ["width"]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "required": ["ordinates", "width"],
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": ["function"]
+                      },
+                      {
+                        "required": ["lower"]
+                      },
+                      {
+                        "required": ["upper"]
+                      },
+                      {
+                        "required": ["strips"]
+                      },
+                      {
+                        "required": ["variable"]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "description": "The trapezium rule estimate from equal strips: a function with its limits and the number of strips, or the ordinates with the strip width. answer.value is the estimate."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "start"],
+              "properties": {
+                "method": {
+                  "const": "newton_raphson"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths",
+                  "description": "f(x): the method solves f(x) = 0."
+                },
+                "start": {
+                  "$ref": "#/$defs/maths",
+                  "description": "The first approximation."
+                },
+                "steps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10,
+                  "description": "How many times the formula is applied (default 1)."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The Newton-Raphson method: answer.value is the approximation after the given number of steps from the start. Followed in exact fractions only: a step that meets a value that is not a fraction (cos 1, e^0.5, a surd) is an error."
             }
           ]
         },

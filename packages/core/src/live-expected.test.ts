@@ -98,6 +98,11 @@ describe('what live marking sends the maths engine (F47)', () => {
     expect(ENGINE_COMPUTED_METHODS).toContain('line_equation');
     expect(ENGINE_COMPUTED_METHODS).toContain('plane_equation');
   });
+
+  it('lists the numerical methods as computed by the engine', () => {
+    expect(ENGINE_COMPUTED_METHODS).toContain('trapezium');
+    expect(ENGINE_COMPUTED_METHODS).toContain('newton_raphson');
+  });
 });
 
 describe('partial fractions and equation answers live (F48, Codex on #639)', () => {
