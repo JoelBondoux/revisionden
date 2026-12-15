@@ -1372,9 +1372,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   point, height and gradient must be a fraction, and then each step is exact. A step that meets
   anything else (cos 1, e^0.5, a surd) is an error, whatever rounding is asked; a numerical path is
   a later change, so Newton-Raphson items with e^x or cos x wait for it. A zero gradient, a step
-  outside the domain (the last one included), a fraction of more than 2,000 digits, a rounding too
-  close to call (an exact value that is off a boundary by less than the 50 figures the shared
-  rounding reads) or a value too large for the rounding asked for is an error. Bounds: a function of
+  outside the domain (the last one included), or a fraction of more than 2,000 digits is an error. Both hand an
+  exact value to the one rounding rule, which is exact, so a value is rounded however large it is
+  and however close to a rounding boundary (since 2026-12-15; before the rounding was exact these
+  two cases were refused); an approximation is never rounded or compared. Bounds: a function of
   at most 200 operations and degree 50 as written, no point or value above 10^100. Iteration uses
   `sequence` (`first`, `next`) and a change of sign the fact kind `sign_change`.
   `docs/VERIFICATION.md`, "Numerical methods".
@@ -1882,6 +1883,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `cs-shift-before`), 14 draft items. The owner approved all 14 as worded on 2026-12-15
   (a `human-approval` check on each, recorded by the lead); they stay draft until the rest of the
   verification pipeline (quote, blind-answer, adversarial and fact checks) has run.
+- A-Level CS further shift and mask forms (S5, 2026-12-15): 1.4.1 (i) has six families, adding
+  `mask-design` (the AND, OR or XOR mask that clears, sets or flips named bits; `MASK_RULES`) and
+  `shift-which-way` (which way and how far a logical shift of 1 to 3 places moved a number;
+  `SHIFT_FILL`), each its own family (`cs-mask-design`, `cs-shift-which-way`); 14 draft items
+  needing individual approval. The 14 owner-approved 1.4.1 (i) items are unchanged.
 - A-Level CS floating point representation forms (S5, 2026-12-11): 1.4.1 (g) has five families,
   adding `fp-which-normalised` (multiple choice), `fp-largest-value` (formats of 5 to 8 mantissa
   bits and 3 to 5 exponent bits), `fp-compare` and `fp-precision-gap`, each its own family
