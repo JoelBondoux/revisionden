@@ -1870,7 +1870,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - A-Level CS further binary forms (S5, 2026-12-15): 1.4.1 (b) has seven families, adding
   `binary-count-ones` (how many 1s a number has in 8-bit binary) and `binary-next` (the 8-bit
   number straight after one ending in at least two 1s), each its own family (`cs-bin-count-ones`,
-  `cs-bin-next`), 14 draft items with no facts.
+  `cs-bin-next`), 14 draft items with no facts. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
   `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
   carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
