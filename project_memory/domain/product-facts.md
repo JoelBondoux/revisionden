@@ -1452,7 +1452,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s;
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
