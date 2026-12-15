@@ -545,6 +545,12 @@ with a check constraint). It appears in the family data download. Existing enrol
   as the percentage of equal value, `80%` or `80 %` for 0.8. The decimal point moves two places
   as typed (`80%` is 0.80), and the item's own rounding, significant figures or tolerance then
   apply. A plain `80` stays wrong, and so does a percentage for any other answer (`250%` for 2.5).
+- **Signed answers (braking; lead ruling 2026-12-15):** the question's wording carries the sign,
+  and marking is strict about it. A braking question asks for "the deceleration" and stores a
+  positive size (2 m/s²); a typed −2 for a deceleration is wrong. Where the direction is the point
+  (the acceleration of a braking car, the gradient of a velocity-time graph), the stored answer is
+  negative (−2 m/s²) and a typed 2 is wrong. There is no global "either sign" rule; a per-item
+  opt-in (`answer.sign: "either"`) would be built only if the lead later rules an item needs it.
 - **Answer form**: when the question asks for the answer in a form, the numeric item sets
   `answer.form` (`inForm` and `indexForm` in `packages/core/src/answer-format.ts`; the maths
   engine uses the same names for worked maths, T2), and the answer must be in that form as well
