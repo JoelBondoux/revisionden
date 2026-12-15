@@ -1,0 +1,485 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-mask-design-01",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-mask-design",
+    "expected_seconds": 120,
+    "prompt": "Write the 8-bit mask that, used with AND, clears the 4s bit of any 8-bit number and leaves the other bits unchanged.",
+    "look_alike": "cs-mask-design",
+    "answer": { "accepted": ["11111011", "1111 1011"] },
+    "marks": 1,
+    "hint": "Decide, for this operation, which mask bit leaves a bit alone and which acts on it.",
+    "explanation": "With AND, a 1 in the mask leaves a bit unchanged and a 0 clears it, so the mask has a 0 in the 4s place and 1s elsewhere: 11111011.",
+    "facts": [
+      {
+        "statement": "Combining bits with AND gives 1 only where both bits are 1, with OR gives 1 where either bit is 1, and with XOR gives 1 where the two bits are different.",
+        "ask": "For each pair of bits, what do AND, OR and XOR give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-mask-design", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-mask-design v1",
+          "at": "2026-12-15T11:09:10Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-mask-design (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T11:09:10Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-mask-design-02",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-mask-design",
+    "expected_seconds": 120,
+    "prompt": "Write the 8-bit mask that, used with XOR, flips the 16s bit of any 8-bit number and leaves the other bits unchanged.",
+    "look_alike": "cs-mask-design",
+    "answer": { "accepted": ["00010000", "0001 0000"] },
+    "marks": 1,
+    "hint": "Decide, for this operation, which mask bit leaves a bit alone and which acts on it.",
+    "explanation": "With XOR, a 0 in the mask leaves a bit unchanged and a 1 flips it, so the mask has a 1 in the 16s place and 0s elsewhere: 00010000.",
+    "facts": [
+      {
+        "statement": "Combining bits with AND gives 1 only where both bits are 1, with OR gives 1 where either bit is 1, and with XOR gives 1 where the two bits are different.",
+        "ask": "For each pair of bits, what do AND, OR and XOR give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-mask-design", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-mask-design v1",
+          "at": "2026-12-15T11:09:10Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-mask-design (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T11:09:10Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-mask-design-03",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-mask-design",
+    "expected_seconds": 120,
+    "prompt": "Write the 8-bit mask that, used with AND, clears the 1s and 2s bits of any 8-bit number and leaves the other bits unchanged.",
+    "look_alike": "cs-mask-design",
+    "answer": { "accepted": ["11111100", "1111 1100"] },
+    "marks": 1,
+    "hint": "Decide, for this operation, which mask bit leaves a bit alone and which acts on it.",
+    "explanation": "With AND, a 1 in the mask leaves a bit unchanged and a 0 clears it, so the mask has 0s in the 1s and 2s places and 1s elsewhere: 11111100.",
+    "facts": [
+      {
+        "statement": "Combining bits with AND gives 1 only where both bits are 1, with OR gives 1 where either bit is 1, and with XOR gives 1 where the two bits are different.",
+        "ask": "For each pair of bits, what do AND, OR and XOR give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-mask-design", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-mask-design v1",
+          "at": "2026-12-15T11:07:21Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-mask-design (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T11:07:21Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-mask-design-04",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-mask-design",
+    "expected_seconds": 120,
+    "prompt": "Write the 8-bit mask that, used with AND, clears the 64s bit of any 8-bit number and leaves the other bits unchanged.",
+    "look_alike": "cs-mask-design",
+    "answer": { "accepted": ["10111111", "1011 1111"] },
+    "marks": 1,
+    "hint": "Decide, for this operation, which mask bit leaves a bit alone and which acts on it.",
+    "explanation": "With AND, a 1 in the mask leaves a bit unchanged and a 0 clears it, so the mask has a 0 in the 64s place and 1s elsewhere: 10111111.",
+    "facts": [
+      {
+        "statement": "Combining bits with AND gives 1 only where both bits are 1, with OR gives 1 where either bit is 1, and with XOR gives 1 where the two bits are different.",
+        "ask": "For each pair of bits, what do AND, OR and XOR give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-mask-design", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-mask-design v1",
+          "at": "2026-12-15T11:09:10Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-mask-design (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T11:09:10Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-mask-design-05",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-mask-design",
+    "expected_seconds": 120,
+    "prompt": "Write the 8-bit mask that, used with XOR, flips the 16s and 32s bits of any 8-bit number and leaves the other bits unchanged.",
+    "look_alike": "cs-mask-design",
+    "answer": { "accepted": ["00110000", "0011 0000"] },
+    "marks": 1,
+    "hint": "Decide, for this operation, which mask bit leaves a bit alone and which acts on it.",
+    "explanation": "With XOR, a 0 in the mask leaves a bit unchanged and a 1 flips it, so the mask has 1s in the 16s and 32s places and 0s elsewhere: 00110000.",
+    "facts": [
+      {
+        "statement": "Combining bits with AND gives 1 only where both bits are 1, with OR gives 1 where either bit is 1, and with XOR gives 1 where the two bits are different.",
+        "ask": "For each pair of bits, what do AND, OR and XOR give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-mask-design", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-mask-design v1",
+          "at": "2026-12-15T11:04:53Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-mask-design (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T11:04:53Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-mask-design-06",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-mask-design",
+    "expected_seconds": 120,
+    "prompt": "Write the 8-bit mask that, used with XOR, flips the 32s bit of any 8-bit number and leaves the other bits unchanged.",
+    "look_alike": "cs-mask-design",
+    "answer": { "accepted": ["00100000", "0010 0000"] },
+    "marks": 1,
+    "hint": "Decide, for this operation, which mask bit leaves a bit alone and which acts on it.",
+    "explanation": "With XOR, a 0 in the mask leaves a bit unchanged and a 1 flips it, so the mask has a 1 in the 32s place and 0s elsewhere: 00100000.",
+    "facts": [
+      {
+        "statement": "Combining bits with AND gives 1 only where both bits are 1, with OR gives 1 where either bit is 1, and with XOR gives 1 where the two bits are different.",
+        "ask": "For each pair of bits, what do AND, OR and XOR give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-mask-design", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-mask-design v1",
+          "at": "2026-12-15T11:09:10Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-mask-design (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T11:09:10Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-1-i-t-mask-design-07",
+    "topic": "alevel-cs-ocr-1-4-1-i",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-1-i-lp-mask-design",
+    "expected_seconds": 120,
+    "prompt": "Write the 8-bit mask that, used with OR, sets the 2s, 4s and 8s bits of any 8-bit number and leaves the other bits unchanged.",
+    "look_alike": "cs-mask-design",
+    "answer": { "accepted": ["00001110", "0000 1110"] },
+    "marks": 1,
+    "hint": "Decide, for this operation, which mask bit leaves a bit alone and which acts on it.",
+    "explanation": "With OR, a 0 in the mask leaves a bit unchanged and a 1 sets it to 1, so the mask has 1s in the 2s, 4s and 8s places and 0s elsewhere: 00001110.",
+    "facts": [
+      {
+        "statement": "Combining bits with AND gives 1 only where both bits are 1, with OR gives 1 where either bit is 1, and with XOR gives 1 where the two bits are different.",
+        "ask": "For each pair of bits, what do AND, OR and XOR give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.1(i)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-1-i-mask-design", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-1-i-mask-design v1",
+          "at": "2026-12-15T11:07:21Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-i-mask-design (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T11:07:21Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+        }
+      ]
+    }
+  }
+]
