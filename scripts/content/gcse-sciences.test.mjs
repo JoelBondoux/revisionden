@@ -260,8 +260,8 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
 
 // Deceleration (S8, lead ruling 2026-12-15). The DfE document names decelerations but does not
 // define the term, so it is a definition for the owner's individual approval (decision 0008).
-// It stays draft, with no approval recorded, until the lead hears the owner's answer.
-test('the physics deceleration result is a draft definition resting on the DfE line that names it', () => {
+// The owner approved it as worded on 2026-12-15 and the lead recorded that approval.
+test('the physics deceleration result is an owner-approved definition resting on the DfE line that names it', () => {
   const file = content.standardResults.find((r) => r.data.subject === 'gcse-physics');
   const others = file.data.results.filter((r) => r.route !== 'quote');
   assert.deepEqual(
@@ -271,9 +271,10 @@ test('the physics deceleration result is a draft definition resting on the DfE l
   const [r] = others;
   assert.equal(r.route, 'definition');
   assert.equal(r.needs_human_approval, true);
-  assert.equal(r.verification.status, 'draft');
-  const names = r.verification.checks.map((c) => c.name);
-  assert.ok(!names.includes('human-approval'), "only the lead records the owner's approval");
+  assert.equal(r.verification.status, 'verified');
+  const approval = r.verification.checks.find((c) => c.name === 'human-approval');
+  assert.equal(approval?.result, 'pass');
+  assert.equal(approval?.tool, 'human:owner');
   const quoteCheck = r.verification.checks.find((c) => c.name === 'quote-check');
   assert.equal(quoteCheck?.result, 'pass');
   assert.equal(r.citations.length, 1);
