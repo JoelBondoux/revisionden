@@ -24,7 +24,8 @@ Each check has an ``id`` and a ``kind``:
   question; a number asked of one (``find``) takes rounding as ``value`` does.
 - A-Level sequences and series (``app/sequences.py``): ``binomial``, ``choose``, ``sequence``,
   ``series_sum``, ``arithmetic`` and ``geometric``.
-- A-Level trigonometry (``app/trigonometry.py``): ``triangle``, ``sector`` and ``trig_graph``.
+- A-Level trigonometry (``app/trigonometry.py``): ``triangle``, ``sector``, ``trig_graph``,
+  ``trig_solve``, ``harmonic_form`` and ``small_angle``.
 - ``equation``: ``expected`` and ``given``, each one equation; they must define the same
   relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
@@ -53,7 +54,7 @@ from sympy import N, Rational, sstr
 
 from app import (
     calculus, complex_numbers, coordinate, equation, facts, functions, matrices, matrix_choice,
-    partial_fractions, polynomial_roots, sequences, trigonometry,
+    partial_fractions, polynomial_roots, sequences, trigonometry, vectors,
 )
 from app.budget import Budget, OverBudget, budget_from_environment
 from app.cs import facts as cs_facts
@@ -308,6 +309,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **matrices.KINDS,
     **matrix_choice.KINDS,
     **polynomial_roots.KINDS,
+    **vectors.KINDS,
 }
 
 

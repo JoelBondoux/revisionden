@@ -104,6 +104,159 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
 - Seed 8, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
+## alevel-cs-ocr-1-4-1-b-binary-largest (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. Which of these 8-bit unsigned binary numbers has the largest value: 01000000, 00110010, 01000011 or 00010111?
+
+- **Answer:** 01000000 | 00110010 | **01000011** | 00010111
+- **Explanation:** In denary they are 64, 50, 67 and 23, so 01000011 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Which of these 8-bit unsigned binary numbers has the largest value: 10010110, 10011011, 00110110 or 01111010?
+
+- **Answer:** 10010110 | **10011011** | 00110110 | 01111010
+- **Explanation:** In denary they are 150, 155, 54 and 122, so 10011011 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Which of these 8-bit unsigned binary numbers has the largest value: 00100101, 10010010, 00100000 or 10011011?
+
+- **Answer:** 00100101 | 10010010 | 00100000 | **10011011**
+- **Explanation:** In denary they are 37, 146, 32 and 155, so 10011011 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Which of these 8-bit unsigned binary numbers has the largest value: 01001010, 01000011, 00000100 or 00000111?
+
+- **Answer:** **01001010** | 01000011 | 00000100 | 00000111
+- **Explanation:** In denary they are 74, 67, 4 and 7, so 01001010 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Which of these 8-bit unsigned binary numbers has the largest value: 01111011, 11110001, 10101000 or 11110101?
+
+- **Answer:** 01111011 | 11110001 | 10101000 | **11110101**
+- **Explanation:** In denary they are 123, 241, 168 and 245, so 11110101 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Which of these 8-bit unsigned binary numbers has the largest value: 10110010, 00011111, 01111111 or 10111111?
+
+- **Answer:** 10110010 | 00011111 | 01111111 | **10111111**
+- **Explanation:** In denary they are 178, 31, 127 and 191, so 10111111 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Which of these 8-bit unsigned binary numbers has the largest value: 01011101, 01000001, 00001111 or 01011001?
+
+- **Answer:** **01011101** | 01000001 | 00001111 | 01011001
+- **Explanation:** In denary they are 93, 65, 15 and 89, so 01011101 is the largest.
+- **Hint:** Compare the bits from the left: the first place where they differ decides.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-largest-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-b-binary-leftmost-one (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. In the 8-bit unsigned binary number 11001111, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 11001111 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. In the 8-bit unsigned binary number 11010011, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 11010011 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. In the 8-bit unsigned binary number 11110001, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 11110001 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. In the 8-bit unsigned binary number 01001101, what is the leftmost 1 worth in denary?
+
+- **Answer:** 64
+- **Explanation:** The leftmost 1 in 01001101 is in the 64s place, so it is worth 64.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. In the 8-bit unsigned binary number 10011101, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 10011101 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. In the 8-bit unsigned binary number 00110110, what is the leftmost 1 worth in denary?
+
+- **Answer:** 32
+- **Explanation:** The leftmost 1 in 00110110 is in the 32s place, so it is worth 32.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. In the 8-bit unsigned binary number 10011000, what is the leftmost 1 worth in denary?
+
+- **Answer:** 128
+- **Explanation:** The leftmost 1 in 10011000 is in the 128s place, so it is worth 128.
+- **Hint:** Each place is worth twice the place to its right, and the right-hand place is worth one.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-leftmost-one-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-1-b-bits-needed (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. How many bits are needed to write the denary number 27 in unsigned binary?
+
+- **Answer:** 5
+- **Explanation:** 4 bits reach only 1111, which is 15, so 27 needs 5 bits: 11011.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many bits are needed to write the denary number 13 in unsigned binary?
+
+- **Answer:** 4
+- **Explanation:** 3 bits reach only 111, which is 7, so 13 needs 4 bits: 1101.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many bits are needed to write the denary number 14 in unsigned binary?
+
+- **Answer:** 4
+- **Explanation:** 3 bits reach only 111, which is 7, so 14 needs 4 bits: 1110.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many bits are needed to write the denary number 15 in unsigned binary?
+
+- **Answer:** 4
+- **Explanation:** 3 bits reach only 111, which is 7, so 15 needs 4 bits: 1111.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many bits are needed to write the denary number 29 in unsigned binary?
+
+- **Answer:** 5
+- **Explanation:** 4 bits reach only 1111, which is 15, so 29 needs 5 bits: 11101.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many bits are needed to write the denary number 50 in unsigned binary?
+
+- **Answer:** 6
+- **Explanation:** 5 bits reach only 11111, which is 31, so 50 needs 6 bits: 110010.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many bits are needed to write the denary number 968 in unsigned binary?
+
+- **Answer:** 10
+- **Explanation:** 9 bits reach only 111111111, which is 511, so 968 needs 10 bits: 1111001000.
+- **Hint:** Each extra bit doubles the place value, so it roughly doubles how far the bits reach.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-b-t-bits-needed-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-1-c-denary-to-twos-complement (alevel-cs-ocr-1-4-1-c, 7 questions)
 
 ### 1. Write the denary number -10 as an 8-bit two's complement binary number.
@@ -3622,6 +3775,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** area(3, 2) returns 6 and area(4, 9) returns 36, so the program prints 42.
 - **Hint:** Work out each call of area separately, then add the two results.
 - Seed 7, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-d-byref-which-param (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. In this program one parameter of change is byRef and the other is byVal. The output is 14, then 16. Which parameter is byRef?
+
+- **Answer:** extra
+- **Explanation:** If amount were byRef, x would become 14 + 4 = 18 and y would stay 4; if extra were byRef, x would stay 14 and y would become 4 × 4 = 16. The output is 14, then 16, so extra is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. In this program one parameter of change is byRef and the other is byVal. The output is 14, then 4. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 10 + 4 = 14 and y would stay 4; if extra were byRef, x would stay 10 and y would become 4 × 3 = 12. The output is 14, then 4, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. In this program one parameter of change is byRef and the other is byVal. The output is 5, then 8. Which parameter is byRef?
+
+- **Answer:** extra
+- **Explanation:** If amount were byRef, x would become 5 + 4 = 9 and y would stay 4; if extra were byRef, x would stay 5 and y would become 4 × 2 = 8. The output is 5, then 8, so extra is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. In this program one parameter of change is byRef and the other is byVal. The output is 20, then 5. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 15 + 5 = 20 and y would stay 5; if extra were byRef, x would stay 15 and y would become 5 × 2 = 10. The output is 20, then 5, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. In this program one parameter of change is byRef and the other is byVal. The output is 23, then 8. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 15 + 8 = 23 and y would stay 8; if extra were byRef, x would stay 15 and y would become 8 × 2 = 16. The output is 23, then 8, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. In this program one parameter of change is byRef and the other is byVal. The output is 17, then 3. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 14 + 3 = 17 and y would stay 3; if extra were byRef, x would stay 14 and y would become 3 × 4 = 12. The output is 17, then 3, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. In this program one parameter of change is byRef and the other is byVal. The output is 11, then 4. Which parameter is byRef?
+
+- **Answer:** amount
+- **Explanation:** If amount were byRef, x would become 7 + 4 = 11 and y would stay 4; if extra were byRef, x would stay 7 and y would become 4 × 4 = 16. The output is 11, then 4, so amount is byRef.
+- **Hint:** A byRef parameter changes the caller's variable; a byVal parameter is only a copy.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-d-t-byref-which-param-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-d-function-missing-arg (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. This program prints 46. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 1
+- **Explanation:** area(6, k) returns 6 × k and area(8, 5) returns 40, so 6 × k = 46 - 40 = 6, and k = 6 ÷ 6 = 1.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program prints 154. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 17
+- **Explanation:** area(7, k) returns 7 × k and area(7, 5) returns 35, so 7 × k = 154 - 35 = 119, and k = 119 ÷ 7 = 17.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program prints 54. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 3
+- **Explanation:** area(4, k) returns 4 × k and area(6, 7) returns 42, so 4 × k = 54 - 42 = 12, and k = 12 ÷ 4 = 3.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program prints 44. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 18
+- **Explanation:** area(2, k) returns 2 × k and area(2, 4) returns 8, so 2 × k = 44 - 8 = 36, and k = 36 ÷ 2 = 18.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program prints 16. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 2
+- **Explanation:** area(4, k) returns 4 × k and area(2, 4) returns 8, so 4 × k = 16 - 8 = 8, and k = 8 ÷ 4 = 2.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program prints 64. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 10
+- **Explanation:** area(4, k) returns 4 × k and area(8, 3) returns 24, so 4 × k = 64 - 24 = 40, and k = 40 ÷ 4 = 10.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program prints 78. The variable k holds a whole number from 1 to 20. What is k?
+
+- **Answer:** 11
+- **Explanation:** area(6, k) returns 6 × k and area(4, 3) returns 12, so 6 × k = 78 - 12 = 66, and k = 66 ÷ 6 = 11.
+- **Hint:** Work out the call you can, then undo the other one.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-function-missing-arg-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-2-4-c-lmc-arithmetic (alevel-cs-ocr-1-2-4-c, 7 questions)
 

@@ -123,7 +123,8 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   `series_sum`, `arithmetic` and `geometric` take the expression, rule or terms from the question
   and the engine expands, steps through or adds up itself. Trigonometry: `triangle`, `sector` and
   `trig_graph` take the sides, angles, radius or function from the question, with the unit of
-  the angles stated. `solve` takes `real: true` (real roots only),
+  the angles stated. `trig_solve` takes the equation, the interval and the unit; `harmonic_form`
+  and `small_angle` take the expression. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -296,6 +297,11 @@ hexadecimal addend, which row makes Q 1, which input makes a circuit give 1, a g
 value). Each cites as its topic's other items do. All list
 `facts` and need individual human approval.
 
+Binary forms (lead 2026-12-15, toward 10 families on 1.4.1 (b)): 21 draft items, which of four
+8-bit numbers is largest (multiple choice), what the leftmost 1 is worth and how many bits a
+denary number needs, taking 1.4.1 (b) from two families to five. No facts (place values are on
+the course).
+
 Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
 four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
@@ -321,6 +327,10 @@ and need individual human approval.
 Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items, how many calls a
 two-branch recursion makes and the base value worked back from the output. All list `facts` and
 need individual human approval.
+
+Parameter and function forms (lead 2026-12-11, 2.2.1 (d) from 1 family to 3): 14 draft items,
+which parameter is byRef given the output and a missing argument worked back from the output.
+All list `facts` and need individual human approval.
 
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,

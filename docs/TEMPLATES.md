@@ -403,6 +403,25 @@ different form). Each is a new template with its own look-alike family and reche
   candidate (it must be unique) and the recheck works it out by subtracting the additions.
 - No reversed form for floating point subtraction (it does not reverse cleanly).
 
+More binary forms on 1.4.1 (b) (lead 2026-12-15: topics furthest below 10 families first). Each
+asks a different thing and has its own family; binary place values are course content, so they
+declare no facts:
+
+- `binary-largest` (`cs-bin-largest`, multiple choice): "Which of these 8-bit unsigned binary
+  numbers has the largest value: 01000000, 00110010, 01000011 or 00010111?" The top two share
+  their left-hand four bits, so the right-hand four decide. The recheck reads the numbers back,
+  checks they are the options, works out each value by place values and checks the marked option
+  and the denary values the explanation gives.
+- `binary-leftmost-one` (`cs-bin-leftmost-one`, numeric): "In the 8-bit unsigned binary number
+  11001111, what is the leftmost 1 worth in denary?" Another 1 always sits to its right. The
+  recheck works out the place as a power of two and checks the explanation's place value.
+- `bits-needed` (`cs-bits-needed`): "How many bits are needed to write the denary number 27 in
+  unsigned binary?" (4 to 10 bits). The recheck converts by repeated division and checks the
+  reach of one bit fewer (all 1s, summed as powers of two) and the binary form the explanation
+  gives.
+- Not built: the largest number k bits can hold (it reads like the two's complement "largest
+  value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
+
 More hexadecimal forms on 1.4.1 (e) (lead 2026-12-10: shorter lessons, every honest form built;
 ceiling 6). Each asks a different thing and has its own family:
 
@@ -493,6 +512,16 @@ More recursion forms on 2.2.1 (b) (lead 2026-12-11: topics furthest below 10 fam
 - `recursion-missing-base` (`cs-recursion-missing-base`): the program prints a stated number; what
   is the global `start` that f(1) returns (0 to 99)? The engine tries every candidate and needs
   exactly one; the recheck subtracts the sum f adds on its way down.
+
+More parameter and function forms on 2.2.1 (d) (lead 2026-12-11: topics furthest below 10
+families first), in `alevel_cs_programs.py`. Each has its own family:
+
+- `byref-which-param` (`cs-byref-which`): one parameter of `change(amount, extra)` is byRef and
+  the other byVal; given the output, which is byRef? The engine runs both headers and needs
+  exactly one to give the output; the recheck works out both cases itself. Parameter names are
+  words so a one-letter answer never shows up inside the hint.
+- `function-missing-arg` (`cs-function-missing-arg`): `print(area(a, k) + area(c, d))` prints a
+  stated number; what is k (1 to 20)? The engine tries every candidate and needs exactly one.
 
 More scope forms on 2.2.1 (c) (lead 2026-12-10: shorter lessons, every honest form built; ceiling
 6), in `alevel_cs_programs.py`. Each asks a different thing and has its own family; the answers
