@@ -19,7 +19,7 @@ BOOLEAN = [t for t in TEMPLATES if t.topic.startswith("alevel-cs-ocr-1-4-3-")]
 SLUGS = {
     "a": {"define-a-problem", "define-a-problem-count", "boolean-which-row"},
     "b": {"simplify-expression", "karnaugh-map-three-letters", "karnaugh-map-four-letters"},
-    "c": {"de-morgan", "name-the-rule"},
+    "c": {"de-morgan", "name-the-rule", "rule-apply", "rule-wrong-row"},
     "d": {"truth-table", "gate-circuit-output", "gate-find-input"},
     "e": {"full-adder", "d-type-flip-flop"},
 }
@@ -226,6 +226,11 @@ ESTABLISHED = {
     "boolean-which-row": "the marked row, and no other option, makes Q 1 by the sentence's rule.",
     "gate-find-input": "Q is 1 for the answer's value of C and 0 for the other, and each gate "
                        "output the explanation gives is right.",
+    "rule-apply": "the marked option, and no other option, has the same truth table as the given "
+                  "expression.",
+    "rule-wrong-row": "the accepted rows are exactly the rows on which the two expressions differ, "
+                      "the values the explanation gives on those rows are right, and the rewrite "
+                      "the explanation gives has the same truth table as the first expression.",
 }
 
 

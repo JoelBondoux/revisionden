@@ -527,6 +527,120 @@ def _check_rule(p, item):
     return [] if name == given else [f"answer {given!r}, recomputed {name!r}"]
 
 
+# ---- further forms on 1.4.3 (c) (lead 2026-12-15: toward 10 families), each its own family ----
+
+# rule-apply: the rule is named, and the student picks what it turns the expression into.
+_APPLY_RULES = ("distribution", "association", "one of De Morgan's laws")
+
+
+def _apply_parts(p):
+    x, y, z = list(permutations("ABC"))[p["perm"]]
+    op, other = ("∧", "∨") if p["op"] == 1 else ("∨", "∧")
+    if p["rule"] == 0:
+        before = f"{x} {op} ({y} {other} {z})"
+        right = f"({x} {op} {y}) {other} ({x} {op} {z})"
+        candidates = [f"({x} {op} {y}) {other} {z}", f"({x} {other} {y}) {op} ({x} {other} {z})",
+                      f"({x} {op} {y}) {op} ({x} {op} {z})", f"({x} {other} {y}) {op} {z}",
+                      f"{x} {other} ({y} {op} {z})"]
+    elif p["rule"] == 1:
+        before = f"({x} {op} {y}) {op} {z}"
+        right = f"{x} {op} ({y} {op} {z})"
+        candidates = [f"{x} {other} ({y} {op} {z})", f"({x} {other} {y}) {op} {z}",
+                      f"{x} {op} ({y} {other} {z})", f"({x} {op} {y}) {other} {z}",
+                      f"{x} {other} ({y} {other} {z})"]
+    else:
+        before = f"¬({x} {op} {y}) {other} {z}"
+        right = f"(¬{x} {other} ¬{y}) {other} {z}"
+        candidates = [f"(¬{x} {op} ¬{y}) {other} {z}", f"({x} {other} {y}) {other} {z}",
+                      f"(¬{x} {other} {y}) {other} {z}", f"({x} {other} ¬{y}) {other} {z}",
+                      f"(¬{x} {op} ¬{y}) {op} {z}"]
+    wrong = _wrong_options(right, before, candidates, p["perm"] + p["op"])
+    return _APPLY_RULES[p["rule"]], before, right, _place(right, wrong, p["pos"])
+
+
+def _write_rule_apply(p):
+    rule, before, right, (options, answer) = _apply_parts(p)
+    return {
+        "prompt": f"Applying {rule} to {before} gives which of these?",
+        "options": options,
+        "answer": {"option": answer},
+        "hint": "Write down what the rule says, then match each letter and operation of the "
+                "expression to it.",
+        "explanation": f"By {rule}, {before} becomes {right}. The two have the same truth table, "
+                       "and each other option differs from it on at least one row.",
+    }
+
+
+def _check_rule_apply(p, item):
+    m = _match(r"Applying (?:distribution|association|one of De Morgan's laws) to (.+) gives "
+               r"which of these\?", item["prompt"])
+    return _only_right_option(item, _column(m.group(1), "ABC"), "ABC")
+
+
+# rule-wrong-row: a student misapplies a rule; any row where the two differ shows it.
+_WRONG_RULES = ("distribution", "distribution", "one of De Morgan's laws",
+                "one of De Morgan's laws")
+
+
+def _wrong_row_parts(p):
+    x, y, z = list(permutations("ABC"))[p["perm"]]
+    op, other = ("∧", "∨") if p["op"] == 1 else ("∨", "∧")
+    return {
+        0: (f"{x} {op} ({y} {other} {z})", f"({x} {op} {y}) {other} {z}",
+            f"({x} {op} {y}) {other} ({x} {op} {z})"),
+        1: (f"({x} {op} {y}) {other} ({x} {op} {z})", f"{x} {other} ({y} {op} {z})",
+            f"{x} {op} ({y} {other} {z})"),
+        2: (f"¬({x} {op} {y}) {op} {z}", f"(¬{x} {op} ¬{y}) {op} {z}",
+            f"(¬{x} {other} ¬{y}) {op} {z}"),
+        3: (f"¬({x} {op} {y}) {op} {z}", f"(¬{x} {other} {y}) {op} {z}",
+            f"(¬{x} {other} ¬{y}) {op} {z}"),
+    }[p["rule"]]
+
+
+def _differing_rows(first: str, second: str) -> list[str]:
+    a, b = _column(first, "ABC"), _column(second, "ABC")
+    return [_bits(r) for r, u, v in zip(product((0, 1), repeat=3), a, b) if u != v]
+
+
+def _wrong_row_text(first, second, right, rule):
+    a, b = _column(first, "ABC"), _column(second, "ABC")
+    rows = [_bits(r) for r in product((0, 1), repeat=3)]
+    shown = "; ".join(f"{r}: {first} is {u} but {second} is {v}"
+                      for r, u, v in zip(rows, a, b) if u != v)
+    return (f"Writing A, B and C as three bits, the two differ for: {shown}. Any of these "
+            f"shows the rewrite is wrong. By {rule}, {first} is equivalent to {right}.")
+
+
+def _write_rule_wrong_row(p):
+    first, second, right = _wrong_row_parts(p)
+    return {
+        "prompt": f"A student rewrites {first} as {second}. Give values of A, B and C for which "
+                  "the two give different results, as three bits in the order A, B, C (for "
+                  "example 010).",
+        "answer": {"accepted": _differing_rows(first, second)},
+        "hint": "Try the eight combinations of A, B and C one at a time, working out both "
+                "expressions, until they give different results.",
+        "explanation": _wrong_row_text(first, second, right, _WRONG_RULES[p["rule"]]),
+    }
+
+
+def _check_rule_wrong_row(p, item):
+    m = _match(r"A student rewrites (.+) as (.+)\. Give values of A, B and C for which the two "
+               r"give different results, as three bits in the order A, B, C \(for example "
+               r"010\)\.", item["prompt"])
+    first, second = m.group(1), m.group(2)
+    differ = _differing_rows(first, second)
+    errors = [] if sorted(item["answer"]["accepted"]) == differ else [
+        f"accepted {item['answer']['accepted']}, the rows that differ are {differ}"]
+    right = re.search(r"is equivalent to (.+)\.$", item.get("explanation", ""))
+    if not right or _column(right.group(1), "ABC") != _column(first, "ABC"):
+        return errors + ["the explanation's rewrite is not equivalent to the first expression"]
+    rule = re.search(r"By (.+?), ", item["explanation"]).group(1)
+    if item["explanation"] != _wrong_row_text(first, second, right.group(1), rule):
+        errors.append("the explanation's values are wrong")
+    return errors
+
+
 # ---- 1.4.3 (a) defining a problem ----
 
 # Each problem is written twice: as an OCR expression and, independently, as a Python rule the
@@ -964,6 +1078,11 @@ ESTABLISHED = {
                        "output the explanation gives is right.",
     "full-adder": "the answer is that output of the three input bits, by binary arithmetic.",
     "d-type-flip-flop": "the answer follows from simulating Q at each rising edge.",
+    "rule-apply": "the marked option, and no other option, has the same truth table as the given "
+                  "expression.",
+    "rule-wrong-row": "the accepted rows are exactly the rows on which the two expressions differ, "
+                      "the values the explanation gives on those rows are right, and the rewrite "
+                      "the explanation gives has the same truth table as the first expression.",
 }
 METHOD = {slug: _AST for slug in ESTABLISHED}
 # 3: exhaustive fewest-letters check (Karnaugh) and the De Morgan wording (lead, 2026-12-01)
@@ -1046,6 +1165,14 @@ TEMPLATES = [
        [IntParam("rule", 0, 4), _PERM, IntParam("op", 1, 2), IntParam("drop", 0, 3),
         IntParam("turn", 0, 3)],
        facts=(NOTATION, RULES, DE_MORGAN, DOUBLE_NEGATION)),
+    _t("rule-apply", "c", _write_rule_apply, _check_rule_apply,
+       [IntParam("rule", 0, 2), _PERM, IntParam("op", 1, 2), _POS],
+       [_options_exist(_apply_parts)], seconds=120, facts=(NOTATION, RULES, DE_MORGAN)),
+    _t("rule-wrong-row", "c", _write_rule_wrong_row, _check_rule_wrong_row,
+       [IntParam("rule", 0, 3), _PERM, IntParam("op", 1, 2)],
+       [Rule("the two expressions differ on one to four rows",
+             lambda p: 1 <= len(_differing_rows(*_wrong_row_parts(p)[:2])) <= 4)],
+       seconds=120, kind="short_answer", facts=(NOTATION, RULES, DE_MORGAN)),
     _t("truth-table", "d", _write_truth_table, _check_truth_table,
        [IntParam("shape", 0, len(SHAPES) - 1), IntParam("nots", 0, 7)],
        [Rule("the column is not constant and not just one input", _interesting_column)],
@@ -1079,6 +1206,10 @@ LOOK_ALIKE = {
 
     # 1.4.3 (b)
     "cs-karnaugh": ("karnaugh-map-three-letters", "karnaugh-map-four-letters"),
+
+    # 1.4.3 (c)
+    "cs-rule-apply": ("rule-apply",),
+    "cs-rule-wrong-row": ("rule-wrong-row",),
 
     # 1.4.3 (d)
     "cs-gate-find-input": ("gate-find-input",),

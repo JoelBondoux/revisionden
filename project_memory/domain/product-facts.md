@@ -1074,6 +1074,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   a given place), each its own family (`cs-list-wrong-pointer`, `cs-list-new-start`,
   `cs-hash-displaced`, `cs-hash-key-in-place`), 28 draft items that list `facts` (one new: how
   inserting at the front changes the start pointer) and need individual human approval.
+- A-Level CS Boolean rules forms (S5, 2026-12-15): 1.4.3 (c) has four families, adding
+  `rule-apply` (which option distribution, association or De Morgan's laws turns an expression
+  into) and `rule-wrong-row` (values of A, B and C that show a misapplied rule is wrong; every
+  combination where the two differ is accepted), each its own family (`cs-rule-apply`,
+  `cs-rule-wrong-row`), 14 draft items that list `facts` (no new fact) and need individual human
+  approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the

@@ -2501,6 +2501,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-1-4-3-c-rule-apply (alevel-cs-ocr-1-4-3-c, 7 questions)
+
+### 1. Applying distribution to B ∧ (C ∨ A) gives which of these?
+
+- **Answer:** B ∨ (C ∧ A) | (B ∧ C) ∨ A | (B ∨ C) ∧ (B ∨ A) | **(B ∧ C) ∨ (B ∧ A)**
+- **Explanation:** By distribution, B ∧ (C ∨ A) becomes (B ∧ C) ∨ (B ∧ A). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Applying distribution to C ∧ (B ∨ A) gives which of these?
+
+- **Answer:** (C ∨ B) ∧ (C ∨ A) | **(C ∧ B) ∨ (C ∧ A)** | (C ∧ B) ∧ (C ∧ A) | (C ∨ B) ∧ A
+- **Explanation:** By distribution, C ∧ (B ∨ A) becomes (C ∧ B) ∨ (C ∧ A). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Applying distribution to A ∨ (B ∧ C) gives which of these?
+
+- **Answer:** (A ∨ B) ∨ (A ∨ C) | **(A ∨ B) ∧ (A ∨ C)** | (A ∧ B) ∨ C | A ∧ (B ∨ C)
+- **Explanation:** By distribution, A ∨ (B ∧ C) becomes (A ∨ B) ∧ (A ∨ C). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Applying one of De Morgan's laws to ¬(A ∧ C) ∨ B gives which of these?
+
+- **Answer:** **(¬A ∨ ¬C) ∨ B** | (¬A ∨ C) ∨ B | (A ∨ ¬C) ∨ B | (¬A ∧ ¬C) ∧ B
+- **Explanation:** By one of De Morgan's laws, ¬(A ∧ C) ∨ B becomes (¬A ∨ ¬C) ∨ B. The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Applying distribution to A ∨ (C ∧ B) gives which of these?
+
+- **Answer:** **(A ∨ C) ∧ (A ∨ B)** | (A ∧ C) ∨ B | A ∧ (C ∨ B) | (A ∨ C) ∧ B
+- **Explanation:** By distribution, A ∨ (C ∧ B) becomes (A ∨ C) ∧ (A ∨ B). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Applying association to (A ∧ B) ∧ C gives which of these?
+
+- **Answer:** (A ∨ B) ∧ C | A ∧ (B ∨ C) | **A ∧ (B ∧ C)** | (A ∧ B) ∨ C
+- **Explanation:** By association, (A ∧ B) ∧ C becomes A ∧ (B ∧ C). The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Applying one of De Morgan's laws to ¬(C ∨ A) ∧ B gives which of these?
+
+- **Answer:** (C ∧ A) ∧ B | (¬C ∧ A) ∧ B | **(¬C ∧ ¬A) ∧ B** | (C ∧ ¬A) ∧ B
+- **Explanation:** By one of De Morgan's laws, ¬(C ∨ A) ∧ B becomes (¬C ∧ ¬A) ∧ B. The two have the same truth table, and each other option differs from it on at least one row.
+- **Hint:** Write down what the rule says, then match each letter and operation of the expression to it.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-apply-08`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-4-3-c-rule-wrong-row (alevel-cs-ocr-1-4-3-c, 7 questions)
+
+### 1. A student rewrites ¬(A ∨ C) ∨ B as (¬A ∨ ¬C) ∨ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).
+
+- **Answer:** 001
+- **Explanation:** Writing A, B and C as three bits, the two differ for: 001: ¬(A ∨ C) ∨ B is 0 but (¬A ∨ ¬C) ∨ B is 1; 100: ¬(A ∨ C) ∨ B is 0 but (¬A ∨ ¬C) ∨ B is 1. Any of these shows the rewrite is wrong. By one of De Morgan's laws, ¬(A ∨ C) ∨ B is equivalent to (¬A ∧ ¬C) ∨ B.
+- **Hint:** Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A student rewrites ¬(C ∨ A) ∨ B as (¬C ∧ A) ∨ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).
+
+- **Answer:** 000
+- **Explanation:** Writing A, B and C as three bits, the two differ for: 000: ¬(C ∨ A) ∨ B is 1 but (¬C ∧ A) ∨ B is 0; 100: ¬(C ∨ A) ∨ B is 0 but (¬C ∧ A) ∨ B is 1. Any of these shows the rewrite is wrong. By one of De Morgan's laws, ¬(C ∨ A) ∨ B is equivalent to (¬C ∧ ¬A) ∨ B.
+- **Hint:** Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A student rewrites C ∧ (A ∨ B) as (C ∧ A) ∨ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).
+
+- **Answer:** 010
+- **Explanation:** Writing A, B and C as three bits, the two differ for: 010: C ∧ (A ∨ B) is 0 but (C ∧ A) ∨ B is 1; 110: C ∧ (A ∨ B) is 0 but (C ∧ A) ∨ B is 1. Any of these shows the rewrite is wrong. By distribution, C ∧ (A ∨ B) is equivalent to (C ∧ A) ∨ (C ∧ B).
+- **Hint:** Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A student rewrites A ∧ (C ∨ B) as (A ∧ C) ∨ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).
+
+- **Answer:** 010
+- **Explanation:** Writing A, B and C as three bits, the two differ for: 010: A ∧ (C ∨ B) is 0 but (A ∧ C) ∨ B is 1; 011: A ∧ (C ∨ B) is 0 but (A ∧ C) ∨ B is 1. Any of these shows the rewrite is wrong. By distribution, A ∧ (C ∨ B) is equivalent to (A ∧ C) ∨ (A ∧ B).
+- **Hint:** Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A student rewrites C ∧ (B ∨ A) as (C ∧ B) ∨ A. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).
+
+- **Answer:** 100
+- **Explanation:** Writing A, B and C as three bits, the two differ for: 100: C ∧ (B ∨ A) is 0 but (C ∧ B) ∨ A is 1; 110: C ∧ (B ∨ A) is 0 but (C ∧ B) ∨ A is 1. Any of these shows the rewrite is wrong. By distribution, C ∧ (B ∨ A) is equivalent to (C ∧ B) ∨ (C ∧ A).
+- **Hint:** Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. A student rewrites C ∨ (B ∧ A) as (C ∨ B) ∧ A. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).
+
+- **Answer:** 001
+- **Explanation:** Writing A, B and C as three bits, the two differ for: 001: C ∨ (B ∧ A) is 1 but (C ∨ B) ∧ A is 0; 011: C ∨ (B ∧ A) is 1 but (C ∨ B) ∧ A is 0. Any of these shows the rewrite is wrong. By distribution, C ∨ (B ∧ A) is equivalent to (C ∨ B) ∧ (C ∨ A).
+- **Hint:** Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. A student rewrites A ∨ (C ∧ B) as (A ∨ C) ∧ B. Give values of A, B and C for which the two give different results, as three bits in the order A, B, C (for example 010).
+
+- **Answer:** 100
+- **Explanation:** Writing A, B and C as three bits, the two differ for: 100: A ∨ (C ∧ B) is 1 but (A ∨ C) ∧ B is 0; 101: A ∨ (C ∧ B) is 1 but (A ∨ C) ∧ B is 0. Any of these shows the rewrite is wrong. By distribution, A ∨ (C ∧ B) is equivalent to (A ∨ C) ∧ (A ∨ B).
+- **Hint:** Try the eight combinations of A, B and C one at a time, working out both expressions, until they give different results.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-rule-wrong-row-07`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-1-4-3-d-truth-table (alevel-cs-ocr-1-4-3-d, 7 questions)
 
 ### 1. Complete the truth table for Q = ¬(¬A ⊕ B) ∧ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.

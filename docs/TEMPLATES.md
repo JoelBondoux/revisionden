@@ -214,6 +214,23 @@ preview make it. 9 templates, 7 items each, for 1.4.3 (a) to (e).
 | `alevel-cs-ocr-1-4-3-e-full-adder`                 | 1-4-3-e | `short_answer`    | yes          |
 | `alevel-cs-ocr-1-4-3-e-d-type-flip-flop`           | 1-4-3-e | `short_answer`    | yes          |
 
+More Boolean rules forms on 1.4.3 (c) (lead 2026-12-15: topics furthest below 10 families
+first). Each asks a different thing, has its own family and opens differently from `de-morgan`
+and `name-the-rule`; each lists OCR's notation, the named rules and De Morgan's laws in `facts`,
+so it needs individual approval:
+
+- `rule-apply` (`cs-rule-apply`, `multiple_choice`): "Applying distribution to B ∧ (C ∨ A) gives
+  which of these?" The rule is distribution (expanding a bracket), association, or one of De
+  Morgan's laws on a bracket inside a larger expression. The wrong options are the usual slips (the wrong operation, a letter not repeated,
+  a NOT left out). The recheck reads every option with its own evaluator and checks exactly one
+  has the expression's truth table.
+- `rule-wrong-row` (`cs-rule-wrong-row`, `short_answer`): "A student rewrites ¬(A ∨ C) ∨ B as
+  (¬A ∨ ¬C) ∨ B. Give values of A, B and C for which the two give different results, as three
+  bits in the order A, B, C (for example 010)." The rewrite misapplies distribution or De Morgan's
+  laws and differs on one to four of the eight combinations; every one of them is accepted. The
+  recheck finds the combinations itself, checks each value the explanation gives and that the
+  explanation's correct rewrite has the first expression's truth table.
+
 ## A-Level Computer Science, strand 3: algorithm tracing (S5, 2026-12-01)
 
 `app/templates/alevel_cs_tracing.py`, joined to `alevel_cs.TEMPLATES`. 9 templates, 7 items each,
