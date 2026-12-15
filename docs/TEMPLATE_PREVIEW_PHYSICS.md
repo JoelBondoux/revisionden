@@ -2522,6 +2522,132 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Marks (2):** M1 for 420 ÷ 20; A1 for 21
 - Seed 5, difficulty 2, `gcse-physics-2-1-2-t-weight-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
+## gcse-physics-1-2-4-efficiency-find-output-energy-transfer (gcse-physics-1-2-4, 5 questions)
+
+### 1. A machine has an efficiency of 0.5. Its input energy transfer is 370 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 185 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.5 × 370 = 185 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.5 × 370; A1 for 185
+- Seed 1, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A machine has an efficiency of 0.8. Its input energy transfer is 410 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 328 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.8 × 410 = 328 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.8 × 410; A1 for 328
+- Seed 2, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A machine has an efficiency of 0.3. Its input energy transfer is 70 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 21 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.3 × 70 = 21 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.3 × 70; A1 for 21
+- Seed 3, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A machine has an efficiency of 0.3. Its input energy transfer is 340 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 102 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.3 × 340 = 102 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.3 × 340; A1 for 102
+- Seed 4, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A machine has an efficiency of 0.6. Its input energy transfer is 200 J. Calculate the output energy transfer. Give your answer in joules (J).
+
+- **Answer:** 120 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so output energy transfer = efficiency × input energy transfer = 0.6 × 200 = 120 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make output energy transfer the subject.
+- **Marks (2):** M1 for 0.6 × 200; A1 for 120
+- Seed 5, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-output-energy-transfer-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-2-4-efficiency-find-efficiency (gcse-physics-1-2-4, 5 questions)
+
+### 1. A machine has an input energy transfer of 160 J and an output energy transfer of 128 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.8
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 128 ÷ 160 = 0.8.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 128 ÷ 160; A1 for 0.8
+- Seed 1, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 2. A machine has an input energy transfer of 240 J and an output energy transfer of 96 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.4
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 96 ÷ 240 = 0.4.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 96 ÷ 240; A1 for 0.4
+- Seed 2, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. A machine has an input energy transfer of 110 J and an output energy transfer of 66 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.6
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 66 ÷ 110 = 0.6.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 66 ÷ 110; A1 for 0.6
+- Seed 3, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. A machine has an input energy transfer of 120 J and an output energy transfer of 48 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.4
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 48 ÷ 120 = 0.4.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 48 ÷ 120; A1 for 0.4
+- Seed 4, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. A machine has an input energy transfer of 240 J and an output energy transfer of 72 J. Calculate the efficiency of the machine. Give your answer as a decimal.
+
+- **Answer:** 0.3
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer = 72 ÷ 240 = 0.3.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer.
+- **Marks (2):** M1 for 72 ÷ 240; A1 for 0.3
+- Seed 5, difficulty 2, `gcse-physics-1-2-4-t-efficiency-find-efficiency-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## gcse-physics-1-2-4-efficiency-find-input-energy-transfer (gcse-physics-1-2-4, 5 questions)
+
+### 1. A machine has an efficiency of 0.8. Its output energy transfer is 328 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 410 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 328 ÷ 0.8 = 410 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 328 ÷ 0.8; A1 for 410
+- Seed 1, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A machine has an efficiency of 0.1. Its output energy transfer is 22 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 220 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 22 ÷ 0.1 = 220 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 22 ÷ 0.1; A1 for 220
+- Seed 2, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A machine has an efficiency of 0.8. Its output energy transfer is 64 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 80 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 64 ÷ 0.8 = 80 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 64 ÷ 0.8; A1 for 80
+- Seed 3, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A machine has an efficiency of 0.7. Its output energy transfer is 63 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 90 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 63 ÷ 0.7 = 90 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 63 ÷ 0.7; A1 for 90
+- Seed 4, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A machine has an efficiency of 0.1. Its output energy transfer is 50 J. Calculate the input energy transfer. Give your answer in joules (J).
+
+- **Answer:** 500 J
+- **Explanation:** Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 50 ÷ 0.1 = 500 J.
+- **Hint:** Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.
+- **Marks (2):** M1 for 50 ÷ 0.1; A1 for 500
+- Seed 5, difficulty 3, `gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
 ## gcse-physics-1-1-1-gpe-find-gravitational-potential-energy (gcse-physics-1-1-1, 5 questions)
 
 ### 1. On a planet, an object of mass 2 kg is raised through a height of 10 m. The gravitational field strength is 12 N/kg. Calculate the gravitational potential energy gained by the object. Give your answer in joules (J).
@@ -3193,3 +3319,129 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation pressure = height × density × gravitational field strength, then rearrange it to make gravitational field strength the subject.
 - **Marks (2):** M1 for 26400 ÷ (2 × 1100); A1 for 12
 - Seed 5, difficulty 2, `gcse-physics-2-5-3-t-liquid-pressure-find-gravitational-field-strength-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-kinetic-energy-find-kinetic-energy (gcse-physics-1-1-1, 5 questions)
+
+### 1. A trolley of mass 12 kg moves at a speed of 12 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 864 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 12 × 12² = 864 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 12 × 12²; A1 for 864
+- Seed 1, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A trolley of mass 13 kg moves at a speed of 3 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 58.5 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 13 × 3² = 58.5 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 13 × 3²; A1 for 58.5
+- Seed 2, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A trolley of mass 9 kg moves at a speed of 5 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 112.5 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 9 × 5² = 112.5 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 9 × 5²; A1 for 112.5
+- Seed 3, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A trolley of mass 9 kg moves at a speed of 12 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 648 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 9 × 12² = 648 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 9 × 12²; A1 for 648
+- Seed 4, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A trolley of mass 15 kg moves at a speed of 5 m/s. Calculate the kinetic energy of the trolley. Give your answer in joules (J).
+
+- **Answer:** 187.5 J
+- **Explanation:** Kinetic energy = 0.5 × mass × speed² = 0.5 × 15 × 5² = 187.5 J.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed².
+- **Marks (2):** M1 for 0.5 × 15 × 5²; A1 for 187.5
+- Seed 5, difficulty 2, `gcse-physics-1-1-1-t-kinetic-energy-find-kinetic-energy-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-kinetic-energy-find-mass (gcse-physics-1-1-1, 5 questions)
+
+### 1. A trolley moving at a speed of 9 m/s has a kinetic energy of 688.5 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 17 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 688.5 ÷ (0.5 × 9²) = 17 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 688.5 ÷ (0.5 × 9²); A1 for 17
+- Seed 1, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A trolley moving at a speed of 9 m/s has a kinetic energy of 567 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 14 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 567 ÷ (0.5 × 9²) = 14 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 567 ÷ (0.5 × 9²); A1 for 14
+- Seed 2, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A trolley moving at a speed of 2 m/s has a kinetic energy of 28 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 14 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 28 ÷ (0.5 × 2²) = 14 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 28 ÷ (0.5 × 2²); A1 for 14
+- Seed 3, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A trolley moving at a speed of 9 m/s has a kinetic energy of 729 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 18 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 729 ÷ (0.5 × 9²) = 18 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 729 ÷ (0.5 × 9²); A1 for 18
+- Seed 4, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A trolley moving at a speed of 7 m/s has a kinetic energy of 49 J. Calculate the mass of the trolley. Give your answer in kilograms (kg).
+
+- **Answer:** 2 kg
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so mass = kinetic energy ÷ (0.5 × speed²) = 49 ÷ (0.5 × 7²) = 2 kg.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 49 ÷ (0.5 × 7²); A1 for 2
+- Seed 5, difficulty 3, `gcse-physics-1-1-1-t-kinetic-energy-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-1-1-1-kinetic-energy-find-speed (gcse-physics-1-1-1, 5 questions)
+
+### 1. A trolley of mass 8 kg has a kinetic energy of 576 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 12 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 576 ÷ (0.5 × 8) = 144, so speed = √144 = 12 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 576 ÷ (0.5 × 8); M1 for √144; A1 for 12
+- Seed 1, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A trolley of mass 18 kg has a kinetic energy of 729 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 9 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 729 ÷ (0.5 × 18) = 81, so speed = √81 = 9 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 729 ÷ (0.5 × 18); M1 for √81; A1 for 9
+- Seed 2, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A trolley of mass 19 kg has a kinetic energy of 237.5 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 5 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 237.5 ÷ (0.5 × 19) = 25, so speed = √25 = 5 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 237.5 ÷ (0.5 × 19); M1 for √25; A1 for 5
+- Seed 3, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A trolley of mass 18 kg has a kinetic energy of 81 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 3 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 81 ÷ (0.5 × 18) = 9, so speed = √9 = 3 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 81 ÷ (0.5 × 18); M1 for √9; A1 for 3
+- Seed 5, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A trolley of mass 2 kg has a kinetic energy of 100 J. Calculate the speed of the trolley. Give your answer in metres per second (m/s).
+
+- **Answer:** 10 m/s
+- **Explanation:** Kinetic energy = 0.5 × mass × speed², so speed² = kinetic energy ÷ (0.5 × mass) = 100 ÷ (0.5 × 2) = 100, so speed = √100 = 10 m/s.
+- **Hint:** Use the equation kinetic energy = 0.5 × mass × speed², rearrange it to find speed², then take the square root.
+- **Marks (3):** M1 for 100 ÷ (0.5 × 2); M1 for √100; A1 for 10
+- Seed 6, difficulty 4, `gcse-physics-1-1-1-t-kinetic-energy-find-speed-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

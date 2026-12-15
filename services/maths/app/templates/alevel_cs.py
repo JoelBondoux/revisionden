@@ -416,6 +416,80 @@ def _check_carries(p, item):
     return errors
 
 
+# ---- further forms on 1.4.1 (d) (lead 2026-12-15, second set): new families only ----
+
+def _missing_sub_text(x: str, r: str, a: int, res: int, y: str) -> str:
+    return (f"{x} is {a} and {r} is {res} in denary; {a} - {_signed(res)} = {a - res}, which is "
+            f"{y} in 8-bit two's complement.")
+
+
+def _write_missing_subtrahend(p):
+    a, b = p["a"], p["b"]
+    x, y = bases.to_twos_complement(a, 8), bases.to_twos_complement(b, 8)
+    r = bases.subtract_twos_complement(x, y).result
+    return _short(
+        f"{x} minus which 8-bit two's complement number gives {r}? Give the answer as 8 bits.",
+        [y, _nibbles(y)],
+        "Change both numbers to denary, take the result away from the first number, then write "
+        "the answer in two's complement.",
+        _missing_sub_text(x, r, a, a - b, y))
+
+
+def _check_missing_subtrahend(p, item):
+    x, r = _match(r"([01]{8}) minus which 8-bit two's complement number gives ([01]{8})\? Give "
+                  r"the answer as 8 bits\.", item["prompt"]).groups()
+    vx, vr = _signed_place_value(x), _signed_place_value(r)
+    value = vx - vr
+    if not -128 <= value <= 127:
+        return [f"{value} does not fit in 8 bits"]
+    expected = format(value % 256, "08b")
+    errors = _answer_errors(item, expected)
+    if item.get("explanation") != _missing_sub_text(x, r, vx, vr, expected):
+        errors.append("the explanation's denary values, subtraction or bits are wrong")
+    return errors
+
+
+_COLUMNS = ("1s", "2s", "4s", "8s", "16s", "32s", "64s", "128s")
+
+
+def _borrows_text(result: str, borrows: str) -> str:
+    names = [_COLUMNS[i] for i, bit in enumerate(reversed(borrows)) if bit == "1"]
+    joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    return (f"The difference is {result}. Working from the right, the {joined} "
+            f"{'column borrows' if len(names) == 1 else 'columns borrow'} from the column to "
+            f"the left, so {_plural(len(names), 'column')} "
+            f"{'borrows' if len(names) == 1 else 'borrow'}.")
+
+
+def _write_borrows(p):
+    x, y = bases.to_binary(p["a"], 8), bases.to_binary(p["b"], 8)
+    diff = bases.subtract_unsigned(x, y)
+    return _short(
+        f"When the 8-bit unsigned binary number {y} is taken from {x}, how many columns have to "
+        "borrow from the column to their left?",
+        [str(diff.borrows.count("1"))],
+        "Subtract column by column from the right, and note each column whose top bit is too "
+        "small.",
+        _borrows_text(diff.result, diff.borrows))
+
+
+def _check_borrows(p, item):
+    y, x = _match(r"When the 8-bit unsigned binary number ([01]{8}) is taken from ([01]{8}), how "
+                  r"many columns have to borrow from the column to their left\?",
+                  item["prompt"]).groups()
+    borrow, digits, marks = 0, "", ""
+    for a, b in zip(reversed(x), reversed(y)):
+        column = int(a) - int(b) - borrow
+        borrow = 1 if column < 0 else 0
+        digits, marks = str(column % 2) + digits, str(borrow) + marks
+    if borrow:
+        return ["the second number is larger, so the difference is negative"]
+    errors = _answer_errors(item, str(marks.count("1")))
+    if item.get("explanation") != _borrows_text(digits, marks):
+        errors.append("the explanation's difference or borrowing columns are wrong")
+    return errors
+
+
 def _write_sub(p):
     a, b = p["a"], p["b"]
     x, y = bases.to_twos_complement(a, 8), bases.to_twos_complement(b, 8)
@@ -1705,6 +1779,17 @@ TEMPLATES = [
              lambda p: bases.add_unsigned(bases.to_binary(p["a"], 8),
                                           bases.to_binary(p["b"], 8)).carries.count("1") >= 2)],
        difficulty=2, seconds=90),
+    _t("twos-missing-subtrahend", "d", _write_missing_subtrahend, _check_missing_subtrahend,
+       [IntParam("a", -60, 60, exclude=(0,)), IntParam("b", -60, 60, exclude=(0,))],
+       [Rule("the numbers are different", lambda p: p["a"] != p["b"])],
+       difficulty=3, seconds=180, facts=(TWOS_NEGATE,)),
+    _t("binary-borrows", "d", _write_borrows, _check_borrows,
+       [IntParam("a", 17, 255), IntParam("b", 5, 200)],
+       [Rule("the first number is larger", lambda p: p["a"] > p["b"]),
+        Rule("at least two columns borrow",
+             lambda p: bases.subtract_unsigned(bases.to_binary(p["a"], 8),
+                                               bases.to_binary(p["b"], 8)).borrows.count("1") >= 2)],
+       difficulty=2, seconds=120),
     _t("twos-complement-subtraction", "d", _write_sub, _check_sub,
        [IntParam("a", -60, 60, exclude=(0,)), IntParam("b", -60, 60, exclude=(0,))],
        [Rule("the numbers are different", lambda p: p["a"] != p["b"])],
@@ -1891,6 +1976,8 @@ OWN_LOOK_ALIKE = {
     # 1.4.1 (d)
     "cs-bin-missing-addend": ("binary-missing-addend",),
     "cs-bin-carries": ("binary-carries",),
+    "cs-twos-missing-subtrahend": ("twos-missing-subtrahend",),
+    "cs-bin-borrows": ("binary-borrows",),
 
     # 1.4.1 (e)
     "cs-hex-missing-addend": ("hexadecimal-missing-addend",),

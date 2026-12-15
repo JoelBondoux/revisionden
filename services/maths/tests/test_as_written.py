@@ -40,6 +40,9 @@ NUMERIC = [
     ("harmonic_form", {"expression": "2.14*cos(x) + 1.605*sin(x)", "target": "cos_minus",
                        "unit": "radians", "find": "R"}),
     ("small_angle", {"expression": "2.675*tan(x)/sin(x)"}),
+    # Numerical methods.
+    ("trapezium", {"ordinates": ["2.675", "2.675"], "width": "1"}),
+    ("newton_raphson", {"function": "x - 2.675", "start": "1"}),
 ]
 # A method whose answer is always a whole number, so it cannot share the 2.675 above.
 WHOLE = [("choose", {"n": 7, "r": 3}, "35")]

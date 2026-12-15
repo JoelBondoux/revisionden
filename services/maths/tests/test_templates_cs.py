@@ -190,7 +190,8 @@ def test_committed_cs_items_match_a_fresh_generation():
 # it in `facts`, and the item waits for individual human approval until the fact-check passes.
 RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
-    "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
+    "twos-complement-subtraction", "twos-missing-subtrahend", "floating-point-to-denary",
+    "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "floating-point-subtraction",
     "fp-align-shift", "fp-precision-loss", "fp-sum-denary", "fp-which-normalised",
     "fp-largest-value", "fp-compare", "fp-precision-gap",
@@ -215,11 +216,13 @@ RULE_TEMPLATES = {
     "digit-sum", "array-maximum",
     # 2.2.1 (b)
     "recursive-function", "recursive-countdown", "recursion-call-count", "recursion-missing-base",
+    "recursion-never-stops", "recursion-waiting-calls", "recursion-unwind",
     # 2.2.1 (c)
     "local-and-global", "global-final-value", "scope-start-value", "scope-local-names",
     "scope-error-variable", "scope-which-changes",
     # 2.2.1 (d)
     "by-ref-and-by-val", "function-calls", "byref-which-param", "function-missing-arg",
+    "byref-swapped-calls", "function-nested-call", "function-true-count",
     # Strand 5a (scheduling): each item declares how its scheduling algorithm works.
     "fcfs-finish", "sjf-order", "sjf-finish", "srt-finish", "round-robin-finish",
     "sched-waiting", "sched-which-algorithm", "sched-sjf-saving", "rr-switches",
@@ -475,6 +478,8 @@ LOOK_ALIKE = {
     # 1.4.1 (d)
     "cs-bin-missing-addend": {"binary-missing-addend"},
     "cs-bin-carries": {"binary-carries"},
+    "cs-twos-missing-subtrahend": {"twos-missing-subtrahend"},
+    "cs-bin-borrows": {"binary-borrows"},
 
     # 1.4.1 (e)
     "cs-hex-missing-addend": {"hexadecimal-missing-addend"},
@@ -519,6 +524,9 @@ LOOK_ALIKE = {
     # 2.2.1 (b)
     "cs-recursion-calls": {"recursion-call-count"},
     "cs-recursion-missing-base": {"recursion-missing-base"},
+    "cs-recursion-never-stops": {"recursion-never-stops"},
+    "cs-recursion-waiting": {"recursion-waiting-calls"},
+    "cs-recursion-unwind": {"recursion-unwind"},
 
     # 2.2.1 (c)
     "cs-scope-final-value": {"global-final-value"},
@@ -530,6 +538,9 @@ LOOK_ALIKE = {
     # 2.2.1 (d)
     "cs-byref-which": {"byref-which-param"},
     "cs-function-missing-arg": {"function-missing-arg"},
+    "cs-byref-swapped": {"byref-swapped-calls"},
+    "cs-function-nested": {"function-nested-call"},
+    "cs-function-true-count": {"function-true-count"},
 
     # 2.3.1 (f)
     "cs-bubble-sort": {"bubble-sort-pass", "bubble-sort-pass-count"},
@@ -1187,6 +1198,54 @@ def test_a_wrong_value_in_a_new_binary_arithmetic_explanation_is_caught(slug, ch
         changed = change(make_item(_template(slug), seed, NOW))
         assert changed["explanation"] != make_item(_template(slug), seed, NOW)["explanation"]
         assert _recheck_with(slug, seed, lambda _: changed), seed
+
+
+# Lead 2026-12-15 (second set): more forms on 1.4.1 (d), new families only; the approved items
+# stay as they are.
+ARITH_MORE = {"twos-missing-subtrahend": "cs-twos-missing-subtrahend",
+              "binary-borrows": "cs-bin-borrows"}
+
+
+@pytest.mark.parametrize("slug", list(ARITH_MORE))
+def test_each_further_binary_arithmetic_form_has_its_own_family_and_opening(slug):
+    template = _template(slug)
+    assert template.topic == "alevel-cs-ocr-1-4-1-d"
+    assert template.look_alike == ARITH_MORE[slug]
+    on_topic = [t for t in TEMPLATES if t.topic == template.topic]
+    assert len({_opening(t) for t in on_topic}) == len(on_topic)
+
+
+def test_the_missing_subtrahend_gives_the_stated_result():
+    for item in generate(_template("twos-missing-subtrahend"), 7, NOW):
+        x, r = re.search(r"^([01]{8}) minus which 8-bit two's complement number gives ([01]{8})\?",
+                         item["prompt"]).groups()
+        y = item["answer"]["accepted"][0]
+        assert _bits_value(x) - _bits_value(y) == _bits_value(r)
+        assert item["facts"] and item["needs_human_approval"] is True
+
+
+def test_the_borrow_count_matches_column_subtraction_and_is_at_least_two():
+    for item in generate(_template("binary-borrows"), 7, NOW):
+        x, y = re.search(r"^When the 8-bit unsigned binary number ([01]{8}) is taken from "
+                         r"([01]{8})", item["prompt"]).groups()[::-1]
+        borrow, count = 0, 0
+        for a, b in zip(reversed(x), reversed(y)):
+            column = int(a) - int(b) - borrow
+            borrow = 1 if column < 0 else 0
+            count += borrow
+        assert borrow == 0 and count >= 2
+        assert item["answer"]["accepted"] == [str(count)]
+
+
+@pytest.mark.parametrize("slug,change", [
+    ("twos-missing-subtrahend", lambda i: {**i, "explanation": re.sub(r"is (-?\d+) and",
+                                                                       lambda m: f"is {int(m.group(1)) + 1} and",
+                                                                       i["explanation"], count=1)}),
+    ("binary-borrows", lambda i: {**i, "explanation": re.sub(r"The difference is ([01]{8})",
+                                                              "The difference is 00000000",
+                                                              i["explanation"])}),
+])
+def test_a_wrong_value_in_a_further_arithmetic_explanation_is_caught(slug, change):
 
 
 # Lead 2026-12-15 (second set): more forms on 1.4.1 (i), new families only; the approved items

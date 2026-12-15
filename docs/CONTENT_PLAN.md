@@ -124,7 +124,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   and the engine expands, steps through or adds up itself. Trigonometry: `triangle`, `sector` and
   `trig_graph` take the sides, angles, radius or function from the question, with the unit of
   the angles stated. `trig_solve` takes the equation, the interval and the unit; `harmonic_form`
-  and `small_angle` take the expression. `solve` takes `real: true` (real roots only),
+  and `small_angle` take the expression. Numerical methods: `trapezium` takes the function, limits and
+  number of strips (or the ordinates and strip width) and `newton_raphson` the function, start and number of steps;
+  an iteration x_(n+1) = g(x_n) uses `sequence` with `first` and `next`. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
@@ -250,7 +252,7 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 380 draft physics calculation items (76
+`content/items/gcse-physics/templated/` holds the first 410 draft physics calculation items (82
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
@@ -306,6 +308,11 @@ Binary arithmetic forms (lead 2026-12-15, toward 10 families on 1.4.1 (d)): 14 d
 missing number in an unsigned binary addition and how many columns carry, taking 1.4.1 (d) from
 two families to four. No facts (column addition is on the course).
 
+Further binary arithmetic forms (lead 2026-12-15, 1.4.1 (d) from four families to six): 14 draft
+items, the missing number in a two's complement subtraction and how many columns borrow in an
+unsigned subtraction. New families only: the 14 owner-approved items are unchanged, and the new
+ones go to the owner as drafts.
+
 Hexadecimal forms (lead 2026-12-10, toward the 1.4.1 (e) ceiling of 6): 21 draft items, which of
 four hexadecimal numbers is largest (multiple choice), what one digit is worth in denary, and how
 many hexadecimal digits a denary number needs. All list `facts` and need individual human
@@ -342,9 +349,19 @@ Recursion forms (lead 2026-12-11, 2.2.1 (b) from 1 family to 3): 14 draft items,
 two-branch recursion makes and the base value worked back from the output. All list `facts` and
 need individual human approval.
 
+Further recursion forms (lead 2026-12-15, 2.2.1 (b) from 3 families to 6): 21 draft items, the
+call that never reaches its base case, the calls still waiting when the base case starts, and
+the print order when each call prints after its recursive call. All list `facts` and need
+individual human approval.
+
 Parameter and function forms (lead 2026-12-11, 2.2.1 (d) from 1 family to 3): 14 draft items,
 which parameter is byRef given the output and a missing argument worked back from the output.
 All list `facts` and need individual human approval.
+
+Further parameter and function forms (lead 2026-12-15, 2.2.1 (d) from 3 families to 6): 21
+draft items, a byRef procedure called twice with its arguments swapped, one function's result
+passed straight into another, and counting how many times a true-or-false function returns
+true. All list `facts` and need individual human approval.
 
 Scope forms (lead 2026-12-10, toward the 2.2.1 (c) ceiling of 6): 21 draft items, which
 variables are local to a procedure, which variable stops a program because it is out of scope,

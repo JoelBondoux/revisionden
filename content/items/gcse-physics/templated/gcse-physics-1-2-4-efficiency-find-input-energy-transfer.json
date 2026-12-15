@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-01",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 90,
+    "prompt": "A machine has an efficiency of 0.8. Its output energy transfer is 328 J. Calculate the input energy transfer. Give your answer in joules (J).",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "410", "unit": "J" },
+    "verify": { "expression": "328 / (4/5)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 328 ÷ 0.8", "A1 for 410"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 328 ÷ 0.8 = 410 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-input-energy-transfer (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:08Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:09Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-02",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 90,
+    "prompt": "A machine has an efficiency of 0.1. Its output energy transfer is 22 J. Calculate the input energy transfer. Give your answer in joules (J).",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "220", "unit": "J" },
+    "verify": { "expression": "22 / (1/10)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 22 ÷ 0.1", "A1 for 220"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 22 ÷ 0.1 = 220 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-input-energy-transfer (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:10Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:11Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-03",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 90,
+    "prompt": "A machine has an efficiency of 0.8. Its output energy transfer is 64 J. Calculate the input energy transfer. Give your answer in joules (J).",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "80", "unit": "J" },
+    "verify": { "expression": "64 / (4/5)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 64 ÷ 0.8", "A1 for 80"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 64 ÷ 0.8 = 80 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-input-energy-transfer (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:12Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:13Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-04",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 90,
+    "prompt": "A machine has an efficiency of 0.7. Its output energy transfer is 63 J. Calculate the input energy transfer. Give your answer in joules (J).",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "90", "unit": "J" },
+    "verify": { "expression": "63 / (7/10)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 63 ÷ 0.7", "A1 for 90"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 63 ÷ 0.7 = 90 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-input-energy-transfer (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:14Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:15Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-4-t-efficiency-find-input-energy-transfer-05",
+    "topic": "gcse-physics-1-2-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-1-2-4-lp-core",
+    "expected_seconds": 90,
+    "prompt": "A machine has an efficiency of 0.1. Its output energy transfer is 50 J. Calculate the input energy transfer. Give your answer in joules (J).",
+    "look_alike": "efficiency-three-ways",
+    "answer": { "value": "500", "unit": "J" },
+    "verify": { "expression": "50 / (1/10)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 50 ÷ 0.1", "A1 for 500"],
+    "hint": "Use the equation efficiency = output energy transfer ÷ input energy transfer, then rearrange it to make input energy transfer the subject.",
+    "explanation": "Efficiency = output energy transfer ÷ input energy transfer, so input energy transfer = output energy transfer ÷ efficiency = 50 ÷ 0.1 = 500 J.",
+    "exact": { "quantity": "energy" },
+    "relies_on": ["gcse-physics-result-efficiency"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-1-2-4-efficiency-find-input-energy-transfer v1",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Generated from template gcse-physics-1-2-4-efficiency-find-input-energy-transfer (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T07:43:46Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:15Z",
+          "notes": "J is a unit of energy"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-15T07:44:17Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
