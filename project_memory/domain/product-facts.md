@@ -459,7 +459,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 64 templates, 320 draft items.
+  lists: 68 templates, 340 draft items. Second relation (2026-12-15): change in thermal energy =
+  mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
+  templates, 20 draft items, family `heat-capacity-four-ways`), relying on
+  `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
+  J/kg °C for an unnamed material, and the units checker knows `specific_heat_capacity`.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
@@ -1101,15 +1105,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   sketching item: the app cannot draw or mark a sketch. No blind answer, adversarial review or
   fact check was run (no model-paid run without a recorded owner approval). Detail:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
-- A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 74 draft items for H1 to H5
-  in `content/items/alevel-further-maths/hyperbolic-functions/`, 17 learning points, each item
-  with a hint and an explanation. 61 are worked out by the maths engine (equations, derivatives,
-  integrals and numbers; real answers, no mode) and each key was recomputed numerically by a
-  second method; 13 multiple-choice items (domains, ranges, graphs and the logarithmic forms in
-  a letter) are listed for individual review. No blind answer, adversarial review or fact check
-  was run: no model-paid run is made without a recorded owner approval and a ledger (lead,
-  2026-12-11). The engine does not accept the arcosh form of an integral or derivative, so no
-  item asks for one. Detail: `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, hyperbolic functions (S7, 2026-12-11): 80 draft items for H1 to H5
+  in `content/items/alevel-further-maths/hyperbolic-functions/`, 18 learning points, each item
+  with a hint and an explanation. 67 are worked out by the maths engine (equations, derivatives,
+  stationary points, integrals and numbers; real answers, no mode); 13 multiple-choice items
+  (domains, ranges, graphs and the logarithmic forms in a letter) are listed for individual
+  review. The first 74 were written before the engine read the arcosh form of an integral; once
+  S6's #840 was on `dev`, 6 were added (three arcosh integrals on a stated domain, three
+  stationary points). No blind answer, adversarial review or fact check was run: no model-paid
+  run is made without a recorded owner approval and a ledger (lead, 2026-12-11). Detail:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
