@@ -70,7 +70,9 @@ def test_power_from_current_and_resistance_is_the_one_relation_with_no_half():
 
 def test_the_new_templates_come_last_in_the_physics_course_with_their_own_ids():
     before = list(TWO_FACTOR) + list(THREE_FACTOR) + list(TEMPLATES) + list(MOTION)
-    assert list(COURSE.templates) == before + list(WHOLE_TEMPLATES)
+    # The braking templates follow (their own test file checks the whole list).
+    full = before + list(WHOLE_TEMPLATES)
+    assert list(COURSE.templates)[:len(full)] == full
     assert not {t.id for t in WHOLE_TEMPLATES} & {t.id for t in before}
 
 

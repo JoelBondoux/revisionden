@@ -456,6 +456,21 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   approved it as worded on 2026-12-15 (a `human-approval` check), so it is verified. The physics
   file is 29 results, all verified. Braking questions can now rely on it; marking of a negative
   deceleration follows the owner's ruling of 2026-12-15 (F53).
+- GCSE Physics braking questions (S8, 2026-12-15): a car that brakes to rest with uniform
+  deceleration, from `services/maths/app/templates/gcse_physics_braking.py` on leaf
+  `gcse-physics-3-4-4`, relying on `gcse-physics-result-uniform-acceleration` and
+  `gcse-physics-result-deceleration`. 2 templates, 10 draft items, look-alike family
+  `braking-to-rest`: the distance the car travels while braking (difficulty 3, two marks) and
+  the initial velocity by an exact square root (4, three marks). Initial velocity 4 to 30 m/s,
+  deceleration 1 to 8 m/s² given as a positive number, distance 4 to 200 m, whole numbers,
+  nothing rounded; no zero or minus sign in a question; no answer is 2 or a number its question
+  gives; answers within a template all differ; no question is another of the family run
+  backwards (a later template refuses the number pairs earlier items use); a deceleration
+  appears in at most two of a template's items. Owner ruling (2026-12-15, relayed by the
+  lead): where a question asks for "the deceleration", 4 m/s² is right and −4 m/s² is also
+  right, with the note "A deceleration is written as a positive number: 4 m/s², not −4 m/s².";
+  a positive answer is required only where the question asks for the magnitude or size. No
+  find-the-deceleration item exists until the marker change (F53) is merged.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
@@ -514,7 +529,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 94 templates, 470 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
+  lists: 96 templates, 480 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
