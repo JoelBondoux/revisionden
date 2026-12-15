@@ -443,6 +443,16 @@ declare no facts:
 - Not built: the largest number k bits can hold (it reads like the two's complement "largest
   value" question on 1.4.1 (c)), adding (1.4.1 (d)) and shifting (1.4.1 (i)).
 
+Further binary forms on 1.4.1 (b) (lead 2026-12-15, second set). Each has its own family and
+opening; place values are course content, so they declare no facts:
+
+- `binary-count-ones` (`cs-bin-count-ones`): "How many 1s are there when 118 is written as an
+  8-bit binary number?" The count is drawn first (2 to 6) so answers vary. The recheck converts
+  by repeated division and checks the place values, binary form and count the explanation gives.
+- `binary-next` (`cs-bin-next`): "In 8-bit binary, what number comes straight after 01000111?"
+  The number always ends in at least two 1s, so the carry runs. The recheck works out the value by
+  place values, adds 1 and converts back by repeated division.
+
 More binary arithmetic forms on 1.4.1 (d) (lead 2026-12-15: topics furthest below 10 families
 first). Each asks a different thing and has its own family; column addition is course content, so
 they declare no facts:

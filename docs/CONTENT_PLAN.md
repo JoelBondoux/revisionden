@@ -304,6 +304,10 @@ Binary forms (lead 2026-12-15, toward 10 families on 1.4.1 (b)): 21 draft items,
 denary number needs, taking 1.4.1 (b) from two families to five. No facts (place values are on
 the course).
 
+Further binary forms (lead 2026-12-15, 1.4.1 (b) from five families to seven): 14 draft items,
+how many 1s a number has in 8-bit binary and the binary number that comes straight after a given
+one. No facts (place values are on the course).
+
 Binary arithmetic forms (lead 2026-12-15, toward 10 families on 1.4.1 (d)): 14 draft items, the
 missing number in an unsigned binary addition and how many columns carry, taking 1.4.1 (d) from
 two families to four. No facts (column addition is on the course).

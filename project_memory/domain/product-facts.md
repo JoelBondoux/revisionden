@@ -1867,6 +1867,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   their left-hand four bits), `binary-leftmost-one` (what the leftmost 1 is worth) and
   `bits-needed` (how many bits a denary number needs), each its own family (`cs-bin-largest`,
   `cs-bin-leftmost-one`, `cs-bits-needed`), 21 draft items with no facts.
+- A-Level CS further binary forms (S5, 2026-12-15): 1.4.1 (b) has seven families, adding
+  `binary-count-ones` (how many 1s a number has in 8-bit binary) and `binary-next` (the 8-bit
+  number straight after one ending in at least two 1s), each its own family (`cs-bin-count-ones`,
+  `cs-bin-next`), 14 draft items with no facts.
 - A-Level CS binary arithmetic forms (S5, 2026-12-15): 1.4.1 (d) has four families, adding
   `binary-missing-addend` (which 8-bit number completes an unsigned addition; some column always
   carries) and `binary-carries` (how many columns carry when two numbers are added), each its own
