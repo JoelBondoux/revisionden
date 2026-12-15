@@ -196,7 +196,8 @@ question describes, so the writer never supplies the estimate. Every given is a 
 real in every part) or the check is an error. Each Newton-Raphson step is written out exactly, with the point a fraction, and only then worked out to figures SymPy
 confirms are right (an error when it cannot), so a height that nearly cancels against the point loses nothing. A step between
 fractions stays a fraction, however long. Any other value is carried from step to step at 60 significant figures and,
-separately, at 120, and is claimed only when the two agree to 48 figures. A trapezium estimate that is not a fraction is
+separately, at 120, and is claimed only when the two agree to 48 figures, relatively for significant figures and absolutely for decimal
+places and a tolerance (a tolerance finer than that is an error). A trapezium estimate that is not a fraction is
 settled the same way before it is rounded. Such a value is never compared
 exactly; a rounded comparison within 10^-30 of a rounding boundary is an error rather than a guess (for an exact value, one that is off a boundary by less than the 50 figures the shared rounding reads); and a value too large for
 the rounding asked for (10^15 or more at the rounded digit, 10^40 for an exact value) is an error. What bounds the work: at most 100 strips and 10 steps, a function of at most 200 operations and degree 50 as

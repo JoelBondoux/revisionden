@@ -382,3 +382,38 @@ def test_the_first_figure_of_a_number_is_found_exactly():
     # ... so two significant figures of 0.0999...9 are 0.10, decided at the right digit
     nines = "0.0" + "9" * 25
     assert trapezium("0.10", significant_figures=2, ordinates=[nines, nines], width="1")["ok"]
+
+
+# --- fifth pass (Codex on #957): agreement is judged at the scale the answer is rounded at --------
+
+def test_two_values_that_share_no_figures_do_not_agree_for_significant_figures():
+    # x^2 - e x + e^2 from 0: the steps are e and then exactly 0. Carrying e to 60 and to 120
+    # figures leaves about 5e-60 and -4e-120: close in absolute terms, with no figure in common.
+    fields = {"function": "x^2 - e*x + e^2", "start": "0", "steps": 2}
+    for answer in ("-3.63/(10^40*10^40*10^40)", "4.74/(10^30*10^30)", "0"):
+        result = newton(answer, significant_figures=3, **fields)
+        assert refused(result) and "accurately" in result["error"], result
+    # To decimal places the same value is decided: it is 0 to any number of places asked for.
+    assert newton("0.000", decimal_places=3, **fields)["ok"]
+    assert wrong(newton("0.001", decimal_places=3, **fields))
+    assert newton("0", tolerance=0.001, **fields)["ok"]
+
+
+def test_a_small_value_that_is_really_there_is_still_compared_to_significant_figures():
+    # From 10^90 the next point is e/10^40 (the 130-figure cancellation above): small, and right.
+    fields = {"function": "x/32^13 - e/(10^40*32^13)", "start": "10^45*10^45", "steps": 1}
+    assert newton("2.72/10^40", significant_figures=3, **fields)["ok"]
+    assert wrong(newton("2.71/10^40", significant_figures=3, **fields))
+
+
+def test_a_tolerance_finer_than_the_value_is_known_is_refused():
+    # A value followed numerically is known to about 48 figures. A tolerance of 0, or one finer
+    # than that, would compare it as if it were exact.
+    fields = {"function": "cos(x) - x", "start": "1", "steps": 2}
+    assert newton("0.7391", tolerance=0.0001, **fields)["ok"]
+    for tolerance in (0, 1e-60):
+        result = newton("0.739112890911361670360585290904890863523943520507", tolerance=tolerance,
+                        **fields)
+        assert refused(result) and "tolerance" in result["error"], result
+    # An exact value has no such limit.
+    assert newton("17/12", tolerance=0, function="x^2 - 2", start="1", steps=2)["ok"]

@@ -244,13 +244,21 @@ def _followed(check: dict) -> tuple[Expr, bool]:
     if exact:
         return low, True
     high, _ = _iterate(check, 2 * PRECISION)
-    if abs(high - low) > max(abs(high), Integer(1)) * AGREE:
+    # Agreement is judged at the scale the answer is compared at. Significant figures are
+    # relative: 5e-60 and -4e-120 are close, and share no figure (the true step was exactly 0).
+    # Decimal places and a tolerance are absolute, and there the same two do agree, on 0.
+    scale = abs(high) if "significant_figures" in check else max(abs(high), Integer(1))
+    if abs(high - low) > scale * AGREE:
         raise ValueError("the value cannot be followed accurately enough to compare it")
     return high, False
 
 
 def newton_raphson_value(check: dict) -> Expr:
     value, exact = _followed(check)
+    tolerance = check.get("tolerance")
+    if not exact and tolerance is not None and not tolerance > 10 * max(abs(value), 1) * AGREE:
+        raise ValueError("the tolerance is finer than the value is known: it was followed "
+                         "numerically, so give a wider tolerance or a rounding")
     return _comparable(value, check, numeric=not exact)
 
 
