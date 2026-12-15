@@ -2143,3 +2143,255 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Hint:** Use the equation charge flow = current × time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 55 ÷ 0.5; A1 for 110
 - Seed 5, difficulty 3, `gcse-physics-6-1-1-t-charge-decimal-find-time-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-4-1-moment-find-moment (gcse-physics-2-4-1, 5 questions)
+
+### 1. A force of 45 N acts at right angles to a spanner, 0.8 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 36 N m
+- **Explanation:** Moment = force × distance = 45 × 0.8 = 36 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 45 × 0.8; A1 for 36
+- Seed 1, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A force of 15 N acts at right angles to a spanner, 0.6 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 9 N m
+- **Explanation:** Moment = force × distance = 15 × 0.6 = 9 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 15 × 0.6; A1 for 9
+- Seed 2, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A force of 10 N acts at right angles to a spanner, 0.4 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 4 N m
+- **Explanation:** Moment = force × distance = 10 × 0.4 = 4 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 10 × 0.4; A1 for 4
+- Seed 3, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A force of 5 N acts at right angles to a spanner, 0.5 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 2.5 N m
+- **Explanation:** Moment = force × distance = 5 × 0.5 = 2.5 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 5 × 0.5; A1 for 2.5
+- Seed 4, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A force of 55 N acts at right angles to a spanner, 0.9 m from the pivot. Calculate the moment of the force about the pivot. Give your answer in newton metres (N m).
+
+- **Answer:** 49.5 N m
+- **Explanation:** Moment = force × distance = 55 × 0.9 = 49.5 N m.
+- **Hint:** Use the equation moment = force × distance.
+- **Marks (2):** M1 for 55 × 0.9; A1 for 49.5
+- Seed 5, difficulty 2, `gcse-physics-2-4-1-t-moment-find-moment-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-4-1-moment-find-force (gcse-physics-2-4-1, 5 questions)
+
+### 1. A force acts at right angles to a spanner, 0.4 m from the pivot. Its moment about the pivot is 8 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 20 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 8 ÷ 0.4 = 20 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 8 ÷ 0.4; A1 for 20
+- Seed 1, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A force acts at right angles to a spanner, 0.3 m from the pivot. Its moment about the pivot is 1.5 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 5 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 1.5 ÷ 0.3 = 5 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 1.5 ÷ 0.3; A1 for 5
+- Seed 2, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A force acts at right angles to a spanner, 0.5 m from the pivot. Its moment about the pivot is 15 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 30 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 15 ÷ 0.5 = 30 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 15 ÷ 0.5; A1 for 30
+- Seed 3, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A force acts at right angles to a spanner, 0.7 m from the pivot. Its moment about the pivot is 3.5 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 5 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 3.5 ÷ 0.7 = 5 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 3.5 ÷ 0.7; A1 for 5
+- Seed 4, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A force acts at right angles to a spanner, 0.1 m from the pivot. Its moment about the pivot is 5 N m. Calculate the force. Give your answer in newtons (N).
+
+- **Answer:** 50 N
+- **Explanation:** Moment = force × distance, so force = moment ÷ distance = 5 ÷ 0.1 = 50 N.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make force the subject.
+- **Marks (2):** M1 for 5 ÷ 0.1; A1 for 50
+- Seed 5, difficulty 3, `gcse-physics-2-4-1-t-moment-find-force-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-2-4-1-moment-find-distance (gcse-physics-2-4-1, 5 questions)
+
+### 1. A force of 40 N acts at right angles to a spanner. Its moment about the pivot is 28 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.7 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 28 ÷ 40 = 0.7 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 28 ÷ 40; A1 for 0.7
+- Seed 1, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A force of 30 N acts at right angles to a spanner. Its moment about the pivot is 27 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.9 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 27 ÷ 30 = 0.9 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 27 ÷ 30; A1 for 0.9
+- Seed 2, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A force of 30 N acts at right angles to a spanner. Its moment about the pivot is 12 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.4 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 12 ÷ 30 = 0.4 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 12 ÷ 30; A1 for 0.4
+- Seed 3, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A force of 5 N acts at right angles to a spanner. Its moment about the pivot is 2.5 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.5 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 2.5 ÷ 5 = 0.5 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 2.5 ÷ 5; A1 for 0.5
+- Seed 4, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A force of 50 N acts at right angles to a spanner. Its moment about the pivot is 20 N m. Calculate the distance of the force from the pivot. Give your answer in metres (m).
+
+- **Answer:** 0.4 m
+- **Explanation:** Moment = force × distance, so distance = moment ÷ force = 20 ÷ 50 = 0.4 m.
+- **Hint:** Use the equation moment = force × distance, then rearrange it to make distance the subject.
+- **Marks (2):** M1 for 20 ÷ 50; A1 for 0.4
+- Seed 5, difficulty 3, `gcse-physics-2-4-1-t-moment-find-distance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-latent-heat-find-thermal-energy (gcse-physics-8-4-2, 5 questions)
+
+### 1. A substance has a specific latent heat of 180 kJ/kg. Calculate the thermal energy needed to change the state of 5 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 900 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 5 × 180 = 900 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 5 × 180; A1 for 900
+- Seed 1, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A substance has a specific latent heat of 270 kJ/kg. Calculate the thermal energy needed to change the state of 7 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 1890 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 7 × 270 = 1890 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 7 × 270; A1 for 1890
+- Seed 2, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A substance has a specific latent heat of 400 kJ/kg. Calculate the thermal energy needed to change the state of 12 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 4800 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 12 × 400 = 4800 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 12 × 400; A1 for 4800
+- Seed 3, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A substance has a specific latent heat of 180 kJ/kg. Calculate the thermal energy needed to change the state of 9 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 1620 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 9 × 180 = 1620 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 9 × 180; A1 for 1620
+- Seed 4, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A substance has a specific latent heat of 170 kJ/kg. Calculate the thermal energy needed to change the state of 5 kg of the substance, with no change in temperature. Give your answer in kilojoules (kJ).
+
+- **Answer:** 850 kJ
+- **Explanation:** Thermal energy = mass × specific latent heat = 5 × 170 = 850 kJ.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat.
+- **Marks (2):** M1 for 5 × 170; A1 for 850
+- Seed 5, difficulty 1, `gcse-physics-8-4-2-t-latent-heat-find-thermal-energy-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-latent-heat-find-mass (gcse-physics-8-4-2, 5 questions)
+
+### 1. A substance has a specific latent heat of 80 kJ/kg. 880 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 11 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 880 ÷ 80 = 11 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 880 ÷ 80; A1 for 11
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A substance has a specific latent heat of 340 kJ/kg. 2720 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 8 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 2720 ÷ 340 = 8 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 2720 ÷ 340; A1 for 8
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A substance has a specific latent heat of 220 kJ/kg. 2420 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 11 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 2420 ÷ 220 = 11 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 2420 ÷ 220; A1 for 11
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A substance has a specific latent heat of 100 kJ/kg. 300 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 3 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 300 ÷ 100 = 3 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 300 ÷ 100; A1 for 3
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A substance has a specific latent heat of 50 kJ/kg. 300 kJ of thermal energy changes the state of a sample of the substance, with no change in temperature. Calculate the mass of the sample. Give your answer in kilograms (kg).
+
+- **Answer:** 6 kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so mass = thermal energy ÷ specific latent heat = 300 ÷ 50 = 6 kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make mass the subject.
+- **Marks (2):** M1 for 300 ÷ 50; A1 for 6
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-8-4-2-latent-heat-find-specific-latent-heat (gcse-physics-8-4-2, 5 questions)
+
+### 1. 1800 kJ of thermal energy changes the state of 10 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 180 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 1800 ÷ 10 = 180 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 1800 ÷ 10; A1 for 180
+- Seed 1, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. 2660 kJ of thermal energy changes the state of 7 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 380 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 2660 ÷ 7 = 380 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 2660 ÷ 7; A1 for 380
+- Seed 2, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. 2880 kJ of thermal energy changes the state of 8 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 360 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 2880 ÷ 8 = 360 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 2880 ÷ 8; A1 for 360
+- Seed 3, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. 510 kJ of thermal energy changes the state of 3 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 170 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 510 ÷ 3 = 170 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 510 ÷ 3; A1 for 170
+- Seed 4, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. 1960 kJ of thermal energy changes the state of 7 kg of a substance, with no change in temperature. Calculate the specific latent heat of the substance. Give your answer in kilojoules per kilogram (kJ/kg).
+
+- **Answer:** 280 kJ/kg
+- **Explanation:** Thermal energy = mass × specific latent heat, so specific latent heat = thermal energy ÷ mass = 1960 ÷ 7 = 280 kJ/kg.
+- **Hint:** Use the equation thermal energy = mass × specific latent heat, then rearrange it to make specific latent heat the subject.
+- **Marks (2):** M1 for 1960 ÷ 7; A1 for 280
+- Seed 5, difficulty 2, `gcse-physics-8-4-2-t-latent-heat-find-specific-latent-heat-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.

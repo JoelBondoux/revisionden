@@ -141,10 +141,27 @@ test('every complex numbers (B) and matrices (C) topic has items, and so do root
     assert.ok(covered.has(id), `${id} has no items`);
 });
 
-test('every hyperbolic functions (H) topic has items', () => {
+test('every further vectors (F) and hyperbolic functions (H) topic has items', () => {
   const covered = new Set(items.map(({ data }) => data.topic));
   for (const { node } of treeLeaves) {
-    if (strandOf(node.id) === 'H') assert.ok(covered.has(node.id), `${node.id} has no items`);
+    if (['F', 'H'].includes(strandOf(node.id)))
+      assert.ok(covered.has(node.id), `${node.id} has no items`);
+  }
+});
+
+const vectors = () =>
+  items.filter(({ data }) => strandOf(data.topic) === 'F').map(({ data }) => data);
+
+test('every further vectors (F) item is worked out by the engine', () => {
+  const all = vectors();
+  assert.ok(all.length >= 71, `only ${all.length} strand F items`);
+  for (const data of all) {
+    // A number, or a multiple choice whose every option carries claims the engine decides.
+    assert.ok(['numeric', 'multiple_choice'].includes(data.type), data.id);
+    assert.ok(data.verify, `${data.id} has no verify block`);
+    // Vectors are column matrices; a number built only from the question's own numbers (an
+    // angle, a distance) is an ordinary expression.
+    assert.ok([undefined, 'matrix'].includes(data.verify.mode), data.id);
   }
 });
 
@@ -165,8 +182,8 @@ test('hyperbolic answers (H) are worked out by the engine from the question, not
   }
 });
 
-test('the engine refuses a wrong answer to every engine-worked hyperbolic item', async () => {
-  const wrong = hyperbolic()
+test('the engine refuses a wrong answer to every typed vectors and hyperbolic item', async () => {
+  const wrong = [...vectors(), ...hyperbolic()]
     .filter((data) => data.type !== 'multiple_choice')
     .map((data) => {
       const answer = { ...data.answer };
@@ -174,7 +191,7 @@ test('the engine refuses a wrong answer to every engine-worked hyperbolic item',
       if (answer.expression !== undefined) answer.expression = `2*(${answer.expression})`;
       if (answer.solutions !== undefined) answer.solutions = answer.solutions.slice(1).concat('7');
       // A changed number is no longer in the form or rounding the question asked for.
-      for (const key of ['form', 'significant_figures']) delete answer[key];
+      for (const key of ['form', 'significant_figures', 'decimal_places']) delete answer[key];
       return { ...data, answer };
     });
   const check = createPythonChecker({ python: process.env.MATHS_PYTHON ?? 'python3' });

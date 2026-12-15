@@ -103,7 +103,8 @@ of working); matrices, opt-in (`verify.mode: "matrix"`); and the names `sinh`, `
 Still not checkable, so such items stay multiple choice and are reviewed individually:
 
 - loci and regions, polar curves, and anything read from a diagram;
-- vectors and equations of lines and planes;
+- an equation of a line or a plane typed as an answer (numbers about lines and planes are
+  checked: see strand F below);
 - an answer that must be "in terms of" something (the engine checks equality, not that form);
 - the logarithmic form of an inverse hyperbolic function in a letter (numbers are checked);
 - general solutions with arbitrary constants, and series with a general term;
@@ -466,6 +467,55 @@ typeset maths in those statements does not survive text extraction.
   definitions in the item's explanation; the derivatives and integrals of sinh and cosh; the three
   logarithmic forms; and the standard integrals arsinh(x/a) and arcosh(x/a).
 
+## Items: further vectors (strand F, F1 to F5)
+
+71 draft items in `content/items/alevel-further-maths/vectors/` (`f1.json` to `f5.json`,
+2026-12-11), 16 learning points, at least 3 items each, every item with a hint and an explanation.
+Each item quotes its leaf's DfE content statement; F5 has two statements, and each F5 item quotes
+the one it tests. 71 of 71 quotes exact (`pnpm content:quote-check`, 2026-12-11).
+
+| Topic | Items | Learning points | Numeric (matrix mode) | Numeric (expression) | Multiple choice (engine) |
+| ----- | ----- | --------------- | --------------------- | -------------------- | ------------------------ |
+| F1    | 17    | 3               | 8                     | 3                    | 6                        |
+| F2    | 14    | 3               | 6                     | 2                    | 6                        |
+| F3    | 12    | 4               | 3                     | 9                    | 0                        |
+| F4    | 8     | 2               | 0                     | 4                    | 4                        |
+| F5    | 20    | 4               | 6                     | 12                   | 2                        |
+| Total | 71    | 16              | 23                    | 30                   | 18                       |
+
+- **All 71 are worked out by the maths engine.** A vector is a column matrix, so 23 numbers come
+  from matrix mode (a scalar product is `entry(a^T * b, 1, 1)`; a point on a line or plane, and
+  where a line meets a plane, are worked out from the vectors in the question). 30 numbers are
+  ordinary expressions built only from the numbers in the question (an angle from arccos or
+  arcsin in degrees, a distance with a square root or a modulus), because matrix mode has no
+  square root. 18 multiple-choice items carry claims the engine proves for the key and disproves
+  for every other option (`parallel`, a scalar product equal to 0, a point that satisfies a
+  plane). No item is left unchecked.
+- **Second method.** The script that wrote the items worked out every key itself with exact
+  fractions (angles in floating point), separately from the expression given to the engine, and
+  the two agree on all 71. A test changes every typed key and checks that the engine refuses it,
+  and the existing test gives every multiple-choice item each wrong key in turn.
+- **Blind answer, adversarial review and fact check: not run** (no model-paid run without a
+  recorded owner approval and a ledger; lead, 2026-12-11).
+- **What the engine could not do** (reported to the lead for S6; the items are written around it):
+  - matrix mode has no square root, modulus or inverse cosine of a number, and no magnitude of a
+    vector, so an angle or a distance cannot be worked out from the vectors themselves; the
+    expression spells out the arithmetic instead;
+  - a numeric matrix-mode check cannot name its vectors (`where` exists only for multiple
+    choice), so each vector is written out in the expression;
+  - an equation of a line or plane typed as an answer cannot be checked, so those questions ask
+    for a number (the d in a plane's equation, a coordinate, a parameter) or are multiple
+    choice;
+  - in the three "direction of a line from its Cartesian equation" items the engine is given two
+    points on the line, which this workstream read off the equation by hand (each fraction 0
+    and each fraction 1).
+- **No vector product.** The DfE section F does not name it, so the common perpendicular to two
+  skew lines is given in the question, or chosen from options by two scalar products.
+- **Standard facts the cited DfE quotes name but do not state**: the scalar product formula and
+  a · b = |a||b| cos θ; that a plane's normal gives the coefficients of its Cartesian equation;
+  that the angle between a line and a plane is 90° minus the angle with the normal; and the
+  distance formulas, each of which the explanation derives or states in words.
+
 ## Blind-answer examples that were keyed answers (found 2026-12-11)
 
 The blind-answer step tells the model how to type an answer in complex, matrix or roots mode, with
@@ -501,6 +551,8 @@ the wording of the day ("verify.domain: ...") in their notes: they record what w
   B9-0001, D1-0016, D1-0018 (needs a recorded owner approval).
 - Roots of polynomials: 8 blind-answer disagreements for individual review; adversarial review
   and fact check not run; D3 to D6 not written.
+- Further vectors: blind answer, adversarial review and fact check not run; an equation of a
+  line or plane cannot be checked as a typed answer.
 - Hyperbolic functions: 13 multiple-choice items for individual review; blind answer,
   adversarial review and fact check not run; the engine does not accept the arcosh form of an
   integral or derivative.

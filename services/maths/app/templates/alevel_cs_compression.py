@@ -319,3 +319,11 @@ TEMPLATES = [
     _t("dict-decode", _write_dict_decode, _check_dict_decode, DICT_PARAMS,
        [DISTINCT_WORDS, VARIED_TEXT], (DICT_FACT,)),
 ]
+
+# Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
+# different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
+LOOK_ALIKE = {
+    # 1.3.1 (b)
+    "cs-rle": ("rle-encode", "rle-decode", "rle-saving"),
+    "cs-dict-coding": ("dict-encode", "dict-decode"),
+}

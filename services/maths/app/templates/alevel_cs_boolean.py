@@ -1070,3 +1070,16 @@ TEMPLATES = [
        [IntParam("d", 0, 15), IntParam("q0", 0, 1), IntParam("ask", 1, 2), IntParam("k", 1, 4)],
        seconds=90, kind="short_answer", facts=(FLIP_FLOP,)),
 ]
+
+# Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
+# different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
+LOOK_ALIKE = {
+    # 1.4.3 (a)
+    "cs-boolean-which-row": ("boolean-which-row",),
+
+    # 1.4.3 (b)
+    "cs-karnaugh": ("karnaugh-map-three-letters", "karnaugh-map-four-letters"),
+
+    # 1.4.3 (d)
+    "cs-gate-find-input": ("gate-find-input",),
+}
