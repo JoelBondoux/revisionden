@@ -328,6 +328,11 @@ operation (AND, OR or XOR) a mask used (multiple choice) and what a register hel
 logical shift, taking 1.4.1 (i) from two families to four. Both declare facts and need
 individual human approval.
 
+Further floating point representation forms (lead 2026-12-15, 1.4.1 (g) from five families to
+seven): 14 draft items, the exponent that makes a mantissa worth a stated value, and which of
+three mantissa and exponent pairs is worth the same as a normalised number (multiple choice).
+All list `facts` and need individual human approval.
+
 Further shift and mask forms (lead 2026-12-15, 1.4.1 (i) from four families to six): 14 draft
 items, designing a mask that clears, sets or flips named bits, and which way and how far a
 logical shift moved a number. New families only: the 14 owner-approved items are unchanged, and

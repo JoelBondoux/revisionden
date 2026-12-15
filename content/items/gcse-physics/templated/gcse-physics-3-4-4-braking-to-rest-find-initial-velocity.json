@@ -97,6 +97,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T17:59:49Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T19:10:26Z",
+          "notes": "The owner read all 10 questions of the two braking-to-rest templates (find distance, find initial velocity), with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -199,6 +207,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T17:59:51Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T19:10:26Z",
+          "notes": "The owner read all 10 questions of the two braking-to-rest templates (find distance, find initial velocity), with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -301,6 +317,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T17:59:53Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T19:10:26Z",
+          "notes": "The owner read all 10 questions of the two braking-to-rest templates (find distance, find initial velocity), with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -403,6 +427,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T17:59:55Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T19:10:26Z",
+          "notes": "The owner read all 10 questions of the two braking-to-rest templates (find distance, find initial velocity), with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -505,6 +537,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T17:59:57Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T19:10:26Z",
+          "notes": "The owner read all 10 questions of the two braking-to-rest templates (find distance, find initial velocity), with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
