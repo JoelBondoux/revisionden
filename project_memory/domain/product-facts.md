@@ -2343,6 +2343,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   marking from 0105. The pilot needs all three steps and a selectable 0105. It adds no XP. The scene is drawn from the active look's tokens and drawing style in every look, light and
   dark. In Rainbow Parade the rainbow is only on the ground stripe and in sparkles, not on every
   prop (owner's note). Puzzle moves are never stored.
+- AP2 adds draft number-line starts for GCSE Maths Higher N1 (ordering), P3 (probability)
+  and A22 (linear inequalities). Each uses three existing items and their hints. The one-topic
+  weak-spot rule still applies. The preview also needs draft serving, all three selectable
+  sources with hints and a separate ordinary question. Only ordinary answers count.
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,
   the pilot's one-tap "Did this help?": item only, no text, one per student and item (unique index, migration 0033), outside the 5 a day); text up to 500 characters with personal
   details refused; device details optional; parents see their family's feedback; never sent to

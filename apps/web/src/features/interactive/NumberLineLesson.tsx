@@ -1,0 +1,211 @@
+import { useEffect, useRef, useState } from 'react';
+import { numberLine, type LessonResponse } from '@revisionden/core';
+import { LessonPip } from '../juice/pip/LessonPip';
+import './number-line.css';
+
+type Preview = NonNullable<LessonResponse['numberLine']>;
+type Task = (typeof numberLine.lessons)[numberLine.Topic][number];
+const titles = { n1: 'Ordering numbers', p3: 'Probability scale', a22: 'Inequalities' };
+const instructions = {
+  n1: 'Slide the marker onto your choice.',
+  p3: 'Slide the marker to the probability.',
+  a22: 'Place the endpoint. Choose which way to shade and whether to include it.',
+};
+const retry = {
+  position: 'Try another spot. The marker hasn’t quite landed yet.',
+  direction: 'That’s the spot! Try the other direction.',
+  endpoint: 'Should we include the endpoint? Open leaves it out. Closed keeps it in.',
+};
+function symbol({ side, closed }: numberLine.Choice) {
+  return side === 'left' ? (closed ? '≤' : '<') : closed ? '≥' : '>';
+}
+function Track({
+  task,
+  choice,
+  done,
+  move,
+}: {
+  task: Task;
+  choice: numberLine.Choice;
+  done: boolean;
+  move: (tick: number) => void;
+}) {
+  const { min, max, region, points } = task;
+  const percent = (tick: number) => (100 * (tick - min)) / (max - min) + '%';
+  const at = percent(choice.tick);
+  const value = numberLine.label(task, choice.tick);
+  const left = choice.side === 'left';
+  const spoken = region
+    ? value +
+      ', shaded to the ' +
+      choice.side +
+      ', endpoint ' +
+      (choice.closed ? 'included' : 'excluded')
+    : value;
+  return (
+    <div className="line-track">
+      <div className="line-track__drawing" aria-hidden="true">
+        <div className="line-track__axis" />
+        {region && (
+          <div
+            className={'line-track__ray ' + choice.side}
+            style={
+              left ? { right: 100 - (100 * (choice.tick - min)) / (max - min) + '%' } : { left: at }
+            }
+          />
+        )}
+        {Array.from({ length: max - min + 1 }, (_, i) => {
+          const tick = min + i;
+          const highlighted = points?.includes(tick);
+          const show = points
+            ? highlighted ||
+              (!points.some((p) => Math.abs(p - tick) < 2) && (tick === min || tick === max))
+            : i % 5 === 0;
+          return (
+            <div
+              key={tick}
+              className={'line-track__tick' + (highlighted ? ' picked' : '')}
+              style={{ left: percent(tick) }}
+            >
+              {show && (
+                <span style={{ top: highlighted && points?.[0] === tick ? '2em' : '1em' }}>
+                  {numberLine.label(task, tick)}
+                </span>
+              )}
+            </div>
+          );
+        })}
+        <div
+          className={'line-track__pin' + (region && !choice.closed ? ' open' : '')}
+          style={{ left: at }}
+        >
+          <strong>{value}</strong>
+        </div>
+      </div>
+      <input
+        aria-label={region ? 'Endpoint' : 'Marker'}
+        aria-valuetext={spoken}
+        type="range"
+        min={min}
+        max={max}
+        step={1}
+        value={choice.tick}
+        disabled={done}
+        onChange={(event) => move(Number(event.target.value))}
+      />
+    </div>
+  );
+}
+function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next: () => void }) {
+  const task = numberLine.lessons[lesson.topic][index]!;
+  const [choice, setChoice] = useState<numberLine.Choice>({
+    tick: task.start,
+    side: 'left',
+    closed: false,
+  });
+  const [message, setMessage] = useState(instructions[lesson.topic]);
+  const [done, setDone] = useState(false);
+  const [hint, setHint] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, []);
+  const value = numberLine.label(task, choice.tick);
+  const region = task.region;
+  const live = region ? 'x ' + symbol(choice) + ' ' + value : 'Marker at ' + value;
+  function change(patch: Partial<numberLine.Choice>) {
+    setChoice({ ...choice, ...patch });
+    setHint(false);
+    setMessage(instructions[lesson.topic]);
+  }
+  function check() {
+    const result = numberLine.judge(task, choice);
+    setHint(false);
+    setDone(result === 'correct');
+    setMessage(result === 'correct' ? task.feedback : retry[result]);
+  }
+  return (
+    <>
+      <header>
+        <LessonPip />
+        <div>
+          <b>{titles[lesson.topic]}</b>
+          <p>Puzzle {index + 1} of 3</p>
+        </div>
+        <span aria-hidden="true">
+          {[0, 1, 2].map((n) => (
+            <span key={n} className={n < index || (n === index && done) ? 'won' : ''}>
+              ★
+            </span>
+          ))}
+        </span>
+      </header>
+      <div className="line-card">
+        <h2 tabIndex={-1} ref={heading}>
+          {task.prompt}
+        </h2>
+        <Track task={task} choice={choice} done={done} move={(tick) => change({ tick })} />
+        <p className="line-value" aria-live="polite">
+          {live}
+        </p>
+        {region && (
+          <div className="line-toggles">
+            <div role="group" aria-label="Shade towards">
+              {(['left', 'right'] as const).map((side) => (
+                <button
+                  key={side}
+                  type="button"
+                  disabled={done}
+                  aria-pressed={choice.side === side}
+                  onClick={() => change({ side })}
+                >
+                  {side === 'left' ? 'Left' : 'Right'}
+                </button>
+              ))}
+            </div>
+            <div role="group" aria-label="Endpoint">
+              {[false, true].map((closed) => (
+                <button
+                  key={String(closed)}
+                  type="button"
+                  disabled={done}
+                  aria-pressed={choice.closed === closed}
+                  onClick={() => change({ closed })}
+                >
+                  {closed ? 'Closed' : 'Open'}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      <p role="status" className="line-bubble">
+        <b>{done ? '★ Spot on! ' : hint ? 'Hint: ' : 'Pip: '}</b>
+        {hint ? lesson.hints[index] : message}
+      </p>
+      <div className="line-actions">
+        {!done && (
+          <button type="button" aria-pressed={hint} onClick={() => setHint(!hint)}>
+            Hint
+          </button>
+        )}
+        <button type="button" className="line-go" onClick={done ? next : check}>
+          {done ? (index === 2 ? 'Try a question' : 'Next puzzle') : 'Check'}
+        </button>
+      </div>
+    </>
+  );
+}
+export function NumberLineLesson({ lesson, onFinish }: { lesson: Preview; onFinish: () => void }) {
+  const [index, setIndex] = useState(0);
+  return (
+    <section className="number-line" aria-label="Number line puzzles">
+      <Puzzle
+        key={index}
+        lesson={lesson}
+        index={index}
+        next={() => (index === 2 ? onFinish() : setIndex(index + 1))}
+      />
+    </section>
+  );
+}
