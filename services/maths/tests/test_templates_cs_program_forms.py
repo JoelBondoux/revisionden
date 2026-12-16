@@ -187,3 +187,19 @@ def test_a_wrong_answer_or_explanation_value_is_caught(slug, seed):
     assert _recheck(template, seed, more)
     assert _recheck(template, seed, bump)
     assert _recheck(template, seed, bump_first)
+
+
+@pytest.mark.parametrize("which,first,second", [
+    ("smallest", "x > 40", "x < 100"),   # medium for every x up to 40: no smallest
+    ("largest", "x < 10", "x > 5"),      # medium for every x from 10 up: no largest
+])
+def test_an_open_ended_range_cannot_pass_as_a_boundary(which, first, second):
+    # Lead 2026-12-16: the recheck fails when the answer it finds sits at the edge of its search.
+    from app.templates.alevel_cs_programs import _check_branch_boundary
+    code = (f"x = int(input(\"Enter a whole number: \"))\nif {first} then\n    print(\"high\")\n"
+            f"elseif {second} then\n    print(\"medium\")\nelse\n    print(\"low\")\nendif")
+    item = {"prompt": f"This program reads a whole number into x. What is the {which} whole "
+                      "number that makes it print medium?",
+            "code": code, "answer": {"accepted": ["0"]}, "explanation": ""}
+    errors = _check_branch_boundary({}, item)
+    assert errors == ["the whole numbers that print the word are not a bounded range"], errors
