@@ -512,3 +512,55 @@ test('no language of kinematics item repeats the numbers of a GCSE Physics motio
     seen.set(key, d.id);
   }
 });
+
+// A kinematics graph is described in words by its vertices (there is no drawn graph yet), written
+// so that a renderer could draw them as given: (t, value) pairs, whole numbers or one decimal place.
+const graphVertices = (d) =>
+  [...d.prompt.matchAll(/\((-?\d+(?:\.\d+)?), (-?\d+(?:\.\d+)?)\)/g)].map((m) => [m[1], m[2]]);
+
+test('kinematics graphs (Q2) has items, each a graph given by its vertices and checked by the engine', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q2');
+  assert.ok(leaf.length >= 12, `Q2 has only ${leaf.length} items`);
+  const graphs = new Map();
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    if (d.type === 'multiple_choice') {
+      assert.equal(d.verify?.options?.length, d.options.length, d.id);
+    } else {
+      assert.ok(d.verify.expression, `${d.id} has nothing for the engine to evaluate`);
+    }
+    assert.match(d.prompt, /(displacement|velocity)-time graph/, `${d.id} does not name its graph`);
+    assert.match(d.prompt, /t is the time in seconds/, `${d.id} does not say what t is`);
+    const vertices = graphVertices(d);
+    assert.ok(vertices.length >= 3, `${d.id} gives only ${vertices.length} vertices`);
+    assert.equal(vertices[0][0], '0', `${d.id} does not start at t = 0`);
+    vertices.forEach(([t, y], i) => {
+      for (const n of [t, y]) assert.match(n, /^-?\d+(\.\d)?$/, `${d.id} has the coordinate ${n}`);
+      if (i > 0) assert.ok(Number(t) > Number(vertices[i - 1][0]), `${d.id} goes back in time`);
+    });
+    const key = `${/displacement-time/.test(d.prompt) ? 's' : 'v'}:${vertices.join(' ')}`;
+    assert.ok(!graphs.has(key), `${d.id} uses the same graph as ${graphs.get(key)}`);
+    graphs.set(key, d.id);
+    assert.doesNotMatch(d.prompt, /\bthe deceleration\b/i, d.id);
+  }
+});
+
+test('no kinematics graphs item repeats the numbers of a GCSE Physics motion item', () => {
+  const numbers = (d) =>
+    [...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const gcse = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-3-4-4-t-/.test(d.id));
+  assert.ok(gcse.length >= 80, `only ${gcse.length} GCSE Physics motion items found`);
+  const seen = new Map(gcse.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q2');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});

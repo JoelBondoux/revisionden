@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths mechanics items (draft): 12 for kinematics graphs (DfE content reference Q2) in `content/items/alevel-maths/mechanics/kinematics/q2.json`, 4 learning points with 3 items each, every item with a hint, an explanation and a DfE citation. Graphs are described by their vertices in the question text; there is no drawn graph yet. Quote check 12 of 12 exact. The maths engine works out the 10 numeric answers and proves the numbers in the 2 multiple choice items; it refused all 12 when each was made wrong. No item shares its numbers with a GCSE Physics motion item. Blind answer, adversarial review and the fact-check stage were not run (no spend approved). No Pearson document was read or quoted.
