@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths mechanics items (draft): 12 for the constant acceleration formulae (DfE content reference Q3) in `content/items/alevel-maths/mechanics/kinematics/`, 4 learning points with 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 12 of 12 exact. The maths engine works out the 8 numeric answers and the pair of times, and proves the algebra of the 3 multiple choice items on deriving the formulae; it refused all 12 when each was made wrong. No item shares its numbers with a GCSE Physics motion item. Blind answer, adversarial review and the fact-check stage were not run (no spend approved). No Pearson document was read or quoted.

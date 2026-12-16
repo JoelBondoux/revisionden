@@ -470,3 +470,50 @@ test('no two vectors items are built on the same vector', () => {
   });
   assert.ok(pythagorean.length <= 2, `${pythagorean.map((d) => d.id)} all use a 3-4-5 triangle`);
 });
+
+test('constant acceleration formulae (Q3) has items, every answer checked by the engine', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q3');
+  assert.ok(leaf.length >= 9, `Q3 has only ${leaf.length} items`);
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    if (d.type === 'multiple_choice') {
+      // A step of a derivation is proved as algebra: the key true, every other option false.
+      assert.equal(d.verify?.options?.length, d.options.length, d.id);
+    } else if (d.verify.method) {
+      assert.equal(d.verify.method, 'solve', d.id);
+      assert.equal(d.verify.real, true, d.id);
+    } else {
+      assert.ok(d.verify.expression, `${d.id} has nothing for the engine to evaluate`);
+    }
+    // g is given wherever it is needed, and its value limits the figures asked for.
+    if (/gravity|vertically|dropped|falls/.test(d.prompt)) {
+      assert.match(d.prompt, /g = 9\.8 m\/s²/, `${d.id} does not state g`);
+      assert.equal(d.answer.significant_figures, 2, d.id);
+    }
+    // "The deceleration" may be answered with either sign (owner's ruling); these items ask for
+    // an acceleration under a stated direction, where the sign is part of the answer.
+    assert.doesNotMatch(d.prompt, /\bthe deceleration\b/i, d.id);
+  }
+});
+
+test('no constant acceleration item repeats the numbers of a GCSE Physics motion item, or of another', () => {
+  const numbers = (d) =>
+    [...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const gcse = content.items
+    .map(({ data }) => data)
+    .filter((d) =>
+      /^gcse-physics-3-4-4-t-(acceleration|uniform-acceleration|slowing-down|braking)/.test(d.id),
+    );
+  assert.ok(gcse.length >= 40, `only ${gcse.length} GCSE Physics motion items found`);
+  const seen = new Map(gcse.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q3' && d.type !== 'multiple_choice');
+  assert.ok(leaf.length >= 8, `only ${leaf.length} numeric items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
