@@ -489,6 +489,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `answer.also_accept` lists its negative with that note; no question asks for a magnitude or
   size. `packages/core/src/s8-physics-marking.test.ts` pins it: 4 right with no note, −4
   right with the note, a negative distance wrong.
+- GCSE Physics slowing-down questions (S8, 2026-12-15): a car that slows from one velocity to
+  another without stopping, from `services/maths/app/templates/gcse_physics_slowing.py` on
+  leaf `gcse-physics-3-4-4`, relying on `gcse-physics-result-uniform-acceleration` and
+  `gcse-physics-result-deceleration`. 3 templates, 15 draft items, look-alike family
+  `slowing-down`: the distance (difficulty 3), the deceleration (3; stored positive, its
+  negative also accepted with the note) and the final velocity by an exact square root (4,
+  three marks). Initial velocity 6 to 30 m/s, final velocity 2 m/s or more and at least 2 m/s
+  lower, deceleration 1 to 8 m/s², distance 4 to 200 m, whole numbers, nothing rounded. The
+  braking rules apply, and (lead, 2026-12-15) no question uses an (initial velocity,
+  deceleration) pair that a braking item uses. The owner approved all 15 on 2026-12-16 (a `human-approval` check on each);
+  they stay draft until the rest of the verification pipeline runs.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
@@ -547,7 +558,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 97 templates, 485 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
+  lists: 100 templates, 500 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
@@ -1153,6 +1164,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   group gives; the options are every NOT pattern of the same letters), each its own family
   (`cs-kmap-fewest-groups`, `cs-kmap-group-term`), 14 draft items that list `facts` (no new
   fact) and need individual human approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+- A-Level CS flip-flop and adder forms (S5, 2026-12-15): 1.4.3 (e) has four families, adding
+  `adder-chain-carries` (how many of four chained full adders give a carry out; answers 0 to 4
+  spread evenly) and `flip-flop-timeline` (Q after each of four rising edges, with Q stated before
+  the first edge and D given as a timeline holding a pulse between edges), each its own family
+  (`cs-adder-chain-carries`, `cs-flip-flop-timeline`), 14 draft items that list `facts` (no new
+  fact) and need individual human approval. The owner approved all 14 on 2026-12-16 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the

@@ -107,3 +107,32 @@ describe('GCSE physics braking items, as a student types the answer', () => {
     expect(right(distance!, typed)).toBe(false);
   });
 });
+
+// The same ruling for a car that slows down without stopping.
+describe('GCSE physics slowing-down items, as a student types the answer', () => {
+  const items = load('gcse-physics-3-4-4-slowing-down-find-deceleration');
+  const velocity = load('gcse-physics-3-4-4-slowing-down-find-final-velocity')[0]!;
+
+  it('has five committed find-deceleration items', () => {
+    expect(items).toHaveLength(5);
+  });
+
+  it.each(items.map((item) => [item.answer.value, item] as const))(
+    'marks a deceleration of %s m/s² right, and its negative right with the note',
+    (value, item) => {
+      const note = `A deceleration is written as a positive number: ${value} m/s², not −${value} m/s².`;
+      expect(item.answer.also_accept).toEqual([{ value: `-${value}`, note }]);
+      expect(markNumeric(item.answer, value)).toEqual({ correct: true, score: 1 });
+      expect(markNumeric(item.answer, `-${value}`)).toEqual({ correct: true, score: 1, note });
+      expect(markNumeric(item.answer, `−${value} m/s²`)).toEqual({ correct: true, score: 1, note });
+      expect(right(item, `-${value}0`)).toBe(false);
+      expect(right(item, '0')).toBe(false);
+    },
+  );
+
+  it('marks a negative final velocity wrong', () => {
+    expect(velocity.answer.also_accept).toBeUndefined();
+    expect(right(velocity, velocity.answer.value)).toBe(true);
+    expect(right(velocity, `-${velocity.answer.value}`)).toBe(false);
+  });
+});
