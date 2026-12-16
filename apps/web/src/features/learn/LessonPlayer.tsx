@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { BalanceStep } from '../interactive/BalanceStep';
+import { FactorGrid } from '../interactive/FactorGrid';
 import { useOnScreenContent } from '../feedback/details';
 import { LessonAvatar } from '../juice/pip/LessonAvatar';
 import { LessonPip } from '../juice/pip/LessonPip';
@@ -143,6 +144,7 @@ function Feedback({
 
 interface LessonPlayerProps {
   title: string;
+  factorGrid?: boolean;
   items: LearnItem[];
   draftContent: boolean;
   intro?: string;
@@ -204,6 +206,13 @@ function RightAnswerEffects({ combo }: { combo: number }) {
 export function LessonPlayer(props: LessonPlayerProps) {
   const [ready, setReady] = useState(false);
   const puzzles = props.items.filter((i) => i.type === 'balance');
+  if (!ready && props.factorGrid && props.draftContent)
+    return (
+      <>
+        <FactorGrid onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
   if (!ready && puzzles.length === 3)
     return (
       <>

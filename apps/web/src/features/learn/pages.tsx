@@ -53,6 +53,7 @@ export function TopicLessonPage() {
           title={lesson.data.items[0]?.topicTitle ?? 'Lesson'}
           items={lesson.data.items}
           draftContent={lesson.data.draftContent}
+          factorGrid={lesson.data.factorGrid}
           emptyAction={
             lesson.data.items.length === 0 ? <ReadyTopicLink topicId={topicId} /> : undefined
           }
