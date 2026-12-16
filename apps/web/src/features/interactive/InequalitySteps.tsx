@@ -40,6 +40,7 @@ type Move = {
   sign: string;
   choices: [string, string];
   correct: string;
+  detour: { left: string; right: number };
   retry: string;
   clue: string;
 };
@@ -58,6 +59,7 @@ const rounds: Round[] = [
         sign: '>',
         choices: ['÷ 2', '× 2'],
         correct: '÷ 2',
+        detour: { left: '4x', right: 20 },
         retry: 'Doubling gives 4x > 20. We want just one x. Try halving both sides.',
         clue: 'Two equal groups weigh more than 10. How much must one group weigh?',
       },
@@ -74,6 +76,7 @@ const rounds: Round[] = [
         sign: '<',
         choices: ['− 5', '+ 5'],
         correct: '+ 5',
+        detour: { left: '3x − 10', right: 11 },
         retry: 'Taking 5 more leaves 3x − 10. Undo the subtraction instead.',
         clue: 'What cancels the −5?',
       },
@@ -83,6 +86,7 @@ const rounds: Round[] = [
         sign: '<',
         choices: ['÷ 3', '× 3'],
         correct: '÷ 3',
+        detour: { left: '9x', right: 63 },
         retry: 'Tripling gives 9x < 63. We only need one x.',
         clue: 'Split each side into three equal groups.',
       },
@@ -99,6 +103,7 @@ const rounds: Round[] = [
         sign: '≥',
         choices: ['+ 7', '− 7'],
         correct: '− 7',
+        detour: { left: '14 − 2x', right: 8 },
         retry: 'Adding 7 gives 14 − 2x ≥ 8. Remove the 7 instead.',
         clue: 'Cancel the 7 to leave −2x on its own.',
       },
@@ -108,6 +113,7 @@ const rounds: Round[] = [
         sign: '≥',
         choices: ['÷ 2', '÷ (−2)'],
         correct: '÷ (−2)',
+        detour: { left: '−x', right: -3 },
         retry: 'Dividing by 2 leaves −x ≥ −3. Which divisor gives positive x?',
         clue: 'Divide by the whole coefficient, including its minus sign.',
       },
@@ -124,19 +130,21 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
   const task = numberLine.lessons.a22[index]!;
   const region = task.region!;
   const [step, setStep] = useState(0);
+  const [preview, setPreview] = useState(false);
   const [testing, setTesting] = useState(false);
   const [selected, setSelected] = useState<number[]>([]);
   const [feedback, setFeedback] = useState('');
   const [won, setWon] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const move = moves[step];
+  const shown = preview ? move?.detour : move;
   const sign = move?.sign ?? (region.closed ? '≤' : region.side === 'left' ? '<' : '>');
   const goal = 'x ' + sign + ' ' + task.target;
   const works = (n: number) =>
     n === task.target ? region.closed : region.side === 'left' ? n < task.target : n > task.target;
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
-  }, [step, testing, won]);
+  }, [step, testing, won, preview]);
   function test() {
     const missed = numbers.find((n) => works(n) !== selected.includes(n));
     if (missed === undefined) {
@@ -153,7 +161,7 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
       <div className="line-card inequality">
         <p className="round-label">{testing ? '2 · Test numbers' : '1 · Balance'}</p>
         <h2 ref={heading} tabIndex={-1}>
-          {move ? move.left + ' ' + sign + ' ' + String(move.right).replace('-', '−') : goal}
+          {shown ? shown.left + ' ' + sign + ' ' + String(shown.right).replace('-', '−') : goal}
         </h2>
         {testing ? (
           <>
@@ -185,36 +193,50 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
         ) : (
           <>
             <AnimatedScale
-              left={move?.left ?? 'x'}
+              left={shown?.left ?? 'x'}
               sign={sign}
-              right={move?.right ?? task.target}
+              right={shown?.right ?? task.target}
             />
-            {move && (
-              <>
-                <p>Do the same to both sides</p>
-                <div className="number-picks" key={step}>
-                  {move.choices.map((op) => (
-                    <button
-                      type="button"
-                      key={op}
-                      onClick={() => {
-                        if (op !== move.correct) {
-                          setFeedback(move.retry);
-                          return;
-                        }
-                        setStep(step + 1);
-                        setFeedback(
-                          op === '÷ (−2)'
-                            ? 'Dividing by a negative flips the sign. For example, 6 > 2 becomes −3 < −1.'
-                            : op + ' on both sides. ' + (moves[step + 1]?.clue ?? meaning),
-                        );
-                      }}
-                    >
-                      {op}
-                    </button>
-                  ))}
-                </div>
-              </>
+            {preview ? (
+              <button
+                type="button"
+                className="line-go"
+                onClick={() => {
+                  setPreview(false);
+                  setFeedback('');
+                }}
+              >
+                Undo and try again
+              </button>
+            ) : (
+              move && (
+                <>
+                  <p>Do the same to both sides</p>
+                  <div className="number-picks" key={step}>
+                    {move.choices.map((op) => (
+                      <button
+                        type="button"
+                        key={op}
+                        onClick={() => {
+                          if (op !== move.correct) {
+                            setPreview(true);
+                            setFeedback(move.retry);
+                            return;
+                          }
+                          setStep(step + 1);
+                          setFeedback(
+                            op === '÷ (−2)'
+                              ? 'Dividing by a negative flips the sign. For example, 6 > 2 becomes −3 < −1.'
+                              : op + ' on both sides. ' + (moves[step + 1]?.clue ?? meaning),
+                          );
+                        }}
+                      >
+                        {op}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )
             )}
           </>
         )}

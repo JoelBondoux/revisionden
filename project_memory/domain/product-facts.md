@@ -2345,7 +2345,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   prop (owner's note). Puzzle moves are never stored.
 - AP2 adds draft number-line starts for GCSE Maths Higher N1 (ordering), P3 (probability)
   and A22 (linear inequalities). A22 reuses the animated balance with a tilt guided by
-  the inequality. Pupils test numbers in the original expression, then choose a comparison
+  the inequality. A move that does not isolate x shows the resulting load until the pupil
+  undoes it. Pupils test numbers in the original expression, then choose a comparison
   in words to draw the ray and endpoint together. Each uses three existing items and their hints. The one-topic
   weak-spot rule still applies. The preview also needs draft serving, all three selectable
   sources with hints and a separate ordinary question. Only ordinary answers count.

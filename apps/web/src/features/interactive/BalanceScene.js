@@ -488,8 +488,9 @@ export function createScene(
       const rows = [];
       let row = { w: 0, h: 0, its: [] };
       for (const it of list) {
-        const w = it.kind === 'bag' ? 35 : 15,
-          h = it.kind === 'bag' ? 40 : 15;
+        const size = it.size ?? 1;
+        const w = (it.kind === 'bag' ? 35 : 15) * size,
+          h = (it.kind === 'bag' ? 40 : 15) * size;
         if (row.w + w > 146 && row.its.length) {
           rows.push(row);
           row = { w: 0, h: 0, its: [] };
@@ -893,10 +894,10 @@ export function createScene(
     svg.addEventListener('pointerup', drop);
     svg.addEventListener('pointercancel', drop);
 
-    // Redraw everything in the current look, keeping the puzzle exactly where it is.
     // An inequality describes a range, so a bag has no single known weight.
     // Show one possible tilt. Signed quantities sit on the pan as algebra tiles.
     function compare(left, sign, right) {
+      const previous = { L: onSide('L'), R: onSide('R') };
       const bags = /^(\d*)x$/.exec(left);
       const tilt = sign === '>' || sign === '≥' ? -9 : 9;
       if (comparison && comparison.tilt === tilt && !RM) thv = -tilt * 5;
@@ -909,9 +910,31 @@ export function createScene(
       items.length = 0;
       if (bags) for (let i = 0; i < Number(bags[1] || 1); i++) add('bag', 'L');
       for (let i = 0; i < right; i++) add('cube', 'R');
-      for (const side of ['L', 'R']) relayout(side, { instant: true });
+      for (const side of ['L', 'R']) {
+        const pieces = onSide(side);
+        // Fit even the tripled load (nine bags and 63 cubes) below the beam.
+        const compact = pieces.length > (side === 'L' ? 4 : 27);
+        if (compact) for (const piece of pieces) piece.size = 0.6;
+        relayout(side, { instant: true });
+        const before = previous[side];
+        if (RM || !before.length) continue;
+        pieces.forEach((piece, i) => {
+          // Extra copies spring from the original pieces, which slide into position.
+          const source = before[i % before.length];
+          const copy = i >= before.length;
+          fly(piece, {
+            from: [source.x, source.y],
+            keep: true,
+            arc: copy ? 32 : 5,
+            spin: copy ? 14 : 0,
+            dur: copy ? 460 : 280,
+            delay: copy ? Math.min(300, (i - before.length) * 24) : 0,
+          });
+        });
+      }
       restyle();
     }
+    // Redraw everything in the current look, keeping the puzzle exactly where it is.
     function restyle() {
       $('#defs', svg).innerHTML = defs();
       $('#back', svg).innerHTML =
@@ -932,7 +955,7 @@ export function createScene(
         if (mode[s]) relayout(s, { instant: true });
       }
       for (const it of items) {
-        it.el.innerHTML = `<g transform="scale(1.3)">${it.kind === 'bag' ? bagArt() : cubeArt()}</g>`;
+        it.el.innerHTML = `<g transform="scale(${1.3 * (it.size ?? 1)})">${it.kind === 'bag' ? bagArt() : cubeArt()}</g>`;
         if (it.opened) openLook(it);
       }
       setMood(mood);

@@ -3,7 +3,7 @@
 The screenshots show the built app with a stubbed lesson response and real source hints.
 The three rows per topic follow the order of play. Each row links to the opening state
 and the marker after a successful check. Captures use a 390 × 844 viewport with reduced
-motion, except for the full-page 320 px examples with text enlarged to 200%.
+motion, except for the two doubling examples with motion enabled. The full-page 320 px examples use 200% text.
 
 | Topic | Source suffix | Task                   | Start                                           | Solved                                      |
 | ----- | ------------- | ---------------------- | ----------------------------------------------- | ------------------------------------------- |
@@ -28,5 +28,8 @@ motion, except for the full-page 320 px examples with text enlarged to 200%.
 [N1](n1-320-3-start-light-doodle-diary.png) · [P3](p3-320-3-start-light-doodle-diary.png) · [A22](a22-320-3-start-light-doodle-diary.png)
 
 ## Example feedback
+
+With motion enabled, choosing ×2 on the first balance shows [the extra pieces moving](a22-double-motion.png)
+and [four bags against twenty cubes](a22-double-result.png). The learner can inspect the result before undoing the move.
 
 [Source hint](a22-390-3-hint-light-doodle-diary.png) · [Try again](n1-390-1-retry-light-doodle-diary.png) · [Pixel Arcade](a22-390-3-win-dark-pixel-arcade.png)

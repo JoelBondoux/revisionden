@@ -52,12 +52,32 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
         await expect(area.locator('.balance svg.scene')).toBeVisible();
         if (i === 0) await expect(area.locator('.scene .bag')).toHaveCount(2);
         await expect(slider).toHaveCount(0);
-        if (i === 0) {
-          await auditStage();
-          await press('× 2');
-          await expect(area.getByRole('status')).toContainText('4x');
+        if (i === 0) await auditStage();
+        const moves = [
+          [['× 2', '4x > 20', '÷ 2']],
+          [
+            ['− 5', '3x − 10 < 11', '+ 5'],
+            ['× 3', '9x < 63', '÷ 3'],
+          ],
+          [
+            ['+ 7', '14 − 2x ≥ 8', '− 7'],
+            ['÷ 2', '−x ≥ −3', '÷ (−2)'],
+          ],
+        ] as const;
+        for (const [wrong, outcome, correct] of moves[i]!) {
+          const heading = area.getByRole('heading');
+          const original = await heading.innerText();
+          await press(wrong);
+          await expect(heading).toHaveText(outcome);
+          if (i === 0) {
+            await expect(area.locator('.scene .bag')).toHaveCount(4);
+            await expect(area.locator('.scene .cube')).toHaveCount(20);
+          }
+          await press('Undo and try again');
+          await expect(heading).toHaveText(original);
+          if (i === 0) await expect(area.locator('.scene .cube')).toHaveCount(10);
+          await press(correct);
         }
-        for (const op of [['÷ 2'], ['+ 5', '÷ 3'], ['− 7', '÷ (−2)']][i]!) await press(op);
         await press('Test numbers');
         await expect(slider).toHaveCount(0);
         if (i === 0) {
