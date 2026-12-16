@@ -674,6 +674,57 @@ the ones their working leans on in `relies_on`.
 - **Not run:** blind answer, adversarial review and the fact-check stage. Model checks are capped
   (lead ruling 2026-12-09) and no budget was given for this strand.
 
+## Items, Pure: numerical methods (I1 to I4)
+
+37 draft items in `content/items/alevel-maths/pure/numerical-methods/` (`i1.json` to `i4.json`): 21
+numeric and 16 multiple choice. 11 learning points, at least 3 items each. Every item has a hint
+and an explanation. Written engine-first: the `trapezium` and `newton_raphson` checks
+(`services/maths/app/numerical.py`, #957) were built before any item.
+
+| Reference | Items | Learning points                                                                                            |
+| --------- | ----- | ---------------------------------------------------------------------------------------------------------- |
+| I1        | 9     | locating a root by change of sign; a root to a given accuracy; when change of sign fails                   |
+| I2        | 14    | using an iterative formula; rearranging and diagrams; the Newton-Raphson method; when Newton-Raphson fails |
+| I3        | 10    | trapezium rule with a function; trapezium rule from a table; over and under estimates                      |
+| I4        | 4     | numerical methods in context                                                                               |
+
+- **Answers.** All 21 numeric items pass the maths engine. 17 are worked out by the engine from
+  what the question gives: `trapezium` (7: three from a function and its limits, four from a table
+  of values), `sequence` with `first` and `next` for an iteration (4), `newton_raphson` (5) and
+  `derivative` at a point (1). The other 4 ask for a value of the function at a number, or the
+  area of two rectangles, and the engine evaluates that expression of the question's own numbers.
+  A test holds every trapezium, Newton-Raphson and iteration item to an engine method.
+- **Newton-Raphson items.** Three use polynomials, where every step is a fraction. Two more, for
+  e^x - 3x (two steps) and cos x - x (one step), were written with the others and held back until
+  the engine could follow a step that is not a fraction without carrying an approximation (#986);
+  they were added afterwards, unchanged, as I2 items 0113 and 0114.
+- **Wrong answers are refused.** Each of the 21 answers was changed by one digit and
+  `pnpm content:validate` refused all 21.
+- **One answer was wrong as first written** and was caught before the engine saw it: the build
+  step checks every number in an explanation numerically, and it refused a third term of the
+  population iteration (I4) that had been mis-keyed. The item now carries the engine's value.
+- **Multiple choice (16)** has no engine check of the option. 7 carry an engine proof of the fact
+  they turn on (a change of sign in the interval, a rearrangement as an identity, the roots of a
+  factorised quadratic, a zero gradient). The other 9 are about why a method works or fails
+  (a discontinuity, a repeated root, cobweb and staircase diagrams, chords above or below a
+  curve, a nearly horizontal tangent) and were checked by the writer only.
+- **Iterations start at x_1**, as `sequence` counts terms: "find x_3" is two uses of the formula.
+  Newton-Raphson items say how many times the method is used.
+- **Diagrams.** No item needs a diagram: cobweb and staircase diagrams are described in words.
+- **Citations.** One DfE citation per item, `supports: ["question"]`, with the quote its content
+  reference has in the topic tree.
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 30 items, 35 facts: 9
+  carry an engine proof. The other 26 have none: the change of sign rule, the Newton-Raphson
+  formula, the trapezium rule formula, and the statements about diagrams and over and under
+  estimates.
+
+### Checks run (2026-12-15)
+
+- Quote check: 37 of 37 exact.
+- `pnpm content:validate`: content valid, engine checks included.
+- **Not run:** blind answer, adversarial review and the fact-check stage. No spend is approved
+  (lead ruling 2026-12-15); the items stay draft until those run under a budget the owner approves.
+
 ## Items, Pure: vectors (J1 to J5)
 
 48 draft items in `content/items/alevel-maths/pure/vectors/` (`j1.json` to `j5.json`): 37 numeric
@@ -724,6 +775,6 @@ the strand asks.
 - **Not on this course, so not asked:** the scalar (dot) product and the equation of a line.
 - **Quotes.** 48 of 48 exact against the DfE document. No Pearson document was opened or quoted,
   and no item names the board.
-- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). 38
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). 39
   items list `facts` (9 distinct statements, none with an engine proof: they are definitions and
   rules in words).
