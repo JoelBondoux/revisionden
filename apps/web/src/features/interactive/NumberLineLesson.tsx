@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { numberLine, type LessonResponse } from '@revisionden/core';
 import { LessonPip } from '../juice/pip/LessonPip';
+import { InequalitySteps } from './InequalitySteps';
 import './number-line.css';
 
 type Preview = NonNullable<LessonResponse['numberLine']>;
@@ -9,11 +10,11 @@ const titles = { n1: 'Ordering numbers', p3: 'Probability scale', a22: 'Inequali
 const instructions = {
   n1: 'Slide the marker onto your choice.',
   p3: 'Slide the marker to the probability.',
-  a22: 'Place the endpoint. Choose which way to shade and whether to include it.',
+  a22: 'Slide to the boundary. Choose a side. Open leaves the boundary out, closed includes it.',
 };
 const retry = {
   position: 'Try another spot. The marker hasn’t quite landed yet.',
-  direction: 'That’s the spot! Try the other direction.',
+  direction: 'Try the other side.',
   endpoint: 'Should we include the endpoint? Open leaves it out. Closed keeps it in.',
 };
 function symbol({ side, closed }: numberLine.Choice) {
@@ -23,11 +24,13 @@ function Track({
   task,
   choice,
   done,
+  shaded,
   move,
 }: {
   task: Task;
   choice: numberLine.Choice;
   done: boolean;
+  shaded: boolean;
   move: (tick: number) => void;
 }) {
   const { min, max, region, points } = task;
@@ -35,18 +38,19 @@ function Track({
   const at = percent(choice.tick);
   const value = numberLine.label(task, choice.tick);
   const left = choice.side === 'left';
-  const spoken = region
-    ? value +
-      ', shaded to the ' +
-      choice.side +
-      ', endpoint ' +
-      (choice.closed ? 'included' : 'excluded')
-    : value;
+  const spoken =
+    region && shaded
+      ? value +
+        ', shaded to the ' +
+        choice.side +
+        ', endpoint ' +
+        (choice.closed ? 'included' : 'excluded')
+      : value;
   return (
     <div className="line-track">
       <div className="line-track__drawing" aria-hidden="true">
         <div className="line-track__axis" />
-        {region && (
+        {region && shaded && (
           <div
             className={'line-track__ray ' + choice.side}
             style={
@@ -67,7 +71,7 @@ function Track({
               className={'line-track__tick' + (highlighted ? ' picked' : '')}
               style={{ left: percent(tick) }}
             >
-              {show && (
+              {show && !(region && tick === choice.tick) && (
                 <span style={{ top: highlighted && points?.[0] === tick ? '2em' : '1em' }}>
                   {numberLine.label(task, tick)}
                 </span>
@@ -98,6 +102,9 @@ function Track({
 }
 function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next: () => void }) {
   const task = numberLine.lessons[lesson.topic][index]!;
+  const [drawing, setDrawing] = useState(!task.region);
+  const [shaded, setShaded] = useState(false);
+  const [incorrect, setIncorrect] = useState(false);
   const [choice, setChoice] = useState<numberLine.Choice>({
     tick: task.start,
     side: 'left',
@@ -109,20 +116,36 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
-  }, []);
+  }, [drawing]);
   const value = numberLine.label(task, choice.tick);
   const region = task.region;
-  const live = region ? 'x ' + symbol(choice) + ' ' + value : 'Marker at ' + value;
+  const live = region
+    ? shaded
+      ? 'Your line: x ' + symbol(choice) + ' ' + value
+      : 'Choose left or right'
+    : 'Marker at ' + value;
   function change(patch: Partial<numberLine.Choice>) {
+    if (patch.side) setShaded(true);
+    setIncorrect(false);
     setChoice({ ...choice, ...patch });
     setHint(false);
     setMessage(instructions[lesson.topic]);
   }
   function check() {
-    const result = numberLine.judge(task, choice);
+    const result = region && !shaded ? 'unshaded' : numberLine.judge(task, choice);
     setHint(false);
+    setIncorrect(result !== 'correct');
     setDone(result === 'correct');
-    setMessage(result === 'correct' ? task.feedback : retry[result]);
+    if (result === 'unshaded') setMessage('Try choosing a side to shade.');
+    else if (result === 'direction')
+      setMessage(
+        region?.side === 'right'
+          ? 'Not quite. Greater values are on the right. Try shading towards 6.'
+          : 'Not quite. Smaller values are on the left. Try shading towards ' +
+              (task.target - 1) +
+              '.',
+      );
+    else setMessage(result === 'correct' ? task.feedback : retry[result]);
   }
   return (
     <>
@@ -140,59 +163,75 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
           ))}
         </span>
       </header>
-      <div className="line-card">
-        <h2 tabIndex={-1} ref={heading}>
-          {task.prompt}
-        </h2>
-        <Track task={task} choice={choice} done={done} move={(tick) => change({ tick })} />
-        <p className="line-value" aria-live="polite">
-          {live}
-        </p>
-        {region && (
-          <div className="line-toggles">
-            <div role="group" aria-label="Shade towards">
-              {(['left', 'right'] as const).map((side) => (
-                <button
-                  key={side}
-                  type="button"
-                  disabled={done}
-                  aria-pressed={choice.side === side}
-                  onClick={() => change({ side })}
-                >
-                  {side === 'left' ? 'Left' : 'Right'}
-                </button>
-              ))}
-            </div>
-            <div role="group" aria-label="Endpoint">
-              {[false, true].map((closed) => (
-                <button
-                  key={String(closed)}
-                  type="button"
-                  disabled={done}
-                  aria-pressed={choice.closed === closed}
-                  onClick={() => change({ closed })}
-                >
-                  {closed ? 'Closed' : 'Open'}
-                </button>
-              ))}
-            </div>
+      {!drawing ? (
+        <InequalitySteps index={index} draw={() => setDrawing(true)} />
+      ) : (
+        <>
+          <div className={'line-card' + (region ? ' draw-line' : '')}>
+            {region && <p className="round-label">3 · Draw it</p>}
+            <h2 tabIndex={-1} ref={heading}>
+              {region
+                ? 'Show x ' + symbol({ ...region, tick: task.target }) + ' ' + task.target
+                : task.prompt}
+            </h2>
+            <Track
+              task={task}
+              choice={choice}
+              done={done}
+              shaded={shaded}
+              move={(tick) => change({ tick })}
+            />
+            <p className="line-value" aria-live="polite">
+              {incorrect && region && '✕ '}
+              {live}
+            </p>
+            {region && (
+              <div className="line-toggles">
+                <div role="group" aria-label="Shade towards">
+                  {(['left', 'right'] as const).map((side) => (
+                    <button
+                      key={side}
+                      type="button"
+                      disabled={done}
+                      aria-pressed={shaded && choice.side === side}
+                      onClick={() => change({ side })}
+                    >
+                      {side === 'left' ? 'Left' : 'Right'}
+                    </button>
+                  ))}
+                </div>
+                <div role="group" aria-label="Endpoint">
+                  {[false, true].map((closed) => (
+                    <button
+                      key={String(closed)}
+                      type="button"
+                      disabled={done}
+                      aria-pressed={choice.closed === closed}
+                      onClick={() => change({ closed })}
+                    >
+                      {closed ? 'Closed' : 'Open'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      <p role="status" className="line-bubble">
-        <b>{done ? '★ Spot on! ' : hint ? 'Hint: ' : 'Pip: '}</b>
-        {hint ? lesson.hints[index] : message}
-      </p>
-      <div className="line-actions">
-        {!done && (
-          <button type="button" aria-pressed={hint} onClick={() => setHint(!hint)}>
-            Hint
-          </button>
-        )}
-        <button type="button" className="line-go" onClick={done ? next : check}>
-          {done ? (index === 2 ? 'Try a question' : 'Next puzzle') : 'Check'}
-        </button>
-      </div>
+          <p role="status" className="line-bubble">
+            <b>{done ? '★ Spot on! ' : hint ? 'Hint: ' : 'Pip: '}</b>
+            {hint ? lesson.hints[index] : message}
+          </p>
+          <div className="line-actions">
+            {!done && (
+              <button type="button" aria-pressed={hint} onClick={() => setHint(!hint)}>
+                Hint
+              </button>
+            )}
+            <button type="button" className="line-go" onClick={done ? next : check}>
+              {done ? (index === 2 ? 'Try a question' : 'Next puzzle') : 'Check'}
+            </button>
+          </div>
+        </>
+      )}
     </>
   );
 }

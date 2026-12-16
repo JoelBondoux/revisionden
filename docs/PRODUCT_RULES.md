@@ -642,11 +642,15 @@ answer keys travel with that preview. The lesson leaves the three examples out o
 session's marked queue, including warm-ups. If a source or hint is unavailable, or there is
 no other question, it uses the normal lesson.
 
-| Topic | Source suffixes in order | What the pupil does                                                   |
-| ----- | ------------------------ | --------------------------------------------------------------------- |
-| N1    | 0009, 0010, 0011         | Compare negatives, decimals, then a fraction and a decimal            |
-| P3    | 0110, 0109, 0102         | Place impossible, certain and even chances on a scale                 |
-| A22   | 0110, 0101, 0102         | Set a boundary, shade a direction and include or exclude the endpoint |
+| Topic | Source suffixes in order | What the pupil does                                        |
+| ----- | ------------------------ | ---------------------------------------------------------- |
+| N1    | 0009, 0010, 0011         | Compare negatives, decimals, then a fraction and a decimal |
+| P3    | 0110, 0109, 0102         | Place impossible, certain and even chances on a scale      |
+| A22   | 0110, 0101, 0102         | Solve on a balance, test values, then draw the solution    |
+
+For A22 the learner applies an operation to both sides, then tries numbers in the
+original expression. Only after finding all the examples that work does the line appear.
+It starts unshaded. The target stays visible separately from the learner's drawing.
 
 The owner pulled one interactive (Brilliant-style) lesson forward from Stage 4 as a pilot:
 factorising quadratics (spec A4) with an area model, scope A only (x² + bx + c with b and c

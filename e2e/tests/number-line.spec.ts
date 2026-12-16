@@ -41,6 +41,41 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
         await b.press('Enter');
       };
       const slider = area.getByRole('slider');
+      async function auditStage() {
+        const audit = await axeWhenSettled(page, (b) =>
+          b.include('.number-line').withTags(WCAG_TAGS),
+        );
+        expect(audit.violations).toEqual([]);
+      }
+      async function solve(i: number) {
+        await expect(area.getByText('1 · Balance')).toBeVisible();
+        await expect(slider).toHaveCount(0);
+        if (i === 0) {
+          await auditStage();
+          await press('× 2');
+          await expect(area.getByRole('status')).toContainText('4x');
+        }
+        for (const op of [['÷ 2'], ['+ 5', '÷ 3'], ['− 7', '÷ (−2)']][i]!) await press(op);
+        await press('Test numbers');
+        await expect(slider).toHaveCount(0);
+        if (i === 0) {
+          await press('5');
+          await expect(area.getByRole('status')).toContainText('2 × 5 = 10');
+          await auditStage();
+          await press('5');
+        }
+        await press('Check numbers');
+        await expect(area.getByRole('status')).toContainText('Try');
+        for (const n of [
+          [6, 10],
+          [5, 6],
+          [1, 2, 3],
+        ][i]!)
+          await press(String(n));
+        await press('Check numbers');
+        await press('Draw it');
+      }
+      if (topic === 'a22') await solve(0);
       await expect(slider).toBeVisible();
       if (topic === 'p3') {
         const box = (await slider.boundingBox())!;
@@ -54,15 +89,13 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
         await page.mouse.up();
         await expect(slider).toHaveAttribute('aria-valuetext', '1');
       }
-      const audit = await axeWhenSettled(page, (b) =>
-        b.include('.number-line').withTags(WCAG_TAGS),
-      );
-      expect(audit.violations).toEqual([]);
+      await auditStage();
       await press('Hint');
       await expect(area.getByRole('status')).toContainText('First clue');
       await press('Check');
       await expect(area.getByRole('status')).toContainText('Try');
       for (const [i, target] of targets[topic].entries()) {
+        if (topic === 'a22' && i > 0) await solve(i);
         await slider.press('Home');
         for (let k = Number(await slider.getAttribute('min')); k < target; k++)
           await slider.press('ArrowRight');
@@ -84,8 +117,9 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
         }
         if (topic === 'a22') {
           if (i === 0) {
+            await press('Left');
             await press('Check');
-            await expect(area.getByRole('status')).toContainText('direction');
+            await expect(area.getByRole('status')).toContainText('Greater');
           }
           await press(i === 0 ? 'Right' : 'Left');
           if (i === 2) {

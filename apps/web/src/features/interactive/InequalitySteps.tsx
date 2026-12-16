@@ -1,0 +1,236 @@
+import { useEffect, useRef, useState } from 'react';
+import { numberLine } from '@revisionden/core';
+
+type Move = {
+  left: string;
+  right: number;
+  sign: string;
+  choices: [string, string];
+  correct: string;
+  retry: string;
+  clue: string;
+};
+type Round = {
+  moves: Move[];
+  numbers: number[];
+  meaning: string;
+  substitute: (x: number) => string;
+};
+const rounds: Round[] = [
+  {
+    moves: [
+      {
+        left: '2x',
+        right: 10,
+        sign: '>',
+        choices: ['÷ 2', '× 2'],
+        correct: '÷ 2',
+        retry: 'Doubling gives 4x > 20. We want just one x. Try halving both sides.',
+        clue: 'Two equal groups weigh more than 10. How much must one group weigh?',
+      },
+    ],
+    numbers: [4, 5, 6, 10],
+    substitute: (x) => '2 × ' + x + ' = ' + 2 * x + '. We need more than 10.',
+    meaning: 'Greater than 5. Exactly 5 is too small.',
+  },
+  {
+    moves: [
+      {
+        left: '3x − 5',
+        right: 16,
+        sign: '<',
+        choices: ['− 5', '+ 5'],
+        correct: '+ 5',
+        retry: 'Taking 5 more leaves 3x − 10. Undo the subtraction instead.',
+        clue: 'What cancels the −5?',
+      },
+      {
+        left: '3x',
+        right: 21,
+        sign: '<',
+        choices: ['÷ 3', '× 3'],
+        correct: '÷ 3',
+        retry: 'Tripling gives 9x < 63. We only need one x.',
+        clue: 'Split each side into three equal groups.',
+      },
+    ],
+    numbers: [5, 6, 7, 8],
+    substitute: (x) => '3 × ' + x + ' − 5 = ' + (3 * x - 5) + '. We need less than 16.',
+    meaning: 'Less than 7. Exactly 7 is too big.',
+  },
+  {
+    moves: [
+      {
+        left: '7 − 2x',
+        right: 1,
+        sign: '≥',
+        choices: ['+ 7', '− 7'],
+        correct: '− 7',
+        retry: 'Adding 7 gives 14 − 2x ≥ 8. Remove the 7 instead.',
+        clue: 'Cancel the 7 to leave −2x on its own.',
+      },
+      {
+        left: '−2x',
+        right: -6,
+        sign: '≥',
+        choices: ['÷ 2', '÷ (−2)'],
+        correct: '÷ (−2)',
+        retry: 'Dividing by 2 leaves −x ≥ −3. Which divisor gives positive x?',
+        clue: 'Divide by the whole coefficient, including its minus sign.',
+      },
+    ],
+    numbers: [1, 2, 3, 4],
+    substitute: (x) =>
+      '7 − 2 × ' + x + ' = ' + String(7 - 2 * x).replace('-', '−') + '. We need at least 1.',
+    meaning: '3 or less. The bar below the sign includes 3.',
+  },
+];
+
+export function InequalitySteps({ index, draw }: { index: number; draw: () => void }) {
+  const { moves, numbers, meaning, substitute } = rounds[index]!;
+  const task = numberLine.lessons.a22[index]!;
+  const region = task.region!;
+  const [step, setStep] = useState(0);
+  const [testing, setTesting] = useState(false);
+  const [selected, setSelected] = useState<number[]>([]);
+  const [feedback, setFeedback] = useState('');
+  const [won, setWon] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const move = moves[step];
+  const sign = move?.sign ?? (region.closed ? '≤' : region.side === 'left' ? '<' : '>');
+  const goal = 'x ' + sign + ' ' + task.target;
+  const works = (n: number) =>
+    n === task.target ? region.closed : region.side === 'left' ? n < task.target : n > task.target;
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, [step, testing, won]);
+  function test() {
+    const missed = numbers.find((n) => works(n) !== selected.includes(n));
+    if (missed === undefined) {
+      setWon(true);
+      setFeedback('Exactly! ' + meaning);
+      return;
+    }
+    setFeedback(
+      'Try again. ' + missed + (works(missed) ? ' works. ' : ' doesn’t work. ') + meaning,
+    );
+  }
+  return (
+    <>
+      <div className="line-card inequality">
+        <p className="round-label">{testing ? '2 · Test numbers' : '1 · Balance'}</p>
+        <h2 ref={heading} tabIndex={-1}>
+          {move ? 'Get x on its own' : goal}
+        </h2>
+        {testing ? (
+          <>
+            <p>{won ? 'Here’s what works' : 'Pick every number that works for x.'}</p>
+            <div className="number-picks">
+              {numbers.map((n) => (
+                <button
+                  type="button"
+                  key={n}
+                  aria-pressed={selected.includes(n)}
+                  disabled={won}
+                  onClick={() => {
+                    setFeedback(
+                      selected.includes(n)
+                        ? ''
+                        : substitute(n) + (works(n) ? ' Keep it!' : ' Tap again to remove it.'),
+                    );
+                    setSelected(
+                      selected.includes(n) ? selected.filter((v) => v !== n) : [...selected, n],
+                    );
+                  }}
+                >
+                  {won && <span>{works(n) ? '✓ ' : '✕ '}</span>}
+                  {n}
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className={'pans' + (sign === '>' || sign === '≥' ? ' heavier' : '')}>
+              <b>{move?.left ?? 'x'}</b>
+              <strong>{sign}</strong>
+              <b>{String(move?.right ?? task.target).replace('-', '−')}</b>
+              <svg viewBox="0 0 280 54" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  d="M119 50 L140 12 L161 50 Z"
+                  fill="var(--color-primary-soft)"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                />
+                <path
+                  className="beam"
+                  d="M53 6 L227 30"
+                  stroke="currentColor"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
+                <circle
+                  cx="140"
+                  cy="18"
+                  r="7"
+                  fill="var(--color-mastery-fill)"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                />
+              </svg>
+            </div>
+            {move && (
+              <>
+                <p>Do the same to both sides</p>
+                <div className="number-picks" key={step}>
+                  {move.choices.map((op) => (
+                    <button
+                      type="button"
+                      key={op}
+                      onClick={() => {
+                        if (op !== move.correct) {
+                          setFeedback(move.retry);
+                          return;
+                        }
+                        setStep(step + 1);
+                        setFeedback(
+                          op === '÷ (−2)'
+                            ? 'Dividing by a negative flips the sign. For example, 6 > 2 becomes −3 < −1.'
+                            : op + ' on both sides. ' + (moves[step + 1]?.clue ?? meaning),
+                        );
+                      }}
+                    >
+                      {op}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </div>
+      <p role="status" className="line-bubble">
+        <b>Pip: </b>
+        {feedback || (testing ? 'Tap a number to pick it. Tap again to put it back.' : move?.clue)}
+      </p>
+      {testing ? (
+        <button type="button" className="line-go" onClick={won ? draw : test}>
+          {won ? 'Draw it' : 'Check numbers'}
+        </button>
+      ) : (
+        !move && (
+          <button
+            type="button"
+            className="line-go"
+            onClick={() => {
+              setTesting(true);
+              setFeedback('');
+            }}
+          >
+            Test numbers
+          </button>
+        )
+      )}
+    </>
+  );
+}

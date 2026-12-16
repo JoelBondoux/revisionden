@@ -17,6 +17,12 @@ motion, except for the full-page 320 px examples with text enlarged to 200%.
 | A22   | 0101          | Open to the left       | [Light](a22-390-2-start-light-doodle-diary.png) | [Dark](a22-390-2-win-dark-doodle-diary.png) |
 | A22   | 0102          | Closed to the left     | [Light](a22-390-3-start-light-doodle-diary.png) | [Dark](a22-390-3-win-dark-doodle-diary.png) |
 
+## Inequalities, one step at a time
+
+1. [Choose a move on the balance](a22-390-1-start-light-doodle-diary.png). In the third puzzle, [dividing by a negative reverses the sign](a22-390-3-solved-dark-doodle-diary.png).
+2. [Try 5 in the original expression](a22-390-1-trial-dark-doodle-diary.png), then [see which numbers work](a22-390-1-test-dark-doodle-diary.png).
+3. [Start with no shading](a22-390-1-draw-dark-doodle-diary.png). [A reversed answer](a22-390-1-wrong-dark-doodle-diary.png) gets a correction while the target remains visible.
+
 ## Enlarged text
 
 [N1](n1-320-3-start-light-doodle-diary.png) · [P3](p3-320-3-start-light-doodle-diary.png) · [A22](a22-320-3-start-light-doodle-diary.png)

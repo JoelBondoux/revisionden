@@ -4,4 +4,4 @@
 
 ### What's new
 
-- In the preview, slide a marker to compare numbers, place probabilities and show which values solve an inequality.
+- In the preview, compare numbers and place probabilities on a line. For inequalities, tip the balance, test numbers and draw the solution.

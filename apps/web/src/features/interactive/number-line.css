@@ -248,3 +248,104 @@
 .number-line + .draft-note {
   margin-top: 10px;
 }
+.number-line {
+  & .inequality {
+    display: grid;
+    gap: 16px;
+    text-align: center;
+  }
+  & .round-label {
+    text-align: center;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  & .draw-line .line-track {
+    height: 7.6rem;
+  }
+  & .pans {
+    position: relative;
+    display: grid;
+    grid-template-columns: 38% 24% 38%;
+    align-items: end;
+    font: 800 clamp(1rem, 5vw, 1.5rem)/1.3 var(--font-heading);
+    padding: 14px 0 54px;
+    & b {
+      border: 2px solid;
+      border-bottom-width: 6px;
+      border-radius: 16px 16px 24px 24px;
+      background: var(--color-primary-soft);
+      padding: 12px 0;
+      transform: translateY(-6px);
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        left: calc(50% - 3px);
+        bottom: -18px;
+        width: 6px;
+        height: 18px;
+        background: currentColor;
+      }
+      transition: transform 0.4s ease;
+    }
+    & b:last-of-type {
+      transform: translateY(18px);
+    }
+    & strong {
+      font-size: 1.4em;
+      align-self: center;
+    }
+    & svg {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 54px;
+      left: 0;
+    }
+    & .beam {
+      transform-origin: center 18px;
+      transition: transform 0.4s ease;
+    }
+    &.heavier {
+      & b:first-of-type {
+        transform: translateY(18px);
+      }
+      & b:last-of-type {
+        transform: translateY(-6px);
+      }
+      & .beam {
+        transform: scaleY(-1);
+      }
+    }
+  }
+  & .number-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  & .number-picks button {
+    flex: 1 1 2em;
+    font-size: 1.25rem;
+    font-weight: 800;
+    box-shadow: 0 3px var(--line-edge);
+  }
+  & .number-picks button[aria-pressed='true'],
+  & .draw-line button[aria-pressed='true'] {
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+    box-shadow: none;
+    text-decoration: none;
+    transform: translateY(2px);
+  }
+  & .number-picks button[disabled] {
+    opacity: 1;
+    animation: line-win 0.35s ease;
+  }
+  & .number-picks button:active {
+    transform: translateY(3px);
+  }
+  & .number-picks button:focus-visible {
+    outline: 3px solid var(--line-edge);
+    outline-offset: 3px;
+  }
+}
