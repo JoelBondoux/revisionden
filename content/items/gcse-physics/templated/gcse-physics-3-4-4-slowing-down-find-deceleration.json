@@ -106,6 +106,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T20:37:38Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T01:03:45Z",
+          "notes": "The owner read all 15 questions of the three slowing-down templates (find the distance, the deceleration and the final velocity), with their answers, the also-accepted negative deceleration and its note, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -217,6 +225,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T20:37:40Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T01:03:45Z",
+          "notes": "The owner read all 15 questions of the three slowing-down templates (find the distance, the deceleration and the final velocity), with their answers, the also-accepted negative deceleration and its note, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -328,6 +344,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T20:37:41Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T01:03:45Z",
+          "notes": "The owner read all 15 questions of the three slowing-down templates (find the distance, the deceleration and the final velocity), with their answers, the also-accepted negative deceleration and its note, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -439,6 +463,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T20:37:43Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T01:03:45Z",
+          "notes": "The owner read all 15 questions of the three slowing-down templates (find the distance, the deceleration and the final velocity), with their answers, the also-accepted negative deceleration and its note, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -550,6 +582,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-15T20:37:45Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T01:03:45Z",
+          "notes": "The owner read all 15 questions of the three slowing-down templates (find the distance, the deceleration and the final velocity), with their answers, the also-accepted negative deceleration and its note, hints and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }

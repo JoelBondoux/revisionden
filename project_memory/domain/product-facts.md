@@ -487,7 +487,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   three marks). Initial velocity 6 to 30 m/s, final velocity 2 m/s or more and at least 2 m/s
   lower, deceleration 1 to 8 m/s², distance 4 to 200 m, whole numbers, nothing rounded. The
   braking rules apply, and (lead, 2026-12-15) no question uses an (initial velocity,
-  deceleration) pair that a braking item uses.
+  deceleration) pair that a braking item uses. The owner approved all 15 on 2026-12-16 (a `human-approval` check on each);
+  they stay draft until the rest of the verification pipeline runs.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
