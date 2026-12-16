@@ -204,7 +204,8 @@ RULE_TEMPLATES = {
     "hexadecimal-digits-needed",
     "define-a-problem", "define-a-problem-count", "boolean-which-row", "gate-circuit-output",
     "gate-find-input", "simplify-expression", "truth-table", "karnaugh-map-three-letters", "karnaugh-map-four-letters", "de-morgan",
-    "name-the-rule", "rule-apply", "rule-wrong-row", "full-adder", "d-type-flip-flop",
+    "name-the-rule", "rule-apply", "rule-wrong-row", "kmap-fewest-groups", "kmap-group-term",
+    "full-adder", "d-type-flip-flop",
     "bubble-sort-pass", "bubble-sort-pass-count", "insertion-sort-pass", "quick-sort-partition",
     "binary-search-steps", "shortest-distance", "stack-contents", "circular-queue-pointers",
     "tree-traversal",
@@ -522,6 +523,8 @@ LOOK_ALIKE = {
 
     # 1.4.3 (b)
     "cs-karnaugh": {"karnaugh-map-three-letters", "karnaugh-map-four-letters"},
+    "cs-kmap-fewest-groups": {"kmap-fewest-groups"},
+    "cs-kmap-group-term": {"kmap-group-term"},
 
     # 1.4.3 (c)
     "cs-rule-apply": {"rule-apply"},

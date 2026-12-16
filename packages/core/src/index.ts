@@ -64,3 +64,4 @@ export * from './interest-subjects';
 export * from './course-view';
 export * from './look-alikes';
 export * from './live-expected';
+export * from './whats-new';
