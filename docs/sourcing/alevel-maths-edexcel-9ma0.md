@@ -876,3 +876,40 @@ and `matrix_choice` checks were probed with right and wrong answers before any i
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (6 distinct statements: the four formulae, free fall under gravity, and
   displacement as the area under a velocity-time graph); none has an engine proof of its own.
+
+## Items, Mechanics: calculus in kinematics (Q4)
+
+12 draft items in `content/items/alevel-maths/mechanics/kinematics/q4.json`: 7 numeric and 5
+worked. 4 learning points with 3 items each: differentiating to find velocity and acceleration;
+integrating to find velocity and displacement; finding key times; a journey that turns round. Every
+item has a hint and an explanation. No engine change was made: the existing checks were probed with
+right and wrong answers before any item was written.
+
+- **Answers.** Every answer is worked out by the engine with its own calculus on the function of t
+  that the question gives: 3 derivatives at a time (`derivative`), 4 definite integrals
+  (`integral`), 2 expressions found by integrating from a starting condition
+  (`differential_equation`), and 3 sets of times (`solve` once, `derivative_roots` twice). No answer
+  rests on a derivative or an integral that the writer worked out; a test holds this.
+- **The variable is t.** Each check names `"variable": "t"`. Without it the engine refuses even the
+  right answer, so a missing variable cannot pass.
+- **No multiple choice.** The choice check cannot differentiate or integrate, so an option's claim
+  would hold the writer's own calculus as arithmetic. The lead ruled that this leaf has none.
+- **Limit: total distance over a turn is not asked: the engine cannot integrate |v|.** The three
+  items on a journey that turns round ask for a displacement (over the whole time, up to the turn,
+  or between two stops), which is one definite integral. The total distance appears only in the
+  working, as the sum of the stage sizes, and is never the keyed answer. A total-distance item can
+  be added if the integral check learns absolute values.
+- **Stated facts in a question.** Two items tell the learner when the particle is at rest (t = 2;
+  t = 2 and t = 4). These were checked by substitution by the writer, not by the engine.
+- **Wrong answers are refused.** Each answer was changed (a value by 1, one of a set of times by 1,
+  an expression by adding 1); `pnpm content:validate` refused all 12.
+- **Signs.** Every question gives its quantity "in the positive x direction", so a negative answer
+  has a meaning; a test holds this. No item asks for "the deceleration".
+- **Not repeated.** A test holds that no item's function is used by any other A-Level Maths item,
+  and that none shares its set of numbers with a GCSE Physics motion item or with another item here.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. The DfE statement
+  for this reference ends in formulae; only its opening words are quoted. No Pearson document was
+  opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (6 distinct statements, in words and symbols); none has an engine proof of
+  its own.
