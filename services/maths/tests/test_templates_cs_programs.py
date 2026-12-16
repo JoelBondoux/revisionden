@@ -34,6 +34,10 @@ RECORDS = {
                  "lists.",
     "array-maximum": "the program prints that number, and the explanation's starting value "
                      "of biggest, its range of i and the values biggest takes are right.",
+    "loop-line-count": "the line runs that many times, and the values the explanation says its "
+                       "variable takes are the ones it takes.",
+    "branch-boundary": "exactly the whole numbers in the explanation's range make the program print "
+                       "that word, and the answer is the smallest or largest of them, as asked.",
     "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
                           "explanation lists.",
     "recursion-call-count": "f is called that many times in all, and the call counts the "
@@ -116,7 +120,9 @@ def test_the_program_is_shown_in_code_under_a_one_line_question(template):
 def test_citations_follow_the_ocr_ruling(template):
     for item in generate(template, 2, NOW):
         ocr = [c for c in item["citations"] if "ocr.org.uk" in c["url"]]
-        assert len(ocr) == 1 and ocr[0]["source_type"] == "location" and "quote" not in ocr[0]
+        assert all(c["source_type"] == "location" and "quote" not in c for c in ocr)
+        # one for the topic leaf, plus any appendix page a declared fact rests on (lead 2026-12-16)
+        assert len([c for c in ocr if "Appendix" not in c["location"]]) == 1
         dfe = [c for c in item["citations"] if c["url"] == DFE_URL]
         if template.topic.startswith("alevel-cs-ocr-2-2-1-"):
             assert [c["quote"] for c in dfe] == ["fundamentals of programming"]

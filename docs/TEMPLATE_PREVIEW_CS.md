@@ -3980,6 +3980,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Keep track of biggest as i goes through the positions after the first.
 - Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-2-2-1-a-loop-line-count (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. How many times does the line `n = n * 3` run?
+
+- **Answer:** 5
+- **Explanation:** The line `n = n * 3` runs 5 times, and n takes the values 3, 9, 27, 81, 243.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. How many times does the line `total = total + i` run?
+
+- **Answer:** 4
+- **Explanation:** The line `total = total + i` runs 4 times, and total takes the values 3, 9, 18, 30.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. How many times does the line `count = count + 1` run?
+
+- **Answer:** 15
+- **Explanation:** The line `count = count + 1` runs 15 times, and count takes the values 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. How many times does the line `x = x + 15` run?
+
+- **Answer:** 6
+- **Explanation:** The line `x = x + 15` runs 6 times, and x takes the values 25, 40, 55, 70, 85, 100.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. How many times does the line `n = n - 4` run?
+
+- **Answer:** 8
+- **Explanation:** The line `n = n - 4` runs 8 times, and n takes the values 26, 22, 18, 14, 10, 6, 2, -2.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. How many times does the line `total = total + j` run?
+
+- **Answer:** 10
+- **Explanation:** The line `total = total + j` runs 10 times, and total takes the values 1, 2, 4, 5, 7, 10, 11, 13, 16, 20.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 8, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-08`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. How many times does the line `total = total + i` run?
+
+- **Answer:** 7
+- **Explanation:** The line `total = total + i` runs 7 times, and total takes the values 3, 7, 12, 18, 25, 33, 42.
+- **Hint:** Follow the loops pass by pass and add one each time the program reaches that line.
+- Seed 25, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-loop-line-count-25`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-2-2-1-a-branch-boundary (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. This program reads a whole number into x. What is the smallest whole number that makes it print medium?
+
+- **Answer:** 25
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 25 to 40. So the smallest is 25.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. This program reads a whole number into x. What is the smallest whole number that makes it print medium?
+
+- **Answer:** 26
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 26 to 40. So the smallest is 26.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. This program reads a whole number into x. What is the largest whole number that makes it print medium?
+
+- **Answer:** 49
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 19 to 49. So the largest is 49.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. This program reads a whole number into x. What is the largest whole number that makes it print medium?
+
+- **Answer:** 71
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 60 to 71. So the largest is 71.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. This program reads a whole number into x. What is the smallest whole number that makes it print medium?
+
+- **Answer:** 10
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 10 to 29. So the smallest is 10.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. This program reads a whole number into x. What is the largest whole number that makes it print medium?
+
+- **Answer:** 30
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 10 to 30. So the largest is 30.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 9, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-09`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. This program reads a whole number into x. What is the smallest whole number that makes it print medium?
+
+- **Answer:** 16
+- **Explanation:** The program reaches the medium branch only when the first test is false and the second is true, which holds for the whole numbers from 16 to 44. So the smallest is 16.
+- **Hint:** Find where the first test stops being true and where the second test starts or stops being true; check the numbers right at each boundary.
+- Seed 21, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-branch-boundary-21`. Checks: grounded-writing pass, maths-engine pass.
+
 ## alevel-cs-ocr-2-2-1-b-recursive-function (alevel-cs-ocr-2-2-1-b, 7 questions)
 
 ### 1. What does this program print?

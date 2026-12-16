@@ -310,6 +310,24 @@ Computer).
 - Display: the app shows `code` as a code block (W29); this strand stays draft until that is on
   dev.
 
+More sequence, iteration and branching forms on 2.2.1 (a) (lead 2026-12-16: topics furthest
+below 10 families first). Neither asks what a program prints; each has its own family and
+opening, shows its program in `code` and declares how OCR's pseudocode behaves in `facts`, so it
+needs individual approval:
+
+- `loop-line-count` (`cs-loop-line-count`): "How many times does the line `total = total + j`
+  run?" Seven fixed programs, each a different shape (a for loop, a while loop, a do ... until
+  loop, nested loops, a loop with an if inside), with seven different answers. The engine counts
+  the line's runs in its trace; the recheck turns the program into Python line by line, runs it
+  with a counter after that line and checks the values the explanation lists.
+- `branch-boundary` (`cs-branch-boundary`): "This program reads a whole number into x. What is the
+  smallest whole number that makes it print medium?" (or the largest). Seven fixed if ... elseif
+  ... else programs mixing `>`, `>=`, `<` and `<=`, with seven different answers. The engine runs
+  the program for every whole number from -100 to 200; the recheck does the same with its Python
+  version, checks the numbers that print the word form one bounded range with no gaps, and checks
+  the range the explanation gives. Declares a new fact on `input` and `int` (`INPUT_FACT`),
+  cited by location to the specification's pseudocode guide (appendix 5d, page 33).
+
 ## A-Level Computer Science, strand 5a: scheduling algorithms (S5, 2026-12-09)
 
 `app/templates/alevel_cs_scheduling.py`, joined to `alevel_cs.TEMPLATES`. 5 templates, 7 items
