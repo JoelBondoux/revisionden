@@ -779,6 +779,71 @@ the strand asks.
   items list `facts` (9 distinct statements, none with an engine proof: they are definitions and
   rules in words).
 
+## Items, Mechanics: the language of kinematics (Q1)
+
+9 draft items in `content/items/alevel-maths/mechanics/kinematics/q1.json`: 6 numeric and 3
+multiple choice. 3 learning points with 3 items each: displacement and distance travelled; velocity
+and speed; signs and meanings. Every item has a hint and an explanation. No engine change was
+needed: the existing value and `matrix_choice` checks were probed with right and wrong answers
+before any item was written.
+
+- **Answers.** The 6 numeric answers are the value of an expression of the question's own numbers.
+- **Choices between numbers.** 2 multiple choice items give a pair of numbers in each option
+  (average velocity and average speed; acceleration and change in speed). The engine proves both
+  numbers of the keyed option and finds a wrong number in every other option.
+- **Checked by the writer only.** 1 multiple choice item (`alevel-maths-q1-0109`) asks which
+  statement about the words is always true. Its key is a definition, not arithmetic, so the engine
+  has nothing to prove; it is the only such item on this leaf and a test holds that there is at
+  most one.
+- **Wrong answers are refused.** Each numeric answer was changed and each proved key was moved to
+  the next option; `pnpm content:validate` refused all 8.
+- **Signs.** Every question with a negative answer states the direction taken as positive or gives
+  positions on the x-axis; a test holds this. No item asks for "the deceleration".
+- **Not the GCSE Physics questions again.** The GCSE Physics motion families ask for one of speed,
+  distance and time, or use one acceleration formula. These items turn on the difference between
+  displacement and distance, and between velocity and speed, with journeys that turn round. A test
+  holds that none shares its set of numbers with any GCSE Physics motion item or with another item
+  here.
+- **Quotes.** 9 of 9 exact against the DfE document, one citation per item. No Pearson document was
+  opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All 9
+  items list `facts` (6 distinct statements: position, displacement, distance travelled, average
+  velocity, average speed and acceleration, in words); none has an engine proof of its own.
+
+## Items, Mechanics: kinematics graphs (Q2)
+
+12 draft items in `content/items/alevel-maths/mechanics/kinematics/q2.json`: 10 numeric and 2
+multiple choice. 4 learning points with 3 items each: the gradient of a displacement-time graph;
+the gradient of a velocity-time graph; the area under a velocity-time graph; reading a journey from
+its graph. Every item has a hint and an explanation. No engine change was needed: the existing
+value and `matrix_choice` checks were probed with right and wrong answers before any item was
+written, and the probe caught one wrong answer in the plan.
+
+- **Graphs described by vertices; no drawn graph yet.** The item schema has no field for a graph
+  and the app cannot draw one, so each question says which graph it is, what t and the other
+  letter measure, and lists the points its straight lines join, in order, as (t, value) pairs.
+  Every coordinate is a whole number or has one decimal place, the first point is at t = 0 and t
+  increases, so a later renderer can draw the graph from the text as given. A test holds all of
+  this, and that no two items use the same graph. This is a limit: a learner has to sketch the
+  graph from the points, which is harder than reading a printed one.
+- **Answers.** The 10 numeric answers are the value of an expression of the question's own
+  coordinates. Three need the time at which a line crosses the axis, which the expression works
+  out from the two ends of the line.
+- **Choices between numbers.** The 2 multiple choice items give two or three numbers in each
+  option. The engine proves every number of the keyed option and finds a wrong number in every
+  other option. None is checked by the writer only.
+- **Wrong answers are refused.** Each numeric answer was changed and each key was moved to the next
+  option; `pnpm content:validate` refused all 12.
+- **Signs.** The sign of a velocity or an acceleration comes from the graph's own axis, so a
+  negative answer is read off the coordinates given. No item asks for "the deceleration".
+- **Not the GCSE Physics questions again.** A test holds that none shares its set of numbers with
+  any GCSE Physics motion item.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (8 distinct statements about gradients, areas, crossing the axis and
+  averages, in words); none has an engine proof of its own.
+
 ## Items, Mechanics: constant acceleration formulae (Q3)
 
 12 draft items in `content/items/alevel-maths/mechanics/kinematics/q3.json`: 8 numeric, 1 worked
