@@ -558,7 +558,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-q4-lp-a-journey-that-turns-round",
     "expected_seconds": 120,
-    "prompt": "A particle P moves along the x-axis. At time t seconds its velocity is v m/s in the positive x direction, where v = 6t - 3t^2 for 0 ≤ t ≤ 3. Find the displacement of P from its starting point when t = 3.",
+    "prompt": "A particle P moves along the x-axis. At time t seconds its velocity is v m/s in the positive x direction, where v = 6t - 3t^2 for 0 ≤ t ≤ 3. Find the displacement of P from its starting position during the first 3 seconds.",
     "answer": { "value": "0", "unit": "m" },
     "verify": {
       "method": "integral",

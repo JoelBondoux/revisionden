@@ -672,3 +672,19 @@ test('no calculus in kinematics item repeats the numbers of a GCSE Physics motio
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edits to the calculus in kinematics items (Q4) are kept", () => {
+  const byId = (n) => items.find((d) => d.id === `alevel-maths-q4-${n}`);
+  assert.match(
+    byId('0110').prompt,
+    /Find the displacement of P from its starting position during the first 3 seconds\.$/,
+  );
+  // The app shows a set of times without units, so the working states them in seconds.
+  for (const n of ['0107', '0108', '0109']) {
+    assert.match(
+      byId(n).explanation,
+      /t = \d s and t = \d s/,
+      `q4-${n} gives its times without units`,
+    );
+  }
+});
