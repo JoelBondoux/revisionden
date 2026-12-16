@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (614 in all), all Pure but the 21 Mechanics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (626 in all), all Pure but the 33 Mechanics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1320,10 +1320,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   lines join, as whole numbers or to one decimal place, so a later renderer can draw them as given;
   10 numeric answers worked out by the engine from those coordinates and 2 multiple choice items
   whose numbers the engine proves, none checked by the writer only; no item shares its graph with
-  another or its numbers with a GCSE Physics motion item; no model check has been run).
+  another or its numbers with a GCSE Physics motion item; no model check has been run);
+  and constant acceleration formulae (Q3), 12 draft items in
+  `content/items/alevel-maths/mechanics/kinematics/q3.json`, 4 learning points with 3 items each (the owner approved all 12 on 2026-12-16 after four edits they asked for, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs; 8
+  numeric answers and 1 pair of times worked out by the engine from the question's own numbers, and
+  3 multiple choice items on deriving the formulae whose algebra the engine proves; g = 9.8 m/s² is
+  stated wherever it is used and those answers are to 2 significant figures; a question asks for an
+  acceleration under a stated direction, where the sign is required, never for "the deceleration";
+  the app shows a pair of times without units, so the working states them; no item shares its
+  numbers with a GCSE Physics motion item; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
-  checked by the maths engine from the question itself (none is author-checked). Of the 103 multiple choice items, 89 have no engine check of the option; the engine proves the
-  key of the other 14 (10 vectors items, 2 on the language of kinematics and 2 on kinematics graphs). 350 items list
+  checked by the maths engine from the question itself (none is author-checked). Of the 106 multiple choice items, 89 have no engine check of the option; the engine proves the
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 362 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level

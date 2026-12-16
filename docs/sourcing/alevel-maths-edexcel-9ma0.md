@@ -843,3 +843,36 @@ written, and the probe caught one wrong answer in the plan.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (8 distinct statements about gradients, areas, crossing the axis and
   averages, in words); none has an engine proof of its own.
+
+## Items, Mechanics: constant acceleration formulae (Q3)
+
+12 draft items in `content/items/alevel-maths/mechanics/kinematics/q3.json`: 8 numeric, 1 worked
+(a pair of times) and 3 multiple choice. 4 learning points with 3 items each: using the formulae
+with time; vertical motion under gravity; quadratics and several stages; deriving the formulae.
+Every item has a hint and an explanation. No engine change was needed: the existing value, `solve`
+and `matrix_choice` checks were probed with right and wrong answers before any item was written.
+
+- **Answers.** The 8 numeric answers are the value of an expression of the question's own numbers.
+  The pair of times is found by `solve` over the real numbers from the equation the question
+  describes. One item (the time to travel 40 m) has a quadratic with a root to reject; the engine
+  checks the positive root and the explanation says why the other is rejected.
+- **Deriving the formulae.** The 3 multiple choice items are proved by the engine as algebra in
+  letters: the step of the keyed option is true for every value, and the same step for every other
+  option is false. None is checked by the writer only.
+- **Wrong answers are refused.** Each numeric answer was changed by one digit, one of the two times
+  was changed, and each key was moved to the next option; `pnpm content:validate` refused all 12.
+- **Gravity.** g = 9.8 m/s² is stated in every question that uses it, with the direction taken as
+  positive, and the answer is asked for to 2 significant figures, which is what that value of g
+  supports. A test holds this.
+- **Signs.** No item asks for "the deceleration" (which, by the owner's ruling, may be answered
+  with either sign). The one slowing-down item asks for the acceleration with the direction of
+  motion taken as positive, so the sign is part of the answer.
+- **Not the GCSE Physics questions again.** The GCSE Physics motion families are cars, one formula
+  (v² - u² = 2as) and small whole numbers. These items use the formulae with time, signs, gravity
+  and quadratics, in other settings, and a test holds that none shares its set of numbers with any
+  of those items or with another item here.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (6 distinct statements: the four formulae, free fall under gravity, and
+  displacement as the area under a velocity-time graph); none has an engine proof of its own.

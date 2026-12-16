@@ -564,3 +564,65 @@ test('no kinematics graphs item repeats the numbers of a GCSE Physics motion ite
     seen.set(key, d.id);
   }
 });
+
+test('constant acceleration formulae (Q3) has items, every answer checked by the engine', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q3');
+  assert.ok(leaf.length >= 9, `Q3 has only ${leaf.length} items`);
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    if (d.type === 'multiple_choice') {
+      // A step of a derivation is proved as algebra: the key true, every other option false.
+      assert.equal(d.verify?.options?.length, d.options.length, d.id);
+    } else if (d.verify.method) {
+      assert.equal(d.verify.method, 'solve', d.id);
+      assert.equal(d.verify.real, true, d.id);
+    } else {
+      assert.ok(d.verify.expression, `${d.id} has nothing for the engine to evaluate`);
+    }
+    // g is given wherever it is needed, and its value limits the figures asked for.
+    if (/gravity|vertically|dropped|falls/.test(d.prompt)) {
+      assert.match(d.prompt, /g = 9\.8 m\/s²/, `${d.id} does not state g`);
+      assert.equal(d.answer.significant_figures, 2, d.id);
+    }
+    // "The deceleration" may be answered with either sign (owner's ruling); these items ask for
+    // an acceleration under a stated direction, where the sign is part of the answer.
+    assert.doesNotMatch(d.prompt, /\bthe deceleration\b/i, d.id);
+  }
+});
+
+test('no constant acceleration item repeats the numbers of a GCSE Physics motion item, or of another', () => {
+  const numbers = (d) =>
+    [...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const gcse = content.items
+    .map(({ data }) => data)
+    .filter((d) =>
+      /^gcse-physics-3-4-4-t-(acceleration|uniform-acceleration|slowing-down|braking)/.test(d.id),
+    );
+  assert.ok(gcse.length >= 40, `only ${gcse.length} GCSE Physics motion items found`);
+  const seen = new Map(gcse.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q3' && d.type !== 'multiple_choice');
+  assert.ok(leaf.length >= 8, `only ${leaf.length} numeric items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the constant acceleration items (Q3) are kept", () => {
+  const byId = (n) => items.find((d) => d.id === `alevel-maths-q3-${n}`);
+  // A distance from two speeds needs the motion to be in one direction.
+  assert.match(byId('0101').prompt, /without changing direction/);
+  // A pair of times is displayed without units by the app, so the working states them.
+  assert.match(byId('0108').explanation, /t = 3 s and t = 6 s/);
+  // No two options of a choice are the same expression written differently.
+  const area = byId('0111');
+  assert.ok(!area.options.includes('ut + vt'), '"ut + vt" is "(u + v)t" again');
+  assert.ok(area.options.includes('ut + ½vt'));
+  assert.match(area.prompt, /v > u > 0/);
+  assert.equal(area.options[area.answer.option], '½(u + v)t');
+  assert.match(byId('0112').explanation, /Applying the factor of ½ twice to the first term/);
+});
