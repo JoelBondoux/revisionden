@@ -53,6 +53,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:41Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -115,6 +123,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:42Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -173,6 +189,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:43Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -231,6 +255,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:44Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -289,6 +321,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:46Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -351,6 +391,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:47Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -409,6 +457,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:48Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -467,6 +523,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:49Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -529,6 +593,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:50Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -605,6 +677,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:51Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -681,6 +761,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:52Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -747,6 +835,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:44:53Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 12 kinematics-graphs questions (Q2), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }

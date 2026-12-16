@@ -1310,7 +1310,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   fact-check has been run, as no spend is approved);
   and, in Mechanics, kinematics graphs (Q2), 12 draft items in
   `content/items/alevel-maths/mechanics/kinematics/q2.json`, 4 learning points with 3 items each
-  (graphs described by vertices; no drawn graph yet: each question lists the points its straight
+  (the owner approved all 12 on 2026-12-16, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs; graphs described by vertices; no drawn graph yet: each question lists the points its straight
   lines join, as whole numbers or to one decimal place, so a later renderer can draw them as given;
   10 numeric answers worked out by the engine from those coordinates and 2 multiple choice items
   whose numbers the engine proves, none checked by the writer only; no item shares its graph with
