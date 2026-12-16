@@ -1077,6 +1077,31 @@ exact decimals and the independent recheck are the ones physics already uses.
   answer sits on a boundary. The exact checkers also confirm that each equation balances
   (`exact.chemical_equation`). A template may now set `count` when it has fewer different
   questions than its course asks for.
+- Sixth batch (2026-12-16): concentration by mass with the volume given in cm³ (DfE-C7.3.5,
+  Higher): 2 templates, 10 draft items, in `gcse_chemistry_volumes.py`, look-alike family
+  `concentration-volume-in-cm3`. Two steps: change the volume to dm³ (1 dm³ = 1000 cm³), then
+  use concentration = mass of solute ÷ volume of solution. Asked for the concentration and for
+  the mass of solute (difficulty 3: one step more than with the volume in dm³). The
+  concentration is a whole even number (2 to 80 g/dm³) and the volume a multiple of 50 cm³
+  (100 to 500), so a mass ends within one decimal place; nothing is rounded. The working shows
+  the conversion. No answer is a number the question, the hint or the working shows; answers
+  within a template differ; neither template reuses the other's numbers; a given number
+  appears in at most two items. The second check confirms 1000 × mass = concentration ×
+  volume in cm³, in whole tenths of a gram. A third template (2026-12-16) asks for the volume
+  in cm³: volume in dm³ = mass of solute ÷ concentration, then × 1000 (1 template, 5 items;
+  the family is 3 templates, 15 items). The unit wanted is in the usual ending only. It comes
+  last, so the first ten items are unchanged.
+- **Concentration in mol/dm³ with the volume in cm³** (2026-12-16, leaf 7.5.1, Higher,
+  separate sciences only; family `molar-concentration-volume-in-cm3`): the same three ways of
+  asking with the amount of solute in moles, from the same template code in
+  `gcse_chemistry_volumes.py` (`MOLAR_TEMPLATES`; 3 templates, 15 draft items, difficulty 3,
+  two marks). A concentration has one decimal place at most (0.2 to 2 mol/dm³ in even
+  tenths), a volume is a whole number of cm³ (100 to 500 in fifties) and an amount of solute
+  has two decimal places at most. Nothing is rounded. No draw repeats the numbers of the
+  existing mol/dm³ items that give the volume in dm³. Within a template no item shares one
+  given number with another while the other is a whole multiple (the same question scaled
+  up; lead, 2026-12-16). The 15 g/dm³ items are byte-identical
+  after the code was shared (a test checks it).
 
 ## Later
 
