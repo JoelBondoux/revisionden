@@ -687,4 +687,5 @@ test("the owner's review edits to the calculus in kinematics items (Q4) are kept
       `q4-${n} gives its times without units`,
     );
   }
+  assert.match(byId('0109').explanation, /t = 0 counts, because the question allows t ≥ 0\.$/);
 });

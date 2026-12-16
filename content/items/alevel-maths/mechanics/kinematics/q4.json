@@ -505,7 +505,7 @@
     "verify": { "method": "derivative_roots", "function": "t^3 - 6t^2 + 5", "variable": "t" },
     "marks": 3,
     "hint": "Find the acceleration by differentiating v. Then put it equal to zero and solve.",
-    "explanation": "a = dv/dt = 3t^2 - 12t = 3t(t - 4). The acceleration is zero when 3t(t - 4) = 0. The two times are t = 0 s and t = 4 s.",
+    "explanation": "a = dv/dt = 3t^2 - 12t = 3t(t - 4). The acceleration is zero when 3t(t - 4) = 0. The two times are t = 0 s and t = 4 s. t = 0 counts, because the question allows t ≥ 0.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q4",
     "checked_by": ["maths-engine", "author"],
     "facts": [
