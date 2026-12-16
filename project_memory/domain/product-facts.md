@@ -1896,6 +1896,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   production deploys after the release bump on `main`. Each deploy migrates the database first,
   then (dev and staging only) loads `content/` with `content:sync`, then the API, then the web
   app, then checks `/health` shows the new version. Production content is not synced by deploys.
+  The maths engine image's base is `mirror.gcr.io/library/python:3.13-slim`, pinned by digest
+  (F55; Docker Hub refused anonymous pulls from CI runners from 2026-12-16).
   A staging deploy first runs the painted contrast sweep (`contrast-painted.yml`) on that commit;
   the app deploy only starts if it passes (G11). The public website deploy is not gated.
 - Workstreams page (G14, G14b): each workstream's row lives in `docs/workstreams/<ID>.md`
