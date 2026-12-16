@@ -1309,7 +1309,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   for a component, a magnitude, an angle or a choice; no blind answer, adversarial review or
   fact-check has been run, as no spend is approved);
   and, in Mechanics, the language of kinematics (Q1), 9 draft items in
-  `content/items/alevel-maths/mechanics/kinematics/q1.json`, 3 learning points with 3 items each (6
+  `content/items/alevel-maths/mechanics/kinematics/q1.json`, 3 learning points with 3 items each (the owner approved all 9 on 2026-12-16, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs; 6
   numeric answers worked out by the engine from the question's own numbers, 2 multiple choice items
   whose numbers the engine proves, and 1 multiple choice item on the meaning of the words checked by
   the writer only; every signed answer has a stated positive direction or positions on the x-axis;

@@ -53,6 +53,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:33:43Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -111,6 +119,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:33:44Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -173,6 +189,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:33:46Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -231,6 +255,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:33:47Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -289,6 +321,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:33:48Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -347,6 +387,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:33:49Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -423,6 +471,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:33:51Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -499,6 +555,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:33:52Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -566,6 +630,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T03:33:53Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
         }
       ]
     }
