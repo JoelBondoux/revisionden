@@ -1142,6 +1142,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   group gives; the options are every NOT pattern of the same letters), each its own family
   (`cs-kmap-fewest-groups`, `cs-kmap-group-term`), 14 draft items that list `facts` (no new
   fact) and need individual human approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+- A-Level CS program forms (S5, 2026-12-16): 2.2.1 (a) has four families, adding
+  `loop-line-count` (how many times one line of a loop runs) and `branch-boundary` (the smallest
+  or largest whole number typed in that makes an if ... elseif ... else program print a word),
+  each its own family (`cs-loop-line-count`, `cs-branch-boundary`), 14 draft items that list
+  `facts` (one new: what `input` and `int` do) and need individual human approval.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the

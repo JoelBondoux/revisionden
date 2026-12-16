@@ -420,6 +420,11 @@ Karnaugh map forms (lead 2026-12-15, toward 10 families on 1.4.3 (b)): 14 draft 
 fewest groups that cover every 1 in a map and which product term a named group gives, taking
 1.4.3 (b) from two families to four. All 14 list `facts` and need individual human approval.
 
+Program forms (lead 2026-12-16, toward 10 families on 2.2.1 (a)): 14 draft items, how many times
+one line of a loop runs, and the smallest or largest whole number typed in that makes a
+branching program print a given word, taking 2.2.1 (a) from two families to four. All 14 list
+`facts` and need individual human approval.
+
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
 `content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of

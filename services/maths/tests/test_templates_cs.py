@@ -215,7 +215,7 @@ RULE_TEMPLATES = {
     "lmc-missing-input",
     # 2.2.1 (a)
     "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count", "do-until-loop",
-    "digit-sum", "array-maximum",
+    "digit-sum", "array-maximum", "loop-line-count", "branch-boundary",
     # 2.2.1 (b)
     "recursive-function", "recursive-countdown", "recursion-call-count", "recursion-missing-base",
     "recursion-never-stops", "recursion-waiting-calls", "recursion-unwind",
@@ -439,6 +439,10 @@ LOOK_ALIKE = {
     "cs-floating-point": {"floating-point-to-denary", "denary-to-floating-point",
                           "normalise-floating-point", "floating-point-addition",
                           "floating-point-subtraction"},
+
+    # 2.2.1 (a)
+    "cs-loop-line-count": {"loop-line-count"},
+    "cs-branch-boundary": {"branch-boundary"},
 
     # 2.2.1 (a), 2.2.1 (b), 2.2.1 (d)
     "cs-trace-print": {"for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",

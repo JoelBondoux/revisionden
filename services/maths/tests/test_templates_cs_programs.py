@@ -34,6 +34,10 @@ RECORDS = {
                  "lists.",
     "array-maximum": "the program prints that number, and the explanation's starting value "
                      "of biggest, its range of i and the values biggest takes are right.",
+    "loop-line-count": "the line runs that many times, and the values the explanation says its "
+                       "variable takes are the ones it takes.",
+    "branch-boundary": "exactly the whole numbers in the explanation's range make the program print "
+                       "that word, and the answer is the smallest or largest of them, as asked.",
     "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
                           "explanation lists.",
     "recursion-call-count": "f is called that many times in all, and the call counts the "
