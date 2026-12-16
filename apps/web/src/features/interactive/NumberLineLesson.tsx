@@ -12,11 +12,23 @@ const instructions = {
   p3: 'Slide the marker to the probability.',
   a22: 'Slide to the number, then choose what the sign means.',
 };
-const retry = {
-  position: 'Try another spot. The marker hasn’t quite landed yet.',
-  direction: 'Try the other side.',
-  endpoint: 'Does the number itself count? The bar under the sign means ‘or equal to’.',
-};
+function comparison({ side, closed }: Omit<numberLine.Choice, 'tick'>) {
+  return (side === 'left' ? 'Less than' : 'Greater than') + (closed ? ' or equal to' : '');
+}
+// A source hint may refer to a previous algebra step or a vertical scale.
+function lineHint(task: Task, sourceHint: string) {
+  const { region, target } = task;
+  if (region) {
+    const boundary = region.closed ? ' is included.' : ' stays out.';
+    return `Set the marker to ${target}. “${comparison(region)}” shades to the ${region.side}. ${target}${boundary}`;
+  }
+  if (task.scale === 'tenths') {
+    if (target === task.min) return 'An impossible event has probability 0. Find the left end.';
+    if (target === task.max) return 'A certain event has probability 1. Find the right end.';
+    return 'An even chance is halfway between 0 and 1.';
+  }
+  return sourceHint;
+}
 function symbol({ side, closed }: numberLine.Choice) {
   return side === 'left' ? (closed ? '≤' : '<') : closed ? '≥' : '>';
 }
@@ -148,15 +160,14 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
     setIncorrect(result !== 'correct');
     setDone(result === 'correct');
     if (result === 'unshaded') setMessage('Try choosing what the sign means.');
-    else if (result === 'direction')
+    else if (result === 'correct') setMessage(task.feedback);
+    else if (result === 'position')
       setMessage(
-        region?.side === 'right'
-          ? 'Not quite. Greater values are on the right. Try shading towards 6.'
-          : 'Not quite. Smaller values are on the left. Try shading towards ' +
-              (task.target - 1) +
-              '.',
+        region
+          ? 'Try moving the dot to ' + task.target + '.'
+          : 'Try another spot. The marker hasn’t quite landed yet.',
       );
-    else setMessage(result === 'correct' ? task.feedback : retry[result]);
+    else if (region) setMessage('Not quite. ' + lineHint(task, lesson.hints[index]!));
   }
   return (
     <>
@@ -207,8 +218,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
                       aria-pressed={shaded && choice.side === side && choice.closed === closed}
                       onClick={() => change({ side, closed })}
                     >
-                      {side === 'left' ? 'Less than' : 'Greater than'}
-                      {closed ? ' or equal to' : ''}
+                      {comparison({ side, closed })}
                     </button>
                   )),
                 )}
@@ -217,7 +227,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
           </div>
           <p role="status" className="line-bubble">
             <b>{done ? '★ Spot on! ' : hint ? 'Hint: ' : 'Pip: '}</b>
-            {hint ? lesson.hints[index] : message}
+            {hint ? lineHint(task, lesson.hints[index]!) : message}
           </p>
           <div className="line-actions">
             {!done && (

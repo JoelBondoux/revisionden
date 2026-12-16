@@ -60,7 +60,7 @@ const rounds: Round[] = [
         choices: ['÷ 2', '× 2'],
         correct: '÷ 2',
         detour: { left: '4x', right: 20 },
-        retry: 'Doubling gives 4x > 20. We want just one x. Try halving both sides.',
+        retry: 'Doubling gives 4x > 20. Undo that move, then halve both sides of 2x > 10.',
         clue: 'Two equal groups weigh more than 10. How much must one group weigh?',
       },
     ],
@@ -77,7 +77,7 @@ const rounds: Round[] = [
         choices: ['− 5', '+ 5'],
         correct: '+ 5',
         detour: { left: '3x − 10', right: 11 },
-        retry: 'Taking 5 more leaves 3x − 10. Undo the subtraction instead.',
+        retry: 'Subtracting 5 gives 3x − 10 < 11. Undo that move to get back to 3x − 5 < 16.',
         clue: 'What cancels the −5?',
       },
       {
@@ -104,7 +104,7 @@ const rounds: Round[] = [
         choices: ['+ 7', '− 7'],
         correct: '− 7',
         detour: { left: '14 − 2x', right: 8 },
-        retry: 'Adding 7 gives 14 − 2x ≥ 8. Remove the 7 instead.',
+        retry: 'Adding 7 gives 14 − 2x ≥ 8. Undo that move before trying subtraction.',
         clue: 'Cancel the 7 to leave −2x on its own.',
       },
       {
@@ -114,7 +114,7 @@ const rounds: Round[] = [
         choices: ['÷ 2', '÷ (−2)'],
         correct: '÷ (−2)',
         detour: { left: '−x', right: -3 },
-        retry: 'Dividing by 2 leaves −x ≥ −3. Which divisor gives positive x?',
+        retry: 'Dividing by 2 leaves −x ≥ −3. Undo that move. What turns −2x into x?',
         clue: 'Divide by the whole coefficient, including its minus sign.',
       },
     ],
@@ -197,6 +197,9 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
               sign={sign}
               right={shown?.right ?? task.target}
             />
+            {(sign === '≥' || sign === '≤') && (
+              <p>The tilt shows one possibility. The scale can also be level.</p>
+            )}
             {preview ? (
               <button
                 type="button"

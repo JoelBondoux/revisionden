@@ -87,7 +87,8 @@ export const lessons: Record<Topic, Sequence> = {
       prompt: 'Solve 2x > 10',
       target: 5,
       region: { side: 'right', closed: false },
-      feedback: 'Divide by 2. The sign stays the same, so x > 5.',
+      feedback:
+        'The arrow points right to values greater than 5. The hollow dot means 5 stays out.',
     },
     {
       ...inequality,
@@ -95,7 +96,7 @@ export const lessons: Record<Topic, Sequence> = {
       prompt: 'Solve 3x − 5 < 16',
       target: 7,
       region: { side: 'left', closed: false },
-      feedback: 'Add 5 to get 3x < 21. Divide by 3 to get x < 7.',
+      feedback: 'The arrow points left to values less than 7. The hollow dot means 7 stays out.',
     },
     {
       ...inequality,
@@ -103,7 +104,7 @@ export const lessons: Record<Topic, Sequence> = {
       prompt: 'Solve 7 − 2x ≥ 1',
       target: 3,
       region: { side: 'left', closed: true },
-      feedback: 'Subtract 7 to get −2x ≥ −6. Dividing by −2 reverses the sign, so x ≤ 3.',
+      feedback: 'The arrow points left to smaller values. The filled dot means 3 is included.',
     },
   ],
 };

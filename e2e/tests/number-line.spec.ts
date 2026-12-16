@@ -41,6 +41,25 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
         await b.press('Enter');
       };
       const slider = area.getByRole('slider');
+      const hints = {
+        a22: ['5 stays out', '7 stays out', '3 is included'],
+        p3: ['left end', 'right end', 'halfway'],
+        n1: ['First clue', 'Second clue', 'Third clue'],
+      }[topic];
+      async function checkHint(i: number) {
+        await press('Hint');
+        const status = area.getByRole('status');
+        await expect(status).toContainText(hints[i]!);
+        if (topic === 'a22') {
+          await expect(status).toContainText(
+            ['“Greater than”', '“Less than”', '“Less than or equal to”'][i]!,
+          );
+          await expect(status).toContainText(i === 0 ? 'right' : 'left');
+          await expect(status).not.toContainText(/divide|subtract|clue/i);
+        }
+        await press('Hint');
+        await expect(status).not.toContainText('Hint:');
+      }
       async function auditStage() {
         const audit = await axeWhenSettled(page, (b) =>
           b.include('.number-line').withTags(WCAG_TAGS),
@@ -88,6 +107,17 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
         }
         await press('Check numbers');
         await expect(area.getByRole('status')).toContainText('Try');
+        // Independently check the candidates in each original inequality.
+        for (const n of [
+          [4, 5, 6, 10],
+          [5, 6, 7, 8],
+          [1, 2, 3, 4],
+        ][i]!) {
+          const valid = [2 * n > 10, 3 * n - 5 < 16, 7 - 2 * n >= 1][i];
+          await press(String(n));
+          await expect(area.getByRole('status')).toContainText(valid ? 'Keep it!' : 'remove it.');
+          await press(String(n));
+        }
         for (const n of [
           [6, 10],
           [5, 6],
@@ -101,8 +131,7 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
       await expect(slider).toBeVisible();
       if (topic === 'p3') {
         const box = (await slider.boundingBox())!;
-        await press('Hint');
-        await expect(area.getByRole('status')).toContainText('First clue');
+        await checkHint(0);
         expect((await slider.boundingBox())!.width).toBeCloseTo(box.width);
         const y = box.y + box.height / 2;
         await page.mouse.move(box.x + box.width / 2, y);
@@ -112,12 +141,12 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
         await expect(slider).toHaveAttribute('aria-valuetext', '1');
       }
       await auditStage();
-      await press('Hint');
-      await expect(area.getByRole('status')).toContainText('First clue');
+      await checkHint(0);
       await press('Check');
       await expect(area.getByRole('status')).toContainText('Try');
       for (const [i, target] of targets[topic].entries()) {
         if (topic === 'a22' && i > 0) await solve(i);
+        if (i > 0) await checkHint(i);
         await slider.press('Home');
         for (let k = Number(await slider.getAttribute('min')); k < target; k++)
           await slider.press('ArrowRight');
@@ -141,17 +170,19 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
           if (i === 0) {
             await press('Less than');
             await press('Check');
-            await expect(area.getByRole('status')).toContainText('Greater');
+            await expect(area.getByRole('status')).toContainText('right');
+            await checkHint(i);
           }
           await press(i === 0 ? 'Greater than' : 'Less than');
           if (i === 2) {
             await press('Check');
-            await expect(area.getByRole('status')).toContainText('equal');
+            await expect(area.getByRole('status')).toContainText('3 is included');
             await press('Less than or equal to');
           }
         }
         await press('Check');
         await expect(slider).toBeDisabled();
+        if (topic === 'a22') await expect(area.getByRole('status')).toContainText(hints[i]!);
         await press(i === 2 ? 'Try a question' : 'Next puzzle');
       }
       await expect(page.getByText('Ordinary question')).toBeVisible();

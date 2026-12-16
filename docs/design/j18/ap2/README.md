@@ -1,6 +1,6 @@
 # AP2 review · GCSE Maths Higher
 
-The screenshots show the built app with a stubbed lesson response and real source hints.
+The screenshots show the built app with a stubbed lesson response and real source items.
 The three rows per topic follow the order of play. Each row links to the opening state
 and the marker after a successful check. Captures use a 390 × 844 viewport with reduced
 motion, except for the two doubling examples with motion enabled. The full-page 320 px examples use 200% text.
@@ -32,4 +32,4 @@ motion, except for the two doubling examples with motion enabled. The full-page 
 With motion enabled, choosing ×2 on the first balance shows [the extra pieces moving](a22-double-motion.png)
 and [four bags against twenty cubes](a22-double-result.png). The learner can inspect the result before undoing the move.
 
-[Source hint](a22-390-3-hint-light-doodle-diary.png) · [Try again](n1-390-1-retry-light-doodle-diary.png) · [Pixel Arcade](a22-390-3-win-dark-pixel-arcade.png)
+[Greater than 5](a22-390-1-hint-dark-doodle-diary.png) · [Less than 7](a22-390-2-hint-light-doodle-diary.png) · [3 or less](a22-390-3-hint-light-doodle-diary.png) · [Try again](n1-390-1-retry-light-doodle-diary.png) · [Pixel Arcade](a22-390-3-win-dark-pixel-arcade.png)

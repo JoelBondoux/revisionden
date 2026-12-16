@@ -2347,7 +2347,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and A22 (linear inequalities). A22 reuses the animated balance with a tilt guided by
   the inequality. A move that does not isolate x shows the resulting load until the pupil
   undoes it. Pupils test numbers in the original expression, then choose a comparison
-  in words to draw the ray and endpoint together. Each uses three existing items and their hints. The one-topic
+  in words to draw the ray and endpoint together. Each uses three existing items.
+  Hints and feedback must match the current step and state, including after undo.
+  Only ordering displays the source hint directly. The one-topic
   weak-spot rule still applies. The preview also needs draft serving, all three selectable
   sources with hints and a separate ordinary question. Only ordinary answers count.
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,
