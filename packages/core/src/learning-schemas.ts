@@ -5,6 +5,7 @@
  */
 import { z } from 'zod';
 import { DailyLimitTodaySchema } from './daily-limit-schemas';
+import { BALANCE_SOURCES } from './interactive/balance';
 import { AREA_MODEL_LIMITS } from './interactive/area-model';
 import { ProgramLanguageSchema, ProgramSchema } from './program';
 import { RewardCardSchema } from './rewards-schemas';
@@ -44,6 +45,12 @@ export const LearnItemSchema = z.discriminatedUnion('type', [
   z.object({ ...itemBase, type: z.literal('numeric'), prompt: text, unit: text.optional() }),
   z.object({ ...itemBase, type: z.literal('worked_maths'), prompt: text }),
   z.object({ ...itemBase, type: z.literal('extended_answer'), prompt: text }),
+  z.object({
+    ...itemBase,
+    type: z.literal('balance'),
+    prompt: text,
+    source: z.enum(BALANCE_SOURCES),
+  }),
   z.object({
     ...itemBase,
     type: z.literal('area_model'),

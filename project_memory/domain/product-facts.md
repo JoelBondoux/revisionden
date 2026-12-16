@@ -2336,10 +2336,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   normal A4 questions; item type `area_model`; draft until verified, so dev and staging only for now. The
   picture always keeps b strips and c unit squares (a wrong pair shows gaps or spares), and pilot
   steps are never warm-ups or retries (W8b).
-- Interactive-first lessons, design approved by the owner (2026-12-15; mockups only, no app code yet,
+- Interactive-first lessons, design approved by the owner (2026-12-15;
   `docs/design/j18/`, PR #919). A topic opens with 2 or 3 hands-on puzzle steps, then the normal
-  questions; there is no Games tab. First lesson designed: Linear equations (A17), on a balance
-  scale. The scene is drawn from the active look's tokens and drawing style in every look, light and
+  questions; there is no Games tab. AP1 adds the draft Linear equations (A17) balance
+  lesson under the same weak-spot rule. Three local puzzles and a bag reveal precede normal
+  marking from 0105. The pilot needs all three steps and a selectable 0105. It adds no XP. The scene is drawn from the active look's tokens and drawing style in every look, light and
   dark. In Rainbow Parade the rainbow is only on the ground stripe and in sparkles, not on every
   prop (owner's note). Puzzle moves are never stored.
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,

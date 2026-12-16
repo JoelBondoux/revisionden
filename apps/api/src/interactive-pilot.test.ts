@@ -121,3 +121,62 @@ describe('the interactive pilot in the lesson route', () => {
     });
   });
 });
+it('keeps a complete local balance sequence before the first marked question even at count one', async () => {
+  const ctx = await createTestContext({
+    mathsEngine: {
+      async checkWorking() {
+        throw Error('no marking during selection');
+      },
+    },
+  });
+  try {
+    const sources = ['0110', '0101', '0103'];
+    const steps = sources.map((s, i) => ({
+      ...pilotStep,
+      type: 'balance',
+      id: 'test-balance-' + i,
+      difficulty: 3 - i,
+      source: 'gcse-maths-h-a17-' + s,
+    }));
+    await syncContent(ctx.db, {
+      topicTrees: [testTopicTree],
+      items: [
+        ...testItems,
+        ...steps,
+        {
+          ...pilotStep,
+          id: 'gcse-maths-h-a17-0105',
+          type: 'worked_maths',
+          tags: [],
+          difficulty: 4,
+        },
+      ],
+    });
+    const { headers, studentId } = await ctx.familyStudent('balance_weak');
+    const get = async () =>
+      LessonResponseSchema.parse(
+        await (
+          await ctx.app.request('/v1/student/learn/lesson?topicId=test-topic-a&count=1', {
+            headers,
+          })
+        ).json(),
+      ).items;
+    expect((await get()).some((i) => i.type === 'balance')).toBe(false);
+    await ctx.db.insert(mastery).values({ studentId, topicId: 'test-topic-a', value: 0.4 });
+    const list = await get();
+    expect(list.map((i) => i.contentId)).toEqual([
+      ...steps.map((s) => s.id),
+      'gcse-maths-h-a17-0105',
+    ]);
+    expect(list[0]).toMatchObject({ type: 'balance', source: steps[0]!.source });
+    expect(list[0]).not.toHaveProperty('answer');
+    const res = await ctx.app.request('/v1/student/learn/attempts', {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ itemId: list[0]!.id, answer: '6', timeMs: 500, mode: 'learn' }),
+    });
+    expect(res.status).toBe(400);
+  } finally {
+    await ctx.close();
+  }
+});

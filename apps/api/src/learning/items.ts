@@ -92,6 +92,8 @@ export function toLearnItem(row: ItemRow, topicTitle: string): LearnItem {
     case 'worked_maths':
     case 'extended_answer':
       return { ...base, type: row.type, prompt };
+    case 'balance':
+      return { ...base, type: 'balance', prompt, source: b.source! };
     case 'area_model':
       return {
         ...base,
@@ -171,6 +173,8 @@ export async function markItem(
     case 'flashcard':
       if (typeof answer !== 'boolean') throw wrongShape();
       return { correct: answer, score: answer ? 1 : 0 };
+    case 'balance':
+      throw wrongShape(); // Puzzle moves are local only.
     case 'area_model': {
       // The student's pair, "p,q" (W8). Right when it multiplies to c and adds to b.
       const pair = typeof answer === 'string' ? parseAreaModelAnswer(answer) : null;

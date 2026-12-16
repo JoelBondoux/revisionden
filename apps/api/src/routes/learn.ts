@@ -15,6 +15,7 @@ import {
   comboBonusForSequence,
   comboBonusXp,
   INTERACTIVE_PILOT_TAG,
+  balance,
   arrangeInteractivePilot,
   createRng,
   helpedMasteryScore,
@@ -234,7 +235,32 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
           mastery: (await masteryByTopic(studentId)).get(query.topicId),
           topicCount: topicIds.length,
         });
-      const rows = arrangeInteractivePilot(loaded, isPilotStep, show).slice(0, query.count);
+      const arranged = arrangeInteractivePilot(loaded, isPilotStep, show);
+      // AP1 is an unmarked prelude. It must not consume the ordinary question budget.
+      const steps = arranged
+        .filter((r) => r.item.type === 'balance')
+        .map((r) => toLearnItem(r.item, r.topicTitle));
+      const puzzles = balance.BALANCE_SOURCES.flatMap((source) =>
+        steps.filter((i) => i.type === 'balance' && i.source === source).slice(0, 1),
+      );
+      const questions = arranged.filter((r) => r.item.type !== 'balance');
+      const first = questions.find((r) => r.item.contentId === 'gcse-maths-h-a17-0105');
+      if (puzzles.length === balance.BALANCE_SOURCES.length && first) {
+        const tail = questions.filter((r) => r !== first).slice(0, query.count - 1);
+        const warm = await withWarmUps(
+          studentId,
+          first.subjectId,
+          tail.map((r) => toLearnItem(r.item, r.topicTitle)),
+        );
+        return c.json(
+          lessonResponse([
+            ...puzzles,
+            toLearnItem(first.item, first.topicTitle),
+            ...warm.filter((i) => i.id !== first.item.id),
+          ]),
+        );
+      }
+      const rows = questions.slice(0, query.count);
       const list = rows.map((r) => toLearnItem(r.item, r.topicTitle));
       return c.json(lessonResponse(await withWarmUps(studentId, rows[0]?.subjectId, list)));
     }
