@@ -488,6 +488,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   lower, deceleration 1 to 8 m/s², distance 4 to 200 m, whole numbers, nothing rounded. The
   braking rules apply, and (lead, 2026-12-15) no question uses an (initial velocity,
   deceleration) pair that a braking item uses.
+- GCSE Physics speeding up, find the initial velocity (S8, 2026-12-16): a fourth way of asking
+  in the family `speeding-up-three-ways` (the name is historical and kept so the fifteen
+  approved items are untouched): 1 template, 5 draft items, exact square root, difficulty 4,
+  three marks, relying on `gcse-physics-result-uniform-acceleration`
+  (`INITIAL_TEMPLATES` in `gcse_physics_motion.py`). The newer rules apply to this template
+  only, and it never repeats the numbers of an earlier item of the family or mirrors a
+  slowing-down item. Two approved items of the family share their numbers (find-distance-03
+  and find-final-velocity-03: 3 m/s, 7 m/s, 5 m/s², 4 m); they predate the rule and are left
+  as approved.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
@@ -546,7 +555,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 100 templates, 500 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
+  lists: 101 templates, 505 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
