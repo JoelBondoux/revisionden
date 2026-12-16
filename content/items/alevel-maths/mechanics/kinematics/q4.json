@@ -58,6 +58,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:32Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -121,6 +129,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:34Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -179,6 +195,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:36Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -242,6 +266,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:37Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -306,6 +338,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:39Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -369,6 +409,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:41Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -427,6 +475,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:43Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -489,6 +545,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:44Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -547,6 +611,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:46Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -611,6 +683,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:48Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -679,6 +759,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:50Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }
@@ -747,6 +835,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T16:16:52Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T20:03:32Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-16, after two edits they asked for: the q4-0110 question sentence in their wording and the t = 0 sentence in the q4-0109 working."
         }
       ]
     }

@@ -1331,7 +1331,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   numbers with a GCSE Physics motion item; no model check has been run);
   and calculus in kinematics (Q4), 12 draft items in
   `content/items/alevel-maths/mechanics/kinematics/q4.json`, 4 learning points with 3 items each
-  (every answer worked out by the engine with its own calculus on the question's function of t: 3
+  (the owner approved all 12 on 2026-12-16 after two edits they asked for, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs; every answer worked out by the engine with its own calculus on the question's function of t: 3
   derivatives at a time, 4 definite integrals, 2 expressions found by integrating from a starting
   condition and 3 sets of times; no multiple choice; total distance over a turn is not asked: the
   engine cannot integrate |v|, so those items ask for a displacement and give the distance only in
