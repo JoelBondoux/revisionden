@@ -416,6 +416,15 @@ option distribution, association or De Morgan's laws turns an expression into, a
 letter given, the values of the other two that show a student's misapplied rule is wrong, taking
 1.4.3 (c) from two families to four. All 14 list `facts` and need individual human approval.
 
+Karnaugh map forms (lead 2026-12-15, toward 10 families on 1.4.3 (b)): 14 draft items, the
+fewest groups that cover every 1 in a map and which product term a named group gives, taking
+1.4.3 (b) from two families to four. All 14 list `facts` and need individual human approval.
+
+Flip-flop and adder forms (lead 2026-12-15, toward 10 families on 1.4.3 (e)): 14 draft items, how
+many full adders in a 4-bit chain give a carry out, and Q after each rising edge when D is given
+as a timeline with a pulse between edges, taking 1.4.3 (e) from two families to four. All 14 list
+`facts` and need individual human approval.
+
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
 `content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of

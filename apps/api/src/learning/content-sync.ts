@@ -267,7 +267,9 @@ export async function syncContent(
     /** content/subjects (F39); when left out, the stored subject views are kept as they are. */
     subjects?: ContentSubject[];
   },
+  options: { now?: Date } = {},
 ): Promise<{ topics: number; items: number }> {
+  const now = options.now ?? new Date();
   const schemes = new Map((content.markSchemes ?? []).map((m) => [m.id, m]));
   const topicRows = content.topicTrees.flatMap(flattenTopics);
   const tiers = tierMarks(content.topicTrees);
@@ -310,6 +312,8 @@ export async function syncContent(
     reviewSnapshot: reviewSnapshot(item, schemes),
     higherOnly: tiers.higherOnly(item),
     ...course(item),
+    // W10: when the item became servable; see the update below for later syncs.
+    servableSince: item.verification.status === 'verified' ? now : null,
   }));
   if (itemRows.length > 0) {
     await db
@@ -334,6 +338,13 @@ export async function syncContent(
           higherOnly: excluded('higher_only'),
           separateOnly: excluded('separate_only'),
           combinedOnly: excluded('combined_only'),
+          // W10: keep the first time while the item stays verified, set it when the item
+          // becomes verified, and clear it when it stops being verified.
+          servableSince: sql`case
+            when excluded.status <> 'verified' then null
+            when ${items.status} = 'verified' then coalesce(${items.servableSince}, excluded.servable_since)
+            else excluded.servable_since
+          end`,
         },
       });
   }

@@ -4084,7 +4084,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 2 m/s² is an acceleration of −2 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, and distance = (initial velocity² − final velocity²) ÷ (2 × deceleration) = (24² − 4²) ÷ (2 × 2) = 140 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for (24² − 4²) ÷ (2 × 2); A1 for 140
-- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 2. A car travelling along a straight road slows from 17 m/s to 5 m/s with a uniform deceleration of 6 m/s². Calculate the distance the car travels while it slows down. Give your answer in metres (m).
 
@@ -4092,7 +4092,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 6 m/s² is an acceleration of −6 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, and distance = (initial velocity² − final velocity²) ÷ (2 × deceleration) = (17² − 5²) ÷ (2 × 6) = 22 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for (17² − 5²) ÷ (2 × 6); A1 for 22
-- Seed 2, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 2, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 3. A car travelling along a straight road slows from 17 m/s to 7 m/s with a uniform deceleration of 3 m/s². Calculate the distance the car travels while it slows down. Give your answer in metres (m).
 
@@ -4100,7 +4100,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 3 m/s² is an acceleration of −3 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, and distance = (initial velocity² − final velocity²) ÷ (2 × deceleration) = (17² − 7²) ÷ (2 × 3) = 40 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for (17² − 7²) ÷ (2 × 3); A1 for 40
-- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 4. A car travelling along a straight road slows from 27 m/s to 9 m/s with a uniform deceleration of 2 m/s². Calculate the distance the car travels while it slows down. Give your answer in metres (m).
 
@@ -4108,7 +4108,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 2 m/s² is an acceleration of −2 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, and distance = (initial velocity² − final velocity²) ÷ (2 × deceleration) = (27² − 9²) ÷ (2 × 2) = 162 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for (27² − 9²) ÷ (2 × 2); A1 for 162
-- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 5. A car travelling along a straight road slows from 27 m/s to 19 m/s with a uniform deceleration of 8 m/s². Calculate the distance the car travels while it slows down. Give your answer in metres (m).
 
@@ -4116,7 +4116,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 8 m/s² is an acceleration of −8 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, and distance = (initial velocity² − final velocity²) ÷ (2 × deceleration) = (27² − 19²) ÷ (2 × 8) = 23 m.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make distance the subject.
 - **Marks (2):** M1 for (27² − 19²) ÷ (2 × 8); A1 for 23
-- Seed 5, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 5, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-distance-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ## gcse-physics-3-4-4-slowing-down-find-deceleration (gcse-physics-3-4-4, 5 questions)
 
@@ -4126,7 +4126,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (15² − 3²) ÷ (2 × 108) = 1 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for (15² − 3²) ÷ (2 × 108); A1 for 1
-- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 1, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 2. A car travelling along a straight road slows from 30 m/s to 18 m/s with uniform deceleration over a distance of 72 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -4134,7 +4134,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (30² − 18²) ÷ (2 × 72) = 4 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for (30² − 18²) ÷ (2 × 72); A1 for 4
-- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 3, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 3. A car travelling along a straight road slows from 9 m/s to 5 m/s with uniform deceleration over a distance of 4 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -4142,7 +4142,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (9² − 5²) ÷ (2 × 4) = 7 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for (9² − 5²) ÷ (2 × 4); A1 for 7
-- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 4, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 4. A car travelling along a straight road slows from 27 m/s to 7 m/s with uniform deceleration over a distance of 68 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -4150,7 +4150,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (27² − 7²) ÷ (2 × 68) = 5 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for (27² − 7²) ÷ (2 × 68); A1 for 5
-- Seed 6, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 6, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 5. A car travelling along a straight road slows from 29 m/s to 11 m/s with uniform deceleration over a distance of 45 m. Calculate the deceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -4158,7 +4158,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: the deceleration is its size. So initial velocity² − final velocity² = 2 × deceleration × distance, and deceleration = (initial velocity² − final velocity²) ÷ (2 × distance) = (29² − 11²) ÷ (2 × 45) = 8 m/s².
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to make deceleration the subject.
 - **Marks (2):** M1 for (29² − 11²) ÷ (2 × 45); A1 for 8
-- Seed 7, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-07`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 7, difficulty 3, `gcse-physics-3-4-4-t-slowing-down-find-deceleration-07`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ## gcse-physics-3-4-4-slowing-down-find-final-velocity (gcse-physics-3-4-4, 5 questions)
 
@@ -4168,7 +4168,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 3 m/s² is an acceleration of −3 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 16² − 2 × 3 × 32 = 64, so final velocity = √64 = 8 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.
 - **Marks (3):** M1 for 16² − 2 × 3 × 32; M1 for √64; A1 for 8
-- Seed 1, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 1, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 2. A car travelling along a straight road at 27 m/s slows with a uniform deceleration of 2 m/s² over a distance of 50 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
 
@@ -4176,7 +4176,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 2 m/s² is an acceleration of −2 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 27² − 2 × 2 × 50 = 529, so final velocity = √529 = 23 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.
 - **Marks (3):** M1 for 27² − 2 × 2 × 50; M1 for √529; A1 for 23
-- Seed 2, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 2, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 3. A car travelling along a straight road at 26 m/s slows with a uniform deceleration of 8 m/s² over a distance of 40 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
 
@@ -4184,7 +4184,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 8 m/s² is an acceleration of −8 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 26² − 2 × 8 × 40 = 36, so final velocity = √36 = 6 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.
 - **Marks (3):** M1 for 26² − 2 × 8 × 40; M1 for √36; A1 for 6
-- Seed 3, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 3, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 4. A car travelling along a straight road at 24 m/s slows with a uniform deceleration of 1 m/s² over a distance of 88 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
 
@@ -4192,7 +4192,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 1 m/s² is an acceleration of −1 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 24² − 2 × 1 × 88 = 400, so final velocity = √400 = 20 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.
 - **Marks (3):** M1 for 24² − 2 × 1 × 88; M1 for √400; A1 for 20
-- Seed 4, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 4, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ### 5. A car travelling along a straight road at 23 m/s slows with a uniform deceleration of 1 m/s² over a distance of 120 m. Calculate the final velocity of the car. Give your answer in metres per second (m/s).
 
@@ -4200,7 +4200,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative: a deceleration of 1 m/s² is an acceleration of −1 m/s². So initial velocity² − final velocity² = 2 × deceleration × distance, so final velocity² = initial velocity² − 2 × deceleration × distance = 23² − 2 × 1 × 120 = 289, so final velocity = √289 = 17 m/s.
 - **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance. The car is slowing down, so its acceleration is negative. Rearrange to find final velocity², then take the square root.
 - **Marks (3):** M1 for 23² − 2 × 1 × 120; M1 for √289; A1 for 17
-- Seed 6, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+- Seed 6, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
 ## gcse-physics-3-4-4-uniform-acceleration-find-initial-velocity (gcse-physics-3-4-4, 5 questions)
 

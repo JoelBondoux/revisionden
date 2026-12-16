@@ -487,7 +487,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   three marks). Initial velocity 6 to 30 m/s, final velocity 2 m/s or more and at least 2 m/s
   lower, deceleration 1 to 8 m/s², distance 4 to 200 m, whole numbers, nothing rounded. The
   braking rules apply, and (lead, 2026-12-15) no question uses an (initial velocity,
-  deceleration) pair that a braking item uses.
+  deceleration) pair that a braking item uses. The owner approved all 15 on 2026-12-16 (a `human-approval` check on each);
+  they stay draft until the rest of the verification pipeline runs.
 - GCSE Physics speeding up, find the initial velocity (S8, 2026-12-16): a fourth way of asking
   in the family `speeding-up-three-ways` (the name is historical and kept so the fifteen
   approved items are untouched): 1 template, 5 draft items, exact square root, difficulty 4,
@@ -1155,6 +1156,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   pair of values for the other two that shows a misapplied rule is wrong), each its own family (`cs-rule-apply`,
   `cs-rule-wrong-row`), 14 draft items that list `facts` (no new fact) and need individual human
   approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+- A-Level CS Karnaugh map forms (S5, 2026-12-15): 1.4.3 (b) has four families, adding
+  `kmap-fewest-groups` (the fewest groups that cover every 1 in a three-letter map, some needing
+  a group that wraps round the edges) and `kmap-group-term` (which product term a named valid
+  group gives; the options are every NOT pattern of the same letters), each its own family
+  (`cs-kmap-fewest-groups`, `cs-kmap-group-term`), 14 draft items that list `facts` (no new
+  fact) and need individual human approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+- A-Level CS flip-flop and adder forms (S5, 2026-12-15): 1.4.3 (e) has four families, adding
+  `adder-chain-carries` (how many of four chained full adders give a carry out; answers 0 to 4
+  spread evenly) and `flip-flop-timeline` (Q after each of four rising edges, with Q stated before
+  the first edge and D given as a timeline holding a pulse between edges), each its own family
+  (`cs-adder-chain-carries`, `cs-flip-flop-timeline`), 14 draft items that list `facts` (no new
+  fact) and need individual human approval. The owner approved all 14 on 2026-12-16 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -2286,6 +2299,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - About page: version, environment, build date, commit, "What's new" (the `### What's new`
   lines in `CHANGELOG.md`), policy links, open-source licences, and "Need help? Email
   help@revisionden.com".
+- What's new for you (W10, owner approved 2026-12-15; rules in `docs/PRODUCT_RULES.md`): a
+  student page at `/settings/whats-new` (tile "What's new" on Me). New challenges: study-subject
+  topics (not interest subjects) with questions verified since the student last opened it, or
+  since they joined; at most 10, newest first, each with "Try it". App updates: the newest five
+  What's new lines; About keeps the full list. A dot on the Me nav button shows when either has
+  something unseen (released updates compare by day); opening the page clears it. Data: migration
+  0041 adds `items.servable_since` (content sync sets it when an item becomes verified, keeps it
+  while verified, clears it otherwise; rows verified before W10 backfilled to 2000-01-01) and
+  `students.whats_new_seen_at` (the only thing stored per student). API:
+  `GET /v1/student/whats-new`, `POST /v1/student/whats-new/seen`.
 - Contacts: help and support `help@revisionden.com` (`VITE_SUPPORT_EMAIL`, that default when
   unset; on About, the feedback form, the accessibility statement and community rules); privacy,
   data rights and security `privacy@revisionden.com` (`VITE_CONTACT_EMAIL`). Both forward to the

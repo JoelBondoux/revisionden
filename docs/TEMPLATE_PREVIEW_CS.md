@@ -2603,6 +2603,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
 - Seed 7, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
+## alevel-cs-ocr-1-4-3-b-kmap-fewest-groups (alevel-cs-ocr-1-4-3-b, 7 questions)
+
+### 1. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 2
+- **Explanation:** The smallest set of groups is ¬C, ¬A ∧ ¬B, which together cover every 1 and hold only 1s. No single valid group covers every 1. So the answer is 2.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 1 0; A = 1: 1 0 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 2
+- **Explanation:** The smallest set of groups is A ∧ ¬C, ¬A ∧ C, which together cover every 1 and hold only 1s. No single valid group covers every 1. So the answer is 2.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 1 0; A = 1: 0 1 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 4
+- **Explanation:** The smallest set of groups is A ∧ B ∧ ¬C, A ∧ ¬B ∧ C, ¬A ∧ B ∧ C, ¬A ∧ ¬B ∧ ¬C, which together cover every 1 and hold only 1s. No 3 valid groups cover every 1. So the answer is 4.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-05`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 0 0 0 0. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 2
+- **Explanation:** The smallest set of groups is ¬A ∧ ¬B, ¬A ∧ ¬C, which together cover every 1 and hold only 1s. No single valid group covers every 1. So the answer is 2.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 1 1; A = 1: 1 1 0 0. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 3
+- **Explanation:** The smallest set of groups is A ∧ ¬B, ¬A ∧ B, ¬A ∧ ¬C, which together cover every 1 and hold only 1s. No 2 valid groups cover every 1. So the answer is 3.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-08`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 1; A = 1: 1 0 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 1
+- **Explanation:** The smallest set of groups is ¬C, which together cover every 1 and hold only 1s. One group is enough. So the answer is 1.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 13, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-13`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 0. Groups follow the usual rules, may overlap and may wrap round the edges.
+
+- **Answer:** 3
+- **Explanation:** The smallest set of groups is ¬A ∧ ¬B, ¬A ∧ ¬C, ¬B ∧ ¬C, which together cover every 1 and hold only 1s. No 2 valid groups cover every 1. So the answer is 3.
+- **Hint:** Start with the largest groups you can make, remembering that the first and last columns are next to each other.
+- Seed 14, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-14`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+## alevel-cs-ocr-1-4-3-b-kmap-group-term (alevel-cs-ocr-1-4-3-b, 7 questions)
+
+### 1. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 1; A = 1: 1 1 1 0. The group is the cells (A = 0, BC = 01) and (A = 1, BC = 01).
+
+- **Answer:** **¬B ∧ C** | B ∧ ¬C | ¬B ∧ ¬C | B ∧ C
+- **Explanation:** The group covers 2 of the map's 5 1s. In every cell of the group B = 0 and C = 1, while A changes, so the group gives ¬B ∧ C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 1. The group is the cells (A = 0, BC = 00), (A = 0, BC = 10), (A = 1, BC = 00) and (A = 1, BC = 10).
+
+- **Answer:** C | A | **¬C** | ¬A
+- **Explanation:** The group covers 4 of the map's 5 1s. In every cell of the group C = 0, while A and B change, so the group gives ¬C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 1 0; A = 1: 1 1 0 1. The group is the cells (A = 1, BC = 00) and (A = 1, BC = 10).
+
+- **Answer:** ¬A ∧ ¬C | **A ∧ ¬C** | A ∧ C | ¬A ∧ C
+- **Explanation:** The group covers 2 of the map's 5 1s. In every cell of the group A = 1 and C = 0, while B changes, so the group gives A ∧ ¬C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 0 1 0 0. The group is the cells (A = 0, BC = 00) and (A = 0, BC = 10).
+
+- **Answer:** **¬A ∧ ¬C** | A ∧ C | A ∧ ¬C | ¬A ∧ C
+- **Explanation:** The group covers 2 of the map's 4 1s. In every cell of the group A = 0 and C = 0, while B changes, so the group gives ¬A ∧ ¬C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 1 0; A = 1: 1 0 0 0. The group is the cells (A = 0, BC = 01) and (A = 0, BC = 11).
+
+- **Answer:** A ∧ C | **¬A ∧ C** | A ∧ ¬C | ¬A ∧ ¬C
+- **Explanation:** The group covers 2 of the map's 3 1s. In every cell of the group A = 0 and C = 1, while B changes, so the group gives ¬A ∧ C: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-08`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 1; A = 1: 1 1 1 1. The group is the cells (A = 1, BC = 00), (A = 1, BC = 01), (A = 1, BC = 11) and (A = 1, BC = 10).
+
+- **Answer:** C | ¬C | **A** | ¬A
+- **Explanation:** The group covers 4 of the map's 6 1s. In every cell of the group A = 1, while B and C change, so the group gives A: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 17, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-17`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. Which product term does one group of this Karnaugh map of Q give? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 0; A = 1: 0 1 1 1. The group is the cells (A = 1, BC = 11) and (A = 1, BC = 10).
+
+- **Answer:** ¬A ∧ ¬B | A ∧ ¬B | ¬A ∧ B | **A ∧ B**
+- **Explanation:** The group covers 2 of the map's 4 1s. In every cell of the group A = 1 and B = 1, while C changes, so the group gives A ∧ B: each letter that stays the same appears, with NOT when it is 0.
+- **Hint:** Look at which letters keep the same value in every cell of the group.
+- Seed 19, difficulty 2, `alevel-cs-ocr-1-4-3-b-t-kmap-group-term-19`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
 ## alevel-cs-ocr-1-4-3-c-de-morgan (alevel-cs-ocr-1-4-3-c, 7 questions)
 
 ### 1. Using De Morgan's laws, which of these is equivalent to ¬(A ∨ ¬B)?
@@ -3061,6 +3163,108 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** At the 2nd rising edge D is 1, so Q becomes 1 and holds it until the next rising edge.
 - **Hint:** At a rising edge, look only at D at that moment.
 - Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-e-adder-chain-carries (alevel-cs-ocr-1-4-3-e, 7 questions)
+
+### 1. Four full adders are chained to add the 4-bit numbers A = 1110 and B = 0011: the rightmost adder adds the rightmost bits with carry in 0, and each adder's carry out is the carry in of the adder to its left. How many of the four adders give a carry out of 1?
+
+- **Answer:** 3
+- **Explanation:** Working from the right, the rightmost adder adds 0 and 1 with carry in 0: sum 1, carry out 0; the second adder from the right adds 1 and 1 with carry in 0: sum 0, carry out 1; the third adder from the right adds 1 and 0 with carry in 1: sum 0, carry out 1; the leftmost adder adds 1 and 0 with carry in 1: sum 0, carry out 1. So 3 adders give a carry out of 1.
+- **Hint:** Work from the right, one column at a time, passing each carry out to the next adder as its carry in.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-adder-chain-carries-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. Four full adders are chained to add the 4-bit numbers A = 1101 and B = 1010: the rightmost adder adds the rightmost bits with carry in 0, and each adder's carry out is the carry in of the adder to its left. How many of the four adders give a carry out of 1?
+
+- **Answer:** 1
+- **Explanation:** Working from the right, the rightmost adder adds 1 and 0 with carry in 0: sum 1, carry out 0; the second adder from the right adds 0 and 1 with carry in 0: sum 1, carry out 0; the third adder from the right adds 1 and 0 with carry in 0: sum 1, carry out 0; the leftmost adder adds 1 and 1 with carry in 0: sum 0, carry out 1. So 1 adder gives a carry out of 1.
+- **Hint:** Work from the right, one column at a time, passing each carry out to the next adder as its carry in.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-adder-chain-carries-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. Four full adders are chained to add the 4-bit numbers A = 1001 and B = 0010: the rightmost adder adds the rightmost bits with carry in 0, and each adder's carry out is the carry in of the adder to its left. How many of the four adders give a carry out of 1?
+
+- **Answer:** 0
+- **Explanation:** Working from the right, the rightmost adder adds 1 and 0 with carry in 0: sum 1, carry out 0; the second adder from the right adds 0 and 1 with carry in 0: sum 1, carry out 0; the third adder from the right adds 0 and 0 with carry in 0: sum 0, carry out 0; the leftmost adder adds 1 and 0 with carry in 0: sum 1, carry out 0. So 0 adders give a carry out of 1.
+- **Hint:** Work from the right, one column at a time, passing each carry out to the next adder as its carry in.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-adder-chain-carries-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. Four full adders are chained to add the 4-bit numbers A = 0111 and B = 1001: the rightmost adder adds the rightmost bits with carry in 0, and each adder's carry out is the carry in of the adder to its left. How many of the four adders give a carry out of 1?
+
+- **Answer:** 4
+- **Explanation:** Working from the right, the rightmost adder adds 1 and 1 with carry in 0: sum 0, carry out 1; the second adder from the right adds 1 and 0 with carry in 1: sum 0, carry out 1; the third adder from the right adds 1 and 0 with carry in 1: sum 0, carry out 1; the leftmost adder adds 0 and 1 with carry in 1: sum 0, carry out 1. So 4 adders give a carry out of 1.
+- **Hint:** Work from the right, one column at a time, passing each carry out to the next adder as its carry in.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-adder-chain-carries-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. Four full adders are chained to add the 4-bit numbers A = 0101 and B = 1101: the rightmost adder adds the rightmost bits with carry in 0, and each adder's carry out is the carry in of the adder to its left. How many of the four adders give a carry out of 1?
+
+- **Answer:** 3
+- **Explanation:** Working from the right, the rightmost adder adds 1 and 1 with carry in 0: sum 0, carry out 1; the second adder from the right adds 0 and 0 with carry in 1: sum 1, carry out 0; the third adder from the right adds 1 and 1 with carry in 0: sum 0, carry out 1; the leftmost adder adds 0 and 1 with carry in 1: sum 0, carry out 1. So 3 adders give a carry out of 1.
+- **Hint:** Work from the right, one column at a time, passing each carry out to the next adder as its carry in.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-adder-chain-carries-06`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. Four full adders are chained to add the 4-bit numbers A = 0110 and B = 0111: the rightmost adder adds the rightmost bits with carry in 0, and each adder's carry out is the carry in of the adder to its left. How many of the four adders give a carry out of 1?
+
+- **Answer:** 2
+- **Explanation:** Working from the right, the rightmost adder adds 0 and 1 with carry in 0: sum 1, carry out 0; the second adder from the right adds 1 and 1 with carry in 0: sum 0, carry out 1; the third adder from the right adds 1 and 1 with carry in 1: sum 1, carry out 1; the leftmost adder adds 0 and 0 with carry in 1: sum 1, carry out 0. So 2 adders give a carry out of 1.
+- **Hint:** Work from the right, one column at a time, passing each carry out to the next adder as its carry in.
+- Seed 10, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-adder-chain-carries-10`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. Four full adders are chained to add the 4-bit numbers A = 0101 and B = 0110: the rightmost adder adds the rightmost bits with carry in 0, and each adder's carry out is the carry in of the adder to its left. How many of the four adders give a carry out of 1?
+
+- **Answer:** 1
+- **Explanation:** Working from the right, the rightmost adder adds 1 and 0 with carry in 0: sum 1, carry out 0; the second adder from the right adds 0 and 1 with carry in 0: sum 1, carry out 0; the third adder from the right adds 1 and 1 with carry in 0: sum 0, carry out 1; the leftmost adder adds 0 and 0 with carry in 1: sum 1, carry out 0. So 1 adder gives a carry out of 1.
+- **Hint:** Work from the right, one column at a time, passing each carry out to the next adder as its carry in.
+- Seed 11, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-adder-chain-carries-11`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+## alevel-cs-ocr-1-4-3-e-flip-flop-timeline (alevel-cs-ocr-1-4-3-e, 7 questions)
+
+### 1. Q of a D type flip-flop is 0 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 0 at t = 0 and changes value only at t = 3.5, 4.5, 5.5 and 6.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
+
+- **Answer:** 0110
+- **Explanation:** Q is 0 before the first edge. D is 0 at t = 2, 1 at t = 4, 1 at t = 6 and 0 at t = 8, so Q is 0, 1, 1 and 0 just after the edges: 0110. The pulse in D from t = 4.5 to t = 5.5 starts and ends between two rising edges, so Q never shows it.
+- **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-01`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 2. Q of a D type flip-flop is 0 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 1 at t = 0 and changes value only at t = 2.5, 6.5 and 7.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
+
+- **Answer:** 1000
+- **Explanation:** Q is 0 before the first edge. D is 1 at t = 2, 0 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 1, 0, 0 and 0 just after the edges: 1000. The pulse in D from t = 6.5 to t = 7.5 starts and ends between two rising edges, so Q never shows it.
+- **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-02`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 3. Q of a D type flip-flop is 0 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 1 at t = 0 and changes value only at t = 1.5, 4.5, 6.5 and 7.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
+
+- **Answer:** 0011
+- **Explanation:** Q is 0 before the first edge. D is 0 at t = 2, 0 at t = 4, 1 at t = 6 and 1 at t = 8, so Q is 0, 0, 1 and 1 just after the edges: 0011. The pulse in D from t = 6.5 to t = 7.5 starts and ends between two rising edges, so Q never shows it.
+- **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-03`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 4. Q of a D type flip-flop is 1 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 0 at t = 0 and changes value only at t = 0.5, 1.5, 3.5 and 5.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
+
+- **Answer:** 0100
+- **Explanation:** Q is 1 before the first edge. D is 0 at t = 2, 1 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 0, 1, 0 and 0 just after the edges: 0100. The pulse in D from t = 0.5 to t = 1.5 starts and ends between two rising edges, so Q never shows it.
+- **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-04`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 5. Q of a D type flip-flop is 1 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 1 at t = 0 and changes value only at t = 2.5, 3.5 and 5.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
+
+- **Answer:** 1100
+- **Explanation:** Q is 1 before the first edge. D is 1 at t = 2, 1 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 1, 1, 0 and 0 just after the edges: 1100. The pulse in D from t = 2.5 to t = 3.5 starts and ends between two rising edges, so Q never shows it.
+- **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-07`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 6. Q of a D type flip-flop is 1 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 1 at t = 0 and changes value only at t = 0.5, 2.5, 3.5 and 6.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
+
+- **Answer:** 0001
+- **Explanation:** Q is 1 before the first edge. D is 0 at t = 2, 0 at t = 4, 0 at t = 6 and 1 at t = 8, so Q is 0, 0, 0 and 1 just after the edges: 0001. The pulse in D from t = 2.5 to t = 3.5 starts and ends between two rising edges, so Q never shows it.
+- **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
+- Seed 18, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-18`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
+
+### 7. Q of a D type flip-flop is 0 before the first rising edge of the clock. The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. D is 0 at t = 0 and changes value only at t = 1.5, 4.5, 5.5 and 7.5. What is Q just after each of the four rising edges? Give the four values as bits, first edge first (for example 0101).
+
+- **Answer:** 1110
+- **Explanation:** Q is 0 before the first edge. D is 1 at t = 2, 1 at t = 4, 1 at t = 6 and 0 at t = 8, so Q is 1, 1, 1 and 0 just after the edges: 1110. The pulse in D from t = 4.5 to t = 5.5 starts and ends between two rising edges, so Q never shows it.
+- **Hint:** Find the value of D at each rising edge; changes of D between edges do not matter on their own.
+- Seed 27, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-flip-flop-timeline-27`. Checks: grounded-writing pass, maths-engine pass, human-approval pass.
 
 ## alevel-cs-ocr-2-3-1-f-bubble-sort-pass (alevel-cs-ocr-2-3-1-f, 7 questions)
 

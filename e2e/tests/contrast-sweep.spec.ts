@@ -129,6 +129,7 @@ const SCREENS: Screen[] = [
   { route: '/settings', who: 'pupil', visit: '/settings' },
   { route: '/settings/look-and-sound', who: 'pupil', visit: '/settings/look-and-sound' },
   { route: '/settings/more', who: 'pupil', visit: '/settings/more' },
+  { route: '/settings/whats-new', who: 'pupil', visit: '/settings/whats-new' },
   { route: '/install', who: 'pupil', visit: '/install' },
   // What's new gains a line with every change and the licences list with every package: three
   // of each, alike in style, show the colours just as well (lead, after train #403).

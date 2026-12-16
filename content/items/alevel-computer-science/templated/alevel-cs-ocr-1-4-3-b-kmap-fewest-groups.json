@@ -1,0 +1,569 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-01",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-kmap-fewest-groups",
+    "expected_seconds": 120,
+    "prompt": "What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.",
+    "look_alike": "cs-kmap-fewest-groups",
+    "answer": { "accepted": ["2"] },
+    "marks": 1,
+    "hint": "Start with the largest groups you can make, remembering that the first and last columns are next to each other.",
+    "explanation": "The smallest set of groups is ¬C, ¬A ∧ ¬B, which together cover every 1 and hold only 1s. No single valid group covers every 1. So the answer is 2.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups", "version": 2, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups v2",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-fewest-groups (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a search of every set of valid groups for the fewest that cover the 1s; the two agreed. The recheck established that no fewer valid groups cover every 1 in the map, and the groups the explanation gives are valid, hold only 1s and cover every 1."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(b) 'fewest groups' and 'group term' Karnaugh map templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-04",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-kmap-fewest-groups",
+    "expected_seconds": 120,
+    "prompt": "What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 1 0; A = 1: 1 0 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.",
+    "look_alike": "cs-kmap-fewest-groups",
+    "answer": { "accepted": ["2"] },
+    "marks": 1,
+    "hint": "Start with the largest groups you can make, remembering that the first and last columns are next to each other.",
+    "explanation": "The smallest set of groups is A ∧ ¬C, ¬A ∧ C, which together cover every 1 and hold only 1s. No single valid group covers every 1. So the answer is 2.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups", "version": 2, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups v2",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-fewest-groups (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a search of every set of valid groups for the fewest that cover the 1s; the two agreed. The recheck established that no fewer valid groups cover every 1 in the map, and the groups the explanation gives are valid, hold only 1s and cover every 1."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(b) 'fewest groups' and 'group term' Karnaugh map templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-05",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-kmap-fewest-groups",
+    "expected_seconds": 120,
+    "prompt": "What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 1 0; A = 1: 0 1 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.",
+    "look_alike": "cs-kmap-fewest-groups",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Start with the largest groups you can make, remembering that the first and last columns are next to each other.",
+    "explanation": "The smallest set of groups is A ∧ B ∧ ¬C, A ∧ ¬B ∧ C, ¬A ∧ B ∧ C, ¬A ∧ ¬B ∧ ¬C, which together cover every 1 and hold only 1s. No 3 valid groups cover every 1. So the answer is 4.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups", "version": 2, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups v2",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-fewest-groups (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a search of every set of valid groups for the fewest that cover the 1s; the two agreed. The recheck established that no fewer valid groups cover every 1 in the map, and the groups the explanation gives are valid, hold only 1s and cover every 1."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(b) 'fewest groups' and 'group term' Karnaugh map templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-07",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-kmap-fewest-groups",
+    "expected_seconds": 120,
+    "prompt": "What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 0 0 0 0. Groups follow the usual rules, may overlap and may wrap round the edges.",
+    "look_alike": "cs-kmap-fewest-groups",
+    "answer": { "accepted": ["2"] },
+    "marks": 1,
+    "hint": "Start with the largest groups you can make, remembering that the first and last columns are next to each other.",
+    "explanation": "The smallest set of groups is ¬A ∧ ¬B, ¬A ∧ ¬C, which together cover every 1 and hold only 1s. No single valid group covers every 1. So the answer is 2.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups", "version": 2, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups v2",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-fewest-groups (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a search of every set of valid groups for the fewest that cover the 1s; the two agreed. The recheck established that no fewer valid groups cover every 1 in the map, and the groups the explanation gives are valid, hold only 1s and cover every 1."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(b) 'fewest groups' and 'group term' Karnaugh map templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-08",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-kmap-fewest-groups",
+    "expected_seconds": 120,
+    "prompt": "What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 1 1; A = 1: 1 1 0 0. Groups follow the usual rules, may overlap and may wrap round the edges.",
+    "look_alike": "cs-kmap-fewest-groups",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Start with the largest groups you can make, remembering that the first and last columns are next to each other.",
+    "explanation": "The smallest set of groups is A ∧ ¬B, ¬A ∧ B, ¬A ∧ ¬C, which together cover every 1 and hold only 1s. No 2 valid groups cover every 1. So the answer is 3.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups", "version": 2, "seed": 8 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups v2",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-fewest-groups (version 2, seed 8) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a search of every set of valid groups for the fewest that cover the 1s; the two agreed. The recheck established that no fewer valid groups cover every 1 in the map, and the groups the explanation gives are valid, hold only 1s and cover every 1."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(b) 'fewest groups' and 'group term' Karnaugh map templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-13",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-kmap-fewest-groups",
+    "expected_seconds": 120,
+    "prompt": "What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 1; A = 1: 1 0 0 1. Groups follow the usual rules, may overlap and may wrap round the edges.",
+    "look_alike": "cs-kmap-fewest-groups",
+    "answer": { "accepted": ["1"] },
+    "marks": 1,
+    "hint": "Start with the largest groups you can make, remembering that the first and last columns are next to each other.",
+    "explanation": "The smallest set of groups is ¬C, which together cover every 1 and hold only 1s. One group is enough. So the answer is 1.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups", "version": 2, "seed": 13 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups v2",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-fewest-groups (version 2, seed 13) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a search of every set of valid groups for the fewest that cover the 1s; the two agreed. The recheck established that no fewer valid groups cover every 1 in the map, and the groups the explanation gives are valid, hold only 1s and cover every 1."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(b) 'fewest groups' and 'group term' Karnaugh map templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-kmap-fewest-groups-14",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-kmap-fewest-groups",
+    "expected_seconds": 120,
+    "prompt": "What is the fewest groups that cover every 1 in this Karnaugh map of Q? The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 1; A = 1: 1 0 0 0. Groups follow the usual rules, may overlap and may wrap round the edges.",
+    "look_alike": "cs-kmap-fewest-groups",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Start with the largest groups you can make, remembering that the first and last columns are next to each other.",
+    "explanation": "The smallest set of groups is ¬A ∧ ¬B, ¬A ∧ ¬C, ¬B ∧ ¬C, which together cover every 1 and hold only 1s. No 2 valid groups cover every 1. So the answer is 3.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups", "version": 2, "seed": 14 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-kmap-fewest-groups v2",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-kmap-fewest-groups (version 2, seed 14) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-15T16:35:03Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine, and a search of every set of valid groups for the fewest that cover the 1s; the two agreed. The recheck established that no fewer valid groups cover every 1 in the map, and the groups the explanation gives are valid, hold only 1s and cover every 1."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-15T17:23:00Z",
+          "notes": "The owner read all 14 questions of the 1.4.3(b) 'fewest groups' and 'group term' Karnaugh map templates, with their answers and explanations, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  }
+]
