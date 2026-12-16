@@ -262,6 +262,25 @@ in `facts`, so it needs individual approval:
 No two items in either family are the same map (or map and group) with its letters renamed or
 flipped; tests check it.
 
+More D type flip-flop and adder forms on 1.4.3 (e) (lead 2026-12-15: topics furthest below 10
+families first). Each has its own family and opens differently from `full-adder` and
+`d-type-flip-flop`; each declares how the part works in `facts`, so it needs individual
+approval:
+
+- `adder-chain-carries` (`cs-adder-chain-carries`, `short_answer`): "Four full adders are chained
+  to add the 4-bit numbers A = 1110 and B = 0011 ... How many of the four adders give a carry out
+  of 1?" Seven fixed pairs, chosen so the answers 0 to 4 all appear and none is more than twice as
+  common as another (lead). The writer chains the CS engine's full adder; the recheck adds the
+  three bits in each column as numbers and checks every sum and carry the explanation gives.
+- `flip-flop-timeline` (`cs-flip-flop-timeline`, `short_answer`): Q is stated before the first
+  rising edge (lead), D is given as a timeline ("D is 0 at t = 0 and changes value only at t =
+  3.5, 4.5, 5.5 and 6.5"), and the question asks for Q just after each of the edges at t = 2, 4, 6
+  and 8 as four bits. Every timeline holds a pulse of D that starts and ends between two edges, so
+  Q never shows it, and D never changes on an edge. The writer walks the timeline; the recheck
+  counts the changes before each edge and checks the pulse, the explanation's values of Q and D
+  (it starts from the stated Q), and that the example in the question is the fixed format example
+  and not the answer, so a change anywhere in the question is caught.
+
 ## A-Level Computer Science, strand 3: algorithm tracing (S5, 2026-12-01)
 
 `app/templates/alevel_cs_tracing.py`, joined to `alevel_cs.TEMPLATES`. 9 templates, 7 items each,
@@ -857,8 +876,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 97 templates
-     and 485 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 100 templates
+     and 500 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -940,6 +959,19 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   number: 4 m/s², not −4 m/s²." The second check allows exactly that one extra value and
   that note, and none on the other two templates. These questions never give the same
   number twice, and an initial velocity appears in at most two of them.
+
+  Slowing down (`services/maths/app/templates/gcse_physics_slowing.py`, 2026-12-15): a car
+  slows from one velocity to another without stopping, so initial velocity² − final
+  velocity² = 2 × deceleration × distance. Three ways of asking: the distance (difficulty 3),
+  the deceleration (3; its negative is also marked right, with the same note as for braking)
+  and the final velocity by an exact square root (4, three marks). Initial velocity 6 to 30
+  m/s, final velocity at least 2 m/s and at least 2 m/s lower, deceleration 1 to 8 m/s²,
+  distance a whole number of metres from 4 to 200. Its own look-alike family
+  (`slowing-down`), 3 templates, 15 items on leaf `gcse-physics-3-4-4`. The braking rules
+  apply (no minus sign or zero in a question, no answer of 2 or of a given number, no number
+  given twice, different answers, no question another run backwards, a given number in at
+  most two of a template's items), and no question uses an (initial velocity, deceleration)
+  pair that a braking item uses.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever

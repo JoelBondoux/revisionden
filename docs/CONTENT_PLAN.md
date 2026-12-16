@@ -253,7 +253,7 @@ Combined Science subject is not built yet; the proposal is
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
 It also holds one definition, deceleration, which the owner approved on 2026-12-15.
-`content/items/gcse-physics/templated/` holds the first 485 draft physics calculation items (97
+`content/items/gcse-physics/templated/` holds the first 500 draft physics calculation items (100
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
@@ -419,6 +419,11 @@ letter given, the values of the other two that show a student's misapplied rule 
 Karnaugh map forms (lead 2026-12-15, toward 10 families on 1.4.3 (b)): 14 draft items, the
 fewest groups that cover every 1 in a map and which product term a named group gives, taking
 1.4.3 (b) from two families to four. All 14 list `facts` and need individual human approval.
+
+Flip-flop and adder forms (lead 2026-12-15, toward 10 families on 1.4.3 (e)): 14 draft items, how
+many full adders in a 4-bit chain give a carry out, and Q after each rising edge when D is given
+as a timeline with a pulse between edges, taking 1.4.3 (e) from two families to four. All 14 list
+`facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

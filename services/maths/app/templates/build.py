@@ -17,6 +17,7 @@ from pathlib import Path
 from app.templates import (alevel_cs, gcse_chemistry, gcse_chemistry_volumes,
                            gcse_maths_higher, gcse_physics,
                            gcse_physics_braking, gcse_physics_motion, gcse_physics_products,
+                           gcse_physics_slowing,
                            gcse_physics_squares)
 from app.templates.core import GenerationError, generate
 
@@ -46,7 +47,8 @@ COURSES = {
                            + tuple(gcse_physics_squares.TEMPLATES)
                            + tuple(gcse_physics_motion.TEMPLATES)
                            + tuple(gcse_physics_squares.WHOLE_TEMPLATES)
-                           + tuple(gcse_physics_braking.TEMPLATES),
+                           + tuple(gcse_physics_braking.TEMPLATES)
+                           + tuple(gcse_physics_slowing.TEMPLATES),
                            Path("content/items/gcse-physics/templated"), 5,
                            "GCSE Physics"),
     "gcse-chemistry": Course("gcse-chemistry",
