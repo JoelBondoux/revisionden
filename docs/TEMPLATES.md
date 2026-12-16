@@ -1077,6 +1077,20 @@ exact decimals and the independent recheck are the ones physics already uses.
   answer sits on a boundary. The exact checkers also confirm that each equation balances
   (`exact.chemical_equation`). A template may now set `count` when it has fewer different
   questions than its course asks for.
+- Sixth batch (2026-12-16): concentration by mass with the volume given in cm³ (DfE-C7.3.5,
+  Higher): 2 templates, 10 draft items, in `gcse_chemistry_volumes.py`, look-alike family
+  `concentration-volume-in-cm3`. Two steps: change the volume to dm³ (1 dm³ = 1000 cm³), then
+  use concentration = mass of solute ÷ volume of solution. Asked for the concentration and for
+  the mass of solute (difficulty 3: one step more than with the volume in dm³). The
+  concentration is a whole even number (2 to 80 g/dm³) and the volume a multiple of 50 cm³
+  (100 to 500), so a mass ends within one decimal place; nothing is rounded. The working shows
+  the conversion. No answer is a number the question, the hint or the working shows; answers
+  within a template differ; neither template reuses the other's numbers; a given number
+  appears in at most two items. The second check confirms 1000 × mass = concentration ×
+  volume in cm³, in whole tenths of a gram. A third template (2026-12-16) asks for the volume
+  in cm³: volume in dm³ = mass of solute ÷ concentration, then × 1000 (1 template, 5 items;
+  the family is 3 templates, 15 items). The unit wanted is in the usual ending only. It comes
+  last, so the first ten items are unchanged.
 
 ## Later
 
