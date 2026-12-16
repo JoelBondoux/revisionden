@@ -44,6 +44,9 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
       await expect(slider).toBeVisible();
       if (topic === 'p3') {
         const box = (await slider.boundingBox())!;
+        await press('Hint');
+        await expect(area.getByRole('status')).toContainText('First clue');
+        expect((await slider.boundingBox())!.width).toBeCloseTo(box.width);
         const y = box.y + box.height / 2;
         await page.mouse.move(box.x + box.width / 2, y);
         await page.mouse.down();

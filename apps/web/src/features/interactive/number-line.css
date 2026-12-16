@@ -5,6 +5,7 @@
   --line-ink: var(--color-primary-edge);
   display: grid;
   gap: 12px;
+  width: 100%;
   max-width: 450px;
   margin: auto;
   color: var(--line-edge);
