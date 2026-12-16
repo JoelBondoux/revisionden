@@ -260,6 +260,26 @@ export function reviewSnapshot(
   return scheme ? { ...item, mark_scheme_detail: scheme } : { ...item };
 }
 
+/** F54: Postgres takes at most this many parameters ($1 to $65535) in one statement. */
+export const MAX_QUERY_PARAMETERS = 65535;
+
+/**
+ * F54: how many rows of `columns` parameters each fit in one statement under `limit`
+ * (at least one). Sized from the column count, so a new column shrinks the batch by itself.
+ */
+export function rowsPerStatement(columns: number, limit = MAX_QUERY_PARAMETERS): number {
+  return Math.max(1, Math.floor(limit / Math.max(1, columns)));
+}
+
+/** Splits rows into batches that each fit in one statement (columns from the widest row). */
+function statementBatches<T extends object>(rows: readonly T[]): T[][] {
+  const columns = Math.max(0, ...rows.map((row) => Object.keys(row).length));
+  const size = rowsPerStatement(columns);
+  const batches: T[][] = [];
+  for (let i = 0; i < rows.length; i += size) batches.push(rows.slice(i, i + size));
+  return batches;
+}
+
 export async function syncContent(
   db: Database,
   content: {
@@ -317,10 +337,11 @@ export async function syncContent(
     // W10: when the item became servable; see the update below for later syncs.
     servableSince: item.verification.status === 'verified' ? now : null,
   }));
-  if (itemRows.length > 0) {
+  // F54: one statement per batch; the whole bank outgrew Postgres's parameter limit.
+  for (const batch of statementBatches(itemRows)) {
     await db
       .insert(items)
-      .values(itemRows)
+      .values(batch)
       .onConflictDoUpdate({
         target: items.contentId,
         set: {
