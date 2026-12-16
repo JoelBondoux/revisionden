@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { BalanceStep } from '../interactive/BalanceStep';
 import { useOnScreenContent } from '../feedback/details';
 import { LessonAvatar } from '../juice/pip/LessonAvatar';
 import { LessonPip } from '../juice/pip/LessonPip';
@@ -200,7 +201,24 @@ function RightAnswerEffects({ combo }: { combo: number }) {
  * Runs a lesson in Learn mode on the dark arena (docs/GAME_FEEL.md): every answer is marked
  * straight away (feedback level 1) with a burst, shake, combo and Pip's line.
  */
-export function LessonPlayer({
+export function LessonPlayer(props: LessonPlayerProps) {
+  const [ready, setReady] = useState(false);
+  const puzzles = props.items.filter((i) => i.type === 'balance');
+  if (!ready && puzzles.length === 3)
+    return (
+      <>
+        <BalanceStep steps={puzzles} onFinish={() => setReady(true)} />
+        {props.draftContent && <DraftNote />}
+      </>
+    );
+  return (
+    <MarkedLesson
+      {...props}
+      items={puzzles.length ? props.items.filter((i) => i.type !== 'balance') : props.items}
+    />
+  );
+}
+function MarkedLesson({
   title,
   items,
   draftContent,

@@ -26,7 +26,8 @@
         "worked_maths",
         "flashcard",
         "extended_answer",
-        "area_model"
+        "area_model",
+        "balance"
       ]
     },
     "topic": {
@@ -295,6 +296,23 @@
     }
   },
   "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "balance" } } },
+      "then": {
+        "allOf": [
+          { "$ref": "#/$defs/worked_maths" },
+          {
+            "required": ["source", "tags"],
+            "properties": {
+              "source": {
+                "enum": ["gcse-maths-h-a17-0110", "gcse-maths-h-a17-0101", "gcse-maths-h-a17-0103"]
+              },
+              "tags": { "contains": { "const": "interactive-pilot" } }
+            }
+          }
+        ]
+      }
+    },
     {
       "if": {
         "$ref": "#/$defs/isType/multiple_choice"

@@ -93,6 +93,7 @@ export interface ItemBody {
   front?: string;
   back?: string;
   /** Area model items (lesson pilot W8): explore or guided, and the quadratic x^2 + bx + c. */
+  source?: Extract<import('@revisionden/core').LearnItem, { type: 'balance' }>['source'];
   mode?: 'explore' | 'guided';
   quadratic?: { b: number; c: number };
   askHelped?: true;
@@ -126,6 +127,7 @@ export function itemBody(item: ContentItem): ItemBody {
     hint: item.hint,
     front: item.front,
     back: item.back,
+    source: item.type === 'balance' ? (item.source as ItemBody['source']) : undefined,
     mode: item.type === 'area_model' ? (item.mode as ItemBody['mode']) : undefined,
     quadratic: item.type === 'area_model' ? (item.quadratic as ItemBody['quadratic']) : undefined,
     askHelped: item.type === 'area_model' && item.ask_helped === true ? true : undefined,

@@ -117,6 +117,7 @@ export const ItemTypeSchema = z.enum([
   'flashcard',
   /** Interactive area model for factorising x^2 + bx + c (lesson pilot W8). */
   'area_model',
+  'balance',
 ]);
 export type ItemType = z.infer<typeof ItemTypeSchema>;
 

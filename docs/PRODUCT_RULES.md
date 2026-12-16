@@ -630,6 +630,11 @@ with a check constraint). It appears in the family data download. Existing enrol
 
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
+AP1 uses the same one-topic weak-spot rule for Linear equations (A17). The draft `balance`
+steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally before the first
+ordinary question, 0105. Only ordinary answers count towards progress and XP. Without all three
+steps and a selectable 0105 the normal lesson runs. See `docs/design/j18/` for the design.
+
 The owner pulled one interactive (Brilliant-style) lesson forward from Stage 4 as a pilot:
 factorising quadratics (spec A4) with an area model, scope A only (x² + bx + c with b and c
 positive whole numbers; negatives later).
