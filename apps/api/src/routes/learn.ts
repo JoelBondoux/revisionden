@@ -16,6 +16,7 @@ import {
   comboBonusXp,
   INTERACTIVE_PILOT_TAG,
   balance,
+  numberLine,
   arrangeInteractivePilot,
   createRng,
   helpedMasteryScore,
@@ -229,12 +230,31 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         (r) => lookAlikeGroup(r.item),
       );
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
+      const lineTopic = config.serveDraftContent
+        ? numberLine.topics.find((t) => query.topicId === 'gcse-maths-h-' + t)
+        : undefined;
       const show =
-        loaded.some(isPilotStep) &&
+        (lineTopic !== undefined || loaded.some(isPilotStep)) &&
         showsInteractivePilot({
           mastery: (await masteryByTopic(studentId)).get(query.topicId),
           topicCount: topicIds.length,
         });
+      // AP2 uses the source bank directly. A missing or held source disables the preview.
+      if (show && lineTopic) {
+        const steps = numberLine.lessons[lineTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            numberLine: { topic: lineTopic, hints },
+          });
+        }
+      }
       const arranged = arrangeInteractivePilot(loaded, isPilotStep, show);
       // AP1 is an unmarked prelude. It must not consume the ordinary question budget.
       const steps = arranged

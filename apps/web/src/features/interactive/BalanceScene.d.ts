@@ -10,6 +10,7 @@ interface Piece {
   el: SVGGElement;
 }
 export interface Scene {
+  compare(left: string, sign: string, right: number): void;
   items: Piece[];
   busy: boolean;
   drag: boolean;
