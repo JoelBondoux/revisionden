@@ -273,7 +273,8 @@ export function rowsPerStatement(columns: number, limit = MAX_QUERY_PARAMETERS):
 
 /** Splits rows into batches that each fit in one statement (columns from the widest row). */
 function statementBatches<T extends object>(rows: readonly T[]): T[][] {
-  const columns = Math.max(0, ...rows.map((row) => Object.keys(row).length));
+  // A reduce, not Math.max(...rows), so a very large bank can't exceed the argument limit.
+  const columns = rows.reduce((most, row) => Math.max(most, Object.keys(row).length), 0);
   const size = rowsPerStatement(columns);
   const batches: T[][] = [];
   for (let i = 0; i < rows.length; i += size) batches.push(rows.slice(i, i + size));
