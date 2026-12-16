@@ -626,3 +626,49 @@ test("the owner's review edits to the constant acceleration items (Q3) are kept"
   assert.equal(area.options[area.answer.option], '½(u + v)t');
   assert.match(byId('0112').explanation, /Applying the factor of ½ twice to the first term/);
 });
+
+test('calculus in kinematics (Q4) has items, each worked out by the engine with its own calculus', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q4');
+  assert.ok(leaf.length >= 12, `Q4 has only ${leaf.length} items`);
+  // The engine differentiates, integrates or solves the question's own function of t. No answer
+  // rests on a derivative or an integral that the writer worked out and handed over as arithmetic.
+  const direct = ['derivative', 'integral', 'differential_equation', 'solve', 'derivative_roots'];
+  const used = new Map(
+    items
+      .filter((d) => d.topic !== 'alevel-maths-q4' && d.verify)
+      .map((d) => [d.verify.function ?? d.verify.rhs ?? d.verify.equation, d.id]),
+  );
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.ok(direct.includes(d.verify?.method), `${d.id} is checked by ${d.verify?.method}`);
+    assert.equal(d.verify.variable, 't', `${d.id} is not a function of t`);
+    const given = d.verify.function ?? d.verify.rhs ?? d.verify.equation;
+    assert.ok(!used.has(given), `${d.id} uses the same function (${given}) as ${used.get(given)}`);
+    used.set(given, d.id);
+    // A signed answer needs a stated positive direction.
+    if (Number(d.answer.value) < 0) {
+      assert.match(d.prompt, /positive/, `${d.id} has no sign convention`);
+    }
+    assert.doesNotMatch(d.prompt, /\bthe deceleration\b/i, d.id);
+  }
+});
+
+test('no calculus in kinematics item repeats the numbers of a GCSE Physics motion item, or of another', () => {
+  const numbers = (d) =>
+    [...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const gcse = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-3-4-4-t-/.test(d.id));
+  assert.ok(gcse.length >= 80, `only ${gcse.length} GCSE Physics motion items found`);
+  const seen = new Map(gcse.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q4');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});

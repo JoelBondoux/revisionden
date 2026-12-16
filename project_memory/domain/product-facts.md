@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (626 in all), all Pure but the 33 Mechanics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (638 in all), all Pure but the 45 Mechanics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1328,10 +1328,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   stated wherever it is used and those answers are to 2 significant figures; a question asks for an
   acceleration under a stated direction, where the sign is required, never for "the deceleration";
   the app shows a pair of times without units, so the working states them; no item shares its
-  numbers with a GCSE Physics motion item; no model check has been run).
+  numbers with a GCSE Physics motion item; no model check has been run);
+  and calculus in kinematics (Q4), 12 draft items in
+  `content/items/alevel-maths/mechanics/kinematics/q4.json`, 4 learning points with 3 items each
+  (every answer worked out by the engine with its own calculus on the question's function of t: 3
+  derivatives at a time, 4 definite integrals, 2 expressions found by integrating from a starting
+  condition and 3 sets of times; no multiple choice; total distance over a turn is not asked: the
+  engine cannot integrate |v|, so those items ask for a displacement and give the distance only in
+  the working; no item shares its numbers with a GCSE Physics motion item; no model check has been
+  run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 106 multiple choice items, 89 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 362 items list
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 374 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
