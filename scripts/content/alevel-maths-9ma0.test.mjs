@@ -517,3 +517,18 @@ test('no constant acceleration item repeats the numbers of a GCSE Physics motion
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edits to the constant acceleration items (Q3) are kept", () => {
+  const byId = (n) => items.find((d) => d.id === `alevel-maths-q3-${n}`);
+  // A distance from two speeds needs the motion to be in one direction.
+  assert.match(byId('0101').prompt, /without changing direction/);
+  // A pair of times is displayed without units by the app, so the working states them.
+  assert.match(byId('0108').explanation, /t = 3 s and t = 6 s/);
+  // No two options of a choice are the same expression written differently.
+  const area = byId('0111');
+  assert.ok(!area.options.includes('ut + vt'), '"ut + vt" is "(u + v)t" again');
+  assert.ok(area.options.includes('ut + ½vt'));
+  assert.match(area.prompt, /v > u ≥ 0/);
+  assert.equal(area.options[area.answer.option], '½(u + v)t');
+  assert.match(byId('0112').explanation, /Applying the factor of ½ twice to the first term/);
+});

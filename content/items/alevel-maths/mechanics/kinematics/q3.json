@@ -6,7 +6,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-q3-lp-using-the-formulae-with-time",
     "expected_seconds": 90,
-    "prompt": "A tram moves along a straight track with constant acceleration. It passes a signal at 7 m/s, and 6 s later its speed is 16 m/s. Find the distance the tram travels in these 6 s.",
+    "prompt": "A tram moves along a straight track with constant acceleration. It passes a signal at 7 m/s, and 6 s later its speed is 16 m/s, without changing direction. Find the distance the tram travels in these 6 s.",
     "answer": { "value": "69", "unit": "m" },
     "verify": { "expression": "(7 + 16)/2*6" },
     "marks": 2,
@@ -429,7 +429,7 @@
     "verify": { "method": "solve", "equation": "18t - 2t^2 = 36", "variable": "t", "real": true },
     "marks": 4,
     "hint": "Put s = 36 into the formula with u, a and t and solve the quadratic. Both solutions mean something here: think about why.",
-    "explanation": "s = ut + ½at² gives 36 = 18t - 2t², so t² - 9t + 18 = 0 and (t - 3)(t - 6) = 0. The particle passes the point on the way out and again on the way back, after it has turned round.",
+    "explanation": "s = ut + ½at² gives 36 = 18t - 2t², so t² - 9t + 18 = 0 and (t - 3)(t - 6) = 0. The two times are t = 3 s and t = 6 s. The particle passes the point on the way out and again on the way back, after it has turned round.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -611,8 +611,8 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-q3-lp-deriving-the-formulae",
     "expected_seconds": 100,
-    "prompt": "The velocity-time graph for constant acceleration is a straight line from velocity u at time 0 to velocity v at time t. The displacement s is the area under the graph, which is a rectangle of height u and a triangle of height v - u. Which expression is this area?",
-    "options": ["½(u + v)t", "(u + v)t", "½(v - u)t", "ut + vt"],
+    "prompt": "The velocity-time graph for constant acceleration is a straight line from velocity u at time 0 to velocity v at time t, where v > u ≥ 0. The displacement s is the area under the graph, which is a rectangle of height u and a triangle of height v - u. Which expression is this area?",
+    "options": ["½(u + v)t", "(u + v)t", "½(v - u)t", "ut + ½vt"],
     "answer": { "option": 0 },
     "verify": {
       "mode": "matrix",
@@ -620,7 +620,7 @@
         ["u*t + (1/2)*(v - u)*t = (1/2)*(u + v)*t"],
         ["u*t + (1/2)*(v - u)*t = (u + v)*t"],
         ["u*t + (1/2)*(v - u)*t = (1/2)*(v - u)*t"],
-        ["u*t + (1/2)*(v - u)*t = u*t + v*t"]
+        ["u*t + (1/2)*(v - u)*t = u*t + (1/2)*v*t"]
       ]
     },
     "marks": 1,
@@ -696,7 +696,7 @@
     },
     "marks": 1,
     "hint": "Replace v by u + at inside the bracket, add the two u terms, then multiply out by ½t.",
-    "explanation": "s = ½(u + u + at)t = ½(2u + at)t = ut + ½at². Forgetting the ½ on the at term gives ut + at², and halving the 2u as well gives ½ut + ½at².",
+    "explanation": "s = ½(u + u + at)t = ½(2u + at)t = ut + ½at². Forgetting the ½ on the at term gives ut + at². Applying the factor of ½ twice to the first term gives the incorrect expression ½ut + ½at².",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
     "checked_by": ["maths-engine", "author"],
     "facts": [
