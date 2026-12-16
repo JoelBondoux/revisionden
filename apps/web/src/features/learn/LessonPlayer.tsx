@@ -205,7 +205,6 @@ function RightAnswerEffects({ combo }: { combo: number }) {
  */
 export function LessonPlayer(props: LessonPlayerProps) {
   const [ready, setReady] = useState(false);
-  const puzzles = props.items.filter((i) => i.type === 'balance');
   if (!ready && props.factorGrid && props.draftContent)
     return (
       <>
@@ -213,6 +212,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
         <DraftNote />
       </>
     );
+  const puzzles = props.items.filter((i) => i.type === 'balance');
   if (!ready && puzzles.length === 3)
     return (
       <>
