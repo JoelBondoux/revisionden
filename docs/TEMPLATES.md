@@ -1055,7 +1055,10 @@ exact decimals and the independent recheck are the ones physics already uses.
   the conversion. No answer is a number the question, the hint or the working shows; answers
   within a template differ; neither template reuses the other's numbers; a given number
   appears in at most two items. The second check confirms 1000 × mass = concentration ×
-  volume in cm³, in whole tenths of a gram.
+  volume in cm³, in whole tenths of a gram. A third template (2026-12-16) asks for the volume
+  in cm³: volume in dm³ = mass of solute ÷ concentration, then × 1000 (1 template, 5 items;
+  the family is 3 templates, 15 items). The unit wanted is in the usual ending only. It comes
+  last, so the first ten items are unchanged.
 
 ## Later
 

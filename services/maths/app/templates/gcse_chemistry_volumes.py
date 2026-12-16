@@ -3,8 +3,8 @@
 Decision 0014: built from the DfE subject content only; no AQA document is read or cited. The
 items rely on two owner-approved definitions in content/standard-results/gcse-chemistry.json:
 concentration in g/dm³ = mass of solute in g ÷ volume of solution in dm³, and 1 dm³ = 1000 cm³.
-No substance is named. Two ways of asking: the concentration, and the mass of solute. Finding
-the volume in cm³ is a later piece of work.
+No substance is named. Three ways of asking: the concentration, the mass of solute, and the
+volume of solution in cm³ (worked out in dm³, then changed to cm³).
 
 Nothing is ever rounded. The concentration is a whole even number of g/dm³ and the volume a
 multiple of 50 cm³, so the mass always ends within one decimal place.
@@ -33,8 +33,9 @@ _ASKED = {
     "c": ("concentration", "g/dm³", "grams per cubic decimetre (g/dm³)", "mass_concentration",
           _WHOLE),
     "m": ("mass of solute", "g", "grams (g)", "mass", _ONE_PLACE),
+    "v": ("volume of solution", "cm³", "cubic centimetres (cm³)", "volume", _WHOLE),
 }
-_GIVEN = {"c": ("m", "v"), "m": ("c", "v")}
+_GIVEN = {"c": ("m", "v"), "m": ("c", "v"), "v": ("c", "m")}
 _WRITTEN = {"c": _WHOLE, "v": _WHOLE, "m": _ONE_PLACE}
 # The most raw draws a family may have: each is looked at once when it is declared.
 _MOST = 5000
@@ -118,7 +119,21 @@ def _template(rel: Volumes, unknown: str, taken: frozenset = frozenset()) -> Tem
         litres = _show(Fraction(p["v"], 1000))
         convert = f"1 dm³ = 1000 cm³, so {n['v']} cm³ = {n['v']} ÷ 1000 = {litres} dm³. "
         volume = f"({n['v']}/1000)"
-        if unknown == "c":
+        named = _EQUATION[0].upper() + _EQUATION[1:]
+        tip = hint
+        if unknown == "v":
+            sum_ = f"{n['m']} ÷ {n['c']}"
+            tenths = mass * 10
+            top = f"({tenths.numerator}/10)" if mass.denominator != 1 else n["m"]
+            expression = f"{top} / {n['c']} * 1000"
+            working = (f"{named}, so volume of solution = mass of solute ÷ concentration = "
+                       f"{sum_} = {litres} dm³. 1 dm³ = 1000 cm³, so {litres} dm³ = "
+                       f"{litres} × 1000 = {n['v']} {unit}")
+            sum_ = f"{sum_} = {litres}"
+            tip = (f"Use {_EQUATION}, rearranged to make volume of solution the subject. That "
+                   "gives the volume in dm³: then change it to cm³ (1 dm³ = 1000 cm³)")
+            ending = "."
+        elif unknown == "c":
             sum_ = f"{n['m']} ÷ {litres}"
             tenths = mass * 10
             top = f"({tenths.numerator}/10)" if mass.denominator != 1 else n["m"]
@@ -136,7 +151,7 @@ def _template(rel: Volumes, unknown: str, taken: frozenset = frozenset()) -> Tem
             "answer": {"value": n[unknown], "unit": unit},
             "verify": {"expression": expression},
             "mark_scheme": [f"M1 for {sum_}", f"A1 for {n[unknown]}"],
-            "hint": hint + ending,
+            "hint": tip + ending,
             "explanation": working + ".",
             "exact": {"quantity": kind},
             "relies_on": list(rel.results),
@@ -234,6 +249,9 @@ VOLUMES = Volumes(
               "concentration of the solution."),
         "m": ("A solution has a concentration of {c} g/dm³. Calculate the mass of solute in "
               "{v} cm³ of the solution."),
+        # Last, so the first two templates draw exactly as they did before it was added.
+        "v": ("A solution has a concentration of {c} g/dm³ and contains {m} g of solute. "
+              "Calculate the volume of the solution."),
     },
 )
 

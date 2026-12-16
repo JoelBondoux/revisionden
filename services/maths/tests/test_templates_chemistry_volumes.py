@@ -1,9 +1,9 @@
 """GCSE Chemistry (S8): concentration by mass with the volume given in cm³.
 
 Two steps: convert the volume to dm³ (1 dm³ = 1000 cm³), then use concentration = mass of
-solute ÷ volume of solution. Two ways of asking: the concentration in g/dm³, and the mass of
-solute. Nothing is rounded: a concentration is a whole number and a mass has at most one
-decimal place.
+solute ÷ volume of solution. Three ways of asking: the concentration in g/dm³, the mass of
+solute, and the volume in cm³ (worked out in dm³, then changed to cm³). Nothing is rounded: a
+concentration and a volume are whole numbers and a mass has at most one decimal place.
 """
 import json
 import re
@@ -25,8 +25,8 @@ RESULTS = {r["id"]: r for r in json.loads(
     (REPO / "content/standard-results/gcse-chemistry.json").read_text())["results"]}
 COURSE = build.COURSES["gcse-chemistry"]
 ALL = pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
-FIND_CONCENTRATION, FIND_MASS = TEMPLATES
-UNKNOWN = {FIND_CONCENTRATION.id: "c", FIND_MASS.id: "m"}
+FIND_CONCENTRATION, FIND_MASS, FIND_VOLUME = TEMPLATES
+UNKNOWN = {FIND_CONCENTRATION.id: "c", FIND_MASS.id: "m", FIND_VOLUME.id: "v"}
 ONE_PLACE = r"(?:0|[1-9]\d*)(?:\.[1-9])?"
 P = {"c": 20, "v": 250}  # 20 g/dm³ × 0.25 dm³ = 5 g
 
@@ -54,11 +54,12 @@ def _items(template):
     return generate(template, COURSE.count, NOW)
 
 
-def test_the_two_templates_sit_on_the_concentration_leaf_in_their_own_family():
+def test_the_three_templates_sit_on_the_concentration_leaf_in_their_own_family():
     assert isinstance(VOLUMES, Volumes)
     assert [t.id for t in TEMPLATES] == [
         "gcse-chemistry-7-3-5-concentration-mass-cm3-find-concentration",
         "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute",
+        "gcse-chemistry-7-3-5-concentration-mass-cm3-find-volume-of-solution",
     ]
     assert {t.look_alike for t in TEMPLATES} == {"concentration-volume-in-cm3"}
     assert all(len(t.look_alike) <= 40 for t in TEMPLATES)
@@ -118,6 +119,22 @@ def test_the_questions_and_the_working_are_worded_as_agreed():
     for q in (c, m):
         assert q["hint"].startswith("First change the volume to dm³ (1 dm³ = 1000 cm³). Then use")
         assert "concentration = mass of solute ÷ volume of solution" in q["hint"]
+    v = FIND_VOLUME.write(P)
+    assert v["prompt"] == (
+        "A solution has a concentration of 20 g/dm³ and contains 5 g of solute. Calculate the "
+        "volume of the solution. Give your answer in cubic centimetres (cm³).")
+    assert v["answer"] == {"value": "250", "unit": "cm³"}
+    assert v["explanation"] == (
+        "Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of "
+        "solute ÷ concentration = 5 ÷ 20 = 0.25 dm³. 1 dm³ = 1000 cm³, so 0.25 dm³ = "
+        "0.25 × 1000 = 250 cm³.")
+    assert v["verify"]["expression"] == "5 / 20 * 1000"
+    assert v["mark_scheme"] == ["M1 for 5 ÷ 20 = 0.25", "A1 for 250"]
+    assert v["exact"] == {"quantity": "volume"}
+    assert v["hint"] == (
+        "Use concentration = mass of solute ÷ volume of solution, rearranged to make volume "
+        "of solution the subject. That gives the volume in dm³: then change it to cm³ "
+        "(1 dm³ = 1000 cm³).")
 
 
 @ALL
@@ -129,6 +146,7 @@ def test_every_instance_passes_the_engine_and_the_independent_second_check(templ
         params = draw_params(template, item["template"]["seed"])
         assert cross_check(template, params, item) == []
         assert "cm³" in item["prompt"] and "decimal place" not in item["prompt"]
+        assert ("in cm³" in item["prompt"]) is False, "the unit wanted is in the ending only"
         assert "significant" not in item["prompt"]
 
 
@@ -146,9 +164,10 @@ def test_every_allowed_draw_is_exact_with_at_most_one_decimal_place(template):
         q = template.write(p)
         value = q["answer"]["value"]
         assert re.fullmatch(ONE_PLACE, value), f"{value}: whole, or one decimal place"
-        assert Fraction(value) == {"c": Fraction(c), "m": mass}[unknown]
+        assert Fraction(value) == {"c": Fraction(c), "m": mass, "v": Fraction(v)}[unknown]
         given = sorted(_shown(q["prompt"]))
-        assert given == sorted({"c": [mass, Fraction(v)], "m": [Fraction(c), Fraction(v)]}[unknown])
+        assert given == sorted({"c": [mass, Fraction(v)], "m": [Fraction(c), Fraction(v)],
+                                "v": [Fraction(c), mass]}[unknown])
         assert template.recheck(p, {"prompt": q["prompt"], "answer": q["answer"]}) == []
 
 
@@ -161,7 +180,8 @@ def test_no_answer_is_in_the_hint_or_the_question_and_no_number_is_given_twice(t
         given = _shown(q["prompt"])
         assert answer not in given and len(set(given)) == 2, q["prompt"]
         assert answer not in (1, 1000), "the hint shows 1 dm³ = 1000 cm³"
-        assert answer != Fraction(p["v"], 1000), "nor the volume in dm³, which the working shows"
+        if unknown != "v":
+            assert answer != Fraction(p["v"], 1000), "nor the volume in dm³, which the working shows"
     for seed in range(1, 60):
         assert VOLUMES.allows(draw_params(template, seed), unknown)
 
@@ -181,9 +201,11 @@ def test_neither_template_reuses_the_numbers_of_the_other_or_of_the_dm3_items():
         for item in _items(template):
             p = draw_params(template, item["template"]["seed"])
             used.append((p["c"], p["v"]))
-    assert len(used) == len(set(used)) == 2 * COURSE.count
+    assert len(used) == len(set(used)) == 3 * COURSE.count
     for c, v in used[:COURSE.count]:
         assert not FIND_MASS.rules[0].holds({"c": c, "v": v})
+    for c, v in used[:2 * COURSE.count]:
+        assert not FIND_VOLUME.rules[0].holds({"c": c, "v": v})
     # The existing items give volumes in dm³ from 0.1 to 2.9; here a volume is 0.1 to 0.5 dm³
     # written in cm³. None may be the same question in other units.
     for other in EARLIER:
@@ -201,7 +223,8 @@ def test_a_wrong_answer_and_the_common_slips_are_caught(template):
     with pytest.raises(GenerationError, match="recheck: answer"):
         make_item(_broken(template, wrong), 1, NOW)
     q = template.write(P)
-    slips = {"c": ("0.02", "20000", "0.2", "1250"), "m": ("5000", "0.005", "80", "0.08")}
+    slips = {"c": ("0.02", "20000", "0.2", "1250"), "m": ("5000", "0.005", "80", "0.08"),
+             "v": ("0.25", "4000", "4", "100")}
     for slip in slips[UNKNOWN[template.id]]:  # not converting, converting the wrong way, ÷ for ×
         item = {"prompt": q["prompt"], "answer": {**q["answer"], "value": slip}}
         assert template.recheck(P, item) != [], slip
@@ -215,7 +238,7 @@ def test_a_wrong_unit_other_words_or_other_numbers_are_caught(template):
     assert template.recheck(P, {"prompt": q["prompt"].replace("cm³", "dm³"),
                                 "answer": q["answer"]}) == [
         "the question is not in the expected words"]
-    bumped = q["prompt"].replace("250 cm³", "300 cm³")
+    bumped = q["prompt"].replace("250 cm³", "300 cm³").replace("5 g of solute", "6 g of solute")
     assert bumped != q["prompt"]
     assert template.recheck(P, {"prompt": bumped, "answer": q["answer"]}) != []
     extra = {**q["answer"], "also_accept": [{"value": "-5", "note": "x"}]}
@@ -269,9 +292,18 @@ def test_the_template_code_uses_no_floats():
     assert not re.search(r"(?<![\w.])\d+\.\d+(?![\w.])", source), "no decimal literals in the code"
 
 
-def test_a_template_for_the_volume_is_not_built_yet():
+def test_the_first_two_templates_are_as_they_were_before_the_third_was_added():
+    """The volume template comes last, so the first two draw exactly as before."""
+    two = _family(replace(VOLUMES, slug=VOLUMES.slug,
+                          ask={k: VOLUMES.ask[k] for k in ("c", "m")}))
+    for before, now in zip(two, TEMPLATES):
+        assert before.id == now.id
+        assert [i["prompt"] for i in _items(before)] == [i["prompt"] for i in _items(now)]
+
+
+def test_a_template_for_anything_else_does_not_exist():
     with pytest.raises(KeyError):
-        _template(VOLUMES, "v")
+        _template(VOLUMES, "t")
 
 
 def test_committed_chemistry_items_match_a_fresh_generation():

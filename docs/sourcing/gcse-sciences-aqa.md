@@ -265,7 +265,8 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   within one decimal place (more than 1 g, at most 40 g); nothing is rounded. No answer is a
   number the question, the hint or the working shows; answers within a template differ;
   neither template reuses the other's numbers; a given number appears in at most two items.
-  Finding the volume in cm³ is a later piece of work.
+  A third template (2026-12-16) asks for the volume in cm³ (5 more draft items; 15 in the
+  family): the volume is worked out in dm³ and then changed to cm³.
 
 ## Open
 

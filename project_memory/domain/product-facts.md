@@ -427,7 +427,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `gcse-chemistry-result-dm3-cm3` (its first use). Concentration 2 to 80 g/dm³ (even), volume
   100 to 500 cm³ in fifties, mass more than 1 g and at most 40 g with at most one decimal
   place (lead, 2026-12-16: whole or one decimal place where possible, never more than two);
-  nothing rounded. Chemistry is 102 draft items. Finding the volume in cm³ is not built.
+  nothing rounded. A third template asks for the volume in cm³ (5 draft items, difficulty 3,
+  two marks; the unit wanted is in the ending only), so the family is 3 templates and 15
+  items, and chemistry is 107 draft items.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
   rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in

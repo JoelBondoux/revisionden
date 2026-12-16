@@ -859,3 +859,45 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = mass of solute ÷ volume of solution, rearranged to make mass of solute the subject.
 - **Marks (2):** M1 for 8 × 0.4; A1 for 3.2
 - Seed 5, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-mass-of-solute-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-chemistry-7-3-5-concentration-mass-cm3-find-volume-of-solution (gcse-chemistry-7-3-5, 5 questions)
+
+### 1. A solution has a concentration of 12 g/dm³ and contains 3 g of solute. Calculate the volume of the solution. Give your answer in cubic centimetres (cm³).
+
+- **Answer:** 250 cm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 3 ÷ 12 = 0.25 dm³. 1 dm³ = 1000 cm³, so 0.25 dm³ = 0.25 × 1000 = 250 cm³.
+- **Hint:** Use concentration = mass of solute ÷ volume of solution, rearranged to make volume of solution the subject. That gives the volume in dm³: then change it to cm³ (1 dm³ = 1000 cm³).
+- **Marks (2):** M1 for 3 ÷ 12 = 0.25; A1 for 250
+- Seed 1, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-volume-of-solution-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A solution has a concentration of 46 g/dm³ and contains 4.6 g of solute. Calculate the volume of the solution. Give your answer in cubic centimetres (cm³).
+
+- **Answer:** 100 cm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 4.6 ÷ 46 = 0.1 dm³. 1 dm³ = 1000 cm³, so 0.1 dm³ = 0.1 × 1000 = 100 cm³.
+- **Hint:** Use concentration = mass of solute ÷ volume of solution, rearranged to make volume of solution the subject. That gives the volume in dm³: then change it to cm³ (1 dm³ = 1000 cm³).
+- **Marks (2):** M1 for 4.6 ÷ 46 = 0.1; A1 for 100
+- Seed 2, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-volume-of-solution-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A solution has a concentration of 42 g/dm³ and contains 16.8 g of solute. Calculate the volume of the solution. Give your answer in cubic centimetres (cm³).
+
+- **Answer:** 400 cm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 16.8 ÷ 42 = 0.4 dm³. 1 dm³ = 1000 cm³, so 0.4 dm³ = 0.4 × 1000 = 400 cm³.
+- **Hint:** Use concentration = mass of solute ÷ volume of solution, rearranged to make volume of solution the subject. That gives the volume in dm³: then change it to cm³ (1 dm³ = 1000 cm³).
+- **Marks (2):** M1 for 16.8 ÷ 42 = 0.4; A1 for 400
+- Seed 3, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-volume-of-solution-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A solution has a concentration of 54 g/dm³ and contains 18.9 g of solute. Calculate the volume of the solution. Give your answer in cubic centimetres (cm³).
+
+- **Answer:** 350 cm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 18.9 ÷ 54 = 0.35 dm³. 1 dm³ = 1000 cm³, so 0.35 dm³ = 0.35 × 1000 = 350 cm³.
+- **Hint:** Use concentration = mass of solute ÷ volume of solution, rearranged to make volume of solution the subject. That gives the volume in dm³: then change it to cm³ (1 dm³ = 1000 cm³).
+- **Marks (2):** M1 for 18.9 ÷ 54 = 0.35; A1 for 350
+- Seed 4, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-volume-of-solution-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A solution has a concentration of 30 g/dm³ and contains 15 g of solute. Calculate the volume of the solution. Give your answer in cubic centimetres (cm³).
+
+- **Answer:** 500 cm³
+- **Explanation:** Concentration = mass of solute ÷ volume of solution, so volume of solution = mass of solute ÷ concentration = 15 ÷ 30 = 0.5 dm³. 1 dm³ = 1000 cm³, so 0.5 dm³ = 0.5 × 1000 = 500 cm³.
+- **Hint:** Use concentration = mass of solute ÷ volume of solution, rearranged to make volume of solution the subject. That gives the volume in dm³: then change it to cm³ (1 dm³ = 1000 cm³).
+- **Marks (2):** M1 for 15 ÷ 30 = 0.5; A1 for 500
+- Seed 5, difficulty 3, `gcse-chemistry-7-3-5-t-concentration-mass-cm3-find-volume-of-solution-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
