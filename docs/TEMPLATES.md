@@ -1059,6 +1059,15 @@ exact decimals and the independent recheck are the ones physics already uses.
   in cm³: volume in dm³ = mass of solute ÷ concentration, then × 1000 (1 template, 5 items;
   the family is 3 templates, 15 items). The unit wanted is in the usual ending only. It comes
   last, so the first ten items are unchanged.
+- **Concentration in mol/dm³ with the volume in cm³** (2026-12-16, leaf 7.5.1, Higher,
+  separate sciences only; family `molar-concentration-volume-in-cm3`): the same three ways of
+  asking with the amount of solute in moles, from the same template code in
+  `gcse_chemistry_volumes.py` (`MOLAR_TEMPLATES`; 3 templates, 15 draft items, difficulty 3,
+  two marks). A concentration has one decimal place at most (0.2 to 2 mol/dm³ in even
+  tenths), a volume is a whole number of cm³ (100 to 500 in fifties) and an amount of solute
+  has two decimal places at most. Nothing is rounded. No draw repeats the numbers of the
+  existing mol/dm³ items that give the volume in dm³. The 15 g/dm³ items are byte-identical
+  after the code was shared (a test checks it).
 
 ## Later
 

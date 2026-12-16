@@ -267,6 +267,9 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   neither template reuses the other's numbers; a given number appears in at most two items.
   A third template (2026-12-16) asks for the volume in cm³ (5 more draft items; 15 in the
   family): the volume is worked out in dm³ and then changed to cm³.
+  The same family for concentration in mol/dm³ (2026-12-16, leaf 7.5.1, Higher and
+  separate-only): 3 templates, 15 draft items, relying on the verified results
+  `gcse-chemistry-result-concentration-moles` and `gcse-chemistry-result-dm3-cm3`.
 
 ## Open
 

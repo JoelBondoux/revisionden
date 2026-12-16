@@ -1,0 +1,392 @@
+[
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-concentration-01",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-cm3-convert",
+    "expected_seconds": 120,
+    "prompt": "0.06 mol of a solute is dissolved to make 150 cm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).",
+    "look_alike": "molar-concentration-volume-in-cm3",
+    "answer": { "value": "0.4", "unit": "mol/dm³" },
+    "verify": { "expression": "(6/100) / (150/1000)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.06 ÷ 0.15", "A1 for 0.4"],
+    "hint": "First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = amount of solute ÷ volume of solution.",
+    "explanation": "1 dm³ = 1000 cm³, so 150 cm³ = 150 ÷ 1000 = 0.15 dm³. Concentration = amount of solute ÷ volume of solution = 0.06 ÷ 0.15 = 0.4 mol/dm³.",
+    "exact": { "quantity": "concentration" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles", "gcse-chemistry-result-dm3-cm3"],
+    "tags": ["calculation", "convert"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration v1",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:06Z",
+          "notes": "mol/dm³ is a unit of concentration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:07Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-concentration-02",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-cm3-convert",
+    "expected_seconds": 120,
+    "prompt": "0.12 mol of a solute is dissolved to make 100 cm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).",
+    "look_alike": "molar-concentration-volume-in-cm3",
+    "answer": { "value": "1.2", "unit": "mol/dm³" },
+    "verify": { "expression": "(12/100) / (100/1000)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.12 ÷ 0.1", "A1 for 1.2"],
+    "hint": "First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = amount of solute ÷ volume of solution.",
+    "explanation": "1 dm³ = 1000 cm³, so 100 cm³ = 100 ÷ 1000 = 0.1 dm³. Concentration = amount of solute ÷ volume of solution = 0.12 ÷ 0.1 = 1.2 mol/dm³.",
+    "exact": { "quantity": "concentration" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles", "gcse-chemistry-result-dm3-cm3"],
+    "tags": ["calculation", "convert"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration v1",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:08Z",
+          "notes": "mol/dm³ is a unit of concentration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:09Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-concentration-03",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-cm3-convert",
+    "expected_seconds": 120,
+    "prompt": "0.09 mol of a solute is dissolved to make 450 cm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).",
+    "look_alike": "molar-concentration-volume-in-cm3",
+    "answer": { "value": "0.2", "unit": "mol/dm³" },
+    "verify": { "expression": "(9/100) / (450/1000)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.09 ÷ 0.45", "A1 for 0.2"],
+    "hint": "First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = amount of solute ÷ volume of solution.",
+    "explanation": "1 dm³ = 1000 cm³, so 450 cm³ = 450 ÷ 1000 = 0.45 dm³. Concentration = amount of solute ÷ volume of solution = 0.09 ÷ 0.45 = 0.2 mol/dm³.",
+    "exact": { "quantity": "concentration" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles", "gcse-chemistry-result-dm3-cm3"],
+    "tags": ["calculation", "convert"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration v1",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:09Z",
+          "notes": "mol/dm³ is a unit of concentration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:10Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-concentration-04",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-cm3-convert",
+    "expected_seconds": 120,
+    "prompt": "0.8 mol of a solute is dissolved to make 500 cm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).",
+    "look_alike": "molar-concentration-volume-in-cm3",
+    "answer": { "value": "1.6", "unit": "mol/dm³" },
+    "verify": { "expression": "(80/100) / (500/1000)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.8 ÷ 0.5", "A1 for 1.6"],
+    "hint": "First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = amount of solute ÷ volume of solution.",
+    "explanation": "1 dm³ = 1000 cm³, so 500 cm³ = 500 ÷ 1000 = 0.5 dm³. Concentration = amount of solute ÷ volume of solution = 0.8 ÷ 0.5 = 1.6 mol/dm³.",
+    "exact": { "quantity": "concentration" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles", "gcse-chemistry-result-dm3-cm3"],
+    "tags": ["calculation", "convert"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration v1",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:11Z",
+          "notes": "mol/dm³ is a unit of concentration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:11Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-concentration-06",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-7-5-1-lp-concentration-moles-cm3-convert",
+    "expected_seconds": 120,
+    "prompt": "0.35 mol of a solute is dissolved to make 250 cm³ of solution. Calculate the concentration of the solution. Give your answer in moles per cubic decimetre (mol/dm³).",
+    "look_alike": "molar-concentration-volume-in-cm3",
+    "answer": { "value": "1.4", "unit": "mol/dm³" },
+    "verify": { "expression": "(35/100) / (250/1000)" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.35 ÷ 0.25", "A1 for 1.4"],
+    "hint": "First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = amount of solute ÷ volume of solution.",
+    "explanation": "1 dm³ = 1000 cm³, so 250 cm³ = 250 ÷ 1000 = 0.25 dm³. Concentration = amount of solute ÷ volume of solution = 0.35 ÷ 0.25 = 1.4 mol/dm³.",
+    "exact": { "quantity": "concentration" },
+    "relies_on": ["gcse-chemistry-result-concentration-moles", "gcse-chemistry-result-dm3-cm3"],
+    "tags": ["calculation", "convert"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration v1",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Generated from template gcse-chemistry-7-5-1-concentration-moles-cm3-find-concentration (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-16T02:48:53Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:12Z",
+          "notes": "mol/dm³ is a unit of concentration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T02:49:13Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

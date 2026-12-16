@@ -70,7 +70,9 @@ def test_the_three_templates_sit_on_the_concentration_leaf_in_their_own_family()
 
 
 def test_they_come_last_in_the_chemistry_course_and_change_nothing_before_them():
-    assert list(COURSE.templates) == list(EARLIER) + list(TEMPLATES)
+    # The mol/dm³ family follows (its own test file checks the whole list).
+    full = list(EARLIER) + list(TEMPLATES)
+    assert list(COURSE.templates)[:len(full)] == full
     assert not {t.id for t in TEMPLATES} & {t.id for t in EARLIER}
 
 
@@ -282,7 +284,8 @@ def test_what_makes_a_draw_allowed():
     assert not VOLUMES.allows({"c": 10, "v": 100}, "m"), "an answer of 1 g is in the hint"
     assert not VOLUMES.allows({"c": 4, "v": 250}, "c"), "a mass of exactly 1 g is left out too"
     assert VOLUMES.mass({"c": 80, "v": 500}) == 40 and VOLUMES.allows({"c": 80, "v": 500}, "m")
-    assert not replace(VOLUMES, slug="demo", top_mass=39).allows({"c": 80, "v": 500}, "m")
+    assert not replace(VOLUMES, slug="demo", top_solute=Fraction(39)).allows(
+        {"c": 80, "v": 500}, "m")
     assert VOLUMES.mass({"c": 2, "v": 550}) == Fraction(11, 10), "exact for any allowed draw"
 
 

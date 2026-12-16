@@ -429,7 +429,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   place (lead, 2026-12-16: whole or one decimal place where possible, never more than two);
   nothing rounded. A third template asks for the volume in cm³ (5 draft items, difficulty 3,
   two marks; the unit wanted is in the ending only), so the family is 3 templates and 15
-  items, and chemistry is 107 draft items.
+  items. The same family in mol/dm³ (leaf 7.5.1, Higher, separate sciences only; family
+  `molar-concentration-volume-in-cm3`): 3 templates, 15 draft items, difficulty 3, two marks;
+  amounts of solute may have two decimal places, concentrations one, volumes are whole
+  numbers of cm³ (lead's ruling, 2026-12-16). Chemistry is 122 draft items.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
   rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in

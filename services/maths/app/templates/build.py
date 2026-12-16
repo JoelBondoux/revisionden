@@ -51,7 +51,8 @@ COURSES = {
                            "GCSE Physics"),
     "gcse-chemistry": Course("gcse-chemistry",
                              tuple(gcse_chemistry.TEMPLATES)
-                             + tuple(gcse_chemistry_volumes.TEMPLATES),
+                             + tuple(gcse_chemistry_volumes.TEMPLATES)
+                             + tuple(gcse_chemistry_volumes.MOLAR_TEMPLATES),
                              Path("content/items/gcse-chemistry/templated"), 5,
                              "GCSE Chemistry"),
 }
