@@ -1322,7 +1322,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   whose numbers the engine proves, none checked by the writer only; no item shares its graph with
   another or its numbers with a GCSE Physics motion item; no model check has been run);
   and constant acceleration formulae (Q3), 12 draft items in
-  `content/items/alevel-maths/mechanics/kinematics/q3.json`, 4 learning points with 3 items each (8
+  `content/items/alevel-maths/mechanics/kinematics/q3.json`, 4 learning points with 3 items each (the owner approved all 12 on 2026-12-16 after four edits they asked for, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs; 8
   numeric answers and 1 pair of times worked out by the engine from the question's own numbers, and
   3 multiple choice items on deriving the formulae whose algebra the engine proves; g = 9.8 m/s² is
   stated wherever it is used and those answers are to 2 significant figures; a question asks for an
