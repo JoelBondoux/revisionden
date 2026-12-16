@@ -203,3 +203,18 @@ def test_an_open_ended_range_cannot_pass_as_a_boundary(which, first, second):
             "code": code, "answer": {"accepted": ["0"]}, "explanation": ""}
     errors = _check_branch_boundary({}, item)
     assert errors == ["the whole numbers that print the word are not a bounded range"], errors
+
+
+def test_the_input_fact_says_only_what_ocr_states_and_its_page_is_cited():
+    # Lead 2026-12-16: a new fact needs an official OCR citation (by location, decision 0013).
+    for item in generate(_template("branch-boundary"), 7, NOW):
+        [fact] = [f for f in item["facts"] if "input(" in f["statement"]]
+        assert "string" not in fact["statement"]  # the guide does not say input returns a string
+        assert 'int("3") returns 3' in fact["statement"]
+        appendix = [c for c in item["citations"] if "Appendix 5d" in c.get("location", "")]
+        assert len(appendix) == 1
+        [c] = appendix
+        assert c["source_type"] == "location" and "quote" not in c
+        assert c["location"] == ("H446 Appendix 5d, Casting and Taking Input from User "
+                                 "(page 33; PDF page 39)")
+        assert c["document_ref"] == "H446 Version 3.0 (April 2026)" and c["supports"] == ["answer"]

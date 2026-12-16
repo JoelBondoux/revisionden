@@ -325,7 +325,8 @@ needs individual approval:
   ... else programs mixing `>`, `>=`, `<` and `<=`, with seven different answers. The engine runs
   the program for every whole number from -100 to 200; the recheck does the same with its Python
   version, checks the numbers that print the word form one bounded range with no gaps, and checks
-  the range the explanation gives. Declares a new fact on `input` and `int` (`INPUT_FACT`).
+  the range the explanation gives. Declares a new fact on `input` and `int` (`INPUT_FACT`),
+  cited by location to the specification's pseudocode guide (appendix 5d, page 33).
 
 ## A-Level Computer Science, strand 5a: scheduling algorithms (S5, 2026-12-09)
 

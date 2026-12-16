@@ -387,9 +387,16 @@ def _check_array_max(p, item):
 # ---- further forms on 2.2.1 (a) (lead 2026-12-16: toward 10 families), each its own family ----
 
 INPUT_FACT = _fact(
-    "In OCR's pseudocode, input(prompt) shows the prompt and returns what the user types as a "
-    "string, and int(...) turns a string of digits into a whole number.",
-    "In OCR exam reference pseudocode, what do input(prompt) and int(...) do?")
+    "In OCR's pseudocode, variable = input(prompt) shows the prompt to the user and puts what "
+    "they type into the variable, and int(...) casts a value to a whole number: int(\"3\") returns "
+    "3.",
+    "In OCR exam reference pseudocode, what do variable = input(prompt) and int(...) do?")
+# The fact's official source, cited by location only (decision 0013): the pseudocode guide's
+# Casting and Taking Input from User sections, checked against the downloaded specification.
+INPUT_SOURCE = {**sources.ocr_location("alevel-cs-ocr-2-2-1-a"),
+                "location": "H446 Appendix 5d, Casting and Taking Input from User (page 33; PDF "
+                            "page 39)",
+                "supports": ["answer"]}
 
 # loop-line-count: seven fixed programs, one item each, every one a different shape and answer.
 LOOP_PROGRAMS = (
@@ -1671,13 +1678,14 @@ VERSION = {"while-loop-count": 2, "array-maximum": 2}
 
 
 def _t(slug, letter, section, write, recheck, params, rules=(), facts=(), engine="pseudocode",
-       difficulty=2, seconds=120):
+       difficulty=2, seconds=120, extra_citations=()):
     topic = f"alevel-cs-ocr-{section}-{letter}"
 
     def written(p):
         return {**write(p), "facts": [dict(f) for f in facts]}
     citations = ((sources.ocr_location(topic), dict(sources.FUNDAMENTALS_OF_PROGRAMMING))
                  if section == "2-2-1" else (sources.ocr_location(topic),))
+    citations += tuple(dict(c) for c in extra_citations)
     return Template(
         id=f"{topic}-{slug}", version=VERSION.get(slug, 1), topic=topic, learning_point=f"{topic}-lp-{slug}",
         type="short_answer", difficulty=difficulty, expected_seconds=seconds, marks=1,
@@ -1723,7 +1731,8 @@ TEMPLATES = [
        [_p("prog", 0, len(LOOP_PROGRAMS) - 1)],
        facts=(FOR_FACT, WHILE_FACT, DO_FACT, IF_FACT, MOD_FACT), seconds=150),
     _t("branch-boundary", "a", "2-2-1", _write_branch_boundary, _check_branch_boundary,
-       [_p("prog", 0, len(BRANCH_PROGRAMS) - 1)], facts=(INPUT_FACT, IF_FACT), seconds=150),
+       [_p("prog", 0, len(BRANCH_PROGRAMS) - 1)], facts=(INPUT_FACT, IF_FACT), seconds=150,
+       extra_citations=(INPUT_SOURCE,)),
     _t("recursive-function", "b", "2-2-1", _write_recursive_sum, _check_recursive_sum,
        [_p("base", 1, 5), _p("m", 2, 5), _p("n", 3, 5)], facts=(RECURSION_FACT, FUNCTION_FACT),
        difficulty=3, seconds=150),

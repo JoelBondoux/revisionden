@@ -53,7 +53,10 @@ def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(tem
         [ocr] = template.citations
         assert ocr["source_type"] == "location" and "quote" not in ocr
         return
-    ocr, dfe = template.citations
+    ocr, dfe, *extra = template.citations
+    # A declared fact's own source (lead 2026-12-16) may follow: OCR, location only, an appendix.
+    assert all(c["source_type"] == "location" and "quote" not in c and "ocr.org.uk" in c["url"]
+               and "Appendix" in c["location"] for c in extra), extra
     same = {k: v for k, v in leaf_citation.items() if k != "supports"}
     assert {k: v for k, v in ocr.items() if k != "supports"} == same
     assert ocr["source_type"] == "location" and "quote" not in ocr
