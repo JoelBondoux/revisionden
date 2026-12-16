@@ -1098,7 +1098,9 @@ exact decimals and the independent recheck are the ones physics already uses.
   two marks). A concentration has one decimal place at most (0.2 to 2 mol/dm³ in even
   tenths), a volume is a whole number of cm³ (100 to 500 in fifties) and an amount of solute
   has two decimal places at most. Nothing is rounded. No draw repeats the numbers of the
-  existing mol/dm³ items that give the volume in dm³. The 15 g/dm³ items are byte-identical
+  existing mol/dm³ items that give the volume in dm³. Within a template no item shares one
+  given number with another while the other is a whole multiple (the same question scaled
+  up; lead, 2026-12-16). The 15 g/dm³ items are byte-identical
   after the code was shared (a test checks it).
 
 ## Later

@@ -75,6 +75,9 @@ class Volumes:
     avoid: frozenset = frozenset()
     count: int = 5  # how many items each way of asking gets
     most_alike: int = 2  # how many of a template's items may share a given number
+    # Refuse an item that shares one given number with an earlier item of its template while
+    # the other is a whole multiple: the same question scaled up (lead, 2026-12-16).
+    no_scaled: bool = False
 
     def __post_init__(self):
         c, v = (len(param.values()) for param in self.params())
@@ -251,6 +254,15 @@ def _template(rel: Volumes, unknown: str, taken: frozenset = frozenset()) -> Tem
     )
 
 
+def _scaled(one: dict, other: dict, given: tuple) -> bool:
+    """Whether two items share one given number while the other is a whole multiple."""
+    for same, differs in (given, given[::-1]):
+        big, small = sorted((one[differs], other[differs]))[::-1]
+        if one[same] == other[same] and (big / small).denominator == 1:
+            return True
+    return False
+
+
 def _settled(rel: Volumes, unknown: str, taken: set) -> tuple[Template, list]:
     """One template and the draws its items use, with no given number in more than
     ``most_alike`` of them. Each round refuses one more of a finite list of draws, so it ends:
@@ -265,6 +277,9 @@ def _settled(rel: Volumes, unknown: str, taken: set) -> tuple[Template, list]:
         extra = next((p for n, p in enumerate(used) for key in _GIVEN[unknown]
                       if [q[key] for q in shown[:n + 1]].count(shown[n][key]) > rel.most_alike),
                      None)
+        if extra is None and rel.no_scaled:
+            extra = next((p for n, p in enumerate(used)
+                          if any(_scaled(shown[n], q, _GIVEN[unknown]) for q in shown[:n])), None)
         if extra is None:
             return template, used
         refused.add((extra["c"], extra["v"]))
@@ -320,6 +335,7 @@ MOLAR = Volumes(
     unit="mol/dm³", unit_words="moles per cubic decimetre (mol/dm³)", kind="concentration",
     places=1, low_concentration=2, top_concentration=20, step=2,
     low_solute=Fraction(1, 100), top_solute=Fraction(1),
+    no_scaled=True,
     avoid=_dm3_pairs("-7-5-1-concentration-moles-find-"),
     ask={
         "c": ("{m} mol of a solute is dissolved to make {v} cm³ of solution. Calculate the "

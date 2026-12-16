@@ -954,12 +954,12 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Marks (2):** M1 for 0.6 × 0.35; A1 for 0.21
 - Seed 1, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-amount-of-solute-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
-### 2. A solution has a concentration of 1.2 mol/dm³. Calculate the amount of solute in 350 cm³ of the solution. Give your answer in moles (mol).
+### 2. A solution has a concentration of 0.8 mol/dm³. Calculate the amount of solute in 450 cm³ of the solution. Give your answer in moles (mol).
 
-- **Answer:** 0.42 mol
-- **Explanation:** 1 dm³ = 1000 cm³, so 350 cm³ = 350 ÷ 1000 = 0.35 dm³. Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 1.2 × 0.35 = 0.42 mol.
+- **Answer:** 0.36 mol
+- **Explanation:** 1 dm³ = 1000 cm³, so 450 cm³ = 450 ÷ 1000 = 0.45 dm³. Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.8 × 0.45 = 0.36 mol.
 - **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = amount of solute ÷ volume of solution, rearranged to make amount of solute the subject.
-- **Marks (2):** M1 for 1.2 × 0.35; A1 for 0.42
+- **Marks (2):** M1 for 0.8 × 0.45; A1 for 0.36
 - Seed 2, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-amount-of-solute-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A solution has a concentration of 1.4 mol/dm³. Calculate the amount of solute in 500 cm³ of the solution. Give your answer in moles (mol).
@@ -970,21 +970,21 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-chemistry
 - **Marks (2):** M1 for 1.4 × 0.5; A1 for 0.7
 - Seed 3, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-amount-of-solute-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
-### 4. A solution has a concentration of 0.6 mol/dm³. Calculate the amount of solute in 300 cm³ of the solution. Give your answer in moles (mol).
+### 4. A solution has a concentration of 1.4 mol/dm³. Calculate the amount of solute in 300 cm³ of the solution. Give your answer in moles (mol).
+
+- **Answer:** 0.42 mol
+- **Explanation:** 1 dm³ = 1000 cm³, so 300 cm³ = 300 ÷ 1000 = 0.3 dm³. Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 1.4 × 0.3 = 0.42 mol.
+- **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = amount of solute ÷ volume of solution, rearranged to make amount of solute the subject.
+- **Marks (2):** M1 for 1.4 × 0.3; A1 for 0.42
+- Seed 5, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-amount-of-solute-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A solution has a concentration of 0.6 mol/dm³. Calculate the amount of solute in 300 cm³ of the solution. Give your answer in moles (mol).
 
 - **Answer:** 0.18 mol
 - **Explanation:** 1 dm³ = 1000 cm³, so 300 cm³ = 300 ÷ 1000 = 0.3 dm³. Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 0.6 × 0.3 = 0.18 mol.
 - **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = amount of solute ÷ volume of solution, rearranged to make amount of solute the subject.
 - **Marks (2):** M1 for 0.6 × 0.3; A1 for 0.18
 - Seed 6, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-amount-of-solute-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
-
-### 5. A solution has a concentration of 1.6 mol/dm³. Calculate the amount of solute in 250 cm³ of the solution. Give your answer in moles (mol).
-
-- **Answer:** 0.4 mol
-- **Explanation:** 1 dm³ = 1000 cm³, so 250 cm³ = 250 ÷ 1000 = 0.25 dm³. Concentration = amount of solute ÷ volume of solution, so amount of solute = concentration × volume of solution = 1.6 × 0.25 = 0.4 mol.
-- **Hint:** First change the volume to dm³ (1 dm³ = 1000 cm³). Then use concentration = amount of solute ÷ volume of solution, rearranged to make amount of solute the subject.
-- **Marks (2):** M1 for 1.6 × 0.25; A1 for 0.4
-- Seed 7, difficulty 3, `gcse-chemistry-7-5-1-t-concentration-moles-cm3-find-amount-of-solute-07`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-chemistry-7-5-1-concentration-moles-cm3-find-volume-of-solution (gcse-chemistry-7-5-1, 5 questions)
 

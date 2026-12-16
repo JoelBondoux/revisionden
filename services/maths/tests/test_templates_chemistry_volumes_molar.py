@@ -14,10 +14,22 @@ from pathlib import Path
 import pytest
 
 from app.templates import build
-from app.templates.core import GenerationError, cross_check, draw_params, generate, make_item
+from app.templates.core import (
+    GenerationError,
+    cross_check,
+    draw_params,
+    generate,
+    make_item,
+)
 from app.templates.gcse_chemistry import TEMPLATES as EARLIER
 from app.templates.gcse_chemistry_volumes import (
-    MOLAR, MOLAR_TEMPLATES, TEMPLATES as BY_MASS, VOLUMES, Volumes,
+    MOLAR,
+    MOLAR_TEMPLATES,
+    VOLUMES,
+    Volumes,
+)
+from app.templates.gcse_chemistry_volumes import (
+    TEMPLATES as BY_MASS,
 )
 
 NOW = "2026-12-16T00:00:00Z"
@@ -297,3 +309,31 @@ def test_a_family_whose_solute_could_need_a_third_decimal_place_allows_no_such_d
 
 def test_committed_chemistry_items_match_a_fresh_generation():
     assert build.check(ITEMS, course=COURSE) == []
+
+
+def _scaled(one, other):
+    """Two questions feel the same when one given number is shared and the other is a whole
+    multiple, so the answer is the same multiple (lead, 2026-12-16)."""
+    for same, differs in ((0, 1), (1, 0)):
+        big, small = max(one[differs], other[differs]), min(one[differs], other[differs])
+        if one[same] == other[same] and (big / small).denominator == 1:
+            return True
+    return False
+
+
+@ALL
+def test_no_item_is_another_of_its_template_scaled_up(template):
+    assert MOLAR.no_scaled and not VOLUMES.no_scaled, "the g/dm³ items stay as sent to the owner"
+    givens = [_shown(item["prompt"]) for item in _items(template)]
+    for n, one in enumerate(givens):
+        for other in givens[:n]:
+            assert not _scaled(one, other), (one, other)
+
+
+def test_the_same_volume_at_double_the_concentration_is_not_asked_in_one_template():
+    assert _scaled([Fraction(6, 10), Fraction(350)], [Fraction(12, 10), Fraction(350)])
+    assert not _scaled([Fraction(6, 10), Fraction(350)], [Fraction(6, 10), Fraction(300)])
+    assert not _scaled([Fraction(6, 10), Fraction(350)], [Fraction(14, 10), Fraction(500)])
+    used = [draw_params(FIND_AMOUNT, item["template"]["seed"]) for item in _items(FIND_AMOUNT)]
+    assert (6, 350) in [(p["c"], p["v"]) for p in used]
+    assert (12, 350) not in [(p["c"], p["v"]) for p in used]
