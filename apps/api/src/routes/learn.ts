@@ -17,6 +17,7 @@ import {
   INTERACTIVE_PILOT_TAG,
   balance,
   arrangeInteractivePilot,
+  factorGrid,
   createRng,
   helpedMasteryScore,
   helpedXp,
@@ -228,6 +229,29 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         await loadItems(studentId, inArray(items.topicId, topicIds)),
         (r) => lookAlikeGroup(r.item),
       );
+      // AP3 uses existing A4 items as local demonstrations. Preserve W8 as the fallback.
+      if (
+        config.serveDraftContent &&
+        query.topicId === 'gcse-maths-h-a4' &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const sources = factorGrid.challenges.map((task) =>
+          loaded.find((r) => r.item.contentId === task.id),
+        );
+        const rest = loaded.filter((r) => !isPilotStep(r) && !sources.includes(r));
+        if (sources.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !sources.some((r) => r?.item.id === i.id)),
+            draftContent: true,
+            factorGrid: true,
+          });
+        }
+      }
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
       const show =
         loaded.some(isPilotStep) &&

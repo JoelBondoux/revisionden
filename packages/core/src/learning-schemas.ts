@@ -78,6 +78,7 @@ export const LessonResponseSchema = z.object({
   items: z.array(LearnItemSchema),
   /** True when any item served is a draft: the app shows a "DRAFT CONTENT" banner. */
   draftContent: z.boolean(),
+  factorGrid: z.literal(true).optional(),
 });
 export type LessonResponse = z.infer<typeof LessonResponseSchema>;
 
