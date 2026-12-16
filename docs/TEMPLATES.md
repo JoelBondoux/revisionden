@@ -876,8 +876,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 97 templates
-     and 485 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 100 templates
+     and 500 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -959,6 +959,19 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   number: 4 m/s², not −4 m/s²." The second check allows exactly that one extra value and
   that note, and none on the other two templates. These questions never give the same
   number twice, and an initial velocity appears in at most two of them.
+
+  Slowing down (`services/maths/app/templates/gcse_physics_slowing.py`, 2026-12-15): a car
+  slows from one velocity to another without stopping, so initial velocity² − final
+  velocity² = 2 × deceleration × distance. Three ways of asking: the distance (difficulty 3),
+  the deceleration (3; its negative is also marked right, with the same note as for braking)
+  and the final velocity by an exact square root (4, three marks). Initial velocity 6 to 30
+  m/s, final velocity at least 2 m/s and at least 2 m/s lower, deceleration 1 to 8 m/s²,
+  distance a whole number of metres from 4 to 200. Its own look-alike family
+  (`slowing-down`), 3 templates, 15 items on leaf `gcse-physics-3-4-4`. The braking rules
+  apply (no minus sign or zero in a question, no answer of 2 or of a given number, no number
+  given twice, different answers, no question another run backwards, a given number in at
+  most two of a template's items), and no question uses an (initial velocity, deceleration)
+  pair that a braking item uses.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever

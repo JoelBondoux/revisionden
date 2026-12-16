@@ -163,7 +163,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 485 draft template items from 97 templates (21 two-factor relations, each asked three ways). Batch 1:
+- 500 draft template items from 100 templates (21 two-factor relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
@@ -191,7 +191,9 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   by an exact square root. Braking to rest (2026-12-15): the same uniform-acceleration
   equation for a car that comes to rest, asking for the distance, the initial velocity or
   the deceleration (a typed negative deceleration is also marked right, with a note);
-  these also rely on the deceleration definition. `docs/TEMPLATES.md`, preview
+  these also rely on the deceleration definition. Slowing down (2026-12-15): the same
+  equation for a car that slows from one velocity to another without stopping, asking for
+  the distance, the deceleration or the final velocity. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
   exact on all 255. Engine check, recheck and units check pass on all 255.
