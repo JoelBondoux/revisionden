@@ -648,9 +648,11 @@ no other question, it uses the normal lesson.
 | P3    | 0110, 0109, 0102         | Place impossible, certain and even chances on a scale      |
 | A22   | 0110, 0101, 0102         | Solve on a balance, test values, then draw the solution    |
 
-For A22 the learner applies an operation to both sides, then tries numbers in the
+For A22 the animated balance illustrates the comparison without assigning a fixed
+weight to x. Signed expressions use labelled tiles. The learner applies an operation to both sides, then tries numbers in the
 original expression. Only after finding all the examples that work does the line appear.
-It starts unshaded. The target stays visible separately from the learner's drawing.
+It starts unshaded. Choosing a comparison in words sets both the direction and whether
+the boundary is included. The target stays visible separately from the learner's drawing.
 
 The owner pulled one interactive (Brilliant-style) lesson forward from Stage 4 as a pilot:
 factorising quadratics (spec A4) with an area model, scope A only (x² + bx + c with b and c

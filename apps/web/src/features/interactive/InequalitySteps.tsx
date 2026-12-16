@@ -1,6 +1,39 @@
 import { useEffect, useRef, useState } from 'react';
 import { numberLine } from '@revisionden/core';
 
+import { createScene, type Scene } from './BalanceScene';
+import './balance.css';
+
+function AnimatedScale({ left, sign, right }: { left: string; sign: string; right: number }) {
+  const host = useRef<HTMLDivElement>(null);
+  const scale = useRef<Scene | null>(null);
+  useEffect(() => {
+    const empty = { bags: 0, cubes: 0 };
+    const scene = createScene(
+      host.current!,
+      { L: empty, R: empty },
+      { drag: false, poke: false },
+      {
+        random: Math.random,
+        now: () => performance.now(),
+        frameAt: (cb) => requestAnimationFrame(cb),
+        sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+        reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        weight: 1,
+      },
+    );
+    scale.current = scene;
+    return () => {
+      scene.dispose();
+      scale.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    scale.current?.compare(left, sign, right);
+  }, [left, sign, right]);
+  return <div className="balance" aria-hidden="true" ref={host} />;
+}
+
 type Move = {
   left: string;
   right: number;
@@ -120,7 +153,7 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
       <div className="line-card inequality">
         <p className="round-label">{testing ? '2 · Test numbers' : '1 · Balance'}</p>
         <h2 ref={heading} tabIndex={-1}>
-          {move ? 'Get x on its own' : goal}
+          {move ? move.left + ' ' + sign + ' ' + String(move.right).replace('-', '−') : goal}
         </h2>
         {testing ? (
           <>
@@ -151,34 +184,11 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
           </>
         ) : (
           <>
-            <div className={'pans' + (sign === '>' || sign === '≥' ? ' heavier' : '')}>
-              <b>{move?.left ?? 'x'}</b>
-              <strong>{sign}</strong>
-              <b>{String(move?.right ?? task.target).replace('-', '−')}</b>
-              <svg viewBox="0 0 280 54" preserveAspectRatio="none" aria-hidden="true">
-                <path
-                  d="M119 50 L140 12 L161 50 Z"
-                  fill="var(--color-primary-soft)"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                />
-                <path
-                  className="beam"
-                  d="M53 6 L227 30"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-                <circle
-                  cx="140"
-                  cy="18"
-                  r="7"
-                  fill="var(--color-mastery-fill)"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                />
-              </svg>
-            </div>
+            <AnimatedScale
+              left={move?.left ?? 'x'}
+              sign={sign}
+              right={move?.right ?? task.target}
+            />
             {move && (
               <>
                 <p>Do the same to both sides</p>

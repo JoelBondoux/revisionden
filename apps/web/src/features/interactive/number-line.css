@@ -68,19 +68,21 @@
     color: var(--color-text-on-primary) !important;
     box-shadow: var(--shadow-3d-primary);
   }
-  & .line-actions,
-  & .line-toggles > div {
+  & .line-actions {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
   }
   & .line-toggles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     display: grid;
     gap: 8px;
     margin-top: 12px;
   }
   & .line-toggles button {
-    flex: 1 1 5em;
+    line-height: 1.15;
+    text-wrap: balance;
+    padding: 5px;
   }
   & .line-card,
   & .line-bubble {
@@ -262,61 +264,18 @@
   & .draw-line .line-track {
     height: 7.6rem;
   }
-  & .pans {
-    position: relative;
-    display: grid;
-    grid-template-columns: 38% 24% 38%;
-    align-items: end;
-    font: 800 clamp(1rem, 5vw, 1.5rem)/1.3 var(--font-heading);
-    padding: 14px 0 54px;
-    & b {
-      border: 2px solid;
-      border-bottom-width: 6px;
-      border-radius: 16px 16px 24px 24px;
-      background: var(--color-primary-soft);
-      padding: 12px 0;
-      transform: translateY(-6px);
-      position: relative;
-      &::after {
-        content: '';
-        position: absolute;
-        left: calc(50% - 3px);
-        bottom: -18px;
-        width: 6px;
-        height: 18px;
-        background: currentColor;
-      }
-      transition: transform 0.4s ease;
-    }
-    & b:last-of-type {
-      transform: translateY(18px);
-    }
-    & strong {
-      font-size: 1.4em;
-      align-self: center;
-    }
-    & svg {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      height: 54px;
-      left: 0;
-    }
-    & .beam {
-      transform-origin: center 18px;
-      transition: transform 0.4s ease;
-    }
-    &.heavier {
-      & b:first-of-type {
-        transform: translateY(18px);
-      }
-      & b:last-of-type {
-        transform: translateY(-6px);
-      }
-      & .beam {
-        transform: scaleY(-1);
-      }
-    }
+  & .inequality .balance .scene {
+    touch-action: pan-y;
+    pointer-events: none;
+  }
+  & .inequality:has(.balance) {
+    gap: 6px;
+    padding: 10px;
+  }
+  & .inequality .balance {
+    max-width: 320px;
+    width: 100%;
+    margin: auto;
   }
   & .number-picks {
     display: flex;

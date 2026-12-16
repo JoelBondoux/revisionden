@@ -422,6 +422,7 @@ export function createScene(
       pipIn = $('#pipIn', svg);
     const pan = { L: $('#panL', svg), R: $('#panR', svg) },
       lip = { L: $('#lipL', svg), R: $('#lipR', svg) };
+    let comparison;
     let th = 0,
       thD = 0,
       thv = 0,
@@ -751,7 +752,7 @@ export function createScene(
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
       const [L, R] = weights();
-      tgt = clamp((R - L) * 2.4, -13, 13);
+      tgt = comparison?.tilt ?? clamp((R - L) * 2.4, -13, 13);
       if (RM) {
         th = tgt;
         thv = 0;
@@ -893,14 +894,40 @@ export function createScene(
     svg.addEventListener('pointercancel', drop);
 
     // Redraw everything in the current look, keeping the puzzle exactly where it is.
+    // An inequality describes a range, so a bag has no single known weight.
+    // Show one possible tilt. Signed quantities sit on the pan as algebra tiles.
+    function compare(left, sign, right) {
+      const bags = /^(\d*)x$/.exec(left);
+      const tilt = sign === '>' || sign === '≥' ? -9 : 9;
+      if (comparison && comparison.tilt === tilt && !RM) thv = -tilt * 5;
+      comparison = {
+        tilt,
+        L: bags ? null : left,
+        R: right < 0 ? String(right).replace('-', '−') : null,
+      };
+      layer.replaceChildren();
+      items.length = 0;
+      if (bags) for (let i = 0; i < Number(bags[1] || 1); i++) add('bag', 'L');
+      for (let i = 0; i < right; i++) add('cube', 'R');
+      for (const side of ['L', 'R']) relayout(side, { instant: true });
+      restyle();
+    }
     function restyle() {
       $('#defs', svg).innerHTML = defs();
-      $('#back', svg).innerHTML = backdrop() + ground() + ledge() + note() + stand();
+      $('#back', svg).innerHTML =
+        backdrop() + ground() + ledge() + (comparison ? '' : note()) + stand();
       beam.innerHTML = beamArt();
       if (A().wob) world.setAttribute('filter', 'url(#wob)');
       else world.removeAttribute('filter');
       for (const s of ['L', 'R']) {
         pan[s].innerHTML = panBack();
+        if (comparison?.[s]) {
+          const tile = document.createElementNS(NS, 'g');
+          tile.innerHTML =
+            '<rect x="-50" y="30" width="100" height="40" rx="9" fill="var(--s-soft)" stroke="var(--s-line)" stroke-width="2"/><text x="0" y="56" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="var(--s-line)"></text>';
+          tile.querySelector('text').textContent = comparison[s];
+          pan[s].appendChild(tile);
+        }
         lip[s].innerHTML = panLip();
         if (mode[s]) relayout(s, { instant: true });
       }
@@ -918,6 +945,7 @@ export function createScene(
       it.el.querySelector('.mouth').style.display = '';
     }
     Object.assign(S, {
+      compare,
       restyle,
       openLook,
       add,

@@ -10,12 +10,12 @@ const titles = { n1: 'Ordering numbers', p3: 'Probability scale', a22: 'Inequali
 const instructions = {
   n1: 'Slide the marker onto your choice.',
   p3: 'Slide the marker to the probability.',
-  a22: 'Slide to the boundary. Choose a side. Open leaves the boundary out, closed includes it.',
+  a22: 'Slide to the number, then choose what the sign means.',
 };
 const retry = {
   position: 'Try another spot. The marker hasn’t quite landed yet.',
   direction: 'Try the other side.',
-  endpoint: 'Should we include the endpoint? Open leaves it out. Closed keeps it in.',
+  endpoint: 'Does the number itself count? The bar under the sign means ‘or equal to’.',
 };
 function symbol({ side, closed }: numberLine.Choice) {
   return side === 'left' ? (closed ? '≤' : '<') : closed ? '≥' : '>';
@@ -122,21 +122,32 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
   const live = region
     ? shaded
       ? 'Your line: x ' + symbol(choice) + ' ' + value
-      : 'Choose left or right'
+      : 'Choose a comparison'
     : 'Marker at ' + value;
   function change(patch: Partial<numberLine.Choice>) {
     if (patch.side) setShaded(true);
     setIncorrect(false);
     setChoice({ ...choice, ...patch });
     setHint(false);
-    setMessage(instructions[lesson.topic]);
+    if (region && (shaded || patch.side)) {
+      const next = { ...choice, ...patch };
+      setMessage(
+        'The ' +
+          (next.closed ? 'filled dot includes ' : 'hollow dot leaves out ') +
+          next.tick +
+          '. ' +
+          (next.side === 'left'
+            ? 'Smaller values are to the left.'
+            : 'Greater values are to the right.'),
+      );
+    } else setMessage(instructions[lesson.topic]);
   }
   function check() {
     const result = region && !shaded ? 'unshaded' : numberLine.judge(task, choice);
     setHint(false);
     setIncorrect(result !== 'correct');
     setDone(result === 'correct');
-    if (result === 'unshaded') setMessage('Try choosing a side to shade.');
+    if (result === 'unshaded') setMessage('Try choosing what the sign means.');
     else if (result === 'direction')
       setMessage(
         region?.side === 'right'
@@ -186,33 +197,21 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
               {live}
             </p>
             {region && (
-              <div className="line-toggles">
-                <div role="group" aria-label="Shade towards">
-                  {(['left', 'right'] as const).map((side) => (
+              <div className="line-toggles" role="group" aria-label="What does the sign mean?">
+                {([false, true] as const).flatMap((closed) =>
+                  (['left', 'right'] as const).map((side) => (
                     <button
-                      key={side}
                       type="button"
+                      key={side + String(closed)}
                       disabled={done}
-                      aria-pressed={shaded && choice.side === side}
-                      onClick={() => change({ side })}
+                      aria-pressed={shaded && choice.side === side && choice.closed === closed}
+                      onClick={() => change({ side, closed })}
                     >
-                      {side === 'left' ? 'Left' : 'Right'}
+                      {side === 'left' ? 'Less than' : 'Greater than'}
+                      {closed ? ' or equal to' : ''}
                     </button>
-                  ))}
-                </div>
-                <div role="group" aria-label="Endpoint">
-                  {[false, true].map((closed) => (
-                    <button
-                      key={String(closed)}
-                      type="button"
-                      disabled={done}
-                      aria-pressed={choice.closed === closed}
-                      onClick={() => change({ closed })}
-                    >
-                      {closed ? 'Closed' : 'Open'}
-                    </button>
-                  ))}
-                </div>
+                  )),
+                )}
               </div>
             )}
           </div>

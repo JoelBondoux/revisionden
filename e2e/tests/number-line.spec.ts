@@ -49,6 +49,8 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
       }
       async function solve(i: number) {
         await expect(area.getByText('1 · Balance')).toBeVisible();
+        await expect(area.locator('.balance svg.scene')).toBeVisible();
+        if (i === 0) await expect(area.locator('.scene .bag')).toHaveCount(2);
         await expect(slider).toHaveCount(0);
         if (i === 0) {
           await auditStage();
@@ -117,15 +119,15 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
         }
         if (topic === 'a22') {
           if (i === 0) {
-            await press('Left');
+            await press('Less than');
             await press('Check');
             await expect(area.getByRole('status')).toContainText('Greater');
           }
-          await press(i === 0 ? 'Right' : 'Left');
+          await press(i === 0 ? 'Greater than' : 'Less than');
           if (i === 2) {
             await press('Check');
-            await expect(area.getByRole('status')).toContainText('include');
-            await press('Closed');
+            await expect(area.getByRole('status')).toContainText('equal');
+            await press('Less than or equal to');
           }
         }
         await press('Check');

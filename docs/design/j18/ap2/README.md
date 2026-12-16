@@ -21,7 +21,7 @@ motion, except for the full-page 320 px examples with text enlarged to 200%.
 
 1. [Choose a move on the balance](a22-390-1-start-light-doodle-diary.png). In the third puzzle, [dividing by a negative reverses the sign](a22-390-3-solved-dark-doodle-diary.png).
 2. [Try 5 in the original expression](a22-390-1-trial-dark-doodle-diary.png), then [see which numbers work](a22-390-1-test-dark-doodle-diary.png).
-3. [Start with no shading](a22-390-1-draw-dark-doodle-diary.png). [A reversed answer](a22-390-1-wrong-dark-doodle-diary.png) gets a correction while the target remains visible.
+3. [Choose a comparison in words](a22-390-1-draw-dark-doodle-diary.png). Each choice draws the arrow and dot together. [A reversed answer](a22-390-1-wrong-dark-doodle-diary.png) gets a correction while the target remains visible.
 
 ## Enlarged text
 
