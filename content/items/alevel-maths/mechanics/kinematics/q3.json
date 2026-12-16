@@ -611,7 +611,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-q3-lp-deriving-the-formulae",
     "expected_seconds": 100,
-    "prompt": "The velocity-time graph for constant acceleration is a straight line from velocity u at time 0 to velocity v at time t, where v > u ≥ 0. The displacement s is the area under the graph, which is a rectangle of height u and a triangle of height v - u. Which expression is this area?",
+    "prompt": "The velocity-time graph for constant acceleration is a straight line from velocity u at time 0 to velocity v at time t, where v > u > 0. The displacement s is the area under the graph, which is a rectangle of height u and a triangle of height v - u. Which expression is this area?",
     "options": ["½(u + v)t", "(u + v)t", "½(v - u)t", "ut + ½vt"],
     "answer": { "option": 0 },
     "verify": {

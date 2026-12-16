@@ -622,7 +622,7 @@ test("the owner's review edits to the constant acceleration items (Q3) are kept"
   const area = byId('0111');
   assert.ok(!area.options.includes('ut + vt'), '"ut + vt" is "(u + v)t" again');
   assert.ok(area.options.includes('ut + ½vt'));
-  assert.match(area.prompt, /v > u ≥ 0/);
+  assert.match(area.prompt, /v > u > 0/);
   assert.equal(area.options[area.answer.option], '½(u + v)t');
   assert.match(byId('0112').explanation, /Applying the factor of ½ twice to the first term/);
 });
