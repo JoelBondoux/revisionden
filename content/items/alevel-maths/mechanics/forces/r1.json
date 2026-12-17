@@ -53,6 +53,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:02Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }
@@ -111,6 +119,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:03Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }
@@ -169,6 +185,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:05Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }
@@ -231,6 +255,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:06Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }
@@ -289,6 +321,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:07Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }
@@ -355,6 +395,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:08Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }
@@ -417,6 +465,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:10Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }
@@ -484,6 +540,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:11Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }
@@ -551,6 +615,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:12Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }

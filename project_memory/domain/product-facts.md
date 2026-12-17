@@ -1347,7 +1347,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   other is rejected; no multiple choice; no item shares its numbers with a GCSE Physics motion
   item; no model check has been run);
   and forces and Newton's first law (R1), 9 draft items in
-  `content/items/alevel-maths/mechanics/forces/r1.json`, 3 learning points with 3 items each (7
+  `content/items/alevel-maths/mechanics/forces/r1.json`, 3 learning points with 3 items each (the
+  owner approved all 9 on 2026-12-17 with one presentation note they asked for, a `human-approval`
+  check on each; they stay draft until the rest of the verification pipeline runs; 7
   numeric answers worked out by the engine from the question's own forces, one of them in matrix
   mode from forces in i and j; 2 multiple choice items on what the first law says about the motion,
   whose keys are the writer's alone because the engine cannot prove a statement in words; a test
