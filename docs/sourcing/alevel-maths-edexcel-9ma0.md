@@ -914,6 +914,82 @@ right and wrong answers before any item was written.
   12 items list `facts` (6 distinct statements, in words and symbols); none has an engine proof of
   its own.
 
+## Items, Mechanics: projectiles (Q5)
+
+12 draft items in `content/items/alevel-maths/mechanics/kinematics/q5.json`, all numeric. 4
+learning points with 3 items each: horizontal projection; projection at an angle; motion in vector
+form; modelling with projectiles. Every item has a hint and an explanation. No engine change was
+made: the existing value and matrix-mode checks were probed with a right and a wrong answer for
+every planned item before any was written.
+
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine and rounded by it to 2 significant figures. 4 items give the velocity of projection
+  as an i, j vector and are worked out in matrix mode (a component, a speed by `norm`, a direction,
+  a height). No multiple choice.
+- **The model and g.** Every question says to model the object as a particle (or calls it a
+  particle), gives g = 9.8 m/s² and says air resistance is ignored. Every answer is asked for to 2
+  significant figures, which is what that value of g supports. A test holds this.
+- **Angles in degrees are converted inside the verify expression; the engine has no degrees mode
+  for value checks.** It reads an angle in radians, so a question's 50° appears in that item's
+  check as `50*pi/180`, and an angle asked for is turned back with `*180/pi`. A wrong conversion
+  makes the engine refuse the right answer. A test holds that every angle in degrees in a question
+  appears in its own check in this form. One item gives the angle by its sine instead, with no
+  conversion.
+- **Angle conventions.** Every angle is "above the horizontal" or "below the horizontal", one
+  accepted value. Vector items state that i is horizontal and j is vertically upwards. Tests hold
+  both.
+- **Writer-assembled: a root to reject.** One item (`alevel-maths-q5-0111`, thrown at an angle
+  from the top of a tower) leads to a quadratic in t. The `solve` check wants every real root
+  exactly and cannot round, so the check is a value expression: the positive root written from the
+  question's own numbers. The engine checks the value of that root; it does not check that the
+  quadratic was set up correctly or that the right root was kept. The working states the other root
+  and why it is rejected. This follows `alevel-maths-q3-0107`.
+- **Wrong answers are refused.** Each answer was moved by one step in its last significant figure;
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its set of numbers with a GCSE Physics motion
+  item or with another item here.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (6 distinct statements, in words and symbols); none has an engine proof of
+  its own.
+
+## Items, Mechanics: forces and Newton's first law (R1)
+
+9 draft items in `content/items/alevel-maths/mechanics/forces/r1.json`: 7 numeric and 2 multiple
+choice. 3 learning points with 3 items each: resultant force along a line; using Newton's first
+law; what the forces say about the motion. Every item has a hint and an explanation. No engine
+change was made: the existing value and matrix-mode checks were probed with a right and a wrong
+answer for every numeric item before any was written.
+
+- **Answers.** The 7 numeric answers are the value of an expression of the question's own forces,
+  in newtons and exact (no g on this leaf, so nothing is rounded). One is worked out in matrix mode
+  from forces given in i and j.
+- **Writer-only keys: 2.** `alevel-maths-r1-0108` and `alevel-maths-r1-0109` ask what happens to a
+  particle with balanced forces, and how the tension in a lift cable compares with the weight at a
+  constant speed. The key is a statement in words that follows from Newton's first law. The engine
+  can work out a resultant but cannot prove the conclusion drawn from it ("it keeps moving" and "it
+  is at rest" would carry the same true number), so these keys are the writer's alone, approved
+  item by item by the owner. The lead ruled that the idea "constant velocity is not the same as at
+  rest" should be tested directly. A test caps such keys at 2 on this leaf.
+- **Each wrong option is wrong for a stated reason.** In both choice items the working says why
+  each wrong option fails: for example "at rest" when the question says the particle is moving.
+- **Named unknowns.** Two questions name the unknown and give the unit with it ("a friction force
+  of F N"; "(ai + bj) N"). Their answers are the plain numbers, with no unit of their own (owner's
+  note), and each declares its subject so that an answer typed as "F = 480" or "b = -5" is marked
+  right. A test holds both.
+- **Wrong answers are refused.** Each numeric answer was changed by 1; `pnpm content:validate`
+  refused all 7.
+- **Signs.** Every question with a negative answer along a line states the direction taken as
+  positive; a test holds this. The one vector item takes its signs from i and j.
+- **Not repeated.** The vectors strand already has forces in i and j (`alevel-maths-j5-0104` to
+  `0107`), and GCSE Physics has force and acceleration families. A test holds that no item here
+  shares its numbers, or its i, j forces, with any of those or with another item here.
+- **Quotes.** 9 of 9 exact against the DfE document, one citation per item. No Pearson document was
+  opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All 9
+  items list `facts` (5 distinct statements, in words); none has an engine proof of its own.
+
 ## Items, Mechanics: Newton's second law (R2)
 
 12 draft items in `content/items/alevel-maths/mechanics/forces/r2.json`, all numeric. 4 learning
