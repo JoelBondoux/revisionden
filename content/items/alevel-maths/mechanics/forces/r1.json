@@ -181,7 +181,7 @@
     "learning_point": "alevel-maths-r1-lp-using-newtons-first-law",
     "expected_seconds": 80,
     "prompt": "A car moves along a straight horizontal road with constant velocity. The driving force is 1350 N. The only forces opposing the motion are air resistance of 870 N and a friction force of F N. Find the value of F.",
-    "answer": { "value": "480", "unit": "N" },
+    "answer": { "value": "480", "subject": "F" },
     "verify": { "expression": "1350 - 870" },
     "marks": 2,
     "hint": "The velocity is constant. What does Newton's first law tell you about the resultant force on the car?",
@@ -301,7 +301,7 @@
     "learning_point": "alevel-maths-r1-lp-using-newtons-first-law",
     "expected_seconds": 110,
     "prompt": "A particle moves with constant velocity under the action of three forces: (7i - 4j) N, (-2i + 9j) N and (ai + bj) N. Find the value of b, in newtons.",
-    "answer": { "value": "-5", "unit": "N" },
+    "answer": { "value": "-5", "subject": "b" },
     "verify": {
       "expression": "entry(-(f + h), 2, 1)",
       "mode": "matrix",

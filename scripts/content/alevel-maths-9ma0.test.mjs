@@ -690,6 +690,85 @@ test("the owner's review edits to the calculus in kinematics items (Q4) are kept
   assert.match(byId('0109').explanation, /t = 0 counts, because the question allows t ≥ 0\.$/);
 });
 
+test('projectiles (Q5) has items, each answer the value of an expression the engine evaluates', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q5');
+  assert.ok(leaf.length >= 12, `Q5 has only ${leaf.length} items`);
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.notEqual(d.type, 'multiple_choice', `${d.id} is a choice`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    // The model is stated, and the value of g limits the figures asked for.
+    assert.match(d.prompt, /g = 9\.8 m\/s²/, `${d.id} does not state g`);
+    assert.match(d.prompt, /air resistance/, `${d.id} does not say air resistance is ignored`);
+    assert.equal(d.answer.significant_figures, 2, d.id);
+    assert.match(
+      d.prompt,
+      /2 significant figures/,
+      `${d.id} does not ask for 2 significant figures`,
+    );
+    // The engine reads angles in radians. Every angle in degrees in a question is converted inside
+    // that item's own check, and an angle asked for is converted back.
+    const degrees = [...d.prompt.matchAll(/(\d+(?:\.\d+)?)°/g)].map((m) => m[1]);
+    for (const angle of degrees) {
+      assert.ok(
+        d.verify.expression.includes(`${angle}*pi/180`),
+        `${d.id} gives ${angle}° but its check has no ${angle}*pi/180`,
+      );
+    }
+    if (d.answer.unit === '°') {
+      assert.ok(d.verify.expression.includes('*180/pi'), `${d.id} asks for an angle in radians`);
+      assert.match(d.prompt, /(above|below) the horizontal/, `${d.id} has no angle convention`);
+    } else {
+      assert.ok(
+        !d.verify.expression.includes('180/pi'),
+        `${d.id} converts to degrees for no reason`,
+      );
+    }
+    if (degrees.length) {
+      assert.match(d.prompt, /(above|below) the horizontal/, `${d.id} has no angle convention`);
+    }
+    // A vector question says which way i and j point.
+    if (/\di|\dj|[ij] component/.test(d.prompt)) {
+      assert.match(
+        d.prompt,
+        /i is horizontal and j is vertically upwards/,
+        `${d.id} does not define i and j`,
+      );
+    }
+    assert.doesNotMatch(d.prompt, /\bthe deceleration\b/i, d.id);
+  }
+});
+
+test('no projectiles item repeats the numbers of a GCSE Physics motion item, or of another', () => {
+  const numbers = (d) =>
+    [...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const gcse = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-3-4-4-t-/.test(d.id));
+  assert.ok(gcse.length >= 80, `only ${gcse.length} GCSE Physics motion items found`);
+  const seen = new Map(gcse.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-q5');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edit to the projectiles items (Q5) is kept", () => {
+  // After 2.5 s the particle of q5-0109 is below its point of projection, so that point is not on the ground.
+  const d = items.find((x) => x.id === 'alevel-maths-q5-0109');
+  assert.ok(
+    d.prompt.startsWith(
+      'A particle is projected from a point O, 20 m above level ground, with velocity (18i + 7j) m/s, where i is horizontal and j is vertically upwards.',
+    ),
+  );
+});
+
 test("forces and Newton's first law (R1) has items, with at most two keys the engine cannot check", () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-r1');
   assert.ok(leaf.length >= 9, `R1 has only ${leaf.length} items`);
@@ -704,7 +783,11 @@ test("forces and Newton's first law (R1) has items, with at most two keys the en
       continue;
     }
     assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
-    assert.equal(d.answer.unit, 'N', d.id);
+    // Where the question names its unknown and gives the unit with it ("F N", "(ai + bj) N"), the
+    // answer is the plain number, and an answer written as "F = 480" is accepted.
+    const named = { 'alevel-maths-r1-0104': 'F', 'alevel-maths-r1-0106': 'b' }[d.id];
+    assert.equal(d.answer.unit, named ? undefined : 'N', d.id);
+    assert.equal(d.answer.subject, named, d.id);
     // A signed answer needs a stated positive direction; a vector item defines nothing new (i, j).
     if (Number(d.answer.value) < 0 && d.verify.mode !== 'matrix') {
       assert.match(d.prompt, /as (the )?positive/, `${d.id} has no sign convention`);
