@@ -1339,7 +1339,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   run);
   and projectiles (Q5), 12 draft items in
   `content/items/alevel-maths/mechanics/kinematics/q5.json`, 4 learning points with 3 items each
-  (every answer is the value of an expression of the question's own numbers, worked out by the
+  (the owner approved all 12 on 2026-12-17 after one edit they asked for, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the
   engine and rounded by it to 2 significant figures, which is what g = 9.8 m/s² supports; 4 of them
   in matrix mode from an i, j velocity; angles in degrees are converted inside the verify
   expression, as the engine has no degrees mode for value checks; one item has a quadratic with a

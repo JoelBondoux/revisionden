@@ -53,6 +53,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:45Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -111,6 +119,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:46Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -173,6 +189,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:48Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -235,6 +259,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:49Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -297,6 +329,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:50Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -359,6 +399,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:51Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -421,6 +469,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:52Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -487,6 +543,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:53Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -553,6 +617,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:54Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -617,6 +689,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:55Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -681,6 +761,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:56Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
@@ -743,6 +831,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-16T20:47:58Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T13:27:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-17, after one edit they asked for: q5-0109 now says that O is 20 m above level ground."
         }
       ]
     }
