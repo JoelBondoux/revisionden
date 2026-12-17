@@ -303,7 +303,9 @@ function ScalePuzzle({ mode, next }: { mode: keyof typeof prompts; next: () => v
       <div className="card">
         {!reveal && (
           <p className="hand">
-            {intro ? 'Linear equations · hands-on start' : 'Puzzle ' + (isSecond ? 2 : 1) + ' of 3'}
+            {intro
+              ? 'Linear equations · hands-on start'
+              : 'Puzzle ' + (isSecond ? 2 : 1) + ' of ' + balance.BALANCE_SOURCES.length}
           </p>
         )}
         <h2 tabIndex={-1}>{titles[mode]}</h2>
@@ -469,12 +471,6 @@ function Stars() {
     </div>
   );
 }
-const L = [
-  ['7x − 4', '3x + 20'],
-  ['4x − 4', '20'],
-  ['4x', '24'],
-  ['x', '6'],
-];
 const OPS = [
   ['− 3x', '− 3x'],
   ['+ 4', '+ 4'],
@@ -493,35 +489,40 @@ const GUIDE = [
 ];
 
 function Written({ next }: { next: () => void }) {
-  const [line, setLine] = useState(0);
+  const [working, setWorking] = useState([balance.WRITTEN_START]);
+  const line = working.length - 1;
   const [moving, setMoving] = useState(false);
   const [message, say] = useState(
     'No scale this time. Picture it, and keep it level. Each move happens to both sides at once.',
   );
   async function move(i: number) {
     if (moving) return;
-    if (!balance.writtenMove(line, i)) {
+    const operation = balance.WRITTEN_MOVES[i];
+    const result = operation && balance.writtenMove(working[line]!, operation);
+    if (!result) {
       say(GUIDE[line]!);
       return;
     }
     setMoving(true);
     await sleep(520);
-    setLine(line + 1);
+    setWorking([...working, result]);
     setMoving(false);
     say(PRAISE[line]!);
   }
   return (
     <>
       <div className="card">
-        <p>Puzzle 3 of 3</p>
+        <p>
+          Puzzle {balance.BALANCE_SOURCES.length} of {balance.BALANCE_SOURCES.length}
+        </p>
         <h2 tabIndex={-1}>x on both sides</h2>
         <div className="lines" aria-label="Your working" aria-live="polite" role="list">
-          {L.slice(0, line + 1).map(([left, right], i) => (
+          {working.map(({ L, R }, i) => (
             <Fragment key={i}>
               <div className={'line ' + (i === line && i ? 'new' : '')} role="listitem">
-                <span className="l">{left}</span>
+                <span className="l">{balance.writtenSide(L)}</span>
                 <span>=</span>
-                <span className="r">{right}</span>
+                <span className="r">{balance.writtenSide(R)}</span>
                 <svg className="mini" viewBox="0 0 34 22" aria-hidden="true">
                   <path
                     d="M17 8 v12 M11 21 h12"
@@ -561,7 +562,7 @@ function Written({ next }: { next: () => void }) {
         </p>
       </div>
       <div className="moves">
-        {line === 3 ? (
+        {line === balance.WRITTEN_MOVES.length ? (
           <button className="primary" onClick={next}>
             Hang on. Is it really 6?
           </button>
