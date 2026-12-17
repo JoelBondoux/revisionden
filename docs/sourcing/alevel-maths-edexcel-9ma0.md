@@ -989,3 +989,43 @@ answer for every numeric item before any was written.
   opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All 9
   items list `facts` (5 distinct statements, in words); none has an engine proof of its own.
+
+## Items, Mechanics: Newton's third law, equilibrium and connected particles (R4)
+
+12 draft items in `content/items/alevel-maths/mechanics/forces/r4.json`: 11 numeric and 1 multiple
+choice. 4 learning points with 3 items each: Newton's third law and contact forces; equilibrium of
+a particle; connected particles on a line; particles over a smooth pulley. Every item has a hint
+and an explanation. No engine change was made: the existing value and matrix-mode checks were
+probed with a right and a wrong answer for every numeric item before any was written.
+
+- **Answers.** The 11 numeric answers are the value of an expression of the question's own numbers,
+  worked out by the engine. 6 use g = 9.8 m/s², stated in the question, and are rounded by the
+  engine to 2 significant figures; 1 (a force resolved at an angle) is asked for to 3; 4 are exact.
+- **Writer-only key: 1.** `alevel-maths-r4-0103` asks which force is the third law pair of a
+  book's weight. The key is a statement in words, so the engine has nothing to prove and no check
+  is attached. Weight and normal reaction, the usual wrong pairing, is one of the options, and the
+  working says why each wrong option fails. A test caps such keys at 1 on this leaf and holds that
+  a normal reaction option is present (lead's ruling).
+- **Scope against R5 and R6.** Every table and pulley is smooth and no item has friction (R6). All
+  motion is along a line; inclined planes are left to R5. Resolving a force at an angle appears in
+  one equilibrium item only. Tests hold the friction and the resolving limits.
+- **Angles.** The one angle in degrees appears in its item's check as `25*pi/180`, as on Q5.
+- **Writer-assembled.** In every numeric item the expression is the writer's reading of the
+  question. For connected particles it collapses two equations of motion into one expression: for
+  example the tension over a pulley is checked as `2*6*2*9.8/(6 + 2)`. The engine proves the value
+  and rounding of that expression; the working shows both equations so the reader can check the
+  step the engine cannot.
+- **Still where the question says.** Pulley and tow items ask for an acceleration, a tension or a
+  force "while both are moving freely", "while A is moving towards the pulley" or "while they are
+  slowing down", so no particle has reached the pulley, the floor or rest. No item goes on to a
+  distance or a time.
+- **Wrong answers are refused.** Each numeric answer was moved by one step in its last figure;
+  `pnpm content:validate` refused all 11.
+- **Not repeated.** A test holds that no item shares its numbers, or its i, j forces, with a GCSE
+  Physics forces or weight item, a vectors-strand forces item, a Q3, R1, R2 or R3 item (once on
+  dev) or another item here.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. The leaf's quote is
+  the part of the DfE statement that this leaf covers. No Pearson document was opened or quoted, no
+  item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements, in words); none has an engine proof of its own.
