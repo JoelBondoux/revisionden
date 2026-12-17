@@ -1,0 +1,750 @@
+[
+  {
+    "id": "alevel-maths-q5-0101",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q5-lp-horizontal-projection",
+    "expected_seconds": 100,
+    "prompt": "A marble rolls off the edge of a horizontal table at 3.5 m/s. The table top is 1.6 m above the floor. Model the marble as a particle, take g = 9.8 m/s² and ignore air resistance. Find the time the marble takes to reach the floor. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "0.57", "significant_figures": 2, "unit": "s" },
+    "verify": { "expression": "sqrt(2*1.6/9.8)" },
+    "marks": 3,
+    "hint": "The marble leaves the table moving horizontally, so its vertical velocity starts at zero. Use the vertical motion only.",
+    "explanation": "Vertically the marble starts from rest and falls 1.6 m: 1.6 = ½ × 9.8 × t², so t² = 1.6/4.9 = 0.3265... and t = 0.571... The horizontal speed of 3.5 m/s does not change the time taken to fall.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The horizontal and vertical motions of a projectile are treated separately: the horizontal velocity is constant, and the vertical motion has constant acceleration g downwards.",
+        "ask": "How are the horizontal and vertical motions of a projectile treated?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:45Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0102",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q5-lp-horizontal-projection",
+    "expected_seconds": 110,
+    "prompt": "A stone is thrown horizontally at 14 m/s from the top of a vertical cliff, 44.1 m above the sea. Model the stone as a particle, take g = 9.8 m/s² and ignore air resistance. Find the horizontal distance from the foot of the cliff to the point where the stone hits the sea. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "42", "significant_figures": 2, "unit": "m" },
+    "verify": { "expression": "14*sqrt(2*44.1/9.8)" },
+    "marks": 3,
+    "hint": "Find the time of flight from the vertical motion, where the stone starts with no vertical velocity. Then use the constant horizontal speed.",
+    "explanation": "Vertically: 44.1 = ½ × 9.8 × t², so t² = 44.1/4.9 = 9 and t = 3 s. Horizontally the speed stays at 14 m/s, so the distance is 14 × 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The horizontal and vertical motions of a projectile are treated separately: the horizontal velocity is constant, and the vertical motion has constant acceleration g downwards.",
+        "ask": "How are the horizontal and vertical motions of a projectile treated?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:46Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0103",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q5-lp-horizontal-projection",
+    "expected_seconds": 120,
+    "prompt": "A ball is thrown horizontally at 12 m/s from a window 20 m above level ground. Model the ball as a particle, take g = 9.8 m/s² and ignore air resistance. Find the speed with which the ball hits the ground. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "23", "significant_figures": 2, "unit": "m/s" },
+    "verify": { "expression": "sqrt(12^2 + 2*9.8*20)" },
+    "marks": 4,
+    "hint": "Find the vertical component of the velocity when the ball lands. The horizontal component has not changed. Then combine the two components.",
+    "explanation": "Vertically, from rest: v² = 2 × 9.8 × 20 = 392. Horizontally the velocity is still 12 m/s. Speed = √(12² + 392) = √536 = 23.15...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The horizontal and vertical motions of a projectile are treated separately: the horizontal velocity is constant, and the vertical motion has constant acceleration g downwards.",
+        "ask": "How are the horizontal and vertical motions of a projectile treated?"
+      },
+      {
+        "statement": "The speed of a projectile is the magnitude of its velocity: the square root of the sum of the squares of its horizontal and vertical components.",
+        "ask": "How is the speed of a projectile found from the components of its velocity?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:48Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0104",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q5-lp-projection-at-an-angle",
+    "expected_seconds": 110,
+    "prompt": "A ball is kicked from level ground at 35 m/s at an angle α above the horizontal, where sin α = 0.6. Model the ball as a particle, take g = 9.8 m/s² and ignore air resistance. Find the time for which the ball is in the air. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "4.3", "significant_figures": 2, "unit": "s" },
+    "verify": { "expression": "2*35*0.6/9.8" },
+    "marks": 3,
+    "hint": "Find the vertical component of the velocity of projection. The ball lands when its vertical displacement is back to zero.",
+    "explanation": "The vertical component of the velocity is 35 × 0.6 = 21 m/s. The ball is back at ground level when 21t - 4.9t² = 0, so t = 0 (the kick) or t = 21/4.9 = 4.285...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A velocity of magnitude u at an angle θ above the horizontal has horizontal component u cos θ and vertical component u sin θ.",
+        "ask": "What are the horizontal and vertical components of a velocity u at an angle θ above the horizontal?"
+      },
+      {
+        "statement": "The horizontal and vertical motions of a projectile are treated separately: the horizontal velocity is constant, and the vertical motion has constant acceleration g downwards.",
+        "ask": "How are the horizontal and vertical motions of a projectile treated?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:49Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0105",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q5-lp-projection-at-an-angle",
+    "expected_seconds": 120,
+    "prompt": "A golf ball is hit from level ground at 21 m/s at 50° above the horizontal. Model the golf ball as a particle, take g = 9.8 m/s² and ignore air resistance. Find the greatest height the ball reaches. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "13", "significant_figures": 2, "unit": "m" },
+    "verify": { "expression": "(21*sin(50*pi/180))^2/(2*9.8)" },
+    "marks": 4,
+    "hint": "Find the vertical component of the velocity of projection. At the greatest height the vertical component of the velocity is zero.",
+    "explanation": "The vertical component is 21 sin 50° = 16.08... m/s. At the top the vertical velocity is zero: 0 = 16.08...² - 2 × 9.8 × h, so h = 258.7.../19.6 = 13.2...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A velocity of magnitude u at an angle θ above the horizontal has horizontal component u cos θ and vertical component u sin θ.",
+        "ask": "What are the horizontal and vertical components of a velocity u at an angle θ above the horizontal?"
+      },
+      {
+        "statement": "At the greatest height of a projectile the vertical component of its velocity is zero.",
+        "ask": "What is the vertical component of the velocity of a projectile at its greatest height?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:50Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0106",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q5-lp-projection-at-an-angle",
+    "expected_seconds": 140,
+    "prompt": "A javelin is thrown from ground level at 28 m/s at 30° above the horizontal and lands on level ground. Model the javelin as a particle, take g = 9.8 m/s² and ignore air resistance. Find the horizontal distance the javelin travels. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "69", "significant_figures": 2, "unit": "m" },
+    "verify": { "expression": "2*28*sin(30*pi/180)/9.8*28*cos(30*pi/180)" },
+    "marks": 5,
+    "hint": "Use the vertical component to find the time of flight. Then use the horizontal component, which stays constant, to find the distance.",
+    "explanation": "Vertical component: 28 sin 30° = 14 m/s, so the time of flight is 2 × 14/9.8 = 2.857... s. Horizontal component: 28 cos 30° = 24.24... m/s. Distance = 24.24... × 2.857... = 69.28...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A velocity of magnitude u at an angle θ above the horizontal has horizontal component u cos θ and vertical component u sin θ.",
+        "ask": "What are the horizontal and vertical components of a velocity u at an angle θ above the horizontal?"
+      },
+      {
+        "statement": "The horizontal and vertical motions of a projectile are treated separately: the horizontal velocity is constant, and the vertical motion has constant acceleration g downwards.",
+        "ask": "How are the horizontal and vertical motions of a projectile treated?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:51Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0107",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q5-lp-motion-in-vector-form",
+    "expected_seconds": 100,
+    "prompt": "A particle is projected from a point O with velocity (15i + 20j) m/s, where i is horizontal and j is vertically upwards. Take g = 9.8 m/s² and ignore air resistance. Find the j component of the velocity of the particle 1.5 s after it is projected. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "5.3", "significant_figures": 2, "unit": "m/s" },
+    "verify": {
+      "expression": "entry(u + 1.5*g, 2, 1)",
+      "mode": "matrix",
+      "where": { "u": "[[15], [20]]", "g": "[[0], [-9.8]]" }
+    },
+    "marks": 2,
+    "hint": "Use v = u + at with the acceleration written as a vector. Gravity changes only the j component.",
+    "explanation": "The acceleration is -9.8j m/s². v = u + at = (15i + 20j) + 1.5 × (-9.8j) = 15i + (20 - 14.7)j = 15i + 5.3j. The i component stays at 15.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "With i horizontal and j vertically upwards, a projectile with initial velocity u has velocity v = u + at and displacement r = ut + ½at², where a = -gj.",
+        "ask": "What are the vector equations for the velocity and displacement of a projectile?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:52Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0108",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q5-lp-motion-in-vector-form",
+    "expected_seconds": 120,
+    "prompt": "A particle is projected from a point O with velocity (12i + 23j) m/s, where i is horizontal and j is vertically upwards. Take g = 9.8 m/s² and ignore air resistance. Find the speed of the particle 2 s after it is projected. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "12", "significant_figures": 2, "unit": "m/s" },
+    "verify": {
+      "expression": "norm(u + 2*g)",
+      "mode": "matrix",
+      "where": { "u": "[[12], [23]]", "g": "[[0], [-9.8]]" }
+    },
+    "marks": 3,
+    "hint": "Find the velocity vector at that time using v = u + at. The speed is the magnitude of that vector.",
+    "explanation": "v = (12i + 23j) + 2 × (-9.8j) = 12i + 3.4j. Speed = √(12² + 3.4²) = √155.56 = 12.47...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "With i horizontal and j vertically upwards, a projectile with initial velocity u has velocity v = u + at and displacement r = ut + ½at², where a = -gj.",
+        "ask": "What are the vector equations for the velocity and displacement of a projectile?"
+      },
+      {
+        "statement": "The speed of a projectile is the magnitude of its velocity: the square root of the sum of the squares of its horizontal and vertical components.",
+        "ask": "How is the speed of a projectile found from the components of its velocity?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:53Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0109",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q5-lp-motion-in-vector-form",
+    "expected_seconds": 130,
+    "prompt": "A particle is projected from a point O, 20 m above level ground, with velocity (18i + 7j) m/s, where i is horizontal and j is vertically upwards. Take g = 9.8 m/s² and ignore air resistance. Find the angle below the horizontal at which the particle is moving 2.5 s after it is projected. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "44", "significant_figures": 2, "unit": "°" },
+    "verify": {
+      "expression": "arctan(-entry(u + 2.5*g, 2, 1)/entry(u + 2.5*g, 1, 1))*180/pi",
+      "mode": "matrix",
+      "where": { "u": "[[18], [7]]", "g": "[[0], [-9.8]]" }
+    },
+    "marks": 4,
+    "hint": "Find the velocity vector at that time. The particle moves in the direction of its velocity, so use the two components to find the angle.",
+    "explanation": "v = (18i + 7j) + 2.5 × (-9.8j) = 18i - 17.5j. The j component is negative, so the particle is moving downwards. The angle below the horizontal has tangent 17.5/18, which gives 44.19...°",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "With i horizontal and j vertically upwards, a projectile with initial velocity u has velocity v = u + at and displacement r = ut + ½at², where a = -gj.",
+        "ask": "What are the vector equations for the velocity and displacement of a projectile?"
+      },
+      {
+        "statement": "A projectile moves in the direction of its velocity: the tangent of the angle to the horizontal is the vertical component of the velocity divided by the horizontal component.",
+        "ask": "How is the direction of motion of a projectile found from its velocity?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:54Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0110",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q5-lp-modelling-with-projectiles",
+    "expected_seconds": 150,
+    "prompt": "A ball is kicked from level ground at 20 m/s at 40° above the horizontal, towards a vertical wall 30 m away. Model the ball as a particle, take g = 9.8 m/s² and ignore air resistance. Find the height above the ground at which the ball hits the wall. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "6.4", "significant_figures": 2, "unit": "m" },
+    "verify": {
+      "expression": "20*sin(40*pi/180)*(30/(20*cos(40*pi/180))) - (1/2)*9.8*(30/(20*cos(40*pi/180)))^2"
+    },
+    "marks": 5,
+    "hint": "Use the horizontal motion to find the time the ball takes to reach the wall. Then find its height at that time from the vertical motion.",
+    "explanation": "Horizontal component: 20 cos 40° = 15.32... m/s, so the ball reaches the wall after 30/15.32... = 1.958... s. Vertical component: 20 sin 40° = 12.85... m/s. Height = 12.85... × 1.958... - 4.9 × 1.958...² = 6.38...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A velocity of magnitude u at an angle θ above the horizontal has horizontal component u cos θ and vertical component u sin θ.",
+        "ask": "What are the horizontal and vertical components of a velocity u at an angle θ above the horizontal?"
+      },
+      {
+        "statement": "The horizontal and vertical motions of a projectile are treated separately: the horizontal velocity is constant, and the vertical motion has constant acceleration g downwards.",
+        "ask": "How are the horizontal and vertical motions of a projectile treated?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:55Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0111",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q5-lp-modelling-with-projectiles",
+    "expected_seconds": 160,
+    "prompt": "A stone is thrown from the top of a tower, 15 m above level ground, at 13 m/s at 25° above the horizontal. Model the stone as a particle, take g = 9.8 m/s² and ignore air resistance. Find the time the stone takes to reach the ground. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "2.4", "significant_figures": 2, "unit": "s" },
+    "verify": {
+      "expression": "(13*sin(25*pi/180) + sqrt((13*sin(25*pi/180))^2 + 4*4.9*15))/(2*4.9)"
+    },
+    "marks": 5,
+    "hint": "Take upwards as positive, so the stone lands when its vertical displacement is -15 m. This gives a quadratic in t: decide which solution fits.",
+    "explanation": "Taking upwards as positive, the vertical component is 13 sin 25° = 5.494... m/s and the stone lands when its displacement is -15 m: -15 = 5.494...t - 4.9t², so 4.9t² - 5.494...t - 15 = 0. The quadratic formula gives t = 2.397... or t = -1.27... The negative time is before the stone was thrown, so it is rejected.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A velocity of magnitude u at an angle θ above the horizontal has horizontal component u cos θ and vertical component u sin θ.",
+        "ask": "What are the horizontal and vertical components of a velocity u at an angle θ above the horizontal?"
+      },
+      {
+        "statement": "The horizontal and vertical motions of a projectile are treated separately: the horizontal velocity is constant, and the vertical motion has constant acceleration g downwards.",
+        "ask": "How are the horizontal and vertical motions of a projectile treated?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:56Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q5-0112",
+    "topic": "alevel-maths-q5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q5-lp-modelling-with-projectiles",
+    "expected_seconds": 110,
+    "prompt": "A ball is thrown from a point 1.5 m vertically above a point O on level ground, with velocity (16i + 11j) m/s, where i is horizontal and j is vertically upwards. Model the ball as a particle, take g = 9.8 m/s² and ignore air resistance. Find the height of the ball above the ground 2 s after it is thrown. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "3.9", "significant_figures": 2, "unit": "m" },
+    "verify": {
+      "expression": "entry(p + 2*u + (1/2)*2^2*g, 2, 1)",
+      "mode": "matrix",
+      "where": { "u": "[[16], [11]]", "p": "[[0], [1.5]]", "g": "[[0], [-9.8]]" }
+    },
+    "marks": 3,
+    "hint": "Use r = ut + ½at² for the displacement from the point of projection, then remember where the ball started.",
+    "explanation": "The j component of the displacement after 2 s is 11 × 2 - ½ × 9.8 × 2² = 22 - 19.6 = 2.4 m. The ball started 1.5 m above the ground, so its height is 1.5 + 2.4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "With i horizontal and j vertically upwards, a projectile with initial velocity u has velocity v = u + at and displacement r = ut + ½at², where a = -gj.",
+        "ask": "What are the vector equations for the velocity and displacement of a projectile?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+        "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T20:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T20:47:58Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]
