@@ -913,3 +913,35 @@ right and wrong answers before any item was written.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (6 distinct statements, in words and symbols); none has an engine proof of
   its own.
+
+## Items, Mechanics: forces and Newton's first law (R1)
+
+9 draft items in `content/items/alevel-maths/mechanics/forces/r1.json`: 7 numeric and 2 multiple
+choice. 3 learning points with 3 items each: resultant force along a line; using Newton's first
+law; what the forces say about the motion. Every item has a hint and an explanation. No engine
+change was made: the existing value and matrix-mode checks were probed with a right and a wrong
+answer for every numeric item before any was written.
+
+- **Answers.** The 7 numeric answers are the value of an expression of the question's own forces,
+  in newtons and exact (no g on this leaf, so nothing is rounded). One is worked out in matrix mode
+  from forces given in i and j.
+- **Writer-only keys: 2.** `alevel-maths-r1-0108` and `alevel-maths-r1-0109` ask what happens to a
+  particle with balanced forces, and how the tension in a lift cable compares with the weight at a
+  constant speed. The key is a statement in words that follows from Newton's first law. The engine
+  can work out a resultant but cannot prove the conclusion drawn from it ("it keeps moving" and "it
+  is at rest" would carry the same true number), so these keys are the writer's alone, approved
+  item by item by the owner. The lead ruled that the idea "constant velocity is not the same as at
+  rest" should be tested directly. A test caps such keys at 2 on this leaf.
+- **Each wrong option is wrong for a stated reason.** In both choice items the working says why
+  each wrong option fails: for example "at rest" when the question says the particle is moving.
+- **Wrong answers are refused.** Each numeric answer was changed by 1; `pnpm content:validate`
+  refused all 7.
+- **Signs.** Every question with a negative answer along a line states the direction taken as
+  positive; a test holds this. The one vector item takes its signs from i and j.
+- **Not repeated.** The vectors strand already has forces in i and j (`alevel-maths-j5-0104` to
+  `0107`), and GCSE Physics has force and acceleration families. A test holds that no item here
+  shares its numbers, or its i, j forces, with any of those or with another item here.
+- **Quotes.** 9 of 9 exact against the DfE document, one citation per item. No Pearson document was
+  opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All 9
+  items list `facts` (5 distinct statements, in words); none has an engine proof of its own.
