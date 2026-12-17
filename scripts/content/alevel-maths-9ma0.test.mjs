@@ -758,3 +758,13 @@ test('no projectiles item repeats the numbers of a GCSE Physics motion item, or 
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edit to the projectiles items (Q5) is kept", () => {
+  // After 2.5 s the particle of q5-0109 is below its point of projection, so that point is not on the ground.
+  const d = items.find((x) => x.id === 'alevel-maths-q5-0109');
+  assert.ok(
+    d.prompt.startsWith(
+      'A particle is projected from a point O, 20 m above level ground, with velocity (18i + 7j) m/s, where i is horizontal and j is vertically upwards.',
+    ),
+  );
+});

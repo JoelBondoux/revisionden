@@ -498,7 +498,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-q5-lp-motion-in-vector-form",
     "expected_seconds": 130,
-    "prompt": "A particle is projected from a point O with velocity (18i + 7j) m/s, where i is horizontal and j is vertically upwards. Take g = 9.8 m/s² and ignore air resistance. Find the angle below the horizontal at which the particle is moving 2.5 s after it is projected. Give your answer correct to 2 significant figures.",
+    "prompt": "A particle is projected from a point O, 20 m above level ground, with velocity (18i + 7j) m/s, where i is horizontal and j is vertically upwards. Take g = 9.8 m/s² and ignore air resistance. Find the angle below the horizontal at which the particle is moving 2.5 s after it is projected. Give your answer correct to 2 significant figures.",
     "answer": { "value": "44", "significant_figures": 2, "unit": "°" },
     "verify": {
       "expression": "arctan(-entry(u + 2.5*g, 2, 1)/entry(u + 2.5*g, 1, 1))*180/pi",
