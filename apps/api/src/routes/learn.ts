@@ -244,8 +244,11 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         steps.filter((i) => i.type === 'balance' && i.source === source).slice(0, 1),
       );
       const questions = arranged.filter((r) => r.item.type !== 'balance');
-      const first = questions.find((r) => r.item.contentId === 'gcse-maths-h-a17-0105');
-      if (puzzles.length === balance.BALANCE_SOURCES.length && first) {
+      const first = questions.find((r) => r.item.contentId === balance.BALANCE_HANDOFF);
+      if (
+        first &&
+        balance.hasCompleteBalancePrelude([...puzzles, toLearnItem(first.item, first.topicTitle)])
+      ) {
         const tail = questions.filter((r) => r !== first).slice(0, query.count - 1);
         const warm = await withWarmUps(
           studentId,
