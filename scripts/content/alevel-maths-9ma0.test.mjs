@@ -689,3 +689,58 @@ test("the owner's review edits to the calculus in kinematics items (Q4) are kept
   }
   assert.match(byId('0109').explanation, /t = 0 counts, because the question allows t ≥ 0\.$/);
 });
+
+test("Newton's second law (R2) has items, each a value the engine works out from more than one force or step", () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2');
+  assert.ok(leaf.length >= 12, `R2 has only ${leaf.length} items`);
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.ok(['N', 'm/s²', 'm/s', 'm', 's'].includes(d.answer.unit), `${d.id} has no unit`);
+    assert.match(d.prompt, /\d kg/, `${d.id} does not give a mass in kg`);
+    // More than the one-force, one-step questions of GCSE Physics: the check combines forces,
+    // or goes on to a second step.
+    if (d.verify.mode === 'matrix') {
+      assert.ok(Object.keys(d.verify.where).length >= 2, `${d.id} has a single force`);
+    } else {
+      assert.match(d.verify.expression, /[+-]/, `${d.id} has a single force and a single step`);
+      assert.match(d.verify.expression, /[*/^]/, `${d.id} never uses the mass`);
+    }
+    // Weight and g belong to the next leaf.
+    assert.doesNotMatch(d.prompt, /\bweight\b|g = 9\.8|gravity/i, `${d.id} brings in weight or g`);
+    // A signed answer along a line needs a stated positive direction. A slowing body is asked for
+    // its acceleration under that direction, or for the magnitude of its deceleration.
+    if (Number(d.answer.value) < 0 && d.verify.mode !== 'matrix') {
+      assert.match(d.prompt, /as (the )?positive/, `${d.id} has no sign convention`);
+    }
+    for (const m of d.prompt.matchAll(/deceleration/gi)) {
+      assert.match(
+        d.prompt.slice(0, m.index),
+        /magnitude of (the|its) $/,
+        `${d.id} asks for a bare deceleration`,
+      );
+    }
+  }
+});
+
+test('no second law item repeats the numbers of a GCSE Physics forces item or an earlier A-Level one', () => {
+  // The plain numbers of a question, and any forces it gives in terms of i and j.
+  const numbers = (d) =>
+    [
+      ...[...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)].map((m) => m[0]).sort(),
+      ...[...d.prompt.matchAll(/\([^()]*\d[ij][^()]*\)/g)].map((m) => m[0]).sort(),
+    ].join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-3-2-|^alevel-maths-(j5|q3|r1)-/.test(d.id));
+  assert.ok(earlier.length >= 30, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
