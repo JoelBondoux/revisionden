@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths mechanics items (draft): 9 for forces and Newton's first law (DfE content reference R1) in `content/items/alevel-maths/mechanics/forces/r1.json`, 3 learning points with 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 9 of 9 exact. The maths engine works out the 7 numeric answers; it refused all 7 when each was made wrong. 2 multiple choice items on what the first law says about the motion have keys that are the writer's alone, as the engine cannot prove a statement in words. No item shares its numbers with a GCSE Physics forces item or a vectors-strand forces item. Blind answer, adversarial review and the fact-check stage were not run (no spend approved). No Pearson document was read or quoted.

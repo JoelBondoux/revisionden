@@ -768,3 +768,50 @@ test("the owner's review edit to the projectiles items (Q5) is kept", () => {
     ),
   );
 });
+
+test("forces and Newton's first law (R1) has items, with at most two keys the engine cannot check", () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r1');
+  assert.ok(leaf.length >= 9, `R1 has only ${leaf.length} items`);
+  // What the first law says about the motion is a statement in words, which the engine cannot prove.
+  // Those keys are the writer's, approved item by item by the owner, and there are at most two.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 2, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of leaf) {
+    if (writerOnly.includes(d)) {
+      assert.equal(d.type, 'multiple_choice', `${d.id} is a number the engine does not check`);
+      assert.equal(new Set(d.options).size, d.options.length, `${d.id} repeats an option`);
+      continue;
+    }
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    // Where the question names its unknown and gives the unit with it ("F N", "(ai + bj) N"), the
+    // answer is the plain number, and an answer written as "F = 480" is accepted.
+    const named = { 'alevel-maths-r1-0104': 'F', 'alevel-maths-r1-0106': 'b' }[d.id];
+    assert.equal(d.answer.unit, named ? undefined : 'N', d.id);
+    assert.equal(d.answer.subject, named, d.id);
+    // A signed answer needs a stated positive direction; a vector item defines nothing new (i, j).
+    if (Number(d.answer.value) < 0 && d.verify.mode !== 'matrix') {
+      assert.match(d.prompt, /as (the )?positive/, `${d.id} has no sign convention`);
+    }
+  }
+});
+
+test('no first law item repeats the numbers of a GCSE Physics forces item, a vectors forces item, or another', () => {
+  // The plain numbers of a question, and any forces it gives in terms of i and j.
+  const numbers = (d) =>
+    [
+      ...[...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)].map((m) => m[0]).sort(),
+      ...[...d.prompt.matchAll(/\([^()]*\d[ij][^()]*\)/g)].map((m) => m[0]).sort(),
+    ].join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-3-2-|^alevel-maths-j5-/.test(d.id));
+  assert.ok(earlier.length >= 20, `only ${earlier.length} earlier forces items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r1' && Boolean(d.verify));
+  assert.ok(leaf.length >= 7, `only ${leaf.length} items with numbers`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
