@@ -1358,8 +1358,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   plain number and "F = 480" is accepted; no item shares its numbers with a GCSE Physics forces
   item or a vectors-strand forces item; no model check has been run);
   and Newton's second law (R2), 12 draft items in
-  `content/items/alevel-maths/mechanics/forces/r2.json`, 4 learning points with 3 items each (every
-  answer is the value of an expression of the question's own numbers, worked out by the engine and
+  `content/items/alevel-maths/mechanics/forces/r2.json`, 4 learning points with 3 items each (the
+  owner approved all 12 as written on 2026-12-17, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the engine and
   exact; 3 in matrix mode from forces or an acceleration in i and j; every item combines more than
   one force or goes on to a second step, which a test holds; no weight and no g, which belong to
   R3; a slowing body is asked for its acceleration under a stated positive direction or for the
