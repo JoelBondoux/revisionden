@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { numberLine, type LessonResponse } from '@revisionden/core';
-import { LessonPip } from '../juice/pip/LessonPip';
 import { InequalitySteps } from './InequalitySteps';
 import { IntervalPuzzle } from './IntervalLine';
 import { PuzzleHeader } from './PuzzleHeader';
