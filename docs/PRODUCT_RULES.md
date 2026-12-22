@@ -654,6 +654,8 @@ hint is unavailable, or there is no other question, it uses the normal lesson.
 | N1    | 0009, 0010, 0011         | Compare negatives, decimals, then a fraction and a decimal |
 | P3    | 0110, 0109, 0102         | Place impossible, certain and even chances on a scale      |
 | A22   | 0110, 0101, 0102         | Solve on a balance, test values, then draw the solution    |
+| N16   | 0007, 0008, 0009         | Slide the marker from the rounded value to the bound       |
+| N15   | 0004, 0006, 0005         | Set both ends of the error interval and each end's symbol  |
 
 **What the puzzle may say (lead ruling, 22 Dec).** Puzzle text states only maths that its
 source item states. Every hint is the source item's own hint, every solved puzzle shows the
@@ -672,6 +674,11 @@ learner then tries numbers in the original inequality (`evaluate`, `holds`). Onl
 all the examples that work does the line appear. It starts unshaded. Choosing one of four
 inequalities (x < n, x > n, x ≤ n, x ≥ n, for the dot's number) draws the ray and dot
 together; no text explains the dot. The item's prompt stays as the heading.
+
+AP6 (N16, N15) reuses the same number line. For an error interval (N15) the pupil sets the lower
+and upper ends with two labelled sliders and picks ≤ or < for each end (`judgeInterval`,
+`intervalText` in core); the line draws a filled or hollow dot at each end, and the interval is
+read out in the item's own notation, with no text explaining the dots.
 
 The owner pulled one interactive (Brilliant-style) lesson forward from Stage 4 as a pilot:
 factorising quadratics (spec A4) with an area model, scope A only (x² + bx + c with b and c

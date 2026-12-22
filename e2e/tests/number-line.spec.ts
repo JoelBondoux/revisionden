@@ -1,7 +1,7 @@
 import { axeWhenSettled, WCAG_TAGS } from './support/axe';
 import { test, expect } from '@playwright/test';
-const targets = { n1: [-3, 1, 10], p3: [0, 10, 5], a22: [5, 7, 3] } as const;
-for (const topic of ['n1', 'p3', 'a22'] as const) {
+const targets = { n1: [-3, 1, 10], p3: [0, 10, 5], a22: [5, 7, 3], n16: [75, 335, 255] } as const;
+for (const topic of ['n1', 'p3', 'a22', 'n16'] as const) {
   test(
     topic +
       ' number line works by keyboard, keeps the marker during look changes and records no moves',
@@ -188,6 +188,7 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
             n1: ['so −3 is larger', 'so 0.405 is smaller', 'so 2/3 is larger'],
             p3: ['bottom of the scale: 0', 'top of the 0 to 1 scale: 1', 'as likely to happen'],
             a22: [': x > 5', 'Divide by 3: x < 7', 'reverse the sign: x ≤ 3'],
+            n16: ['The upper bound is 7.5', 'The lower bound is 3.35', 'The upper bound is 255'],
           }[topic][i]!,
         );
         await press(i === 2 ? 'Try a question' : 'Next puzzle');
@@ -197,3 +198,77 @@ for (const topic of ['n1', 'p3', 'a22'] as const) {
     },
   );
 }
+
+test('error intervals are set by keyboard with both ends and their symbols, and record no moves', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({
+      json: {
+        draftContent: true,
+        numberLine: { topic: 'n15', hints: ['First clue', 'Second clue', 'Third clue'] },
+        items: [
+          {
+            topicId: 'gcse-maths-h-n15',
+            topicTitle: 'Maths',
+            draft: true,
+            id: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a05',
+            type: 'short_answer',
+            prompt: 'Ordinary question',
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto('/learn/topic/gcse-maths-h-n15');
+  const area = page.locator('.number-line');
+  const status = area.getByRole('status');
+  const press = async (name: string) => {
+    const b = area.getByRole('button', { name, exact: true });
+    await expect(b).toBeInViewport({ ratio: 1 });
+    await b.press('Enter');
+  };
+  // Steps from each line's left end to the interval's ends (in ticks), and the answer text.
+  const intervals = [
+    { low: 5, high: 15, text: '8.35 ≤ l < 8.45', said: '8.45 round to 8.4' },
+    { low: 5, high: 15, text: '295 ≤ m < 305', said: 'up to (but not including) 305 g' },
+    { low: 10, high: 20, text: '5.7 ≤ x < 5.8', said: 'truncates to 5.7' },
+  ];
+  for (const [i, want] of intervals.entries()) {
+    const low = area.getByRole('slider', { name: 'Lower end' });
+    const high = area.getByRole('slider', { name: 'Upper end' });
+    await low.press('Home');
+    for (let k = 0; k < want.low; k++) await low.press('ArrowRight');
+    await high.press('Home');
+    for (let k = 0; k < want.high; k++) await high.press('ArrowRight');
+    await expect(area.getByText(/^Your interval:/)).toContainText('≤');
+    await press('Check');
+    await expect(status).toHaveText(
+      'Pip: Not quite. ' + ['First clue', 'Second clue', 'Third clue'][i],
+    );
+    if (i === 0) {
+      const audit = await axeWhenSettled(page, (b) =>
+        b.include('.number-line').withTags(WCAG_TAGS),
+      );
+      expect(audit.violations).toEqual([]);
+    }
+    await press('Upper end <');
+    await expect(area.getByText(/^Your interval:/)).toHaveText('Your interval: ' + want.text);
+    await press('Check');
+    await expect(status).toContainText(want.said);
+    if (page.viewportSize()!.width === 390)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        845,
+      );
+    await press(i === 2 ? 'Try a question' : 'Next puzzle');
+  }
+  await expect(page.getByText('Ordinary question')).toBeVisible();
+  expect(posts).toEqual([]);
+});

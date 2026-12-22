@@ -2,13 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import { numberLine, type LessonResponse } from '@revisionden/core';
 import { LessonPip } from '../juice/pip/LessonPip';
 import { InequalitySteps } from './InequalitySteps';
+import { IntervalPuzzle } from './IntervalLine';
+import { PuzzleHeader } from './PuzzleHeader';
 import './number-line.css';
 
 type Preview = NonNullable<LessonResponse['numberLine']>;
 type Task = (typeof numberLine.lessons)[numberLine.Topic][number];
 const { ui } = numberLine;
-const titles = { n1: ui.n1, p3: ui.p3, a22: ui.a22 };
-const instructions = { n1: ui.slideN1, p3: ui.slideP3, a22: ui.slideA22 };
+const titles = { n1: ui.n1, p3: ui.p3, a22: ui.a22, n16: ui.n16, n15: ui.n15 };
+const instructions = {
+  n1: ui.slideN1,
+  p3: ui.slideP3,
+  a22: ui.slideA22,
+  n16: ui.slideN1,
+  n15: ui.slideN15,
+};
 const sides = ['left', 'right'] as const;
 function Track({
   task,
@@ -127,20 +135,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
   }
   return (
     <>
-      <header>
-        <LessonPip />
-        <div>
-          <b>{titles[lesson.topic]}</b>
-          <p>Puzzle {index + 1} of 3</p>
-        </div>
-        <span aria-hidden="true">
-          {[0, 1, 2].map((n) => (
-            <span key={n} className={n < index || (n === index && done) ? 'won' : ''}>
-              ★
-            </span>
-          ))}
-        </span>
-      </header>
+      <PuzzleHeader title={titles[lesson.topic]} index={index} done={done} />
       {!drawing ? (
         <InequalitySteps index={index} hint={lesson.hints[index]!} draw={() => setDrawing(true)} />
       ) : (
@@ -198,11 +193,20 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
     </>
   );
 }
+/** A two-ended answer gets the interval puzzle; every other task gets the single marker. */
+function Shown(props: { lesson: Preview; index: number; next: () => void }) {
+  const task = numberLine.lessons[props.lesson.topic][props.index]!;
+  return task.interval ? (
+    <IntervalPuzzle {...props} title={titles[props.lesson.topic]} />
+  ) : (
+    <Puzzle {...props} />
+  );
+}
 export function NumberLineLesson({ lesson, onFinish }: { lesson: Preview; onFinish: () => void }) {
   const [index, setIndex] = useState(0);
   return (
     <section className="number-line" aria-label="Number line puzzles">
-      <Puzzle
+      <Shown
         key={index}
         lesson={lesson}
         index={index}

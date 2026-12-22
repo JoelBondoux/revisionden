@@ -6,6 +6,8 @@ import { testTopicTree } from './test/learning-fixtures';
 import { syncContent } from './learning/content-sync';
 import bank from '../../../content/items/gcse-maths-higher/number/n1.json';
 import inequalities from '../../../content/items/gcse-maths-higher/algebra/a22.json';
+import bounds from '../../../content/items/gcse-maths-higher/number/n16.json';
+import intervals from '../../../content/items/gcse-maths-higher/number/n15.json';
 
 it('only previews a complete number line in a weak topic with drafts enabled, preserving the marked question budget', async () => {
   const topic = 'gcse-maths-h-n1';
@@ -96,6 +98,35 @@ it('never offers a number-line source as help after a missed question in that to
       for (const offered of [help.similar, help.easier, help.confidence])
         expect(shown.has(offered?.id ?? '')).toBe(false);
     }
+  } finally {
+    await t.close();
+  }
+});
+
+it.each([
+  ['n16', bounds],
+  ['n15', intervals],
+] as const)('previews the %s number line from its own sources', async (short, list) => {
+  const topic = 'gcse-maths-h-' + short;
+  const t = await createTestContext({ serveDraftContent: true });
+  try {
+    await syncContent(t.db, {
+      topicTrees: [{ ...testTopicTree, topics: [{ id: topic, title: short, spec_ref: [short] }] }],
+      items: list.map((i) => ({ ...i, verification: { ...i.verification, status: 'verified' } })),
+    });
+    const { headers, studentId } = await t.familyStudent('line_' + short);
+    await t.db.insert(mastery).values({ studentId, topicId: topic, value: 0.3 });
+    const r = await t.app.request('/v1/student/learn/lesson?topicId=' + topic + '&count=3', {
+      headers,
+    });
+    const result = LessonResponseSchema.parse(await r.json());
+    const steps = numberLine.lessons[short];
+    expect(result.numberLine).toEqual({
+      topic: short,
+      hints: steps.map((s) => list.find((i) => i.id === s.source)!.hint),
+    });
+    expect(result.items.map((i) => i.contentId)).not.toContain(steps[0].source);
+    expect(result.items.length).toBeGreaterThan(0);
   } finally {
     await t.close();
   }
