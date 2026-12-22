@@ -1437,8 +1437,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   probability, tree or Venn diagram or two-way table, which belong to M2; the DfE statement linking
   to distributions is left for N1 and N2; no multiple choice; no model check has been run);
   and averages, spread and standard deviation (L3), 12 draft items in
-  `content/items/alevel-maths/statistics/data/l3.json`, 4 learning points with 3 items each (every
-  answer is the value of an expression of the question's own numbers, worked out by the engine, 6
+  `content/items/alevel-maths/statistics/data/l3.json`, 4 learning points with 3 items each (the
+  owner approved all 12 on 2026-12-22, with the end of `l3-0110`'s working in the owner's own
+  wording, a `human-approval` check on each; they stay draft until the rest of the verification
+  pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the engine, 6
   exact and 6 rounded to 3 significant figures; every item that asks for a variance or a standard
   deviation states its formula in the question and divides by n, because the DfE document does not
   say which divisor to use and no board document is read (lead ruling 2026-12-22), which a test
