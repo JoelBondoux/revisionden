@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { BarModelLesson } from '../interactive/BarModelLesson';
+import { NumberLineLesson } from '../interactive/NumberLineLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
 import { useOnScreenContent } from '../feedback/details';
 import { LessonAvatar } from '../juice/pip/LessonAvatar';
@@ -145,6 +146,7 @@ function Feedback({
 
 interface LessonPlayerProps {
   barModel?: import('@revisionden/core').LessonResponse['barModel'];
+  numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
   title: string;
   items: LearnItem[];
   draftContent: boolean;
@@ -211,6 +213,13 @@ export function LessonPlayer(props: LessonPlayerProps) {
     return (
       <>
         <BarModelLesson lesson={props.barModel} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
+  if (!ready && props.numberLine)
+    return (
+      <>
+        <NumberLineLesson lesson={props.numberLine} onFinish={() => setReady(true)} />
         <DraftNote />
       </>
     );

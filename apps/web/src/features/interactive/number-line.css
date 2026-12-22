@@ -1,0 +1,310 @@
+/* The slider is the entire track. A native thumb and the illustrated pin share a centre. */
+.number-line {
+  --line-edge: var(--color-text);
+  --line-fill: var(--color-surface);
+  --line-ink: var(--color-primary-edge);
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 450px;
+  margin: auto;
+  color: var(--line-edge);
+  overflow-wrap: anywhere;
+  & * {
+    min-width: 0;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & header > div {
+    flex: 1 1 8rem;
+  }
+  & header > span {
+    display: flex;
+    gap: 4px;
+    font-size: 1.25rem;
+  }
+  & header > span span {
+    color: var(--color-surface);
+    -webkit-text-stroke: 1.5px var(--line-edge);
+  }
+  & header .won {
+    color: var(--line-ink);
+    animation: line-win 0.45s ease-out;
+  }
+  & h2,
+  & p {
+    margin: 0;
+  }
+  & h2 {
+    font: 700 1.35rem/1.3 var(--font-heading);
+    text-align: center;
+    text-wrap: balance;
+  }
+  & button:not(.pip-home) {
+    font: inherit;
+    font-weight: 700;
+    min-width: 44px;
+    min-height: 46px;
+    border: 2px solid var(--line-edge);
+    border-radius: var(--radius-md);
+    color: var(--line-edge);
+    background: var(--line-fill);
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  & button[aria-pressed='true'] {
+    background: var(--color-primary-soft);
+    box-shadow: inset 0 -5px var(--line-edge);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & .line-go {
+    flex: 1;
+    background: var(--color-primary) !important;
+    color: var(--color-text-on-primary) !important;
+    box-shadow: var(--shadow-3d-primary);
+  }
+  & .line-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  & .line-toggles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  & .line-toggles button {
+    line-height: 1.15;
+    text-wrap: balance;
+    padding: 5px;
+  }
+  & .line-card,
+  & .line-bubble {
+    border: 2px solid var(--line-edge);
+    border-radius: var(--radius-lg);
+    background: var(--line-fill);
+    padding: 14px;
+    box-shadow: var(--shadow-card);
+  }
+  & .line-bubble {
+    background: var(--color-primary-soft);
+    box-shadow: none;
+    line-height: 1.35;
+  }
+  & .line-value {
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  & .line-track {
+    position: relative;
+    height: 10rem;
+    margin: 6px 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0 19px,
+      color-mix(in srgb, var(--line-edge) 8%, transparent) 19px 20px
+    );
+    border-radius: var(--radius-md);
+  }
+  & .line-track:focus-within {
+    outline: 3px solid var(--line-edge);
+    outline-offset: 2px;
+  }
+  & .line-track__drawing {
+    position: absolute;
+    inset: 47% 1.7rem auto;
+    pointer-events: none;
+  }
+  & .line-track__axis {
+    position: absolute;
+    height: 3px;
+    background: var(--line-edge);
+    left: -12px;
+    right: -12px;
+  }
+  & .line-track__tick {
+    position: absolute;
+    width: 2px;
+    height: 14px;
+    top: -6px;
+    background: var(--line-edge);
+    font-size: 1rem;
+  }
+  & .line-track__tick span {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  & .line-track__tick.picked {
+    height: 24px;
+    top: -10px;
+    width: 4px;
+  }
+  & .line-track__pin {
+    position: absolute;
+    top: 1px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    border: 4px solid var(--line-edge);
+    background: var(--line-edge);
+    box-shadow: 0 0 0 3px var(--line-fill);
+    transition: left 0.18s ease-out;
+  }
+  & .line-track__pin.open {
+    background: var(--line-fill);
+  }
+  & .line-track__pin strong {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    border: 2px solid var(--line-edge);
+    background: var(--color-mastery-fill);
+    color: var(--line-ink);
+    font-size: 1rem;
+    line-height: 1.3;
+    padding: 3px 6px;
+    border-radius: var(--radius-sm);
+  }
+  & .line-track__ray {
+    position: absolute;
+    top: -3px;
+    height: 9px;
+    background: var(--line-ink);
+    transition:
+      left 0.18s,
+      right 0.18s;
+  }
+  & .line-track__ray.left {
+    left: -14px;
+  }
+  & .line-track__ray.right {
+    right: -14px;
+  }
+  & .line-track__ray::after {
+    content: '';
+    position: absolute;
+    right: -9px;
+    top: -6px;
+    border: 10px solid transparent;
+    border-right: 0;
+    border-left: 13px solid var(--line-ink);
+  }
+  & .line-track__ray.left::after {
+    left: -9px;
+    right: auto;
+    transform: rotate(180deg);
+  }
+  & input {
+    position: absolute;
+    inset: 0 calc(1.7rem - 22px);
+    margin: 0;
+    padding: 0;
+    width: calc(100% - 3.4rem + 44px);
+    height: 100%;
+    opacity: 0;
+    cursor: grab;
+    appearance: none;
+  }
+  & input::-webkit-slider-thumb {
+    appearance: none;
+    width: 44px;
+    height: 44px;
+  }
+  & input::-moz-range-thumb {
+    width: 44px;
+    height: 44px;
+    border: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+@keyframes line-win {
+  50% {
+    transform: scale(1.5) rotate(15deg);
+  }
+}
+:root[data-effect-style='pixel-arcade'] .number-line h2 {
+  font-size: 1rem;
+}
+:root[data-effect-style='doodle-diary'] .number-line .line-card {
+  border-radius: var(--dd-sketch);
+}
+.number-line + .draft-note {
+  margin-top: 10px;
+}
+.number-line {
+  & .inequality {
+    display: grid;
+    gap: 16px;
+    text-align: center;
+  }
+  & .round-label {
+    text-align: center;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  & .draw-line .line-track {
+    height: 7.6rem;
+  }
+  & .inequality .balance .scene {
+    touch-action: pan-y;
+    pointer-events: none;
+  }
+  & .inequality:has(.balance) {
+    gap: 6px;
+    padding: 10px;
+  }
+  & .inequality .balance {
+    max-width: 320px;
+    width: 100%;
+    margin: auto;
+  }
+  & .number-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  & .number-picks button {
+    flex: 1 1 2em;
+    font-size: 1.25rem;
+    font-weight: 800;
+    box-shadow: 0 3px var(--line-edge);
+  }
+  & .number-picks button[aria-pressed='true'],
+  & .draw-line button[aria-pressed='true'] {
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+    box-shadow: none;
+    text-decoration: none;
+    transform: translateY(2px);
+  }
+  & .number-picks button[disabled] {
+    opacity: 1;
+    animation: line-win 0.35s ease;
+  }
+  & .number-picks button:active {
+    transform: translateY(3px);
+  }
+  & .number-picks button:focus-visible {
+    outline: 3px solid var(--line-edge);
+    outline-offset: 3px;
+  }
+}

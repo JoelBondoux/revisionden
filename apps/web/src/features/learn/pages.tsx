@@ -52,6 +52,7 @@ export function TopicLessonPage() {
           key={topicId}
           title={lesson.data.items[0]?.topicTitle ?? 'Lesson'}
           barModel={lesson.data.barModel}
+          numberLine={lesson.data.numberLine}
           items={lesson.data.items}
           draftContent={lesson.data.draftContent}
           emptyAction={

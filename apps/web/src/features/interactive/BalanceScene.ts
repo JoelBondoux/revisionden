@@ -36,6 +36,7 @@ interface Piece {
   el: SVGGElement;
   group?: number;
   opened?: boolean;
+  size?: number;
 }
 type HeldPiece = Piece & { p: Point; from: Side };
 interface Motion {
@@ -514,6 +515,7 @@ export function createScene(
       pipIn = $('#pipIn', svg);
     const pan = { L: $('#panL', svg), R: $('#panR', svg) },
       lip = { L: $('#lipL', svg), R: $('#lipR', svg) };
+    let comparison: { tilt: number; L: string | null; R: string | null } | undefined;
     let th = 0,
       thD = 0,
       thv = 0,
@@ -587,8 +589,9 @@ export function createScene(
       const rows: Row[] = [];
       let row: Row = { w: 0, h: 0, its: [] };
       for (const it of list) {
-        const w = it.kind === 'bag' ? 35 : 15,
-          h = it.kind === 'bag' ? 40 : 15;
+        const size = it.size ?? 1;
+        const w = (it.kind === 'bag' ? 35 : 15) * size,
+          h = (it.kind === 'bag' ? 40 : 15) * size;
         if (row.w + w > 146 && row.its.length) {
           rows.push(row);
           row = { w: 0, h: 0, its: [] };
@@ -853,7 +856,7 @@ export function createScene(
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
       const [L, R] = weights();
-      tgt = clamp((R - L) * 2.4, -13, 13);
+      tgt = comparison?.tilt ?? clamp((R - L) * 2.4, -13, 13);
       if (RM) {
         th = tgt;
         thv = 0;
@@ -995,20 +998,68 @@ export function createScene(
     svg.addEventListener('pointerup', drop);
     svg.addEventListener('pointercancel', drop);
 
+    // An inequality describes a range, so a bag has no single known weight.
+    // Show one possible tilt. Signed quantities sit on the pan as algebra tiles.
+    function compare(left: string, sign: string, right: number) {
+      const previous = { L: onSide('L'), R: onSide('R') };
+      const bags = /^(\d*)x$/.exec(left);
+      const tilt = sign === '>' || sign === '≥' ? -9 : 9;
+      if (comparison && comparison.tilt === tilt && !RM) thv = -tilt * 5;
+      comparison = {
+        tilt,
+        L: bags ? null : left,
+        R: right < 0 ? String(right).replace('-', '−') : null,
+      };
+      layer.replaceChildren();
+      items.length = 0;
+      if (bags) for (let i = 0; i < Number(bags[1] || 1); i++) add('bag', 'L');
+      for (let i = 0; i < right; i++) add('cube', 'R');
+      for (const side of ['L', 'R'] as const) {
+        const pieces = onSide(side);
+        // Fit even the tripled load (nine bags and 63 cubes) below the beam.
+        const compact = pieces.length > (side === 'L' ? 4 : 27);
+        if (compact) for (const piece of pieces) piece.size = 0.6;
+        relayout(side, { instant: true });
+        const before = previous[side];
+        if (RM || !before.length) continue;
+        pieces.forEach((piece, i) => {
+          // Extra copies spring from the original pieces, which slide into position.
+          const source = before[i % before.length]!;
+          const copy = i >= before.length;
+          fly(piece, {
+            from: [source.x, source.y],
+            keep: true,
+            arc: copy ? 32 : 5,
+            spin: copy ? 14 : 0,
+            dur: copy ? 460 : 280,
+            delay: copy ? Math.min(300, (i - before.length) * 24) : 0,
+          });
+        });
+      }
+      restyle();
+    }
     // Redraw everything in the current look, keeping the puzzle exactly where it is.
     function restyle() {
       $('#defs', svg).innerHTML = defs();
-      $('#back', svg).innerHTML = backdrop() + ground() + ledge() + note() + stand();
+      $('#back', svg).innerHTML =
+        backdrop() + ground() + ledge() + (comparison ? '' : note()) + stand();
       beam.innerHTML = beamArt();
       if (A().wob) world.setAttribute('filter', 'url(#wob)');
       else world.removeAttribute('filter');
       for (const s of SIDES) {
         pan[s].innerHTML = panBack();
+        if (comparison?.[s]) {
+          const tile = document.createElementNS(NS, 'g');
+          tile.innerHTML =
+            '<rect x="-50" y="30" width="100" height="40" rx="9" fill="var(--s-soft)" stroke="var(--s-line)" stroke-width="2"/><text x="0" y="56" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="20" fill="var(--s-line)"></text>';
+          tile.querySelector('text')!.textContent = comparison[s];
+          pan[s].appendChild(tile);
+        }
         lip[s].innerHTML = panLip();
         if (mode[s]) relayout(s, { instant: true });
       }
       for (const it of items) {
-        it.el.innerHTML = `<g transform="scale(1.3)">${it.kind === 'bag' ? bagArt() : cubeArt()}</g>`;
+        it.el.innerHTML = `<g transform="scale(${1.3 * (it.size ?? 1)})">${it.kind === 'bag' ? bagArt() : cubeArt()}</g>`;
         if (it.opened) openLook(it);
       }
       setMood(mood);
@@ -1021,6 +1072,7 @@ export function createScene(
       $<SVGElement>('.mouth', it.el).style.display = '';
     }
     const scene = Object.assign(S, {
+      compare,
       restyle,
       openLook,
       add,
