@@ -131,3 +131,51 @@ it.each([
     await t.close();
   }
 });
+
+it('never offers a number-line source as a confidence question after a miss in another topic', async () => {
+  const t = await createTestContext({ serveDraftContent: true });
+  try {
+    await syncContent(t.db, {
+      topicTrees: [
+        {
+          ...testTopicTree,
+          topics: [
+            { id: 'gcse-maths-h-a22', title: 'Inequalities', spec_ref: ['A22'] },
+            { id: 'gcse-maths-h-n1', title: 'Ordering numbers', spec_ref: ['N1'] },
+          ],
+        },
+      ],
+      items: [...inequalities, ...bank].map((i) => ({
+        ...i,
+        verification: { ...i.verification, status: 'verified' },
+      })),
+    });
+    const ids = Object.fromEntries(
+      (await t.db.select({ id: items.id, contentId: items.contentId }).from(items)).map((r) => [
+        r.contentId!,
+        r.id,
+      ]),
+    );
+    const { headers } = await t.familyStudent('line_confidence');
+    const attempt = async (contentId: string, answer: unknown) => {
+      const r = await t.app.request(
+        '/v1/student/learn/attempts',
+        jsonRequest(
+          'POST',
+          { itemId: ids[contentId], answer, timeMs: 1000, mode: 'learn' },
+          headers,
+        ),
+      );
+      expect(r.status).toBe(200);
+      return LearnAttemptResponseSchema.parse(await r.json());
+    };
+    // An earlier session: the student got A22 0101 right.
+    expect((await attempt('gcse-maths-h-a22-0101', 'x < 7')).correct).toBe(true);
+    // Now an N1 question is missed.
+    const help = await attempt('gcse-maths-h-n1-0001', 0);
+    expect(help.correct).toBe(false);
+    expect(help.confidence?.id).not.toBe(ids['gcse-maths-h-a22-0101']);
+  } finally {
+    await t.close();
+  }
+});
