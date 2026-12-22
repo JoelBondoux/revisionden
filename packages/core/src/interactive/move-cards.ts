@@ -181,7 +181,6 @@ export function shownSources(topicId: string): string[] {
 export const allSources = (): string[] =>
   topics.flatMap((t) => lessons[t].map((task) => task.source));
 
-const minus = (k: number) => String(k).replace('-', '−');
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
 
 function termText({ k, letter }: Term, first: boolean) {
