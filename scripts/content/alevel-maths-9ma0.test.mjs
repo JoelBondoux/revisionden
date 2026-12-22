@@ -1844,3 +1844,132 @@ test("the owner's review edits to the N1 items are kept", () => {
     assert.doesNotMatch(d.explanation, / is B\(/, `${id} still says "is B("`);
   }
 });
+
+test('choosing a distribution (N3) has items that give a reason, with at most five writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n3');
+  assert.ok(leaf.length >= 12, `N3 has only ${leaf.length} items`);
+  const statement =
+    'Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate';
+  const rule = 'In a Normal model, almost all values lie within 3 standard deviations of the mean.';
+  let ruled = 0;
+  for (const d of leaf) {
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      [statement],
+      d.id,
+    );
+    assert.match(d.prompt, /binomial|Normal|B\(n, p\)/, `${d.id} names no model`);
+    // The Normal distribution's probabilities wait on an engine check (N2): no item asks for one.
+    if (/Normal/.test(d.prompt)) {
+      assert.doesNotMatch(
+        d.prompt,
+        /[Ff]ind (the probability|P\()|~ N\(|z-value|standardis/,
+        `${d.id} uses held N2 material`,
+      );
+    }
+    // The "within 3 standard deviations" rule is stated wherever a question uses it.
+    if (d.type === 'numeric' && /standard deviation/.test(d.prompt)) {
+      ruled += 1;
+      assert.ok(d.prompt.includes(rule), `${d.id} does not state the rule it uses`);
+    }
+    assert.doesNotMatch(
+      [d.prompt, ...(d.options ?? [])].join(' '),
+      /diagram|table|shown|\bmean and variance\b|expected value/i,
+      d.id,
+    );
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+    }
+  }
+  assert.ok(ruled >= 3, `only ${ruled} items use the 3 standard deviations rule`);
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 7, 'seven numeric items');
+  // Choosing a model and saying why is judgement in words, which the engine cannot prove. On this
+  // leaf only, up to five keys are the writer's alone (lead ruling 2026-12-22).
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 5, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  // Five keys cannot all sit in different slots of four: every slot is used and none more than twice.
+  const uses = [0, 1, 2, 3].map((s) => writerOnly.filter((d) => d.answer.option === s).length);
+  assert.ok(
+    uses.every((n) => n >= 1 && n <= 2),
+    `the keys are not spread across the slots: ${uses}`,
+  );
+});
+
+test('no N3 item repeats the numbers of an earlier probability or distribution item or another N3 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .filter((n) => n !== '3')
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-(m[123]|n1|l[34])-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n3' && d.type === 'numeric');
+  assert.ok(leaf.length >= 7, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the N3 items are kept", () => {
+  const kept = {
+    'alevel-maths-n3-0103': {
+      prompt:
+        'Each call to a helpline is a complaint with probability 0.2, independently of the other calls. The number of complaints in a day is modelled by a binomial distribution B(n, p), and the expected number of complaints is 14. How many calls does the helpline receive in the day?',
+      hint: 'The expected number of complaints is n × p. You know p and the expected number.',
+      explanation:
+        'The expected number of complaints is n × p, so n × 0.2 = 14 and n = 14/0.2 = 70 calls.',
+    },
+    'alevel-maths-n3-0104': {
+      explanation:
+        'Lowest value = mean - 3 × standard deviation = 4 - 7.5 = -3.5 minutes. A waiting time cannot be negative, yet the model gives a probability of about 5.48% to a negative waiting time. A Normal model can still be useful for a quantity with a limit when the probability beyond the limit is negligible, but 5.48% is not negligible, so a Normal model is not appropriate here.',
+    },
+    'alevel-maths-n3-0105': {
+      explanation:
+        'Highest value = mean + 3 × standard deviation = 17 + 6 = 23 marks. The test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.',
+    },
+    'alevel-maths-n3-0106': {
+      explanation:
+        '0 cm is 6 cm below the mean, and 6 ÷ 4 = 1.5 standard deviations. That is well inside the 3 standard deviations where a Normal model puts almost all of its values, so the model gives a probability of about 6.68% to a negative height: it is not appropriate.',
+    },
+    'alevel-maths-n3-0110': {
+      option2:
+        'A binomial model, because there is a fixed number of trials that can be treated as approximately independent, each with approximately the same probability of selecting a defective component.',
+      explanation:
+        'X counts defective components among 20 sampled. The components are taken without replacement, so the trials are not exactly independent; but the batch is very large, so they can be treated as approximately independent, each with approximately the same probability, 0.03, of a defective component. That makes a binomial model, B(20, 0.03), appropriate. A count is not continuous, and it is not centred on 10 (the expected number of defective components is about 0.6), so the Normal options are wrong.',
+    },
+    'alevel-maths-n3-0112': {
+      prompt:
+        'A quiz has 10 questions, each with 4 possible answers, and a student guesses every answer independently. The number of correct answers is modelled by a binomial distribution B(n, p). Find the expected number of correct answers.',
+      hint: 'Read n and p off the context first: the number of questions, and the chance that one guess is right. The expected number is n × p.',
+      explanation:
+        'There are n = 10 trials, and each guess is right with probability p = 1/4. The expected number of correct answers is n × p = 10 × 1/4 = 2.5. This is a long-run average, not a number of answers the student could get in one quiz: the most likely number of correct answers is 2.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    for (const [field, text] of Object.entries(fields)) {
+      const actual = field === 'option2' ? d.options[2] : d[field];
+      assert.equal(actual, text, `${id} ${field} is not the owner's text`);
+    }
+  }
+  // The owner chose "expected number" for these two items (2026-12-22); it is n × p, as before.
+  assert.equal(items.find((x) => x.id === 'alevel-maths-n3-0110').answer.option, 2);
+});
