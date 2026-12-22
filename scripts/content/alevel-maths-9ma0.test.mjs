@@ -1568,3 +1568,17 @@ test("the owner's review edit to the L3 items is kept", () => {
     "The mark is 80 - 62 = 18 above the mean. 18 ÷ 8 = 2.25. The student's mark is 2.25 standard deviations above the mean.",
   );
 });
+
+test('an L3 question that asks for its answer in kilograms declares the unit, so "0.642 kg" is marked right', () => {
+  // Numeric marking strips only a unit the item declares (packages/core/src/answer-format.ts).
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l3');
+  const asked = leaf.filter((d) => /in kilograms/.test(d.prompt));
+  assert.deepEqual(
+    asked.map((d) => d.id),
+    ['alevel-maths-l3-0103', 'alevel-maths-l3-0109'],
+  );
+  for (const d of asked)
+    assert.equal(d.answer.unit, 'kg', `${d.id} asks for kilograms without declaring the unit`);
+  for (const d of leaf.filter((x) => !asked.includes(x)))
+    assert.equal(d.answer.unit, undefined, d.id);
+});

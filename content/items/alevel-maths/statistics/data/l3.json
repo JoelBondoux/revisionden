@@ -137,7 +137,7 @@
     "learning_point": "alevel-maths-l3-lp-standard-deviation-of-a-data-set",
     "expected_seconds": 170,
     "prompt": "The masses, in kilograms, of five parcels are 1.2, 1.5, 1.9, 2.4 and 3.0. Find the standard deviation of the five masses, in kilograms. Use standard deviation = √(Σx²/n - x̄²), where x̄ is the mean. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "0.642", "significant_figures": 3 },
+    "answer": { "value": "0.642", "significant_figures": 3, "unit": "kg" },
     "verify": {
       "expression": "sqrt((1.2^2 + 1.5^2 + 1.9^2 + 2.4^2 + 3.0^2)/5 - ((1.2 + 1.5 + 1.9 + 2.4 + 3.0)/5)^2)"
     },
@@ -529,7 +529,7 @@
     "learning_point": "alevel-maths-l3-lp-from-a-frequency-table",
     "expected_seconds": 190,
     "prompt": "A machine fills bags in four sizes. In one hour it fills 6 bags of 10 kg, 9 bags of 20 kg, 12 bags of 30 kg and 3 bags of 40 kg. Find the standard deviation of the masses of these bags, in kilograms. Use standard deviation = √(Σfx²/Σf - x̄²), where x̄ is the mean. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "9.17", "significant_figures": 3 },
+    "answer": { "value": "9.17", "significant_figures": 3, "unit": "kg" },
     "verify": {
       "expression": "sqrt((10^2*6 + 20^2*9 + 30^2*12 + 40^2*3)/(6 + 9 + 12 + 3) - ((10*6 + 20*9 + 30*12 + 40*3)/(6 + 9 + 12 + 3))^2)"
     },
