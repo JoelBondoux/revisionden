@@ -2107,3 +2107,138 @@ test("the owner's review edits of 2026-12-22 to the O1 items are kept", () => {
       assert.equal(d[field], text, `${id} ${field}`);
   }
 });
+
+test('hypothesis tests for a binomial proportion (O2) has whole tests in context, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-o2');
+  assert.ok(leaf.length >= 12, `O2 has only ${leaf.length} items`);
+  const conduct =
+    'Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context';
+  const inference =
+    'Understand that a sample is being used to make an inference about the population and appreciate that the significance level is the probability of incorrectly rejecting the null hypothesis';
+  const cited = new Set();
+  for (const d of leaf) {
+    assert.equal(d.citations.length, 1, d.id);
+    assert.ok(
+      [conduct, inference].includes(d.citations[0].quote),
+      `${d.id} cites something that is not an O2 statement`,
+    );
+    cited.add(d.citations[0].quote);
+    // Every question says the significance level and whether the test is 1-tail or 2-tail.
+    assert.match(
+      d.prompt,
+      /\d+(\.\d+)?% (significance )?level/,
+      `${d.id} does not state the significance level`,
+    );
+    // "one-tailed" is the owner's wording on one item (2026-12-22).
+    assert.match(
+      d.prompt,
+      /1-tail|2-tail|one-tailed|two-tailed/,
+      `${d.id} does not say how many tails`,
+    );
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    assert.doesNotMatch(
+      text,
+      /Normal|diagram|table|large data set/,
+      `${d.id} is out of this leaf's plan`,
+    );
+    // A conclusion is evidence about the population: never proof, and never "accept H0 as true".
+    assert.doesNotMatch(
+      d.explanation,
+      /\bproves\b|accept H0|H0 is true\b(?! \w)/,
+      `${d.id} overclaims in its explanation`,
+    );
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+      // The hypotheses are stated, with p defined, and the model has a small n or p = 1/2.
+      assert.match(
+        d.prompt,
+        /H0: p = [\d./]+ (is tested )?against H1: p (>|<|≠) [\d./]+/,
+        `${d.id} does not state its hypotheses`,
+      );
+      assert.match(d.prompt, /where p is the probability/, `${d.id} does not define p`);
+      const model = d.prompt.match(/B\((\d+), ([\d./]+)\)/);
+      assert.ok(model, `${d.id} does not give the distribution under H0`);
+      assert.ok(
+        model[2] === '1/2' ? Number(model[1]) <= 12 : Number(model[1]) <= 6,
+        `${d.id} has n = ${model[1]}`,
+      );
+      // A 2-tail p-value is one tail's probability, compared with half the significance level.
+      if (/2-tail/.test(d.prompt) && /p-value|compared/.test(d.prompt)) {
+        assert.match(
+          d.prompt,
+          /half the significance level/,
+          `${d.id} does not say how a 2-tail result is compared`,
+        );
+      }
+      if (d.answer.form === 'simplest_fraction')
+        assert.match(d.prompt, /fraction in its simplest form/, d.id);
+      else assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+    } else {
+      assert.doesNotMatch(
+        d.options[d.answer.option],
+        /\bprove[sd]?\b|\bproof\b|certain|accept/,
+        `${d.id} keys an overclaim`,
+      );
+    }
+  }
+  assert.equal(cited.size, 2, 'both O2 statements are cited');
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  // What a result allows us to say is a judgement in words that the engine cannot prove. Those
+  // keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no O2 item repeats the numbers of an earlier probability, distribution or testing item or another O2 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²-])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-(m[123]|n[13]|o1)-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-o2' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits of 2026-12-22 to the O2 items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-o2-0107': {
+      explanation:
+        'The test incorrectly rejects H0 when H0 is correct and yet X = 0. Under H0, P(X = 0) = (1/2)⁸ = 1/256, about 0.004. So the actual significance level of this test is far below the 5% allowed. The critical region could be extended to include X = 1 while remaining within the 5% significance level.',
+    },
+    'alevel-maths-o2-0109': {
+      prompt:
+        'A researcher plans to carry out a one-tailed test at the 5% significance level. The test is of H0: p = 0.1 against H1: p > 0.1, where p is the probability that a component is faulty. A random sample of 4 components is tested, so under H0 the number faulty is X ~ B(4, 0.1). The researcher proposes rejecting H0 if X ≥ 2. Find the probability that this test incorrectly rejects H0. Give your answer as a decimal.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
+  }
+});

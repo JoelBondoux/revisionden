@@ -1697,3 +1697,72 @@ this leaf were written and seen to fail before any item was built.
   show it is true). No answer, option, citation or other item changed. The test that requires
   every prompt to say "1-tail" or "2-tail" now also accepts "one-tailed" and "two-tailed"; it was
   seen to fail on the owner's text first. The mixed terms within the leaf are the owner's choice.
+
+## Items, Statistics: hypothesis tests for a binomial proportion (O2)
+
+12 draft items in `content/items/alevel-maths/statistics/hypothesis-testing/o2.json`: 9 numeric
+and 3 multiple choice. 4 learning points with 3 items each: the p-value of a test; the critical
+region of a test; incorrectly rejecting the null hypothesis; interpreting a test in context. Every
+item has a hint and an explanation. No engine change was made. The tests for this leaf were
+written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference O2 reads "Conduct a statistical hypothesis
+  test for the proportion in the binomial distribution and interpret the results in context", and
+  then "Understand that a sample is being used to make an inference about the population and
+  appreciate that the significance level is the probability of incorrectly rejecting the null
+  hypothesis". **Citations:** 8 items cite the first statement and 4 (o2-0107 to o2-0109 and
+  o2-0112, on incorrectly rejecting the null hypothesis and the meaning of the significance
+  level) cite the second. Both match the DfE file exactly; a test holds that each item cites one
+  of the two and that both are used.
+- **Every item is a whole test in context.** Each question states the significance level and
+  whether the test is 1-tail or 2-tail; each numeric question also states both hypotheses, says
+  what p is the probability of, and names the binomial model under the null hypothesis. A test
+  holds all of this.
+- **Conventions stated in the question.** The DfE document does not say how a 2-tail test is to be
+  judged, so the 2-tail p-value item (o2-0103) says in the question that the probability in one
+  tail is compared with half the significance level, the convention O1 teaches (lead ruling
+  2026-12-22); a test holds it. The 2-tail critical region item (o2-0108) gives its critical
+  region in the question. Every numeric question says whether to answer as a fraction in its
+  simplest form or as a decimal.
+- **No Normal test, no tables and nothing from the large data set**; a test holds this. Every
+  context and every figure is the writer's own.
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers, worked
+  out by the engine, and all are exact (7 fractions in simplest form, 2 decimals). The engine has
+  no nCr, so each binomial coefficient is written into the check by the writer, for hand-checking:
+  o2-0101, 9 ways and 1 way; o2-0102, 1, 6, (6×5)/(2×1) = 15 and (6×5×4)/(3×2×1) = 20; o2-0103, 11
+  ways and 1 way; o2-0104, (11×10)/(2×1) = 55, 11 and 1; o2-0105, 1 way and 7 ways; o2-0106,
+  (6×5)/(2×1) = 15, 6 and 1; o2-0107, 1 way; o2-0108, 1 way and 10 ways at each end; o2-0109, the
+  complement of 1 way and 4 ways. Binomial items use p = 1/2 (n up to 12, exact as a fraction) or
+  n ≤ 6; a test holds this.
+- **Writer's steps beyond the engine.** The engine checks each probability. The comparison with
+  the significance level and the conclusion in each explanation are the writer's, as is the remark
+  in o2-0105 that the critical region would have to be X = 0, with probability 1/128.
+- **Multiple choice keys (3) are the writer's alone.** A conclusion when the result is in the
+  critical region (o2-0110), a conclusion when the p-value is above the level (o2-0111) and what
+  the significance level means (o2-0112) are judgements in words. Each keyed conclusion is worded
+  "there is evidence, at the 5% level, that" or "there is not enough evidence, at the 5% level,
+  that"; a test holds that no key claims proof and that no explanation says to accept the null
+  hypothesis. The key of o2-0112 says "at most 5%" because a binomial critical region rarely has
+  probability exactly 5%. A test caps such keys at 3, requires four distinct options and puts the
+  keys in different slots (fourth, second, third). o2-0111 reuses the context and p-value of
+  o2-0102 on purpose, to ask for the conclusion.
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed (by one in its last
+  digit, or to a nearby fraction); `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths
+  probability item, an M1 to M3, N1, N3 or O1 item on dev, or another item here; the same
+  comparison was run by hand against the branches not yet on dev. With p = 1/2 and n at most 12
+  some distributions recur: o2-0108 and o1-0105 both use B(10, 1/2) and the region X ≤ 1, but
+  o2-0108 is a 2-tail test with a second region and a different answer; o2-0107 uses B(8, 1/2), as
+  two O1 items do, with a different region.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with wording changes,
+  applied character for character and held by a test: the explanation of o2-0107 (which now adds
+  that the critical region could be extended to include X = 1 within the 5% level; checked by
+  hand, P(X ≤ 1) = 9/256, about 0.035) and the prompt of o2-0109 (which now says "one-tailed" and
+  that a researcher proposes the rule). No answer, option, citation or other item changed. The
+  test that requires every prompt to say "1-tail" or "2-tail" now also accepts "one-tailed" and
+  "two-tailed"; it was seen to fail on the owner's text first. The mixed terms within the leaf
+  are the owner's choice.
