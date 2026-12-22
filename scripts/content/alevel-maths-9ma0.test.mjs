@@ -1302,6 +1302,124 @@ test("the owner's review edits to the sampling items (K1) are kept", () => {
   assert.ok(!bus.prompt.includes('40 people'));
 });
 
+test("Newton's third law, equilibrium and connected particles (R4) has items, with at most one key the engine cannot check", () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r4');
+  assert.ok(leaf.length >= 12, `R4 has only ${leaf.length} items`);
+  // Which two forces form a third-law pair is a statement in words. That one key is the writer's,
+  // approved by the owner; weight and normal reaction, the usual wrong pairing, is among its options.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 1, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of leaf) {
+    if (writerOnly.includes(d)) {
+      assert.equal(d.type, 'multiple_choice', `${d.id} is a number the engine does not check`);
+      assert.equal(new Set(d.options).size, d.options.length, `${d.id} repeats an option`);
+      assert.ok(
+        d.options.some((o) => /normal reaction/.test(o)),
+        `${d.id} has no normal reaction option`,
+      );
+      continue;
+    }
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.ok(['N', 'm/s²'].includes(d.answer.unit), `${d.id} has no unit`);
+    // Where weight comes in, g is stated and limits the answer to 2 significant figures.
+    const usesG = /g = 9\.8 m\/s²/.test(d.prompt);
+    assert.equal(
+      /\bkg\b/.test(d.prompt) && /9\.8/.test(d.verify.expression),
+      usesG,
+      `${d.id} and its g disagree`,
+    );
+    if (usesG) {
+      assert.equal(d.answer.significant_figures, 2, d.id);
+      assert.match(d.prompt, /2 significant figures/, d.id);
+    }
+    // An angle in degrees is converted inside that item's own check.
+    for (const [, angle] of d.prompt.matchAll(/(\d+(?:\.\d+)?)°/g)) {
+      assert.ok(
+        d.verify.expression.includes(`${angle}*pi/180`),
+        `${d.id} gives ${angle}° unconverted`,
+      );
+    }
+    // No friction on this leaf: every surface and pulley is smooth, and friction is not a force here.
+    assert.doesNotMatch(d.prompt, /friction|rough/i, `${d.id} brings in friction`);
+    if (Number(d.answer.value) < 0) {
+      assert.match(d.prompt, /as (the )?positive/, `${d.id} has no sign convention`);
+    }
+    for (const m of d.prompt.matchAll(/deceleration/gi)) {
+      assert.match(
+        d.prompt.slice(0, m.index),
+        /magnitude of (the|its) $/,
+        `${d.id} asks for a bare deceleration`,
+      );
+    }
+  }
+  const resolving = leaf.filter((d) => /°/.test(d.prompt));
+  assert.ok(
+    resolving.length <= 1,
+    `${resolving.map((d) => d.id)} resolve a force; only one item may`,
+  );
+});
+
+test('no third law or connected particles item repeats the numbers of an earlier forces item, or of another', () => {
+  const numbers = (d) =>
+    [
+      ...[...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)].map((m) => m[0]).sort(),
+      ...[...d.prompt.matchAll(/\([^()]*\d[ij][^()]*\)/g)].map((m) => m[0]).sort(),
+    ].join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-(2-1-2|3-2-)|^alevel-maths-(j5|q3|r1|r2|r3)-/.test(d.id));
+  assert.ok(earlier.length >= 40, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r4' && Boolean(d.verify));
+  assert.ok(leaf.length >= 11, `only ${leaf.length} items with numbers`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the third law and connected particles items (R4) are kept", () => {
+  const pair = items.find((x) => x.id === 'alevel-maths-r4-0103');
+  assert.ok(
+    pair.prompt.endsWith(
+      "The weight of the book is the gravitational pull of the Earth on the book. Which force forms a Newton's third law pair with the weight of the book?",
+    ),
+  );
+  const pulley = items.find((x) => x.id === 'alevel-maths-r4-0112');
+  assert.ok(
+    pulley.prompt.includes(
+      'to a particle B of mass 1.5 kg that hangs freely. The part of the string between A and the pulley is horizontal. The string is light and inextensible',
+    ),
+  );
+});
+
+test('the R4 items cite the part of the DfE statement they rest on, and r4-0108 finishes its working', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r4');
+  const own = 'equilibrium of forces on a particle and motion in a straight line';
+  const third = 'Understand and use Newton’s third law';
+  const pulleys = 'application to problems involving smooth pulleys and connected particles';
+  for (const d of leaf) {
+    const n = Number(d.id.slice(-2));
+    const wanted = n <= 3 ? [own, third] : n >= 7 ? [own, pulleys] : [own];
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      wanted,
+      `${d.id} cites the wrong statements`,
+    );
+    for (const c of d.citations) {
+      assert.equal(c.location, d.citations[0].location, d.id);
+      assert.equal(c.sha256, d.citations[0].sha256, d.id);
+    }
+  }
+  const truck = items.find((x) => x.id === 'alevel-maths-r4-0108');
+  assert.ok(
+    truck.explanation.endsWith('so T = 1200 + 3000 = 4200 N.'),
+    'r4-0108 stops before its answer',
+  );
+});
+
 test('conditional probability (M2) has items that give every figure in words and never show a diagram', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-m2');
   assert.ok(leaf.length >= 12, `M2 has only ${leaf.length} items`);

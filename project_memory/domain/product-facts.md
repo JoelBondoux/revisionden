@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (731 in all), all Pure but the 126 Mechanics items and the 12 Statistics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (755 in all), all Pure but the 138 Mechanics items and the 24 Statistics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1416,6 +1416,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   methods are described in plain words (lead ruling 2026-12-22); each item cites the one of the
   four K1 statements it rests on; nothing from the large data set, a Pearson resource; no model
   check has been run);
+  and Newton's third law, equilibrium and connected particles (R4), 12 draft items in
+  `content/items/alevel-maths/mechanics/forces/r4.json`, 4 learning points with 3 items each (the
+  owner approved all 12 on 2026-12-22, with one sentence each of `r4-0103` and `r4-0112` and the last
+  step of `r4-0108`'s working in the owner's approved wording, a `human-approval` check on each; they
+  stay draft until the rest of the verification pipeline runs; 11
+  numeric answers worked out by the engine from the question's own numbers, to 2 significant
+  figures wherever g = 9.8 m/s² is used; 1 multiple choice item on which two forces form a third
+  law pair, whose key is the writer's alone because the engine cannot prove a statement in words,
+  with a test capping such keys at 1 on this leaf; every surface and pulley is smooth and motion is
+  along a line, as friction belongs to R6 and motion in a plane to R5; one equilibrium item
+  resolves a force at an angle; a pulley answer is one expression that collapses the two equations
+  of motion, which the working shows; no item shares its numbers with an earlier forces item; no
+  model check has been run);
   and conditional probability (M2), 12 draft items in
   `content/items/alevel-maths/statistics/probability/m2.json`, 4 learning points with 3 items each
   (every answer is the value of an expression of the question's own numbers, worked out by the
@@ -1424,8 +1437,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   pupil's method, so this leaf does not wait on diagram support (lead ruling 2026-12-22); three
   items reverse the condition; no multiple choice; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
-  checked by the maths engine from the question itself (none is author-checked). Of the 111 multiple choice items, 94 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 467 items list
+  checked by the maths engine from the question itself (none is author-checked). Of the 112 multiple choice items, 95 have no engine check of the option; the engine proves the
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 491 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
