@@ -1241,6 +1241,63 @@ plane).
   12 items list `facts` (7 distinct statements, in words and symbols); none has an engine proof of
   its own.
 
+## Items, Statistics: populations, samples and sampling techniques (K1)
+
+12 draft items in `content/items/alevel-maths/statistics/sampling/k1.json`: 9 numeric and 3
+multiple choice. 4 learning points with 3 items each: sampling in proportion; random and
+equal-interval samples; estimating from a sample; choosing and criticising a method. Every item has
+a hint and an explanation. No engine change was made. This is the first Statistics leaf (owner's
+go relayed by the lead, 2026-12-22). The tests for this leaf were written and seen to fail before
+any item was built.
+
+- **What the DfE document says.** Content reference K1 has four statements (page 12 of the document
+  in "Source read", the copy fetched on 2026-12-01): "Understand and use the terms ‘population’ and
+  ‘sample’"; "Use samples to make informal inferences about the population"; "Understand and use
+  sampling techniques, including simple random sampling and opportunity sampling"; and "Select or
+  critique sampling techniques in the context of solving a statistical problem, including
+  understanding that different samples can lead to different conclusions about the population".
+  The topic tree's leaf carries the second. **Each item cites the statement it rests on** (7 the
+  third, 2 the second, 2 the fourth, 1 the first), which a test holds.
+- **Only the two techniques the DfE names are named.** Simple random sampling and opportunity
+  sampling. Sampling in proportion to group size and taking names at equal intervals are described
+  in plain words and never given a label; a test holds that no item, hint, explanation or fact uses
+  another technique's name. This is the lead's ruling of 2026-12-22.
+- **Nothing from the large data set.** It is a Pearson resource; no item uses or mentions it.
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers, worked
+  out by the engine, and all are exact (8 whole numbers and the fraction 1/24). The engine has no
+  statistics check: it proves the arithmetic, not the statistics. The writer's reading in each:
+  k1-0101 to 0103, a group's share of the sample equals its share of the population;
+  k1-0104, interval = list size ÷ sample size; k1-0105, the 12th name is 11 intervals after the
+  first; k1-0106, each member of a simple random sample of n from N is included with probability
+  n/N; k1-0107, the claim predicts 5% of the sample size; k1-0108, each estimate is sample mean ×
+  number of households; k1-0109, the two samples are pooled by adding counts and sizes.
+- **More than GCSE asks.** GCSE Maths already has one-step estimates from a sample. The estimating
+  items here compare a sample with a claim, compare two samples' estimates, or pool two samples.
+- **Multiple choice keys (3) are the writer's alone.** Which method is a simple random sample
+  (k1-0110), the name of a method with a fair criticism of it (k1-0111), and why two sample means
+  differ (k1-0112) are statements in words that the engine cannot prove. A test caps such keys at 3
+  on this leaf, requires four distinct options, and requires the keys to sit in different slots
+  (they are third, first and fourth). The lead hand-checks each and flags them to the owner.
+- **Estimates say so.** Every item that asks for an estimate says the sample is random; a test
+  holds this. k1-0107 says in its explanation that the difference alone does not disprove the
+  claim.
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed (by 1, or to 1/25);
+  `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths sampling
+  item or another item here.
+- **Owner's review edits (2026-12-22).** Two wording changes at the owner's request: k1-0104's
+  prompt now describes the list as divided into 45 consecutive groups of equal size with one name
+  taken from the same position in each, and k1-0111 says "40 adults from the town". No
+  answer, option, working or check changed; a test holds both wordings.
+- **Extra citations (2026-12-22).** After a capped review said one quote did not cover what each
+  item in words asks, the three multiple choice items cite every K1 statement they rest on:
+  k1-0110 two, k1-0111 two and k1-0112 three, all exact. Citations only (lead ruling): no prompt,
+  option, answer, hint, explanation or fact changed. A test holds which statements each cites.
+- **Quotes.** 16 of 16 citations exact against the DfE document, across the 12 items. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
 ## Items, Mechanics: Newton's third law, equilibrium and connected particles (R4)
 
 12 draft items in `content/items/alevel-maths/mechanics/forces/r4.json`: 11 numeric and 1 multiple
