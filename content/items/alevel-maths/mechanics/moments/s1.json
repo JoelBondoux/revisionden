@@ -1,0 +1,778 @@
+[
+  {
+    "id": "alevel-maths-s1-0101",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-s1-lp-moment-of-a-force",
+    "expected_seconds": 60,
+    "prompt": "A light spanner is used to turn a nut. A force of 35 N is applied to the spanner at right angles to it, at a point 0.24 m from the nut. Find the magnitude of the moment of the force about the nut.",
+    "answer": { "value": "8.4", "unit": "N m" },
+    "verify": { "expression": "35*0.24" },
+    "marks": 1,
+    "hint": "The force is at right angles to the spanner, so the distance along the spanner is the perpendicular distance.",
+    "explanation": "Moment = force × perpendicular distance = 35 × 0.24 = 8.4 N m.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The moment of a force about a point is the magnitude of the force multiplied by the perpendicular distance from the point to the line of action of the force. It is measured in newton metres (N m).",
+        "ask": "What is the moment of a force about a point?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:05Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0102",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-s1-lp-moment-of-a-force",
+    "expected_seconds": 130,
+    "prompt": "A light horizontal rod AB has A at its left-hand end. Two vertical forces act on the rod: 12 N downwards at the point 1.5 m from A, and 20 N upwards at the point 0.8 m from A. Taking anticlockwise as positive, find the total moment of the two forces about A.",
+    "answer": { "value": "-2", "unit": "N m" },
+    "verify": { "expression": "20*0.8 - 12*1.5" },
+    "marks": 3,
+    "hint": "Both points are to the right of A. Decide which way each force would turn the rod about A: an upward force to the right of A turns it anticlockwise, a downward one clockwise.",
+    "explanation": "Both forces act to the right of A. The 20 N upward force turns the rod anticlockwise about A: +20 × 0.8 = +16 N m. The 12 N downward force turns it clockwise: -12 × 1.5 = -18 N m. Total = 16 - 18 = -2 N m (that is, 2 N m clockwise).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The moment of a force about a point is the magnitude of the force multiplied by the perpendicular distance from the point to the line of action of the force. It is measured in newton metres (N m).",
+        "ask": "What is the moment of a force about a point?"
+      },
+      {
+        "statement": "A moment has a sense, clockwise or anticlockwise. Moments about the same point are added with one sense taken as positive and the other as negative.",
+        "ask": "How are the moments of several forces about one point added?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:08Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0103",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-s1-lp-moment-of-a-force",
+    "expected_seconds": 170,
+    "prompt": "A light horizontal rod AB of length 4 m has A at its left-hand end, and M is the midpoint of the rod. Three vertical forces act on the rod: 15 N downwards at A, 9 N downwards at B, and 30 N upwards at the point 1 m from A. Find the magnitude of the total moment of the three forces about M.",
+    "answer": { "value": "18", "unit": "N m" },
+    "verify": { "expression": "abs(15*2 - 9*2 - 30*1)" },
+    "marks": 4,
+    "hint": "M is 2 m from each end, and the 30 N force acts 1 m to the left of M. Give each moment a sign for its sense, add them, and take the size of the total.",
+    "explanation": "M is 2 m from A and from B, and the 30 N force acts 1 m to the left of M. Taking anticlockwise as positive: the 15 N downward force to the left of M gives +15 × 2 = +30 N m; the 9 N downward force to the right gives -9 × 2 = -18 N m; the 30 N upward force to the left gives -30 × 1 = -30 N m. Total = 30 - 18 - 30 = -18 N m, so the magnitude is 18 N m (clockwise).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The moment of a force about a point is the magnitude of the force multiplied by the perpendicular distance from the point to the line of action of the force. It is measured in newton metres (N m).",
+        "ask": "What is the moment of a force about a point?"
+      },
+      {
+        "statement": "A moment has a sense, clockwise or anticlockwise. Moments about the same point are added with one sense taken as positive and the other as negative.",
+        "ask": "How are the moments of several forces about one point added?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:10Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0104",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-s1-lp-light-rod-on-a-pivot",
+    "expected_seconds": 140,
+    "prompt": "A light horizontal rod rests in equilibrium on a pivot at the point P. On one side of P, downward forces of 40 N and 25 N act at the points 0.6 m from P and 1.4 m from P. On the other side of P, a single downward force acts at the point 2 m from P. Find the magnitude of this single force.",
+    "answer": { "value": "29.5", "unit": "N" },
+    "verify": { "expression": "(40*0.6 + 25*1.4)/2" },
+    "marks": 3,
+    "hint": "Take moments about P. The two forces on one side turn the rod one way, and the single force on the other side must balance their total moment.",
+    "explanation": "Taking moments about P: the two forces on one side have total moment 40 × 0.6 + 25 × 1.4 = 24 + 35 = 59 N m. The single force F on the other side has moment 2F in the opposite sense. In equilibrium 2F = 59, so F = 29.5 N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A rigid body at rest is in equilibrium: the resultant force on it is zero, and the total clockwise moment about any point equals the total anticlockwise moment about that point.",
+        "ask": "What two conditions hold for a rigid body in equilibrium?"
+      },
+      {
+        "statement": "A force whose line of action passes through a point has no moment about that point, so taking moments about a pivot or support removes the force there from the equation.",
+        "ask": "Why are moments often taken about a pivot or a support?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:14Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0105",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-s1-lp-light-rod-on-a-pivot",
+    "expected_seconds": 180,
+    "prompt": "A light horizontal rod AB of length 3 m rests in equilibrium on a pivot at the point C, where C is 1.2 m from A. A downward force of 60 N acts at A and a downward force of 25 N acts at B. A third downward force, of 18 N, acts at a point between C and B. Find the distance of this point from C.",
+    "answer": { "value": "1.5", "unit": "m" },
+    "verify": { "expression": "(60*1.2 - 25*(3 - 1.2))/18" },
+    "marks": 4,
+    "hint": "Take moments about C. B is 3 - 1.2 = 1.8 m from C. The forces on the B side must together balance the moment of the 60 N force.",
+    "explanation": "B is 3 - 1.2 = 1.8 m from C. Taking moments about C, with the 18 N force at distance x from C: 60 × 1.2 = 25 × 1.8 + 18x, so 72 = 45 + 18x, 18x = 27 and x = 1.5 m. This is less than 1.8 m, so the point is between C and B as stated.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A rigid body at rest is in equilibrium: the resultant force on it is zero, and the total clockwise moment about any point equals the total anticlockwise moment about that point.",
+        "ask": "What two conditions hold for a rigid body in equilibrium?"
+      },
+      {
+        "statement": "A force whose line of action passes through a point has no moment about that point, so taking moments about a pivot or support removes the force there from the equation.",
+        "ask": "Why are moments often taken about a pivot or a support?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:16Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0106",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-s1-lp-light-rod-on-a-pivot",
+    "expected_seconds": 150,
+    "prompt": "A light rod AB is hinged to a wall at A and is held horizontal, in equilibrium, by a vertical string attached to the rod at the point 0.9 m from A. A load of weight 14 N hangs from the rod at the point 1.5 m from A. Find the tension in the string. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "23.3", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "14*1.5/0.9" },
+    "marks": 3,
+    "hint": "Take moments about the hinge at A, so that the force at the hinge does not appear. The string turns the rod one way about A and the load turns it the other way.",
+    "explanation": "Taking moments about A removes the force at the hinge. The load has moment 14 × 1.5 = 21 N m about A, and the tension T has moment 0.9T in the opposite sense. In equilibrium 0.9T = 21, so T = 23.33... N, which is 23.3 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A rigid body at rest is in equilibrium: the resultant force on it is zero, and the total clockwise moment about any point equals the total anticlockwise moment about that point.",
+        "ask": "What two conditions hold for a rigid body in equilibrium?"
+      },
+      {
+        "statement": "A force whose line of action passes through a point has no moment about that point, so taking moments about a pivot or support removes the force there from the equation.",
+        "ask": "Why are moments often taken about a pivot or a support?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:19Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0107",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-s1-lp-uniform-beam-on-two-supports",
+    "expected_seconds": 180,
+    "prompt": "A uniform beam AB of length 6 m and mass 40 kg rests horizontally, in equilibrium, on two supports, one at A and one at B. A load of mass 25 kg rests on the beam at the point 2 m from A. Take g = 9.8 m/s². Find the magnitude of the reaction at B. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "280", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "(40*3 + 25*2)*9.8/6" },
+    "marks": 4,
+    "hint": "The weight of the beam acts at its midpoint, 3 m from A. Take moments about A so that the reaction at A does not appear.",
+    "explanation": "The beam's weight, 40g N, acts at the midpoint, 3 m from A. Taking moments about A: 6R = 40g × 3 + 25g × 2 = 170g, where R is the reaction at B. So R = 170 × 9.8/6 = 1666/6 = 277.6... N, which is 280 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A rigid body at rest is in equilibrium: the resultant force on it is zero, and the total clockwise moment about any point equals the total anticlockwise moment about that point.",
+        "ask": "What two conditions hold for a rigid body in equilibrium?"
+      },
+      {
+        "statement": "A force whose line of action passes through a point has no moment about that point, so taking moments about a pivot or support removes the force there from the equation.",
+        "ask": "Why are moments often taken about a pivot or a support?"
+      },
+      {
+        "statement": "The weight of a uniform rod acts at its midpoint. A light rod is one whose weight is small enough to ignore.",
+        "ask": "Where does the weight of a uniform rod act?"
+      },
+      {
+        "statement": "The weight of an object of mass m is mg, acting vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:22Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0108",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-s1-lp-uniform-beam-on-two-supports",
+    "expected_seconds": 200,
+    "prompt": "A uniform plank AB of length 4 m and weight 120 N rests horizontally, in equilibrium, on two supports, one at A and one at the point C, where C is 3 m from A. A load of weight 300 N rests on the plank at the point 1 m from A. Find the magnitude of the reaction at A.",
+    "answer": { "value": "240", "unit": "N" },
+    "verify": { "expression": "120 + 300 - (120*2 + 300*1)/3" },
+    "marks": 4,
+    "hint": "Take moments about A to find the reaction at C; the plank's weight acts 2 m from A. Then resolve vertically: the two reactions together hold up the total weight.",
+    "explanation": "The plank's weight acts at its midpoint, 2 m from A. Taking moments about A: 3 × (reaction at C) = 120 × 2 + 300 × 1 = 540, so the reaction at C is 180 N. Resolving vertically: reaction at A + 180 = 120 + 300 = 420, so the reaction at A is 240 N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A rigid body at rest is in equilibrium: the resultant force on it is zero, and the total clockwise moment about any point equals the total anticlockwise moment about that point.",
+        "ask": "What two conditions hold for a rigid body in equilibrium?"
+      },
+      {
+        "statement": "A force whose line of action passes through a point has no moment about that point, so taking moments about a pivot or support removes the force there from the equation.",
+        "ask": "Why are moments often taken about a pivot or a support?"
+      },
+      {
+        "statement": "The weight of a uniform rod acts at its midpoint. A light rod is one whose weight is small enough to ignore.",
+        "ask": "Where does the weight of a uniform rod act?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:25Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0109",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-s1-lp-uniform-beam-on-two-supports",
+    "expected_seconds": 210,
+    "prompt": "A uniform beam AB of length 5 m and mass 18 kg rests horizontally, in equilibrium, on two supports, one at the point P and one at the point Q, where P is 0.5 m from A and Q is 0.5 m from B. A load of mass 30 kg rests on the beam at the point 1.5 m from A. Take g = 9.81 m/s². Find the magnitude of the reaction at Q. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "162", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "(18*(2.5 - 0.5) + 30*(1.5 - 0.5))*9.81/(5 - 0.5 - 0.5)" },
+    "marks": 5,
+    "hint": "Measure every distance from P and take moments about P. The supports are 4 m apart, the midpoint of the beam is 2 m from P and the load is 1 m from P.",
+    "explanation": "From P: Q is 5 - 0.5 - 0.5 = 4 m away, the midpoint of the beam is 2.5 - 0.5 = 2 m away, and the load is 1.5 - 0.5 = 1 m away. Taking moments about P: 4R = 18g × 2 + 30g × 1 = 66g, where R is the reaction at Q. So R = 66 × 9.81/4 = 161.865 N, which is 162 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A rigid body at rest is in equilibrium: the resultant force on it is zero, and the total clockwise moment about any point equals the total anticlockwise moment about that point.",
+        "ask": "What two conditions hold for a rigid body in equilibrium?"
+      },
+      {
+        "statement": "A force whose line of action passes through a point has no moment about that point, so taking moments about a pivot or support removes the force there from the equation.",
+        "ask": "Why are moments often taken about a pivot or a support?"
+      },
+      {
+        "statement": "The weight of a uniform rod acts at its midpoint. A light rod is one whose weight is small enough to ignore.",
+        "ask": "Where does the weight of a uniform rod act?"
+      },
+      {
+        "statement": "The weight of an object of mass m is mg, acting vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:28Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0110",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-s1-lp-on-the-point-of-tilting",
+    "expected_seconds": 170,
+    "prompt": "A uniform plank AB of length 5 m and mass 30 kg rests horizontally on two supports, one at A and one at the point C, where C is 3.5 m from A. A person stands on the plank at B, and the plank is on the point of tilting about C. Find the mass of the person.",
+    "answer": { "value": "20", "unit": "kg" },
+    "verify": { "expression": "30*(3.5 - 5/2)/(5 - 3.5)" },
+    "marks": 4,
+    "hint": "On the point of tilting about C, the support at A exerts no force. Take moments about C: the plank's weight acts at its midpoint. The factor g appears on both sides and cancels.",
+    "explanation": "On the point of tilting about C the reaction at A is zero. The midpoint of the plank is 2.5 m from A, so 3.5 - 2.5 = 1 m from C; B is 5 - 3.5 = 1.5 m from C on the other side. Taking moments about C, with the person's mass m kg: 30g × 1 = mg × 1.5, so m = 30/1.5 = 20 kg.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "When a body resting on two supports is on the point of tilting about one of them, the reaction at the other support is zero.",
+        "ask": "What is the reaction at the other support when a body is on the point of tilting about one support?"
+      },
+      {
+        "statement": "A rigid body at rest is in equilibrium: the resultant force on it is zero, and the total clockwise moment about any point equals the total anticlockwise moment about that point.",
+        "ask": "What two conditions hold for a rigid body in equilibrium?"
+      },
+      {
+        "statement": "The weight of a uniform rod acts at its midpoint. A light rod is one whose weight is small enough to ignore.",
+        "ask": "Where does the weight of a uniform rod act?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:31Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0111",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-s1-lp-on-the-point-of-tilting",
+    "expected_seconds": 170,
+    "prompt": "A uniform beam AB of length 6 m and weight 200 N rests horizontally on two supports, one at A and one at the point D, where D is 4 m from A. A load of weight 500 N is placed on the beam between D and B, and the beam is on the point of tilting about D. Find the distance of the load from D.",
+    "answer": { "value": "0.4", "unit": "m" },
+    "verify": { "expression": "200*(4 - 6/2)/500" },
+    "marks": 4,
+    "hint": "On the point of tilting about D, the support at A exerts no force. Take moments about D: the beam's weight acts at its midpoint, on the A side of D.",
+    "explanation": "On the point of tilting about D the reaction at A is zero. The midpoint of the beam is 3 m from A, so 4 - 3 = 1 m from D. Taking moments about D, with the load x m from D: 200 × 1 = 500x, so x = 0.4 m. B is 2 m from D, so this point is on the beam.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "When a body resting on two supports is on the point of tilting about one of them, the reaction at the other support is zero.",
+        "ask": "What is the reaction at the other support when a body is on the point of tilting about one support?"
+      },
+      {
+        "statement": "A rigid body at rest is in equilibrium: the resultant force on it is zero, and the total clockwise moment about any point equals the total anticlockwise moment about that point.",
+        "ask": "What two conditions hold for a rigid body in equilibrium?"
+      },
+      {
+        "statement": "The weight of a uniform rod acts at its midpoint. A light rod is one whose weight is small enough to ignore.",
+        "ask": "Where does the weight of a uniform rod act?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:33Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-s1-0112",
+    "topic": "alevel-maths-s1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-s1-lp-on-the-point-of-tilting",
+    "expected_seconds": 190,
+    "prompt": "A uniform rod AB of length 3 m and mass 8 kg rests horizontally on two supports, one at the point C and one at the point D, where C is 0.5 m from A and D is 2 m from A. A vertical force is applied downwards at B, and the rod is on the point of tilting about D. Take g = 9.8 m/s². Find the magnitude of this force. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "39", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "8*9.8*(2 - 3/2)/(3 - 2)" },
+    "marks": 4,
+    "hint": "On the point of tilting about D, the support at C exerts no force. Take moments about D: the rod's weight acts at its midpoint, 1.5 m from A.",
+    "explanation": "On the point of tilting about D the reaction at C is zero. The midpoint of the rod is 1.5 m from A, so 2 - 1.5 = 0.5 m from D; B is 3 - 2 = 1 m from D on the other side. Taking moments about D, with the force F at B: 8g × 0.5 = F × 1, so F = 4 × 9.8 = 39.2 N, which is 39 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference S1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "When a body resting on two supports is on the point of tilting about one of them, the reaction at the other support is zero.",
+        "ask": "What is the reaction at the other support when a body is on the point of tilting about one support?"
+      },
+      {
+        "statement": "A rigid body at rest is in equilibrium: the resultant force on it is zero, and the total clockwise moment about any point equals the total anticlockwise moment about that point.",
+        "ask": "What two conditions hold for a rigid body in equilibrium?"
+      },
+      {
+        "statement": "The weight of a uniform rod acts at its midpoint. A light rod is one whose weight is small enough to ignore.",
+        "ask": "Where does the weight of a uniform rod act?"
+      },
+      {
+        "statement": "The weight of an object of mass m is mg, acting vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+        "quote": "Understand and use moments in simple static contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T01:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference S1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T01:53:35Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]
