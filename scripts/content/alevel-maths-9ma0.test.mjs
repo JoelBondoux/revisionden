@@ -1997,7 +1997,12 @@ test('the language of hypothesis testing (O1) has items that state the level and
       /\d+(\.\d+)?% (significance )?level/,
       `${d.id} does not state the significance level`,
     );
-    assert.match(d.prompt, /1-tail|2-tail/, `${d.id} does not say how many tails`);
+    // "one-tailed" and "two-tailed" are the owner's wording on some items (2026-12-22).
+    assert.match(
+      d.prompt,
+      /1-tail|2-tail|one-tailed|two-tailed/,
+      `${d.id} does not say how many tails`,
+    );
     const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
     // The Normal test waits on an engine check (O3); a correlation coefficient is given, never calculated.
     assert.doesNotMatch(
@@ -2074,5 +2079,31 @@ test('no O1 item repeats the numbers of an earlier probability or distribution i
     const key = numbers(d);
     assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
     seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits of 2026-12-22 to the O1 items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-o1-0101': {
+      prompt:
+        'A two-tailed test is carried out at the 5% significance level, with the significance level divided equally between the two tails. Find the significance level that applies to each tail of the test. Give your answer as a decimal.',
+      hint: 'The question says the significance level is divided equally between the two tails.',
+      explanation:
+        '5% is 0.05. It is divided equally between the two tails, so each tail has 0.05/2 = 0.025 (2.5%).',
+    },
+    'alevel-maths-o1-0108': {
+      prompt:
+        'A 1-tail test at the 5% significance level tests H0: p = 1/2 against H1: p > 1/2. Under H0 the test statistic is X ~ B(8, 1/2), and the critical region is X ≥ 7. Find the probability, under H0, that X falls in the acceptance region (also called the non-rejection region). Give your answer as a fraction in its simplest form.',
+      hint: 'The acceptance region (or non-rejection region) is every value that is not in the critical region. Find the probability of the critical region first.',
+      explanation:
+        'The critical region is X = 7 or X = 8, with probability (8 + 1)/256 = 9/256 under H0. The acceptance region is X ≤ 6, so its probability is 1 - 9/256 = 247/256. A value in this region means H0 is not rejected; it does not show that H0 is true.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
   }
 });

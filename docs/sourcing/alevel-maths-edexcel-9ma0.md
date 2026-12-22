@@ -1690,3 +1690,10 @@ this leaf were written and seen to fail before any item was built.
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with wording changes,
+  applied character for character and held by a test: the prompt, hint and explanation of o1-0101
+  (which now says "two-tailed" and that the level is divided equally between the tails) and of
+  o1-0108 (which now also names the non-rejection region and says that not rejecting H0 does not
+  show it is true). No answer, option, citation or other item changed. The test that requires
+  every prompt to say "1-tail" or "2-tail" now also accepts "one-tailed" and "two-tailed"; it was
+  seen to fail on the owner's text first. The mixed terms within the leaf are the owner's choice.
