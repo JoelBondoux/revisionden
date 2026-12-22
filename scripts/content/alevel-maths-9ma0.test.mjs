@@ -817,7 +817,8 @@ test('no first law item repeats the numbers of a GCSE Physics forces item, a vec
 });
 
 test("Newton's second law (R2) has items, each a value the engine works out from more than one force or step", () => {
-  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2');
+  // The leaf's first file. Items r2-0113 onwards (forces that need resolving) have their own test.
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2' && Number(d.id.slice(-4)) <= 112);
   assert.ok(leaf.length >= 12, `R2 has only ${leaf.length} items`);
   for (const d of leaf) {
     assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
@@ -862,7 +863,7 @@ test('no second law item repeats the numbers of a GCSE Physics forces item or an
     .filter((d) => /^gcse-physics-3-2-|^alevel-maths-(j5|q3|r1)-/.test(d.id));
   assert.ok(earlier.length >= 30, `only ${earlier.length} earlier items found`);
   const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
-  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2');
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2' && Number(d.id.slice(-4)) <= 112);
   assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
   for (const d of leaf) {
     const key = numbers(d);
@@ -2355,4 +2356,84 @@ test('the P1 items write "SI" everywhere except the citations, which keep the go
     if (/fundamental/.test(citations[0].quote)) assert.match(citations[0].quote, /S\.I\. system/);
   }
   assert.ok(written >= 29, `only ${written} uses of "SI"`);
+});
+
+// R2 has a second file: forces that need resolving (smooth inclined planes and forces at an angle),
+// items r2-0113 onwards. The first twelve items keep their own rules above.
+const resolving = (d) => d.topic === 'alevel-maths-r2' && Number(d.id.slice(-4)) > 112;
+
+test('resolving forces (R2, second file) has smooth-surface items that state the angle, the forces, g and a direction', () => {
+  const leaf = items.filter(resolving);
+  assert.ok(leaf.length >= 12, `R2 has only ${leaf.length} resolving items`);
+  const used = new Set();
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.match(
+      d.verify?.expression ?? '',
+      /(sin|cos)\(\d+\*pi\/180\)/,
+      `${d.id} resolves nothing`,
+    );
+    assert.ok(['N', 'm/s²', 'm/s', 'm'].includes(d.answer.unit), `${d.id} has no unit`);
+    assert.equal(d.citations.length, 1, d.id);
+    assert.equal(
+      d.citations[0].quote,
+      'extend to situations where forces need to be resolved (restricted to 2 dimensions)',
+      d.id,
+    );
+    assert.match(d.prompt, /\bsmooth\b/, `${d.id} does not say the surface is smooth`);
+    assert.match(d.prompt, /\d+° (to|above|below) the horizontal/, `${d.id} has no angle`);
+    assert.match(d.prompt, /[Tt]he only forces/, `${d.id} does not list its forces`);
+    const text = [d.prompt, d.hint, d.explanation].join(' ');
+    assert.doesNotMatch(text, /\brough\b|friction|diagram/i, `${d.id} is out of this leaf's plan`);
+    // g is given at most once, and it sets the figures asked for: 9.8 supports 2, 9.81 supports 3.
+    // A question that needs no g (a weight given in newtons, or a horizontal equation) asks for 3.
+    const given = [...d.prompt.matchAll(/g = (9\.81?) m\/s²/g)].map((m) => m[1]);
+    assert.ok(given.length <= 1, `${d.id} states g ${given.length} times`);
+    if (/9\.8/.test(d.verify.expression)) assert.equal(given.length, 1, `${d.id} does not state g`);
+    const figures = given[0] === '9.8' ? 2 : 3;
+    used.add(given[0] ?? 'none');
+    assert.equal(d.answer.significant_figures, figures, d.id);
+    assert.match(d.prompt, new RegExp(`correct to ${figures} significant figures`), d.id);
+    // Every answer is a magnitude or along a named direction, never a bare signed value.
+    assert.ok(Number(d.answer.value) > 0, `${d.id} has a signed answer`);
+    assert.match(
+      d.prompt,
+      /magnitude of|down the plane|up the plane|speed of/,
+      `${d.id} names no direction`,
+    );
+  }
+  assert.deepEqual([...used].sort(), ['9.8', '9.81', 'none']);
+  const numbers = (d) =>
+    [...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = items.filter(
+    (d) => /^alevel-maths-r[2-6]-/.test(d.id) && !resolving(d) && d.prompt,
+  );
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier forces items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits of 2026-12-22 to the R2 resolving items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-r2-0123': {
+      hint: 'Resolve vertically. The upward component of the tension, T sin θ, helps to support the sledge, so the normal reaction is less than the weight. Keep full calculator accuracy until the final step, because the answer is close to a rounding boundary.',
+      explanation:
+        'Vertically the forces balance: R + 45 sin 33° = mg, so R = 10 × 9.8 - 45 × 0.5446... = 98 - 24.50... = 73.49... N, which is 73 N to 2 significant figures. Keep full calculator accuracy until the end: rounding to 73.5 first would wrongly give 74 N.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
+  }
 });

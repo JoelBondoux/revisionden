@@ -1095,9 +1095,10 @@ change was made. The tests for this leaf were written and seen to fail before an
 - **Scope, and what is not placed.** Plan agreed with the lead on 2026-12-22. Every item is on a
   rough surface, so each sits under the leaf's quote (coefficient of friction; motion of a body on
   a rough surface; limiting friction and statics); a test holds that every item says "rough" and
-  none says "smooth". **Smooth inclined planes are not yet placed under any leaf**: they were left
-  out of R5 (whose quote is about adding forces and motion in a plane) and are not covered by this
-  quote either. No item on them exists; the lead is to rule where they go.
+  none says "smooth". **Smooth inclined planes were not placed under any leaf when these items were written**: they
+  were left out of R5 (whose quote is about adding forces and motion in a plane) and are not
+  covered by this quote either. The lead has since placed them under R2 (ruling 2026-12-22); see
+  "forces that need resolving (R2, second file)" below.
 - **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
   and rounded by the engine. Each item states the g it uses once: 9 use 9.8 m/s² and ask for 2
   significant figures, 3 use 9.81 m/s² and ask for 3, which a test holds. No multiple choice, so no
@@ -1815,3 +1816,52 @@ written and seen to fail before any item was built.
   outside the citations (29 strings: the prompts of p1-0110 to p1-0112, 15 fact statements and 11
   fact questions). The citations keep the government's exact "S.I.". No answer, option, citation
   or other text changed; the answer 60 to p1-0109 is still accepted.
+
+## Items, Mechanics: forces that need resolving (R2, second file)
+
+12 more draft items for Newton's second law, in a new file
+`content/items/alevel-maths/mechanics/forces/r2-resolving.json`, ids r2-0113 to r2-0124, all
+numeric. 4 learning points with 3 items each: resolving the weight on a smooth plane; acceleration
+on a smooth plane; a force along a smooth plane; a force at an angle on a smooth floor. Every item
+has a hint and an explanation. No engine change was made. The test for these items was written and
+seen to fail before any item was built.
+
+- **Why a second file.** Smooth inclined planes had no home (recorded under R6, which is about
+  rough surfaces). The lead placed them under R2 (ruling 2026-12-22). The first file, `r2.json`,
+  holds 12 owner-approved items and is unchanged, byte for byte. The two earlier R2 tests (no
+  weight or g; a check with more than one force or step) now apply to items r2-0101 to r2-0112
+  only, because the new items need weight and g by design; the new items have their own test.
+- **What the DfE document says.** Content reference R2 ends "extend to situations where forces
+  need to be resolved (restricted to 2 dimensions)". All 12 items cite exactly that part, which
+  matches the DfE file exactly; the whole R2 sentence joined is only a near match, so it is not
+  used. This part sits outside the DfE's square brackets, so it is A-level content and not AS
+  content; nothing else follows from that here.
+- **Stated in every question**, and held by a test: the surface is smooth; the angle in degrees,
+  to, above or below the horizontal; the forces that act ("the only forces on ... are ..."); and a
+  direction or a magnitude for the answer (down the plane, up the plane, magnitude of, speed of).
+  No answer is signed. The three items with a force at an angle on a floor say that the body stays
+  in contact, or that the force pushes downwards. No item needs a diagram.
+- **g and figures**, as in R3 and R6: a question that uses g states it once; g = 9.8 m/s² gives an
+  answer to 2 significant figures (6 items) and g = 9.81 m/s² to 3 (4 items). Two items need no g
+  (a weight given in newtons, r2-0115, and a horizontal equation of motion, r2-0122) and ask for 3
+  significant figures. The question says how many. A test holds all of this.
+- **Numeric answers (12).** Each is the value of an expression of the question's own numbers,
+  worked out by the engine with the angle written as degrees × π/180. The writer's steps are the
+  resolving itself (which of sin and cos goes with which direction) and, in three items, the
+  choice of constant acceleration formula: r2-0113 mg sin θ; r2-0114 and r2-0115 mg cos θ or
+  W cos θ; r2-0116 g sin θ; r2-0117 v² = 2(g sin θ)s; r2-0118 s = u²/(2g sin θ); r2-0119
+  P = mg sin θ; r2-0120 a = (P - mg sin θ)/m; r2-0121 T = ma + mg sin θ; r2-0122 a = P cos θ/m;
+  r2-0123 R = mg - T sin θ; r2-0124 R = mg + P sin θ.
+- **Wrong answers are refused.** Each of the 12 answers was changed by one in its last digit;
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with an R2 to R6 item or another
+  item here; the angles differ from every angle used in R5 and R6.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with one wording change,
+  applied character for character and held by a test: the hint and explanation of r2-0123, which
+  now tell the student to keep full calculator accuracy until the final step, because 73.49... is
+  close to a rounding boundary (rounding to 73.5 first would wrongly give 74 N). No answer,
+  citation or other item changed.
