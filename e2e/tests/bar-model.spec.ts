@@ -103,3 +103,65 @@ test('bar model fits 320 px with 200% text', async ({ page }) => {
     await area.getByRole('button', { name: 'Another part', exact: true }).press('Enter');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+// AP7: N11 (fractions in a ratio, and a known share) and N12 (a fraction of an amount).
+const more = {
+  n11: [
+    { parts: 4, share: 'First share: 1/4' },
+    { parts: 8, share: 'First share: 3/8' },
+    { parts: 7, one: 6, share: 'First share: 18' },
+  ],
+  n12: [
+    { parts: 4, one: 9, share: 'First share: 9' },
+    { parts: 8, one: 12, share: 'First share: 36' },
+    { parts: 4, one: 20, share: 'First share: 20' },
+  ],
+} as const;
+for (const topic of ['n11', 'n12'] as const)
+  test(
+    topic + ' bar models work by keyboard, fit the screen and record no moves',
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+      const posts: string[] = [];
+      page.on('request', (r) => {
+        if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+      });
+      await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+      await page.route('**/v1/student/learn/lesson*', (r) =>
+        r.fulfill({ json: { draftContent: true, barModel: { topic, hints }, items: [] } }),
+      );
+      await page.goto('/learn/topic/gcse-maths-h-' + topic);
+      const area = page.locator('.bar-model');
+      const status = area.getByRole('status');
+      const press = async (name: string) => {
+        const b = area.getByRole('button', { name, exact: true });
+        await expect(b).toBeInViewport({ ratio: 1 });
+        await b.press('Enter');
+      };
+      for (const [i, s] of more[topic].entries()) {
+        for (let n = 1; n < s.parts; n++) await press('Another part');
+        await press('Check');
+        if ('one' in s) {
+          const slider = area.getByRole('slider', { name: 'One part' });
+          await slider.focus();
+          for (let v = 1; v < s.one; v++) await slider.press('ArrowRight');
+          await press('Check');
+        }
+        await press(s.share);
+        await expect(status).toContainText('Spot on!');
+        if (page.viewportSize()!.width === 390)
+          expect(
+            await page.evaluate(() => document.documentElement.scrollHeight),
+          ).toBeLessThanOrEqual(845);
+        if (i === 0) {
+          const audit = await axeWhenSettled(page, (b) =>
+            b.include('.bar-model').withTags(WCAG_TAGS),
+          );
+          expect(audit.violations).toEqual([]);
+        }
+        await press(i === 2 ? 'Try a question' : 'Next puzzle');
+      }
+      expect(posts).toEqual([]);
+    },
+  );
