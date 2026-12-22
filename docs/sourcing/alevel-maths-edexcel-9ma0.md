@@ -1191,6 +1191,56 @@ made. The tests for this leaf were written and seen to fail before any item was 
   12 items list `facts` (7 distinct statements, in words and symbols); none has an engine proof of
   its own.
 
+## Items, Mechanics: resultant forces and motion in a plane (R5)
+
+12 draft items in `content/items/alevel-maths/mechanics/forces/r5.json`, all numeric. 4 learning
+points with 3 items each: the resultant of two forces; resolving a force; dynamics in i and j;
+three or more forces. Every item has a hint and an explanation. No engine change was made. Plan
+agreed with the lead on 2026-12-22: the smooth inclined plane is left to R6 with friction, so every
+item here stays inside the leaf's quote (addition of forces, resultant forces, dynamics in a
+plane).
+
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine. 9 are rounded by the engine to 3 significant figures, which the question asks for;
+  3 are exact (8.5 N, 14 m/s and p = -2). 2 items give forces in i and j and are worked out in
+  matrix mode (a magnitude by `norm`, a direction from two entries). No multiple choice, so no key
+  is the writer's alone.
+- **Angles.** The engine's value check works in radians, so each angle in degrees is converted
+  inside the check (`50*pi/180`, and `*180/pi` for an angle asked for), as on Q5.
+- **Direction conventions.** 3 items ask for a direction. Each says how it is measured: the angle
+  between the resultant and a named force, or the angle anticlockwise from i or from the positive
+  x-direction. In those two the resultant has both components positive, so the angle is the
+  acute one the working finds; the explanation says so. A test holds that every angle question
+  states its convention.
+- **Writer-assembled.** In every item the expression is the writer's reading of the question; the
+  engine proves the value of that expression, not the reading. The resolving set-ups are:
+  r5-0103, 6 cos 50° along the 9 N force and 6 sin 50° at right angles to it;
+  r5-0104, the horizontal component is 46 cos 35°;
+  r5-0105, the forward pull is 90 cos 28°, less the resistance;
+  r5-0106, each tension has its cosine component along the canal and the two add;
+  r5-0111, the 25 N force is 25 cos 60° in x and 25 sin 60° in y, with the 10 N force taken off y.
+  Other writer's steps: r5-0101, 0102, 0110 and 0112 treat stated perpendicular forces by
+  Pythagoras or a tangent; r5-0107 takes speed as acceleration times time from rest; r5-0108 takes
+  the acceleration to be along the resultant; r5-0109 is the writer's rearrangement of "the
+  resultant is parallel to (3i - 4j)" for p, and the check is that rearranged expression.
+- **Named unknown.** r5-0109 asks for the value of p and declares `answer.subject`, so "p = -2" is
+  marked right. It has no unit.
+- **Not R1, R2 or R6.** A test holds that every item has forces in more than one direction, and
+  that none mentions g, a slope, a rough surface, friction or a deceleration.
+- **Still where the question says.** r5-0107 starts from rest on a smooth plane with constant
+  forces, so it moves in a straight line for the whole 3.5 s; r5-0112 asks about one instant.
+- **Wrong answers are refused.** Each answer was changed by one in its last figure;
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers, or its i, j forces, with a GCSE
+  Physics forces item, a vectors-strand forces item (J5), a Q3, Q5 or R1 to R4 item on dev, or
+  another item here. R4 was not on dev when this was written; the same comparison was run by hand
+  against its branch and found nothing shared.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements, in words and symbols); none has an engine proof of
+  its own.
+
 ## Items, Mechanics: Newton's third law, equilibrium and connected particles (R4)
 
 12 draft items in `content/items/alevel-maths/mechanics/forces/r4.json`: 11 numeric and 1 multiple
