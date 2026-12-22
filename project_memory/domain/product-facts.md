@@ -1468,7 +1468,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   techniques has no item and waits on diagram support; no model check has been run);
   and discrete distributions and the binomial distribution (N1), 12 draft items in
   `content/items/alevel-maths/statistics/distributions/n1.json`, 4 learning points with 3 items
-  each (every answer is the value of an expression of the question's own numbers, worked out by
+  each (the owner approved all 12 on 2026-12-22, with the workings of Q10 to Q12 in the owner's
+  approved wording, a `human-approval` check on each; they stay draft until the rest of the
+  verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by
   the engine and exact; every binomial item has n at most 6, which a test holds, so nothing is
   rounded and no calculator distribution function is needed; the engine's value check has no nCr,
   so each binomial coefficient is written into the check as a product by the writer and listed in
