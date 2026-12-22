@@ -68,3 +68,15 @@ export function BugButton() {
     </>
   );
 }
+
+/**
+ * The bug button at the end of a lesson's own header row (beside Pip, J14b), so in a lesson it
+ * never floats over the question or a puzzle while the page scrolls.
+ */
+export function LessonBugButton() {
+  return (
+    <span className="lesson-bug">
+      <BugButton />
+    </span>
+  );
+}

@@ -152,13 +152,13 @@ const isParentPage = (pathname: string) => /^\/(parent|family)(\/|$)/.test(pathn
 
 function FocusPages() {
   const { pathname } = useLocation();
-  const topRow = isParentPage(pathname);
   const lesson = isLessonPage(pathname);
+  const topRow = isParentPage(pathname);
   const { studentId } = useStudent();
   const lessonShowsPip = useLessonShowsPip();
   const pipSubject = usePipSubject();
   const floatingClass = useMainClass('focus-main');
-  const mainClass = topRow ? 'focus-main' : floatingClass;
+  const mainClass = topRow || lesson ? 'focus-main' : floatingClass;
   return (
     <>
       <OfflineBanner />
@@ -172,6 +172,7 @@ function FocusPages() {
         {lesson && !lessonShowsPip && (
           <header className="lesson-top-row">
             <PipHomeButton subjectId={pipSubject} inLesson />
+            <BugButton />
           </header>
         )}
         {/* J14b: lessons show the student's avatar beside Pip's line, so they load it. */}
@@ -183,7 +184,10 @@ function FocusPages() {
           <Outlet />
         )}
       </main>
-      {!topRow && <BugButton />}
+      {/* Lessons never float it over the page (lead's request, 22 Dec: it covered the answer box
+          and puzzle labels at 320 px with 200% text). A lesson's own header row carries it
+          (LessonBugButton), and the layout's Pip row carries it when there is no lesson header. */}
+      {!topRow && !lesson && <BugButton />}
     </>
   );
 }

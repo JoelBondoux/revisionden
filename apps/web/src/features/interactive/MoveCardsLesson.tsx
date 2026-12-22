@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { moveCards, type LessonResponse } from '@revisionden/core';
+import { LessonBugButton } from '../feedback/BugButton';
 import { LessonPip } from '../juice/pip/LessonPip';
 import './move-cards.css';
 
@@ -62,6 +63,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
             </span>
           ))}
         </span>
+        <LessonBugButton />
       </header>
       <div className="cards-card">
         <p className="cards-stage">{forming ? '1 · ' + ui.form : ui.solve}</p>
