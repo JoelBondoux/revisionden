@@ -498,7 +498,7 @@
     "answer": { "value": "0.18" },
     "verify": { "expression": "0.3*(1 - 0.4)" },
     "marks": 3,
-    "hint": "Follow one path only: it rains, then the bus is on time. 'On time' is the opposite of 'late', given that it rains.",
+    "hint": "Follow one path only: it rains, then the bus is not late. Use the probability that the bus is late, given that it rains.",
     "explanation": "If it rains, P(bus not late) = 1 - 0.4 = 0.6. P(rains and bus not late) = 0.3 × 0.6 = 0.18. The figure 0.1 is for mornings without rain and is not needed.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M2",
     "checked_by": ["maths-engine", "author"],

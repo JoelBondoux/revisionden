@@ -1389,8 +1389,8 @@ before any item was built.
   was written; the same comparison was run by hand against its branch and found nothing shared.
 - **Owner's review edits (2026-12-22).** m2-0106's prompt was reworded at the owner's request (the
   person is chosen from the whole survey, and the question asks for "the number of people who own
-  both"). m2-0109's prompt and explanation say "not late" where they said "on time". No answer or
-  check changed; a test holds the three texts.
+  both"). m2-0109's prompt, hint and explanation say "not late" where they said "on time". No answer or
+  check changed; a test holds the four texts.
 - **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All

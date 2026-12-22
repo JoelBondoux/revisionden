@@ -1503,6 +1503,10 @@ test("the owner's review edits to the M2 items are kept", () => {
     ),
   );
   assert.equal(
+    bus.hint,
+    'Follow one path only: it rains, then the bus is not late. Use the probability that the bus is late, given that it rains.',
+  );
+  assert.equal(
     bus.explanation,
     'If it rains, P(bus not late) = 1 - 0.4 = 0.6. P(rains and bus not late) = 0.3 × 0.6 = 0.18. The figure 0.1 is for mornings without rain and is not needed.',
   );
