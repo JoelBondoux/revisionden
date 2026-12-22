@@ -1428,7 +1428,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   along a line, as friction belongs to R6 and motion in a plane to R5; one equilibrium item
   resolves a force at an angle; a pulley answer is one expression that collapses the two equations
   of motion, which the working shows; no item shares its numbers with an earlier forces item; no
-  model check has been run).
+  model check has been run);
+  and discrete distributions and the binomial distribution (N1), 12 draft items in
+  `content/items/alevel-maths/statistics/distributions/n1.json`, 4 learning points with 3 items
+  each (every answer is the value of an expression of the question's own numbers, worked out by
+  the engine and exact; every binomial item has n at most 6, which a test holds, so nothing is
+  rounded and no calculator distribution function is needed; the engine's value check has no nCr,
+  so each binomial coefficient is written into the check as a product by the writer and listed in
+  the sourcing record for hand-checking (lead ruling 2026-12-22); no item uses the mean or
+  variance of a random variable, which the DfE wording excludes and a test holds; no multiple
+  choice; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 112 multiple choice items, 95 have no engine check of the option; the engine proves the
   key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 479 items list

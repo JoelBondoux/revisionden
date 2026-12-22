@@ -1419,3 +1419,73 @@ test('the R4 items cite the part of the DfE statement they rest on, and r4-0108 
     'r4-0108 stops before its answer',
   );
 });
+
+test('discrete and binomial distributions (N1) has items with small n, exact answers and no mean or variance', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n1');
+  assert.ok(leaf.length >= 12, `N1 has only ${leaf.length} items`);
+  let binomial = 0;
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.equal(d.citations.length, 1, d.id);
+    assert.match(
+      d.citations[0].quote,
+      /^Understand and use simple, discrete probability distributions/,
+      d.id,
+    );
+    // The DfE wording excludes the mean and variance of a discrete random variable.
+    const text = [
+      d.prompt,
+      d.hint,
+      d.explanation,
+      ...(d.facts ?? []).map((f) => f.statement + f.ask),
+    ].join(' ');
+    assert.doesNotMatch(
+      text,
+      /\bmean\b|variance|expected value|expectation|E\(X\)|Var\(X\)|standard deviation/i,
+      `${d.id} uses the mean or variance`,
+    );
+    assert.doesNotMatch(d.prompt, /diagram|table|shown/i, `${d.id} refers to something drawn`);
+    // A binomial item keeps n small so the answer is exact, and explains the notation it uses.
+    const model = d.prompt.match(/B\((\d+), ([\d./]+)\)/);
+    if (model) {
+      assert.ok(Number(model[1]) <= 6, `${d.id} has n = ${model[1]}`);
+      assert.match(
+        d.prompt,
+        /means that X is the number of successes in \d+ independent trials/,
+        `${d.id} does not explain its notation`,
+      );
+    }
+    if (model || /independent/.test(d.prompt)) binomial += 1;
+    assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+    assert.equal(d.answer.decimal_places, undefined, `${d.id} is rounded`);
+    if (d.answer.form === 'simplest_fraction')
+      assert.match(d.prompt, /fraction in its simplest form/, d.id);
+    else {
+      assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+      assert.match(d.answer.value, /^0\.\d+$/, d.id);
+    }
+  }
+  assert.ok(binomial >= 9, `only ${binomial} binomial items`);
+});
+
+test('no N1 item repeats the numbers of a GCSE Maths probability item, an M item or another N1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-m[123]-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier probability items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n1');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
