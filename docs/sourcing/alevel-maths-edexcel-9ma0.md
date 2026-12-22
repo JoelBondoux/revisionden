@@ -1239,7 +1239,11 @@ any item was built.
   prompt now describes the list as divided into 45 consecutive groups of equal size with one name
   taken from the same position in each, and k1-0111 says "40 adults from the town". No
   answer, option, working or check changed; a test holds both wordings.
-- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+- **Extra citations (2026-12-22).** After a capped review said one quote did not cover what each
+  item in words asks, the three multiple choice items cite every K1 statement they rest on:
+  k1-0110 two, k1-0111 two and k1-0112 three, all exact. Citations only (lead ruling): no prompt,
+  option, answer, hint, explanation or fact changed. A test holds which statements each cites.
+- **Quotes.** 16 of 16 citations exact against the DfE document, across the 12 items. No Pearson document
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements); none has an engine proof of its own.

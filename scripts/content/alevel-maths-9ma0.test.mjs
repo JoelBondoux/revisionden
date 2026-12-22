@@ -1127,7 +1127,7 @@ test("the owner's review edit to the moments items (S1) is kept", () => {
 test('sampling (K1) has items that name only the techniques the DfE names, with at most three writer-only keys', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-k1');
   assert.ok(leaf.length >= 12, `K1 has only ${leaf.length} items`);
-  // The four statements of DfE content reference K1; each item cites the one it rests on.
+  // The four statements of DfE content reference K1; each item cites those it rests on.
   const statements = [
     'Understand and use the terms ‘population’ and ‘sample’',
     'Use samples to make informal inferences about the population',
@@ -1136,12 +1136,29 @@ test('sampling (K1) has items that name only the techniques the DfE names, with 
   ];
   const cited = new Set();
   for (const d of leaf) {
-    assert.equal(d.citations.length, 1, d.id);
-    assert.ok(
-      statements.includes(d.citations[0].quote),
-      `${d.id} cites something that is not a K1 statement`,
+    // An item cites every K1 statement it rests on: one for most, more for the three in words.
+    const wanted = {
+      'alevel-maths-k1-0110': [2, 3],
+      'alevel-maths-k1-0111': [3, 2],
+      'alevel-maths-k1-0112': [0, 3, 2],
+    }[d.id];
+    assert.equal(
+      d.citations.length,
+      wanted?.length ?? 1,
+      `${d.id} has the wrong number of citations`,
     );
-    cited.add(d.citations[0].quote);
+    for (const c of d.citations) {
+      assert.ok(statements.includes(c.quote), `${d.id} cites something that is not a K1 statement`);
+      assert.equal(c.location, d.citations[0].location, d.id);
+      assert.equal(c.sha256, d.citations[0].sha256, d.id);
+      cited.add(c.quote);
+    }
+    if (wanted)
+      assert.deepEqual(
+        d.citations.map((c) => statements.indexOf(c.quote)),
+        wanted,
+        d.id,
+      );
     // Only simple random and opportunity sampling are named; other methods are described in plain words.
     const text = [
       d.prompt,
