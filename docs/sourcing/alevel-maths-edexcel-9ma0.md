@@ -611,6 +611,23 @@ the ones their working leans on in `relies_on`.
   values of sin and cos, and "a product is zero only when a factor is zero". The items keep
   their own `facts` for these, each with an engine proof by example.
 
+## Named unknowns declare their subject (2026-12-22)
+
+Numeric marking reads "k = 4" as 4 only when the item declares `answer.subject` (`docs/VERIFICATION.md`,
+"Answer format"). 26 older number items asked for "the value of" a named unknown without declaring
+it, so a right answer written with its name was marked wrong. Each now declares it: marking data
+only, with no prompt, answer value, working or check changed.
+
+- Single letter (14): b7-0113 to 0115 (y), c1-0108 (c), c1-0109 (a), d1-0114 to 0116 (k), d4-0108
+  (n), e6-0104 (R), e6-0105 and 0106 (α), q2-0103 and q2-0106 (t).
+- Derivative (12): g4-0107 to 0109 and g5-0101 to 0106 (dy/dx), g1-0107 to 0109 (d^2y/dx^2).
+- A test holds, for every number item in the subject, that a question asking for "the value of" a
+  single letter or a derivative declares it. Values of an expression (f(4), log_2 32, an integral,
+  a sum) are not names and are left alone.
+- Checked with the app's own marker (`markNumeric`) for all 26: the named answer ("t = 10 s",
+  "dy/dx = -3/4", "α = 53.1") was refused before and is accepted now, and the plain answer is still
+  accepted.
+
 ## Still open
 
 - **Pearson location citations.** Each leaf should also carry a location-only Pearson citation
@@ -1053,10 +1070,10 @@ any was written.
 - **Still where the question says.** The package dropped from 60 m has fallen 25 m at the time
   asked, so it is still in the air (the working says so). The ball is asked about "while it is
   rising". The other items ask about an instant of steady motion on a cable or in free fall.
-- **Named unknowns.** No item here names an unknown letter. A new test holds, for the forces leaves
-  (R), that a numeric item whose question says "find the value of" a letter declares that letter as
-  its answer subject, so "F = 480" is marked right. It does not yet cover older leaves, where some
-  items name an unknown without declaring it; those are listed in this PR for the lead.
+- **Named unknowns.** No item here names an unknown letter. The test that a numeric item whose
+  question says "find the value of" a letter declares that letter as its answer subject, so
+  "F = 480" is marked right, began here for the forces leaves (R); it now covers the whole subject
+  (see "Named unknowns declare their subject").
 - **Wrong answers are refused.** Each answer was moved by one step in its last significant figure;
   `pnpm content:validate` refused all 12.
 - **Not repeated.** A test holds that no item shares its numbers with a GCSE Physics weight or
@@ -1066,6 +1083,57 @@ any was written.
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (5 distinct statements, in words and symbols); none has an engine proof of
+  its own.
+
+## Items, Mechanics: friction (R6)
+
+12 draft items in `content/items/alevel-maths/mechanics/forces/r6.json`, all numeric. 3 learning
+points with 4 items each: a rough horizontal surface; limiting friction and statics (one on a rough
+slope); motion on a rough inclined plane. Every item has a hint and an explanation. No engine
+change was made. The tests for this leaf were written and seen to fail before any item was built.
+
+- **Scope, and what is not placed.** Plan agreed with the lead on 2026-12-22. Every item is on a
+  rough surface, so each sits under the leaf's quote (coefficient of friction; motion of a body on
+  a rough surface; limiting friction and statics); a test holds that every item says "rough" and
+  none says "smooth". **Smooth inclined planes are not yet placed under any leaf**: they were left
+  out of R5 (whose quote is about adding forces and motion in a plane) and are not covered by this
+  quote either. No item on them exists; the lead is to rule where they go.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  and rounded by the engine. Each item states the g it uses once: 9 use 9.8 m/s² and ask for 2
+  significant figures, 3 use 9.81 m/s² and ask for 3, which a test holds. No multiple choice, so no
+  key is the writer's alone. Angles in degrees are converted inside the check.
+- **Moving or not is said, never assumed.** Every item says the body is sliding, is projected, is
+  on the point of sliding, is in limiting equilibrium, or asks for the greatest force without it
+  moving; a test holds this. Where a body slides down a slope under friction alone (r6-0109 to
+  0111), a test checks tan θ is more than μ, so it really would slide. In r6-0102 the 75 N pull is
+  more than the limiting friction of 41.16 N. Friction is never taken above μR.
+- **Writer-assembled.** In every item the expression is the writer's reading of the question; the
+  engine proves its value, not the reading. Per item:
+  r6-0101, 0105, 0108: R = mg on a horizontal surface with no other vertical force;
+  r6-0102, 0103: friction μmg opposes the pull, then F = ma;
+  r6-0104: friction alone slows the stone, a = μg, then v² = u² + 2as to rest;
+  r6-0106: the rope's vertical part reduces R (R = mg - T sin 30°); the check is the writer's
+  rearrangement of the two resolved equations for T;
+  r6-0107: friction balances mg sin 22° along the plane (friction acts up the plane);
+  r6-0109 to 0111: R = mg cos θ, with mg sin θ down the plane and friction up it;
+  r6-0112: the particle moves up, so friction acts down the plane with the weight component.
+- **Signs.** r6-0112 asks for an acceleration with up the plane stated as positive, so the sign is
+  required. No item asks for a deceleration.
+- **Named unknown.** r6-0103 and r6-0108 ask for the value of μ and declare `answer.subject`, so
+  "μ = 0.37" is marked right. They have no unit.
+- **Still where the question says.** r6-0104 asks for the distance to rest, so the stone is moving
+  throughout; r6-0111 asks for the speed after sliding 3 m down, which fixes where it is; r6-0112
+  asks only about the motion up the plane.
+- **Wrong answers are refused.** Each answer was changed by one in its last figure;
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers (g aside) with a GCSE Physics
+  forces item, a vectors-strand forces item (J5), a Q3, Q5 or R1 to R5 item on dev, or another item
+  here. R4 and R5 were not on dev when this was written; the same comparison was run by hand
+  against their branches and found nothing shared.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements, in words and symbols); none has an engine proof of
   its own.
 
 ## Items, Mechanics: Newton's third law, equilibrium and connected particles (R4)

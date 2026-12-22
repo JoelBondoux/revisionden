@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (695 in all), all Pure but the 102 Mechanics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (707 in all), all Pure but the 114 Mechanics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1375,6 +1375,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the weight with another force or goes on a step, so none is W = mg alone; a signed answer has
   upwards stated as positive; no multiple choice; no item shares its numbers with a GCSE Physics
   weight item or an earlier A-Level mechanics one; no model check has been run);
+  and friction (R6), 12 draft items in `content/items/alevel-maths/mechanics/forces/r6.json`, 3
+  learning points with 4 items each (every answer is the value of an expression of the question's
+  own numbers, worked out and rounded by the engine to the figures its stated g supports; every
+  item is on a rough surface and says whether the body is sliding or on the point of sliding, and a
+  body said to slide down a slope has tan θ more than μ, all of which a test holds; two items ask
+  for μ and declare it; no multiple choice; smooth inclined planes are not yet placed under any
+  leaf (lead ruling 2026-12-22) and no item on them exists; no item shares its numbers with a GCSE
+  Physics forces item or an earlier A-Level one; no model check has been run);
   and Newton's third law, equilibrium and connected particles (R4), 12 draft items in
   `content/items/alevel-maths/mechanics/forces/r4.json`, 4 learning points with 3 items each (11
   numeric answers worked out by the engine from the question's own numbers, to 2 significant
@@ -1387,7 +1395,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 109 multiple choice items, 92 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 431 items list
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 443 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
@@ -1397,7 +1405,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   stay draft until those run under a budget the owner approves. Seven of them (an equation answered
   to 3 significant figures) are checked as the value of the writer's rearranged expression; the
   engine's `solve` check confirmed each rearrangement when the items were built, and that check is
-  not stored in the item. Rule for this subject: no Pearson document is fetched, stored, quoted or
+  not stored in the item. Named unknowns (2026-12-22): a number item that asks for "the value of"
+  a single letter or a derivative (k, t, dy/dx, d^2y/dx^2) declares it as `answer.subject`, so an
+  answer typed "k = 4" or "dy/dx = 3" is marked right; a test holds this for the whole subject
+  (26 older items gained the field, marking data only, no wording changed). Rule for this subject: no Pearson document is fetched, stored, quoted or
   machine-read (Pearson reserves text and data mining and AI rights,
   `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE document only, and `spec_ref`
   holds the DfE reference. Pearson location-only citations are a follow-up. Sourcing record:
