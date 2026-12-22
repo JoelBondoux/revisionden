@@ -1,5 +1,5 @@
 /** J18 number line previews. Integer ticks keep tenths, thousandths and fifteenths exact. */
-export const topics = ['n1', 'p3', 'a22'] as const;
+export const topics = ['n1', 'p3', 'a22', 'n16', 'n15'] as const;
 export type Topic = (typeof topics)[number];
 export type Choice = { tick: number; side: 'left' | 'right'; closed: boolean };
 export type Sign = '<' | '>' | '≤' | '≥';
@@ -26,13 +26,23 @@ interface Task {
   max: number;
   start: number;
   target: number;
-  scale: 'units' | 'decimal' | 'fraction' | 'tenths';
+  scale: 'units' | 'decimal' | 'fraction' | 'tenths' | 'hundredths';
   // Points from the comparison prompt, labelled on the line.
   points?: readonly number[];
   region?: Omit<Choice, 'tick'>;
   /** The source item's own explanation, shown once the puzzle is solved. */
   explanation: string;
   solve?: Solve;
+  /** A two-ended answer (an error interval): both ends and whether each is included. */
+  interval?: Interval;
+}
+export interface Interval {
+  low: number;
+  high: number;
+  lowClosed: boolean;
+  highClosed: boolean;
+  /** The item's own letter for the quantity. */
+  letter: string;
 }
 /**
  * Interface text. It describes what to do or what happened, never a mathematical fact: a test
@@ -42,9 +52,15 @@ export const ui = {
   n1: 'Ordering numbers',
   p3: 'Probability scale',
   a22: 'Inequalities',
+  n16: 'Bounds',
+  n15: 'Error intervals',
   slideN1: 'Slide the marker onto your choice.',
   slideP3: 'Slide the marker to the probability.',
   slideA22: 'Slide the dot to the number, then choose the inequality.',
+  slideN15: 'Set both ends, then choose a symbol for each end.',
+  lowerEnd: 'Lower end',
+  upperEnd: 'Upper end',
+  yourInterval: 'Your interval',
   balance: 'Do the same to both sides',
   pick: 'Pick every number that works for x.',
   picked: 'Here’s what works',
@@ -177,6 +193,87 @@ export const lessons: Record<Topic, Sequence> = {
       },
     },
   ],
+  n16: [
+    {
+      source: 'gcse-maths-h-n16-0007',
+      prompt: 'A value is 7, correct to the nearest whole number. Its upper bound',
+      min: 60,
+      max: 80,
+      start: 70,
+      target: 75,
+      scale: 'tenths',
+      points: [70],
+      explanation:
+        'Values from 6.5 up to (but not including) 7.5 round to 7. The upper bound is 7.5: half a unit above 7.',
+    },
+    {
+      source: 'gcse-maths-h-n16-0008',
+      prompt: 'A value is 3.4, correct to 1 decimal place. Its lower bound',
+      min: 330,
+      max: 350,
+      start: 340,
+      target: 335,
+      scale: 'hundredths',
+      points: [340],
+      explanation:
+        'Values from 3.35 up to (but not including) 3.45 round to 3.4. The lower bound is 3.35: 0.05 below 3.4.',
+    },
+    {
+      source: 'gcse-maths-h-n16-0009',
+      prompt: 'A value is 250, correct to the nearest 10. Its upper bound',
+      min: 240,
+      max: 260,
+      start: 250,
+      target: 255,
+      scale: 'units',
+      points: [250],
+      explanation:
+        'Values from 245 up to (but not including) 255 round to 250. The upper bound is 255: 5 above 250.',
+    },
+  ],
+  n15: [
+    {
+      source: 'gcse-maths-h-n15-0004',
+      prompt:
+        'A length, l cm, is 8.4 cm correct to 1 decimal place. Which is the error interval for l?',
+      min: 830,
+      max: 850,
+      start: 830,
+      target: 835,
+      scale: 'hundredths',
+      points: [840],
+      interval: { low: 835, high: 845, lowClosed: true, highClosed: false, letter: 'l' },
+      explanation:
+        'Numbers from 8.35 up to (but not including) 8.45 round to 8.4. 8.35 rounds up to 8.4, but 8.45 rounds up to 8.5.',
+    },
+    {
+      source: 'gcse-maths-h-n15-0006',
+      prompt:
+        'A mass, m grams, is 300 g correct to the nearest 10 g. Which is the error interval for m?',
+      min: 290,
+      max: 310,
+      start: 290,
+      target: 295,
+      scale: 'units',
+      points: [300],
+      interval: { low: 295, high: 305, lowClosed: true, highClosed: false, letter: 'm' },
+      explanation: 'Half of 10 g is 5 g, so m is from 295 g up to (but not including) 305 g.',
+    },
+    {
+      source: 'gcse-maths-h-n15-0005',
+      prompt:
+        'A number, x, is truncated to 1 decimal place. The result is 5.7. Which is the error interval for x?',
+      min: 560,
+      max: 590,
+      start: 560,
+      target: 570,
+      scale: 'hundredths',
+      points: [570],
+      interval: { low: 570, high: 580, lowClosed: true, highClosed: false, letter: 'x' },
+      explanation:
+        'Truncating cuts off the digits after the first decimal place. Any number from 5.7 up to (but not including) 5.8 truncates to 5.7.',
+    },
+  ],
 };
 /** The number-line topic behind a GCSE Maths Higher topic id, if it has one. */
 export const lineTopicOf = (topicId: string): Topic | undefined =>
@@ -249,6 +346,8 @@ export function label(task: Task, tick: number) {
       return tick === 9 ? '0.6' : tick === 10 ? '2/3' : tick === 15 ? '1' : tick + '/15';
     case 'tenths':
       return String(tick / 10);
+    case 'hundredths':
+      return String(tick / 100);
     case 'units':
       return String(tick).replace('-', '−');
   }
@@ -257,5 +356,43 @@ export function judge(task: Task, answer: Choice) {
   if (answer.tick !== task.target) return 'position';
   if (task.region && task.region.side !== answer.side) return 'direction';
   if (task.region && task.region.closed !== answer.closed) return 'endpoint';
+  return 'correct';
+}
+/** The tick that a value sits on, for a value the line shows. */
+export function tickOf(task: Task, value: number) {
+  for (let tick = task.min; tick <= task.max; tick++)
+    if (Number(label(task, tick)) === value) return tick;
+  return NaN;
+}
+const end = (closed: boolean) => (closed ? '≤' : '<');
+/** An interval in the item's own notation, for example "8.35 ≤ l < 8.45". */
+export function intervalText(task: Task, i: Omit<Interval, 'letter'> & { letter?: string }) {
+  const letter = i.letter ?? task.interval!.letter;
+  return [
+    label(task, i.low),
+    end(i.lowClosed),
+    letter,
+    end(i.highClosed),
+    label(task, i.high),
+  ].join(' ');
+}
+/**
+ * Moves one end of an interval, stopping at the other end, so the ends never cross and the line
+ * never shades a span that the written inequality does not describe.
+ */
+export function moveEnd<T extends Omit<Interval, 'letter'>>(
+  ends: T,
+  end: 'low' | 'high',
+  tick: number,
+): T {
+  return end === 'low'
+    ? { ...ends, low: Math.min(tick, ends.high) }
+    : { ...ends, high: Math.max(tick, ends.low) };
+}
+export function judgeInterval(task: Task, i: Omit<Interval, 'letter'>) {
+  const want = task.interval!;
+  if (i.low !== want.low) return 'low';
+  if (i.high !== want.high) return 'high';
+  if (i.lowClosed !== want.lowClosed || i.highClosed !== want.highClosed) return 'ends';
   return 'correct';
 }

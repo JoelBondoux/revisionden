@@ -2577,6 +2577,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   marking from 0105. The pilot needs all three steps and a selectable 0105. It adds no XP. The scene is drawn from the active look's tokens and drawing style in every look, light and
   dark. In Rainbow Parade the rainbow is only on the ground stripe and in sparkles, not on every
   prop (owner's note). Puzzle moves are never stored.
+- AP6 adds draft number-line starts for N16 (bounds: 0007, 0008, 0009) and N15 (error
+  intervals: 0004, 0006, 0005), same rules as AP2. Error intervals use two labelled end sliders
+  and a ≤ or < choice for each end.
 - AP5 adds a reusable line-plotter puzzle (a point on a −5 to 5 grid; drag, tap, buttons or
   arrow keys), first for GCSE Maths Higher A8 (coordinates), draft serving only (sources 0101,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is

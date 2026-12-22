@@ -308,3 +308,69 @@
     outline-offset: 3px;
   }
 }
+/* AP6: an error interval. The drawing sits above two visible end sliders. */
+.number-line {
+  & .interval-card {
+    display: grid;
+    gap: 10px;
+  }
+  & .interval-track {
+    position: relative;
+    height: 5.5rem;
+    margin: 0 1.2rem;
+  }
+  & .interval-track .line-track__axis {
+    top: 60%;
+  }
+  & .interval-track .line-track__tick {
+    top: calc(60% - 6px);
+  }
+  & .interval-track .line-track__tick span {
+    top: 1.2em;
+  }
+  & .interval-track .line-track__pin {
+    top: calc(60% + 1px);
+  }
+  & .interval-span {
+    position: absolute;
+    top: calc(60% - 3px);
+    height: 9px;
+    background: var(--line-ink);
+  }
+  & .interval-ends {
+    display: grid;
+    gap: 8px;
+  }
+  & .interval-end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  /* The track keeps a usable width: when the row is too narrow (enlarged text on a small
+     phone), the slider moves onto its own full-width row under its label and symbols. */
+  & .interval-end input {
+    position: static;
+    inset: auto;
+    order: 3;
+    flex: 1 1 7.5rem;
+    min-width: min(7.5rem, 100%);
+    width: auto;
+    height: 44px;
+    opacity: 1;
+    appearance: auto;
+    accent-color: var(--line-ink);
+    cursor: pointer;
+  }
+  & .interval-end label {
+    order: 1;
+    flex: 0 0 4.5em;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  & .interval-end [role='group'] {
+    order: 2;
+    display: flex;
+    gap: 6px;
+  }
+}
