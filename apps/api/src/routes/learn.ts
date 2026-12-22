@@ -30,6 +30,7 @@ import {
   INTERACTIVE_PILOT_TAG,
   balance,
   linePlotter,
+  numberLine,
   arrangeInteractivePilot,
   createRng,
   helpedMasteryScore,
@@ -232,12 +233,14 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   }
 
   /**
-   * What may come back as help after a miss. AP5's line-plotter sources are shown, not marked, so
-   * they never return as a similar, easier or confidence question. A confidence question can come
-   * from any topic in the subject, so every source is left out, whatever topic was missed.
+   * What may come back as help after a miss. Puzzle sources are shown, not marked, so they never
+   * return as a similar, easier or confidence question: AP2's in their own topic, and AP5's in any
+   * topic, because a confidence question can come from anywhere in the subject.
    */
-  function helpable(): SQL {
-    const shown = config.serveDraftContent ? linePlotter.allSources() : [];
+  function helpable(topicId: string): SQL {
+    const shown = config.serveDraftContent
+      ? [...numberLine.shownSources(topicId), ...linePlotter.allSources()]
+      : [];
     if (!shown.length) return selectable;
     return and(selectable, or(isNull(items.contentId), notInArray(items.contentId, shown)))!;
   }
@@ -279,12 +282,31 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         }
       }
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
+      const lineTopic = config.serveDraftContent
+        ? numberLine.lineTopicOf(query.topicId)
+        : undefined;
       const show =
-        loaded.some(isPilotStep) &&
+        (lineTopic !== undefined || loaded.some(isPilotStep)) &&
         showsInteractivePilot({
           mastery: (await masteryByTopic(studentId)).get(query.topicId),
           topicCount: topicIds.length,
         });
+      // AP2 uses the source bank directly. A missing or held source disables the preview.
+      if (show && lineTopic) {
+        const steps = numberLine.lessons[lineTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            numberLine: { topic: lineTopic, hints },
+          });
+        }
+      }
       const arranged = arrangeInteractivePilot(loaded, isPilotStep, show);
       // AP1 is an unmarked prelude. It must not consume the ordinary question budget.
       const steps = arranged
@@ -589,7 +611,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     // Help after a miss: a similar question (unless this was the retry), an easier one for a
     // step down after a second miss, and a confidence question the student got right before.
     const missed = timed && (!marked.correct || helped);
-    const pickable = missed ? await pickableFor(db, studentId, helpable()) : selectable;
+    const pickable = missed ? await pickableFor(db, studentId, helpable(row.topicId)) : selectable;
     const help = missed
       ? {
           similar: input.retry ? null : await findSimilar(db, pickable, studentId, row, now),
