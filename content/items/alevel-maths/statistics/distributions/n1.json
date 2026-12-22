@@ -53,6 +53,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:07Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -115,6 +123,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:09Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -173,6 +189,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:10Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -235,6 +259,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:12Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -297,6 +329,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:13Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -359,6 +399,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:15Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -425,6 +473,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:16Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -487,6 +543,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:18Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -553,6 +617,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:19Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -619,6 +691,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:21Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -685,6 +765,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:22Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
@@ -751,6 +839,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:32:24Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:01:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the workings of Q10 to Q12 in the owner's approved wording."
         }
       ]
     }
