@@ -20,8 +20,8 @@
         "ask": "What is a probability model, and what does it rest on?"
       },
       {
-        "statement": "If each of n trials succeeds with probability p, the model predicts about n × p successes.",
-        "ask": "How many successes does a model predict in n trials with success probability p?"
+        "statement": "If each of n trials succeeds with probability p, the expected number of successes is n × p.",
+        "ask": "What is the expected number of successes in n trials with success probability p?"
       }
     ],
     "citations": [
@@ -520,8 +520,8 @@
         "ask": "How can the effect of changing an assumption in a model be measured?"
       },
       {
-        "statement": "If each of n trials succeeds with probability p, the model predicts about n × p successes.",
-        "ask": "How many successes does a model predict in n trials with success probability p?"
+        "statement": "If each of n trials succeeds with probability p, the expected number of successes is n × p.",
+        "ask": "What is the expected number of successes in n trials with success probability p?"
       }
     ],
     "citations": [

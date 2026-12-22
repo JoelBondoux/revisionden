@@ -1915,5 +1915,10 @@ before any item was built.
   and m3-0109 (which now ask for the "expected number"), and the explanations of m3-0107 and
   m3-0111. No answer, option, citation or other item changed. The test that requires a count
   question to say "how many" or "find the number" now also accepts "expected number"; it was seen
-  to fail on the owner's text first. The fact row "the model predicts about n × p successes" on
-  m3-0101 and m3-0109 keeps its earlier wording; the lead is raising it with the owner.
+  to fail on the owner's text first. The fact row on m3-0101 and m3-0109 kept its
+  earlier wording at that point; the owner reworded it later (next note).
+- **Owner's wording of the fact row (2026-12-22, later the same day).** On m3-0101 and m3-0109
+  the fact "the model predicts about n × p successes" now reads "If each of n trials succeeds
+  with probability p, the expected number of successes is n × p.", with the question "What is the
+  expected number of successes in n trials with success probability p?". Applied character for
+  character and held by a test that was seen to fail first. Nothing else changed.

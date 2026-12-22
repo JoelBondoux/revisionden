@@ -2556,3 +2556,19 @@ test("the owner's review edits of 2026-12-22 to the M3 items are kept", () => {
       assert.equal(d[field], text, `${id} ${field}`);
   }
 });
+
+test("the owner's wording of the M3 expected-number fact is kept", () => {
+  // The owner's text of 2026-12-22, character for character, on both items that carry the fact.
+  const statement =
+    'If each of n trials succeeds with probability p, the expected number of successes is n × p.';
+  const ask = 'What is the expected number of successes in n trials with success probability p?';
+  for (const id of ['alevel-maths-m3-0101', 'alevel-maths-m3-0109']) {
+    const d = items.find((x) => x.id === id);
+    const fact = d.facts.find((x) => /n × p/.test(x.statement));
+    assert.ok(fact, `${id} has no n × p fact`);
+    assert.equal(fact.statement, statement, id);
+    assert.equal(fact.ask, ask, id);
+  }
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m3');
+  assert.doesNotMatch(JSON.stringify(leaf.map((d) => d.facts)), /predicts about/);
+});
