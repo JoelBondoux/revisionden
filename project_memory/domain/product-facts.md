@@ -1459,7 +1459,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   pupil's method, so this leaf does not wait on diagram support (lead ruling 2026-12-22); three
   items reverse the condition; no multiple choice; no model check has been run);
   and outliers and cleaning data (L4), 12 draft items in
-  `content/items/alevel-maths/statistics/data/l4.json`, 4 learning points with 3 items each (9
+  `content/items/alevel-maths/statistics/data/l4.json`, 4 learning points with 3 items each (the
+  owner approved all 12 as written on 2026-12-22, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; 9
   numeric answers worked out by the engine, all exact; every numeric outlier question states the
   rule it uses, 1.5 × the interquartile range beyond a quartile or 2 standard deviations from the
   mean, because the DfE document gives no rule and no board document is read (lead ruling
