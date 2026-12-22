@@ -1500,6 +1500,351 @@ test("the owner's review edit to the M1 items is kept", () => {
   );
 });
 
+test('averages and standard deviation (L3) has items, each stating the formula it wants', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l3');
+  assert.ok(leaf.length >= 12, `L3 has only ${leaf.length} items`);
+  // L3 has two DfE statements. The second ("Be able to calculate standard deviation, including from
+  // summary statistics") runs over a page break in the DfE file, so the quote checker can only match
+  // it nearly. Every item cites the first, which the checker matches exactly.
+  const statements = [
+    'Interpret measures of central tendency and variation, extending to standard deviation',
+  ];
+  let spread = 0;
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.equal(d.citations.length, 1, d.id);
+    assert.ok(
+      statements.includes(d.citations[0].quote),
+      `${d.id} cites something that is not an L3 statement`,
+    );
+    // The DfE does not say whether to divide by n or n - 1, so an item that asks for a variance or a
+    // standard deviation, or gives one to work back from, states the formula: divide by n.
+    if (/[Ff]ind the (variance|standard deviation)|Σx² (for|of)/.test(d.prompt)) {
+      spread += 1;
+      assert.match(d.prompt, /Σf?x²\/(n|Σf) - x̄²/, `${d.id} does not state its formula`);
+      assert.doesNotMatch(d.prompt, /n - 1/, `${d.id} divides by n - 1`);
+    }
+    // Rounded answers are to 3 significant figures, and the question says so.
+    if (d.answer.significant_figures !== undefined) {
+      assert.equal(d.answer.significant_figures, 3, d.id);
+      assert.match(d.prompt, /correct to 3 significant figures/, d.id);
+    }
+    const text = [d.prompt, d.hint, d.explanation].join(' ');
+    assert.doesNotMatch(
+      text,
+      /large data set|histogram|box plot|coding|coded/i,
+      `${d.id} is out of this leaf's plan`,
+    );
+  }
+  assert.ok(spread >= 7, `only ${spread} items on variance or standard deviation`);
+});
+
+test('no L3 item repeats the numbers of a GCSE Maths averages item or another L3 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-s[45]-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 30, `only ${earlier.length} GCSE Maths averages items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l3');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edit to the L3 items is kept", () => {
+  const mark = items.find((x) => x.id === 'alevel-maths-l3-0110');
+  assert.equal(
+    mark.explanation,
+    "The mark is 80 - 62 = 18 above the mean. 18 ÷ 8 = 2.25. The student's mark is 2.25 standard deviations above the mean.",
+  );
+});
+
+test('an L3 question that asks for its answer in kilograms declares the unit, so "0.642 kg" is marked right', () => {
+  // Numeric marking strips only a unit the item declares (packages/core/src/answer-format.ts).
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l3');
+  const asked = leaf.filter((d) => /in kilograms/.test(d.prompt));
+  assert.deepEqual(
+    asked.map((d) => d.id),
+    ['alevel-maths-l3-0103', 'alevel-maths-l3-0109'],
+  );
+  for (const d of asked)
+    assert.equal(d.answer.unit, 'kg', `${d.id} asks for kilograms without declaring the unit`);
+  for (const d of leaf.filter((x) => !asked.includes(x)))
+    assert.equal(d.answer.unit, undefined, d.id);
+});
+
+test('conditional probability (M2) has items that give every figure in words and never show a diagram', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m2');
+  assert.ok(leaf.length >= 12, `M2 has only ${leaf.length} items`);
+  // M2 has two DfE statements. The second sets the formula out over three lines of the DfE file, so
+  // the quote checker cannot match it exactly; every item cites the first.
+  const statement =
+    'Understand and use conditional probability, including the use of tree diagrams, Venn diagrams, two-way tables';
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      [statement],
+      d.id,
+    );
+    // The condition is said in words; the notation P(A | B) is explained wherever it is used.
+    assert.match(
+      d.prompt,
+      /[Gg]iven that|Of (the|those)|If |without replacement/,
+      `${d.id} has no condition in words`,
+    );
+    if (/P\([A-Z] \| [A-Z]\)/.test(d.prompt)) {
+      assert.match(
+        d.prompt,
+        /is the probability of [A-Z] given that [A-Z] happens/,
+        `${d.id} does not explain its notation`,
+      );
+    }
+    // A tree or Venn diagram is the pupil's method: no question shows one, or a table.
+    assert.doesNotMatch(
+      d.prompt,
+      /diagram|table|shown|the figure/i,
+      `${d.id} refers to something drawn`,
+    );
+    // The form of the answer is stated: a decimal, a fraction in its simplest form, or a count.
+    if (d.answer.form === 'simplest_fraction') {
+      assert.match(d.prompt, /fraction in its simplest form/, d.id);
+    } else if (/as a decimal/.test(d.prompt)) {
+      assert.match(d.answer.value, /^0\.\d+$/, d.id);
+    } else {
+      assert.match(d.prompt, /Find the number of/, `${d.id} does not say how to give its answer`);
+      assert.match(d.answer.value, /^\d+$/, d.id);
+    }
+    assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+  }
+  const reversed = leaf.filter((d) => /reversing/.test(d.learning_point)).length;
+  assert.ok(reversed >= 3, `only ${reversed} items reverse the condition`);
+});
+
+test('no M2 item repeats the numbers of a GCSE Maths probability item, an M1 item or another M2 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-m1-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier probability items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m2');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the M2 items are kept", () => {
+  const survey = items.find((x) => x.id === 'alevel-maths-m2-0106');
+  assert.equal(
+    survey.prompt,
+    'In a survey of 150 people, 60 own a bicycle. A person is chosen at random from the survey. Given that this person owns a bicycle, the probability that they also own a car is 0.45. Find the number of people who own both.',
+  );
+  const bus = items.find((x) => x.id === 'alevel-maths-m2-0109');
+  assert.ok(
+    bus.prompt.endsWith(
+      'Find the probability that, on a given morning, it rains and the bus is not late. Give your answer as a decimal.',
+    ),
+  );
+  assert.equal(
+    bus.hint,
+    'Follow one path only: it rains, then the bus is not late. Use the probability that the bus is late, given that it rains.',
+  );
+  assert.equal(
+    bus.explanation,
+    'If it rains, P(bus not late) = 1 - 0.4 = 0.6. P(rains and bus not late) = 0.3 × 0.6 = 0.18. The figure 0.1 is for mornings without rain and is not needed.',
+  );
+});
+
+test('outliers and cleaning data (L4) has items, each stating the outlier rule it uses, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l4');
+  assert.ok(leaf.length >= 12, `L4 has only ${leaf.length} items`);
+  // Two of the three L4 statements; the third (data presentation techniques) waits on diagrams.
+  const statements = [
+    'Recognise and interpret possible outliers in data sets and statistical diagrams',
+    'Be able to clean data, including dealing with missing data, errors and outliers',
+  ];
+  const quartileRule =
+    'more than 1.5 × the interquartile range above the upper quartile or below the lower quartile';
+  const deviationRule = 'more than 2 standard deviations from the mean';
+  let ruled = 0;
+  for (const d of leaf) {
+    assert.ok(d.citations.length >= 1, d.id);
+    for (const c of d.citations) {
+      assert.ok(
+        statements.includes(c.quote),
+        `${d.id} cites something that is not one of the two L4 statements`,
+      );
+      assert.equal(c.sha256, d.citations[0].sha256, d.id);
+    }
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    assert.doesNotMatch(
+      text,
+      /large data set|histogram|box plot|scatter|diagram|chart|graph/i,
+      `${d.id} leans on a diagram`,
+    );
+    // The DfE gives no rule for an outlier, so a question that uses one states it.
+    if (
+      /outlier/.test(d.prompt) &&
+      d.type === 'numeric' &&
+      /boundary|lies (above|below)|exactly/.test(d.prompt)
+    ) {
+      ruled += 1;
+      assert.ok(
+        d.prompt.includes(quartileRule) || d.prompt.includes(deviationRule),
+        `${d.id} does not state its outlier rule`,
+      );
+    }
+    if (/Σx²/.test(d.prompt))
+      assert.match(d.prompt, /Σx²\/n - x̄²/, `${d.id} does not state its formula`);
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    }
+  }
+  assert.ok(ruled >= 5, `only ${ruled} items state an outlier rule`);
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  // Whether to keep, correct or remove a value is a judgement in words that the engine cannot
+  // prove. Those keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no L4 item repeats the numbers of a GCSE Maths averages item or another L4 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .filter((n) => n !== '1.5' && n !== '2')
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-s[45]-|^alevel-maths-l3-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 30, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l4' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test('discrete and binomial distributions (N1) has items with small n, exact answers and no mean or variance', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n1');
+  assert.ok(leaf.length >= 12, `N1 has only ${leaf.length} items`);
+  let binomial = 0;
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.equal(d.citations.length, 1, d.id);
+    assert.match(
+      d.citations[0].quote,
+      /^Understand and use simple, discrete probability distributions/,
+      d.id,
+    );
+    // The DfE wording excludes the mean and variance of a discrete random variable.
+    const text = [
+      d.prompt,
+      d.hint,
+      d.explanation,
+      ...(d.facts ?? []).map((f) => f.statement + f.ask),
+    ].join(' ');
+    assert.doesNotMatch(
+      text,
+      /\bmean\b|variance|expected value|expectation|E\(X\)|Var\(X\)|standard deviation/i,
+      `${d.id} uses the mean or variance`,
+    );
+    assert.doesNotMatch(d.prompt, /diagram|table|shown/i, `${d.id} refers to something drawn`);
+    // A binomial item keeps n small so the answer is exact, and explains the notation it uses.
+    const model = d.prompt.match(/B\((\d+), ([\d./]+)\)/);
+    if (model) {
+      assert.ok(Number(model[1]) <= 6, `${d.id} has n = ${model[1]}`);
+      assert.match(
+        d.prompt,
+        /means that X is the number of successes in \d+ independent trials/,
+        `${d.id} does not explain its notation`,
+      );
+    }
+    if (model || /independent/.test(d.prompt)) binomial += 1;
+    assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+    assert.equal(d.answer.decimal_places, undefined, `${d.id} is rounded`);
+    if (d.answer.form === 'simplest_fraction')
+      assert.match(d.prompt, /fraction in its simplest form/, d.id);
+    else {
+      assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+      assert.match(d.answer.value, /^0\.\d+$/, d.id);
+    }
+  }
+  assert.ok(binomial >= 9, `only ${binomial} binomial items`);
+});
+
+test('no N1 item repeats the numbers of a GCSE Maths probability item, an M item or another N1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-m[123]-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier probability items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n1');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the N1 items are kept", () => {
+  const starts = {
+    'alevel-maths-n1-0110': 'The number of heads follows the binomial distribution B(4, 0.6).',
+    'alevel-maths-n1-0111': 'The number correct follows the binomial distribution B(5, 1/4).',
+    'alevel-maths-n1-0112': 'The number defective follows the binomial distribution B(3, 0.05).',
+  };
+  for (const [id, sentence] of Object.entries(starts)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d.explanation.startsWith(sentence), `${id} does not start with the owner's sentence`);
+    assert.doesNotMatch(d.explanation, / is B\(/, `${id} still says "is B("`);
+  }
+});
+
 test('choosing a distribution (N3) has items that give a reason, with at most five writer-only keys', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-n3');
   assert.ok(leaf.length >= 12, `N3 has only ${leaf.length} items`);
