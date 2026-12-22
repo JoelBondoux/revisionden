@@ -1136,6 +1136,61 @@ change was made. The tests for this leaf were written and seen to fail before an
   12 items list `facts` (7 distinct statements, in words and symbols); none has an engine proof of
   its own.
 
+## Items, Mechanics: moments (S1)
+
+12 draft items in `content/items/alevel-maths/mechanics/moments/s1.json`, all numeric. 4 learning
+points with 3 items each: the moment of a force; a light rod on a pivot; a uniform beam on two
+supports; on the point of tilting. Every item has a hint and an explanation. No engine change was
+made. The tests for this leaf were written and seen to fail before any item was built.
+
+- **Scope.** Plan agreed with the lead on 2026-12-22, kept to the leaf's "simple static contexts":
+  horizontal rods, every force vertical, nothing moving. No ladder, no friction, no force at an
+  angle and no non-uniform rod with an unknown centre of mass; a test holds that none appears and
+  that every item says its rod is light or uniform.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine. 8 are exact. 3 work a weight out from a mass and state g once (2 with 9.8 m/s², to
+  2 significant figures; 1 with 9.81 m/s², to 3), which a test holds. 1 (s1-0106) has no g and is
+  rounded to 3 significant figures. In s1-0110 g cancels, so none is given. No multiple choice, so
+  no key is the writer's alone.
+- **Senses.** s1-0102 asks for a signed total moment and states "taking anticlockwise as positive";
+  it and s1-0103 say which end of the rod is on the left, so each sense is fixed by the question.
+  s1-0103 asks for a magnitude.
+- **Writer-assembled.** In every item the expression is the writer's reading of the question; the
+  engine proves its value, not the reading. Per item, the point moments are taken about and the
+  distances from it:
+  s1-0101, about the nut, 0.24 m;
+  s1-0102, about A, 0.8 m (anticlockwise) and 1.5 m (clockwise);
+  s1-0103, about M, 2 m, 2 m and 1 m, with senses +, -, -;
+  s1-0104, about P, 0.6 m and 1.4 m against 2 m;
+  s1-0105, about C, 1.2 m against 1.8 m and the unknown; the check is the rearranged equation;
+  s1-0106, about the hinge A, 1.5 m against 0.9 m;
+  s1-0107, about A, weight at 3 m and load at 2 m against the reaction at 6 m;
+  s1-0108, about A for the reaction at C (2 m and 1 m against 3 m), then vertical resolution;
+  s1-0109, about P, weight at 2 m and load at 1 m against the reaction at 4 m;
+  s1-0110, about C, weight at 1 m against the person at 1.5 m;
+  s1-0111, about D, weight at 1 m against the load at the unknown distance;
+  s1-0112, about D, weight at 0.5 m against the force at 1 m.
+- **Really resting, really on the rod.** In the three two-support items both reactions are
+  positive (s1-0107: about 360 N and 280 N; s1-0108: 240 N and 180 N; s1-0109: about 309 N and
+  162 N), so the beam does rest on both. In s1-0105 the point found (1.5 m from C) is between C
+  and B, and in s1-0111 the point found (0.4 m from D) is on the beam; the explanations say so.
+  Every tilting item says "on the point of tilting about" a named support; a test holds this.
+- **Positions.** Every distance is measured from a named point, which a test holds.
+- **Owner's review edit (2026-12-22).** One sentence of s1-0104 was reworded at the owner's
+  request ("act at distances of 0.6 m and 1.4 m from P, respectively"). No number, answer, working
+  or check changed; a test holds the wording.
+- **Wrong answers are refused.** Each answer was changed by one in its last digit (280 to 281);
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers (g aside) with a GCSE Physics
+  moments item, an earlier A-Level mechanics item on dev (Q and R leaves) or another item here.
+  R4, R5 and R6 were not on dev when this was written; the same comparison was run by hand against
+  their branches and found nothing shared.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements, in words and symbols); none has an engine proof of
+  its own.
+
 ## Items, Statistics: populations, samples and sampling techniques (K1)
 
 12 draft items in `content/items/alevel-maths/statistics/sampling/k1.json`: 9 numeric and 3

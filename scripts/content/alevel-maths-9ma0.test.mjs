@@ -1034,6 +1034,96 @@ test('no friction item (R6) repeats the numbers of a GCSE Physics forces item or
   }
 });
 
+test('moments (S1) has items in simple static settings, each engine-checked', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-s1');
+  assert.ok(leaf.length >= 12, `S1 has only ${leaf.length} items`);
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.ok(['N m', 'N', 'm', 'kg'].includes(d.answer.unit), `${d.id} has no unit`);
+    // Simple static settings only: a light or uniform body, nothing moving, no friction or angles.
+    assert.match(d.prompt, /\b(uniform|light)\b/, `${d.id} does not say uniform or light`);
+    assert.doesNotMatch(
+      d.prompt,
+      /°|smooth|rough|friction|ladder|accelerat|non-uniform|centre of mass/,
+      `${d.id} goes beyond a simple static setting`,
+    );
+    // A weight worked out from a mass needs g: given once, and it sets the figures asked for.
+    const given = [...d.prompt.matchAll(/g = (9\.81?) m\/s²/g)].map((m) => m[1]);
+    const usesG = /9\.81?(?!\d)/.test(d.verify.expression);
+    assert.equal(given.length, usesG ? 1 : 0, `${d.id} states g ${given.length} times`);
+    if (usesG) {
+      const figures = given[0] === '9.81' ? 3 : 2;
+      assert.ok(d.verify.expression.includes(given[0]), `${d.id} does not use its g in the check`);
+      assert.equal(d.answer.significant_figures, figures, `${d.id}: wrong number of figures`);
+      assert.match(d.prompt, new RegExp(`correct to ${figures} significant figures`), d.id);
+    } else if (d.answer.significant_figures !== undefined) {
+      assert.equal(d.answer.significant_figures, 3, d.id);
+      assert.match(d.prompt, /correct to 3 significant figures/, d.id);
+    }
+    // A signed total moment needs its sense stated.
+    if (Number(d.answer.value) < 0) {
+      assert.match(d.prompt, /anticlockwise as positive/, `${d.id} has no sense convention`);
+    }
+    // Every position on a rod is measured from a named point.
+    for (const m of d.prompt.matchAll(/\d m (from|to the (left|right) of)\s+(\w+)/g)) {
+      assert.match(
+        m[3],
+        /^([A-Z]|the|this|it|that)$/,
+        `${d.id}: "${m[0]}" is not from a named point`,
+      );
+    }
+    if (/tilting/.test(d.learning_point)) {
+      assert.match(
+        d.prompt,
+        /on the point of tilting about [A-Z]\b/,
+        `${d.id} does not say it is about to tilt`,
+      );
+    }
+  }
+  const tilting = leaf.filter((d) => /tilting/.test(d.learning_point)).length;
+  assert.ok(tilting >= 3, `only ${tilting} tilting items`);
+  assert.ok(
+    leaf.some((d) => d.answer.unit === 'N m' && Number(d.answer.value) < 0),
+    'a signed moment',
+  );
+});
+
+test('no moments item (S1) repeats the numbers of a GCSE Physics moments item or an earlier A-Level mechanics one', () => {
+  const numbers = (d) =>
+    [...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .filter((n) => n !== '9.8' && n !== '9.81')
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-2-4-1-|^alevel-maths-(q\d|r\d)-/.test(d.id));
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier items found`);
+  assert.ok(
+    earlier.some((d) => /^gcse-physics-2-4-1-/.test(d.id)),
+    'no GCSE Physics moments items found',
+  );
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-s1');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edit to the moments items (S1) is kept", () => {
+  const d = items.find((x) => x.id === 'alevel-maths-s1-0104');
+  assert.ok(
+    d.prompt.includes(
+      'On one side of P, downward forces of 40 N and 25 N act at distances of 0.6 m and 1.4 m from P, respectively.',
+    ),
+  );
+});
+
 test('sampling (K1) has items that name only the techniques the DfE names, with at most three writer-only keys', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-k1');
   assert.ok(leaf.length >= 12, `K1 has only ${leaf.length} items`);
