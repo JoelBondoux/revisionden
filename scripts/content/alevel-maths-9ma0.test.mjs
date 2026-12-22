@@ -1582,3 +1582,95 @@ test('an L3 question that asks for its answer in kilograms declares the unit, so
   for (const d of leaf.filter((x) => !asked.includes(x)))
     assert.equal(d.answer.unit, undefined, d.id);
 });
+
+test('conditional probability (M2) has items that give every figure in words and never show a diagram', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m2');
+  assert.ok(leaf.length >= 12, `M2 has only ${leaf.length} items`);
+  // M2 has two DfE statements. The second sets the formula out over three lines of the DfE file, so
+  // the quote checker cannot match it exactly; every item cites the first.
+  const statement =
+    'Understand and use conditional probability, including the use of tree diagrams, Venn diagrams, two-way tables';
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      [statement],
+      d.id,
+    );
+    // The condition is said in words; the notation P(A | B) is explained wherever it is used.
+    assert.match(
+      d.prompt,
+      /[Gg]iven that|Of (the|those)|If |without replacement/,
+      `${d.id} has no condition in words`,
+    );
+    if (/P\([A-Z] \| [A-Z]\)/.test(d.prompt)) {
+      assert.match(
+        d.prompt,
+        /is the probability of [A-Z] given that [A-Z] happens/,
+        `${d.id} does not explain its notation`,
+      );
+    }
+    // A tree or Venn diagram is the pupil's method: no question shows one, or a table.
+    assert.doesNotMatch(
+      d.prompt,
+      /diagram|table|shown|the figure/i,
+      `${d.id} refers to something drawn`,
+    );
+    // The form of the answer is stated: a decimal, a fraction in its simplest form, or a count.
+    if (d.answer.form === 'simplest_fraction') {
+      assert.match(d.prompt, /fraction in its simplest form/, d.id);
+    } else if (/as a decimal/.test(d.prompt)) {
+      assert.match(d.answer.value, /^0\.\d+$/, d.id);
+    } else {
+      assert.match(d.prompt, /Find the number of/, `${d.id} does not say how to give its answer`);
+      assert.match(d.answer.value, /^\d+$/, d.id);
+    }
+    assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+  }
+  const reversed = leaf.filter((d) => /reversing/.test(d.learning_point)).length;
+  assert.ok(reversed >= 3, `only ${reversed} items reverse the condition`);
+});
+
+test('no M2 item repeats the numbers of a GCSE Maths probability item, an M1 item or another M2 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-m1-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier probability items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m2');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the M2 items are kept", () => {
+  const survey = items.find((x) => x.id === 'alevel-maths-m2-0106');
+  assert.equal(
+    survey.prompt,
+    'In a survey of 150 people, 60 own a bicycle. A person is chosen at random from the survey. Given that this person owns a bicycle, the probability that they also own a car is 0.45. Find the number of people who own both.',
+  );
+  const bus = items.find((x) => x.id === 'alevel-maths-m2-0109');
+  assert.ok(
+    bus.prompt.endsWith(
+      'Find the probability that, on a given morning, it rains and the bus is not late. Give your answer as a decimal.',
+    ),
+  );
+  assert.equal(
+    bus.hint,
+    'Follow one path only: it rains, then the bus is not late. Use the probability that the bus is late, given that it rains.',
+  );
+  assert.equal(
+    bus.explanation,
+    'If it rains, P(bus not late) = 1 - 0.4 = 0.6. P(rains and bus not late) = 0.3 × 0.6 = 0.18. The figure 0.1 is for mornings without rain and is not needed.',
+  );
+});
