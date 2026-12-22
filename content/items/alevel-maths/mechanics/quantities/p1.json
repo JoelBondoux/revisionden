@@ -16,8 +16,8 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "In the S.I. system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
-        "ask": "What are the S.I. units of length, time and mass?"
+        "statement": "In the SI system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
+        "ask": "What are the SI units of length, time and mass?"
       },
       {
         "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
@@ -78,8 +78,8 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "In the S.I. system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
-        "ask": "What are the S.I. units of length, time and mass?"
+        "statement": "In the SI system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
+        "ask": "What are the SI units of length, time and mass?"
       },
       {
         "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
@@ -140,8 +140,8 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "In the S.I. system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
-        "ask": "What are the S.I. units of length, time and mass?"
+        "statement": "In the SI system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
+        "ask": "What are the SI units of length, time and mass?"
       },
       {
         "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
@@ -202,8 +202,8 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its S.I. unit is the metre per second (m/s).",
-        "ask": "What is the S.I. unit of velocity, and why?"
+        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its SI unit is the metre per second (m/s).",
+        "ask": "What is the SI unit of velocity, and why?"
       },
       {
         "statement": "To change a speed in km/h into m/s, multiply by 1000 and divide by 3600.",
@@ -264,8 +264,8 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its S.I. unit is the metre per second (m/s).",
-        "ask": "What is the S.I. unit of velocity, and why?"
+        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its SI unit is the metre per second (m/s).",
+        "ask": "What is the SI unit of velocity, and why?"
       },
       {
         "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
@@ -326,8 +326,8 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "Acceleration is a derived quantity: a change in velocity divided by a time. Its S.I. unit is the metre per second squared (m/s²).",
-        "ask": "What is the S.I. unit of acceleration, and why?"
+        "statement": "Acceleration is a derived quantity: a change in velocity divided by a time. Its SI unit is the metre per second squared (m/s²).",
+        "ask": "What is the SI unit of acceleration, and why?"
       },
       {
         "statement": "To change a speed in km/h into m/s, multiply by 1000 and divide by 3600.",
@@ -388,7 +388,7 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "Force is a derived quantity. Its S.I. unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
+        "statement": "Force is a derived quantity. Its SI unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
         "ask": "What is one newton in terms of kilograms, metres and seconds?"
       },
       {
@@ -507,7 +507,7 @@
     "verify": { "expression": "0.588*1000/9.8" },
     "marks": 2,
     "hint": "Change the weight into newtons (1 kN = 1000 N), then use weight = mass × g.",
-    "explanation": "0.588 kN = 588 N. Mass = weight ÷ g = 588 ÷ 9.8 = 60 kg.",
+    "explanation": "0.588 kN = 588 N. Mass = weight ÷ g = 588 ÷ 9.8 = 60 kg, which is 6.0 × 10¹ kg to 2 significant figures.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -516,7 +516,7 @@
         "ask": "What kind of quantity is weight, and how is it found from mass?"
       },
       {
-        "statement": "Force is a derived quantity. Its S.I. unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
+        "statement": "Force is a derived quantity. Its SI unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
         "ask": "What is one newton in terms of kilograms, metres and seconds?"
       }
     ],
@@ -564,7 +564,7 @@
     "difficulty": 1,
     "learning_point": "alevel-maths-p1-lp-naming-quantities-and-units",
     "expected_seconds": 50,
-    "prompt": "In the S.I. system some quantities are fundamental and others are derived from them. Which one of these is a fundamental quantity?",
+    "prompt": "In the SI system some quantities are fundamental and others are derived from them. Which one of these is a fundamental quantity?",
     "options": ["Force", "Velocity", "Mass", "Weight"],
     "answer": { "option": 2 },
     "marks": 1,
@@ -574,15 +574,15 @@
     "checked_by": ["author"],
     "facts": [
       {
-        "statement": "In the S.I. system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
-        "ask": "What are the S.I. units of length, time and mass?"
+        "statement": "In the SI system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
+        "ask": "What are the SI units of length, time and mass?"
       },
       {
-        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its S.I. unit is the metre per second (m/s).",
-        "ask": "What is the S.I. unit of velocity, and why?"
+        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its SI unit is the metre per second (m/s).",
+        "ask": "What is the SI unit of velocity, and why?"
       },
       {
-        "statement": "Force is a derived quantity. Its S.I. unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
+        "statement": "Force is a derived quantity. Its SI unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
         "ask": "What is one newton in terms of kilograms, metres and seconds?"
       }
     ],
@@ -630,7 +630,7 @@
     "difficulty": 1,
     "learning_point": "alevel-maths-p1-lp-naming-quantities-and-units",
     "expected_seconds": 50,
-    "prompt": "Which of these is the S.I. unit of acceleration?",
+    "prompt": "Which of these is the SI unit of acceleration?",
     "options": ["m/s²", "m/s", "N", "kg m/s"],
     "answer": { "option": 0 },
     "marks": 1,
@@ -640,12 +640,12 @@
     "checked_by": ["author"],
     "facts": [
       {
-        "statement": "Acceleration is a derived quantity: a change in velocity divided by a time. Its S.I. unit is the metre per second squared (m/s²).",
-        "ask": "What is the S.I. unit of acceleration, and why?"
+        "statement": "Acceleration is a derived quantity: a change in velocity divided by a time. Its SI unit is the metre per second squared (m/s²).",
+        "ask": "What is the SI unit of acceleration, and why?"
       },
       {
-        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its S.I. unit is the metre per second (m/s).",
-        "ask": "What is the S.I. unit of velocity, and why?"
+        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its SI unit is the metre per second (m/s).",
+        "ask": "What is the SI unit of velocity, and why?"
       }
     ],
     "citations": [
@@ -692,7 +692,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-p1-lp-naming-quantities-and-units",
     "expected_seconds": 70,
-    "prompt": "The newton (N) is the S.I. unit of force. Which of these is the same as 1 N?",
+    "prompt": "The newton (N) is the SI unit of force. Which of these is the same as 1 N?",
     "options": ["1 kg m/s", "1 kg/s²", "1 kg m²/s²", "1 kg m/s²"],
     "answer": { "option": 3 },
     "marks": 1,
@@ -702,12 +702,12 @@
     "checked_by": ["author"],
     "facts": [
       {
-        "statement": "Force is a derived quantity. Its S.I. unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
+        "statement": "Force is a derived quantity. Its SI unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
         "ask": "What is one newton in terms of kilograms, metres and seconds?"
       },
       {
-        "statement": "Acceleration is a derived quantity: a change in velocity divided by a time. Its S.I. unit is the metre per second squared (m/s²).",
-        "ask": "What is the S.I. unit of acceleration, and why?"
+        "statement": "Acceleration is a derived quantity: a change in velocity divided by a time. Its SI unit is the metre per second squared (m/s²).",
+        "ask": "What is the SI unit of acceleration, and why?"
       }
     ],
     "citations": [

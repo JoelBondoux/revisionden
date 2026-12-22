@@ -2056,3 +2056,34 @@ test('no P1 item repeats the numbers of another A-Level Mechanics item or anothe
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edits of 2026-12-22 to the P1 items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-p1-0109': {
+      explanation:
+        '0.588 kN = 588 N. Mass = weight ÷ g = 588 ÷ 9.8 = 60 kg, which is 6.0 × 10¹ kg to 2 significant figures.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
+  }
+});
+
+test('the P1 items write "SI" everywhere except the citations, which keep the government\'s "S.I."', () => {
+  // The owner's wording of 2026-12-22.
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-p1');
+  assert.ok(leaf.length >= 12);
+  let written = 0;
+  for (const d of leaf) {
+    const { citations, ...rest } = d;
+    const text = JSON.stringify(rest);
+    assert.doesNotMatch(text, /S\.I\./, `${d.id} writes "S.I." outside its citation`);
+    written += (text.match(/\bSI\b/g) ?? []).length;
+    if (/fundamental/.test(citations[0].quote)) assert.match(citations[0].quote, /S\.I\. system/);
+  }
+  assert.ok(written >= 29, `only ${written} uses of "SI"`);
+});

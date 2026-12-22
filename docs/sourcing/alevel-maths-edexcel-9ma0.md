@@ -1684,3 +1684,9 @@ written and seen to fail before any item was built.
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with two wording changes,
+  applied character for character and held by tests: the explanation of p1-0109 (which now adds
+  "which is 6.0 × 10¹ kg to 2 significant figures"), and "SI" in place of "S.I." in every string
+  outside the citations (29 strings: the prompts of p1-0110 to p1-0112, 15 fact statements and 11
+  fact questions). The citations keep the government's exact "S.I.". No answer, option, citation
+  or other text changed; the answer 60 to p1-0109 is still accepted.
