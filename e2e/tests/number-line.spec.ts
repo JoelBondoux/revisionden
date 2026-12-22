@@ -244,10 +244,11 @@ test('error intervals are set by keyboard with both ends and their symbols, and 
   for (const [i, want] of intervals.entries()) {
     const low = area.getByRole('slider', { name: 'Lower end' });
     const high = area.getByRole('slider', { name: 'Upper end' });
+    // The ends cannot cross, so the upper end is set first (from the left end of the line).
     await low.press('Home');
-    for (let k = 0; k < want.low; k++) await low.press('ArrowRight');
     await high.press('Home');
     for (let k = 0; k < want.high; k++) await high.press('ArrowRight');
+    for (let k = 0; k < want.low; k++) await low.press('ArrowRight');
     await expect(area.getByText(/^Your interval:/)).toContainText('≤');
     await press('Check');
     await expect(status).toHaveText(
@@ -271,4 +272,29 @@ test('error intervals are set by keyboard with both ends and their symbols, and 
   }
   await expect(page.getByText('Ordinary question')).toBeVisible();
   expect(posts).toEqual([]);
+});
+
+test('error-interval sliders keep a usable track at 320 px with 200% text (Codex P2)', async ({
+  page,
+}) => {
+  test.skip(page.viewportSize()!.width !== 390, 'one size is enough');
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({
+      json: {
+        draftContent: true,
+        numberLine: { topic: 'n15', hints: ['First clue', 'Second clue', 'Third clue'] },
+        items: [],
+      },
+    }),
+  );
+  await page.goto('/learn/topic/gcse-maths-h-n15');
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  for (const name of ['Lower end', 'Upper end']) {
+    const box = (await page.getByRole('slider', { name }).boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(160);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

@@ -719,7 +719,9 @@ together; no text explains the dot. The item's prompt stays as the heading.
 AP6 (N16, N15) reuses the same number line. For an error interval (N15) the pupil sets the lower
 and upper ends with two labelled sliders and picks ≤ or < for each end (`judgeInterval`,
 `intervalText` in core); the line draws a filled or hollow dot at each end, and the interval is
-read out in the item's own notation, with no text explaining the dots.
+read out in the item's own notation, with no text explaining the dots. The ends cannot cross
+(`moveEnd`), so the line never shades a span the inequality does not describe; on a narrow
+screen with enlarged text each end's slider takes its own full-width row.
 
 The owner pulled one interactive (Brilliant-style) lesson forward from Stage 4 as a pilot:
 factorising quadratics (spec A4) with an area model, scope A only (x² + bx + c with b and c

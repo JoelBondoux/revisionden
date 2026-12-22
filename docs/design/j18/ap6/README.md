@@ -9,7 +9,8 @@ Doodle Diary. Captures are 1× at 390 × 844 unless stated, indexed to 128 colou
 - **N15 error intervals** (0004, 0006, 0005): a two-ended answer. The pupil sets the lower and
   upper ends with labelled sliders and chooses ≤ or < for each end; the line draws a filled or
   hollow dot at each end and the span between, and the line under it reads the interval in the
-  item's own notation (for example "8.35 ≤ l < 8.45"). No text explains the dots.
+  item's own notation (for example "8.35 ≤ l < 8.45"). No text explains the dots. The ends
+  cannot cross, and at 320 px with 200% text each slider moves onto its own row.
 
 A solved puzzle shows the item's own explanation; every hint is the item's own hint.
 

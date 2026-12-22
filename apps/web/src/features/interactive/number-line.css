@@ -343,13 +343,18 @@
   }
   & .interval-end {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     align-items: center;
   }
+  /* The track keeps a usable width: when the row is too narrow (enlarged text on a small
+     phone), the slider moves onto its own full-width row under its label and symbols. */
   & .interval-end input {
     position: static;
     inset: auto;
-    flex: 1;
+    order: 3;
+    flex: 1 1 7.5rem;
+    min-width: min(7.5rem, 100%);
     width: auto;
     height: 44px;
     opacity: 1;
@@ -358,11 +363,13 @@
     cursor: pointer;
   }
   & .interval-end label {
+    order: 1;
     flex: 0 0 4.5em;
     font-weight: 700;
     line-height: 1.1;
   }
   & .interval-end [role='group'] {
+    order: 2;
     display: flex;
     gap: 6px;
   }

@@ -69,7 +69,7 @@ export function IntervalPuzzle({
           step={1}
           value={ends[end]}
           disabled={done}
-          onChange={(event) => change({ [end]: Number(event.target.value) })}
+          onChange={(event) => change(numberLine.moveEnd(ends, end, Number(event.target.value)))}
         />
         <div role="group" aria-label={name}>
           {SYMBOLS.map((c) => (
@@ -108,10 +108,7 @@ export function IntervalPuzzle({
           ))}
           <div
             className="interval-span"
-            style={{
-              left: at(Math.min(ends.low, ends.high)),
-              right: `calc(100% - ${at(Math.max(ends.low, ends.high))})`,
-            }}
+            style={{ left: at(ends.low), right: `calc(100% - ${at(ends.high)})` }}
           />
           {(['low', 'high'] as const).map((end) => (
             <div

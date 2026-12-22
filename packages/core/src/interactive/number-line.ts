@@ -376,6 +376,19 @@ export function intervalText(task: Task, i: Omit<Interval, 'letter'> & { letter?
     label(task, i.high),
   ].join(' ');
 }
+/**
+ * Moves one end of an interval, stopping at the other end, so the ends never cross and the line
+ * never shades a span that the written inequality does not describe.
+ */
+export function moveEnd<T extends Omit<Interval, 'letter'>>(
+  ends: T,
+  end: 'low' | 'high',
+  tick: number,
+): T {
+  return end === 'low'
+    ? { ...ends, low: Math.min(tick, ends.high) }
+    : { ...ends, high: Math.max(tick, ends.low) };
+}
 export function judgeInterval(task: Task, i: Omit<Interval, 'letter'>) {
   const want = task.interval!;
   if (i.low !== want.low) return 'low';

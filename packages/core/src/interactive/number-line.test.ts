@@ -208,3 +208,11 @@ it('labels hundredths exactly', () => {
   expect(line.tickOf(task, 8.45)).toBe(845);
   expect(line.tickOf(line.lessons.n16[2], 255)).toBe(255);
 });
+
+it('never lets the ends of an interval cross (Codex P2)', () => {
+  const ends = { low: 835, high: 845, lowClosed: true, highClosed: false };
+  expect(line.moveEnd(ends, 'low', 850)).toMatchObject({ low: 845, high: 845 });
+  expect(line.moveEnd(ends, 'high', 830)).toMatchObject({ low: 835, high: 835 });
+  expect(line.moveEnd(ends, 'low', 840)).toMatchObject({ low: 840, high: 845 });
+  expect(line.moveEnd(ends, 'high', 842)).toMatchObject({ low: 835, high: 842 });
+});
