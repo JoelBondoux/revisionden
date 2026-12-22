@@ -2546,6 +2546,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   unset; on About, the feedback form, the accessibility statement and community rules); privacy,
   data rights and security `privacy@revisionden.com` (`VITE_CONTACT_EMAIL`). Both forward to the
   product owner (Cloudflare Email Routing).
+- AP3 is a draft-only A4 alternative for a single weak topic with selectable 0105, 0107
+  and 0106 and a separate practice item. It uses signed multiplication grids to teach
+  factorising. The three examples and all moves stay outside marking, and the examples never
+  return as help after a miss in any topic. Each puzzle hint is the source item's own hint. W8 remains the
+  fallback.
 - Interactive lesson pilot (owner, 2026-11-26; built W8): area model for factorising x² + bx + c
   (A4), b and c positive only; shown first in the A4 lesson when A4 mastery is below 60 (not at
   60, not with no history, not in unit or subject lessons); explore, 2 guided, 1 typed, then the
@@ -2564,6 +2569,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
   interface text that states no maths, enforced by tests. The sources never appear as marked
   questions, warm-ups or help after a miss in any topic while drafts are served.
+- AP4 adds a reusable bar-model puzzle, first for GCSE Maths Higher R5 (dividing in a ratio),
+  draft serving only (its sources 0111, 0112 and 0101 are drafts), same one-topic weak-spot
+  rule. Split the bar, value one part, pick the share. Text comes from the items (prompt, hint,
+  explanation) or is interface text that states no maths, enforced by tests. The sources never
+  appear as marked questions, warm-ups or help after a miss in any topic while drafts are served.
 - AP2 adds draft number-line starts for GCSE Maths Higher N1 (ordering), P3 (probability)
   and A22 (linear inequalities). A22 reuses the animated balance with a tilt guided by
   the inequality. A move that does not isolate x shows the resulting load until the pupil

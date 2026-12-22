@@ -52,9 +52,11 @@ export function TopicLessonPage() {
           key={topicId}
           title={lesson.data.items[0]?.topicTitle ?? 'Lesson'}
           linePlotter={lesson.data.linePlotter}
+          barModel={lesson.data.barModel}
           numberLine={lesson.data.numberLine}
           items={lesson.data.items}
           draftContent={lesson.data.draftContent}
+          factorGrid={lesson.data.factorGrid}
           emptyAction={
             lesson.data.items.length === 0 ? <ReadyTopicLink topicId={topicId} /> : undefined
           }
