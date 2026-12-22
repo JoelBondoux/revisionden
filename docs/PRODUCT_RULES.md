@@ -639,7 +639,9 @@ AP5 adds a reusable line-plotter puzzle (`packages/core/src/interactive/line-plo
 for GCSE Maths Higher A8 (coordinates), under the same one-topic weak-spot rule and only while
 drafts are served, because its source items are drafts. Its three puzzles use A8 0101, 0106 and
 0103 directly: the pupil drags, taps or moves (buttons or arrow keys) a point on a −5 to 5 grid
-to the point the item asks for; given points are drawn as the prompt gives them. The lesson
+to the point the item asks for; given points are drawn as the prompt gives them. Grid lines,
+axes and the point reach 3:1 against the card in every look (decision 0012; checked in
+`e2e/tests/line-plotter.spec.ts`, because the contrast sweep does not read SVG strokes). The lesson
 response carries `linePlotter` (the topic and the three items' own hints) beside the ordinary
 questions, which leave out the three sources, including as warm-ups and as help after a miss in
 any topic (a confidence question can come from anywhere in the subject; `helpable` and

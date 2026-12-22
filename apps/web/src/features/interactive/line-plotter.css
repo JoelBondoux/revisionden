@@ -102,8 +102,9 @@
     user-select: none;
   }
   & .plot-line line {
-    stroke: color-mix(in srgb, var(--plot-edge) 22%, transparent);
-    stroke-width: 0.03;
+    /* Opaque, and at least 3:1 against the card in every look (a line-plotter browser test). */
+    stroke: color-mix(in srgb, var(--plot-edge) 60%, var(--plot-fill));
+    stroke-width: 0.025;
   }
   & .plot-axis line {
     stroke: var(--plot-edge);

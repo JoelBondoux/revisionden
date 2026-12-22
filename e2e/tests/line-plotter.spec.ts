@@ -93,3 +93,68 @@ test('line plotter fits 320 px with 200% text', async ({ page }) => {
   await area.getByRole('button', { name: 'Left', exact: true }).press('Enter');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+const LOOKS = [
+  'doodle-diary',
+  'sticker-book',
+  'pop-burst',
+  'starlight',
+  'comic-pop',
+  'garden-grow',
+  'pixel-arcade',
+  'petal-glow',
+  'turbo-drive',
+  'rainbow-parade',
+] as const;
+
+test('grid lines, axes and points stand out 3:1 from the card in every look', async ({ page }) => {
+  test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
+  const area = await open(page);
+  await area.locator('.plot-grid').waitFor();
+  const low: string[] = [];
+  for (const look of LOOKS)
+    for (const theme of ['light', 'dark'] as const) {
+      await page.evaluate(
+        ([effectStyle, theme]) =>
+          Object.assign(document.documentElement.dataset, { effectStyle, theme }),
+        [look, theme],
+      );
+      const ratios = await page.evaluate(() => {
+        // Resolve any CSS colour (including color-mix and transparency) to sRGB by painting one
+        // pixel of it over the card's own colour.
+        const ctx = document.createElement('canvas').getContext('2d')!;
+        const rgb = (css: string, under = 'white') => {
+          ctx.fillStyle = under;
+          ctx.fillRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+        };
+        const lum = (c: number[]) => {
+          const [r, g, b] = c.map((v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const ratio = (a: number[], b: number[]) => {
+          const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+          return (x! + 0.05) / (y! + 0.05);
+        };
+        const surface = getComputedStyle(document.querySelector('.plot-card')!).backgroundColor;
+        const card = rgb(surface);
+        const stroke = (sel: string) =>
+          rgb(getComputedStyle(document.querySelector(sel)!).stroke, surface);
+        const fill = (sel: string) =>
+          rgb(getComputedStyle(document.querySelector(sel)!).fill, surface);
+        return {
+          grid: ratio(stroke('.plot-line line'), card),
+          axis: ratio(stroke('.plot-axis line'), card),
+          point: ratio(fill('.plot-dot'), card),
+        };
+      });
+      for (const [part, value] of Object.entries(ratios))
+        if (value < 3) low.push(`${look} ${theme} ${part} ${value.toFixed(2)}:1`);
+    }
+  expect(low).toEqual([]);
+});

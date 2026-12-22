@@ -6,7 +6,9 @@ items' own hints, no student data), with reduced motion and Doodle Diary. Captur
 
 A point is dragged or tapped onto a −5 to 5 grid (it snaps to the nearest corner), or moved
 one square at a time with the Left, Up, Down and Right buttons or the arrow keys on the grid.
-The status line says where it is in words. Given points are diamonds labelled as the prompt
+The status line says where it is in words. Grid lines are an opaque mix of the text and card
+colours, at least 3:1 against the card in all ten looks, light and dark (checked by
+`e2e/tests/line-plotter.spec.ts`), as are the axes and the point. Given points are diamonds labelled as the prompt
 gives them. A solved puzzle shows the item's own explanation.
 
 | Puzzle                                     | Light                                                       | Dark                        |
