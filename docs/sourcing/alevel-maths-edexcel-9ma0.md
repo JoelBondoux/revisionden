@@ -611,6 +611,23 @@ the ones their working leans on in `relies_on`.
   values of sin and cos, and "a product is zero only when a factor is zero". The items keep
   their own `facts` for these, each with an engine proof by example.
 
+## Named unknowns declare their subject (2026-12-22)
+
+Numeric marking reads "k = 4" as 4 only when the item declares `answer.subject` (`docs/VERIFICATION.md`,
+"Answer format"). 26 older number items asked for "the value of" a named unknown without declaring
+it, so a right answer written with its name was marked wrong. Each now declares it: marking data
+only, with no prompt, answer value, working or check changed.
+
+- Single letter (14): b7-0113 to 0115 (y), c1-0108 (c), c1-0109 (a), d1-0114 to 0116 (k), d4-0108
+  (n), e6-0104 (R), e6-0105 and 0106 (α), q2-0103 and q2-0106 (t).
+- Derivative (12): g4-0107 to 0109 and g5-0101 to 0106 (dy/dx), g1-0107 to 0109 (d^2y/dx^2).
+- A test holds, for every number item in the subject, that a question asking for "the value of" a
+  single letter or a derivative declares it. Values of an expression (f(4), log_2 32, an integral,
+  a sum) are not names and are left alone.
+- Checked with the app's own marker (`markNumeric`) for all 26: the named answer ("t = 10 s",
+  "dy/dx = -3/4", "α = 53.1") was refused before and is accepted now, and the plain answer is still
+  accepted.
+
 ## Still open
 
 - **Pearson location citations.** Each leaf should also carry a location-only Pearson citation
@@ -1053,10 +1070,10 @@ any was written.
 - **Still where the question says.** The package dropped from 60 m has fallen 25 m at the time
   asked, so it is still in the air (the working says so). The ball is asked about "while it is
   rising". The other items ask about an instant of steady motion on a cable or in free fall.
-- **Named unknowns.** No item here names an unknown letter. A new test holds, for the forces leaves
-  (R), that a numeric item whose question says "find the value of" a letter declares that letter as
-  its answer subject, so "F = 480" is marked right. It does not yet cover older leaves, where some
-  items name an unknown without declaring it; those are listed in this PR for the lead.
+- **Named unknowns.** No item here names an unknown letter. The test that a numeric item whose
+  question says "find the value of" a letter declares that letter as its answer subject, so
+  "F = 480" is marked right, began here for the forces leaves (R); it now covers the whole subject
+  (see "Named unknowns declare their subject").
 - **Wrong answers are refused.** Each answer was moved by one step in its last significant figure;
   `pnpm content:validate` refused all 12.
 - **Not repeated.** A test holds that no item shares its numbers with a GCSE Physics weight or

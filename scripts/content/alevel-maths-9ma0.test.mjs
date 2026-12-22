@@ -932,13 +932,19 @@ test('no weight item repeats the numbers of a GCSE Physics weight item or an ear
   }
 });
 
-test('a forces question that names its unknown declares it, so "F = 480" is marked right', () => {
-  // Numeric marking strips only a subject the item declares. This holds for the forces leaves (R).
-  // Older leaves are not yet covered: see the PR that added this test.
-  const forces = items.filter((d) => /^alevel-maths-r\d/.test(d.topic) && d.type === 'numeric');
-  for (const d of forces) {
-    const named = d.prompt.match(/[Ff]ind the value of ([A-Za-zα-ω])(?![\w(^/])/);
-    if (named)
-      assert.equal(d.answer.subject, named[1], `${d.id} asks for ${named[1]} without declaring it`);
-  }
+test('a question that names its unknown declares it, so "k = 4" or "dy/dx = 3" is marked right', () => {
+  // Numeric marking strips only a subject the item declares (packages/core/src/answer-format.ts).
+  // A named unknown is a single letter or a derivative; f(4), log_2 32 and the like are values of
+  // an expression, not names, and are left alone.
+  const unknown = /[Ff]ind the value of (d\^2y\/dx\^2|d[A-Za-z]\/d[a-z]|[A-Za-zα-ω])(?![\w(^/])/;
+  const undeclared = items
+    .filter((d) => d.type === 'numeric')
+    .map((d) => [d, d.prompt.match(unknown)?.[1]])
+    .filter(([d, name]) => name && d.answer.subject !== name)
+    .map(([d, name]) => `${d.id} (${name})`);
+  assert.deepEqual(
+    undeclared,
+    [],
+    `${undeclared.length} items name an unknown without declaring it`,
+  );
 });
