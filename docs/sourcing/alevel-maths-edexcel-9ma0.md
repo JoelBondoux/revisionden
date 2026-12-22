@@ -1433,13 +1433,23 @@ before any item was built.
   options. **Slots:** five keys cannot all be in different slots of four, so the test requires
   every slot to be used and none more than twice (they are second, fourth, first, third, second).
   The lead hand-checks each and flags all five to the owner.
-- **Predicted counts.** n3-0103 and n3-0112 use n × p as the number the model predicts, in plain
-  words, as on M3; no item uses the mean or variance of a random variable.
+- **Expected number.** n3-0103 and n3-0112 use n × p, called the "expected number" at the owner's
+  choice (see the review edits below); no item uses the variance of a random variable.
 - **Wrong answers are refused.** Each of the 7 numeric answers was changed (by one in its last
   digit, or to 1/7); `pnpm content:validate` refused all 7.
 - **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths
   probability item, an M1 to M3, N1, L3 or L4 item on dev, or another item here; the same
   comparison was run by hand against the branches not yet on dev and found nothing shared.
+- **Owner's review edits (2026-12-22).** The owner's exact texts were applied to six items; no
+  answer, check or fact changed, and a test holds every new text. (1) n3-0103 and n3-0112 now say
+  "expected number" where they said the model "predicts": the owner chose the term knowingly, for
+  these two items; it is still n × p, and no item calculates the mean of a random variable from
+  its distribution. (2) The explanations of n3-0104 to 0106 now give the probability the Normal
+  model puts on the impossible values: about 5.48%, 6.68% and 6.68%. **These three percentages are
+  writer-supplied (the owner's figures, checked by the lead), not engine-checked**: the engine has
+  no Normal probability check. They appear only in explanations; no question asks for one. (3)
+  n3-0110's key and explanation now say the trials "can be treated as approximately independent",
+  since the sample is taken without replacement from a very large batch.
 - **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
