@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { server } from '../../mocks/server';
@@ -16,6 +16,10 @@ describe('a bug report from a lesson names the question (F16)', () => {
     );
     renderRoute('/learn/topic/demo-topic-a');
     await screen.findByLabelText('Your answer');
+    // The lesson's header claims the bug button a tick after it appears (J14b), as Pip does.
+    await waitFor(() =>
+      expect(screen.getAllByRole('button', { name: 'Report a bug' })).toHaveLength(1),
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Report a bug' }));
     const sheet = screen.getByRole('dialog', { name: 'Report a bug' });
     // Off by default for a student; it is only sent when they turn device details on.

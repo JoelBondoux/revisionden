@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { LessonBugButton } from '../feedback/BugButton';
 import { linePlotter, type LessonResponse } from '@revisionden/core';
 import { LessonPip } from '../juice/pip/LessonPip';
 import './line-plotter.css';
@@ -149,6 +150,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
             </span>
           ))}
         </span>
+        <LessonBugButton />
       </header>
       <div className="plot-card">
         <h2 ref={heading} tabIndex={-1}>

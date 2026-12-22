@@ -1,4 +1,5 @@
 import { LessonPip } from '../juice/pip/LessonPip';
+import { LessonBugButton } from '../feedback/BugButton';
 
 /** The puzzle's title, its number and a star for each puzzle solved. */
 export function PuzzleHeader({
@@ -24,6 +25,7 @@ export function PuzzleHeader({
           </span>
         ))}
       </span>
+      <LessonBugButton />
     </header>
   );
 }

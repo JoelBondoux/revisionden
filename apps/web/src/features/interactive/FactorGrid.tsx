@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { LessonBugButton } from '../feedback/BugButton';
 import { factorGrid as grid } from '@revisionden/core';
 import { LessonPip } from '../juice/pip/LessonPip';
 import './factor-grid.css';
@@ -77,6 +78,7 @@ function Round({ index, next }: { index: number; next: () => void }) {
             </span>
           ))}
         </span>
+        <LessonBugButton />
       </header>
       <div className="fg-card">
         <h2 ref={heading} tabIndex={-1}>

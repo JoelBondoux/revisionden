@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { LessonBugButton } from '../feedback/BugButton';
 import { LinePlotterLesson } from '../interactive/LinePlotterLesson';
 import { BarModelLesson } from '../interactive/BarModelLesson';
 import { NumberLineLesson } from '../interactive/NumberLineLesson';
@@ -485,6 +486,7 @@ function MarkedLesson({
         <span className="lesson__xp" ref={xpRef}>
           <RollingNumber value={totals.xp} label="XP this lesson" suffix=" XP" />
         </span>
+        <LessonBugButton />
       </div>
       {/* J14b: one Pip (in the header above); his line sits beside the student's avatar. */}
       <div className="lesson__pip">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { LessonBugButton } from '../feedback/BugButton';
 import { barModel, type LessonResponse } from '@revisionden/core';
 import { LessonPip } from '../juice/pip/LessonPip';
 import './bar-model.css';
@@ -75,6 +76,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
             </span>
           ))}
         </span>
+        <LessonBugButton />
       </header>
       <div className="bar-card">
         <p className="bar-stage">{stages[stage][0]}</p>
