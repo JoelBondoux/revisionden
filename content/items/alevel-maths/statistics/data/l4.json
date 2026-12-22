@@ -1,0 +1,877 @@
+[
+  {
+    "id": "alevel-maths-l4-0101",
+    "topic": "alevel-maths-l4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-l4-lp-outliers-by-a-quartile-rule",
+    "expected_seconds": 100,
+    "prompt": "A set of data has lower quartile 24 and upper quartile 38. An outlier is a value more than 1.5 × the interquartile range above the upper quartile or below the lower quartile. Find the upper boundary for outliers: the value above which a data value is an outlier.",
+    "answer": { "value": "59" },
+    "verify": { "expression": "38 + 1.5*(38 - 24)" },
+    "marks": 2,
+    "hint": "Find the interquartile range first. The upper boundary is 1.5 interquartile ranges above the upper quartile.",
+    "explanation": "Interquartile range = 38 - 24 = 14. 1.5 × 14 = 21. Upper boundary = 38 + 21 = 59, so any value above 59 is an outlier.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "An outlier is a value that lies far from the rest of the data. A rule is needed to decide what counts as far, and the rule used should be stated.",
+        "ask": "What is an outlier?"
+      },
+      {
+        "statement": "The interquartile range is the upper quartile minus the lower quartile. One common rule calls a value an outlier if it is more than 1.5 × the interquartile range above the upper quartile or below the lower quartile.",
+        "ask": "How is the interquartile range used in a rule for outliers?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:08Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0102",
+    "topic": "alevel-maths-l4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-l4-lp-outliers-by-a-quartile-rule",
+    "expected_seconds": 110,
+    "prompt": "A set of data has lower quartile 6.4 and upper quartile 9.2. An outlier is a value more than 1.5 × the interquartile range above the upper quartile or below the lower quartile. Find the lower boundary for outliers: the value below which a data value is an outlier.",
+    "answer": { "value": "2.2" },
+    "verify": { "expression": "6.4 - 1.5*(9.2 - 6.4)" },
+    "marks": 2,
+    "hint": "Find the interquartile range. The lower boundary is 1.5 interquartile ranges below the lower quartile.",
+    "explanation": "Interquartile range = 9.2 - 6.4 = 2.8. 1.5 × 2.8 = 4.2. Lower boundary = 6.4 - 4.2 = 2.2, so any value below 2.2 is an outlier.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "An outlier is a value that lies far from the rest of the data. A rule is needed to decide what counts as far, and the rule used should be stated.",
+        "ask": "What is an outlier?"
+      },
+      {
+        "statement": "The interquartile range is the upper quartile minus the lower quartile. One common rule calls a value an outlier if it is more than 1.5 × the interquartile range above the upper quartile or below the lower quartile.",
+        "ask": "How is the interquartile range used in a rule for outliers?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:09Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0103",
+    "topic": "alevel-maths-l4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-l4-lp-outliers-by-a-quartile-rule",
+    "expected_seconds": 130,
+    "prompt": "The times, in minutes, taken to finish a puzzle have lower quartile 41 and upper quartile 53. The longest time is 81 minutes. An outlier is a value more than 1.5 × the interquartile range above the upper quartile or below the lower quartile. Find how far, in minutes, the longest time lies above the upper boundary for outliers.",
+    "answer": { "value": "10", "unit": "minutes" },
+    "verify": { "expression": "81 - (53 + 1.5*(53 - 41))" },
+    "marks": 3,
+    "hint": "Work out the upper boundary from the quartiles, then compare the longest time with it.",
+    "explanation": "Interquartile range = 53 - 41 = 12. Upper boundary = 53 + 1.5 × 12 = 53 + 18 = 71. The longest time is 81 - 71 = 10 minutes above the boundary, so it is an outlier.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "An outlier is a value that lies far from the rest of the data. A rule is needed to decide what counts as far, and the rule used should be stated.",
+        "ask": "What is an outlier?"
+      },
+      {
+        "statement": "The interquartile range is the upper quartile minus the lower quartile. One common rule calls a value an outlier if it is more than 1.5 × the interquartile range above the upper quartile or below the lower quartile.",
+        "ask": "How is the interquartile range used in a rule for outliers?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:11Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0104",
+    "topic": "alevel-maths-l4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-l4-lp-outliers-by-a-standard-deviation-rule",
+    "expected_seconds": 90,
+    "prompt": "The masses of the apples in a crate have mean 47.5 g and standard deviation 3.2 g. An outlier is a value more than 2 standard deviations from the mean. Find the lower boundary for outliers, in grams: the mass below which an apple is an outlier.",
+    "answer": { "value": "41.1", "unit": "g" },
+    "verify": { "expression": "47.5 - 2*3.2" },
+    "marks": 2,
+    "hint": "The lower boundary is 2 standard deviations below the mean.",
+    "explanation": "2 × 3.2 = 6.4. Lower boundary = 47.5 - 6.4 = 41.1 g, so an apple lighter than 41.1 g is an outlier.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "An outlier is a value that lies far from the rest of the data. A rule is needed to decide what counts as far, and the rule used should be stated.",
+        "ask": "What is an outlier?"
+      },
+      {
+        "statement": "Another common rule calls a value an outlier if it is more than 2 standard deviations from the mean, so the boundaries are mean - 2 × standard deviation and mean + 2 × standard deviation.",
+        "ask": "How are the mean and standard deviation used in a rule for outliers?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:13Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0105",
+    "topic": "alevel-maths-l4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-l4-lp-outliers-by-a-standard-deviation-rule",
+    "expected_seconds": 180,
+    "prompt": "For a set of 40 values of x, Σx = 1000 and Σx² = 25640. An outlier is a value more than 2 standard deviations from the mean. Use standard deviation = √(Σx²/n - x̄²), where x̄ is the mean. Find the upper boundary for outliers: the value above which a data value is an outlier.",
+    "answer": { "value": "33" },
+    "verify": { "expression": "1000/40 + 2*sqrt(25640/40 - (1000/40)^2)" },
+    "marks": 4,
+    "hint": "Find the mean and the standard deviation from the summary statistics first. The upper boundary is 2 standard deviations above the mean.",
+    "explanation": "x̄ = 1000/40 = 25. Variance = 25640/40 - 25² = 641 - 625 = 16, so the standard deviation is 4. Upper boundary = 25 + 2 × 4 = 33, so any value above 33 is an outlier.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Another common rule calls a value an outlier if it is more than 2 standard deviations from the mean, so the boundaries are mean - 2 × standard deviation and mean + 2 × standard deviation.",
+        "ask": "How are the mean and standard deviation used in a rule for outliers?"
+      },
+      {
+        "statement": "Dividing by n, variance = Σx²/n - x̄², and the standard deviation is the square root of the variance.",
+        "ask": "How is the standard deviation found from n, Σx and Σx²?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:15Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0106",
+    "topic": "alevel-maths-l4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-l4-lp-outliers-by-a-standard-deviation-rule",
+    "expected_seconds": 120,
+    "prompt": "A set of data has mean 60. An outlier is a value more than 2 standard deviations from the mean. The value 84 lies exactly on the upper boundary for outliers. Find the standard deviation of the data.",
+    "answer": { "value": "12" },
+    "verify": { "expression": "(84 - 60)/2" },
+    "marks": 3,
+    "hint": "The upper boundary is the mean plus 2 standard deviations. Set that equal to 84.",
+    "explanation": "The upper boundary is mean + 2 × standard deviation, so 60 + 2σ = 84. Then 2σ = 24 and σ = 12.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Another common rule calls a value an outlier if it is more than 2 standard deviations from the mean, so the boundaries are mean - 2 × standard deviation and mean + 2 × standard deviation.",
+        "ask": "How are the mean and standard deviation used in a rule for outliers?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:16Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0107",
+    "topic": "alevel-maths-l4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-l4-lp-cleaning-data",
+    "expected_seconds": 130,
+    "prompt": "Eight readings have a mean of 15.5. It is then found that one reading, written down as 51, should have been 15. The error is corrected. Find the mean of the eight readings after the correction.",
+    "answer": { "value": "11" },
+    "verify": { "expression": "(8*15.5 - 51 + 15)/8" },
+    "marks": 3,
+    "hint": "Find the total of the eight readings from the mean. Take out the wrong reading, put in the right one, and divide by 8 again.",
+    "explanation": "Total as recorded = 8 × 15.5 = 124. Corrected total = 124 - 51 + 15 = 88. Corrected mean = 88/8 = 11.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Cleaning data means finding and dealing with errors, missing values and outliers before the data are used. A value known to be an error is corrected if the true value can be found, and removed if it cannot.",
+        "ask": "What does cleaning data mean?"
+      },
+      {
+        "statement": "The mean uses every value, so changing or removing one value changes the total and the mean; the median depends only on the middle of the ordered data, so one extreme value affects it little.",
+        "ask": "Why does an extreme value affect the mean more than the median?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Be able to clean data, including dealing with missing data, errors and outliers",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:18Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0108",
+    "topic": "alevel-maths-l4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-l4-lp-cleaning-data",
+    "expected_seconds": 130,
+    "prompt": "Twelve readings have a mean of 20. One of the readings, 42, is known to be a faulty reading that cannot be corrected, so it is removed. Find the mean of the eleven readings that remain.",
+    "answer": { "value": "18" },
+    "verify": { "expression": "(12*20 - 42)/(12 - 1)" },
+    "marks": 3,
+    "hint": "Find the total of the twelve readings. Removing a reading takes it off the total and leaves one fewer reading.",
+    "explanation": "Total of the twelve = 12 × 20 = 240. After removing 42 the total is 198, from 11 readings. New mean = 198/11 = 18.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Cleaning data means finding and dealing with errors, missing values and outliers before the data are used. A value known to be an error is corrected if the true value can be found, and removed if it cannot.",
+        "ask": "What does cleaning data mean?"
+      },
+      {
+        "statement": "The mean uses every value, so changing or removing one value changes the total and the mean; the median depends only on the middle of the ordered data, so one extreme value affects it little.",
+        "ask": "Why does an extreme value affect the mean more than the median?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Be able to clean data, including dealing with missing data, errors and outliers",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:20Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0109",
+    "topic": "alevel-maths-l4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-l4-lp-cleaning-data",
+    "expected_seconds": 120,
+    "prompt": "A data set should have ten values, but one is missing from the record. The nine recorded values have a total of 171. A separate summary, known to be correct, gives the mean of all ten values as 20. Find the missing value.",
+    "answer": { "value": "29" },
+    "verify": { "expression": "10*20 - 171" },
+    "marks": 3,
+    "hint": "Use the mean of all ten values to find what their total must be, then compare with the total of the nine you have.",
+    "explanation": "The ten values have total 10 × 20 = 200. The nine recorded values total 171, so the missing value is 200 - 171 = 29.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Cleaning data means finding and dealing with errors, missing values and outliers before the data are used. A value known to be an error is corrected if the true value can be found, and removed if it cannot.",
+        "ask": "What does cleaning data mean?"
+      },
+      {
+        "statement": "The mean uses every value, so changing or removing one value changes the total and the mean; the median depends only on the middle of the ordered data, so one extreme value affects it little.",
+        "ask": "Why does an extreme value affect the mean more than the median?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Be able to clean data, including dealing with missing data, errors and outliers",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:22Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0110",
+    "topic": "alevel-maths-l4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-l4-lp-keep-correct-or-remove",
+    "expected_seconds": 90,
+    "prompt": "The heights, in centimetres, of 50 adults are recorded. One height is written down as 1720; the others are all between 150 and 195. Which is the best way to deal with the value 1720 when cleaning the data?",
+    "options": [
+      "Keep it as it is, because every recorded value has to be used.",
+      "Replace it with the mean of the other 49 heights, without recording the change.",
+      "Keep it, because it shows that one of the adults is much taller than the others.",
+      "Treat it as a recording error: check it against the original measurement and correct it, or remove it if it cannot be checked."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Could an adult really be 1720 cm tall? Decide whether this is a genuine extreme value or a mistake, then think about what cleaning data should do with a mistake.",
+    "explanation": "No adult is 1720 cm (more than 17 metres) tall, so this cannot be a genuine value: it is an error, perhaps 172.0 written without its decimal point. An error should be checked against the source and corrected, or removed if the true value cannot be found. Keeping it would distort the mean and the spread. Guessing 172.0 or putting in the mean without saying so would be inventing data.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "Cleaning data means finding and dealing with errors, missing values and outliers before the data are used. A value known to be an error is corrected if the true value can be found, and removed if it cannot.",
+        "ask": "What does cleaning data mean?"
+      },
+      {
+        "statement": "An outlier is a value that lies far from the rest of the data. A rule is needed to decide what counts as far, and the rule used should be stated.",
+        "ask": "What is an outlier?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Be able to clean data, including dealing with missing data, errors and outliers",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:24Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0111",
+    "topic": "alevel-maths-l4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-l4-lp-keep-correct-or-remove",
+    "expected_seconds": 100,
+    "prompt": "The daily rainfall at a weather station is recorded for a year. One day's rainfall, 95 mm, is an outlier by the rule being used. The station's log confirms that there was a severe storm that day and that the gauge was working. Which is the best way to deal with this value?",
+    "options": [
+      "Remove it, because a value that is an outlier is always an error.",
+      "Keep it: it is a genuine reading, and removing it would hide a real event.",
+      "Change it to the upper boundary for outliers, so that it is no longer an outlier.",
+      "Remove it, and remove the smallest value as well to keep the data balanced."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "An outlier is unusual, but is this one wrong? Look at what the log says about that day.",
+    "explanation": "The log confirms the storm and that the gauge was working, so 95 mm is a genuine, if extreme, reading. An outlier is not always an error, and a genuine value should be kept: removing or altering it would misrepresent the year's rainfall. Changing it to the boundary, or removing another value to match, would both alter real data.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "An outlier is not always an error. A genuine extreme value is part of the data, and it should be kept unless there is a good reason to leave it out, which should then be stated.",
+        "ask": "Should every outlier be removed from a data set?"
+      },
+      {
+        "statement": "An outlier is a value that lies far from the rest of the data. A rule is needed to decide what counts as far, and the rule used should be stated.",
+        "ask": "What is an outlier?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Be able to clean data, including dealing with missing data, errors and outliers",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:26Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l4-0112",
+    "topic": "alevel-maths-l4",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-l4-lp-keep-correct-or-remove",
+    "expected_seconds": 80,
+    "prompt": "The salaries of the nine people in a small company are recorded. Eight are between £24 000 and £38 000; the owner's is £210 000, which is an outlier. Which measure is least affected by the owner's salary?",
+    "options": [
+      "The mean, because it uses all nine salaries.",
+      "The range, because it is found from the largest and smallest salaries.",
+      "The median, because it depends on the middle salary and not on how large the biggest one is.",
+      "The standard deviation, because it measures how spread out the salaries are."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Imagine the owner's salary were £60 000 instead. Which of the measures would stay exactly the same?",
+    "explanation": "The median of nine salaries is the fifth when they are in order, and it stays the same however large the biggest salary is. The mean uses every salary, so one very large value pulls it up. The range uses the largest salary directly, and the standard deviation grows when one value is far from the rest. So the median is least affected.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L4",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The mean uses every value, so changing or removing one value changes the total and the mean; the median depends only on the middle of the ordered data, so one extreme value affects it little.",
+        "ask": "Why does an extreme value affect the mean more than the median?"
+      },
+      {
+        "statement": "An outlier is a value that lies far from the rest of the data. A rule is needed to decide what counts as far, and the rule used should be stated.",
+        "ask": "What is an outlier?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+        "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L4); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:19:27Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:34:59Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  }
+]
