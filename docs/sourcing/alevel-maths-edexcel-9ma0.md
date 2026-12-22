@@ -1534,6 +1534,53 @@ was built.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements); none has an engine proof of its own.
 
+## Items, Statistics: discrete distributions and the binomial distribution (N1)
+
+12 draft items in `content/items/alevel-maths/statistics/distributions/n1.json`, all numeric. 4
+learning points with 3 items each: discrete probability distributions; binomial probabilities;
+binomial ranges; the binomial as a model. Every item has a hint and an explanation. No engine
+change was made. The tests for this leaf were written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference N1 is one statement: "Understand and use simple,
+  discrete probability distributions (calculation of mean and variance of discrete random variables
+  is excluded), including the binomial distribution, as a model; calculate probabilities using the
+  binomial distribution". Every item cites it. **No item uses the mean, variance or standard
+  deviation of a random variable**, which the statement excludes; a test holds this over prompts,
+  hints, explanations and facts. This is also where M1's "link to discrete ... distributions"
+  statement is picked up: the values of a random variable are mutually exclusive and binomial
+  trials are independent, which the facts and explanations here say.
+- **Limit: the engine has no nCr.** A value check cannot read nCr, a factorial or binomial(n, r);
+  it reads plain arithmetic (probed 2026-12-22, no engine change). So each binomial coefficient is
+  written into the check as a product from the question's n and r, and **that coefficient is the
+  writer's step**, listed here for hand-checking (lead ruling, 2026-12-22):
+  n1-0104, (4×3)/(2×1) = 6; n1-0105, 1 way (no coefficient); n1-0106, (6×5×4)/(3×2×1) = 20;
+  n1-0107, 1 way for X = 0 and 5 ways for X = 1; n1-0108, 1 way (complement of X = 0);
+  n1-0109, 3 ways for X = 1 and 3 ways for X = 2; n1-0110, 4 ways; n1-0111, (5×4)/(2×1) = 10;
+  n1-0112, 1 way (complement of none).
+- **Small n, exact answers.** Every binomial item has n ≤ 6, so its answer is exact and needs no
+  calculator distribution function or rounding; a test holds n ≤ 6 and that no answer is rounded.
+  Larger n, cumulative tables and calculator functions are left out and are recorded here as not
+  covered.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine: 9 exact decimals and 3 fractions in their simplest form, and each question says
+  which form to give. No multiple choice, so no key is the writer's alone.
+- **Notation explained.** Each of the six items that write X ~ B(n, p) explains it in the question;
+  a test holds this. The three context items state a fixed number of independent trials with the
+  same probability each time, in words.
+- **Named unknowns.** n1-0101 (p) and n1-0103 (k) declare `answer.subject`.
+- **Wrong answers are refused.** Each answer was changed by one in its last digit (or to a nearby
+  fraction); `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths probability
+  item, an M1 to M3 item on dev or another item here. M1 to M3 were not all on dev when this was
+  written; the same comparison was run by hand against their branches and found nothing shared.
+- **Owner's review edits (2026-12-22).** The explanations of n1-0110 to 0112 now say the count
+  "follows the binomial distribution B(n, p)" where they said it "is B(n, p)". No prompt, hint,
+  answer or check changed; a test holds the three sentences.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (6 distinct statements); none has an engine proof of its own.
+
 ## Items, Mechanics: forces that need resolving (R2, second file)
 
 12 more draft items for Newton's second law, in a new file

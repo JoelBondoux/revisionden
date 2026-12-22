@@ -1,0 +1,758 @@
+[
+  {
+    "id": "alevel-maths-n1-0101",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-n1-lp-discrete-probability-distributions",
+    "expected_seconds": 80,
+    "prompt": "A discrete random variable X takes the values 1, 2, 3 and 4 with probabilities 0.1, 0.35, p and 0.15. Find the value of p. Give your answer as a decimal.",
+    "answer": { "value": "0.4", "subject": "p" },
+    "verify": { "expression": "1 - 0.1 - 0.35 - 0.15" },
+    "marks": 2,
+    "hint": "The four probabilities must add up to 1.",
+    "explanation": "The probabilities add up to 1, so p = 1 - 0.1 - 0.35 - 0.15 = 0.4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A discrete probability distribution lists each value a random variable can take with its probability. The probabilities add up to 1.",
+        "ask": "What do the probabilities in a discrete probability distribution add up to?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:07Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0102",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n1-lp-discrete-probability-distributions",
+    "expected_seconds": 90,
+    "prompt": "A discrete random variable X takes the values 0, 1, 2, 3 and 4 with probabilities 0.05, 0.2, 0.3, 0.25 and 0.2. Find P(X ≥ 2). Give your answer as a decimal.",
+    "answer": { "value": "0.75" },
+    "verify": { "expression": "0.3 + 0.25 + 0.2" },
+    "marks": 2,
+    "hint": "X ≥ 2 covers the values 2, 3 and 4. Add their probabilities, or take the probabilities of 0 and 1 away from 1.",
+    "explanation": "P(X ≥ 2) = P(X = 2) + P(X = 3) + P(X = 4) = 0.3 + 0.25 + 0.2 = 0.75. (Check: 1 - 0.05 - 0.2 = 0.75.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A discrete probability distribution lists each value a random variable can take with its probability. The probabilities add up to 1.",
+        "ask": "What do the probabilities in a discrete probability distribution add up to?"
+      },
+      {
+        "statement": "The values of a random variable are mutually exclusive, so the probability of a range of values is found by adding the probabilities of the values in the range.",
+        "ask": "How is the probability that a discrete random variable lies in a range found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:09Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0103",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-n1-lp-discrete-probability-distributions",
+    "expected_seconds": 130,
+    "prompt": "A discrete random variable X takes the values 1, 2, 3, 4 and 5. Its probabilities are given by P(X = x) = kx, where k is a constant. Find the value of k. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "1/15", "form": "simplest_fraction", "subject": "k" },
+    "verify": { "expression": "1/(1 + 2 + 3 + 4 + 5)" },
+    "marks": 3,
+    "hint": "Write out the five probabilities in terms of k. They must add up to 1.",
+    "explanation": "The probabilities are k, 2k, 3k, 4k and 5k. They add up to 1, so 15k = 1 and k = 1/15.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A discrete probability distribution lists each value a random variable can take with its probability. The probabilities add up to 1.",
+        "ask": "What do the probabilities in a discrete probability distribution add up to?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:10Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0104",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-n1-lp-binomial-probabilities",
+    "expected_seconds": 140,
+    "prompt": "X ~ B(4, 0.5) means that X is the number of successes in 4 independent trials, each with probability 0.5 of success. Given that X ~ B(4, 0.5), find P(X = 2). Give your answer as a decimal.",
+    "answer": { "value": "0.375" },
+    "verify": { "expression": "(4*3)/(2*1)*0.5^2*(1 - 0.5)^2" },
+    "marks": 3,
+    "hint": "Count the ways of choosing which 2 of the 4 trials succeed, then multiply by the probability of one such arrangement.",
+    "explanation": "The number of ways of choosing 2 trials from 4 is (4 × 3)/(2 × 1) = 6. Each such arrangement has probability 0.5² × 0.5² = 0.0625. P(X = 2) = 6 × 0.0625 = 0.375.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The binomial distribution B(n, p) models the number of successes in n independent trials, each with the same probability p of success.",
+        "ask": "What does the binomial distribution B(n, p) model?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r). The number of ways is n!/(r!(n - r)!).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:12Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0105",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n1-lp-binomial-probabilities",
+    "expected_seconds": 110,
+    "prompt": "X ~ B(5, 0.2) means that X is the number of successes in 5 independent trials, each with probability 0.2 of success. Given that X ~ B(5, 0.2), find P(X = 0). Give your answer as a decimal.",
+    "answer": { "value": "0.32768" },
+    "verify": { "expression": "(1 - 0.2)^5" },
+    "marks": 2,
+    "hint": "X = 0 happens in only one way: every one of the 5 trials fails.",
+    "explanation": "There is only one way to have no successes: all 5 trials fail. Each fails with probability 1 - 0.2 = 0.8, so P(X = 0) = 0.8⁵ = 0.32768.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The binomial distribution B(n, p) models the number of successes in n independent trials, each with the same probability p of success.",
+        "ask": "What does the binomial distribution B(n, p) model?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r). The number of ways is n!/(r!(n - r)!).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:13Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0106",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-n1-lp-binomial-probabilities",
+    "expected_seconds": 160,
+    "prompt": "X ~ B(6, 1/2) means that X is the number of successes in 6 independent trials, each with probability 1/2 of success. Given that X ~ B(6, 1/2), find P(X = 3). Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "5/16", "form": "simplest_fraction" },
+    "verify": { "expression": "(6*5*4)/(3*2*1)*(1/2)^3*(1 - 1/2)^3" },
+    "marks": 3,
+    "hint": "Count the ways of choosing which 3 of the 6 trials succeed. Every arrangement of 6 trials has the same probability here.",
+    "explanation": "The number of ways of choosing 3 trials from 6 is (6 × 5 × 4)/(3 × 2 × 1) = 20. Each arrangement has probability (1/2)⁶ = 1/64. P(X = 3) = 20/64 = 5/16.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The binomial distribution B(n, p) models the number of successes in n independent trials, each with the same probability p of success.",
+        "ask": "What does the binomial distribution B(n, p) model?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r). The number of ways is n!/(r!(n - r)!).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:15Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0107",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-n1-lp-binomial-ranges",
+    "expected_seconds": 180,
+    "prompt": "X ~ B(5, 0.1) means that X is the number of successes in 5 independent trials, each with probability 0.1 of success. Given that X ~ B(5, 0.1), find P(X ≤ 1). Give your answer as a decimal.",
+    "answer": { "value": "0.91854" },
+    "verify": { "expression": "(1 - 0.1)^5 + 5*0.1*(1 - 0.1)^4" },
+    "marks": 4,
+    "hint": "X ≤ 1 covers X = 0 and X = 1. Find each probability and add them. One success in 5 trials can happen in 5 ways.",
+    "explanation": "P(X = 0) = 0.9⁵ = 0.59049. P(X = 1) = 5 × 0.1 × 0.9⁴ = 5 × 0.1 × 0.6561 = 0.32805. P(X ≤ 1) = 0.59049 + 0.32805 = 0.91854.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The binomial distribution B(n, p) models the number of successes in n independent trials, each with the same probability p of success.",
+        "ask": "What does the binomial distribution B(n, p) model?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r). The number of ways is n!/(r!(n - r)!).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      },
+      {
+        "statement": "The values of a random variable are mutually exclusive, so the probability of a range of values is found by adding the probabilities of the values in the range.",
+        "ask": "How is the probability that a discrete random variable lies in a range found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:16Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0108",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n1-lp-binomial-ranges",
+    "expected_seconds": 130,
+    "prompt": "X ~ B(4, 0.3) means that X is the number of successes in 4 independent trials, each with probability 0.3 of success. Given that X ~ B(4, 0.3), find P(X ≥ 1). Give your answer as a decimal.",
+    "answer": { "value": "0.7599" },
+    "verify": { "expression": "1 - (1 - 0.3)^4" },
+    "marks": 3,
+    "hint": "'At least one success' is the opposite of 'no successes'. Find P(X = 0) and take it away from 1.",
+    "explanation": "P(X = 0) = 0.7⁴ = 0.2401. P(X ≥ 1) = 1 - 0.2401 = 0.7599.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The binomial distribution B(n, p) models the number of successes in n independent trials, each with the same probability p of success.",
+        "ask": "What does the binomial distribution B(n, p) model?"
+      },
+      {
+        "statement": "For a binomial distribution, P(X ≥ 1) = 1 - P(X = 0), because 'at least one success' is the opposite of 'no successes'.",
+        "ask": "How is the probability of at least one success found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:18Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0109",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-n1-lp-binomial-ranges",
+    "expected_seconds": 190,
+    "prompt": "X ~ B(3, 0.4) means that X is the number of successes in 3 independent trials, each with probability 0.4 of success. Given that X ~ B(3, 0.4), find P(1 ≤ X ≤ 2). Give your answer as a decimal.",
+    "answer": { "value": "0.72" },
+    "verify": { "expression": "3*0.4*(1 - 0.4)^2 + 3*0.4^2*(1 - 0.4)" },
+    "marks": 4,
+    "hint": "Find P(X = 1) and P(X = 2) and add them. With 3 trials there are 3 ways to choose the one success, and 3 ways to choose the two successes.",
+    "explanation": "P(X = 1) = 3 × 0.4 × 0.6² = 3 × 0.4 × 0.36 = 0.432. P(X = 2) = 3 × 0.4² × 0.6 = 3 × 0.16 × 0.6 = 0.288. P(1 ≤ X ≤ 2) = 0.432 + 0.288 = 0.72.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The binomial distribution B(n, p) models the number of successes in n independent trials, each with the same probability p of success.",
+        "ask": "What does the binomial distribution B(n, p) model?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r). The number of ways is n!/(r!(n - r)!).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      },
+      {
+        "statement": "The values of a random variable are mutually exclusive, so the probability of a range of values is found by adding the probabilities of the values in the range.",
+        "ask": "How is the probability that a discrete random variable lies in a range found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:19Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0110",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-n1-lp-the-binomial-as-a-model",
+    "expected_seconds": 170,
+    "prompt": "A biased coin lands heads with probability 0.6 on each toss, and the tosses are independent. The coin is tossed 4 times. Find the probability that it lands heads exactly 3 times. Give your answer as a decimal.",
+    "answer": { "value": "0.3456" },
+    "verify": { "expression": "4*0.6^3*(1 - 0.6)" },
+    "marks": 4,
+    "hint": "There is a fixed number of independent tosses with the same probability each time, so the number of heads is binomial. Count the ways of choosing which 3 of the 4 tosses are heads.",
+    "explanation": "The number of heads follows the binomial distribution B(4, 0.6). There are 4 ways of choosing which 3 tosses are heads (the same as choosing the 1 toss that is tails). P(exactly 3 heads) = 4 × 0.6³ × 0.4 = 4 × 0.216 × 0.4 = 0.3456.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The binomial distribution B(n, p) models the number of successes in n independent trials, each with the same probability p of success.",
+        "ask": "What does the binomial distribution B(n, p) model?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r). The number of ways is n!/(r!(n - r)!).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      },
+      {
+        "statement": "A binomial model is suitable only when there is a fixed number of trials, each trial has two outcomes, the probability of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:21Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0111",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n1-lp-the-binomial-as-a-model",
+    "expected_seconds": 200,
+    "prompt": "A quiz has 5 questions, each with four possible answers. A student guesses every answer, so each answer is correct with probability 1/4, independently of the others. Find the probability that the student gets exactly 2 of the 5 questions correct. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "135/512", "form": "simplest_fraction" },
+    "verify": { "expression": "(5*4)/(2*1)*(1/4)^2*(1 - 1/4)^3" },
+    "marks": 4,
+    "hint": "The number of correct answers is binomial with 5 trials. Count the ways of choosing which 2 questions are correct, then multiply by the probability of one such arrangement.",
+    "explanation": "The number correct follows the binomial distribution B(5, 1/4). The number of ways of choosing 2 questions from 5 is (5 × 4)/(2 × 1) = 10. One arrangement has probability (1/4)² × (3/4)³ = 1/16 × 27/64 = 27/1024. P(exactly 2 correct) = 10 × 27/1024 = 270/1024 = 135/512.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The binomial distribution B(n, p) models the number of successes in n independent trials, each with the same probability p of success.",
+        "ask": "What does the binomial distribution B(n, p) model?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r). The number of ways is n!/(r!(n - r)!).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      },
+      {
+        "statement": "A binomial model is suitable only when there is a fixed number of trials, each trial has two outcomes, the probability of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:22Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n1-0112",
+    "topic": "alevel-maths-n1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-n1-lp-the-binomial-as-a-model",
+    "expected_seconds": 150,
+    "prompt": "Each item made by a machine is defective with probability 0.05, independently of the other items. A sample of 3 items is taken. Find the probability that at least one of the 3 items is defective. Give your answer as a decimal.",
+    "answer": { "value": "0.142625" },
+    "verify": { "expression": "1 - (1 - 0.05)^3" },
+    "marks": 3,
+    "hint": "The number of defective items is binomial with 3 trials. 'At least one' is the opposite of 'none'.",
+    "explanation": "The number defective follows the binomial distribution B(3, 0.05). P(none defective) = 0.95³ = 0.857375. P(at least one defective) = 1 - 0.857375 = 0.142625.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The binomial distribution B(n, p) models the number of successes in n independent trials, each with the same probability p of success.",
+        "ask": "What does the binomial distribution B(n, p) model?"
+      },
+      {
+        "statement": "For a binomial distribution, P(X ≥ 1) = 1 - P(X = 0), because 'at least one success' is the opposite of 'no successes'.",
+        "ask": "How is the probability of at least one success found for a binomial distribution?"
+      },
+      {
+        "statement": "A binomial model is suitable only when there is a fixed number of trials, each trial has two outcomes, the probability of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+        "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:32:24Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]
