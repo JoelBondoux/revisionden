@@ -870,3 +870,65 @@ test('no second law item repeats the numbers of a GCSE Physics forces item or an
     seen.set(key, d.id);
   }
 });
+
+test('resultant forces and motion in a plane (R5) has items, each engine-checked and each with its direction convention', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r5');
+  assert.ok(leaf.length >= 12, `R5 has only ${leaf.length} items`);
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    // A named unknown is declared and has no unit; every other answer has one.
+    const named = d.prompt.match(/[Ff]ind the value of ([a-z])(?![\w(^/])/)?.[1];
+    assert.equal(d.answer.subject, named, `${d.id} does not declare the unknown it names`);
+    if (!named) {
+      assert.ok(['N', '°', 'm/s', 'm/s²'].includes(d.answer.unit), `${d.id} has no unit`);
+    }
+    // An angle is asked for from a stated line, and in a stated sense unless it is between two forces.
+    if (d.answer.unit === '°') {
+      assert.match(
+        d.prompt,
+        /measured anticlockwise from|the angle between the resultant force and the \d+ N force/,
+        `${d.id} asks for a direction without saying how it is measured`,
+      );
+    }
+    // The forces are not all along one line (that is R1 and R2): two directions, an angle, or i and j.
+    assert.match(
+      d.prompt,
+      /\d[ij]\b|\d°|due (north|east)|right angles/,
+      `${d.id} has all its forces along one line`,
+    );
+    // Rounded answers are to 3 significant figures, and the question says so; g is not needed here.
+    if (d.answer.significant_figures !== undefined) {
+      assert.equal(d.answer.significant_figures, 3, d.id);
+      assert.match(d.prompt, /correct to 3 significant figures/, d.id);
+    }
+    assert.doesNotMatch(d.prompt, /\bg = |deceleration|inclined|slope|rough|friction/, d.id);
+  }
+  const kinds = new Set(leaf.map((d) => d.answer.unit ?? 'named'));
+  assert.ok(
+    kinds.has('N') && kinds.has('°') && kinds.has('m/s²'),
+    'magnitude, direction and motion',
+  );
+});
+
+test('no plane forces item (R5) repeats the numbers of a GCSE Physics forces item or an earlier A-Level one', () => {
+  // The plain numbers of a question, and any forces it gives in terms of i and j.
+  const numbers = (d) =>
+    [
+      ...[...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)].map((m) => m[0]).sort(),
+      ...[...d.prompt.matchAll(/\([^()]*\d[ij][^()]*\)/g)].map((m) => m[0]).sort(),
+    ].join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-3-2-|^alevel-maths-(j5|q3|q5|r[1-4])-/.test(d.id));
+  assert.ok(earlier.length >= 50, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r5');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
