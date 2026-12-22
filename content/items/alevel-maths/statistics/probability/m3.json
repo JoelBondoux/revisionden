@@ -1,0 +1,769 @@
+[
+  {
+    "id": "alevel-maths-m3-0101",
+    "topic": "alevel-maths-m3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-m3-lp-what-a-model-predicts",
+    "expected_seconds": 80,
+    "prompt": "A gardener plants 200 seeds. A model assumes that each seed germinates with probability 0.85, independently of the others. Find the expected number of seeds that germinate, according to the model.",
+    "answer": { "value": "170" },
+    "verify": { "expression": "200*0.85" },
+    "marks": 2,
+    "hint": "The model gives every seed the same probability, so the expected number is that fraction of the seeds.",
+    "explanation": "The expected number is n × p = 200 × 0.85 = 170 seeds. This is the expected number, not a certainty: the actual number will vary.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A probability model is a simplified description of a real situation. It rests on assumptions, such as outcomes being equally likely or trials being independent with the same probability each time.",
+        "ask": "What is a probability model, and what does it rest on?"
+      },
+      {
+        "statement": "If each of n trials succeeds with probability p, the expected number of successes is n × p.",
+        "ask": "What is the expected number of successes in n trials with success probability p?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:15:51Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0102",
+    "topic": "alevel-maths-m3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-m3-lp-what-a-model-predicts",
+    "expected_seconds": 110,
+    "prompt": "A spinner has 5 sections. A model assumes that the 5 sections are equally likely and that spins are independent. The spinner is spun 2 times. Find the probability, according to the model, that it lands on the same section both times. Give your answer as a decimal.",
+    "answer": { "value": "0.2" },
+    "verify": { "expression": "5*(1/5)*(1/5)" },
+    "marks": 2,
+    "hint": "Whatever the first spin gives, think about the chance that the second spin matches it. Or add the probabilities for each of the five sections.",
+    "explanation": "For one particular section, P(both spins land on it) = 1/5 × 1/5 = 1/25. There are five sections, so P(same section both times) = 5 × 1/25 = 1/5 = 0.2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A probability model is a simplified description of a real situation. It rests on assumptions, such as outcomes being equally likely or trials being independent with the same probability each time.",
+        "ask": "What is a probability model, and what does it rest on?"
+      },
+      {
+        "statement": "If trials are independent, the probability that all of several results happen is the product of their probabilities.",
+        "ask": "How is the probability of several independent results all happening found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:15:53Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0103",
+    "topic": "alevel-maths-m3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-m3-lp-what-a-model-predicts",
+    "expected_seconds": 100,
+    "prompt": "A call centre uses a model in which each call is answered within one minute with probability 0.7, independently of other calls. Find the probability, according to the model, that all of the next three calls are answered within one minute. Give your answer as a decimal.",
+    "answer": { "value": "0.343" },
+    "verify": { "expression": "0.7^3" },
+    "marks": 2,
+    "hint": "The model says the calls are independent, so multiply the three probabilities.",
+    "explanation": "The calls are independent in the model, so P(all three within one minute) = 0.7 × 0.7 × 0.7 = 0.343.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A probability model is a simplified description of a real situation. It rests on assumptions, such as outcomes being equally likely or trials being independent with the same probability each time.",
+        "ask": "What is a probability model, and what does it rest on?"
+      },
+      {
+        "statement": "If trials are independent, the probability that all of several results happen is the product of their probabilities.",
+        "ask": "How is the probability of several independent results all happening found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:15:55Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0104",
+    "topic": "alevel-maths-m3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-m3-lp-changing-one-assumption",
+    "expected_seconds": 140,
+    "prompt": "A basketball player takes two free throws. A simple model assumes she scores each throw with probability 0.7, independently. A more realistic model keeps 0.7 for the first throw but assumes that, if she misses the first throw, the probability that she scores the second falls to 0.6. Find the probability, according to the more realistic model, that she misses both throws. Give your answer as a decimal.",
+    "answer": { "value": "0.12" },
+    "verify": { "expression": "(1 - 0.7)*(1 - 0.6)" },
+    "marks": 3,
+    "hint": "In the more realistic model the second throw depends on the first. Find the probability of missing the first, then of missing the second given that the first was missed.",
+    "explanation": "P(misses the first) = 1 - 0.7 = 0.3. Given a miss, P(misses the second) = 1 - 0.6 = 0.4. So P(misses both) = 0.3 × 0.4 = 0.12. (The simple model would give 0.3 × 0.3 = 0.09.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A probability model is a simplified description of a real situation. It rests on assumptions, such as outcomes being equally likely or trials being independent with the same probability each time.",
+        "ask": "What is a probability model, and what does it rest on?"
+      },
+      {
+        "statement": "If the probability of a result depends on what happened before, the events are not independent: the probability of a sequence is found by multiplying each probability given what has already happened.",
+        "ask": "How is the probability of a sequence found when later results depend on earlier ones?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:15:57Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0105",
+    "topic": "alevel-maths-m3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-m3-lp-changing-one-assumption",
+    "expected_seconds": 150,
+    "prompt": "A box holds 20 light bulbs, of which 4 are faulty. An inspector picks two bulbs at random. A simple model assumes each bulb picked is faulty with probability 0.2, independently. A more realistic model takes account of the fact that the two bulbs are picked without replacement. Find the probability, according to the more realistic model, that both bulbs are faulty. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "3/95", "form": "simplest_fraction" },
+    "verify": { "expression": "(4/20)*(3/19)" },
+    "marks": 3,
+    "hint": "Without replacement, once one faulty bulb has been picked there is one fewer faulty bulb and one fewer bulb in the box.",
+    "explanation": "P(first is faulty) = 4/20. If it is, 3 faulty bulbs are left among 19, so P(second is faulty) = 3/19. P(both faulty) = 4/20 × 3/19 = 12/380 = 3/95. (The simple model would give 0.2 × 0.2 = 0.04, which is slightly more.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A probability model is a simplified description of a real situation. It rests on assumptions, such as outcomes being equally likely or trials being independent with the same probability each time.",
+        "ask": "What is a probability model, and what does it rest on?"
+      },
+      {
+        "statement": "Taking items without replacement changes the probabilities for later items, so a model that uses the same probability each time is only an approximation.",
+        "ask": "Why is a fixed probability only an approximation when items are taken without replacement?"
+      },
+      {
+        "statement": "If the probability of a result depends on what happened before, the events are not independent: the probability of a sequence is found by multiplying each probability given what has already happened.",
+        "ask": "How is the probability of a sequence found when later results depend on earlier ones?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:15:58Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0106",
+    "topic": "alevel-maths-m3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-m3-lp-changing-one-assumption",
+    "expected_seconds": 160,
+    "prompt": "A shop has four checkouts. A simple model assumes each customer is equally likely to choose any of the four. Records suggest a more realistic model: a customer chooses checkout 1 with probability 0.4 and each of the other three with probability 0.2. In both models customers choose independently. Find the probability, according to the more realistic model, that two customers choose the same checkout. Give your answer as a decimal.",
+    "answer": { "value": "0.28" },
+    "verify": { "expression": "0.4^2 + 3*0.2^2" },
+    "marks": 4,
+    "hint": "Find the probability that both choose checkout 1, and the probability that both choose one particular other checkout. There are three other checkouts.",
+    "explanation": "P(both choose checkout 1) = 0.4 × 0.4 = 0.16. For each of the other three checkouts, P(both choose it) = 0.2 × 0.2 = 0.04. So P(same checkout) = 0.16 + 3 × 0.04 = 0.28. (The simple model would give 4 × 0.25 × 0.25 = 0.25.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A probability model is a simplified description of a real situation. It rests on assumptions, such as outcomes being equally likely or trials being independent with the same probability each time.",
+        "ask": "What is a probability model, and what does it rest on?"
+      },
+      {
+        "statement": "If trials are independent, the probability that all of several results happen is the product of their probabilities.",
+        "ask": "How is the probability of several independent results all happening found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:16:00Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0107",
+    "topic": "alevel-maths-m3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-m3-lp-the-effect-of-a-changed-assumption",
+    "expected_seconds": 170,
+    "prompt": "A tennis player serves twice. Model A assumes each serve is a fault with probability 0.2, independently. Model B keeps 0.2 for the first serve but assumes that, after a fault on the first serve, the probability of a fault on the second rises to 0.35. Find how much greater the probability of two faults is according to model B than according to model A. Give your answer as a decimal.",
+    "answer": { "value": "0.03" },
+    "verify": { "expression": "0.2*0.35 - 0.2*0.2" },
+    "marks": 4,
+    "hint": "Work out the probability of two faults under each model, then take the difference.",
+    "explanation": "Model A: P(two faults) = 0.2 × 0.2 = 0.04. Model B: P(two faults) = 0.2 × 0.35 = 0.07. The difference is 0.07 - 0.04 = 0.03, so Model B makes two faults more likely.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The effect of a more realistic assumption can be measured by working out the same probability under both models and comparing the two answers.",
+        "ask": "How can the effect of changing an assumption in a model be measured?"
+      },
+      {
+        "statement": "If the probability of a result depends on what happened before, the events are not independent: the probability of a sequence is found by multiplying each probability given what has already happened.",
+        "ask": "How is the probability of a sequence found when later results depend on earlier ones?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:16:02Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0108",
+    "topic": "alevel-maths-m3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-m3-lp-the-effect-of-a-changed-assumption",
+    "expected_seconds": 190,
+    "prompt": "A box holds 10 components, of which 3 are defective. Two are taken at random. Model A assumes each one taken is defective with probability 0.3, independently. Model B takes account of the fact that the two are taken without replacement. Find the difference between the probabilities that neither component is defective according to the two models. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "7/300", "form": "simplest_fraction" },
+    "verify": { "expression": "(1 - 0.3)^2 - (7/10)*(6/9)" },
+    "marks": 4,
+    "hint": "Under model A multiply 0.7 by 0.7. Under model B the second probability changes because one good component has gone. Then subtract the smaller answer from the larger.",
+    "explanation": "Model A: P(neither defective) = 0.7 × 0.7 = 0.49 = 147/300. Model B: P(neither defective) = 7/10 × 6/9 = 42/90 = 7/15 = 140/300. The difference is 147/300 - 140/300 = 7/300: a small effect, with model A giving the larger probability.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The effect of a more realistic assumption can be measured by working out the same probability under both models and comparing the two answers.",
+        "ask": "How can the effect of changing an assumption in a model be measured?"
+      },
+      {
+        "statement": "Taking items without replacement changes the probabilities for later items, so a model that uses the same probability each time is only an approximation.",
+        "ask": "Why is a fixed probability only an approximation when items are taken without replacement?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:16:04Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0109",
+    "topic": "alevel-maths-m3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-m3-lp-the-effect-of-a-changed-assumption",
+    "expected_seconds": 160,
+    "prompt": "A courier delivers 400 parcels in a year. Model A assumes each parcel is late with probability 0.05. Model B assumes the 150 parcels delivered in winter are each late with probability 0.08 and the other 250 are each late with probability 0.04. How much greater is the expected number of late parcels under model B than under model A?",
+    "answer": { "value": "2" },
+    "verify": { "expression": "150*0.08 + 250*0.04 - 400*0.05" },
+    "marks": 3,
+    "hint": "Find the expected number of late parcels under each model (number of parcels × probability), then compare.",
+    "explanation": "Under model A the expected number of late parcels is 400 × 0.05 = 20. Under model B it is 150 × 0.08 + 250 × 0.04 = 12 + 10 = 22. The expected number under model B is 22 - 20 = 2 more.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The effect of a more realistic assumption can be measured by working out the same probability under both models and comparing the two answers.",
+        "ask": "How can the effect of changing an assumption in a model be measured?"
+      },
+      {
+        "statement": "If each of n trials succeeds with probability p, the expected number of successes is n × p.",
+        "ask": "What is the expected number of successes in n trials with success probability p?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:16:06Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0110",
+    "topic": "alevel-maths-m3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-m3-lp-critiquing-a-model",
+    "expected_seconds": 90,
+    "prompt": "A model for the weather in a town assumes that each day is wet with probability 0.3, independently of every other day. Which assumption of the model is least realistic?",
+    "options": [
+      "That the probability of a wet day is a number between 0 and 1.",
+      "That each day is either wet or not wet.",
+      "That whether one day is wet is independent of whether the day before was wet.",
+      "That the model can be used for more than one day."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Think about real weather. Does knowing that yesterday was wet tell you anything about today?",
+    "explanation": "Wet days tend to come in spells: if yesterday was wet, today is more likely to be wet than usual. So assuming that days are independent is the least realistic part of the model. The other statements are true of any such model and are not in doubt.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A probability model is a simplified description of a real situation. It rests on assumptions, such as outcomes being equally likely or trials being independent with the same probability each time.",
+        "ask": "What is a probability model, and what does it rest on?"
+      },
+      {
+        "statement": "To critique a model, ask whether each assumption is realistic in the context, and what would change if it were replaced by a more realistic one.",
+        "ask": "How is a probability model critiqued?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:16:07Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0111",
+    "topic": "alevel-maths-m3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-m3-lp-critiquing-a-model",
+    "expected_seconds": 100,
+    "prompt": "Three cards are dealt, one after another, from a shuffled pack of 52 cards that contains 4 aces. A model assumes each card dealt is an ace with probability 4/52, independently of the other cards. Which change would make the model more realistic?",
+    "options": [
+      "Let the probability of an ace change after each card, because the cards dealt are not put back.",
+      "Use a probability of 1/2 for each card, because a card is either an ace or not.",
+      "Keep 4/52 for every card but deal the three cards in a different order.",
+      "Assume that the first card dealt is certain to be an ace."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Once a card has been dealt it is no longer in the pack. What does that do to the chance for the next card?",
+    "explanation": "Once the first card is revealed, the probability that the second card is an ace is 3/51 if the first was an ace, or 4/51 otherwise. The outcomes are therefore dependent. Letting the probability change after each card matches what really happens. An outcome having two possibilities does not make them equally likely, the order of dealing changes nothing, and no card is certain to be an ace.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "Taking items without replacement changes the probabilities for later items, so a model that uses the same probability each time is only an approximation.",
+        "ask": "Why is a fixed probability only an approximation when items are taken without replacement?"
+      },
+      {
+        "statement": "To critique a model, ask whether each assumption is realistic in the context, and what would change if it were replaced by a more realistic one.",
+        "ask": "How is a probability model critiqued?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:16:09Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-m3-0112",
+    "topic": "alevel-maths-m3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-m3-lp-critiquing-a-model",
+    "expected_seconds": 110,
+    "prompt": "A student sits three exam papers. A model assumes she passes each paper with probability 0.8, independently, which gives a probability of 0.512 that she passes all three. A more realistic assumption is that, given that she has passed the earlier papers, the probability that she passes the next one is greater than 0.8 (the first paper stays at 0.8). Compared with the model, what does the more realistic assumption do to the probability that she passes all three?",
+    "options": [
+      "It makes it less than 0.512.",
+      "It makes it greater than 0.512.",
+      "It leaves it at exactly 0.512.",
+      "It makes it greater than 0.8."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "The probability of passing all three is found by multiplying three numbers. Under the new assumption, which of those numbers change, and in which direction?",
+    "explanation": "P(passes all three) = P(passes the first) × P(passes the second, given the first) × P(passes the third, given the first two). The first factor is still 0.8, but the other two are now greater than 0.8, so the product is greater than 0.8 × 0.8 × 0.8 = 0.512. It cannot be greater than 0.8, because it is 0.8 multiplied by two probabilities that are at most 1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference M3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "If the probability of a result depends on what happened before, the events are not independent: the probability of a sequence is found by multiplying each probability given what has already happened.",
+        "ask": "How is the probability of a sequence found when later results depend on earlier ones?"
+      },
+      {
+        "statement": "To critique a model, ask whether each assumption is realistic in the context, and what would change if it were replaced by a more realistic one.",
+        "ask": "How is a probability model critiqued?"
+      },
+      {
+        "statement": "The effect of a more realistic assumption can be measured by working out the same probability under both models and comparing the two answers.",
+        "ask": "How can the effect of changing an assumption in a model be measured?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+        "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T05:20:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference M3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:16:11Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]
