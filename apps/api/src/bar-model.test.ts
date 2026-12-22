@@ -1,0 +1,92 @@
+import { it, expect } from 'vitest';
+import { items, mastery } from '@revisionden/db';
+import { LearnAttemptResponseSchema, LessonResponseSchema, barModel } from '@revisionden/core';
+import { createTestContext, jsonRequest } from './test/helpers';
+import { testTopicTree } from './test/learning-fixtures';
+import { syncContent } from './learning/content-sync';
+import bank from '../../../content/items/gcse-maths-higher/ratio/r5.json';
+
+const topic = 'gcse-maths-h-r5';
+const tree = {
+  ...testTopicTree,
+  topics: [{ id: topic, title: 'Dividing in a ratio', spec_ref: ['R5'] }],
+};
+const verified = (list: typeof bank) =>
+  list.map((i) => ({ ...i, verification: { ...i.verification, status: 'verified' } }));
+
+it('only previews a complete bar model in a weak topic with drafts enabled, keeping the marked question budget', async () => {
+  for (const serveDraftContent of [true, false]) {
+    const t = await createTestContext({ serveDraftContent });
+    try {
+      // Without 0101 (the third source) there is no preview.
+      const others = bank.filter((i) => !i.id.endsWith('0101'));
+      await syncContent(t.db, { topicTrees: [tree], items: verified(others) });
+      const { headers, studentId } = await t.familyStudent('bar_preview');
+      const get = async () => {
+        const r = await t.app.request('/v1/student/learn/lesson?topicId=' + topic + '&count=1', {
+          headers,
+        });
+        expect(r.status).toBe(200);
+        return LessonResponseSchema.parse(await r.json());
+      };
+      expect((await get()).barModel).toBeUndefined();
+      await t.db.insert(mastery).values({ studentId, topicId: topic, value: 0.3 });
+      expect((await get()).barModel).toBeUndefined();
+      await syncContent(t.db, { topicTrees: [tree], items: verified(bank) });
+      const result = await get();
+      expect(result.items).toHaveLength(1);
+      if (serveDraftContent) {
+        expect(result.barModel).toEqual({
+          topic: 'r5',
+          hints: barModel.lessons.r5.map((task) => bank.find((i) => i.id === task.source)!.hint),
+        });
+        expect(barModel.shownSources(topic)).not.toContain(result.items[0]!.contentId);
+        expect(result.draftContent).toBe(true);
+      } else expect(result.barModel).toBeUndefined();
+      // A strong topic gets the ordinary lesson.
+      await t.db.update(mastery).set({ value: 0.9 });
+      expect((await get()).barModel).toBeUndefined();
+    } finally {
+      await t.close();
+    }
+  }
+});
+
+it('never offers a bar-model source as help after a missed question in that topic', async () => {
+  const t = await createTestContext({ serveDraftContent: true });
+  try {
+    await syncContent(t.db, { topicTrees: [tree], items: verified(bank) });
+    const ids = Object.fromEntries(
+      (await t.db.select({ id: items.id, contentId: items.contentId }).from(items)).map((r) => [
+        r.contentId!,
+        r.id,
+      ]),
+    );
+    const { headers, studentId } = await t.familyStudent('bar_help');
+    await t.db.insert(mastery).values({ studentId, topicId: topic, value: 0.3 });
+    const shown = new Set(barModel.shownSources(topic).map((id) => ids[id]));
+    for (const retry of [false, true, false]) {
+      const r = await t.app.request(
+        '/v1/student/learn/attempts',
+        jsonRequest(
+          'POST',
+          {
+            itemId: ids['gcse-maths-h-r5-0102'],
+            answer: '1',
+            timeMs: 1000,
+            mode: 'learn',
+            ...(retry ? { retry } : {}),
+          },
+          headers,
+        ),
+      );
+      expect(r.status).toBe(200);
+      const help = LearnAttemptResponseSchema.parse(await r.json());
+      expect(help.correct).toBe(false);
+      for (const offered of [help.similar, help.easier, help.confidence])
+        expect(shown.has(offered?.id ?? '')).toBe(false);
+    }
+  } finally {
+    await t.close();
+  }
+});

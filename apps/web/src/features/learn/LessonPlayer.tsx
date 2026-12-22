@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { BarModelLesson } from '../interactive/BarModelLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
 import { useOnScreenContent } from '../feedback/details';
 import { LessonAvatar } from '../juice/pip/LessonAvatar';
@@ -143,6 +144,7 @@ function Feedback({
 }
 
 interface LessonPlayerProps {
+  barModel?: import('@revisionden/core').LessonResponse['barModel'];
   title: string;
   items: LearnItem[];
   draftContent: boolean;
@@ -205,6 +207,13 @@ function RightAnswerEffects({ combo }: { combo: number }) {
 export function LessonPlayer(props: LessonPlayerProps) {
   const [ready, setReady] = useState(false);
   const puzzles = props.items.filter((i) => i.type === 'balance');
+  if (!ready && props.barModel)
+    return (
+      <>
+        <BarModelLesson lesson={props.barModel} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
   if (!ready && balance.hasCompleteBalancePrelude(props.items))
     return (
       <>
