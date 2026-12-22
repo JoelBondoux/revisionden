@@ -1517,7 +1517,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   run);
   and quantities and units (P1), 12 draft items in
   `content/items/alevel-maths/mechanics/quantities/p1.json`, 4 learning points with 3 items each
-  (the owner approved all 12 on 2026-12-22, with SI in place of S.I. outside the citations and Q9's
+  (the owner approved all 12 on 2026-12-22, with the abbreviation SI outside the citations and Q9's
   working in the owner's approved wording, a `human-approval` check on each; they stay draft until
   the rest of the verification pipeline runs; 9 numeric answers worked out by the engine: conversions into metres, seconds and kilograms,
   speeds in m/s, an acceleration in m/s², a force, a weight and a mass, with the conversion
