@@ -1581,6 +1581,68 @@ change was made. The tests for this leaf were written and seen to fail before an
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (6 distinct statements); none has an engine proof of its own.
 
+## Items, Statistics: choosing a distribution (N3)
+
+12 draft items in `content/items/alevel-maths/statistics/distributions/n3.json`: 7 numeric and 5
+multiple choice. 4 learning points with 3 items each: reading off a binomial model; where a Normal
+model breaks; when the binomial is not appropriate; which model and why. Every item has a hint and
+an explanation. No engine change was made. The tests for this leaf were written and seen to fail
+before any item was built.
+
+- **Leaves held for an engine check (lead ruling, 2026-12-22).** N2 (the Normal distribution) and
+  O3 (hypothesis tests for the mean of a Normal distribution) **wait on a Normal probability check
+  in the maths engine**: its value check has no Normal distribution function (probed 2026-12-22),
+  so it cannot work out or check a Normal probability. No item exists for either. Supplying the
+  probabilities in the question was considered and rejected, because finding them is most of what
+  N2 asks. The engine check is not in this workstream's lane; the lead has raised it.
+- **What the DfE document says.** Content reference N3 is one statement: "Select an appropriate
+  probability distribution for a context, with appropriate reasoning, including recognising when
+  the binomial or Normal model may not be appropriate". Every item cites it.
+- **No held N2 material.** Items use only the shape of a Normal model in words (continuous,
+  symmetrical, unbounded) and one stated rule. No item asks for a Normal probability; a test holds
+  this.
+- **The 3 standard deviations rule is stated in each question that uses it** (n3-0104 to 0106):
+  "In a Normal model, almost all values lie within 3 standard deviations of the mean." The engine
+  cannot derive it, so it is given, as the outlier rules were on L4; a test holds this.
+- **Numeric answers (7).** Each is the value of an expression of the question's own numbers, worked
+  out by the engine, and all are exact. Three are deliberately light, because the work is reading
+  the model off the context: n3-0101 (p = 1/6), n3-0102 (n = 15, with the 40 a distractor) and
+  n3-0112 (n × p = 2.5); their checks are a single number or product. n3-0103 rearranges n × p = 14.
+  n3-0104 to 0106 show where a Normal model allows impossible values (a waiting time of -3.5
+  minutes, a mark of 23 out of 20, a height of 0 only 1.5 standard deviations below the mean).
+- **Multiple choice keys (5) are the writer's alone**, on this leaf only (lead ruling, 2026-12-22;
+  the cap elsewhere is 3). Choosing a model and saying why is judgement in words that the engine
+  cannot prove. In n3-0107 to 0109 **exactly one binomial condition plainly fails** and the
+  question makes the others hold: no fixed number of trials (tossing until a head); the
+  probability differs between trials (shots from different distances, stated to be independent);
+  the trials are not independent (wet days, with the same probability each day and 7 days).
+  n3-0110 chooses the binomial for a count in a sample from a very large batch; n3-0111 rules out
+  both models for a skewed waiting time. A test caps the keys at 5 and requires four distinct
+  options. **Slots:** five keys cannot all be in different slots of four, so the test requires
+  every slot to be used and none more than twice (they are second, fourth, first, third, second).
+  The lead hand-checks each and flags all five to the owner.
+- **Expected number.** n3-0103 and n3-0112 use n × p, called the "expected number" at the owner's
+  choice (see the review edits below); no item uses the variance of a random variable.
+- **Wrong answers are refused.** Each of the 7 numeric answers was changed (by one in its last
+  digit, or to 1/7); `pnpm content:validate` refused all 7.
+- **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths
+  probability item, an M1 to M3, N1, L3 or L4 item on dev, or another item here; the same
+  comparison was run by hand against the branches not yet on dev and found nothing shared.
+- **Owner's review edits (2026-12-22).** The owner's exact texts were applied to six items; no
+  answer, check or fact changed, and a test holds every new text. (1) n3-0103 and n3-0112 now say
+  "expected number" where they said the model "predicts": the owner chose the term knowingly, for
+  these two items; it is still n × p, and no item calculates the mean of a random variable from
+  its distribution. (2) The explanations of n3-0104 to 0106 now give the probability the Normal
+  model puts on the impossible values: about 5.48%, 6.68% and 6.68%. **These three percentages are
+  writer-supplied (the owner's figures, checked by the lead), not engine-checked**: the engine has
+  no Normal probability check. They appear only in explanations; no question asks for one. (3)
+  n3-0110's key and explanation now say the trials "can be treated as approximately independent",
+  since the sample is taken without replacement from a very large batch.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (6 distinct statements); none has an engine proof of its own.
+
 ## Items, Mechanics: forces that need resolving (R2, second file)
 
 12 more draft items for Newton's second law, in a new file
