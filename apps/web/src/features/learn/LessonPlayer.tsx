@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { LinePlotterLesson } from '../interactive/LinePlotterLesson';
 import { BarModelLesson } from '../interactive/BarModelLesson';
 import { NumberLineLesson } from '../interactive/NumberLineLesson';
+import { MoveCardsLesson } from '../interactive/MoveCardsLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
 import { FactorGrid } from '../interactive/FactorGrid';
 import { useOnScreenContent } from '../feedback/details';
@@ -147,6 +148,7 @@ function Feedback({
 }
 
 interface LessonPlayerProps {
+  moveCards?: import('@revisionden/core').LessonResponse['moveCards'];
   linePlotter?: import('@revisionden/core').LessonResponse['linePlotter'];
   barModel?: import('@revisionden/core').LessonResponse['barModel'];
   numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
@@ -220,6 +222,13 @@ export function LessonPlayer(props: LessonPlayerProps) {
       </>
     );
   const puzzles = props.items.filter((i) => i.type === 'balance');
+  if (!ready && props.moveCards)
+    return (
+      <>
+        <MoveCardsLesson lesson={props.moveCards} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
   if (!ready && props.linePlotter)
     return (
       <>

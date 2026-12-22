@@ -645,6 +645,24 @@ steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally be
 ordinary question, 0105. Only ordinary answers count towards progress and XP. Without all three
 steps and a selectable 0105 the normal lesson runs. See `docs/design/j18/` for the design.
 
+AP11 adds move cards, the balance's written form (`packages/core/src/interactive/move-cards.ts`),
+for GCSE Maths Higher A21 (0112, 0101, 0103: build the equation from the words, then solve it)
+and A5 (0109, 0110, 0102: make x the subject), under the same one-topic weak-spot rule and only
+while drafts are served, because the sources are drafts. A21 0101 and 0103 are typed-working
+questions, so the A21 preview also needs the maths engine that makes them selectable. A card does
+the same to both sides (or, while forming, to the left expression); the algebra is pure core
+functions, each move is described plainly and never says what it gives, and every line on the
+way is one the item itself writes (a core test checks this). An A5 hint describes the first move, so it shows only
+while the line is the starting line; after a move the hint says it is for the starting line and
+points to Undo (`hintFor`; Codex on #1094). A21 hints describe the whole method and always show. A formed equation is right when each
+side has the same value as the item's for every value of the letter (`formed`), so b + 3 + b = 41 and
+2b + 3 = 41 are accepted for b + b + 3 = 41 and solving carries on from the pupil's own line; a puzzle
+is solved when the letter stands alone on the left and the right has the item's answer's value
+(`solved`), whatever route reached it (Codex on #1094). Core tests check this over every line the
+cards can make. The lesson response carries
+`moveCards` (the topic and the three items' own hints); the sources are left out of the marked
+questions, warm-ups and help after a miss in any topic. Nothing is stored per move.
+
 AP5 adds a reusable line-plotter puzzle (`packages/core/src/interactive/line-plotter.ts`), first
 for GCSE Maths Higher A8 (coordinates), under the same one-topic weak-spot rule and only while
 drafts are served, because its source items are drafts. Its three puzzles use A8 0101, 0106 and

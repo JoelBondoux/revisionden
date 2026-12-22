@@ -32,6 +32,7 @@ import {
   numberLine,
   barModel,
   linePlotter,
+  moveCards,
   arrangeInteractivePilot,
   factorGrid,
   createRng,
@@ -236,7 +237,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
 
   /**
    * What may come back as help after a miss. Puzzle sources (AP2's number lines, AP3's grid
-   * examples, AP4's bar models and AP5's grid points) are shown, not marked, so they never return as a similar, easier or confidence
+   * examples, AP4's bar models, AP5's grid points and AP11's move cards) are shown, not marked, so they never return as a similar, easier or confidence
    * question. A confidence question can come from any topic in the subject, so every source is
    * left out, whatever topic was missed.
    */
@@ -247,6 +248,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
           ...factorGrid.allSources(),
           ...barModel.allSources(),
           ...linePlotter.allSources(),
+          ...moveCards.allSources(),
         ]
       : [];
     if (!shown.length) return selectable;
@@ -332,6 +334,31 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
             items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
             draftContent: true,
             linePlotter: { topic: plotTopic, hints: hints as [string, string, string] },
+          });
+        }
+      }
+      // AP11: draft move cards open a weak topic's lesson, using its source items directly.
+      const cardsTopic = config.serveDraftContent
+        ? moveCards.cardsTopicOf(query.topicId)
+        : undefined;
+      if (
+        cardsTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = moveCards.lessons[cardsTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            moveCards: { topic: cardsTopic, hints: hints as [string, string, string] },
           });
         }
       }
