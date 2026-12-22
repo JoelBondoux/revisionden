@@ -1505,7 +1505,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   never proof; no model check has been run);
   and hypothesis tests for a binomial proportion (O2), 12 draft items in
   `content/items/alevel-maths/statistics/hypothesis-testing/o2.json`, 4 learning points with 3
-  items each (9 numeric answers worked out by the engine and exact: p-values, the probabilities of
+  items each (the owner approved all 12 on 2026-12-22, with Q7's working and Q9's prompt in the
+  owner's approved wording, a `human-approval` check on each; they stay draft until the rest of the
+  verification pipeline runs; 9 numeric answers worked out by the engine and exact: p-values, the probabilities of
   critical regions and the probability of incorrectly rejecting the null hypothesis, with p = 1/2
   or n at most 6, each binomial coefficient written into the check by the writer; every question
   states the significance level and whether the test is 1-tail or 2-tail, and every numeric
