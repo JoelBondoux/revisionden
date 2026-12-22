@@ -186,6 +186,12 @@ export function shownSources(topicId: string): string[] {
   const topic = lineTopicOf(topicId);
   return topic ? lessons[topic].map((task) => task.source) : [];
 }
+/**
+ * Every number-line source. Help after a miss can come from any topic in the subject (a
+ * confidence question), so none of these may come back as marked help while drafts are served.
+ */
+export const allSources = (): string[] =>
+  topics.flatMap((t) => lessons[t].map((task) => task.source));
 const minus = (n: number) => String(n).replace('-', '−');
 const flip: Record<Sign, Sign> = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' };
 /** The same move on both sides. Multiplying or dividing by a negative turns the sign round. */

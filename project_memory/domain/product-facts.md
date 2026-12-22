@@ -2573,7 +2573,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   plainly ("Both sides multiplied by 2."), with core tests enforcing it. The one-topic
   weak-spot rule still applies. The preview also needs draft serving, all three selectable
   sources with hints and a separate ordinary question. Only ordinary answers count. The
-  sources never come back as help after a miss in that topic.
+  sources never come back as help after a miss in any topic.
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,
   the pilot's one-tap "Did this help?": item only, no text, one per student and item (unique index, migration 0033), outside the 5 a day); text up to 500 characters with personal
   details refused; device details optional; parents see their family's feedback; never sent to
