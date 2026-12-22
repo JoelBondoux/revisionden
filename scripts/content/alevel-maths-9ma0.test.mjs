@@ -1185,3 +1185,75 @@ test('no plane forces item (R5) repeats the numbers of a GCSE Physics forces ite
     seen.set(key, d.id);
   }
 });
+
+test('mutually exclusive and independent events (M1) has items, each saying which its events are', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m1');
+  assert.ok(leaf.length >= 12, `M1 has only ${leaf.length} items`);
+  const statement =
+    'Understand and use mutually exclusive and independent events when calculating probabilities';
+  let exclusive = 0;
+  let independent = 0;
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      [statement],
+      d.id,
+    );
+    // The question says the events are mutually exclusive or independent: it is never left to be assumed.
+    assert.match(
+      d.prompt,
+      /mutually exclusive|independent/,
+      `${d.id} does not say which its events are`,
+    );
+    if (/mutually exclusive/.test(d.prompt)) exclusive += 1;
+    if (/independent/.test(d.prompt)) independent += 1;
+    // Conditional probability, tree and Venn diagrams and two-way tables belong to M2.
+    assert.doesNotMatch(
+      [d.prompt, d.hint, d.explanation].join(' '),
+      /given that|conditional|tree diagram|Venn|two-way|P\([^)]*\|/i,
+      `${d.id} uses M2 material`,
+    );
+    // The form of the answer is stated: an exact decimal, or a fraction in its simplest form.
+    if (d.answer.form === 'simplest_fraction') {
+      assert.match(d.prompt, /fraction in its simplest form/, d.id);
+      assert.match(d.answer.value, /^\d+\/\d+$/, d.id);
+    } else {
+      assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+      assert.match(d.answer.value, /^0\.\d+$/, d.id);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+    }
+    const p = Number(
+      d.answer.value.includes('/')
+        ? d.answer.value.split('/').reduce((a, b) => a / b)
+        : d.answer.value,
+    );
+    assert.ok(p > 0 && p < 1, `${d.id} is not a probability`);
+  }
+  assert.ok(
+    exclusive >= 3 && independent >= 8,
+    `${exclusive} exclusive, ${independent} independent`,
+  );
+});
+
+test('no M1 item repeats the numbers of a GCSE Maths probability item or another M1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} GCSE Maths probability items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m1');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});

@@ -1404,7 +1404,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   item names its unknown, p, and declares it; forces are in more than one direction in every item;
   no g, slope or friction: the smooth inclined plane is left to R6 by the lead's ruling of
   2026-12-22; no multiple choice; no item shares its numbers with a GCSE Physics forces item or an
-  earlier A-Level one; no model check has been run).
+  earlier A-Level one; no model check has been run);
+  and mutually exclusive and independent events (M1), 12 draft items in
+  `content/items/alevel-maths/statistics/probability/m1.json`, 4 learning points with 3 items each
+  (every answer is the value of an expression of the question's own numbers, worked out by the
+  engine and exact, 10 decimals and 2 fractions in simplest form; every question says in words that
+  its events are mutually exclusive or independent, which a test holds; no conditional
+  probability, tree or Venn diagram or two-way table, which belong to M2; the DfE statement linking
+  to distributions is left for N1 and N2; no multiple choice; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 108 multiple choice items, 91 have no engine check of the option; the engine proves the
   key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 455 items list
