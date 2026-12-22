@@ -634,8 +634,10 @@ In draft previews only, AP3 opens a single weak A4 topic with three local multip
 grids when 0105, 0107 and 0106 are selectable and another ordinary item is available.
 Each cell is a signed product, so negative terms never represent lengths. The grid shows
 the actual expansion for every choice, including unsuccessful ones. Hints and retries
-stay local. The three examples are excluded from subsequent marked items and warm-ups
-in this lesson. In other cases the existing pilot rules below still apply.
+stay local; each hint is the source item's own hint. The three examples are excluded from
+subsequent marked items and warm-ups in this lesson, and never come back as help after a miss
+(a similar, easier or confidence question) in A4 while drafts are served (`helpable` in
+`apps/api/src/routes/learn.ts`). In other cases the existing pilot rules below still apply.
 
 AP1 uses the same one-topic weak-spot rule for Linear equations (A17). The draft `balance`
 steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally before the first

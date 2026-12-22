@@ -4,7 +4,20 @@
  * the content gate: verified only, unless the development flag also serves drafts.
  */
 import { Hono } from 'hono';
-import { and, asc, desc, eq, inArray, isNotNull, ne, sql, type SQL } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  ne,
+  notInArray,
+  or,
+  sql,
+  type SQL,
+} from 'drizzle-orm';
 import { z } from 'zod';
 import {
   LearnAttemptRequestSchema,
@@ -218,6 +231,16 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     return [...warm, ...list.filter((i) => !warmIds.has(i.id))];
   }
 
+  /**
+   * What may come back as help after a miss. AP3's grid examples are shown, not marked, so they
+   * never return as a similar, easier or confidence question in that topic.
+   */
+  function helpable(topicId: string): SQL {
+    if (!config.serveDraftContent || topicId !== factorGrid.TOPIC) return selectable;
+    const shown = factorGrid.challenges.map((task) => task.id);
+    return and(selectable, or(isNull(items.contentId), notInArray(items.contentId, shown)))!;
+  }
+
   app.get('/lesson', async (c) => {
     const query = LessonQuerySchema.parse(c.req.query());
     const studentId = c.var.student.studentId;
@@ -232,7 +255,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       // AP3 uses existing A4 items as local demonstrations. Preserve W8 as the fallback.
       if (
         config.serveDraftContent &&
-        query.topicId === 'gcse-maths-h-a4' &&
+        query.topicId === factorGrid.TOPIC &&
         showsInteractivePilot({
           mastery: (await masteryByTopic(studentId)).get(query.topicId),
           topicCount: topicIds.length,
@@ -563,7 +586,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     // Help after a miss: a similar question (unless this was the retry), an easier one for a
     // step down after a second miss, and a confidence question the student got right before.
     const missed = timed && (!marked.correct || helped);
-    const pickable = missed ? await pickableFor(db, studentId, selectable) : selectable;
+    const pickable = missed ? await pickableFor(db, studentId, helpable(row.topicId)) : selectable;
     const help = missed
       ? {
           similar: input.retry ? null : await findSimilar(db, pickable, studentId, row, now),

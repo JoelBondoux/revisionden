@@ -8,6 +8,8 @@ for (const task of challenges) {
       const item = bank.find((i) => i.id === task.id)!;
       expect(item.verification.checks.every((c) => c.result === 'pass')).toBe(true);
       expect(item.prompt).toBe(task.prompt);
+      // The hint state shows the verified item's own hint, never new maths.
+      expect(task.hint).toBe(item.hint);
       const matches = task.choices.map((c) => expand(task, c)).filter((r) => r.correct);
       expect(matches).toHaveLength(1);
       expect(matches[0]!.brackets.replaceAll('−', '-')).toBe(item.options![item.answer!.option!]);

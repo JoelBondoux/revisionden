@@ -2502,7 +2502,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   product owner (Cloudflare Email Routing).
 - AP3 is a draft-only A4 alternative for a single weak topic with selectable 0105, 0107
   and 0106 and a separate practice item. It uses signed multiplication grids to teach
-  factorising. The three examples and all moves stay outside marking. W8 remains the fallback.
+  factorising. The three examples and all moves stay outside marking, and the examples never
+  return as help after a miss. Each puzzle hint is the source item's own hint. W8 remains the
+  fallback.
 - Interactive lesson pilot (owner, 2026-11-26; built W8): area model for factorising x² + bx + c
   (A4), b and c positive only; shown first in the A4 lesson when A4 mastery is below 60 (not at
   60, not with no history, not in unit or subject lessons); explore, 2 guided, 1 typed, then the

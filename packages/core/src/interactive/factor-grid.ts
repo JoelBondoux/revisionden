@@ -12,6 +12,8 @@ export type Challenge = {
   hint: string;
   choices: Option[];
 };
+/** The topic whose lesson opens with the grids (A4). */
+export const TOPIC = 'gcse-maths-h-a4';
 export const challenges: Challenge[] = [
   {
     id: 'gcse-maths-h-a4-0105',
@@ -21,7 +23,7 @@ export const challenges: Challenge[] = [
     c: 12,
     title: 'Find the pair',
     instruction: 'Pick two numbers for the brackets.',
-    hint: 'Each pair multiplies to 12. Which pair also adds to 7?',
+    hint: 'Look for two numbers that multiply to 12 and add to 7.',
     choices: factorPairs(12).map(([p, q]) => ({ p, q, label: p + ' and ' + q })),
   },
   {
@@ -32,7 +34,7 @@ export const challenges: Challenge[] = [
     c: 3,
     title: 'Swap the numbers',
     instruction: 'Put 1 and 3 in the brackets. Which goes first?',
-    hint: 'The 2x multiplies the number in the second bracket. Try both orders.',
+    hint: 'Try brackets that start (2x ...)(x ...) and expand each option to see which gives 7x in the middle.',
     choices: [
       { p: 3, q: 1, label: '3 then 1' },
       { p: 1, q: 3, label: '1 then 3' },
@@ -44,9 +46,9 @@ export const challenges: Challenge[] = [
     a: 1,
     b: 0,
     c: -49,
-    title: 'Make the x terms vanish',
+    title: 'Choose the signs',
     instruction: 'Choose signs for the two sevens.',
-    hint: 'The sevens must multiply to −49. Their x terms must cancel.',
+    hint: '49 is a square number, so think about a difference of two squares.',
     choices: [
       { p: 7, q: 7, label: 'Both plus' },
       { p: 7, q: -7, label: 'Opposite signs' },
