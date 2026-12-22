@@ -1229,7 +1229,15 @@ probed with a right and a wrong answer for every numeric item before any was wri
   asks "Which force forms a Newton's third law pair with the weight of the book?", and r4-0112 adds
   "The part of the string between A and the pulley is horizontal." No option, answer, working or
   check changed; a test holds both wordings.
-- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. The leaf's quote is
+- **After a capped review (2026-12-22).** Two fixes. Citations (lead ruling, citations only): DfE
+  reference R4 reads in full "Understand and use Newton’s third law; equilibrium of forces on a
+  particle and motion in a straight line (...); application to problems involving smooth pulleys
+  and connected particles", and the leaf carries only the middle part. r4-0101 to 0103 now also
+  cite "Understand and use Newton’s third law", and r4-0107 to 0112 also cite "application to
+  problems involving smooth pulleys and connected particles"; both are exact, same page. Working
+  (owner's wording): r4-0108's explanation stopped at "T = 1200 + 3000" and now ends "= 4200 N".
+  No prompt, option, answer or check changed; a test holds the citations and the ending.
+- **Quotes.** 21 of 21 citations exact against the DfE document, across the 12 items. The leaf's quote is
   the part of the DfE statement that this leaf covers. No Pearson document was opened or quoted, no
   item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All

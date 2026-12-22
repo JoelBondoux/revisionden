@@ -1216,3 +1216,28 @@ test("the owner's review edits to the third law and connected particles items (R
     ),
   );
 });
+
+test('the R4 items cite the part of the DfE statement they rest on, and r4-0108 finishes its working', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r4');
+  const own = 'equilibrium of forces on a particle and motion in a straight line';
+  const third = 'Understand and use Newton’s third law';
+  const pulleys = 'application to problems involving smooth pulleys and connected particles';
+  for (const d of leaf) {
+    const n = Number(d.id.slice(-2));
+    const wanted = n <= 3 ? [own, third] : n >= 7 ? [own, pulleys] : [own];
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      wanted,
+      `${d.id} cites the wrong statements`,
+    );
+    for (const c of d.citations) {
+      assert.equal(c.location, d.citations[0].location, d.id);
+      assert.equal(c.sha256, d.citations[0].sha256, d.id);
+    }
+  }
+  const truck = items.find((x) => x.id === 'alevel-maths-r4-0108');
+  assert.ok(
+    truck.explanation.endsWith('so T = 1200 + 3000 = 4200 N.'),
+    'r4-0108 stops before its answer',
+  );
+});
