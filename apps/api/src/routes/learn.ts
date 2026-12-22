@@ -4,7 +4,20 @@
  * the content gate: verified only, unless the development flag also serves drafts.
  */
 import { Hono } from 'hono';
-import { and, asc, desc, eq, inArray, isNotNull, ne, sql, type SQL } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  ne,
+  notInArray,
+  or,
+  sql,
+  type SQL,
+} from 'drizzle-orm';
 import { z } from 'zod';
 import {
   LearnAttemptRequestSchema,
@@ -16,6 +29,7 @@ import {
   comboBonusXp,
   INTERACTIVE_PILOT_TAG,
   balance,
+  linePlotter,
   arrangeInteractivePilot,
   createRng,
   helpedMasteryScore,
@@ -217,6 +231,17 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     return [...warm, ...list.filter((i) => !warmIds.has(i.id))];
   }
 
+  /**
+   * What may come back as help after a miss. AP5's line-plotter sources are shown, not marked, so
+   * they never return as a similar, easier or confidence question. A confidence question can come
+   * from any topic in the subject, so every source is left out, whatever topic was missed.
+   */
+  function helpable(): SQL {
+    const shown = config.serveDraftContent ? linePlotter.allSources() : [];
+    if (!shown.length) return selectable;
+    return and(selectable, or(isNull(items.contentId), notInArray(items.contentId, shown)))!;
+  }
+
   app.get('/lesson', async (c) => {
     const query = LessonQuerySchema.parse(c.req.query());
     const studentId = c.var.student.studentId;
@@ -228,6 +253,31 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         await loadItems(studentId, inArray(items.topicId, topicIds)),
         (r) => lookAlikeGroup(r.item),
       );
+      // AP5: a draft line plotter opens a weak topic's lesson, using its source items directly.
+      const plotTopic = config.serveDraftContent
+        ? linePlotter.plotTopicOf(query.topicId)
+        : undefined;
+      if (
+        plotTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = linePlotter.lessons[plotTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            linePlotter: { topic: plotTopic, hints: hints as [string, string, string] },
+          });
+        }
+      }
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
       const show =
         loaded.some(isPilotStep) &&
@@ -539,7 +589,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     // Help after a miss: a similar question (unless this was the retry), an easier one for a
     // step down after a second miss, and a confidence question the student got right before.
     const missed = timed && (!marked.correct || helped);
-    const pickable = missed ? await pickableFor(db, studentId, selectable) : selectable;
+    const pickable = missed ? await pickableFor(db, studentId, helpable()) : selectable;
     const help = missed
       ? {
           similar: input.retry ? null : await findSimilar(db, pickable, studentId, row, now),

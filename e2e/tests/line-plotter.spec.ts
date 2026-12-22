@@ -1,0 +1,95 @@
+import { test, expect } from '@playwright/test';
+import { axeWhenSettled, WCAG_TAGS } from './support/axe';
+
+// Synthetic hints (not educational). The points come from the built core lessons.
+const hints = ['First clue', 'Second clue', 'Third clue'];
+const moves = [
+  { keys: ['Left', 'Left', 'Left', 'Down', 'Down'], at: '(−3, −2)' },
+  { keys: [...Array(6).fill('Right'), ...Array(5).fill('Up')], at: '(2, 4)' },
+  { keys: ['Left', 'Left', 'Down'], at: '(−2, −1)' },
+];
+
+async function open(page: import('@playwright/test').Page) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({
+      json: {
+        draftContent: true,
+        linePlotter: { topic: 'a8', hints },
+        items: [
+          {
+            topicId: 'gcse-maths-h-a8',
+            topicTitle: 'Maths',
+            draft: true,
+            id: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a05',
+            type: 'short_answer',
+            prompt: 'Ordinary question',
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto('/learn/topic/gcse-maths-h-a8');
+  return page.locator('.line-plotter');
+}
+
+test('line plotter works by keyboard and drag, fits the screen and records no moves', async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  const area = await open(page);
+  const status = area.getByRole('status');
+  const press = async (name: string) => {
+    const b = area.getByRole('button', { name, exact: true });
+    await expect(b).toBeInViewport({ ratio: 1 });
+    await b.press('Enter');
+  };
+  for (const [i, m] of moves.entries()) {
+    if (i === 0) {
+      // Drag the point to the far corner, then put it back by keyboard on the grid.
+      const box = (await area.locator('.plot-grid').boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.15, { steps: 6 });
+      await page.mouse.up();
+      // The drag lands on the nearest corner to the pointer, up and to the right.
+      await expect(status).toHaveText(/^Pip: Point at \([1-5], [1-5]\)\.$/);
+      const [x, y] = (await status.innerText()).match(/\d+/g)!.map(Number);
+      await area.getByRole('group', { name: 'Grid' }).focus();
+      for (let k = 0; k < x!; k++) await page.keyboard.press('ArrowLeft');
+      for (let k = 0; k < y!; k++) await page.keyboard.press('ArrowDown');
+      await expect(status).toHaveText('Pip: Point at (0, 0).');
+      await press('Check');
+      await expect(status).toHaveText('Pip: Try again. ' + hints[0]);
+      const audit = await axeWhenSettled(page, (b) =>
+        b.include('.line-plotter').withTags(WCAG_TAGS),
+      );
+      expect(audit.violations).toEqual([]);
+    }
+    for (const key of m.keys) await press(key);
+    await expect(status).toHaveText('Pip: Point at ' + m.at + '.');
+    await press('Check');
+    await expect(status).toContainText('Spot on!');
+    // One screen at 390 × 844, the phone size the puzzles are designed for.
+    if (page.viewportSize()!.width === 390)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        845,
+      );
+    await press(i === 2 ? 'Try a question' : 'Next puzzle');
+  }
+  await expect(page.getByText('Ordinary question')).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
+test('line plotter fits 320 px with 200% text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  const area = await open(page);
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  await area.getByRole('button', { name: 'Left', exact: true }).press('Enter');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

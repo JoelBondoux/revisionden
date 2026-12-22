@@ -635,6 +635,19 @@ steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally be
 ordinary question, 0105. Only ordinary answers count towards progress and XP. Without all three
 steps and a selectable 0105 the normal lesson runs. See `docs/design/j18/` for the design.
 
+AP5 adds a reusable line-plotter puzzle (`packages/core/src/interactive/line-plotter.ts`), first
+for GCSE Maths Higher A8 (coordinates), under the same one-topic weak-spot rule and only while
+drafts are served, because its source items are drafts. Its three puzzles use A8 0101, 0106 and
+0103 directly: the pupil drags, taps or moves (buttons or arrow keys) a point on a −5 to 5 grid
+to the point the item asks for; given points are drawn as the prompt gives them. The lesson
+response carries `linePlotter` (the topic and the three items' own hints) beside the ordinary
+questions, which leave out the three sources, including as warm-ups and as help after a miss in
+any topic (a confidence question can come from anywhere in the subject; `helpable` and
+`linePlotter.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another
+ordinary question, the normal lesson runs. Only ordinary answers count; nothing is stored per
+move. Puzzle text follows the lead's ruling of 22 Dec: the item's own prompt, hint and
+explanation, or interface text that tests prove states no maths.
+
 The owner pulled one interactive (Brilliant-style) lesson forward from Stage 4 as a pilot:
 factorising quadratics (spec A4) with an area model, scope A only (x² + bx + c with b and c
 positive whole numbers; negatives later).
