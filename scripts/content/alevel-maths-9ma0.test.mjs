@@ -1674,3 +1674,86 @@ test("the owner's review edits to the M2 items are kept", () => {
     'If it rains, P(bus not late) = 1 - 0.4 = 0.6. P(rains and bus not late) = 0.3 × 0.6 = 0.18. The figure 0.1 is for mornings without rain and is not needed.',
   );
 });
+
+test('quantities and units (P1) has items in S.I. units only, each naming the unit it wants, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-p1');
+  assert.ok(leaf.length >= 12, `P1 has only ${leaf.length} items`);
+  const fundamental =
+    'Understand and use fundamental quantities and units in the S.I. system: length, time, mass';
+  const derived =
+    'Understand and use derived quantities and units: velocity, acceleration, force, weight';
+  const cited = new Set();
+  // The unit a number question asks for, as the question words it.
+  const asked = {
+    m: /in metres/,
+    s: /in seconds/,
+    kg: /in kilograms/,
+    N: /in newtons/,
+    'm/s': /in m\/s(?!²)/,
+    'm/s²': /in m\/s²/,
+  };
+  for (const d of leaf) {
+    assert.equal(d.citations.length, 1, d.id);
+    assert.ok(
+      [fundamental, derived].includes(d.citations[0].quote),
+      `${d.id} cites something that is not a P1 statement`,
+    );
+    cited.add(d.citations[0].quote);
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    // Metric units only, and no moment: the DfE statement that names it is not an exact match.
+    assert.doesNotMatch(
+      text,
+      /\b(miles?|feet|foot|inch(es)?|yards?|pounds?|ounces?|mph|moments?|diagram)\b/i,
+      `${d.id} is out of this leaf's plan`,
+    );
+    if (d.type !== 'numeric') continue;
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.ok(asked[d.answer.unit], `${d.id} answers in ${d.answer.unit}, not an S.I. unit of P1`);
+    assert.match(d.prompt, asked[d.answer.unit], `${d.id} does not name the unit it wants`);
+    // A weight needs g, and the question gives it.
+    if (/weight/i.test(d.prompt)) {
+      assert.match(d.prompt, /Take g = 9\.8 m\/s²\./, `${d.id} does not state g`);
+      assert.equal(d.answer.significant_figures, 2, d.id);
+    }
+    if (d.answer.significant_figures !== undefined)
+      assert.match(
+        d.prompt,
+        new RegExp(`correct to ${d.answer.significant_figures} significant figures`),
+        d.id,
+      );
+  }
+  assert.equal(cited.size, 2, 'both P1 statements are cited');
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9);
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.length} writer-only keys`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} repeats an option`,
+    );
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no P1 item repeats the numbers of another A-Level Mechanics item or another P1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = items.filter((d) => /^alevel-maths-[qrs]\d-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 130, `only ${earlier.length} earlier Mechanics items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-p1' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});

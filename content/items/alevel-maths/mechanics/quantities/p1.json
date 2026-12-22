@@ -1,0 +1,750 @@
+[
+  {
+    "id": "alevel-maths-p1-0101",
+    "topic": "alevel-maths-p1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-p1-lp-length-time-and-mass-in-si-units",
+    "expected_seconds": 60,
+    "prompt": "A cyclist rides 3.6 km along a straight road and then walks a further 250 m in the same direction. Find the total distance travelled, in metres.",
+    "answer": { "value": "3850", "unit": "m" },
+    "verify": { "expression": "3.6*1000 + 250" },
+    "marks": 1,
+    "hint": "Change the kilometres into metres first: 1 km = 1000 m.",
+    "explanation": "3.6 km = 3.6 × 1000 = 3600 m. The total distance is 3600 + 250 = 3850 m.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In the S.I. system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
+        "ask": "What are the S.I. units of length, time and mass?"
+      },
+      {
+        "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
+        "ask": "How are km, cm, mm, tonnes, grams, hours and minutes changed into metres, kilograms and seconds?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use fundamental quantities and units in the S.I. system: length, time, mass",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:11Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0102",
+    "topic": "alevel-maths-p1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-p1-lp-length-time-and-mass-in-si-units",
+    "expected_seconds": 70,
+    "prompt": "A machine runs without stopping for 2 hours and 15 minutes. Find this time in seconds.",
+    "answer": { "value": "8100", "unit": "s" },
+    "verify": { "expression": "2*3600 + 15*60" },
+    "marks": 2,
+    "hint": "1 hour = 3600 seconds and 1 minute = 60 seconds.",
+    "explanation": "2 hours = 2 × 3600 = 7200 s and 15 minutes = 15 × 60 = 900 s. The time is 7200 + 900 = 8100 s.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In the S.I. system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
+        "ask": "What are the S.I. units of length, time and mass?"
+      },
+      {
+        "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
+        "ask": "How are km, cm, mm, tonnes, grams, hours and minutes changed into metres, kilograms and seconds?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use fundamental quantities and units in the S.I. system: length, time, mass",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:13Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0103",
+    "topic": "alevel-maths-p1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-p1-lp-length-time-and-mass-in-si-units",
+    "expected_seconds": 100,
+    "prompt": "An empty crate has a mass of 0.45 tonnes. It is loaded with 36 tins, each of mass 425 g. Find the total mass of the crate and the tins, in kilograms.",
+    "answer": { "value": "465.3", "unit": "kg" },
+    "verify": { "expression": "0.45*1000 + 36*425/1000" },
+    "marks": 2,
+    "hint": "Change both masses into kilograms before adding: 1 tonne = 1000 kg and 1 kg = 1000 g.",
+    "explanation": "The crate has mass 0.45 × 1000 = 450 kg. The tins have mass 36 × 425 = 15 300 g = 15.3 kg. The total mass is 450 + 15.3 = 465.3 kg.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In the S.I. system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
+        "ask": "What are the S.I. units of length, time and mass?"
+      },
+      {
+        "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
+        "ask": "How are km, cm, mm, tonnes, grams, hours and minutes changed into metres, kilograms and seconds?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use fundamental quantities and units in the S.I. system: length, time, mass",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:15Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0104",
+    "topic": "alevel-maths-p1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-p1-lp-velocity-and-acceleration-in-si-units",
+    "expected_seconds": 80,
+    "prompt": "A train travels along a straight track at a constant speed of 54 km/h. Find the speed of the train in m/s.",
+    "answer": { "value": "15", "unit": "m/s" },
+    "verify": { "expression": "54*1000/3600" },
+    "marks": 2,
+    "hint": "54 km/h means 54 km in 1 hour. Write that as metres in seconds.",
+    "explanation": "54 km = 54 000 m and 1 hour = 3600 s, so the speed is 54 000 ÷ 3600 = 15 m/s.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its S.I. unit is the metre per second (m/s).",
+        "ask": "What is the S.I. unit of velocity, and why?"
+      },
+      {
+        "statement": "To change a speed in km/h into m/s, multiply by 1000 and divide by 3600.",
+        "ask": "How is a speed in km/h changed into m/s?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use derived quantities and units: velocity, acceleration, force, weight",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:16Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0105",
+    "topic": "alevel-maths-p1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-p1-lp-velocity-and-acceleration-in-si-units",
+    "expected_seconds": 110,
+    "prompt": "A runner moves along a straight path at a constant speed and covers 2.4 km in 8 minutes. Find the speed of the runner in m/s.",
+    "answer": { "value": "5", "unit": "m/s" },
+    "verify": { "expression": "2.4*1000/(8*60)" },
+    "marks": 2,
+    "hint": "Change the distance into metres and the time into seconds, then divide.",
+    "explanation": "2.4 km = 2400 m and 8 minutes = 8 × 60 = 480 s. The speed is 2400 ÷ 480 = 5 m/s.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its S.I. unit is the metre per second (m/s).",
+        "ask": "What is the S.I. unit of velocity, and why?"
+      },
+      {
+        "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
+        "ask": "How are km, cm, mm, tonnes, grams, hours and minutes changed into metres, kilograms and seconds?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use derived quantities and units: velocity, acceleration, force, weight",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:18Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0106",
+    "topic": "alevel-maths-p1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-p1-lp-velocity-and-acceleration-in-si-units",
+    "expected_seconds": 150,
+    "prompt": "A car moves along a straight road with constant acceleration. Its velocity increases from 36 km/h to 90 km/h in 12 seconds. Find the acceleration of the car in m/s².",
+    "answer": { "value": "1.25", "unit": "m/s²" },
+    "verify": { "expression": "(90 - 36)*1000/3600/12" },
+    "marks": 3,
+    "hint": "Change both velocities into m/s first. The acceleration is the change in velocity divided by the time.",
+    "explanation": "36 km/h = 36 000 ÷ 3600 = 10 m/s and 90 km/h = 90 000 ÷ 3600 = 25 m/s. The change in velocity is 25 - 10 = 15 m/s, in 12 s, so the acceleration is 15 ÷ 12 = 1.25 m/s².",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Acceleration is a derived quantity: a change in velocity divided by a time. Its S.I. unit is the metre per second squared (m/s²).",
+        "ask": "What is the S.I. unit of acceleration, and why?"
+      },
+      {
+        "statement": "To change a speed in km/h into m/s, multiply by 1000 and divide by 3600.",
+        "ask": "How is a speed in km/h changed into m/s?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use derived quantities and units: velocity, acceleration, force, weight",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:19Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0107",
+    "topic": "alevel-maths-p1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-p1-lp-force-and-weight-in-newtons",
+    "expected_seconds": 80,
+    "prompt": "A trolley of mass 350 g moves in a straight line on a smooth horizontal table with an acceleration of 4 m/s². Find the magnitude of the resultant force on the trolley, in newtons.",
+    "answer": { "value": "1.4", "unit": "N" },
+    "verify": { "expression": "350/1000*4" },
+    "marks": 2,
+    "hint": "A force in newtons is a mass in kilograms multiplied by an acceleration in m/s². Change the mass first.",
+    "explanation": "350 g = 0.35 kg. The resultant force is mass × acceleration = 0.35 × 4 = 1.4 N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Force is a derived quantity. Its S.I. unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
+        "ask": "What is one newton in terms of kilograms, metres and seconds?"
+      },
+      {
+        "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
+        "ask": "How are km, cm, mm, tonnes, grams, hours and minutes changed into metres, kilograms and seconds?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use derived quantities and units: velocity, acceleration, force, weight",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:21Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0108",
+    "topic": "alevel-maths-p1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-p1-lp-force-and-weight-in-newtons",
+    "expected_seconds": 90,
+    "prompt": "A steel girder has a mass of 3.5 tonnes. Take g = 9.8 m/s². Find the weight of the girder in newtons. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "34000", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "3.5*1000*9.8" },
+    "marks": 2,
+    "hint": "Weight is mass × g, with the mass in kilograms.",
+    "explanation": "3.5 tonnes = 3500 kg. The weight is 3500 × 9.8 = 34 300 N, which is 34 000 N correct to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Weight is a force, so it is measured in newtons. The weight of an object of mass m is mg, where g is the acceleration due to gravity.",
+        "ask": "What kind of quantity is weight, and how is it found from mass?"
+      },
+      {
+        "statement": "1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 tonne = 1000 kg, 1 kg = 1000 g, 1 hour = 60 minutes and 1 minute = 60 seconds, so 1 hour = 3600 seconds.",
+        "ask": "How are km, cm, mm, tonnes, grams, hours and minutes changed into metres, kilograms and seconds?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use derived quantities and units: velocity, acceleration, force, weight",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:22Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0109",
+    "topic": "alevel-maths-p1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-p1-lp-force-and-weight-in-newtons",
+    "expected_seconds": 110,
+    "prompt": "A packing case has a weight of 0.588 kN. Take g = 9.8 m/s². Find the mass of the packing case in kilograms. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "60", "significant_figures": 2, "unit": "kg" },
+    "verify": { "expression": "0.588*1000/9.8" },
+    "marks": 2,
+    "hint": "Change the weight into newtons (1 kN = 1000 N), then use weight = mass × g.",
+    "explanation": "0.588 kN = 588 N. Mass = weight ÷ g = 588 ÷ 9.8 = 60 kg.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Weight is a force, so it is measured in newtons. The weight of an object of mass m is mg, where g is the acceleration due to gravity.",
+        "ask": "What kind of quantity is weight, and how is it found from mass?"
+      },
+      {
+        "statement": "Force is a derived quantity. Its S.I. unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
+        "ask": "What is one newton in terms of kilograms, metres and seconds?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use derived quantities and units: velocity, acceleration, force, weight",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:24Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0110",
+    "topic": "alevel-maths-p1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-p1-lp-naming-quantities-and-units",
+    "expected_seconds": 50,
+    "prompt": "In the S.I. system some quantities are fundamental and others are derived from them. Which one of these is a fundamental quantity?",
+    "options": ["Force", "Velocity", "Mass", "Weight"],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "A fundamental quantity has a unit of its own that is not built from other units.",
+    "explanation": "Mass is a fundamental quantity, measured in kilograms. Velocity (m/s) is derived from length and time, and force and weight (both in newtons, 1 N = 1 kg m/s²) are derived from mass, length and time.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "In the S.I. system, length is measured in metres (m), time in seconds (s) and mass in kilograms (kg). These are fundamental quantities: their units are not built from other units.",
+        "ask": "What are the S.I. units of length, time and mass?"
+      },
+      {
+        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its S.I. unit is the metre per second (m/s).",
+        "ask": "What is the S.I. unit of velocity, and why?"
+      },
+      {
+        "statement": "Force is a derived quantity. Its S.I. unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
+        "ask": "What is one newton in terms of kilograms, metres and seconds?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use fundamental quantities and units in the S.I. system: length, time, mass",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:25Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0111",
+    "topic": "alevel-maths-p1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-p1-lp-naming-quantities-and-units",
+    "expected_seconds": 50,
+    "prompt": "Which of these is the S.I. unit of acceleration?",
+    "options": ["m/s²", "m/s", "N", "kg m/s"],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Acceleration is a change in velocity divided by a time. What do you get when you divide m/s by s?",
+    "explanation": "Acceleration is a change in velocity (m/s) divided by a time (s), so its unit is m/s². m/s is the unit of velocity and N is the unit of force.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "Acceleration is a derived quantity: a change in velocity divided by a time. Its S.I. unit is the metre per second squared (m/s²).",
+        "ask": "What is the S.I. unit of acceleration, and why?"
+      },
+      {
+        "statement": "Velocity is a derived quantity: a displacement divided by a time. Its S.I. unit is the metre per second (m/s).",
+        "ask": "What is the S.I. unit of velocity, and why?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use derived quantities and units: velocity, acceleration, force, weight",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:27Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-p1-0112",
+    "topic": "alevel-maths-p1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-p1-lp-naming-quantities-and-units",
+    "expected_seconds": 70,
+    "prompt": "The newton (N) is the S.I. unit of force. Which of these is the same as 1 N?",
+    "options": ["1 kg m/s", "1 kg/s²", "1 kg m²/s²", "1 kg m/s²"],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Force = mass × acceleration. Multiply the unit of mass by the unit of acceleration.",
+    "explanation": "Force = mass × acceleration, so its unit is the unit of mass (kg) multiplied by the unit of acceleration (m/s²): 1 N = 1 kg m/s².",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference P1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "Force is a derived quantity. Its S.I. unit is the newton (N): 1 N is the force that gives a mass of 1 kg an acceleration of 1 m/s², so 1 N = 1 kg m/s².",
+        "ask": "What is one newton in terms of kilograms, metres and seconds?"
+      },
+      {
+        "statement": "Acceleration is a derived quantity: a change in velocity divided by a time. Its S.I. unit is the metre per second squared (m/s²).",
+        "ask": "What is the S.I. unit of acceleration, and why?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+        "quote": "Understand and use derived quantities and units: velocity, acceleration, force, weight",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference P1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:45:29Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]
