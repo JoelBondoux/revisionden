@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { NumberLineLesson } from '../interactive/NumberLineLesson';
+import { MoveCardsLesson } from '../interactive/MoveCardsLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
 import { useOnScreenContent } from '../feedback/details';
 import { LessonAvatar } from '../juice/pip/LessonAvatar';
@@ -144,6 +145,7 @@ function Feedback({
 }
 
 interface LessonPlayerProps {
+  moveCards?: import('@revisionden/core').LessonResponse['moveCards'];
   numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
   title: string;
   items: LearnItem[];
@@ -207,6 +209,13 @@ function RightAnswerEffects({ combo }: { combo: number }) {
 export function LessonPlayer(props: LessonPlayerProps) {
   const [ready, setReady] = useState(false);
   const puzzles = props.items.filter((i) => i.type === 'balance');
+  if (!ready && props.moveCards)
+    return (
+      <>
+        <MoveCardsLesson lesson={props.moveCards} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
   if (!ready && props.numberLine)
     return (
       <>

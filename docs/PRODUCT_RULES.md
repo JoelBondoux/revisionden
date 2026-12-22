@@ -635,6 +635,17 @@ steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally be
 ordinary question, 0105. Only ordinary answers count towards progress and XP. Without all three
 steps and a selectable 0105 the normal lesson runs. See `docs/design/j18/` for the design.
 
+AP11 adds move cards, the balance's written form (`packages/core/src/interactive/move-cards.ts`),
+for GCSE Maths Higher A21 (0112, 0101, 0103: build the equation from the words, then solve it)
+and A5 (0109, 0110, 0102: make x the subject), under the same one-topic weak-spot rule and only
+while drafts are served, because the sources are drafts. A21 0101 and 0103 are typed-working
+questions, so the A21 preview also needs the maths engine that makes them selectable. A card does
+the same to both sides (or, while forming, to the left expression); the algebra is pure core
+functions, each move is described plainly and never says what it gives, and every line on the
+way is one the item itself writes (a core test checks this). The lesson response carries
+`moveCards` (the topic and the three items' own hints); the sources are left out of the marked
+questions, warm-ups and help after a miss in any topic. Nothing is stored per move.
+
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true

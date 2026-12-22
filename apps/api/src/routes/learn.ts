@@ -30,6 +30,7 @@ import {
   INTERACTIVE_PILOT_TAG,
   balance,
   numberLine,
+  moveCards,
   arrangeInteractivePilot,
   createRng,
   helpedMasteryScore,
@@ -236,7 +237,11 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
    * they never return as a similar, easier or confidence question in that topic.
    */
   function helpable(topicId: string): SQL {
-    const shown = config.serveDraftContent ? numberLine.shownSources(topicId) : [];
+    // AP11's move-card sources are left out in any topic: a confidence question can come from
+    // anywhere in the subject.
+    const shown = config.serveDraftContent
+      ? [...numberLine.shownSources(topicId), ...moveCards.allSources()]
+      : [];
     if (!shown.length) return selectable;
     return and(selectable, or(isNull(items.contentId), notInArray(items.contentId, shown)))!;
   }
@@ -252,6 +257,31 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         await loadItems(studentId, inArray(items.topicId, topicIds)),
         (r) => lookAlikeGroup(r.item),
       );
+      // AP11: draft move cards open a weak topic's lesson, using its source items directly.
+      const cardsTopic = config.serveDraftContent
+        ? moveCards.cardsTopicOf(query.topicId)
+        : undefined;
+      if (
+        cardsTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = moveCards.lessons[cardsTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            moveCards: { topic: cardsTopic, hints: hints as [string, string, string] },
+          });
+        }
+      }
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
       const lineTopic = config.serveDraftContent
         ? numberLine.lineTopicOf(query.topicId)

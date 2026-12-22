@@ -2559,6 +2559,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   marking from 0105. The pilot needs all three steps and a selectable 0105. It adds no XP. The scene is drawn from the active look's tokens and drawing style in every look, light and
   dark. In Rainbow Parade the rainbow is only on the ground stripe and in sparkles, not on every
   prop (owner's note). Puzzle moves are never stored.
+- AP11 adds draft move-card puzzles (the balance's written form) for A21 (0112, 0101, 0103:
+  build the equation from the words, then solve) and A5 (0109, 0110, 0102: make x the subject).
+  Same weak-spot and draft rules; A21 also needs the maths engine (two sources are typed
+  working). Every line on the way is one the item writes; moves are described plainly.
 - AP2 adds draft number-line starts for GCSE Maths Higher N1 (ordering), P3 (probability)
   and A22 (linear inequalities). A22 reuses the animated balance with a tilt guided by
   the inequality. A move that does not isolate x shows the resulting load until the pupil
