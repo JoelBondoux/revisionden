@@ -1192,7 +1192,8 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   of its own; in a lesson or puzzle it sits at the end of the lesson's own header row (beside
   Pip; the row wraps at 320px with text at 200%), or in the layout's Pip row when a lesson screen
   has no header of its own, so it never floats over a question, answer box or puzzle (lead's
-  request, 22 Dec; `e2e/tests/lesson-bug-button.spec.ts`); on other focused and public screens
+  request, 22 Dec; `e2e/tests/lesson-bug-button.spec.ts`); the lesson's header sits outside its answer form, so sending a
+  bug report never submits or re-sends the answer (Codex on #1096); on other focused and public screens
   (welcome, About) it sits in a corner, with room left below the page. It is hidden during timed papers and Test mode
   questions. It opens the bug report
   sheet straight away, with the current screen filled in. Students can turn the icon off in

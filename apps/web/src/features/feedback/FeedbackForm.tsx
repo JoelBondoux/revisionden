@@ -80,6 +80,9 @@ export function FeedbackForm({ initialKind, route, variant = 'page', onClose }: 
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    // A second guard: React passes a submit up its own tree, so a report sent from a sheet inside
+    // another form (a lesson) must never reach that form's submit (Codex P1 on #1096).
+    event.stopPropagation();
     if (!kind) return setError('Choose what kind of feedback this is.');
     if (findPersonalDetails(text)) return setError(PERSONAL_DETAILS_MESSAGE);
     const body: FeedbackRequest = { kind };
