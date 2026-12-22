@@ -1180,6 +1180,10 @@ any item was built.
   `pnpm content:validate` refused all 9.
 - **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths sampling
   item or another item here.
+- **Owner's review edits (2026-12-22).** Two wording changes at the owner's request: k1-0104's
+  prompt now describes the list as divided into 45 consecutive groups of equal size with one name
+  taken from the same position in each, and k1-0111 says "40 adults who live in the town". No
+  answer, option, working or check changed; a test holds both wordings.
 - **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All

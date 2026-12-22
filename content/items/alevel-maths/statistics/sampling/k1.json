@@ -180,7 +180,7 @@
     "difficulty": 1,
     "learning_point": "alevel-maths-k1-lp-random-and-equal-interval-samples",
     "expected_seconds": 80,
-    "prompt": "A membership list has 900 names, numbered from 1 to 900. A sample of 45 names is to be taken by choosing names at equal intervals down the list. Find the interval between one chosen name and the next.",
+    "prompt": "A membership list has 900 names, numbered from 1 to 900. The list is divided into 45 consecutive groups of equal size. One name is selected from the same position in each group. Find the interval between successive selected names.",
     "answer": { "value": "20" },
     "verify": { "expression": "900/45" },
     "marks": 2,
@@ -607,7 +607,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-k1-lp-choosing-and-criticising-a-method",
     "expected_seconds": 100,
-    "prompt": "A researcher wants to know what the adults in a town think of its bus service. She interviews 40 people who are waiting at the bus station on a Tuesday morning. Which statement correctly names her method and gives a fair criticism of it?",
+    "prompt": "A researcher wants to know what the adults in a town think of its bus service. She interviews 40 adults who live in the town who are waiting at the bus station on a Tuesday morning. Which statement correctly names her method and gives a fair criticism of it?",
     "options": [
       "Opportunity sampling: it is quick, but people at the bus station are more likely than other adults in the town to use buses, so the sample is likely to be biased.",
       "Simple random sampling: every adult in the town was equally likely to be chosen, so the sample cannot be biased.",
