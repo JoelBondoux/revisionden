@@ -1367,8 +1367,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   magnitude of its deceleration; no multiple choice; no item shares its numbers with a GCSE Physics
   forces item or an earlier A-Level one; no model check has been run);
   and weight and motion under gravity (R3), 12 draft items in
-  `content/items/alevel-maths/mechanics/forces/r3.json`, 4 learning points with 3 items each (every
-  answer is the value of an expression of the question's own numbers, worked out and rounded by the
+  `content/items/alevel-maths/mechanics/forces/r3.json`, 4 learning points with 3 items each (the
+  owner approved all 12 as written on 2026-12-17, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out and rounded by the
   engine; every item states the g it uses, 9.8 or 9.81 m/s², and asks for the figures that value
   supports, 2 or 3, which a test holds; g = 10 is not used; every item converts a unit, combines
   the weight with another force or goes on a step, so none is W = mg alone; a signed answer has
