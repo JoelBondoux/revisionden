@@ -1387,6 +1387,10 @@ before any item was built.
   item, an M1 item on dev or another item here. It caught one while the items were being written
   (m2-0112), whose numbers were changed before anything was committed. M1 was not on dev when this
   was written; the same comparison was run by hand against its branch and found nothing shared.
+- **Owner's review edits (2026-12-22).** m2-0106's prompt was reworded at the owner's request (the
+  person is chosen from the whole survey, and the question asks for "the number of people who own
+  both"). m2-0109's prompt and explanation say "not late" where they said "on time". No answer or
+  check changed; a test holds the three texts.
 - **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All

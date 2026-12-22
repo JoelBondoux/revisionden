@@ -1489,3 +1489,21 @@ test('no M2 item repeats the numbers of a GCSE Maths probability item, an M1 ite
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edits to the M2 items are kept", () => {
+  const survey = items.find((x) => x.id === 'alevel-maths-m2-0106');
+  assert.equal(
+    survey.prompt,
+    'In a survey of 150 people, 60 own a bicycle. A person is chosen at random from the survey. Given that this person owns a bicycle, the probability that they also own a car is 0.45. Find the number of people who own both.',
+  );
+  const bus = items.find((x) => x.id === 'alevel-maths-m2-0109');
+  assert.ok(
+    bus.prompt.endsWith(
+      'Find the probability that, on a given morning, it rains and the bus is not late. Give your answer as a decimal.',
+    ),
+  );
+  assert.equal(
+    bus.explanation,
+    'If it rains, P(bus not late) = 1 - 0.4 = 0.6. P(rains and bus not late) = 0.3 × 0.6 = 0.18. The figure 0.1 is for mornings without rain and is not needed.',
+  );
+});
