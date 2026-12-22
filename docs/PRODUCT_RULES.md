@@ -630,6 +630,16 @@ with a check constraint). It appears in the family data download. Existing enrol
 
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
+In draft previews only, AP3 opens a single weak A4 topic with three local multiplication
+grids when 0105, 0107 and 0106 are selectable and another ordinary item is available.
+Each cell is a signed product, so negative terms never represent lengths. The grid shows
+the actual expansion for every choice, including unsuccessful ones. Hints and retries
+stay local; each hint is the source item's own hint. The three examples are excluded from
+subsequent marked items and warm-ups in this lesson, and never come back as help after a miss
+(a similar, easier or confidence question) in any topic while drafts are served, because a
+confidence question can come from anywhere in the subject (`factorGrid.allSources`, `helpable` in
+`apps/api/src/routes/learn.ts`). In other cases the existing pilot rules below still apply.
+
 AP1 uses the same one-topic weak-spot rule for Linear equations (A17). The draft `balance`
 steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally before the first
 ordinary question, 0105. Only ordinary answers count towards progress and XP. Without all three
@@ -648,6 +658,36 @@ points to Undo (`hintFor`; Codex on #1094). A21 hints describe the whole method 
 `moveCards` (the topic and the three items' own hints); the sources are left out of the marked
 questions, warm-ups and help after a miss in any topic. Nothing is stored per move.
 
+AP5 adds a reusable line-plotter puzzle (`packages/core/src/interactive/line-plotter.ts`), first
+for GCSE Maths Higher A8 (coordinates), under the same one-topic weak-spot rule and only while
+drafts are served, because its source items are drafts. Its three puzzles use A8 0101, 0106 and
+0103 directly: the pupil drags, taps or moves (buttons or arrow keys) a point on a −5 to 5 grid
+to the point the item asks for; given points are drawn as the prompt gives them. Grid lines,
+axes and the point reach 3:1 against the card in every look (decision 0012; checked in
+`e2e/tests/line-plotter.spec.ts`, because the contrast sweep does not read SVG strokes). The lesson
+response carries `linePlotter` (the topic and the three items' own hints) beside the ordinary
+questions, which leave out the three sources, including as warm-ups and as help after a miss in
+any topic (a confidence question can come from anywhere in the subject; `helpable` and
+`linePlotter.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another
+ordinary question, the normal lesson runs. Only ordinary answers count; nothing is stored per
+move. Puzzle text follows the lead's ruling of 22 Dec: the item's own prompt, hint and
+explanation, or interface text that tests prove states no maths.
+AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
+GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
+while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,
+0112 and 0101 directly: split the bar into parts, choose what one part is worth (the bar works
+out what the parts come to), then tap the share the question asks for. The lesson response
+carries `barModel` (the topic and the three items' own hints) beside the ordinary questions,
+which leave out the three sources, including as warm-ups and as help after a miss in any topic
+(a confidence question can come from anywhere in the subject; `helpable` and
+`barModel.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another ordinary
+question, the normal lesson runs. Only ordinary answers count.
+
+Puzzle text states only maths a source item states (lead ruling, 22 Dec): the prompt is the
+item's own, every hint is the item's own hint, a solved puzzle shows the item's explanation, and
+anything else is interface text that states no maths. Core and component tests reject digits,
+relation symbols and maths words in interface text. The two shares are hatched and dotted, each
+with a label, never colour alone. Nothing is stored per move.
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true
