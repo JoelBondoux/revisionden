@@ -1,0 +1,854 @@
+[
+  {
+    "id": "alevel-maths-r5-0101",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-r5-lp-resultant-of-two-forces",
+    "expected_seconds": 80,
+    "prompt": "Two horizontal forces act on a particle: 7.5 N due east and 4 N due north. Find the magnitude of the resultant force.",
+    "answer": { "value": "8.5", "unit": "N" },
+    "verify": { "expression": "sqrt(7.5^2 + 4^2)" },
+    "marks": 2,
+    "hint": "The two forces are at right angles, so the resultant is the hypotenuse of a right-angled triangle with the forces as its other two sides.",
+    "explanation": "The forces are at right angles, so the magnitude of the resultant is √(7.5² + 4²) = √(56.25 + 16) = √72.25 = 8.5 N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of several forces on a particle is the single force with the same effect: it is their vector sum.",
+        "ask": "What is the resultant of the forces acting on a particle?"
+      },
+      {
+        "statement": "When two forces act at right angles, the resultant has magnitude √(P² + Q²), and the angle θ it makes with the force P satisfies tan θ = Q/P.",
+        "ask": "How are the magnitude and direction of the resultant of two perpendicular forces found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:27Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0102",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r5-lp-resultant-of-two-forces",
+    "expected_seconds": 100,
+    "prompt": "Two horizontal forces act on a particle: 24 N due north and 11 N due east. Find the angle between the resultant force and the 24 N force. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "24.6", "significant_figures": 3, "unit": "°" },
+    "verify": { "expression": "arctan(11/24)*180/pi" },
+    "marks": 2,
+    "hint": "Draw the two forces at right angles. The angle you want is at the 24 N force, so the 11 N force is opposite it and the 24 N force is adjacent.",
+    "explanation": "The forces are at right angles. If θ is the angle between the resultant and the 24 N force, tan θ = 11/24, so θ = 24.62...°, which is 24.6° to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of several forces on a particle is the single force with the same effect: it is their vector sum.",
+        "ask": "What is the resultant of the forces acting on a particle?"
+      },
+      {
+        "statement": "When two forces act at right angles, the resultant has magnitude √(P² + Q²), and the angle θ it makes with the force P satisfies tan θ = Q/P.",
+        "ask": "How are the magnitude and direction of the resultant of two perpendicular forces found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:29Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0103",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r5-lp-resultant-of-two-forces",
+    "expected_seconds": 150,
+    "prompt": "Two forces, of magnitude 9 N and 6 N, act on a particle. The angle between the directions of the two forces is 50°. Find the magnitude of the resultant force. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "13.7", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "sqrt((9 + 6*cos(50*pi/180))^2 + (6*sin(50*pi/180))^2)" },
+    "marks": 4,
+    "hint": "Resolve the 6 N force along the 9 N force and at right angles to it. Add the parts along the 9 N force, then combine the two totals.",
+    "explanation": "Resolve along the 9 N force: 9 + 6 cos 50° = 9 + 3.856... = 12.856... N. At right angles to it: 6 sin 50° = 4.596... N. The magnitude of the resultant is √(12.856...² + 4.596...²) = 13.65... N, which is 13.7 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A force of magnitude F at an angle θ to a direction has component F cos θ in that direction and F sin θ in the perpendicular direction.",
+        "ask": "What are the components of a force F at an angle θ to a given direction?"
+      },
+      {
+        "statement": "To add forces that are not along one line, resolve each into two perpendicular directions, add the components in each direction, then combine the two totals.",
+        "ask": "How are forces in different directions added?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:31Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0104",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-r5-lp-resolving-a-force",
+    "expected_seconds": 70,
+    "prompt": "A force of 46 N acts at an angle of 35° above the horizontal. Find the horizontal component of the force. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "37.7", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "46*cos(35*pi/180)" },
+    "marks": 2,
+    "hint": "The horizontal direction is the one the 35° is measured from, so the horizontal component uses the cosine of the angle.",
+    "explanation": "The horizontal component is 46 cos 35° = 37.68... N, which is 37.7 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A force of magnitude F at an angle θ to a direction has component F cos θ in that direction and F sin θ in the perpendicular direction.",
+        "ask": "What are the components of a force F at an angle θ to a given direction?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:33Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0105",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r5-lp-resolving-a-force",
+    "expected_seconds": 120,
+    "prompt": "A sledge is pulled along level snow by a rope. The tension in the rope is 90 N and the rope is at 28° above the horizontal. A horizontal resistance of 52 N acts on the sledge. Find the resultant horizontal force on the sledge in the direction of motion. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "27.5", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "90*cos(28*pi/180) - 52" },
+    "marks": 3,
+    "hint": "Only the horizontal part of the tension pulls the sledge forwards. Find it, then take away the resistance.",
+    "explanation": "The horizontal component of the tension is 90 cos 28° = 79.46... N. The resultant horizontal force is 79.46... - 52 = 27.46... N, which is 27.5 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A force of magnitude F at an angle θ to a direction has component F cos θ in that direction and F sin θ in the perpendicular direction.",
+        "ask": "What are the components of a force F at an angle θ to a given direction?"
+      },
+      {
+        "statement": "The resultant of several forces on a particle is the single force with the same effect: it is their vector sum.",
+        "ask": "What is the resultant of the forces acting on a particle?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:35Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0106",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r5-lp-resolving-a-force",
+    "expected_seconds": 150,
+    "prompt": "A barge is towed along a straight canal by two horizontal ropes, one from each bank. One rope has tension 3200 N and makes an angle of 20° with the direction of the canal. The other has tension 2800 N and makes an angle of 25° with the direction of the canal, on the other side. Find the total force from the two ropes in the direction of the canal. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "5540", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "3200*cos(20*pi/180) + 2800*cos(25*pi/180)" },
+    "marks": 4,
+    "hint": "Resolve each tension along the canal. Both of these components point the same way, so they add.",
+    "explanation": "Along the canal the tensions have components 3200 cos 20° = 3007.0... N and 2800 cos 25° = 2537.6... N. Their total is 5544.6... N, which is 5540 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A force of magnitude F at an angle θ to a direction has component F cos θ in that direction and F sin θ in the perpendicular direction.",
+        "ask": "What are the components of a force F at an angle θ to a given direction?"
+      },
+      {
+        "statement": "To add forces that are not along one line, resolve each into two perpendicular directions, add the components in each direction, then combine the two totals.",
+        "ask": "How are forces in different directions added?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:37Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0107",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-r5-lp-dynamics-in-i-and-j",
+    "expected_seconds": 130,
+    "prompt": "A particle of mass 2.5 kg is at rest on a smooth horizontal plane. Two horizontal forces, (9i + 4j) N and (-3i + 4j) N, then act on it and no other horizontal force does. Find the speed of the particle after 3.5 seconds.",
+    "answer": { "value": "14", "unit": "m/s" },
+    "verify": {
+      "expression": "norm(f + h)/2.5*3.5",
+      "mode": "matrix",
+      "where": { "f": "[[9], [4]]", "h": "[[-3], [4]]" }
+    },
+    "marks": 3,
+    "hint": "Add the two forces to find the resultant, and find its magnitude. Use F = ma for the acceleration, then v = u + at from rest.",
+    "explanation": "The resultant force is (9 - 3)i + (4 + 4)j = (6i + 8j) N, of magnitude √(6² + 8²) = 10 N. The acceleration has magnitude 10/2.5 = 4 m/s², in a fixed direction. Starting from rest, the speed after 3.5 s is 4 × 3.5 = 14 m/s.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Forces given in terms of i and j are added by adding the i components and the j components separately.",
+        "ask": "How are forces written in terms of i and j added?"
+      },
+      {
+        "statement": "In two dimensions Newton's second law is F = ma as a vector equation, where F is the resultant force: the acceleration is in the direction of the resultant force and has magnitude |F|/m.",
+        "ask": "What does Newton's second law say about the direction and size of the acceleration of a particle in a plane?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:39Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0108",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r5-lp-dynamics-in-i-and-j",
+    "expected_seconds": 120,
+    "prompt": "Two forces, (2i + 7j) N and (5i - 3j) N, are the only forces acting on a particle of mass 3 kg. Find the angle that the acceleration of the particle makes with the direction of i, measured anticlockwise from i. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "29.7", "significant_figures": 3, "unit": "°" },
+    "verify": {
+      "expression": "arctan(entry(f + h, 2, 1)/entry(f + h, 1, 1))*180/pi",
+      "mode": "matrix",
+      "where": { "f": "[[2], [7]]", "h": "[[5], [-3]]" }
+    },
+    "marks": 3,
+    "hint": "The acceleration is in the direction of the resultant force. Add the forces, then use the j and i components of the resultant to find the angle.",
+    "explanation": "The resultant force is (2 + 5)i + (7 - 3)j = (7i + 4j) N. The acceleration is in the direction of the resultant, whatever the mass. Both components are positive, so the angle anticlockwise from i is θ with tan θ = 4/7: θ = 29.74...°, which is 29.7° to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Forces given in terms of i and j are added by adding the i components and the j components separately.",
+        "ask": "How are forces written in terms of i and j added?"
+      },
+      {
+        "statement": "In two dimensions Newton's second law is F = ma as a vector equation, where F is the resultant force: the acceleration is in the direction of the resultant force and has magnitude |F|/m.",
+        "ask": "What does Newton's second law say about the direction and size of the acceleration of a particle in a plane?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:41Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0109",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r5-lp-dynamics-in-i-and-j",
+    "expected_seconds": 170,
+    "prompt": "Two forces, (pi + 6j) N and (8i - 14j) N, are the only forces acting on a particle, where p is a constant. The particle accelerates in the direction of the vector (3i - 4j). Find the value of p.",
+    "answer": { "value": "-2", "subject": "p" },
+    "verify": { "expression": "3*(6 - 14)/(-4) - 8" },
+    "marks": 4,
+    "hint": "The acceleration is parallel to the resultant force. Write the resultant in terms of p, then make its i and j components in the ratio 3 to -4.",
+    "explanation": "The resultant force is ((p + 8)i - 8j) N. It is in the direction of the acceleration, so it is a positive multiple of (3i - 4j). The j components give -8 = -4 × 2, so the multiple is 2, and the i components give p + 8 = 3 × 2 = 6. So p = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Forces given in terms of i and j are added by adding the i components and the j components separately.",
+        "ask": "How are forces written in terms of i and j added?"
+      },
+      {
+        "statement": "In two dimensions Newton's second law is F = ma as a vector equation, where F is the resultant force: the acceleration is in the direction of the resultant force and has magnitude |F|/m.",
+        "ask": "What does Newton's second law say about the direction and size of the acceleration of a particle in a plane?"
+      },
+      {
+        "statement": "Two vectors are parallel when one is a multiple of the other, so their i and j components are in the same ratio.",
+        "ask": "When are two vectors parallel?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:43Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0110",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-r5-lp-three-or-more-forces",
+    "expected_seconds": 120,
+    "prompt": "Three horizontal forces act on a particle: 20 N due east, 14 N due north and 9 N due west. Find the magnitude of the resultant force. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "17.8", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "sqrt((20 - 9)^2 + 14^2)" },
+    "marks": 3,
+    "hint": "Combine the two forces that lie along the east-west line first. What is left is two forces at right angles.",
+    "explanation": "East-west: 20 - 9 = 11 N due east. North: 14 N. These are at right angles, so the magnitude of the resultant is √(11² + 14²) = √317 = 17.80... N, which is 17.8 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of several forces on a particle is the single force with the same effect: it is their vector sum.",
+        "ask": "What is the resultant of the forces acting on a particle?"
+      },
+      {
+        "statement": "To add forces that are not along one line, resolve each into two perpendicular directions, add the components in each direction, then combine the two totals.",
+        "ask": "How are forces in different directions added?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:45Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0111",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r5-lp-three-or-more-forces",
+    "expected_seconds": 180,
+    "prompt": "Three forces act on a particle in the x-y plane: 18 N in the positive x-direction, 25 N at 60° anticlockwise from the positive x-direction, and 10 N in the negative y-direction. Find the angle that the resultant force makes with the positive x-direction, measured anticlockwise from it. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "20.9", "significant_figures": 3, "unit": "°" },
+    "verify": { "expression": "arctan((25*sin(60*pi/180) - 10)/(18 + 25*cos(60*pi/180)))*180/pi" },
+    "marks": 5,
+    "hint": "Resolve the 25 N force into x and y components. Add all the x components and all the y components, then use the two totals to find the angle.",
+    "explanation": "x-direction: 18 + 25 cos 60° = 18 + 12.5 = 30.5 N. y-direction: 25 sin 60° - 10 = 21.65... - 10 = 11.65... N. Both totals are positive, so the angle anticlockwise from the positive x-direction is θ with tan θ = 11.65.../30.5: θ = 20.90...°, which is 20.9° to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A force of magnitude F at an angle θ to a direction has component F cos θ in that direction and F sin θ in the perpendicular direction.",
+        "ask": "What are the components of a force F at an angle θ to a given direction?"
+      },
+      {
+        "statement": "To add forces that are not along one line, resolve each into two perpendicular directions, add the components in each direction, then combine the two totals.",
+        "ask": "How are forces in different directions added?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:47Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r5-0112",
+    "topic": "alevel-maths-r5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r5-lp-three-or-more-forces",
+    "expected_seconds": 160,
+    "prompt": "A boat of mass 450 kg is moving on a lake. At one instant the horizontal forces on it are a driving force of 900 N forwards, a resistance of 380 N backwards, and a force of 300 N from the wind at right angles to the direction the boat is heading. Find the magnitude of the acceleration of the boat at this instant. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "1.33", "significant_figures": 3, "unit": "m/s²" },
+    "verify": { "expression": "sqrt((900 - 380)^2 + 300^2)/450" },
+    "marks": 4,
+    "hint": "Combine the forwards and backwards forces first. Find the magnitude of the resultant of that and the wind force, then use F = ma.",
+    "explanation": "Along the heading: 900 - 380 = 520 N forwards. The wind force of 300 N is at right angles to this, so the resultant has magnitude √(520² + 300²) = √360400 = 600.3... N. From F = ma, the acceleration has magnitude 600.3.../450 = 1.334... m/s², which is 1.33 m/s² to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of several forces on a particle is the single force with the same effect: it is their vector sum.",
+        "ask": "What is the resultant of the forces acting on a particle?"
+      },
+      {
+        "statement": "To add forces that are not along one line, resolve each into two perpendicular directions, add the components in each direction, then combine the two totals.",
+        "ask": "How are forces in different directions added?"
+      },
+      {
+        "statement": "In two dimensions Newton's second law is F = ma as a vector equation, where F is the resultant force: the acceleration is in the direction of the resultant force and has magnitude |F|/m.",
+        "ask": "What does Newton's second law say about the direction and size of the acceleration of a particle in a plane?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+        "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T00:50:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R5); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T00:55:50Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-22."
+        }
+      ]
+    }
+  }
+]
