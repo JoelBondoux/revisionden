@@ -688,7 +688,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-m1-lp-independent-trials-in-context",
     "expected_seconds": 130,
-    "prompt": "An archer hits the target with probability 0.6 on each shot, independently of every other shot. Find the probability that the archer's first hit is on the third shot. Give your answer as a decimal.",
+    "prompt": "An archer hits the target with probability 0.6 on each shot. The outcomes of all shots are mutually independent. Find the probability that the archer's first hit is on the third shot. Give your answer as a decimal.",
     "answer": { "value": "0.096" },
     "verify": { "expression": "(1 - 0.6)^2*0.6" },
     "marks": 3,

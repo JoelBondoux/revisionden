@@ -1373,3 +1373,11 @@ test('no M1 item repeats the numbers of a GCSE Maths probability item or another
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edit to the M1 items is kept", () => {
+  const archer = items.find((x) => x.id === 'alevel-maths-m1-0112');
+  assert.equal(
+    archer.prompt,
+    "An archer hits the target with probability 0.6 on each shot. The outcomes of all shots are mutually independent. Find the probability that the archer's first hit is on the third shot. Give your answer as a decimal.",
+  );
+});

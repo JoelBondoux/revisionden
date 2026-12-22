@@ -1333,6 +1333,9 @@ was made. The tests for this leaf were written and seen to fail before any item 
 - **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths probability item
   or another item here. It caught one while the items were being written (m1-0105), whose numbers
   were changed before anything was committed.
+- **Owner's review edit (2026-12-22).** m1-0112's prompt was reworded at the owner's request to
+  say "The outcomes of all shots are mutually independent." No answer, working, hint or check
+  changed; a test holds the whole prompt.
 - **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
