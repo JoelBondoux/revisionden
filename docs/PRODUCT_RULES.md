@@ -654,7 +654,12 @@ the same to both sides (or, while forming, to the left expression); the algebra 
 functions, each move is described plainly and never says what it gives, and every line on the
 way is one the item itself writes (a core test checks this). An A5 hint describes the first move, so it shows only
 while the line is the starting line; after a move the hint says it is for the starting line and
-points to Undo (`hintFor`; Codex on #1094). A21 hints describe the whole method and always show. The lesson response carries
+points to Undo (`hintFor`; Codex on #1094). A21 hints describe the whole method and always show. A formed equation is right when each
+side has the same value as the item's for every value of the letter (`formed`), so b + 3 + b = 41 and
+2b + 3 = 41 are accepted for b + b + 3 = 41 and solving carries on from the pupil's own line; a puzzle
+is solved when the letter stands alone on the left and the right has the item's answer's value
+(`solved`), whatever route reached it (Codex on #1094). Core tests check this over every line the
+cards can make. The lesson response carries
 `moveCards` (the topic and the three items' own hints); the sources are left out of the marked
 questions, warm-ups and help after a miss in any topic. Nothing is stored per move.
 

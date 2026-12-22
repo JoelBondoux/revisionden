@@ -36,7 +36,8 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
   }
   function check() {
     if (forming) {
-      if (moveCards.equationText(now) !== task.form!.target) return say(ui.retry + ' ' + hint);
+      // Any order of cards that says the same as the item's equation is right (Codex P2).
+      if (!moveCards.formed(task, now)) return say(ui.retry + ' ' + hint);
       if (task.cards.length) {
         setForming(false);
         setHistory([now]);

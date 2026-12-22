@@ -168,3 +168,108 @@ it('keeps an A5 hint to the starting line', () => {
   expect(cards.hintFor(a21, 'item hint', moved, start)).toBe('item hint');
   for (const t of cards.lessons.a5) expect(t.hintAt).toBe('start');
 });
+
+const play = (start: cards.Equation, deck: cards.Card[]) =>
+  deck.reduce<cards.Equation>((eq, card) => cards.apply(eq, card)!, start);
+const onLeft = (card: cards.Card) => ({ ...card, side: 'left' }) as cards.Card;
+
+it('accepts any formed equation equal to the item’s, in any order (Codex P2)', () => {
+  const task = cards.lessons.a21[2];
+  const start = { left: task.form!.start, right: task.form!.right };
+  const formed = (deck: cards.Card[]) => play(start, deck.map(onLeft));
+  const b = { kind: 'add', k: 1, letter: 'b' } as cards.Card;
+  const three = { kind: 'add', k: 3 } as cards.Card;
+  const twice = { kind: 'mul', k: 2 } as cards.Card;
+  expect(cards.formed(task, formed([b, three]))).toBe(true);
+  expect(cards.formed(task, formed([three, b]))).toBe(true); // b + 3 + b = 41
+  expect(cards.formed(task, formed([twice, three]))).toBe(true); // 2b + 3 = 41
+  expect(cards.formed(task, formed([three, twice]))).toBe(false); // 2b + 6 = 41
+  expect(cards.formed(task, formed([b]))).toBe(false);
+  const words = cards.lessons.a21[1];
+  const n = { left: words.form!.start, right: words.form!.right };
+  const four = { kind: 'mul', k: 4 } as cards.Card;
+  const seven = { kind: 'add', k: -7 } as cards.Card;
+  expect(cards.formed(words, play(n, [four, seven].map(onLeft)))).toBe(true);
+  expect(cards.formed(words, play(n, [seven, four].map(onLeft)))).toBe(false); // 4n − 28
+});
+
+it('decides every formed equation by its values, not its wording', () => {
+  // Every equation the deck makes in up to three cards: accepted exactly when, for every value of
+  // the letter, its left side has the same value as the item's equation's left side.
+  for (const task of cards.lessons.a21) {
+    const form = task.form!;
+    const letter = form.start.terms[0]!.letter!;
+    const target = cards.targetOf(
+      { ...task, target: form.target },
+      {
+        left: form.start,
+        right: form.right,
+      },
+      form.cards.map(onLeft),
+    );
+    let frontier = [{ left: form.start, right: form.right }];
+    for (let depth = 0; depth < 3; depth++) {
+      const next: cards.Equation[] = [];
+      for (const eq of frontier)
+        for (const card of form.cards) {
+          const after = cards.apply(eq, onLeft(card));
+          if (!after) continue;
+          next.push(after);
+          const same = [0, 1, 2, 7].every(
+            (v) =>
+              cards.valueAt(after.left, { [letter]: v }) ===
+              cards.valueAt(target.left, { [letter]: v }),
+          );
+          expect(cards.formed(task, after)).toBe(same);
+        }
+      frontier = next;
+    }
+  }
+});
+
+it('carries on solving from the form the pupil built', () => {
+  const task = cards.lessons.a21[2];
+  const built = play({ left: task.form!.start, right: task.form!.right }, [
+    onLeft({ kind: 'mul', k: 2 }),
+    onLeft({ kind: 'add', k: 3 }),
+  ]);
+  const solvedLine = play(built, [
+    { kind: 'add', k: -3 },
+    { kind: 'div', k: 2 },
+  ]);
+  expect(cards.equationText(solvedLine)).toBe('b = 19');
+  expect(cards.solved(task, solvedLine)).toBe(true);
+  expect(cards.solved(task, built)).toBe(false);
+});
+
+it('accepts every solved line equal to the item’s answer, however it was reached', () => {
+  for (const task of [...cards.lessons.a5, ...cards.lessons.a21.slice(1)]) {
+    const start = task.start ?? {
+      left: task.form!.start,
+      right: task.form!.right,
+    };
+    const from = task.start
+      ? start
+      : cards.targetOf({ target: task.form!.target }, start, task.form!.cards.map(onLeft));
+    const answer = cards.targetOf(task, from, task.cards);
+    const letter = answer.left.terms[0]!.letter!;
+    let frontier = [from];
+    let checked = 0;
+    for (let depth = 0; depth < 4; depth++) {
+      frontier = frontier.flatMap((eq) =>
+        task.cards.map((c) => cards.apply(eq, c)).filter((e): e is cards.Equation => !!e),
+      );
+      for (const eq of frontier) {
+        const alone = cards.equationText(eq).startsWith(letter + ' = ');
+        const others = cards.sideText(answer.right).match(/[a-z]/g) ?? [];
+        const same = [1, 4, 9].every((v) => {
+          const values = Object.fromEntries(others.map((l) => [l, v]));
+          return cards.valueAt(eq.right, values) === cards.valueAt(answer.right, values);
+        });
+        expect(cards.solved(task, eq)).toBe(alone && same);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  }
+});

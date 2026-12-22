@@ -273,8 +273,67 @@ export function apply(eq: Equation, card: Card): Equation | null {
 export function hintFor(task: MoveTask, hint: string, eq: Equation, start: Equation) {
   return task.hintAt === 'any' || equationText(eq) === equationText(start) ? hint : ui.hintLater;
 }
-export const solved = (task: Pick<MoveTask, 'target'>, eq: Equation) =>
-  equationText(eq) === task.target;
+/**
+ * The equation a task's text names, found by playing its own cards from the start (so no
+ * equation is typed by hand). Memoised: the decks are small.
+ */
+const found = new Map<string, Equation>();
+export function targetOf(task: Pick<MoveTask, 'target'>, start: Equation, deck: readonly Card[]) {
+  const key = task.target + '|' + JSON.stringify(start);
+  const known = found.get(key);
+  if (known) return known;
+  let frontier = [start];
+  for (let depth = 0; depth <= 5; depth++) {
+    const hit = frontier.find((eq) => equationText(eq) === task.target);
+    if (hit) {
+      found.set(key, hit);
+      return hit;
+    }
+    frontier = frontier.flatMap((eq) =>
+      deck.map((card) => apply(eq, card)).filter((e): e is Equation => e !== null),
+    );
+  }
+  throw Error('No route to ' + task.target);
+}
+const lettersOf = (...sides: Side[]) => [
+  ...new Set(sides.flatMap((s) => s.terms.flatMap((t) => (t.letter ? [t.letter] : [])))),
+];
+/** Two sides with the same value for every value of their letters (linear, so a few suffice). */
+function sameSide(a: Side, b: Side) {
+  const letters = lettersOf(a, b);
+  return [0, 1, 2, 7].every((v, i) => {
+    const values = Object.fromEntries(letters.map((l, j) => [l, v + i * j * 3]));
+    return Math.abs(valueAt(a, values) - valueAt(b, values)) < 1e-9;
+  });
+}
+/** Where the solving cards start: the task's start, or the equation the item forms. */
+function solvingStart(task: MoveTask): Equation {
+  if (task.start) return task.start;
+  const form = task.form!;
+  const onLeft = form.cards.map((card) => ({ ...card, side: 'left' }) as Card);
+  return targetOf({ target: form.target }, { left: form.start, right: form.right }, onLeft);
+}
+/**
+ * A formed equation is right when each side has the same value as the item's, whatever order the
+ * cards were played in (b + 3 + b = 41 and 2b + 3 = 41 both say b + b + 3 = 41).
+ */
+export function formed(task: MoveTask, eq: Equation) {
+  const target = solvingStart(task);
+  return sameSide(eq.left, target.left) && sameSide(eq.right, target.right);
+}
+const lone = (s: Side) =>
+  s.d === 1 && !s.after && s.terms.length === 1 && s.terms[0]!.k === 1 ? s.terms[0]!.letter : '';
+/**
+ * Solved when the letter the item solves for stands alone on the left and the right side has the
+ * same value as the item's answer, however the pupil got there.
+ */
+export function solved(task: MoveTask, eq: Equation) {
+  if (equationText(eq) === task.target) return true;
+  const target = targetOf(task, solvingStart(task), task.cards);
+  return (
+    lone(eq.left) !== '' && lone(eq.left) === lone(target.left) && sameSide(eq.right, target.right)
+  );
+}
 export function valueAt(s: Side, values: Record<string, number>) {
   const inner = s.terms.reduce((sum, t) => sum + t.k * (t.letter ? values[t.letter]! : 1), 0);
   return inner / s.d + s.after;

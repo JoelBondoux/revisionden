@@ -88,6 +88,31 @@ describe('the move-cards lesson (AP11)', () => {
     expect(status()).toHaveTextContent('Hint: ' + hints[0]);
   });
 
+  it('accepts a correct equation built in another order and solves on from it (Codex P2)', async () => {
+    const user = userEvent.setup();
+    render(<MoveCardsLesson lesson={{ topic: 'a21', hints }} onFinish={() => {}} />, {
+      wrapper: MemoryRouter,
+    });
+    await tap(user, '+ 5');
+    await tap(user, 'Check');
+    await tap(user, 'Next puzzle');
+    for (const card of ['× 4', '− 7']) await tap(user, card);
+    await tap(user, 'Check');
+    for (const card of ['+ 7', '÷ 4']) await tap(user, card);
+    await tap(user, 'Check');
+    await tap(user, 'Next puzzle');
+    // Puzzle 3: 2b + 3 = 41 says the same as b + b + 3 = 41.
+    await tap(user, '× 2');
+    await tap(user, '+ 3');
+    expect(line()).toHaveTextContent('2b + 3 = 41');
+    await tap(user, 'Check');
+    expect(status()).not.toHaveTextContent('Try again');
+    expect(line()).toHaveTextContent('2b + 3 = 41');
+    for (const card of ['− 3', '÷ 2']) await tap(user, card);
+    await tap(user, 'Check');
+    expect(status()).toHaveTextContent(moveCards.lessons.a21[2].explanation);
+  });
+
   it('adds no wording that states maths', () => {
     const source = readFileSync(join(__dirname, 'MoveCardsLesson.tsx'), 'utf8');
     const said = [...source.matchAll(/'([^'\n]*[a-z] [^'\n]*)'|>\s*([A-Z][^<{}\n]*)</g)].map((m) =>
