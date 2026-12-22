@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { BarModelLesson } from '../interactive/BarModelLesson';
 import { NumberLineLesson } from '../interactive/NumberLineLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
 import { FactorGrid } from '../interactive/FactorGrid';
@@ -145,6 +146,7 @@ function Feedback({
 }
 
 interface LessonPlayerProps {
+  barModel?: import('@revisionden/core').LessonResponse['barModel'];
   numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
   title: string;
   factorGrid?: boolean;
@@ -216,6 +218,13 @@ export function LessonPlayer(props: LessonPlayerProps) {
       </>
     );
   const puzzles = props.items.filter((i) => i.type === 'balance');
+  if (!ready && props.barModel)
+    return (
+      <>
+        <BarModelLesson lesson={props.barModel} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
   if (!ready && props.numberLine)
     return (
       <>

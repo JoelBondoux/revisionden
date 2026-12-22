@@ -30,6 +30,7 @@ import {
   INTERACTIVE_PILOT_TAG,
   balance,
   numberLine,
+  barModel,
   arrangeInteractivePilot,
   factorGrid,
   createRng,
@@ -233,14 +234,14 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   }
 
   /**
-   * What may come back as help after a miss. Puzzle sources (AP2's number lines and AP3's grid
-   * examples) are shown, not marked, so they never return as a similar, easier or confidence
+   * What may come back as help after a miss. Puzzle sources (AP2's number lines, AP3's grid
+   * examples and AP4's bar models) are shown, not marked, so they never return as a similar, easier or confidence
    * question. A confidence question can come from any topic in the subject, so every source is
    * left out, whatever topic was missed.
    */
   function helpable(): SQL {
     const shown = config.serveDraftContent
-      ? [...numberLine.allSources(), ...factorGrid.allSources()]
+      ? [...numberLine.allSources(), ...factorGrid.allSources(), ...barModel.allSources()]
       : [];
     if (!shown.length) return selectable;
     return and(selectable, or(isNull(items.contentId), notInArray(items.contentId, shown)))!;
@@ -277,6 +278,29 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
             items: warm.filter((i) => !sources.some((r) => r?.item.id === i.id)),
             draftContent: true,
             factorGrid: true,
+          });
+        }
+      }
+      // AP4: a draft bar model opens a weak topic's lesson, using its source items directly.
+      const barTopic = config.serveDraftContent ? barModel.barTopicOf(query.topicId) : undefined;
+      if (
+        barTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = barModel.lessons[barTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            barModel: { topic: barTopic, hints: hints as [string, string, string] },
           });
         }
       }

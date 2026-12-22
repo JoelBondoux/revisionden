@@ -645,6 +645,22 @@ steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally be
 ordinary question, 0105. Only ordinary answers count towards progress and XP. Without all three
 steps and a selectable 0105 the normal lesson runs. See `docs/design/j18/` for the design.
 
+AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
+GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
+while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,
+0112 and 0101 directly: split the bar into parts, choose what one part is worth (the bar works
+out what the parts come to), then tap the share the question asks for. The lesson response
+carries `barModel` (the topic and the three items' own hints) beside the ordinary questions,
+which leave out the three sources, including as warm-ups and as help after a miss in any topic
+(a confidence question can come from anywhere in the subject; `helpable` and
+`barModel.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another ordinary
+question, the normal lesson runs. Only ordinary answers count.
+
+Puzzle text states only maths a source item states (lead ruling, 22 Dec): the prompt is the
+item's own, every hint is the item's own hint, a solved puzzle shows the item's explanation, and
+anything else is interface text that states no maths. Core and component tests reject digits,
+relation symbols and maths words in interface text. The two shares are hatched and dotted, each
+with a label, never colour alone. Nothing is stored per move.
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true
