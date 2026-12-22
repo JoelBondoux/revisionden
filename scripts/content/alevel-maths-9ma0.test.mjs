@@ -1675,6 +1675,305 @@ test("the owner's review edits to the M2 items are kept", () => {
   );
 });
 
+test('outliers and cleaning data (L4) has items, each stating the outlier rule it uses, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l4');
+  assert.ok(leaf.length >= 12, `L4 has only ${leaf.length} items`);
+  // Two of the three L4 statements; the third (data presentation techniques) waits on diagrams.
+  const statements = [
+    'Recognise and interpret possible outliers in data sets and statistical diagrams',
+    'Be able to clean data, including dealing with missing data, errors and outliers',
+  ];
+  const quartileRule =
+    'more than 1.5 × the interquartile range above the upper quartile or below the lower quartile';
+  const deviationRule = 'more than 2 standard deviations from the mean';
+  let ruled = 0;
+  for (const d of leaf) {
+    assert.ok(d.citations.length >= 1, d.id);
+    for (const c of d.citations) {
+      assert.ok(
+        statements.includes(c.quote),
+        `${d.id} cites something that is not one of the two L4 statements`,
+      );
+      assert.equal(c.sha256, d.citations[0].sha256, d.id);
+    }
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    assert.doesNotMatch(
+      text,
+      /large data set|histogram|box plot|scatter|diagram|chart|graph/i,
+      `${d.id} leans on a diagram`,
+    );
+    // The DfE gives no rule for an outlier, so a question that uses one states it.
+    if (
+      /outlier/.test(d.prompt) &&
+      d.type === 'numeric' &&
+      /boundary|lies (above|below)|exactly/.test(d.prompt)
+    ) {
+      ruled += 1;
+      assert.ok(
+        d.prompt.includes(quartileRule) || d.prompt.includes(deviationRule),
+        `${d.id} does not state its outlier rule`,
+      );
+    }
+    if (/Σx²/.test(d.prompt))
+      assert.match(d.prompt, /Σx²\/n - x̄²/, `${d.id} does not state its formula`);
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    }
+  }
+  assert.ok(ruled >= 5, `only ${ruled} items state an outlier rule`);
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  // Whether to keep, correct or remove a value is a judgement in words that the engine cannot
+  // prove. Those keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no L4 item repeats the numbers of a GCSE Maths averages item or another L4 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .filter((n) => n !== '1.5' && n !== '2')
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-s[45]-|^alevel-maths-l3-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 30, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l4' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test('discrete and binomial distributions (N1) has items with small n, exact answers and no mean or variance', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n1');
+  assert.ok(leaf.length >= 12, `N1 has only ${leaf.length} items`);
+  let binomial = 0;
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.equal(d.citations.length, 1, d.id);
+    assert.match(
+      d.citations[0].quote,
+      /^Understand and use simple, discrete probability distributions/,
+      d.id,
+    );
+    // The DfE wording excludes the mean and variance of a discrete random variable.
+    const text = [
+      d.prompt,
+      d.hint,
+      d.explanation,
+      ...(d.facts ?? []).map((f) => f.statement + f.ask),
+    ].join(' ');
+    assert.doesNotMatch(
+      text,
+      /\bmean\b|variance|expected value|expectation|E\(X\)|Var\(X\)|standard deviation/i,
+      `${d.id} uses the mean or variance`,
+    );
+    assert.doesNotMatch(d.prompt, /diagram|table|shown/i, `${d.id} refers to something drawn`);
+    // A binomial item keeps n small so the answer is exact, and explains the notation it uses.
+    const model = d.prompt.match(/B\((\d+), ([\d./]+)\)/);
+    if (model) {
+      assert.ok(Number(model[1]) <= 6, `${d.id} has n = ${model[1]}`);
+      assert.match(
+        d.prompt,
+        /means that X is the number of successes in \d+ independent trials/,
+        `${d.id} does not explain its notation`,
+      );
+    }
+    if (model || /independent/.test(d.prompt)) binomial += 1;
+    assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+    assert.equal(d.answer.decimal_places, undefined, `${d.id} is rounded`);
+    if (d.answer.form === 'simplest_fraction')
+      assert.match(d.prompt, /fraction in its simplest form/, d.id);
+    else {
+      assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+      assert.match(d.answer.value, /^0\.\d+$/, d.id);
+    }
+  }
+  assert.ok(binomial >= 9, `only ${binomial} binomial items`);
+});
+
+test('no N1 item repeats the numbers of a GCSE Maths probability item, an M item or another N1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-m[123]-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier probability items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n1');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the N1 items are kept", () => {
+  const starts = {
+    'alevel-maths-n1-0110': 'The number of heads follows the binomial distribution B(4, 0.6).',
+    'alevel-maths-n1-0111': 'The number correct follows the binomial distribution B(5, 1/4).',
+    'alevel-maths-n1-0112': 'The number defective follows the binomial distribution B(3, 0.05).',
+  };
+  for (const [id, sentence] of Object.entries(starts)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d.explanation.startsWith(sentence), `${id} does not start with the owner's sentence`);
+    assert.doesNotMatch(d.explanation, / is B\(/, `${id} still says "is B("`);
+  }
+});
+
+test('choosing a distribution (N3) has items that give a reason, with at most five writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n3');
+  assert.ok(leaf.length >= 12, `N3 has only ${leaf.length} items`);
+  const statement =
+    'Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate';
+  const rule = 'In a Normal model, almost all values lie within 3 standard deviations of the mean.';
+  let ruled = 0;
+  for (const d of leaf) {
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      [statement],
+      d.id,
+    );
+    assert.match(d.prompt, /binomial|Normal|B\(n, p\)/, `${d.id} names no model`);
+    // The Normal distribution's probabilities wait on an engine check (N2): no item asks for one.
+    if (/Normal/.test(d.prompt)) {
+      assert.doesNotMatch(
+        d.prompt,
+        /[Ff]ind (the probability|P\()|~ N\(|z-value|standardis/,
+        `${d.id} uses held N2 material`,
+      );
+    }
+    // The "within 3 standard deviations" rule is stated wherever a question uses it.
+    if (d.type === 'numeric' && /standard deviation/.test(d.prompt)) {
+      ruled += 1;
+      assert.ok(d.prompt.includes(rule), `${d.id} does not state the rule it uses`);
+    }
+    assert.doesNotMatch(
+      [d.prompt, ...(d.options ?? [])].join(' '),
+      /diagram|table|shown|\bmean and variance\b|expected value/i,
+      d.id,
+    );
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+    }
+  }
+  assert.ok(ruled >= 3, `only ${ruled} items use the 3 standard deviations rule`);
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 7, 'seven numeric items');
+  // Choosing a model and saying why is judgement in words, which the engine cannot prove. On this
+  // leaf only, up to five keys are the writer's alone (lead ruling 2026-12-22).
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 5, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  // Five keys cannot all sit in different slots of four: every slot is used and none more than twice.
+  const uses = [0, 1, 2, 3].map((s) => writerOnly.filter((d) => d.answer.option === s).length);
+  assert.ok(
+    uses.every((n) => n >= 1 && n <= 2),
+    `the keys are not spread across the slots: ${uses}`,
+  );
+});
+
+test('no N3 item repeats the numbers of an earlier probability or distribution item or another N3 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .filter((n) => n !== '3')
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-(m[123]|n1|l[34])-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n3' && d.type === 'numeric');
+  assert.ok(leaf.length >= 7, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the N3 items are kept", () => {
+  const kept = {
+    'alevel-maths-n3-0103': {
+      prompt:
+        'Each call to a helpline is a complaint with probability 0.2, independently of the other calls. The number of complaints in a day is modelled by a binomial distribution B(n, p), and the expected number of complaints is 14. How many calls does the helpline receive in the day?',
+      hint: 'The expected number of complaints is n × p. You know p and the expected number.',
+      explanation:
+        'The expected number of complaints is n × p, so n × 0.2 = 14 and n = 14/0.2 = 70 calls.',
+    },
+    'alevel-maths-n3-0104': {
+      explanation:
+        'Lowest value = mean - 3 × standard deviation = 4 - 7.5 = -3.5 minutes. A waiting time cannot be negative, yet the model gives a probability of about 5.48% to a negative waiting time. A Normal model can still be useful for a quantity with a limit when the probability beyond the limit is negligible, but 5.48% is not negligible, so a Normal model is not appropriate here.',
+    },
+    'alevel-maths-n3-0105': {
+      explanation:
+        'Highest value = mean + 3 × standard deviation = 17 + 6 = 23 marks. The test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.',
+    },
+    'alevel-maths-n3-0106': {
+      explanation:
+        '0 cm is 6 cm below the mean, and 6 ÷ 4 = 1.5 standard deviations. That is well inside the 3 standard deviations where a Normal model puts almost all of its values, so the model gives a probability of about 6.68% to a negative height: it is not appropriate.',
+    },
+    'alevel-maths-n3-0110': {
+      option2:
+        'A binomial model, because there is a fixed number of trials that can be treated as approximately independent, each with approximately the same probability of selecting a defective component.',
+      explanation:
+        'X counts defective components among 20 sampled. The components are taken without replacement, so the trials are not exactly independent; but the batch is very large, so they can be treated as approximately independent, each with approximately the same probability, 0.03, of a defective component. That makes a binomial model, B(20, 0.03), appropriate. A count is not continuous, and it is not centred on 10 (the expected number of defective components is about 0.6), so the Normal options are wrong.',
+    },
+    'alevel-maths-n3-0112': {
+      prompt:
+        'A quiz has 10 questions, each with 4 possible answers, and a student guesses every answer independently. The number of correct answers is modelled by a binomial distribution B(n, p). Find the expected number of correct answers.',
+      hint: 'Read n and p off the context first: the number of questions, and the chance that one guess is right. The expected number is n × p.',
+      explanation:
+        'There are n = 10 trials, and each guess is right with probability p = 1/4. The expected number of correct answers is n × p = 10 × 1/4 = 2.5. This is a long-run average, not a number of answers the student could get in one quiz: the most likely number of correct answers is 2.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    for (const [field, text] of Object.entries(fields)) {
+      const actual = field === 'option2' ? d.options[2] : d[field];
+      assert.equal(actual, text, `${id} ${field} is not the owner's text`);
+    }
+  }
+  // The owner chose "expected number" for these two items (2026-12-22); it is n × p, as before.
+  assert.equal(items.find((x) => x.id === 'alevel-maths-n3-0110').answer.option, 2);
+});
+
 test('hypothesis tests for a binomial proportion (O2) has whole tests in context, with at most three writer-only keys', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-o2');
   assert.ok(leaf.length >= 12, `O2 has only ${leaf.length} items`);
