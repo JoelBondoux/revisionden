@@ -10,7 +10,7 @@ puzzle's light starting view and its third puzzle's dark solved view.
 | P3    | 0110, 0109, 0102 | [Start](p3-390-1-start-light-doodle-diary.png)  | [Solved](p3-390-3-win-dark-doodle-diary.png)  |
 | A22   | 0110, 0101, 0102 | [Start](a22-390-1-start-light-doodle-diary.png) | [Solved](a22-390-3-win-dark-doodle-diary.png) |
 
-[A22 puzzle 3 at 320 px with 200% text](a22-320-3-start-light-doodle-diary.png).
+[A22 puzzle 1 after a move, at 320 px with 200% text](a22-320-1-moved-light-doodle-diary.png).
 
 ## Regenerate
 

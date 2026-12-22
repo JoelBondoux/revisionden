@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Number-line puzzle text now states only what its source question states: the question's own
+  hint and explanation, and plain descriptions of each balance move.
 - The nine number-line sources never come back as help after a missed question in their topic.
 
 ### What's new

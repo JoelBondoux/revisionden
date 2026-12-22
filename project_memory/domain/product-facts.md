@@ -2516,10 +2516,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP2 adds draft number-line starts for GCSE Maths Higher N1 (ordering), P3 (probability)
   and A22 (linear inequalities). A22 reuses the animated balance with a tilt guided by
   the inequality. A move that does not isolate x shows the resulting load until the pupil
-  undoes it. Pupils test numbers in the original expression, then choose a comparison
-  in words to draw the ray and endpoint together. Each uses three existing items.
-  Hints and feedback must match the current step and state, including after undo.
-  Only ordering displays the source hint directly. The one-topic
+  undoes it. Pupils test numbers in the original expression, then choose one of four
+  inequalities to draw the ray and dot together. Each uses three existing items.
+  Puzzle text states only maths its source item states (lead ruling, 22 Dec): hints are the
+  item's own hint, a solved puzzle shows the item's explanation, and moves are described
+  plainly ("Both sides multiplied by 2."), with core tests enforcing it. The one-topic
   weak-spot rule still applies. The preview also needs draft serving, all three selectable
   sources with hints and a separate ordinary question. Only ordinary answers count. The
   sources never come back as help after a miss in that topic.

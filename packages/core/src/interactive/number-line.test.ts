@@ -58,3 +58,91 @@ it('names the shown sources only for a number-line topic', () => {
   expect(line.lineTopicOf('gcse-maths-h-a22')).toBe('a22');
   expect(line.lineTopicOf('gcse-maths-h-n10')).toBeUndefined();
 });
+
+const items = [...n1, ...p3, ...a22];
+const plain = (s: string) => s.replaceAll('−', '-');
+const RELATION = /[<>≤≥=]/;
+/** Words that would state a mathematical fact in interface text. */
+const MATHS_WORDS =
+  /\b(sign|flips?|revers\w*|includ\w*|exclud\w*|left|right|greater|less|larger|smaller|halfway|equal\w*|negative|positive|bigger|closer|hollow|filled|means?)\b/i;
+
+it('shows each source item’s own explanation after a solved puzzle', () => {
+  for (const topic of line.topics)
+    for (const task of line.lessons[topic]) {
+      const item = items.find((i) => i.id === task.source)!;
+      expect(plain(task.explanation)).toBe(item.explanation);
+    }
+});
+
+it('states no relation or number that its source item does not state', () => {
+  for (const text of Object.values(line.ui)) {
+    expect(text).not.toMatch(RELATION);
+    expect(text).not.toMatch(/\d/);
+    expect(text).not.toMatch(MATHS_WORDS);
+  }
+  for (const topic of line.topics)
+    for (const task of line.lessons[topic]) {
+      const item = items.find((i) => i.id === task.source)!;
+      const said = plain(JSON.stringify([item.prompt, item.front, item.back, item.answer]));
+      if (plain(task.prompt) === (item.prompt ?? item.front)) continue;
+      expect(task.prompt).not.toMatch(RELATION);
+      for (const n of plain(task.prompt).match(/-?\d+(\.\d+)?(\/\d+)?/g) ?? [])
+        expect(said).toContain(n);
+    }
+});
+
+it('solves each inequality with pure moves that end at the source answer', () => {
+  const answers = ['x > 5', 'x < 7', 'x ≤ 3'];
+  line.lessons.a22.forEach((task, i) => {
+    const item = a22.find((x) => x.id === task.source)!;
+    const solve = task.solve!;
+    expect(plain(line.format(solve.start))).toBe((item.prompt ?? item.front)!.replace('Solve ', ''));
+    let q = solve.start;
+    for (const step of solve.steps) {
+      for (const op of step.choices) {
+        // A plain description of the move: it never states the result.
+        expect(line.describe(op)).toMatch(
+          /^(Both sides (multiplied|divided) by −?\d+|\d+ (added to|subtracted from) both sides)\.$/,
+        );
+        const after = line.apply(q, op);
+        for (const n of [-4, -1, 0, 1, 2.5, 3, 5, 7, 9])
+          expect(line.holds(after, n)).toBe(line.holds(q, n));
+      }
+      q = line.apply(q, step.choices[step.correct]);
+    }
+    expect(line.format(q)).toBe(answers[i]);
+    expect(task.region).toEqual(line.regionOf(q));
+    for (const n of solve.numbers) {
+      const [shown, value] = line.evaluate(solve.start, n).split(' = ');
+      expect(shown).toContain('× ' + n);
+      expect(Number(plain(value!))).toBe(solve.start.x * n + solve.start.c);
+      expect(line.holds(solve.start, n)).toBe(line.holds(q, n));
+    }
+  });
+});
+
+it('writes moves and inequalities in the lesson’s notation', () => {
+  const q = { x: -2, c: 7, sign: '≥', right: 1, constFirst: true } as const;
+  expect(line.format(q)).toBe('7 − 2x ≥ 1');
+  expect(line.format(line.apply(q, { kind: 'add', k: -7 }))).toBe('−2x ≥ −6');
+  expect(line.format(line.apply({ ...q, c: 0 }, { kind: 'div', k: 2 }))).toBe('−x ≥ 0.5');
+  expect(line.format(line.apply({ ...q, c: 0 }, { kind: 'div', k: -2 }))).toBe('x ≤ −0.5');
+  expect(line.format(line.apply({ ...q, c: 0, x: 3 }, { kind: 'mul', k: -1 }))).toBe('−3x ≤ −1');
+  expect(line.format({ x: 3, c: -5, sign: '<', right: 16, constFirst: false })).toBe('3x − 5 < 16');
+  expect(line.opLabel({ kind: 'add', k: -5 })).toBe('− 5');
+  expect(line.opLabel({ kind: 'div', k: -2 })).toBe('÷ (−2)');
+  expect(line.opLabel({ kind: 'mul', k: 3 })).toBe('× 3');
+  expect(line.describe({ kind: 'add', k: 7 })).toBe('7 added to both sides.');
+  expect(line.describe({ kind: 'add', k: -5 })).toBe('5 subtracted from both sides.');
+  expect(line.describe({ kind: 'div', k: -2 })).toBe('Both sides divided by −2.');
+  expect(line.evaluate(q, 5)).toBe('7 − 2 × 5 = −3');
+  expect(line.evaluate({ x: 3, c: -5, sign: '<', right: 16, constFirst: false }, 6)).toBe(
+    '3 × 6 − 5 = 13',
+  );
+  expect(line.symbol({ side: 'left', closed: true })).toBe('≤');
+  expect(line.symbol({ side: 'right', closed: false })).toBe('>');
+  expect(line.regionOf({ x: 1, c: 0, sign: '≥', right: 2, constFirst: false })).toEqual({
+    side: 'right',
+    closed: true,
+  });
+});

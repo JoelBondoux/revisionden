@@ -6,32 +6,10 @@ import './number-line.css';
 
 type Preview = NonNullable<LessonResponse['numberLine']>;
 type Task = (typeof numberLine.lessons)[numberLine.Topic][number];
-const titles = { n1: 'Ordering numbers', p3: 'Probability scale', a22: 'Inequalities' };
-const instructions = {
-  n1: 'Slide the marker onto your choice.',
-  p3: 'Slide the marker to the probability.',
-  a22: 'Slide to the number, then choose what the sign means.',
-};
-function comparison({ side, closed }: Omit<numberLine.Choice, 'tick'>) {
-  return (side === 'left' ? 'Less than' : 'Greater than') + (closed ? ' or equal to' : '');
-}
-// A source hint may refer to a previous algebra step or a vertical scale.
-function lineHint(task: Task, sourceHint: string) {
-  const { region, target } = task;
-  if (region) {
-    const boundary = region.closed ? ' is included.' : ' stays out.';
-    return `Set the marker to ${target}. “${comparison(region)}” shades to the ${region.side}. ${target}${boundary}`;
-  }
-  if (task.scale === 'tenths') {
-    if (target === task.min) return 'An impossible event has probability 0. Find the left end.';
-    if (target === task.max) return 'A certain event has probability 1. Find the right end.';
-    return 'An even chance is halfway between 0 and 1.';
-  }
-  return sourceHint;
-}
-function symbol({ side, closed }: numberLine.Choice) {
-  return side === 'left' ? (closed ? '≤' : '<') : closed ? '≥' : '>';
-}
+const { ui } = numberLine;
+const titles = { n1: ui.n1, p3: ui.p3, a22: ui.a22 };
+const instructions = { n1: ui.slideN1, p3: ui.slideP3, a22: ui.slideA22 };
+const sides = ['left', 'right'] as const;
 function Track({
   task,
   choice,
@@ -50,14 +28,8 @@ function Track({
   const at = percent(choice.tick);
   const value = numberLine.label(task, choice.tick);
   const left = choice.side === 'left';
-  const spoken =
-    region && shaded
-      ? value +
-        ', shaded to the ' +
-        choice.side +
-        ', endpoint ' +
-        (choice.closed ? 'included' : 'excluded')
-      : value;
+  // Says what is drawn, for screen readers: the symbol is read aloud by name.
+  const spoken = region && shaded ? 'x ' + numberLine.symbol(choice) + ' ' + value : value;
   return (
     <div className="line-track">
       <div className="line-track__drawing" aria-hidden="true">
@@ -122,7 +94,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
     side: 'left',
     closed: false,
   });
-  const [message, setMessage] = useState(instructions[lesson.topic]);
+  const [message, setMessage] = useState<string>(instructions[lesson.topic]);
   const [done, setDone] = useState(false);
   const [hint, setHint] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -133,41 +105,25 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
   const region = task.region;
   const live = region
     ? shaded
-      ? 'Your line: x ' + symbol(choice) + ' ' + value
-      : 'Choose a comparison'
+      ? 'Your line: x ' + numberLine.symbol(choice) + ' ' + value
+      : ui.choose
     : 'Marker at ' + value;
   function change(patch: Partial<numberLine.Choice>) {
     if (patch.side) setShaded(true);
     setIncorrect(false);
     setChoice({ ...choice, ...patch });
     setHint(false);
-    if (region && (shaded || patch.side)) {
-      const next = { ...choice, ...patch };
-      setMessage(
-        'The ' +
-          (next.closed ? 'filled dot includes ' : 'hollow dot leaves out ') +
-          next.tick +
-          '. ' +
-          (next.side === 'left'
-            ? 'Smaller values are to the left.'
-            : 'Greater values are to the right.'),
-      );
-    } else setMessage(instructions[lesson.topic]);
+    setMessage(instructions[lesson.topic]);
   }
   function check() {
     const result = region && !shaded ? 'unshaded' : numberLine.judge(task, choice);
     setHint(false);
     setIncorrect(result !== 'correct');
     setDone(result === 'correct');
-    if (result === 'unshaded') setMessage('Try choosing what the sign means.');
-    else if (result === 'correct') setMessage(task.feedback);
-    else if (result === 'position')
-      setMessage(
-        region
-          ? 'Try moving the dot to ' + task.target + '.'
-          : 'Try another spot. The marker hasn’t quite landed yet.',
-      );
-    else if (region) setMessage('Not quite. ' + lineHint(task, lesson.hints[index]!));
+    if (result === 'unshaded') setMessage(ui.choose);
+    else if (result === 'correct') setMessage(task.explanation);
+    else if (result === 'position') setMessage(ui.elsewhere);
+    else setMessage(ui.notQuite + ' ' + lesson.hints[index]!);
   }
   return (
     <>
@@ -186,15 +142,13 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
         </span>
       </header>
       {!drawing ? (
-        <InequalitySteps index={index} draw={() => setDrawing(true)} />
+        <InequalitySteps index={index} hint={lesson.hints[index]!} draw={() => setDrawing(true)} />
       ) : (
         <>
           <div className={'line-card' + (region ? ' draw-line' : '')}>
             {region && <p className="round-label">3 · Draw it</p>}
             <h2 tabIndex={-1} ref={heading}>
-              {region
-                ? 'Show x ' + symbol({ ...region, tick: task.target }) + ' ' + task.target
-                : task.prompt}
+              {task.prompt}
             </h2>
             <Track
               task={task}
@@ -208,9 +162,9 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
               {live}
             </p>
             {region && (
-              <div className="line-toggles" role="group" aria-label="What does the sign mean?">
+              <div className="line-toggles" role="group" aria-label={ui.choose}>
                 {([false, true] as const).flatMap((closed) =>
-                  (['left', 'right'] as const).map((side) => (
+                  sides.map((side) => (
                     <button
                       type="button"
                       key={side + String(closed)}
@@ -218,7 +172,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
                       aria-pressed={shaded && choice.side === side && choice.closed === closed}
                       onClick={() => change({ side, closed })}
                     >
-                      {comparison({ side, closed })}
+                      {'x ' + numberLine.symbol({ side, closed }) + ' ' + value}
                     </button>
                   )),
                 )}
@@ -227,7 +181,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
           </div>
           <p role="status" className="line-bubble">
             <b>{done ? '★ Spot on! ' : hint ? 'Hint: ' : 'Pip: '}</b>
-            {hint ? lineHint(task, lesson.hints[index]!) : message}
+            {hint ? lesson.hints[index]! : message}
           </p>
           <div className="line-actions">
             {!done && (

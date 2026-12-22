@@ -34,114 +34,35 @@ function AnimatedScale({ left, sign, right }: { left: string; sign: string; righ
   return <div className="balance" aria-hidden="true" ref={host} />;
 }
 
-type Move = {
-  left: string;
-  right: number;
-  sign: string;
-  choices: [string, string];
-  correct: string;
-  detour: { left: string; right: number };
-  retry: string;
-  clue: string;
-};
-type Round = {
-  moves: Move[];
-  numbers: number[];
-  meaning: string;
-  substitute: (x: number) => string;
-};
-const rounds: Round[] = [
-  {
-    moves: [
-      {
-        left: '2x',
-        right: 10,
-        sign: '>',
-        choices: ['÷ 2', '× 2'],
-        correct: '÷ 2',
-        detour: { left: '4x', right: 20 },
-        retry: 'Doubling gives 4x > 20. Undo that move, then halve both sides of 2x > 10.',
-        clue: 'Two equal groups weigh more than 10. How much must one group weigh?',
-      },
-    ],
-    numbers: [4, 5, 6, 10],
-    substitute: (x) => '2 × ' + x + ' = ' + 2 * x + '. We need more than 10.',
-    meaning: 'Greater than 5. Exactly 5 is too small.',
-  },
-  {
-    moves: [
-      {
-        left: '3x − 5',
-        right: 16,
-        sign: '<',
-        choices: ['− 5', '+ 5'],
-        correct: '+ 5',
-        detour: { left: '3x − 10', right: 11 },
-        retry: 'Subtracting 5 gives 3x − 10 < 11. Undo that move to get back to 3x − 5 < 16.',
-        clue: 'What cancels the −5?',
-      },
-      {
-        left: '3x',
-        right: 21,
-        sign: '<',
-        choices: ['÷ 3', '× 3'],
-        correct: '÷ 3',
-        detour: { left: '9x', right: 63 },
-        retry: 'Tripling gives 9x < 63. We only need one x.',
-        clue: 'Split each side into three equal groups.',
-      },
-    ],
-    numbers: [5, 6, 7, 8],
-    substitute: (x) => '3 × ' + x + ' − 5 = ' + (3 * x - 5) + '. We need less than 16.',
-    meaning: 'Less than 7. Exactly 7 is too big.',
-  },
-  {
-    moves: [
-      {
-        left: '7 − 2x',
-        right: 1,
-        sign: '≥',
-        choices: ['+ 7', '− 7'],
-        correct: '− 7',
-        detour: { left: '14 − 2x', right: 8 },
-        retry: 'Adding 7 gives 14 − 2x ≥ 8. Undo that move before trying subtraction.',
-        clue: 'Cancel the 7 to leave −2x on its own.',
-      },
-      {
-        left: '−2x',
-        right: -6,
-        sign: '≥',
-        choices: ['÷ 2', '÷ (−2)'],
-        correct: '÷ (−2)',
-        detour: { left: '−x', right: -3 },
-        retry: 'Dividing by 2 leaves −x ≥ −3. Undo that move. What turns −2x into x?',
-        clue: 'Divide by the whole coefficient, including its minus sign.',
-      },
-    ],
-    numbers: [1, 2, 3, 4],
-    substitute: (x) =>
-      '7 − 2 × ' + x + ' = ' + String(7 - 2 * x).replace('-', '−') + '. We need at least 1.',
-    meaning: '3 or less. The bar below the sign includes 3.',
-  },
-];
+const { ui } = numberLine;
+// The scene shows the left side as bags (k·x) or a labelled tile, the right side as cubes.
+function sceneOf(q: numberLine.Inequality) {
+  const text = numberLine.format(q);
+  return { left: text.slice(0, text.lastIndexOf(' ' + q.sign)), sign: q.sign, right: q.right };
+}
 
-export function InequalitySteps({ index, draw }: { index: number; draw: () => void }) {
-  const { moves, numbers, meaning, substitute } = rounds[index]!;
+export function InequalitySteps({
+  index,
+  hint,
+  draw,
+}: {
+  index: number;
+  hint: string;
+  draw: () => void;
+}) {
   const task = numberLine.lessons.a22[index]!;
-  const region = task.region!;
+  const { start, steps, numbers } = task.solve!;
   const [step, setStep] = useState(0);
-  const [preview, setPreview] = useState(false);
+  const [now, setNow] = useState(start);
+  const [preview, setPreview] = useState<numberLine.Inequality>();
   const [testing, setTesting] = useState(false);
   const [selected, setSelected] = useState<number[]>([]);
   const [feedback, setFeedback] = useState('');
   const [won, setWon] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const move = moves[step];
-  const shown = preview ? move?.detour : move;
-  const sign = move?.sign ?? (region.closed ? '≤' : region.side === 'left' ? '<' : '>');
-  const goal = 'x ' + sign + ' ' + task.target;
-  const works = (n: number) =>
-    n === task.target ? region.closed : region.side === 'left' ? n < task.target : n > task.target;
+  const move = steps[step];
+  const shown = preview ?? now;
+  const works = (n: number) => numberLine.holds(start, n);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [step, testing, won, preview]);
@@ -149,23 +70,22 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
     const missed = numbers.find((n) => works(n) !== selected.includes(n));
     if (missed === undefined) {
       setWon(true);
-      setFeedback('Exactly! ' + meaning);
+      setFeedback(ui.exactly);
       return;
     }
-    setFeedback(
-      'Try again. ' + missed + (works(missed) ? ' works. ' : ' doesn’t work. ') + meaning,
-    );
+    setFeedback([ui.retry, missed, works(missed) ? ui.works : ui.fails].join(' '));
   }
+  const scene = sceneOf(shown);
   return (
     <>
       <div className="line-card inequality">
         <p className="round-label">{testing ? '2 · Test numbers' : '1 · Balance'}</p>
         <h2 ref={heading} tabIndex={-1}>
-          {shown ? shown.left + ' ' + sign + ' ' + String(shown.right).replace('-', '−') : goal}
+          {numberLine.format(testing ? start : shown)}
         </h2>
         {testing ? (
           <>
-            <p>{won ? 'Here’s what works' : 'Pick every number that works for x.'}</p>
+            <p>{won ? ui.picked : ui.pick}</p>
             <div className="number-picks">
               {numbers.map((n) => (
                 <button
@@ -177,7 +97,7 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
                     setFeedback(
                       selected.includes(n)
                         ? ''
-                        : substitute(n) + (works(n) ? ' Keep it!' : ' Tap again to remove it.'),
+                        : numberLine.evaluate(start, n) + ' ' + (works(n) ? ui.keep : ui.remove),
                     );
                     setSelected(
                       selected.includes(n) ? selected.filter((v) => v !== n) : [...selected, n],
@@ -192,20 +112,13 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
           </>
         ) : (
           <>
-            <AnimatedScale
-              left={shown?.left ?? 'x'}
-              sign={sign}
-              right={shown?.right ?? task.target}
-            />
-            {(sign === '≥' || sign === '≤') && (
-              <p>The tilt shows one possibility. The scale can also be level.</p>
-            )}
+            <AnimatedScale left={scene.left} sign={scene.sign} right={scene.right} />
             {preview ? (
               <button
                 type="button"
                 className="line-go"
                 onClick={() => {
-                  setPreview(false);
+                  setPreview(undefined);
                   setFeedback('');
                 }}
               >
@@ -214,27 +127,21 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
             ) : (
               move && (
                 <>
-                  <p>Do the same to both sides</p>
+                  <p>{ui.balance}</p>
                   <div className="number-picks" key={step}>
-                    {move.choices.map((op) => (
+                    {move.choices.map((op, i) => (
                       <button
                         type="button"
-                        key={op}
+                        key={numberLine.opLabel(op)}
                         onClick={() => {
-                          if (op !== move.correct) {
-                            setPreview(true);
-                            setFeedback(move.retry);
-                            return;
-                          }
+                          const after = numberLine.apply(now, op);
+                          setFeedback(numberLine.describe(op));
+                          if (i !== move.correct) return setPreview(after);
+                          setNow(after);
                           setStep(step + 1);
-                          setFeedback(
-                            op === '÷ (−2)'
-                              ? 'Dividing by a negative flips the sign. For example, 6 > 2 becomes −3 < −1.'
-                              : op + ' on both sides. ' + (moves[step + 1]?.clue ?? meaning),
-                          );
                         }}
                       >
-                        {op}
+                        {numberLine.opLabel(op)}
                       </button>
                     ))}
                   </div>
@@ -246,7 +153,7 @@ export function InequalitySteps({ index, draw }: { index: number; draw: () => vo
       </div>
       <p role="status" className="line-bubble">
         <b>Pip: </b>
-        {feedback || (testing ? 'Tap a number to pick it. Tap again to put it back.' : move?.clue)}
+        {feedback || (testing ? ui.tapPick : hint)}
       </p>
       {testing ? (
         <button type="button" className="line-go" onClick={won ? draw : test}>

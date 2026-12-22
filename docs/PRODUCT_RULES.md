@@ -655,15 +655,23 @@ hint is unavailable, or there is no other question, it uses the normal lesson.
 | P3    | 0110, 0109, 0102         | Place impossible, certain and even chances on a scale      |
 | A22   | 0110, 0101, 0102         | Solve on a balance, test values, then draw the solution    |
 
-Ordering uses the source hint. Probability hints refer to the horizontal scale.
-Inequality drawing hints use the target number, comparison button and direction,
-and say whether the boundary counts. The drawing stage never reuses a solving hint.
+**What the puzzle may say (lead ruling, 22 Dec).** Puzzle text states only maths that its
+source item states. Every hint is the source item's own hint, every solved puzzle shows the
+item's own explanation, and a prompt is the item's prompt or a question using only its
+numbers. Anything else is interface text that states no maths, or a plain description of a
+move ("Both sides multiplied by 2.") that leaves the pupil to read the result off the scale.
+`packages/core/src/interactive/number-line.ts` holds all of it; its tests check the hints and
+explanations against the items and reject digits, relation symbols and maths words in
+interface text, and `numberLineText.test.ts` rejects any such wording in the components.
 
 For A22 the animated balance illustrates the comparison without assigning a fixed
-weight to x. Signed expressions use labelled tiles. The learner applies an operation to both sides, then tries numbers in the
-original expression. Only after finding all the examples that work does the line appear.
-It starts unshaded. Choosing a comparison in words sets both the direction and whether
-the boundary is included. The target stays visible separately from the learner's drawing.
+weight to x. Signed expressions use labelled tiles. The learner applies an operation to both
+sides; the inequality after each move is worked out by pure core functions (`apply`,
+`format`) and a move that does not isolate x shows its result until the pupil undoes it. The
+learner then tries numbers in the original inequality (`evaluate`, `holds`). Only after finding
+all the examples that work does the line appear. It starts unshaded. Choosing one of four
+inequalities (x < n, x > n, x ≤ n, x ≥ n, for the dot's number) draws the ray and dot
+together; no text explains the dot. The item's prompt stays as the heading.
 
 The owner pulled one interactive (Brilliant-style) lesson forward from Stage 4 as a pilot:
 factorising quadratics (spec A4) with an area model, scope A only (x² + bx + c with b and c
