@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { NumberLineLesson } from '../interactive/NumberLineLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
+import { FactorGrid } from '../interactive/FactorGrid';
 import { useOnScreenContent } from '../feedback/details';
 import { LessonAvatar } from '../juice/pip/LessonAvatar';
 import { LessonPip } from '../juice/pip/LessonPip';
@@ -146,6 +147,7 @@ function Feedback({
 interface LessonPlayerProps {
   numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
   title: string;
+  factorGrid?: boolean;
   items: LearnItem[];
   draftContent: boolean;
   intro?: string;
@@ -206,6 +208,13 @@ function RightAnswerEffects({ combo }: { combo: number }) {
  */
 export function LessonPlayer(props: LessonPlayerProps) {
   const [ready, setReady] = useState(false);
+  if (!ready && props.factorGrid && props.draftContent)
+    return (
+      <>
+        <FactorGrid onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
   const puzzles = props.items.filter((i) => i.type === 'balance');
   if (!ready && props.numberLine)
     return (

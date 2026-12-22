@@ -630,6 +630,16 @@ with a check constraint). It appears in the family data download. Existing enrol
 
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
+In draft previews only, AP3 opens a single weak A4 topic with three local multiplication
+grids when 0105, 0107 and 0106 are selectable and another ordinary item is available.
+Each cell is a signed product, so negative terms never represent lengths. The grid shows
+the actual expansion for every choice, including unsuccessful ones. Hints and retries
+stay local; each hint is the source item's own hint. The three examples are excluded from
+subsequent marked items and warm-ups in this lesson, and never come back as help after a miss
+(a similar, easier or confidence question) in any topic while drafts are served, because a
+confidence question can come from anywhere in the subject (`factorGrid.allSources`, `helpable` in
+`apps/api/src/routes/learn.ts`). In other cases the existing pilot rules below still apply.
+
 AP1 uses the same one-topic weak-spot rule for Linear equations (A17). The draft `balance`
 steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally before the first
 ordinary question, 0105. Only ordinary answers count towards progress and XP. Without all three

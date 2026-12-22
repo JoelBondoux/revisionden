@@ -31,6 +31,7 @@ import {
   balance,
   numberLine,
   arrangeInteractivePilot,
+  factorGrid,
   createRng,
   helpedMasteryScore,
   helpedXp,
@@ -232,12 +233,15 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   }
 
   /**
-   * What may come back as help after a miss. AP2's number-line sources are shown, not marked, so
-   * they never return as a similar, easier or confidence question. A confidence question can come
-   * from any topic in the subject, so every source is left out, whatever topic was missed.
+   * What may come back as help after a miss. Puzzle sources (AP2's number lines and AP3's grid
+   * examples) are shown, not marked, so they never return as a similar, easier or confidence
+   * question. A confidence question can come from any topic in the subject, so every source is
+   * left out, whatever topic was missed.
    */
   function helpable(): SQL {
-    const shown = config.serveDraftContent ? numberLine.allSources() : [];
+    const shown = config.serveDraftContent
+      ? [...numberLine.allSources(), ...factorGrid.allSources()]
+      : [];
     if (!shown.length) return selectable;
     return and(selectable, or(isNull(items.contentId), notInArray(items.contentId, shown)))!;
   }
@@ -253,6 +257,29 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         await loadItems(studentId, inArray(items.topicId, topicIds)),
         (r) => lookAlikeGroup(r.item),
       );
+      // AP3 uses existing A4 items as local demonstrations. Preserve W8 as the fallback.
+      if (
+        config.serveDraftContent &&
+        query.topicId === factorGrid.TOPIC &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const sources = factorGrid.challenges.map((task) =>
+          loaded.find((r) => r.item.contentId === task.id),
+        );
+        const rest = loaded.filter((r) => !isPilotStep(r) && !sources.includes(r));
+        if (sources.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !sources.some((r) => r?.item.id === i.id)),
+            draftContent: true,
+            factorGrid: true,
+          });
+        }
+      }
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
       const lineTopic = config.serveDraftContent
         ? numberLine.lineTopicOf(query.topicId)
