@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (779 in all), all Pure but the 138 Mechanics items and the 48 Statistics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (791 in all), all Pure but the 138 Mechanics items and the 60 Statistics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1449,6 +1449,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   holds; coding is left out; no multiple choice; no model check has been run). Statistics leaves
   L1 (diagrams for single-variable data) and L2 (scatter diagrams and correlation) wait on diagram
   support and have no items (lead ruling 2026-12-22);
+  and conditional probability (M2), 12 draft items in
+  `content/items/alevel-maths/statistics/probability/m2.json`, 4 learning points with 3 items each
+  (the owner approved all 12 on 2026-12-22, with the prompt of `m2-0106` and the prompt, working
+  and hint of `m2-0109` in the owner's approved wording, a `human-approval` check on each; they
+  stay draft until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the
+  engine and exact; every probability and count is given in words, the condition is said in words,
+  and no question shows a diagram or a table, which a test holds: a tree or Venn diagram is the
+  pupil's method, so this leaf does not wait on diagram support (lead ruling 2026-12-22); three
+  items reverse the condition; no multiple choice; no model check has been run);
   and hypothesis tests for a binomial proportion (O2), 12 draft items in
   `content/items/alevel-maths/statistics/hypothesis-testing/o2.json`, 4 learning points with 3
   items each (9 numeric answers worked out by the engine and exact: p-values, the probabilities of
@@ -1463,7 +1472,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 115 multiple choice items, 98 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 515 items list
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 527 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level

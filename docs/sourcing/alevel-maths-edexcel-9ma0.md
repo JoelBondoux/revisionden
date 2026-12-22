@@ -1445,6 +1445,52 @@ before any item was built.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements); none has an engine proof of its own.
 
+## Items, Statistics: conditional probability (M2)
+
+12 draft items in `content/items/alevel-maths/statistics/probability/m2.json`, all numeric. 4
+learning points with 3 items each: the conditional probability formula; conditional probability
+from counts; two-stage problems; reversing the condition. Every item has a hint and an
+explanation. No engine change was made. The tests for this leaf were written and seen to fail
+before any item was built.
+
+- **What the DfE document says.** Content reference M2 has two statements: "Understand and use
+  conditional probability, including the use of tree diagrams, Venn diagrams, two-way tables" and
+  "Understand and use the conditional probability formula", followed by the formula
+  P(A | B) = P(A ∩ B)/P(B) set out over three lines. The quote checker cannot match a statement
+  laid out like that exactly, so **every item cites the first statement**, as on L3; the formula
+  items rest on the second as well, which is recorded here and not used as a citation.
+- **Why this leaf does not wait for diagrams (lead ruling, 2026-12-22).** A tree diagram or a Venn
+  diagram is the pupil's method here, not something to be read off. Every question gives its
+  probabilities or counts in words, and none shows a diagram or a table; a test holds that no
+  prompt refers to one. Two-way counts are given in a sentence, since the app is not assumed to
+  show tables.
+- **Conditions are said in words.** Every question says "given that", "if", "of those" or "without
+  replacement"; where the notation P(A | B) is used (the three formula items) the question explains
+  it. A test holds both.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine, and all are exact: 4 decimals, 7 fractions in their simplest form and 1 count
+  (m2-0106). Each question says which form to give. No multiple choice, so no key is the writer's
+  alone.
+- **Writer-assembled.** The expression in each item is the writer's reading: which group the
+  condition restricts to (m2-0104 to 0106), which path or paths are followed (m2-0107 to 0109), and
+  in the three reversing items (m2-0110 to 0112) the ratio of one path to all the paths that reach
+  the outcome. The engine proves the value, not the reading. m2-0109 gives one figure that is not
+  needed (the probability of a late bus when it does not rain), and its explanation says so.
+- **Wrong answers are refused.** Each answer was changed by one in its last digit (or to a nearby
+  fraction); `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths probability
+  item, an M1 item on dev or another item here. It caught one while the items were being written
+  (m2-0112), whose numbers were changed before anything was committed. M1 was not on dev when this
+  was written; the same comparison was run by hand against its branch and found nothing shared.
+- **Owner's review edits (2026-12-22).** m2-0106's prompt was reworded at the owner's request (the
+  person is chosen from the whole survey, and the question asks for "the number of people who own
+  both"). m2-0109's prompt, hint and explanation say "not late" where they said "on time". No answer or
+  check changed; a test holds the four texts.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
 ## Items, Statistics: hypothesis tests for a binomial proportion (O2)
 
 12 draft items in `content/items/alevel-maths/statistics/hypothesis-testing/o2.json`: 9 numeric
