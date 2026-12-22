@@ -1184,3 +1184,11 @@ test('no L3 item repeats the numbers of a GCSE Maths averages item or another L3
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edit to the L3 items is kept", () => {
+  const mark = items.find((x) => x.id === 'alevel-maths-l3-0110');
+  assert.equal(
+    mark.explanation,
+    "The mark is 80 - 62 = 18 above the mean. 18 ÷ 8 = 2.25. The student's mark is 2.25 standard deviations above the mean.",
+  );
+});

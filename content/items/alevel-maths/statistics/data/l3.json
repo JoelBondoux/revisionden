@@ -601,7 +601,7 @@
     "verify": { "expression": "(80 - 62)/8" },
     "marks": 2,
     "hint": "Find how far the mark is above the mean, then divide by the standard deviation.",
-    "explanation": "The mark is 80 - 62 = 18 above the mean. 18 ÷ 8 = 2.25, so it is 2.25 standard deviations above the mean: an unusually high mark for this test.",
+    "explanation": "The mark is 80 - 62 = 18 above the mean. 18 ÷ 8 = 2.25. The student's mark is 2.25 standard deviations above the mean.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
     "checked_by": ["maths-engine", "author"],
     "facts": [
