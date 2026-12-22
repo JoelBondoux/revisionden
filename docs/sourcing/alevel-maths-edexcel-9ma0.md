@@ -1392,3 +1392,52 @@ was made. The tests for this leaf were written and seen to fail before any item 
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
+## Items, Statistics: the language of hypothesis testing (O1)
+
+12 draft items in `content/items/alevel-maths/statistics/hypothesis-testing/o1.json`: 9 numeric
+and 3 multiple choice. 4 learning points with 3 items each: setting up and concluding a test;
+p-values from a binomial model; critical and acceptance regions; interpreting a correlation
+coefficient. Every item has a hint and an explanation. No engine change was made. The tests for
+this leaf were written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference O1 reads "Understand and apply the language of
+  statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative
+  hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value,
+  critical region, acceptance region, p-value", and then "extend to correlation coefficients as
+  measures of how close data points lie to a straight line and be able to interpret a given
+  correlation coefficient using a given p-value or critical value (calculation of correlation
+  coefficients is excluded)". **Citations:** the 9 binomial items cite the first part up to
+  "acceptance region": the DfE file sets the p of "p-value" in italics and the quote checker only
+  near-matches the full list, so the citation stops one term short (this is the quote the topic
+  tree's leaf already carries). The 3 correlation items cite the second part, which matches
+  exactly. The term p-value is therefore used by items whose exact citation does not include the
+  word, though the DfE statement does; this is recorded here.
+- **Every item states the significance level and whether the test is 1-tail or 2-tail**; a test
+  holds this.
+- **No Normal test, and no calculated correlation coefficient.** The Normal test is O3, held for an
+  engine check. A correlation coefficient is always given, with its critical value or p-value, as
+  the DfE wording requires; a test holds both. The critical values and p-values in the correlation
+  items are data given in the question, not values from any published table, and no sample size is
+  stated, so no claim is made that they come from one.
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers, worked
+  out by the engine, and all are exact (5 fractions in simplest form, 4 decimals). The engine has
+  no nCr, so each binomial coefficient is written into the check by the writer, for hand-checking:
+  o1-0104, 8 ways and 1 way; o1-0105, 1 way and 10 ways; o1-0106, (5×4)/(2×1) = 10, 5 and 1;
+  o1-0107, 1, 12 and (12×11)/(2×1) = 66; o1-0108, the complement of 8 ways and 1 way; o1-0109, 1
+  way at each end. Binomial items use p = 1/2 (n up to 12, exact as a fraction) or n ≤ 6; a test
+  holds this.
+- **Multiple choice keys (3) are the writer's alone.** Which hypotheses fit a claim (o1-0102), a
+  conclusion in context from a p-value (o1-0103) and what a correlation result allows us to say
+  (o1-0112) are judgements in words. Each keyed conclusion is worded "there is evidence, at the
+  ... level, that", and a test holds that no key claims proof. A test caps such keys at 3,
+  requires four distinct options and puts the keys in different slots (second, third, fourth).
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed (by one in its last
+  digit, or to a nearby fraction); `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths
+  probability item, an M1 to M3, N1 or N3 item on dev, or another item here; the same comparison
+  was run by hand against the branches not yet on dev and found nothing shared.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.

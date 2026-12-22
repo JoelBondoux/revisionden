@@ -1437,7 +1437,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   engine and exact, 10 decimals and 2 fractions in simplest form; every question says in words that
   its events are mutually exclusive or independent, which a test holds; no conditional
   probability, tree or Venn diagram or two-way table, which belong to M2; the DfE statement linking
-  to distributions is left for N1 and N2; no multiple choice; no model check has been run).
+  to distributions is left for N1 and N2; no multiple choice; no model check has been run);
+  and the language of hypothesis testing (O1), 12 draft items in
+  `content/items/alevel-maths/statistics/hypothesis-testing/o1.json`, 4 learning points with 3
+  items each (9 numeric answers worked out by the engine and exact: binomial p-values and the
+  probabilities of critical and acceptance regions with p = 1/2 or n at most 6, each binomial
+  coefficient written into the check by the writer, and comparisons of a given correlation
+  coefficient with a given critical value or p-value; every question states the significance level
+  and whether the test is 1-tail or 2-tail, which a test holds; no correlation coefficient is
+  calculated and no Normal test is used; 3 multiple choice keys on hypotheses and conclusions are
+  the writer's alone, capped at 3 by a test, with every keyed conclusion worded as evidence and
+  never proof; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 112 multiple choice items, 95 have no engine check of the option; the engine proves the
   key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 491 items list

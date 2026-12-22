@@ -1,0 +1,761 @@
+[
+  {
+    "id": "alevel-maths-o1-0101",
+    "topic": "alevel-maths-o1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-o1-lp-setting-up-and-concluding-a-test",
+    "expected_seconds": 80,
+    "prompt": "A 2-tail test is carried out at the 5% significance level. Find the significance level that applies to each tail of the test. Give your answer as a decimal.",
+    "answer": { "value": "0.025" },
+    "verify": { "expression": "0.05/2" },
+    "marks": 2,
+    "hint": "In a 2-tail test the significance level is shared equally between the two tails.",
+    "explanation": "5% is 0.05. A 2-tail test shares this equally between its two tails, so each tail has 0.05/2 = 0.025 (2.5%).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A 1-tail test has an alternative hypothesis in one direction (p > a value, or p < a value). A 2-tail test has an alternative hypothesis in both directions (p ≠ a value), and its significance level is shared equally between the two tails.",
+        "ask": "What is the difference between a 1-tail test and a 2-tail test?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:02:48Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0102",
+    "topic": "alevel-maths-o1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o1-lp-setting-up-and-concluding-a-test",
+    "expected_seconds": 100,
+    "prompt": "A coin is suspected of being biased towards heads. It is to be tossed 20 times and a 1-tail test carried out at the 5% significance level, where p is the probability that the coin lands heads. Which pair of hypotheses should be used?",
+    "options": [
+      "H0: p = 0.5, H1: p ≠ 0.5",
+      "H0: p = 0.5, H1: p > 0.5",
+      "H0: p > 0.5, H1: p = 0.5",
+      "H0: p = 0.5, H1: p < 0.5"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "The null hypothesis gives p a definite value: the value for a fair coin. The alternative says what is suspected, and in which direction.",
+    "explanation": "H0 gives p a definite value, the value for a fair coin: p = 0.5. The suspicion is a bias towards heads, which is one direction only, so H1: p > 0.5 and the test is 1-tail. H1: p ≠ 0.5 would be a 2-tail test, for a suspicion of bias in either direction.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A hypothesis test starts from a null hypothesis, H0, which gives the parameter a definite value, and an alternative hypothesis, H1, which says how the parameter might differ. H0 is kept unless the sample gives enough evidence against it.",
+        "ask": "What are the null and alternative hypotheses in a hypothesis test?"
+      },
+      {
+        "statement": "A 1-tail test has an alternative hypothesis in one direction (p > a value, or p < a value). A 2-tail test has an alternative hypothesis in both directions (p ≠ a value), and its significance level is shared equally between the two tails.",
+        "ask": "What is the difference between a 1-tail test and a 2-tail test?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:02:50Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0103",
+    "topic": "alevel-maths-o1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o1-lp-setting-up-and-concluding-a-test",
+    "expected_seconds": 110,
+    "prompt": "A seed supplier claims that half of its seeds germinate. A gardener believes that more than half do, and carries out a 1-tail test at the 5% significance level of H0: p = 0.5 against H1: p > 0.5, where p is the probability that a seed germinates. The test gives a p-value of 0.035. Which conclusion is correct?",
+    "options": [
+      "The test proves that more than half of the seeds germinate.",
+      "There is not enough evidence, at the 5% level, that more than half of the seeds germinate.",
+      "There is evidence, at the 5% level, that more than half of the seeds germinate.",
+      "There is evidence, at the 5% level, that exactly half of the seeds germinate."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Compare the p-value with the significance level to decide whether H0 is rejected. Then say what that tells you about the seeds, as evidence and not as proof.",
+    "explanation": "0.035 is less than 0.05, so H0 is rejected at the 5% level. In context: there is evidence, at the 5% level, that more than half of the seeds germinate. A test gives evidence and not proof, and rejecting H0 is not evidence for H0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The p-value is the probability, calculated assuming the null hypothesis is true, of a result at least as extreme as the one observed. If the p-value is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      },
+      {
+        "statement": "The conclusion of a hypothesis test is a statement about evidence, in context: there is, or is not, enough evidence at the stated significance level to reject H0. A test never proves a hypothesis.",
+        "ask": "How should the conclusion of a hypothesis test be worded?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:02:52Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0104",
+    "topic": "alevel-maths-o1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-o1-lp-p-values-from-a-binomial-model",
+    "expected_seconds": 170,
+    "prompt": "In a 1-tail test at the 5% significance level, H0: p = 1/2 is tested against H1: p > 1/2. Under H0 the test statistic is X ~ B(8, 1/2), the number of successes in 8 trials. The observed value is X = 7. Find the p-value, P(X ≥ 7). Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "9/256", "form": "simplest_fraction" },
+    "verify": { "expression": "(8 + 1)*(1/2)^8" },
+    "marks": 4,
+    "hint": "The p-value is P(X = 7) + P(X = 8), worked out with p = 1/2. Every arrangement of 8 trials has the same probability here.",
+    "explanation": "With p = 1/2 every arrangement of 8 trials has probability (1/2)⁸ = 1/256. There are 8 ways to have 7 successes and 1 way to have 8, so P(X ≥ 7) = (8 + 1)/256 = 9/256, which is about 0.035. This is less than 0.05, so H0 would be rejected.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The p-value is the probability, calculated assuming the null hypothesis is true, of a result at least as extreme as the one observed. If the p-value is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:02:54Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0105",
+    "topic": "alevel-maths-o1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o1-lp-p-values-from-a-binomial-model",
+    "expected_seconds": 170,
+    "prompt": "In a 1-tail test at the 5% significance level, H0: p = 1/2 is tested against H1: p < 1/2. Under H0 the test statistic is X ~ B(10, 1/2), the number of successes in 10 trials. The observed value is X = 1. Find the p-value, P(X ≤ 1). Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "11/1024", "form": "simplest_fraction" },
+    "verify": { "expression": "(1 + 10)*(1/2)^10" },
+    "marks": 4,
+    "hint": "For a lower-tail test the p-value is the probability of the observed value or fewer: P(X = 0) + P(X = 1).",
+    "explanation": "With p = 1/2 every arrangement of 10 trials has probability (1/2)¹⁰ = 1/1024. There is 1 way to have no successes and 10 ways to have exactly 1, so P(X ≤ 1) = (1 + 10)/1024 = 11/1024, which is about 0.011. This is less than 0.05, so H0 would be rejected.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The p-value is the probability, calculated assuming the null hypothesis is true, of a result at least as extreme as the one observed. If the p-value is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:02:55Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0106",
+    "topic": "alevel-maths-o1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-o1-lp-p-values-from-a-binomial-model",
+    "expected_seconds": 220,
+    "prompt": "In a 1-tail test at the 5% significance level, H0: p = 0.2 is tested against H1: p > 0.2. Under H0 the test statistic is X ~ B(5, 0.2), the number of successes in 5 trials. The observed value is X = 3. Find the p-value, P(X ≥ 3). Give your answer as a decimal.",
+    "answer": { "value": "0.05792" },
+    "verify": { "expression": "(5*4)/(2*1)*0.2^3*0.8^2 + 5*0.2^4*0.8 + 0.2^5" },
+    "marks": 5,
+    "hint": "The p-value is P(X = 3) + P(X = 4) + P(X = 5), worked out with p = 0.2. Count the ways for each.",
+    "explanation": "P(X = 3) = 10 × 0.2³ × 0.8² = 10 × 0.008 × 0.64 = 0.0512. P(X = 4) = 5 × 0.2⁴ × 0.8 = 5 × 0.0016 × 0.8 = 0.0064. P(X = 5) = 0.2⁵ = 0.00032. So P(X ≥ 3) = 0.0512 + 0.0064 + 0.00032 = 0.05792. This is greater than 0.05, so H0 would not be rejected.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The p-value is the probability, calculated assuming the null hypothesis is true, of a result at least as extreme as the one observed. If the p-value is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:02:57Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0107",
+    "topic": "alevel-maths-o1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-o1-lp-critical-and-acceptance-regions",
+    "expected_seconds": 200,
+    "prompt": "A 1-tail test at the 5% significance level tests H0: p = 1/2 against H1: p < 1/2. Under H0 the test statistic is X ~ B(12, 1/2), and the critical region is X ≤ 2. Find the actual significance level of the test: the probability, under H0, that X falls in the critical region. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "79/4096", "form": "simplest_fraction" },
+    "verify": { "expression": "(1 + 12 + (12*11)/(2*1))*(1/2)^12" },
+    "marks": 4,
+    "hint": "Add P(X = 0), P(X = 1) and P(X = 2). With p = 1/2 every arrangement of the 12 trials has the same probability.",
+    "explanation": "With p = 1/2 every arrangement of 12 trials has probability (1/2)¹² = 1/4096. The numbers of ways are 1 for X = 0, 12 for X = 1 and (12 × 11)/(2 × 1) = 66 for X = 2. So P(X ≤ 2) = (1 + 12 + 66)/4096 = 79/4096, which is about 0.019: less than the 5% the test allows.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The critical region is the set of values of the test statistic that lead to the null hypothesis being rejected; the acceptance region is all the other values. The probability of the critical region, assuming H0 is true, is the actual significance level of the test.",
+        "ask": "What are the critical region and the acceptance region of a test?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:02:59Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0108",
+    "topic": "alevel-maths-o1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o1-lp-critical-and-acceptance-regions",
+    "expected_seconds": 170,
+    "prompt": "A 1-tail test at the 5% significance level tests H0: p = 1/2 against H1: p > 1/2. Under H0 the test statistic is X ~ B(8, 1/2), and the critical region is X ≥ 7. Find the probability, under H0, that X falls in the acceptance region. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "247/256", "form": "simplest_fraction" },
+    "verify": { "expression": "1 - (8 + 1)*(1/2)^8" },
+    "marks": 3,
+    "hint": "The acceptance region is every value that is not in the critical region. Find the probability of the critical region first.",
+    "explanation": "The critical region is X = 7 or X = 8, with probability (8 + 1)/256 = 9/256 under H0. The acceptance region is X ≤ 6, so its probability is 1 - 9/256 = 247/256.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The critical region is the set of values of the test statistic that lead to the null hypothesis being rejected; the acceptance region is all the other values. The probability of the critical region, assuming H0 is true, is the actual significance level of the test.",
+        "ask": "What are the critical region and the acceptance region of a test?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:03:01Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0109",
+    "topic": "alevel-maths-o1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-o1-lp-critical-and-acceptance-regions",
+    "expected_seconds": 170,
+    "prompt": "A 2-tail test at the 5% significance level tests H0: p = 1/2 against H1: p ≠ 1/2. Under H0 the test statistic is X ~ B(6, 1/2), and the critical region is X = 0 or X = 6. Find the actual significance level of the test: the probability, under H0, that X falls in the critical region. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "1/32", "form": "simplest_fraction" },
+    "verify": { "expression": "2*(1/2)^6" },
+    "marks": 3,
+    "hint": "A 2-tail test has a critical region at each end. Find the probability of each end under H0 and add them.",
+    "explanation": "Under H0, P(X = 0) = (1/2)⁶ = 1/64 and P(X = 6) = 1/64. The critical region has probability 1/64 + 1/64 = 2/64 = 1/32, which is about 0.031: each tail has less than the 2.5% it is allowed.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The critical region is the set of values of the test statistic that lead to the null hypothesis being rejected; the acceptance region is all the other values. The probability of the critical region, assuming H0 is true, is the actual significance level of the test.",
+        "ask": "What are the critical region and the acceptance region of a test?"
+      },
+      {
+        "statement": "A 1-tail test has an alternative hypothesis in one direction (p > a value, or p < a value). A 2-tail test has an alternative hypothesis in both directions (p ≠ a value), and its significance level is shared equally between the two tails.",
+        "ask": "What is the difference between a 1-tail test and a 2-tail test?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:03:02Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0110",
+    "topic": "alevel-maths-o1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-o1-lp-interpreting-a-correlation-coefficient",
+    "expected_seconds": 100,
+    "prompt": "A sample has a correlation coefficient of 0.62. In a 1-tail test for positive correlation at the 5% significance level, the critical value for this sample is given as 0.55. Find by how much the correlation coefficient exceeds the critical value. Give your answer as a decimal.",
+    "answer": { "value": "0.07" },
+    "verify": { "expression": "0.62 - 0.55" },
+    "marks": 2,
+    "hint": "Compare the sample's coefficient with the critical value by subtracting.",
+    "explanation": "0.62 - 0.55 = 0.07. The coefficient is greater than the critical value, so it lies in the critical region: there is evidence, at the 5% level, of positive correlation in the population.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A correlation coefficient measures how close data points lie to a straight line: values near 1 or -1 mean close to a line, values near 0 mean far from one. A sample coefficient is evidence of correlation in the population if it is beyond the critical value, or if its p-value is less than the significance level.",
+        "ask": "What does a correlation coefficient measure, and when is it evidence of correlation?"
+      },
+      {
+        "statement": "The critical region is the set of values of the test statistic that lead to the null hypothesis being rejected; the acceptance region is all the other values. The probability of the critical region, assuming H0 is true, is the actual significance level of the test.",
+        "ask": "What are the critical region and the acceptance region of a test?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "extend to correlation coefficients as measures of how close data points lie to a straight line and be able to interpret a given correlation coefficient using a given p-value or critical value (calculation of correlation coefficients is excluded)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:03:04Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0111",
+    "topic": "alevel-maths-o1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o1-lp-interpreting-a-correlation-coefficient",
+    "expected_seconds": 100,
+    "prompt": "A sample has a correlation coefficient of 0.48. A 2-tail test for correlation at the 5% significance level gives a p-value of 0.032 for this coefficient. Find by how much the p-value is below the significance level. Give your answer as a decimal.",
+    "answer": { "value": "0.018" },
+    "verify": { "expression": "0.05 - 0.032" },
+    "marks": 2,
+    "hint": "Write the 5% significance level as a decimal, then subtract the p-value.",
+    "explanation": "The significance level is 0.05. 0.05 - 0.032 = 0.018. The p-value is below the significance level, so H0 (no correlation) is rejected: there is evidence, at the 5% level, of correlation in the population.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A correlation coefficient measures how close data points lie to a straight line: values near 1 or -1 mean close to a line, values near 0 mean far from one. A sample coefficient is evidence of correlation in the population if it is beyond the critical value, or if its p-value is less than the significance level.",
+        "ask": "What does a correlation coefficient measure, and when is it evidence of correlation?"
+      },
+      {
+        "statement": "The p-value is the probability, calculated assuming the null hypothesis is true, of a result at least as extreme as the one observed. If the p-value is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "extend to correlation coefficients as measures of how close data points lie to a straight line and be able to interpret a given correlation coefficient using a given p-value or critical value (calculation of correlation coefficients is excluded)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:03:06Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o1-0112",
+    "topic": "alevel-maths-o1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o1-lp-interpreting-a-correlation-coefficient",
+    "expected_seconds": 110,
+    "prompt": "For a sample of pairs of values of two variables, the correlation coefficient is -0.71. A 1-tail test for negative correlation at the 1% significance level gives a p-value of 0.004. Which conclusion is correct?",
+    "options": [
+      "The test proves that an increase in one variable causes a decrease in the other.",
+      "There is no evidence of correlation, because the correlation coefficient is negative.",
+      "There is evidence, at the 1% level, of positive correlation between the two variables in the population.",
+      "There is evidence, at the 1% level, of negative correlation between the two variables in the population."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Compare the p-value with the significance level. Then think about what the sign of the coefficient tells you, and what a test can and cannot show.",
+    "explanation": "0.004 is less than 0.01, so H0 (no correlation) is rejected at the 1% level. The coefficient is negative, so the evidence is of negative correlation in the population. A test gives evidence and not proof, and correlation does not show that one variable causes the other to change.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A correlation coefficient measures how close data points lie to a straight line: values near 1 or -1 mean close to a line, values near 0 mean far from one. A sample coefficient is evidence of correlation in the population if it is beyond the critical value, or if its p-value is less than the significance level.",
+        "ask": "What does a correlation coefficient measure, and when is it evidence of correlation?"
+      },
+      {
+        "statement": "The p-value is the probability, calculated assuming the null hypothesis is true, of a result at least as extreme as the one observed. If the p-value is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      },
+      {
+        "statement": "The conclusion of a hypothesis test is a statement about evidence, in context: there is, or is not, enough evidence at the stated significance level to reject H0. A test never proves a hypothesis.",
+        "ask": "How should the conclusion of a hypothesis test be worded?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+        "quote": "extend to correlation coefficients as measures of how close data points lie to a straight line and be able to interpret a given correlation coefficient using a given p-value or critical value (calculation of correlation coefficients is excluded)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:15:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:03:08Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]

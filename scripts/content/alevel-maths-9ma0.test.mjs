@@ -1499,3 +1499,106 @@ test("the owner's review edit to the M1 items is kept", () => {
     "An archer hits the target with probability 0.6 on each shot. The outcomes of all shots are mutually independent. Find the probability that the archer's first hit is on the third shot. Give your answer as a decimal.",
   );
 });
+
+test('the language of hypothesis testing (O1) has items that state the level and the tails, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-o1');
+  assert.ok(leaf.length >= 12, `O1 has only ${leaf.length} items`);
+  // The DfE statement goes on ", p-value"; the p is set in italics in the DfE file and the quote
+  // checker only near-matches it, so the citation stops at "acceptance region".
+  const binomial =
+    'Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region';
+  const correlation =
+    'extend to correlation coefficients as measures of how close data points lie to a straight line and be able to interpret a given correlation coefficient using a given p-value or critical value (calculation of correlation coefficients is excluded)';
+  for (const d of leaf) {
+    assert.equal(d.citations.length, 1, d.id);
+    const onCorrelation = /correlation/.test(d.prompt);
+    assert.equal(
+      d.citations[0].quote,
+      onCorrelation ? correlation : binomial,
+      `${d.id} cites the wrong statement`,
+    );
+    // Every question says the significance level and whether the test is 1-tail or 2-tail.
+    assert.match(
+      d.prompt,
+      /\d+(\.\d+)?% (significance )?level/,
+      `${d.id} does not state the significance level`,
+    );
+    assert.match(d.prompt, /1-tail|2-tail/, `${d.id} does not say how many tails`);
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    // The Normal test waits on an engine check (O3); a correlation coefficient is given, never calculated.
+    assert.doesNotMatch(
+      text,
+      /Normal|diagram|table|scatter|Σxy|S_xy|[Cc]alculate the (product moment )?correlation/,
+      `${d.id} is out of this leaf's plan`,
+    );
+    if (onCorrelation)
+      assert.match(
+        d.prompt,
+        /correlation coefficient (is|of) -?0\.\d+/,
+        `${d.id} does not give the coefficient`,
+      );
+    // An exact binomial probability keeps n small unless p is one half.
+    const model = d.prompt.match(/B\((\d+), ([\d./]+)\)/);
+    if (model)
+      assert.ok(
+        model[2] === '1/2' ? Number(model[1]) <= 12 : Number(model[1]) <= 6,
+        `${d.id} has n = ${model[1]}`,
+      );
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+      if (d.answer.form === 'simplest_fraction')
+        assert.match(d.prompt, /fraction in its simplest form/, d.id);
+      else assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+    } else {
+      // A conclusion is evidence, never proof.
+      assert.doesNotMatch(
+        d.options[d.answer.option],
+        /\bprove[sd]?\b|\bproof\b|certain/,
+        `${d.id} keys a claim of proof`,
+      );
+    }
+  }
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  assert.ok(
+    leaf.filter((d) => /correlation/.test(d.prompt)).length >= 3,
+    'three correlation items',
+  );
+  // Which hypotheses fit a claim, and what a result allows us to say, are judgements in words that
+  // the engine cannot prove. Those keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no O1 item repeats the numbers of an earlier probability or distribution item or another O1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²-])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-(m[123]|n[13])-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-o1' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
