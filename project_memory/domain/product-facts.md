@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (638 in all), all Pure but the 45 Mechanics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (815 in all), all Pure but the 138 Mechanics items and the 84 Statistics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1336,10 +1336,164 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   condition and 3 sets of times; no multiple choice; total distance over a turn is not asked: the
   engine cannot integrate |v|, so those items ask for a displacement and give the distance only in
   the working; no item shares its numbers with a GCSE Physics motion item; no model check has been
-  run).
+  run);
+  and projectiles (Q5), 12 draft items in
+  `content/items/alevel-maths/mechanics/kinematics/q5.json`, 4 learning points with 3 items each
+  (the owner approved all 12 on 2026-12-17 after one edit they asked for, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the
+  engine and rounded by it to 2 significant figures, which is what g = 9.8 m/s² supports; 4 of them
+  in matrix mode from an i, j velocity; angles in degrees are converted inside the verify
+  expression, as the engine has no degrees mode for value checks; one item has a quadratic with a
+  root to reject, where the engine checks the value of the root kept and the working says why the
+  other is rejected; no multiple choice; no item shares its numbers with a GCSE Physics motion
+  item; no model check has been run);
+  and forces and Newton's first law (R1), 9 draft items in
+  `content/items/alevel-maths/mechanics/forces/r1.json`, 3 learning points with 3 items each (the
+  owner approved all 9 on 2026-12-17 with one presentation note they asked for, a `human-approval`
+  check on each; they stay draft until the rest of the verification pipeline runs; 7
+  numeric answers worked out by the engine from the question's own forces, one of them in matrix
+  mode from forces in i and j; 2 multiple choice items on what the first law says about the motion,
+  whose keys are the writer's alone because the engine cannot prove a statement in words; a test
+  caps such keys at 2 on this leaf; every signed answer has a stated positive direction; where a
+  question names its unknown with the unit already given (F N, b in (ai + bj) N) the answer is the
+  plain number and "F = 480" is accepted; no item shares its numbers with a GCSE Physics forces
+  item or a vectors-strand forces item; no model check has been run);
+  and Newton's second law (R2), 12 draft items in
+  `content/items/alevel-maths/mechanics/forces/r2.json`, 4 learning points with 3 items each (the
+  owner approved all 12 as written on 2026-12-17, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the engine and
+  exact; 3 in matrix mode from forces or an acceleration in i and j; every item combines more than
+  one force or goes on to a second step, which a test holds; no weight and no g, which belong to
+  R3; a slowing body is asked for its acceleration under a stated positive direction or for the
+  magnitude of its deceleration; no multiple choice; no item shares its numbers with a GCSE Physics
+  forces item or an earlier A-Level one; no model check has been run);
+  and weight and motion under gravity (R3), 12 draft items in
+  `content/items/alevel-maths/mechanics/forces/r3.json`, 4 learning points with 3 items each (the
+  owner approved all 12 as written on 2026-12-17, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out and rounded by the
+  engine; every item states the g it uses, 9.8 or 9.81 m/s², and asks for the figures that value
+  supports, 2 or 3, which a test holds; g = 10 is not used; every item converts a unit, combines
+  the weight with another force or goes on a step, so none is W = mg alone; a signed answer has
+  upwards stated as positive; no multiple choice; no item shares its numbers with a GCSE Physics
+  weight item or an earlier A-Level mechanics one; no model check has been run);
+  and friction (R6), 12 draft items in `content/items/alevel-maths/mechanics/forces/r6.json`, 3
+  learning points with 4 items each (the owner approved all 12 as written on 2026-12-22, a
+  `human-approval` check on each; they stay draft until the rest of the verification pipeline runs;
+  every answer is the value of an expression of the question's
+  own numbers, worked out and rounded by the engine to the figures its stated g supports; every
+  item is on a rough surface and says whether the body is sliding or on the point of sliding, and a
+  body said to slide down a slope has tan θ more than μ, all of which a test holds; two items ask
+  for μ and declare it; no multiple choice; smooth inclined planes are not yet placed under any
+  leaf (lead ruling 2026-12-22) and no item on them exists; no item shares its numbers with a GCSE
+  Physics forces item or an earlier A-Level one; no model check has been run);
+  and moments (S1), 12 draft items in `content/items/alevel-maths/mechanics/moments/s1.json`, 4
+  learning points with 3 items each (the owner approved all 12 on 2026-12-22, with the second
+  sentence of `s1-0104` in the owner's own wording, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; every answer is the value of an expression of the question's
+  own numbers, worked out by the engine; simple static settings only, which a test holds:
+  horizontal light or uniform rods with vertical forces, no ladder, friction, angled force or
+  unknown centre of mass; g is stated only where a weight comes from a mass, with the figures to
+  match; a signed moment states anticlockwise as positive; every tilting item says the body is on
+  the point of tilting about a named support; no multiple choice; no item shares its numbers with
+  a GCSE Physics moments item or an earlier A-Level mechanics one; no model check has been run);
+  and resultant forces and motion in a plane (R5), 12 draft items in
+  `content/items/alevel-maths/mechanics/forces/r5.json`, 4 learning points with 3 items each (the
+  owner approved all 12 as written on 2026-12-22, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the engine: 9
+  rounded to 3 significant figures and 3 exact; angles in degrees are converted inside the check;
+  every question that asks for a direction says how the angle is measured, which a test holds; one
+  item names its unknown, p, and declares it; forces are in more than one direction in every item;
+  no g, slope or friction: the smooth inclined plane is left to R6 by the lead's ruling of
+  2026-12-22; no multiple choice; no item shares its numbers with a GCSE Physics forces item or an
+  earlier A-Level one; no model check has been run);
+  and, the first Statistics leaf, populations, samples and sampling techniques (K1), 12 draft items
+  in `content/items/alevel-maths/statistics/sampling/k1.json`, 4 learning points with 3 items each
+  (the owner approved all 12 on 2026-12-22, with the prompt of `k1-0104` and one sentence of
+  `k1-0111` in the owner's own wording, a `human-approval` check on each; they stay draft until the
+  rest of the verification pipeline runs; 9 numeric answers worked out by the engine as the value of an expression of the question's own
+  numbers, all exact: the engine has no statistics check, so it proves the arithmetic only; 3
+  multiple choice keys are the writer's alone, capped at 3 by a test; only simple random sampling
+  and opportunity sampling are named, as those are the two the DfE document names, and other
+  methods are described in plain words (lead ruling 2026-12-22); each item cites the one of the
+  four K1 statements it rests on; nothing from the large data set, a Pearson resource; no model
+  check has been run);
+  and Newton's third law, equilibrium and connected particles (R4), 12 draft items in
+  `content/items/alevel-maths/mechanics/forces/r4.json`, 4 learning points with 3 items each (the
+  owner approved all 12 on 2026-12-22, with one sentence each of `r4-0103` and `r4-0112` and the last
+  step of `r4-0108`'s working in the owner's approved wording, a `human-approval` check on each; they
+  stay draft until the rest of the verification pipeline runs; 11
+  numeric answers worked out by the engine from the question's own numbers, to 2 significant
+  figures wherever g = 9.8 m/s² is used; 1 multiple choice item on which two forces form a third
+  law pair, whose key is the writer's alone because the engine cannot prove a statement in words,
+  with a test capping such keys at 1 on this leaf; every surface and pulley is smooth and motion is
+  along a line, as friction belongs to R6 and motion in a plane to R5; one equilibrium item
+  resolves a force at an angle; a pulley answer is one expression that collapses the two equations
+  of motion, which the working shows; no item shares its numbers with an earlier forces item; no
+  model check has been run);
+  and mutually exclusive and independent events (M1), 12 draft items in
+  `content/items/alevel-maths/statistics/probability/m1.json`, 4 learning points with 3 items each
+  (the owner approved all 12 on 2026-12-22, with the independence sentence of `m1-0112` in the
+  owner's own wording, a `human-approval` check on each; they stay draft until the rest of the
+  verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the
+  engine and exact, 10 decimals and 2 fractions in simplest form; every question says in words that
+  its events are mutually exclusive or independent, which a test holds; no conditional
+  probability, tree or Venn diagram or two-way table, which belong to M2; the DfE statement linking
+  to distributions is left for N1 and N2; no multiple choice; no model check has been run);
+  and averages, spread and standard deviation (L3), 12 draft items in
+  `content/items/alevel-maths/statistics/data/l3.json`, 4 learning points with 3 items each (the
+  owner approved all 12 on 2026-12-22, with the end of `l3-0110`'s working in the owner's own
+  wording, a `human-approval` check on each; they stay draft until the rest of the verification
+  pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the engine, 6
+  exact and 6 rounded to 3 significant figures; every item that asks for a variance or a standard
+  deviation states its formula in the question and divides by n, because the DfE document does not
+  say which divisor to use and no board document is read (lead ruling 2026-12-22), which a test
+  holds; coding is left out; no multiple choice; no model check has been run). Statistics leaves
+  L1 (diagrams for single-variable data) and L2 (scatter diagrams and correlation) wait on diagram
+  support and have no items (lead ruling 2026-12-22);
+  and conditional probability (M2), 12 draft items in
+  `content/items/alevel-maths/statistics/probability/m2.json`, 4 learning points with 3 items each
+  (the owner approved all 12 on 2026-12-22, with the prompt of `m2-0106` and the prompt, working
+  and hint of `m2-0109` in the owner's approved wording, a `human-approval` check on each; they
+  stay draft until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the
+  engine and exact; every probability and count is given in words, the condition is said in words,
+  and no question shows a diagram or a table, which a test holds: a tree or Venn diagram is the
+  pupil's method, so this leaf does not wait on diagram support (lead ruling 2026-12-22); three
+  items reverse the condition; no multiple choice; no model check has been run);
+  and outliers and cleaning data (L4), 12 draft items in
+  `content/items/alevel-maths/statistics/data/l4.json`, 4 learning points with 3 items each (the
+  owner approved all 12 as written on 2026-12-22, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; 9
+  numeric answers worked out by the engine, all exact; every numeric outlier question states the
+  rule it uses, 1.5 × the interquartile range beyond a quartile or 2 standard deviations from the
+  mean, because the DfE document gives no rule and no board document is read (lead ruling
+  2026-12-22), which a test holds; 3 multiple choice keys on whether to keep, correct or remove a
+  value are the writer's alone, capped at 3 by a test; the L4 statement on data presentation
+  techniques has no item and waits on diagram support; no model check has been run);
+  and discrete distributions and the binomial distribution (N1), 12 draft items in
+  `content/items/alevel-maths/statistics/distributions/n1.json`, 4 learning points with 3 items
+  each (the owner approved all 12 on 2026-12-22, with the workings of Q10 to Q12 in the owner's
+  approved wording, a `human-approval` check on each; they stay draft until the rest of the
+  verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by
+  the engine and exact; every binomial item has n at most 6, which a test holds, so nothing is
+  rounded and no calculator distribution function is needed; the engine's value check has no nCr,
+  so each binomial coefficient is written into the check as a product by the writer and listed in
+  the sourcing record for hand-checking (lead ruling 2026-12-22); no item uses the mean or
+  variance of a random variable, which the DfE wording excludes and a test holds; no multiple
+  choice; no model check has been run);
+  and choosing a distribution (N3), 12 draft items in
+  `content/items/alevel-maths/statistics/distributions/n3.json`, 4 learning points with 3 items
+  each (the owner approved all 12 on 2026-12-22, with Q3, the workings of Q4 to Q6, Q10's option C
+  and working, and Q12 in the owner's approved wording, a `human-approval` check on each; they stay
+  draft until the rest of the verification pipeline runs; 7 numeric answers worked out by the engine and exact: reading n and p off a context, and
+  where a Normal model allows impossible values, using the rule "almost all values lie within 3
+  standard deviations of the mean", which each such question states; 5 multiple choice keys on
+  which model fits and which binomial condition fails are the writer's alone, a cap of 5 on this
+  leaf only (lead ruling 2026-12-22), with exactly one condition failing in each; no item asks for
+  a Normal probability; no model check has been run). Statistics leaves N2 (the Normal
+  distribution) and O3 (hypothesis tests for a Normal mean) wait on a Normal probability check in
+  the maths engine and have no items (lead ruling 2026-12-22).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
-  checked by the maths engine from the question itself (none is author-checked). Of the 106 multiple choice items, 89 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 374 items list
+  checked by the maths engine from the question itself (none is author-checked). Of the 120 multiple choice items, 103 have no engine check of the option; the engine proves the
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 551 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
@@ -1349,7 +1503,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   stay draft until those run under a budget the owner approves. Seven of them (an equation answered
   to 3 significant figures) are checked as the value of the writer's rearranged expression; the
   engine's `solve` check confirmed each rearrangement when the items were built, and that check is
-  not stored in the item. Rule for this subject: no Pearson document is fetched, stored, quoted or
+  not stored in the item. Named unknowns (2026-12-22): a number item that asks for "the value of"
+  a single letter or a derivative (k, t, dy/dx, d^2y/dx^2) declares it as `answer.subject`, so an
+  answer typed "k = 4" or "dy/dx = 3" is marked right; a test holds this for the whole subject
+  (26 older items gained the field, marking data only, no wording changed). Rule for this subject: no Pearson document is fetched, stored, quoted or
   machine-read (Pearson reserves text and data mining and AI rights,
   `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE document only, and `spec_ref`
   holds the DfE reference. Pearson location-only citations are a follow-up. Sourcing record:

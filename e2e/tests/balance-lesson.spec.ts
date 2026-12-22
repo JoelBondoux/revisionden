@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-async function lesson(page: Page) {
+async function lesson(page: Page, handoff = true) {
   const topic = { topicId: 'gcse-maths-h-a17', topicTitle: 'Linear equations', draft: true };
   const steps = ['0110', '0101', '0103'].map((id, i) => ({
     ...topic,
@@ -15,7 +15,8 @@ async function lesson(page: Page) {
       ...topic,
       id: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a05',
       type: 'worked_maths',
-      prompt: 'Solve 2 - 3x = 11',
+      contentId: handoff ? 'gcse-maths-h-a17-0105' : 'test-ordinary-question',
+      prompt: handoff ? 'Solve 2 - 3x = 11' : 'Ordinary question',
     },
   ];
   await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
@@ -28,7 +29,7 @@ async function lesson(page: Page) {
     if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
   });
   await page.goto('/learn/topic/' + topic.topicId);
-  await expect(page.getByText("What's in the bag?")).toBeVisible();
+  if (handoff) await expect(page.getByText("What's in the bag?")).toBeVisible();
   return posts;
 }
 test('keyboard moves keep a level scale and reach the ordinary question without submitting attempts', async ({
@@ -119,4 +120,13 @@ test('dragged cubes can be restored with the slider and the bag opens by touch',
   await tap(/Hang on/);
   await page.locator('.bag').click();
   await expect(page.getByText('It clicks!')).toBeVisible();
+});
+
+test('the player falls straight through to ordinary practice without the hand-off', async ({
+  page,
+}) => {
+  const posts = await lesson(page, false);
+  await expect(page.locator('.question__prompt')).toHaveText('Ordinary question');
+  await expect(page.getByText("What's in the bag?")).toHaveCount(0);
+  expect(posts).toEqual([]);
 });

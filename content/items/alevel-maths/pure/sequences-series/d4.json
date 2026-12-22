@@ -612,7 +612,8 @@
     "expected_seconds": 170,
     "prompt": "An arithmetic series has first term 5 and common difference 3. The sum of the first n terms is 670. Find the value of n.",
     "answer": {
-      "value": "20"
+      "value": "20",
+      "subject": "n"
     },
     "verify": {
       "method": "arithmetic",
