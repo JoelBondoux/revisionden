@@ -56,6 +56,8 @@ it('names the shown sources only for a number-line topic', () => {
   ]);
   expect(line.shownSources('gcse-maths-h-a17')).toEqual([]);
   expect(line.lineTopicOf('gcse-maths-h-a22')).toBe('a22');
+  expect(line.allSources()).toHaveLength(9);
+  expect(line.allSources()).toContain('gcse-maths-h-a22-0101');
   expect(line.lineTopicOf('gcse-maths-h-n10')).toBeUndefined();
 });
 
