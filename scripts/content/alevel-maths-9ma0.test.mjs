@@ -1995,7 +1995,12 @@ test('hypothesis tests for a binomial proportion (O2) has whole tests in context
       /\d+(\.\d+)?% (significance )?level/,
       `${d.id} does not state the significance level`,
     );
-    assert.match(d.prompt, /1-tail|2-tail/, `${d.id} does not say how many tails`);
+    // "one-tailed" is the owner's wording on one item (2026-12-22).
+    assert.match(
+      d.prompt,
+      /1-tail|2-tail|one-tailed|two-tailed/,
+      `${d.id} does not say how many tails`,
+    );
     const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
     assert.doesNotMatch(
       text,
@@ -2081,5 +2086,25 @@ test('no O2 item repeats the numbers of an earlier probability, distribution or 
     const key = numbers(d);
     assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
     seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits of 2026-12-22 to the O2 items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-o2-0107': {
+      explanation:
+        'The test incorrectly rejects H0 when H0 is correct and yet X = 0. Under H0, P(X = 0) = (1/2)⁸ = 1/256, about 0.004. So the actual significance level of this test is far below the 5% allowed. The critical region could be extended to include X = 1 while remaining within the 5% significance level.',
+    },
+    'alevel-maths-o2-0109': {
+      prompt:
+        'A researcher plans to carry out a one-tailed test at the 5% significance level. The test is of H0: p = 0.1 against H1: p > 0.1, where p is the probability that a component is faulty. A random sample of 4 components is tested, so under H0 the number faulty is X ~ B(4, 0.1). The researcher proposes rejecting H0 if X ≥ 2. Find the probability that this test incorrectly rejects H0. Give your answer as a decimal.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
   }
 });

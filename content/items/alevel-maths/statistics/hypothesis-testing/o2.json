@@ -397,7 +397,7 @@
     "verify": { "expression": "(1/2)^8" },
     "marks": 3,
     "hint": "H0 is rejected only when X = 0. Find the probability of that, using the value of p that H0 gives.",
-    "explanation": "The test incorrectly rejects H0 when H0 is correct and yet X = 0. Under H0, P(X = 0) = (1/2)⁸ = 1/256, about 0.004. So the actual significance level of this test is far below the 5% allowed.",
+    "explanation": "The test incorrectly rejects H0 when H0 is correct and yet X = 0. Under H0, P(X = 0) = (1/2)⁸ = 1/256, about 0.004. So the actual significance level of this test is far below the 5% allowed. The critical region could be extended to include X = 1 while remaining within the 5% significance level.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -520,7 +520,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-o2-lp-incorrectly-rejecting-the-null-hypothesis",
     "expected_seconds": 210,
-    "prompt": "A 1-tail test at the 5% significance level tests H0: p = 0.1 against H1: p > 0.1, where p is the probability that a component is faulty. A random sample of 4 components is tested, so under H0 the number faulty is X ~ B(4, 0.1). Suppose that H0 is rejected if X ≥ 2. Find the probability that this test incorrectly rejects H0. Give your answer as a decimal.",
+    "prompt": "A researcher plans to carry out a one-tailed test at the 5% significance level. The test is of H0: p = 0.1 against H1: p > 0.1, where p is the probability that a component is faulty. A random sample of 4 components is tested, so under H0 the number faulty is X ~ B(4, 0.1). The researcher proposes rejecting H0 if X ≥ 2. Find the probability that this test incorrectly rejects H0. Give your answer as a decimal.",
     "answer": { "value": "0.0523" },
     "verify": { "expression": "1 - 0.9^4 - 4*0.1*0.9^3" },
     "marks": 4,

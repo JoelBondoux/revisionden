@@ -1702,3 +1702,11 @@ written and seen to fail before any item was built.
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with wording changes,
+  applied character for character and held by a test: the explanation of o2-0107 (which now adds
+  that the critical region could be extended to include X = 1 within the 5% level; checked by
+  hand, P(X ≤ 1) = 9/256, about 0.035) and the prompt of o2-0109 (which now says "one-tailed" and
+  that a researcher proposes the rule). No answer, option, citation or other item changed. The
+  test that requires every prompt to say "1-tail" or "2-tail" now also accepts "one-tailed" and
+  "two-tailed"; it was seen to fail on the owner's text first. The mixed terms within the leaf
+  are the owner's choice.
