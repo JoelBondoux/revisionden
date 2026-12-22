@@ -1431,7 +1431,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   model check has been run);
   and mutually exclusive and independent events (M1), 12 draft items in
   `content/items/alevel-maths/statistics/probability/m1.json`, 4 learning points with 3 items each
-  (every answer is the value of an expression of the question's own numbers, worked out by the
+  (the owner approved all 12 on 2026-12-22, with the independence sentence of `m1-0112` in the
+  owner's own wording, a `human-approval` check on each; they stay draft until the rest of the
+  verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the
   engine and exact, 10 decimals and 2 fractions in simplest form; every question says in words that
   its events are mutually exclusive or independent, which a test holds; no conditional
   probability, tree or Venn diagram or two-way table, which belong to M2; the DfE statement linking
