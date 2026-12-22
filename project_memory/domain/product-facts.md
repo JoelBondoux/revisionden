@@ -1539,7 +1539,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and 9.81 m/s² for 3, which a test holds; no multiple choice; no model check has been run);
   and modelling with probability (M3), 12 draft items in
   `content/items/alevel-maths/statistics/probability/m3.json`, 4 learning points with 3 items each
-  (9 numeric answers worked out by the engine and exact: what a stated model predicts, the same
+  (the owner approved all 12 on 2026-12-22, with Q1's prompt, hint and working, Q7's working, Q9's
+  prompt, hint and working, Q11's working, and the expected-number flashcard fact and its question
+  in the owner's approved wording, a `human-approval` check on each; they stay draft until the rest
+  of the verification pipeline runs; 9 numeric answers worked out by the engine and exact: what a stated model predicts, the same
   probability under a more realistic assumption, and the difference between the two, so the effect
   of an assumption is a number; every question names its model and what it assumes, which a test
   holds; the engine proves each model's arithmetic, not that an assumption is realistic; a
