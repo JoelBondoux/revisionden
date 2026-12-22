@@ -644,8 +644,10 @@ AP2 adds three number-line previews under the same rule for GCSE Maths Higher. T
 use source items directly. With draft serving enabled, the lesson can return a `numberLine`
 topic and three source hints alongside its ordinary questions. No new question records or
 answer keys travel with that preview. The lesson leaves the three examples out of that
-session's marked queue, including warm-ups. If a source or hint is unavailable, or there is
-no other question, it uses the normal lesson.
+session's marked queue, including warm-ups, and never return as help after a miss (a
+similar, easier or confidence question) in that topic while drafts are served
+(`numberLine.shownSources`, `helpable` in `apps/api/src/routes/learn.ts`). If a source or
+hint is unavailable, or there is no other question, it uses the normal lesson.
 
 | Topic | Source suffixes in order | What the pupil does                                        |
 | ----- | ------------------------ | ---------------------------------------------------------- |

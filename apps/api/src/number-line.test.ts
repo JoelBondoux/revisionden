@@ -1,10 +1,11 @@
 import { it, expect } from 'vitest';
-import { mastery } from '@revisionden/db';
-import { LessonResponseSchema } from '@revisionden/core';
-import { createTestContext } from './test/helpers';
+import { items, mastery } from '@revisionden/db';
+import { LearnAttemptResponseSchema, LessonResponseSchema, numberLine } from '@revisionden/core';
+import { createTestContext, jsonRequest } from './test/helpers';
 import { testTopicTree } from './test/learning-fixtures';
 import { syncContent } from './learning/content-sync';
 import bank from '../../../content/items/gcse-maths-higher/number/n1.json';
+import inequalities from '../../../content/items/gcse-maths-higher/algebra/a22.json';
 
 it('only previews a complete number line in a weak topic with drafts enabled, preserving the marked question budget', async () => {
   const topic = 'gcse-maths-h-n1';
@@ -49,5 +50,53 @@ it('only previews a complete number line in a weak topic with drafts enabled, pr
     } finally {
       await t.close();
     }
+  }
+});
+
+it('never offers a number-line source as help after a missed question in that topic', async () => {
+  const topic = 'gcse-maths-h-a22';
+  const t = await createTestContext({ serveDraftContent: true });
+  try {
+    await syncContent(t.db, {
+      topicTrees: [
+        { ...testTopicTree, topics: [{ id: topic, title: 'Inequalities', spec_ref: ['A22'] }] },
+      ],
+      items: inequalities.map((i) => ({
+        ...i,
+        verification: { ...i.verification, status: 'verified' },
+      })),
+    });
+    const ids = Object.fromEntries(
+      (await t.db.select({ id: items.id, contentId: items.contentId }).from(items)).map((r) => [
+        r.contentId!,
+        r.id,
+      ]),
+    );
+    const { headers, studentId } = await t.familyStudent('line_help');
+    await t.db.insert(mastery).values({ studentId, topicId: topic, value: 0.3 });
+    const shown = new Set(numberLine.lessons.a22.map((step) => ids[step.source]));
+    for (const retry of [false, true, false]) {
+      const r = await t.app.request(
+        '/v1/student/learn/attempts',
+        jsonRequest(
+          'POST',
+          {
+            itemId: ids['gcse-maths-h-a22-0104'],
+            answer: 1,
+            timeMs: 1000,
+            mode: 'learn',
+            ...(retry ? { retry } : {}),
+          },
+          headers,
+        ),
+      );
+      expect(r.status).toBe(200);
+      const help = LearnAttemptResponseSchema.parse(await r.json());
+      expect(help.correct).toBe(false);
+      for (const offered of [help.similar, help.easier, help.confidence])
+        expect(shown.has(offered?.id ?? '')).toBe(false);
+    }
+  } finally {
+    await t.close();
   }
 });

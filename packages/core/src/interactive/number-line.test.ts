@@ -47,3 +47,14 @@ it('uses integer ticks to avoid rounding the fraction or decimal', () => {
   expect(line.label(line.lessons.n1[2], 10)).toBe('2/3');
   expect(line.label(line.lessons.p3[2], 5)).toBe('0.5');
 });
+
+it('names the shown sources only for a number-line topic', () => {
+  expect(line.shownSources('gcse-maths-h-p3')).toEqual([
+    'gcse-maths-h-p3-0110',
+    'gcse-maths-h-p3-0109',
+    'gcse-maths-h-p3-0102',
+  ]);
+  expect(line.shownSources('gcse-maths-h-a17')).toEqual([]);
+  expect(line.lineTopicOf('gcse-maths-h-a22')).toBe('a22');
+  expect(line.lineTopicOf('gcse-maths-h-n10')).toBeUndefined();
+});

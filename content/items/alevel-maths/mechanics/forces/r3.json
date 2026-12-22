@@ -1,0 +1,842 @@
+[
+  {
+    "id": "alevel-maths-r3-0101",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-r3-lp-weight-and-mass",
+    "expected_seconds": 70,
+    "prompt": "A parcel has a mass of 850 g. Take g = 9.8 m/s². Find the weight of the parcel in newtons. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "8.3", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "(850/1000)*9.8" },
+    "marks": 2,
+    "hint": "W = mg needs the mass in kilograms. Change the grams to kilograms first.",
+    "explanation": "850 g = 0.85 kg. W = mg = 0.85 × 9.8 = 8.33 N, which is 8.3 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The weight of an object is the force of gravity on it: W = mg, where m is its mass in kilograms and W is in newtons. It acts vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      },
+      {
+        "statement": "Mass is measured in kilograms and does not depend on gravity; weight is a force, measured in newtons.",
+        "ask": "What is the difference between mass and weight?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:06Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0102",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r3-lp-weight-and-mass",
+    "expected_seconds": 100,
+    "prompt": "A loaded container has a total weight of 2.94 kN. The load inside it has a mass of 120 kg. Take g = 9.8 m/s². Find the mass of the empty container. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "180", "significant_figures": 2, "unit": "kg" },
+    "verify": { "expression": "2.94*1000/9.8 - 120" },
+    "marks": 3,
+    "hint": "Change the weight to newtons, then use W = mg to find the total mass. The container is the total less the load.",
+    "explanation": "2.94 kN = 2940 N. Total mass = W/g = 2940/9.8 = 300 kg. The empty container has mass 300 - 120.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The weight of an object is the force of gravity on it: W = mg, where m is its mass in kilograms and W is in newtons. It acts vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      },
+      {
+        "statement": "Mass is measured in kilograms and does not depend on gravity; weight is a force, measured in newtons.",
+        "ask": "What is the difference between mass and weight?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:07Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0103",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r3-lp-weight-and-mass",
+    "expected_seconds": 100,
+    "prompt": "A lorry of mass 7.5 tonnes carries a load of mass 2.3 tonnes. Take g = 9.81 m/s². Find the total weight of the lorry and its load, in kilonewtons. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "96.1", "significant_figures": 3, "unit": "kN" },
+    "verify": { "expression": "(7.5 + 2.3)*1000*9.81/1000" },
+    "marks": 3,
+    "hint": "Add the masses and change tonnes to kilograms (1 tonne = 1000 kg). Use W = mg, then change newtons to kilonewtons.",
+    "explanation": "Total mass = 7.5 + 2.3 = 9.8 tonnes = 9800 kg. W = mg = 9800 × 9.81 = 96138 N = 96.138 kN, which is 96.1 kN to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The weight of an object is the force of gravity on it: W = mg, where m is its mass in kilograms and W is in newtons. It acts vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      },
+      {
+        "statement": "The acceleration due to gravity, g, is about 9.8 m/s² near the surface of the Earth. It is quoted as 9.8 or 9.81 m/s², and an answer should be given to no more significant figures than the value of g used.",
+        "ask": "How many significant figures should an answer have when it is worked out using g?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:08Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0104",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r3-lp-vertical-motion-with-a-cable",
+    "expected_seconds": 110,
+    "prompt": "A crate of mass 240 kg is raised vertically by a cable. The tension in the cable is 2640 N. Take g = 9.8 m/s². Taking upwards as positive, find the acceleration of the crate. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "1.2", "significant_figures": 2, "unit": "m/s²" },
+    "verify": { "expression": "(2640 - 240*9.8)/240" },
+    "marks": 3,
+    "hint": "Two forces act on the crate: the tension upwards and its weight downwards. Find the resultant, then use F = ma.",
+    "explanation": "Weight = 240 × 9.8 = 2352 N downwards. Resultant force upwards = 2640 - 2352 = 288 N. From F = ma, 288 = 240a, so a = 288/240.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For vertical motion, Newton's second law is applied to the resultant of the weight and the other vertical forces, with one direction taken as positive.",
+        "ask": "How is Newton's second law used for an object moving vertically?"
+      },
+      {
+        "statement": "The weight of an object is the force of gravity on it: W = mg, where m is its mass in kilograms and W is in newtons. It acts vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:10Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0105",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r3-lp-vertical-motion-with-a-cable",
+    "expected_seconds": 110,
+    "prompt": "A lift of mass 950 kg is pulled vertically upwards by a cable and has an upward acceleration of 0.6 m/s². Take g = 9.8 m/s². Find the tension in the cable. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "9900", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "950*(9.8 + 0.6)" },
+    "marks": 3,
+    "hint": "Take upwards as positive. The resultant force is the tension less the weight, and it equals ma.",
+    "explanation": "Taking upwards as positive: T - mg = ma, so T = m(g + a) = 950 × (9.8 + 0.6) = 950 × 10.4 = 9880 N, which is 9900 N to 2 significant figures. The tension is more than the weight because the lift is accelerating upwards.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For vertical motion, Newton's second law is applied to the resultant of the weight and the other vertical forces, with one direction taken as positive.",
+        "ask": "How is Newton's second law used for an object moving vertically?"
+      },
+      {
+        "statement": "The weight of an object is the force of gravity on it: W = mg, where m is its mass in kilograms and W is in newtons. It acts vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:11Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0106",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r3-lp-vertical-motion-with-a-cable",
+    "expected_seconds": 110,
+    "prompt": "A load of mass 65 kg is being lowered vertically on a rope. The tension in the rope is 546 N. Take g = 9.8 m/s². Taking upwards as positive, find the acceleration of the load. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "-1.4", "significant_figures": 2, "unit": "m/s²" },
+    "verify": { "expression": "(546 - 65*9.8)/65" },
+    "marks": 3,
+    "hint": "Find the weight and compare it with the tension. With upwards as positive, the resultant is the tension less the weight.",
+    "explanation": "Weight = 65 × 9.8 = 637 N downwards. Resultant force upwards = 546 - 637 = -91 N. From F = ma, -91 = 65a, so a = -91/65. The acceleration is negative: it is downwards, because the weight is greater than the tension.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For vertical motion, Newton's second law is applied to the resultant of the weight and the other vertical forces, with one direction taken as positive.",
+        "ask": "How is Newton's second law used for an object moving vertically?"
+      },
+      {
+        "statement": "The weight of an object is the force of gravity on it: W = mg, where m is its mass in kilograms and W is in newtons. It acts vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:13Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0107",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r3-lp-falling-and-rising-with-resistance",
+    "expected_seconds": 100,
+    "prompt": "A stone of mass 0.4 kg is falling vertically. Air resistance on the stone is a constant 0.52 N. Take g = 9.8 m/s². Find the magnitude of the acceleration of the stone. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "8.5", "significant_figures": 2, "unit": "m/s²" },
+    "verify": { "expression": "(0.4*9.8 - 0.52)/0.4" },
+    "marks": 3,
+    "hint": "The stone is falling, so air resistance acts upwards, against its weight. Find the resultant force downwards, then use F = ma.",
+    "explanation": "Weight = 0.4 × 9.8 = 3.92 N downwards. Air resistance acts upwards, so the resultant force downwards is 3.92 - 0.52 = 3.4 N. From F = ma, a = 3.4/0.4. This is less than g, because the stone is not falling freely.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Air resistance acts against the direction of motion: upwards on a falling object and downwards on a rising one.",
+        "ask": "In which direction does air resistance act on a moving object?"
+      },
+      {
+        "statement": "For vertical motion, Newton's second law is applied to the resultant of the weight and the other vertical forces, with one direction taken as positive.",
+        "ask": "How is Newton's second law used for an object moving vertically?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:14Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0108",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r3-lp-falling-and-rising-with-resistance",
+    "expected_seconds": 110,
+    "prompt": "A ball of mass 0.25 kg is thrown vertically upwards. While it is rising, air resistance on the ball is a constant 0.3 N. Take g = 9.8 m/s². Taking upwards as positive, find the acceleration of the ball while it is rising. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "-11", "significant_figures": 2, "unit": "m/s²" },
+    "verify": { "expression": "-(0.25*9.8 + 0.3)/0.25" },
+    "marks": 3,
+    "hint": "The ball is moving upwards, so air resistance acts downwards, the same way as the weight. Both forces are negative when upwards is positive.",
+    "explanation": "Weight = 0.25 × 9.8 = 2.45 N downwards. The ball is rising, so air resistance also acts downwards. Resultant force = -(2.45 + 0.3) = -2.75 N. From F = ma, a = -2.75/0.25 = -11 m/s². The ball slows down faster than it would under gravity alone.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Air resistance acts against the direction of motion: upwards on a falling object and downwards on a rising one.",
+        "ask": "In which direction does air resistance act on a moving object?"
+      },
+      {
+        "statement": "For vertical motion, Newton's second law is applied to the resultant of the weight and the other vertical forces, with one direction taken as positive.",
+        "ask": "How is Newton's second law used for an object moving vertically?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:15Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0109",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r3-lp-falling-and-rising-with-resistance",
+    "expected_seconds": 140,
+    "prompt": "A package of mass 12 kg is dropped from rest from a height of 60 m and falls vertically. Air resistance on the package is a constant 21.6 N. Take g = 9.8 m/s². Find the speed of the package 2.5 s after it is dropped. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "20", "significant_figures": 2, "unit": "m/s" },
+    "verify": { "expression": "(12*9.8 - 21.6)/12*2.5" },
+    "marks": 4,
+    "hint": "Find the resultant force downwards and so the acceleration. The forces are constant, so use v = u + at.",
+    "explanation": "Weight = 12 × 9.8 = 117.6 N. Resultant force downwards = 117.6 - 21.6 = 96 N, so a = 96/12 = 8 m/s². From rest, v = u + at = 0 + 8 × 2.5. (In 2.5 s the package falls ½ × 8 × 2.5² = 25 m, so it is still in the air.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Air resistance acts against the direction of motion: upwards on a falling object and downwards on a rising one.",
+        "ask": "In which direction does air resistance act on a moving object?"
+      },
+      {
+        "statement": "For vertical motion, Newton's second law is applied to the resultant of the weight and the other vertical forces, with one direction taken as positive.",
+        "ask": "How is Newton's second law used for an object moving vertically?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:17Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0110",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r3-lp-the-value-of-g",
+    "expected_seconds": 110,
+    "prompt": "A load of mass 64.5 kg is raised vertically on a rope with an upward acceleration of 1.25 m/s². Take g = 9.81 m/s². Find the tension in the rope. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "713", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "64.5*(9.81 + 1.25)" },
+    "marks": 3,
+    "hint": "Take upwards as positive: the tension less the weight equals ma. The value of g you are given has 3 significant figures.",
+    "explanation": "Taking upwards as positive: T - mg = ma, so T = m(g + a) = 64.5 × (9.81 + 1.25) = 64.5 × 11.06 = 713.37 N. The value of g has 3 significant figures, so the answer is given to 3: 713 N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For vertical motion, Newton's second law is applied to the resultant of the weight and the other vertical forces, with one direction taken as positive.",
+        "ask": "How is Newton's second law used for an object moving vertically?"
+      },
+      {
+        "statement": "The acceleration due to gravity, g, is about 9.8 m/s² near the surface of the Earth. It is quoted as 9.8 or 9.81 m/s², and an answer should be given to no more significant figures than the value of g used.",
+        "ask": "How many significant figures should an answer have when it is worked out using g?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:18Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0111",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r3-lp-the-value-of-g",
+    "expected_seconds": 110,
+    "prompt": "A bucket of mass 14 kg is raised vertically on a rope with an upward acceleration of 0.35 m/s². Take g = 9.8 m/s². Find the tension in the rope. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "140", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "14*(9.8 + 0.35)" },
+    "marks": 3,
+    "hint": "Take upwards as positive: the tension less the weight equals ma. The value of g you are given has 2 significant figures.",
+    "explanation": "Taking upwards as positive: T - mg = ma, so T = m(g + a) = 14 × (9.8 + 0.35) = 14 × 10.15 = 142.1 N. The value of g has only 2 significant figures, so the answer is given to 2: 140 N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For vertical motion, Newton's second law is applied to the resultant of the weight and the other vertical forces, with one direction taken as positive.",
+        "ask": "How is Newton's second law used for an object moving vertically?"
+      },
+      {
+        "statement": "The acceleration due to gravity, g, is about 9.8 m/s² near the surface of the Earth. It is quoted as 9.8 or 9.81 m/s², and an answer should be given to no more significant figures than the value of g used.",
+        "ask": "How many significant figures should an answer have when it is worked out using g?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:20Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r3-0112",
+    "topic": "alevel-maths-r3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r3-lp-the-value-of-g",
+    "expected_seconds": 110,
+    "prompt": "A stone of mass 0.36 kg is falling vertically. Air resistance on the stone is a constant 0.45 N. Take g = 9.81 m/s². Find the magnitude of the acceleration of the stone. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "8.56", "significant_figures": 3, "unit": "m/s²" },
+    "verify": { "expression": "(0.36*9.81 - 0.45)/0.36" },
+    "marks": 3,
+    "hint": "Find the resultant force downwards: the weight less the air resistance. Then use F = ma, and give the answer to the figures that g supports.",
+    "explanation": "Weight = 0.36 × 9.81 = 3.5316 N. Resultant force downwards = 3.5316 - 0.45 = 3.0816 N. From F = ma, a = 3.0816/0.36 = 8.56 m/s². The value of g has 3 significant figures, so 3 are given.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Air resistance acts against the direction of motion: upwards on a falling object and downwards on a rising one.",
+        "ask": "In which direction does air resistance act on a moving object?"
+      },
+      {
+        "statement": "The acceleration due to gravity, g, is about 9.8 m/s² near the surface of the Earth. It is quoted as 9.8 or 9.81 m/s², and an answer should be given to no more significant figures than the value of g used.",
+        "ask": "How many significant figures should an answer have when it is worked out using g?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+        "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:17:10Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  }
+]

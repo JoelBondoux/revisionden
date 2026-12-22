@@ -108,6 +108,14 @@ export const lessons: Record<Topic, Sequence> = {
     },
   ],
 };
+/** The number-line topic behind a GCSE Maths Higher topic id, if it has one. */
+export const lineTopicOf = (topicId: string): Topic | undefined =>
+  topics.find((t) => topicId === 'gcse-maths-h-' + t);
+/** The items a topic's number line shows unmarked, so they never come back as marked help. */
+export function shownSources(topicId: string): string[] {
+  const topic = lineTopicOf(topicId);
+  return topic ? lessons[topic].map((task) => task.source) : [];
+}
 export function label(task: Task, tick: number) {
   switch (task.scale) {
     case 'decimal':

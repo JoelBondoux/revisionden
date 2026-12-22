@@ -4,7 +4,20 @@
  * the content gate: verified only, unless the development flag also serves drafts.
  */
 import { Hono } from 'hono';
-import { and, asc, desc, eq, inArray, isNotNull, ne, sql, type SQL } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  ne,
+  notInArray,
+  or,
+  sql,
+  type SQL,
+} from 'drizzle-orm';
 import { z } from 'zod';
 import {
   LearnAttemptRequestSchema,
@@ -218,6 +231,16 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     return [...warm, ...list.filter((i) => !warmIds.has(i.id))];
   }
 
+  /**
+   * What may come back as help after a miss. AP2's number-line sources are shown, not marked, so
+   * they never return as a similar, easier or confidence question in that topic.
+   */
+  function helpable(topicId: string): SQL {
+    const shown = config.serveDraftContent ? numberLine.shownSources(topicId) : [];
+    if (!shown.length) return selectable;
+    return and(selectable, or(isNull(items.contentId), notInArray(items.contentId, shown)))!;
+  }
+
   app.get('/lesson', async (c) => {
     const query = LessonQuerySchema.parse(c.req.query());
     const studentId = c.var.student.studentId;
@@ -231,7 +254,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       );
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
       const lineTopic = config.serveDraftContent
-        ? numberLine.topics.find((t) => query.topicId === 'gcse-maths-h-' + t)
+        ? numberLine.lineTopicOf(query.topicId)
         : undefined;
       const show =
         (lineTopic !== undefined || loaded.some(isPilotStep)) &&
@@ -264,8 +287,11 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         steps.filter((i) => i.type === 'balance' && i.source === source).slice(0, 1),
       );
       const questions = arranged.filter((r) => r.item.type !== 'balance');
-      const first = questions.find((r) => r.item.contentId === 'gcse-maths-h-a17-0105');
-      if (puzzles.length === balance.BALANCE_SOURCES.length && first) {
+      const first = questions.find((r) => r.item.contentId === balance.BALANCE_HANDOFF);
+      if (
+        first &&
+        balance.hasCompleteBalancePrelude([...puzzles, toLearnItem(first.item, first.topicTitle)])
+      ) {
         const tail = questions.filter((r) => r !== first).slice(0, query.count - 1);
         const warm = await withWarmUps(
           studentId,
@@ -556,7 +582,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     // Help after a miss: a similar question (unless this was the retry), an easier one for a
     // step down after a second miss, and a confidence question the student got right before.
     const missed = timed && (!marked.correct || helped);
-    const pickable = missed ? await pickableFor(db, studentId, selectable) : selectable;
+    const pickable = missed ? await pickableFor(db, studentId, helpable(row.topicId)) : selectable;
     const help = missed
       ? {
           similar: input.retry ? null : await findSimilar(db, pickable, studentId, row, now),
