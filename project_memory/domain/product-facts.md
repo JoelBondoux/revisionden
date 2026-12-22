@@ -1415,7 +1415,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and opportunity sampling are named, as those are the two the DfE document names, and other
   methods are described in plain words (lead ruling 2026-12-22); each item cites the one of the
   four K1 statements it rests on; nothing from the large data set, a Pearson resource; no model
-  check has been run).
+  check has been run);
+  and conditional probability (M2), 12 draft items in
+  `content/items/alevel-maths/statistics/probability/m2.json`, 4 learning points with 3 items each
+  (every answer is the value of an expression of the question's own numbers, worked out by the
+  engine and exact; every probability and count is given in words, the condition is said in words,
+  and no question shows a diagram or a table, which a test holds: a tree or Venn diagram is the
+  pupil's method, so this leaf does not wait on diagram support (lead ruling 2026-12-22); three
+  items reverse the condition; no multiple choice; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 111 multiple choice items, 94 have no engine check of the option; the engine proves the
   key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 467 items list
