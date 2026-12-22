@@ -1241,6 +1241,256 @@ plane).
   12 items list `facts` (7 distinct statements, in words and symbols); none has an engine proof of
   its own.
 
+## Items, Statistics: populations, samples and sampling techniques (K1)
+
+12 draft items in `content/items/alevel-maths/statistics/sampling/k1.json`: 9 numeric and 3
+multiple choice. 4 learning points with 3 items each: sampling in proportion; random and
+equal-interval samples; estimating from a sample; choosing and criticising a method. Every item has
+a hint and an explanation. No engine change was made. This is the first Statistics leaf (owner's
+go relayed by the lead, 2026-12-22). The tests for this leaf were written and seen to fail before
+any item was built.
+
+- **What the DfE document says.** Content reference K1 has four statements (page 12 of the document
+  in "Source read", the copy fetched on 2026-12-01): "Understand and use the terms ‘population’ and
+  ‘sample’"; "Use samples to make informal inferences about the population"; "Understand and use
+  sampling techniques, including simple random sampling and opportunity sampling"; and "Select or
+  critique sampling techniques in the context of solving a statistical problem, including
+  understanding that different samples can lead to different conclusions about the population".
+  The topic tree's leaf carries the second. **Each item cites the statement it rests on** (7 the
+  third, 2 the second, 2 the fourth, 1 the first), which a test holds.
+- **Only the two techniques the DfE names are named.** Simple random sampling and opportunity
+  sampling. Sampling in proportion to group size and taking names at equal intervals are described
+  in plain words and never given a label; a test holds that no item, hint, explanation or fact uses
+  another technique's name. This is the lead's ruling of 2026-12-22.
+- **Nothing from the large data set.** It is a Pearson resource; no item uses or mentions it.
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers, worked
+  out by the engine, and all are exact (8 whole numbers and the fraction 1/24). The engine has no
+  statistics check: it proves the arithmetic, not the statistics. The writer's reading in each:
+  k1-0101 to 0103, a group's share of the sample equals its share of the population;
+  k1-0104, interval = list size ÷ sample size; k1-0105, the 12th name is 11 intervals after the
+  first; k1-0106, each member of a simple random sample of n from N is included with probability
+  n/N; k1-0107, the claim predicts 5% of the sample size; k1-0108, each estimate is sample mean ×
+  number of households; k1-0109, the two samples are pooled by adding counts and sizes.
+- **More than GCSE asks.** GCSE Maths already has one-step estimates from a sample. The estimating
+  items here compare a sample with a claim, compare two samples' estimates, or pool two samples.
+- **Multiple choice keys (3) are the writer's alone.** Which method is a simple random sample
+  (k1-0110), the name of a method with a fair criticism of it (k1-0111), and why two sample means
+  differ (k1-0112) are statements in words that the engine cannot prove. A test caps such keys at 3
+  on this leaf, requires four distinct options, and requires the keys to sit in different slots
+  (they are third, first and fourth). The lead hand-checks each and flags them to the owner.
+- **Estimates say so.** Every item that asks for an estimate says the sample is random; a test
+  holds this. k1-0107 says in its explanation that the difference alone does not disprove the
+  claim.
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed (by 1, or to 1/25);
+  `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths sampling
+  item or another item here.
+- **Owner's review edits (2026-12-22).** Two wording changes at the owner's request: k1-0104's
+  prompt now describes the list as divided into 45 consecutive groups of equal size with one name
+  taken from the same position in each, and k1-0111 says "40 adults from the town". No
+  answer, option, working or check changed; a test holds both wordings.
+- **Extra citations (2026-12-22).** After a capped review said one quote did not cover what each
+  item in words asks, the three multiple choice items cite every K1 statement they rest on:
+  k1-0110 two, k1-0111 two and k1-0112 three, all exact. Citations only (lead ruling): no prompt,
+  option, answer, hint, explanation or fact changed. A test holds which statements each cites.
+- **Quotes.** 16 of 16 citations exact against the DfE document, across the 12 items. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
+## Items, Mechanics: Newton's third law, equilibrium and connected particles (R4)
+
+12 draft items in `content/items/alevel-maths/mechanics/forces/r4.json`: 11 numeric and 1 multiple
+choice. 4 learning points with 3 items each: Newton's third law and contact forces; equilibrium of
+a particle; connected particles on a line; particles over a smooth pulley. Every item has a hint
+and an explanation. No engine change was made: the existing value and matrix-mode checks were
+probed with a right and a wrong answer for every numeric item before any was written.
+
+- **Answers.** The 11 numeric answers are the value of an expression of the question's own numbers,
+  worked out by the engine. 6 use g = 9.8 m/s², stated in the question, and are rounded by the
+  engine to 2 significant figures; 1 (a force resolved at an angle) is asked for to 3; 4 are exact.
+- **Writer-only key: 1.** `alevel-maths-r4-0103` asks which force is the third law pair of a
+  book's weight. The key is a statement in words, so the engine has nothing to prove and no check
+  is attached. Weight and normal reaction, the usual wrong pairing, is one of the options, and the
+  working says why each wrong option fails. A test caps such keys at 1 on this leaf and holds that
+  a normal reaction option is present (lead's ruling).
+- **Scope against R5 and R6.** Every table and pulley is smooth and no item has friction (R6). All
+  motion is along a line; inclined planes are left to R5. Resolving a force at an angle appears in
+  one equilibrium item only. Tests hold the friction and the resolving limits.
+- **Angles.** The one angle in degrees appears in its item's check as `25*pi/180`, as on Q5.
+- **Writer-assembled.** In every numeric item the expression is the writer's reading of the
+  question. For connected particles it collapses two equations of motion into one expression: for
+  example the tension over a pulley is checked as `2*6*2*9.8/(6 + 2)`. The engine proves the value
+  and rounding of that expression; the working shows both equations so the reader can check the
+  step the engine cannot.
+- **Still where the question says.** Pulley and tow items ask for an acceleration, a tension or a
+  force "while both are moving freely", "while A is moving towards the pulley" or "while they are
+  slowing down", so no particle has reached the pulley, the floor or rest. No item goes on to a
+  distance or a time.
+- **Wrong answers are refused.** Each numeric answer was moved by one step in its last figure;
+  `pnpm content:validate` refused all 11.
+- **Not repeated.** A test holds that no item shares its numbers, or its i, j forces, with a GCSE
+  Physics forces or weight item, a vectors-strand forces item, a Q3, R1, R2 or R3 item (once on
+  dev) or another item here.
+- **Owner's review edits (2026-12-22).** Two wording changes at the owner's request: r4-0103 now
+  asks "Which force forms a Newton's third law pair with the weight of the book?", and r4-0112 adds
+  "The part of the string between A and the pulley is horizontal." No option, answer, working or
+  check changed; a test holds both wordings.
+- **After a capped review (2026-12-22).** Two fixes. Citations (lead ruling, citations only): DfE
+  reference R4 reads in full "Understand and use Newton’s third law; equilibrium of forces on a
+  particle and motion in a straight line (...); application to problems involving smooth pulleys
+  and connected particles", and the leaf carries only the middle part. r4-0101 to 0103 now also
+  cite "Understand and use Newton’s third law", and r4-0107 to 0112 also cite "application to
+  problems involving smooth pulleys and connected particles"; both are exact, same page. Working
+  (owner's wording): r4-0108's explanation stopped at "T = 1200 + 3000" and now ends "= 4200 N".
+  No prompt, option, answer or check changed; a test holds the citations and the ending.
+- **Quotes.** 21 of 21 citations exact against the DfE document, across the 12 items. The leaf's quote is
+  the part of the DfE statement that this leaf covers. No Pearson document was opened or quoted, no
+  item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements, in words); none has an engine proof of its own.
+
+## Items, Statistics: mutually exclusive and independent events (M1)
+
+12 draft items in `content/items/alevel-maths/statistics/probability/m1.json`, all numeric. 4
+learning points with 3 items each: mutually exclusive events; independent events; combining
+events; independent trials in context. Every item has a hint and an explanation. No engine change
+was made. The tests for this leaf were written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference M1 has two statements: "Understand and use
+  mutually exclusive and independent events when calculating probabilities" and "Link to discrete
+  and continuous distributions". Every item cites the first. **The second has no item here**: it
+  belongs with the distributions leaves (N1, N2) and is recorded for them (lead ruling,
+  2026-12-22).
+- **Said, never assumed.** Every question says in words that its events are mutually exclusive or
+  that they (or its trials) are independent; a test holds this. 3 items are on mutually exclusive
+  events and 9 on independent ones; the three context items also use the fact that different
+  orders are mutually exclusive, which their explanations say.
+- **Not M2.** No conditional probability, tree diagram, Venn diagram or two-way table: those are
+  the next leaf. A test holds that none appears.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine, and all are exact: 10 as decimals and 2 as fractions in their simplest form, and
+  each question says which form to give. No multiple choice, so no key is the writer's alone.
+- **Writer-assembled.** The expression in each item is the writer's reading of the question: which
+  rule applies (add for mutually exclusive, multiply for independent, 1 minus for "not" and "at
+  least one", and P(A or B) = P(A) + P(B) - P(A and B)). In m1-0108 the check is the writer's
+  rearrangement of 0.7 = 0.4 + p - 0.4p for p. In m1-0110 and m1-0111 the count of orders (2 and 3)
+  is the writer's. The engine proves the value, not the reading.
+- **Named unknown.** m1-0108 asks for the value of p and declares `answer.subject`.
+- **A change from the plan.** The plan had an item asking for P(A) × P(B) - P(A and B) as a test of
+  independence. It read awkwardly, so m1-0109 asks instead for P(A and not B) for independent
+  events; the lead was told with the answers.
+- **Wrong answers are refused.** Each answer was changed by one in its last digit (or to a nearby
+  fraction); `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths probability item
+  or another item here. It caught one while the items were being written (m1-0105), whose numbers
+  were changed before anything was committed.
+- **Owner's review edit (2026-12-22).** m1-0112's prompt was reworded at the owner's request to
+  say "The outcomes of all shots are mutually independent." No answer, working, hint or check
+  changed; a test holds the whole prompt.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
+## Items, Statistics: averages, spread and standard deviation (L3)
+
+12 draft items in `content/items/alevel-maths/statistics/data/l3.json`, all numeric. 4 learning
+points with 3 items each: the standard deviation of a data set; from summary statistics; from a
+frequency table; interpreting the mean and standard deviation. Every item has a hint and an
+explanation. No engine change was made. The tests for this leaf were written and seen to fail
+before any item was built.
+
+- **Leaves held for diagrams (lead ruling, 2026-12-22).** L1 (diagrams for single-variable data)
+  and L2 (scatter diagrams, regression lines and correlation) **wait on diagram support**: the
+  content has no diagrams, and describing a histogram, box plot or scatter diagram in words is not
+  interpreting one. No item exists for either. L3 is the next leaf that needs no diagram.
+- **What the DfE document says.** Content reference L3 has two statements: "Interpret measures of
+  central tendency and variation, extending to standard deviation" and "Be able to calculate
+  standard deviation, including from summary statistics". The second runs over a page break in the
+  DfE file (the page number falls between "summary" and "statistics"), so the quote checker matches
+  it only nearly. **Every item therefore cites the first statement**, which the checker matches
+  exactly; the second is quoted here by hand from the same page of the same file and is not used as
+  a citation.
+- **Divide by n, and say so.** The DfE document does not say whether a standard deviation divides
+  by n or by n - 1, and no board document is read. So every item that asks for a variance or a
+  standard deviation, or gives one to work back from, states the formula in the question
+  (variance = Σx²/n - x̄², or with Σfx²/Σf for a frequency table). A test holds this and that no
+  item divides by n - 1. This is the lead's ruling of 2026-12-22.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine: the data values, or n, Σx and Σx², exactly as the question gives them. 6 are exact
+  (9.2, 4, 20.96, 3825, 2.25 and 18) and 6 are rounded by the engine to 3 significant figures,
+  which the question asks for. No multiple choice, so no key is the writer's alone.
+- **Writer-assembled.** The expression in each item is the writer's reading: which formula applies,
+  and in l3-0106 the rearrangement Σx² = n(σ² + x̄²); in l3-0112 that removing a value takes 1 from
+  n, the value from Σx and its square from Σx². The engine proves the value, not the reading.
+- **More than GCSE asks.** GCSE Maths has the mean of a list and of a table. Only one item here
+  asks for a mean alone from a table (l3-0107), and one a combined mean (l3-0111); the rest are
+  about variance or standard deviation, which GCSE does not have.
+- **Left out.** Coding (y = (x - a)/b), which the DfE wording does not name; estimates from grouped
+  data, which belong with histograms; anything from the large data set, a Pearson resource.
+- **Wrong answers are refused.** Each answer was changed by one in its last digit;
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths averages or
+  sampling item or another item here.
+- **Owner's review edit (2026-12-22).** l3-0110's explanation was reworded at the owner's request
+  and no longer calls the mark unusually high. No prompt, answer, hint or check changed; a test
+  holds the whole explanation.
+- **Units declared (2026-12-22, review finding).** l3-0103 and l3-0109 ask for an answer in
+  kilograms but did not declare `answer.unit`, so "0.642 kg" was marked wrong. Both now declare
+  `kg`: marking data only, no wording changed. A test holds it, and the app's marker was run on
+  both (refused before, accepted now; the plain number is accepted either way).
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
+## Items, Statistics: conditional probability (M2)
+
+12 draft items in `content/items/alevel-maths/statistics/probability/m2.json`, all numeric. 4
+learning points with 3 items each: the conditional probability formula; conditional probability
+from counts; two-stage problems; reversing the condition. Every item has a hint and an
+explanation. No engine change was made. The tests for this leaf were written and seen to fail
+before any item was built.
+
+- **What the DfE document says.** Content reference M2 has two statements: "Understand and use
+  conditional probability, including the use of tree diagrams, Venn diagrams, two-way tables" and
+  "Understand and use the conditional probability formula", followed by the formula
+  P(A | B) = P(A ∩ B)/P(B) set out over three lines. The quote checker cannot match a statement
+  laid out like that exactly, so **every item cites the first statement**, as on L3; the formula
+  items rest on the second as well, which is recorded here and not used as a citation.
+- **Why this leaf does not wait for diagrams (lead ruling, 2026-12-22).** A tree diagram or a Venn
+  diagram is the pupil's method here, not something to be read off. Every question gives its
+  probabilities or counts in words, and none shows a diagram or a table; a test holds that no
+  prompt refers to one. Two-way counts are given in a sentence, since the app is not assumed to
+  show tables.
+- **Conditions are said in words.** Every question says "given that", "if", "of those" or "without
+  replacement"; where the notation P(A | B) is used (the three formula items) the question explains
+  it. A test holds both.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine, and all are exact: 4 decimals, 7 fractions in their simplest form and 1 count
+  (m2-0106). Each question says which form to give. No multiple choice, so no key is the writer's
+  alone.
+- **Writer-assembled.** The expression in each item is the writer's reading: which group the
+  condition restricts to (m2-0104 to 0106), which path or paths are followed (m2-0107 to 0109), and
+  in the three reversing items (m2-0110 to 0112) the ratio of one path to all the paths that reach
+  the outcome. The engine proves the value, not the reading. m2-0109 gives one figure that is not
+  needed (the probability of a late bus when it does not rain), and its explanation says so.
+- **Wrong answers are refused.** Each answer was changed by one in its last digit (or to a nearby
+  fraction); `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths probability
+  item, an M1 item on dev or another item here. It caught one while the items were being written
+  (m2-0112), whose numbers were changed before anything was committed. M1 was not on dev when this
+  was written; the same comparison was run by hand against its branch and found nothing shared.
+- **Owner's review edits (2026-12-22).** m2-0106's prompt was reworded at the owner's request (the
+  person is chosen from the whole survey, and the question asks for "the number of people who own
+  both"). m2-0109's prompt, hint and explanation say "not late" where they said "on time". No answer or
+  check changed; a test holds the four texts.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
 ## Items, Statistics: outliers and cleaning data (L4)
 
 12 draft items in `content/items/alevel-maths/statistics/data/l4.json`: 9 numeric and 3 multiple
