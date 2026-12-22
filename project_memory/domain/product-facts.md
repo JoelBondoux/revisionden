@@ -1394,8 +1394,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the point of tilting about a named support; no multiple choice; no item shares its numbers with
   a GCSE Physics moments item or an earlier A-Level mechanics one; no model check has been run);
   and resultant forces and motion in a plane (R5), 12 draft items in
-  `content/items/alevel-maths/mechanics/forces/r5.json`, 4 learning points with 3 items each (every
-  answer is the value of an expression of the question's own numbers, worked out by the engine: 9
+  `content/items/alevel-maths/mechanics/forces/r5.json`, 4 learning points with 3 items each (the
+  owner approved all 12 as written on 2026-12-22, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the engine: 9
   rounded to 3 significant figures and 3 exact; angles in degrees are converted inside the check;
   every question that asks for a direction says how the angle is measured, which a test holds; one
   item names its unknown, p, and declares it; forces are in more than one direction in every item;
