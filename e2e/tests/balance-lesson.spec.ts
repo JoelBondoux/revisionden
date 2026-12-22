@@ -51,8 +51,15 @@ test('keyboard moves keep a level scale and reach the ordinary question without 
   await press(/Next puzzle/);
   await press(/Hint/);
   await expect(page.getByRole('status').filter({ hasText: 'Undo' })).toBeVisible();
+  await page.getByRole('slider').press('ArrowRight');
+  await expect(page.locator('.eq')).toHaveText('4x + 6 = 30');
+  await press(/Hint/);
+  await expect(page.locator('.say')).toContainText('6 cubes');
+  await expect(page.getByRole('button', { name: /Sweep/ })).toContainText('6');
   await page.getByRole('slider').press('End');
   await expect(page.locator('.eq')).toHaveText('4x = 24');
+  await press(/Hint/);
+  await expect(page.locator('.say')).toContainText('4 equal groups');
   await page.evaluate(() => (document.documentElement.dataset.effectStyle = 'pixel-arcade'));
   await press(/Split both/);
   await press(/Keep one/);

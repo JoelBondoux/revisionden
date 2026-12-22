@@ -817,7 +817,8 @@ test('no first law item repeats the numbers of a GCSE Physics forces item, a vec
 });
 
 test("Newton's second law (R2) has items, each a value the engine works out from more than one force or step", () => {
-  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2');
+  // The leaf's first file. Items r2-0113 onwards (forces that need resolving) have their own test.
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2' && Number(d.id.slice(-4)) <= 112);
   assert.ok(leaf.length >= 12, `R2 has only ${leaf.length} items`);
   for (const d of leaf) {
     assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
@@ -862,7 +863,7 @@ test('no second law item repeats the numbers of a GCSE Physics forces item or an
     .filter((d) => /^gcse-physics-3-2-|^alevel-maths-(j5|q3|r1)-/.test(d.id));
   assert.ok(earlier.length >= 30, `only ${earlier.length} earlier items found`);
   const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
-  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2');
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2' && Number(d.id.slice(-4)) <= 112);
   assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
   for (const d of leaf) {
     const key = numbers(d);
@@ -1972,6 +1973,469 @@ test("the owner's review edits to the N3 items are kept", () => {
   }
   // The owner chose "expected number" for these two items (2026-12-22); it is n × p, as before.
   assert.equal(items.find((x) => x.id === 'alevel-maths-n3-0110').answer.option, 2);
+});
+
+test('the language of hypothesis testing (O1) has items that state the level and the tails, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-o1');
+  assert.ok(leaf.length >= 12, `O1 has only ${leaf.length} items`);
+  // The DfE statement goes on ", p-value"; the p is set in italics in the DfE file and the quote
+  // checker only near-matches it, so the citation stops at "acceptance region".
+  const binomial =
+    'Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region';
+  const correlation =
+    'extend to correlation coefficients as measures of how close data points lie to a straight line and be able to interpret a given correlation coefficient using a given p-value or critical value (calculation of correlation coefficients is excluded)';
+  for (const d of leaf) {
+    assert.equal(d.citations.length, 1, d.id);
+    const onCorrelation = /correlation/.test(d.prompt);
+    assert.equal(
+      d.citations[0].quote,
+      onCorrelation ? correlation : binomial,
+      `${d.id} cites the wrong statement`,
+    );
+    // Every question says the significance level and whether the test is 1-tail or 2-tail.
+    assert.match(
+      d.prompt,
+      /\d+(\.\d+)?% (significance )?level/,
+      `${d.id} does not state the significance level`,
+    );
+    // "one-tailed" and "two-tailed" are the owner's wording on some items (2026-12-22).
+    assert.match(
+      d.prompt,
+      /1-tail|2-tail|one-tailed|two-tailed/,
+      `${d.id} does not say how many tails`,
+    );
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    // The Normal test waits on an engine check (O3); a correlation coefficient is given, never calculated.
+    assert.doesNotMatch(
+      text,
+      /Normal|diagram|table|scatter|Σxy|S_xy|[Cc]alculate the (product moment )?correlation/,
+      `${d.id} is out of this leaf's plan`,
+    );
+    if (onCorrelation)
+      assert.match(
+        d.prompt,
+        /correlation coefficient (is|of) -?0\.\d+/,
+        `${d.id} does not give the coefficient`,
+      );
+    // An exact binomial probability keeps n small unless p is one half.
+    const model = d.prompt.match(/B\((\d+), ([\d./]+)\)/);
+    if (model)
+      assert.ok(
+        model[2] === '1/2' ? Number(model[1]) <= 12 : Number(model[1]) <= 6,
+        `${d.id} has n = ${model[1]}`,
+      );
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+      if (d.answer.form === 'simplest_fraction')
+        assert.match(d.prompt, /fraction in its simplest form/, d.id);
+      else assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+    } else {
+      // A conclusion is evidence, never proof.
+      assert.doesNotMatch(
+        d.options[d.answer.option],
+        /\bprove[sd]?\b|\bproof\b|certain/,
+        `${d.id} keys a claim of proof`,
+      );
+    }
+  }
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  assert.ok(
+    leaf.filter((d) => /correlation/.test(d.prompt)).length >= 3,
+    'three correlation items',
+  );
+  // Which hypotheses fit a claim, and what a result allows us to say, are judgements in words that
+  // the engine cannot prove. Those keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no O1 item repeats the numbers of an earlier probability or distribution item or another O1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²-])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-(m[123]|n[13])-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-o1' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits of 2026-12-22 to the O1 items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-o1-0101': {
+      prompt:
+        'A two-tailed test is carried out at the 5% significance level, with the significance level divided equally between the two tails. Find the significance level that applies to each tail of the test. Give your answer as a decimal.',
+      hint: 'The question says the significance level is divided equally between the two tails.',
+      explanation:
+        '5% is 0.05. It is divided equally between the two tails, so each tail has 0.05/2 = 0.025 (2.5%).',
+    },
+    'alevel-maths-o1-0108': {
+      prompt:
+        'A 1-tail test at the 5% significance level tests H0: p = 1/2 against H1: p > 1/2. Under H0 the test statistic is X ~ B(8, 1/2), and the critical region is X ≥ 7. Find the probability, under H0, that X falls in the acceptance region (also called the non-rejection region). Give your answer as a fraction in its simplest form.',
+      hint: 'The acceptance region (or non-rejection region) is every value that is not in the critical region. Find the probability of the critical region first.',
+      explanation:
+        'The critical region is X = 7 or X = 8, with probability (8 + 1)/256 = 9/256 under H0. The acceptance region is X ≤ 6, so its probability is 1 - 9/256 = 247/256. A value in this region means H0 is not rejected; it does not show that H0 is true.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
+  }
+});
+
+test('hypothesis tests for a binomial proportion (O2) has whole tests in context, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-o2');
+  assert.ok(leaf.length >= 12, `O2 has only ${leaf.length} items`);
+  const conduct =
+    'Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context';
+  const inference =
+    'Understand that a sample is being used to make an inference about the population and appreciate that the significance level is the probability of incorrectly rejecting the null hypothesis';
+  const cited = new Set();
+  for (const d of leaf) {
+    assert.equal(d.citations.length, 1, d.id);
+    assert.ok(
+      [conduct, inference].includes(d.citations[0].quote),
+      `${d.id} cites something that is not an O2 statement`,
+    );
+    cited.add(d.citations[0].quote);
+    // Every question says the significance level and whether the test is 1-tail or 2-tail.
+    assert.match(
+      d.prompt,
+      /\d+(\.\d+)?% (significance )?level/,
+      `${d.id} does not state the significance level`,
+    );
+    // "one-tailed" is the owner's wording on one item (2026-12-22).
+    assert.match(
+      d.prompt,
+      /1-tail|2-tail|one-tailed|two-tailed/,
+      `${d.id} does not say how many tails`,
+    );
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    assert.doesNotMatch(
+      text,
+      /Normal|diagram|table|large data set/,
+      `${d.id} is out of this leaf's plan`,
+    );
+    // A conclusion is evidence about the population: never proof, and never "accept H0 as true".
+    assert.doesNotMatch(
+      d.explanation,
+      /\bproves\b|accept H0|H0 is true\b(?! \w)/,
+      `${d.id} overclaims in its explanation`,
+    );
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+      // The hypotheses are stated, with p defined, and the model has a small n or p = 1/2.
+      assert.match(
+        d.prompt,
+        /H0: p = [\d./]+ (is tested )?against H1: p (>|<|≠) [\d./]+/,
+        `${d.id} does not state its hypotheses`,
+      );
+      assert.match(d.prompt, /where p is the probability/, `${d.id} does not define p`);
+      const model = d.prompt.match(/B\((\d+), ([\d./]+)\)/);
+      assert.ok(model, `${d.id} does not give the distribution under H0`);
+      assert.ok(
+        model[2] === '1/2' ? Number(model[1]) <= 12 : Number(model[1]) <= 6,
+        `${d.id} has n = ${model[1]}`,
+      );
+      // A 2-tail p-value is one tail's probability, compared with half the significance level.
+      if (/2-tail/.test(d.prompt) && /p-value|compared/.test(d.prompt)) {
+        assert.match(
+          d.prompt,
+          /half the significance level/,
+          `${d.id} does not say how a 2-tail result is compared`,
+        );
+      }
+      if (d.answer.form === 'simplest_fraction')
+        assert.match(d.prompt, /fraction in its simplest form/, d.id);
+      else assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+    } else {
+      assert.doesNotMatch(
+        d.options[d.answer.option],
+        /\bprove[sd]?\b|\bproof\b|certain|accept/,
+        `${d.id} keys an overclaim`,
+      );
+    }
+  }
+  assert.equal(cited.size, 2, 'both O2 statements are cited');
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  // What a result allows us to say is a judgement in words that the engine cannot prove. Those
+  // keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no O2 item repeats the numbers of an earlier probability, distribution or testing item or another O2 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²-])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-(m[123]|n[13]|o1)-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-o2' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits of 2026-12-22 to the O2 items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-o2-0107': {
+      explanation:
+        'The test incorrectly rejects H0 when H0 is correct and yet X = 0. Under H0, P(X = 0) = (1/2)⁸ = 1/256, about 0.004. So the actual significance level of this test is far below the 5% allowed. The critical region could be extended to include X = 1 while remaining within the 5% significance level.',
+    },
+    'alevel-maths-o2-0109': {
+      prompt:
+        'A researcher plans to carry out a one-tailed test at the 5% significance level. The test is of H0: p = 0.1 against H1: p > 0.1, where p is the probability that a component is faulty. A random sample of 4 components is tested, so under H0 the number faulty is X ~ B(4, 0.1). The researcher proposes rejecting H0 if X ≥ 2. Find the probability that this test incorrectly rejects H0. Give your answer as a decimal.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
+  }
+});
+
+test('quantities and units (P1) has items in S.I. units only, each naming the unit it wants, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-p1');
+  assert.ok(leaf.length >= 12, `P1 has only ${leaf.length} items`);
+  const fundamental =
+    'Understand and use fundamental quantities and units in the S.I. system: length, time, mass';
+  const derived =
+    'Understand and use derived quantities and units: velocity, acceleration, force, weight';
+  const cited = new Set();
+  // The unit a number question asks for, as the question words it.
+  const asked = {
+    m: /in metres/,
+    s: /in seconds/,
+    kg: /in kilograms/,
+    N: /in newtons/,
+    'm/s': /in m\/s(?!²)/,
+    'm/s²': /in m\/s²/,
+  };
+  for (const d of leaf) {
+    assert.equal(d.citations.length, 1, d.id);
+    assert.ok(
+      [fundamental, derived].includes(d.citations[0].quote),
+      `${d.id} cites something that is not a P1 statement`,
+    );
+    cited.add(d.citations[0].quote);
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    // Metric units only, and no moment: the DfE statement that names it is not an exact match.
+    assert.doesNotMatch(
+      text,
+      /\b(miles?|feet|foot|inch(es)?|yards?|pounds?|ounces?|mph|moments?|diagram)\b/i,
+      `${d.id} is out of this leaf's plan`,
+    );
+    if (d.type !== 'numeric') continue;
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.ok(asked[d.answer.unit], `${d.id} answers in ${d.answer.unit}, not an S.I. unit of P1`);
+    assert.match(d.prompt, asked[d.answer.unit], `${d.id} does not name the unit it wants`);
+    // A weight needs g, and the question gives it.
+    if (/weight/i.test(d.prompt)) {
+      assert.match(d.prompt, /Take g = 9\.8 m\/s²\./, `${d.id} does not state g`);
+      assert.equal(d.answer.significant_figures, 2, d.id);
+    }
+    if (d.answer.significant_figures !== undefined)
+      assert.match(
+        d.prompt,
+        new RegExp(`correct to ${d.answer.significant_figures} significant figures`),
+        d.id,
+      );
+  }
+  assert.equal(cited.size, 2, 'both P1 statements are cited');
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9);
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.length} writer-only keys`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} repeats an option`,
+    );
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no P1 item repeats the numbers of another A-Level Mechanics item or another P1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = items.filter((d) => /^alevel-maths-[qrs]\d-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 130, `only ${earlier.length} earlier Mechanics items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-p1' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits of 2026-12-22 to the P1 items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-p1-0109': {
+      explanation:
+        '0.588 kN = 588 N. Mass = weight ÷ g = 588 ÷ 9.8 = 60 kg, which is 6.0 × 10¹ kg to 2 significant figures.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
+  }
+});
+
+test('the P1 items write "SI" everywhere except the citations, which keep the government\'s "S.I."', () => {
+  // The owner's wording of 2026-12-22.
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-p1');
+  assert.ok(leaf.length >= 12);
+  let written = 0;
+  for (const d of leaf) {
+    const { citations, ...rest } = d;
+    const text = JSON.stringify(rest);
+    assert.doesNotMatch(text, /S\.I\./, `${d.id} writes "S.I." outside its citation`);
+    written += (text.match(/\bSI\b/g) ?? []).length;
+    if (/fundamental/.test(citations[0].quote)) assert.match(citations[0].quote, /S\.I\. system/);
+  }
+  assert.ok(written >= 29, `only ${written} uses of "SI"`);
+});
+
+// R2 has a second file: forces that need resolving (smooth inclined planes and forces at an angle),
+// items r2-0113 onwards. The first twelve items keep their own rules above.
+const resolving = (d) => d.topic === 'alevel-maths-r2' && Number(d.id.slice(-4)) > 112;
+
+test('resolving forces (R2, second file) has smooth-surface items that state the angle, the forces, g and a direction', () => {
+  const leaf = items.filter(resolving);
+  assert.ok(leaf.length >= 12, `R2 has only ${leaf.length} resolving items`);
+  const used = new Set();
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.match(
+      d.verify?.expression ?? '',
+      /(sin|cos)\(\d+\*pi\/180\)/,
+      `${d.id} resolves nothing`,
+    );
+    assert.ok(['N', 'm/s²', 'm/s', 'm'].includes(d.answer.unit), `${d.id} has no unit`);
+    assert.equal(d.citations.length, 1, d.id);
+    assert.equal(
+      d.citations[0].quote,
+      'extend to situations where forces need to be resolved (restricted to 2 dimensions)',
+      d.id,
+    );
+    assert.match(d.prompt, /\bsmooth\b/, `${d.id} does not say the surface is smooth`);
+    assert.match(d.prompt, /\d+° (to|above|below) the horizontal/, `${d.id} has no angle`);
+    assert.match(d.prompt, /[Tt]he only forces/, `${d.id} does not list its forces`);
+    const text = [d.prompt, d.hint, d.explanation].join(' ');
+    assert.doesNotMatch(text, /\brough\b|friction|diagram/i, `${d.id} is out of this leaf's plan`);
+    // g is given at most once, and it sets the figures asked for: 9.8 supports 2, 9.81 supports 3.
+    // A question that needs no g (a weight given in newtons, or a horizontal equation) asks for 3.
+    const given = [...d.prompt.matchAll(/g = (9\.81?) m\/s²/g)].map((m) => m[1]);
+    assert.ok(given.length <= 1, `${d.id} states g ${given.length} times`);
+    if (/9\.8/.test(d.verify.expression)) assert.equal(given.length, 1, `${d.id} does not state g`);
+    const figures = given[0] === '9.8' ? 2 : 3;
+    used.add(given[0] ?? 'none');
+    assert.equal(d.answer.significant_figures, figures, d.id);
+    assert.match(d.prompt, new RegExp(`correct to ${figures} significant figures`), d.id);
+    // Every answer is a magnitude or along a named direction, never a bare signed value.
+    assert.ok(Number(d.answer.value) > 0, `${d.id} has a signed answer`);
+    assert.match(
+      d.prompt,
+      /magnitude of|down the plane|up the plane|speed of/,
+      `${d.id} names no direction`,
+    );
+  }
+  assert.deepEqual([...used].sort(), ['9.8', '9.81', 'none']);
+  const numbers = (d) =>
+    [...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = items.filter(
+    (d) => /^alevel-maths-r[2-6]-/.test(d.id) && !resolving(d) && d.prompt,
+  );
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier forces items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits of 2026-12-22 to the R2 resolving items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-r2-0123': {
+      hint: 'Resolve vertically. The upward component of the tension, T sin θ, helps to support the sledge, so the normal reaction is less than the weight. Keep full calculator accuracy until the final step, because the answer is close to a rounding boundary.',
+      explanation:
+        'Vertically the forces balance: R + 45 sin 33° = mg, so R = 10 × 9.8 - 45 × 0.5446... = 98 - 24.50... = 73.49... N, which is 73 N to 2 significant figures. Keep full calculator accuracy until the end: rounding to 73.5 first would wrongly give 74 N.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
+  }
 });
 
 test('modelling with probability (M3) has items that name each model and its assumption, with at most three writer-only keys', () => {

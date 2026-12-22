@@ -5,6 +5,9 @@
  */
 import { z } from 'zod';
 import { DailyLimitTodaySchema } from './daily-limit-schemas';
+import { topics as plotTopics } from './interactive/line-plotter';
+import { topics as barTopics } from './interactive/bar-model';
+import { topics as lineTopics } from './interactive/number-line';
 import { BALANCE_SOURCES } from './interactive/balance';
 import { AREA_MODEL_LIMITS } from './interactive/area-model';
 import { ProgramLanguageSchema, ProgramSchema } from './program';
@@ -75,9 +78,20 @@ export const LearnItemSchema = z.discriminatedUnion('type', [
 export type LearnItem = z.infer<typeof LearnItemSchema>;
 
 export const LessonResponseSchema = z.object({
+  /** Draft local line-plotter prelude (AP5), outside the list of markable items. */
+  linePlotter: z
+    .object({ topic: z.enum(plotTopics), hints: z.tuple([text, text, text]) })
+    .optional(),
+  /** Draft local bar-model prelude (AP4), outside the list of markable items. */
+  barModel: z.object({ topic: z.enum(barTopics), hints: z.tuple([text, text, text]) }).optional(),
+  /** Draft local prelude, outside the list of markable items. */
+  numberLine: z
+    .object({ topic: z.enum(lineTopics), hints: z.tuple([text, text, text]) })
+    .optional(),
   items: z.array(LearnItemSchema),
   /** True when any item served is a draft: the app shows a "DRAFT CONTENT" banner. */
   draftContent: z.boolean(),
+  factorGrid: z.literal(true).optional(),
 });
 export type LessonResponse = z.infer<typeof LessonResponseSchema>;
 
