@@ -1766,3 +1766,52 @@ written and seen to fail before any item was built.
   test that requires every prompt to say "1-tail" or "2-tail" now also accepts "one-tailed" and
   "two-tailed"; it was seen to fail on the owner's text first. The mixed terms within the leaf
   are the owner's choice.
+
+## Items, Mechanics: quantities and units (P1)
+
+12 draft items in `content/items/alevel-maths/mechanics/quantities/p1.json`: 9 numeric and 3
+multiple choice. 4 learning points with 3 items each: length, time and mass in S.I. units;
+velocity and acceleration in S.I. units; force and weight in newtons; naming quantities and units.
+Every item has a hint and an explanation. No engine change was made. The tests for this leaf were
+written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference P1 reads "Understand and use fundamental
+  quantities and units in the S.I. system: length, time, mass" and then "Understand and use
+  derived quantities and units: velocity, acceleration, force, weight", followed, outside the
+  square brackets, by ", moment". **Citations:** 4 items (p1-0101 to p1-0103 and p1-0110) cite
+  the first statement and 8 cite the second, as far as "weight". Both match the DfE file exactly.
+  With ", moment" added the quote is only a near match, because the bracket closes before the
+  word, so no item cites it and no item here is about the unit of a moment (S1 teaches it); a
+  test holds that the word is not used.
+- **S.I. and metric only.** Conversions are between metric multiples only (km, g, tonnes, kN,
+  minutes, hours, km/h) and the S.I. units of the quantities the DfE names (m, s, kg, m/s, m/s²,
+  N). A test refuses imperial units.
+- **Every numeric question names the unit it wants and declares it** as `answer.unit`, so an
+  answer typed with its unit is marked right; a test holds both.
+- **g is stated.** The two weight items say "Take g = 9.8 m/s²" and, as elsewhere in Mechanics,
+  are answered to 2 significant figures, which the question says; a test holds this. The other 7
+  numeric answers are exact.
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers,
+  worked out by the engine. The conversion factors are written into each check by the writer, for
+  hand-checking: 1000 (km to m, tonnes to kg, kg to g, kN to N), 60 (minutes to seconds) and 3600
+  (hours to seconds). p1-0101, ×1000; p1-0102, ×3600 and ×60; p1-0103, ×1000 and ÷1000; p1-0104,
+  ×1000 ÷ 3600; p1-0105, ×1000 and ×60; p1-0106, ×1000 ÷ 3600; p1-0107, ÷1000; p1-0108, ×1000;
+  p1-0109, ×1000.
+- **Multiple choice keys (3) are the writer's alone.** Which quantity is fundamental (p1-0110,
+  mass, the other options being three derived quantities the DfE lists), the unit of acceleration
+  (p1-0111) and the newton in kilograms, metres and seconds (p1-0112). A test caps such keys at 3,
+  requires four distinct options and puts the keys in different slots (third, first, fourth).
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed by one in its last
+  digit; `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with another A-Level
+  Mechanics item (Q, R and S leaves) or another item here.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with two wording changes,
+  applied character for character and held by tests: the explanation of p1-0109 (which now adds
+  "which is 6.0 × 10¹ kg to 2 significant figures"), and "SI" in place of "S.I." in every string
+  outside the citations (29 strings: the prompts of p1-0110 to p1-0112, 15 fact statements and 11
+  fact questions). The citations keep the government's exact "S.I.". No answer, option, citation
+  or other text changed; the answer 60 to p1-0109 is still accepted.
