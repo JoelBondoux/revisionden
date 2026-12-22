@@ -1493,7 +1493,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the maths engine and have no items (lead ruling 2026-12-22);
   and the language of hypothesis testing (O1), 12 draft items in
   `content/items/alevel-maths/statistics/hypothesis-testing/o1.json`, 4 learning points with 3
-  items each (9 numeric answers worked out by the engine and exact: binomial p-values and the
+  items each (the owner approved all 12 on 2026-12-22, with Q1's and Q8's prompts, hints and
+  workings in the owner's approved wording, a `human-approval` check on each; they stay draft until
+  the rest of the verification pipeline runs; 9 numeric answers worked out by the engine and exact: binomial p-values and the
   probabilities of critical and acceptance regions with p = 1/2 or n at most 6, each binomial
   coefficient written into the check by the writer, and comparisons of a given correlation
   coefficient with a given critical value or p-value; every question states the significance level
