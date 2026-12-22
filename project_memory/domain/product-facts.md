@@ -1415,7 +1415,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   four K1 statements it rests on; nothing from the large data set, a Pearson resource; no model
   check has been run);
   and Newton's third law, equilibrium and connected particles (R4), 12 draft items in
-  `content/items/alevel-maths/mechanics/forces/r4.json`, 4 learning points with 3 items each (11
+  `content/items/alevel-maths/mechanics/forces/r4.json`, 4 learning points with 3 items each (the
+  owner approved all 12 on 2026-12-22, with one sentence each of `r4-0103` and `r4-0112` and the last
+  step of `r4-0108`'s working in the owner's approved wording, a `human-approval` check on each; they
+  stay draft until the rest of the verification pipeline runs; 11
   numeric answers worked out by the engine from the question's own numbers, to 2 significant
   figures wherever g = 9.8 m/s² is used; 1 multiple choice item on which two forces form a third
   law pair, whose key is the writer's alone because the engine cannot prove a statement in words,
