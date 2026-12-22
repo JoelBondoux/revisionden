@@ -63,4 +63,5 @@ it('names the shown sources only for a bar-model topic', () => {
   ]);
   expect(bar.shownSources('gcse-maths-h-r50')).toEqual([]);
   expect(bar.barTopicOf('gcse-maths-h-r5')).toBe('r5');
+  expect(bar.allSources()).toEqual(bar.shownSources('gcse-maths-h-r5'));
 });

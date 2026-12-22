@@ -2563,7 +2563,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   draft serving only (its sources 0111, 0112 and 0101 are drafts), same one-topic weak-spot
   rule. Split the bar, value one part, pick the share. Text comes from the items (prompt, hint,
   explanation) or is interface text that states no maths, enforced by tests. The sources never
-  appear as marked questions, warm-ups or help after a miss in that lesson's topic.
+  appear as marked questions, warm-ups or help after a miss in any topic while drafts are served.
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,
   the pilot's one-tap "Did this help?": item only, no text, one per student and item (unique index, migration 0033), outside the 5 a day); text up to 500 characters with personal
   details refused; device details optional; parents see their family's feedback; never sent to

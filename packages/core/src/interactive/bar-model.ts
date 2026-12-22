@@ -87,6 +87,13 @@ export function shownSources(topicId: string): string[] {
   return topic ? lessons[topic].map((task) => task.source) : [];
 }
 
+/**
+ * Every bar-model source. Help after a miss can come from any topic in the subject (a
+ * confidence question), so none of these may come back as marked help while drafts are served.
+ */
+export const allSources = (): string[] =>
+  topics.flatMap((t) => lessons[t].map((task) => task.source));
+
 const count = (task: Share) => task.parts[0] + task.parts[1];
 export const money = (task: Share, n: number) => task.unit + n;
 export const judgeSplit = (task: Share, parts: number) => parts === count(task);

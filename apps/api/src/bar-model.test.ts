@@ -5,13 +5,14 @@ import { createTestContext, jsonRequest } from './test/helpers';
 import { testTopicTree } from './test/learning-fixtures';
 import { syncContent } from './learning/content-sync';
 import bank from '../../../content/items/gcse-maths-higher/ratio/r5.json';
+import ratios from '../../../content/items/gcse-maths-higher/ratio/r4.json';
 
 const topic = 'gcse-maths-h-r5';
 const tree = {
   ...testTopicTree,
   topics: [{ id: topic, title: 'Dividing in a ratio', spec_ref: ['R5'] }],
 };
-const verified = (list: typeof bank) =>
+const verified = <T extends { verification: object }>(list: T[]) =>
   list.map((i) => ({ ...i, verification: { ...i.verification, status: 'verified' } }));
 
 it('only previews a complete bar model in a weak topic with drafts enabled, keeping the marked question budget', async () => {
@@ -86,6 +87,51 @@ it('never offers a bar-model source as help after a missed question in that topi
       for (const offered of [help.similar, help.easier, help.confidence])
         expect(shown.has(offered?.id ?? '')).toBe(false);
     }
+  } finally {
+    await t.close();
+  }
+});
+
+it('never offers a bar-model source as a confidence question after a miss in another topic (Codex P2)', async () => {
+  const t = await createTestContext({ serveDraftContent: true });
+  try {
+    await syncContent(t.db, {
+      topicTrees: [
+        {
+          ...testTopicTree,
+          topics: [
+            ...tree.topics,
+            { id: 'gcse-maths-h-r4', title: 'Ratio notation', spec_ref: ['R4'] },
+          ],
+        },
+      ],
+      items: [...verified(bank), ...verified(ratios)],
+    });
+    const ids = Object.fromEntries(
+      (await t.db.select({ id: items.id, contentId: items.contentId }).from(items)).map((r) => [
+        r.contentId!,
+        r.id,
+      ]),
+    );
+    const { headers } = await t.familyStudent('bar_confidence');
+    const attempt = async (contentId: string, answer: string) => {
+      const r = await t.app.request(
+        '/v1/student/learn/attempts',
+        jsonRequest(
+          'POST',
+          { itemId: ids[contentId], answer, timeMs: 1000, mode: 'learn' },
+          headers,
+        ),
+      );
+      expect(r.status).toBe(200);
+      return LearnAttemptResponseSchema.parse(await r.json());
+    };
+    // An earlier session: the student got R5 0101 right.
+    expect((await attempt('gcse-maths-h-r5-0101', '36')).correct).toBe(true);
+    // Now a warm-up from R4 is missed.
+    const help = await attempt('gcse-maths-h-r4-0101', 'wrong');
+    expect(help.correct).toBe(false);
+    expect(help.confidence?.id).not.toBe(ids['gcse-maths-h-r5-0101']);
   } finally {
     await t.close();
   }

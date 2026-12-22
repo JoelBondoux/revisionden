@@ -641,8 +641,9 @@ while drafts are served, because its source items are drafts. Its three puzzles 
 0112 and 0101 directly: split the bar into parts, choose what one part is worth (the bar works
 out what the parts come to), then tap the share the question asks for. The lesson response
 carries `barModel` (the topic and the three items' own hints) beside the ordinary questions,
-which leave out the three sources, including as warm-ups and as help after a miss (`helpable`
-in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another ordinary
+which leave out the three sources, including as warm-ups and as help after a miss in any topic
+(a confidence question can come from anywhere in the subject; `helpable` and
+`barModel.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another ordinary
 question, the normal lesson runs. Only ordinary answers count.
 
 Puzzle text states only maths a source item states (lead ruling, 22 Dec): the prompt is the

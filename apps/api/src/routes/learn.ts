@@ -233,10 +233,11 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
 
   /**
    * What may come back as help after a miss. AP4's bar-model sources are shown, not marked, so
-   * they never return as a similar, easier or confidence question in that topic.
+   * they never return as a similar, easier or confidence question. A confidence question can come
+   * from any topic in the subject, so every source is left out, whatever topic was missed.
    */
-  function helpable(topicId: string): SQL {
-    const shown = config.serveDraftContent ? barModel.shownSources(topicId) : [];
+  function helpable(): SQL {
+    const shown = config.serveDraftContent ? barModel.allSources() : [];
     if (!shown.length) return selectable;
     return and(selectable, or(isNull(items.contentId), notInArray(items.contentId, shown)))!;
   }
@@ -586,7 +587,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     // Help after a miss: a similar question (unless this was the retry), an easier one for a
     // step down after a second miss, and a confidence question the student got right before.
     const missed = timed && (!marked.correct || helped);
-    const pickable = missed ? await pickableFor(db, studentId, helpable(row.topicId)) : selectable;
+    const pickable = missed ? await pickableFor(db, studentId, helpable()) : selectable;
     const help = missed
       ? {
           similar: input.retry ? null : await findSimilar(db, pickable, studentId, row, now),
