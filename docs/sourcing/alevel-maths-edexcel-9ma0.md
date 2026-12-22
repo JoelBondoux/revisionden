@@ -1686,3 +1686,8 @@ seen to fail before any item was built.
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with one wording change,
+  applied character for character and held by a test: the hint and explanation of r2-0123, which
+  now tell the student to keep full calculator accuracy until the final step, because 73.49... is
+  close to a rounding boundary (rounding to 73.5 first would wrongly give 74 N). No answer,
+  citation or other item changed.

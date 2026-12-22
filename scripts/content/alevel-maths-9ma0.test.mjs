@@ -2037,3 +2037,20 @@ test('resolving forces (R2, second file) has smooth-surface items that state the
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edits of 2026-12-22 to the R2 resolving items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-r2-0123': {
+      hint: 'Resolve vertically. The upward component of the tension, T sin θ, helps to support the sledge, so the normal reaction is less than the weight. Keep full calculator accuracy until the final step, because the answer is close to a rounding boundary.',
+      explanation:
+        'Vertically the forces balance: R + 45 sin 33° = mg, so R = 10 × 9.8 - 45 × 0.5446... = 98 - 24.50... = 73.49... N, which is 73 N to 2 significant figures. Keep full calculator accuracy until the end: rounding to 73.5 first would wrongly give 74 N.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
+  }
+});

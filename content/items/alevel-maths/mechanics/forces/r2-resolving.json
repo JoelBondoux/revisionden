@@ -658,8 +658,8 @@
     "answer": { "value": "73", "significant_figures": 2, "unit": "N" },
     "verify": { "expression": "10*9.8 - 45*sin(33*pi/180)" },
     "marks": 4,
-    "hint": "Resolve vertically. The upward component of the tension, T sin θ, helps to support the sledge, so the normal reaction is less than the weight.",
-    "explanation": "Vertically the forces balance: R + 45 sin 33° = mg, so R = 10 × 9.8 - 45 × 0.5446... = 98 - 24.50... = 73.4... N, which is 73 N to 2 significant figures.",
+    "hint": "Resolve vertically. The upward component of the tension, T sin θ, helps to support the sledge, so the normal reaction is less than the weight. Keep full calculator accuracy until the final step, because the answer is close to a rounding boundary.",
+    "explanation": "Vertically the forces balance: R + 45 sin 33° = mg, so R = 10 × 9.8 - 45 × 0.5446... = 98 - 24.50... = 73.49... N, which is 73 N to 2 significant figures. Keep full calculator accuracy until the end: rounding to 73.5 first would wrongly give 74 N.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
     "checked_by": ["maths-engine", "author"],
     "facts": [
