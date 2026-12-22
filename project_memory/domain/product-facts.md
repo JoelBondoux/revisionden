@@ -1407,7 +1407,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   earlier A-Level one; no model check has been run);
   and, the first Statistics leaf, populations, samples and sampling techniques (K1), 12 draft items
   in `content/items/alevel-maths/statistics/sampling/k1.json`, 4 learning points with 3 items each
-  (9 numeric answers worked out by the engine as the value of an expression of the question's own
+  (the owner approved all 12 on 2026-12-22, with the prompt of `k1-0104` and one sentence of
+  `k1-0111` in the owner's own wording, a `human-approval` check on each; they stay draft until the
+  rest of the verification pipeline runs; 9 numeric answers worked out by the engine as the value of an expression of the question's own
   numbers, all exact: the engine has no statistics check, so it proves the arithmetic only; 3
   multiple choice keys are the writer's alone, capped at 3 by a test; only simple random sampling
   and opportunity sampling are named, as those are the two the DfE document names, and other
