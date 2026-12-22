@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (671 in all), all Pure but the 78 Mechanics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (683 in all), all Pure but the 90 Mechanics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1365,10 +1365,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   one force or goes on to a second step, which a test holds; no weight and no g, which belong to
   R3; a slowing body is asked for its acceleration under a stated positive direction or for the
   magnitude of its deceleration; no multiple choice; no item shares its numbers with a GCSE Physics
-  forces item or an earlier A-Level one; no model check has been run).
+  forces item or an earlier A-Level one; no model check has been run);
+  and weight and motion under gravity (R3), 12 draft items in
+  `content/items/alevel-maths/mechanics/forces/r3.json`, 4 learning points with 3 items each (every
+  answer is the value of an expression of the question's own numbers, worked out and rounded by the
+  engine; every item states the g it uses, 9.8 or 9.81 m/s², and asks for the figures that value
+  supports, 2 or 3, which a test holds; g = 10 is not used; every item converts a unit, combines
+  the weight with another force or goes on a step, so none is W = mg alone; a signed answer has
+  upwards stated as positive; no multiple choice; no item shares its numbers with a GCSE Physics
+  weight item or an earlier A-Level mechanics one; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 108 multiple choice items, 91 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 407 items list
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 419 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level

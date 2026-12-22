@@ -1025,3 +1025,45 @@ a right and a wrong answer for every planned item before any was written.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (5 distinct statements, in words and symbols); none has an engine proof of
   its own.
+
+## Items, Mechanics: weight and motion under gravity (R3)
+
+12 draft items in `content/items/alevel-maths/mechanics/forces/r3.json`, all numeric. 4 learning
+points with 3 items each: weight and mass; vertical motion with a cable; falling and rising with
+resistance; the value of g. Every item has a hint and an explanation. No engine change was made:
+the existing value check was probed with a right and a wrong answer for every planned item before
+any was written.
+
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  and rounded by the engine. No multiple choice.
+- **The value of g and the figures it supports.** Every item states the g it uses, once: 9.8 m/s²
+  (9 items) or 9.81 m/s² (3 items). The answer is asked for to the significant figures of that
+  value, 2 or 3, and the check uses the same value. A test reads the g in each question and holds
+  all of this. g = 10 is not used, because whether it has 1 or 2 significant figures is arguable
+  (lead's ruling).
+- **More than W = mg.** The GCSE Physics weight family is one multiplication. Every item here
+  converts a unit (grams, tonnes, kilonewtons), combines the weight with a tension or a resistance,
+  or goes on to a second step; a test holds that no check is a single multiplication.
+- **Writer-assembled.** In every item the expression is the writer's reading of the question: which
+  way each force acts (air resistance against the motion) and which formula follows. The engine
+  proves the value and the rounding of that expression.
+- **Signs.** A signed acceleration is asked for with upwards stated as positive (3 items). Where
+  only a size is wanted the item asks for "the magnitude of the acceleration". No item asks for a
+  bare "the deceleration"; a test holds this.
+- **Still where the question says.** The package dropped from 60 m has fallen 25 m at the time
+  asked, so it is still in the air (the working says so). The ball is asked about "while it is
+  rising". The other items ask about an instant of steady motion on a cable or in free fall.
+- **Named unknowns.** No item here names an unknown letter. A new test holds, for the forces leaves
+  (R), that a numeric item whose question says "find the value of" a letter declares that letter as
+  its answer subject, so "F = 480" is marked right. It does not yet cover older leaves, where some
+  items name an unknown without declaring it; those are listed in this PR for the lead.
+- **Wrong answers are refused.** Each answer was moved by one step in its last significant figure;
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Physics weight or
+  forces item, a constant acceleration item (Q3), a projectiles item (Q5), a first or second law
+  item (R1, R2) or another item here.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (5 distinct statements, in words and symbols); none has an engine proof of
+  its own.
