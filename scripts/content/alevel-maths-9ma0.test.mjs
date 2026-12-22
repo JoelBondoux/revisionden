@@ -1124,6 +1124,382 @@ test("the owner's review edit to the moments items (S1) is kept", () => {
   );
 });
 
+test('resultant forces and motion in a plane (R5) has items, each engine-checked and each with its direction convention', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r5');
+  assert.ok(leaf.length >= 12, `R5 has only ${leaf.length} items`);
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    // A named unknown is declared and has no unit; every other answer has one.
+    const named = d.prompt.match(/[Ff]ind the value of ([a-z])(?![\w(^/])/)?.[1];
+    assert.equal(d.answer.subject, named, `${d.id} does not declare the unknown it names`);
+    if (!named) {
+      assert.ok(['N', '°', 'm/s', 'm/s²'].includes(d.answer.unit), `${d.id} has no unit`);
+    }
+    // An angle is asked for from a stated line, and in a stated sense unless it is between two forces.
+    if (d.answer.unit === '°') {
+      assert.match(
+        d.prompt,
+        /measured anticlockwise from|the angle between the resultant force and the \d+ N force/,
+        `${d.id} asks for a direction without saying how it is measured`,
+      );
+    }
+    // The forces are not all along one line (that is R1 and R2): two directions, an angle, or i and j.
+    assert.match(
+      d.prompt,
+      /\d[ij]\b|\d°|due (north|east)|right angles/,
+      `${d.id} has all its forces along one line`,
+    );
+    // Rounded answers are to 3 significant figures, and the question says so; g is not needed here.
+    if (d.answer.significant_figures !== undefined) {
+      assert.equal(d.answer.significant_figures, 3, d.id);
+      assert.match(d.prompt, /correct to 3 significant figures/, d.id);
+    }
+    assert.doesNotMatch(d.prompt, /\bg = |deceleration|inclined|slope|rough|friction/, d.id);
+  }
+  const kinds = new Set(leaf.map((d) => d.answer.unit ?? 'named'));
+  assert.ok(
+    kinds.has('N') && kinds.has('°') && kinds.has('m/s²'),
+    'magnitude, direction and motion',
+  );
+});
+
+test('no plane forces item (R5) repeats the numbers of a GCSE Physics forces item or an earlier A-Level one', () => {
+  // The plain numbers of a question, and any forces it gives in terms of i and j.
+  const numbers = (d) =>
+    [
+      ...[...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)].map((m) => m[0]).sort(),
+      ...[...d.prompt.matchAll(/\([^()]*\d[ij][^()]*\)/g)].map((m) => m[0]).sort(),
+    ].join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-3-2-|^alevel-maths-(j5|q3|q5|r[1-4])-/.test(d.id));
+  assert.ok(earlier.length >= 50, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r5');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test('sampling (K1) has items that name only the techniques the DfE names, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-k1');
+  assert.ok(leaf.length >= 12, `K1 has only ${leaf.length} items`);
+  // The four statements of DfE content reference K1; each item cites those it rests on.
+  const statements = [
+    'Understand and use the terms ‘population’ and ‘sample’',
+    'Use samples to make informal inferences about the population',
+    'Understand and use sampling techniques, including simple random sampling and opportunity sampling',
+    'Select or critique sampling techniques in the context of solving a statistical problem, including understanding that different samples can lead to different conclusions about the population',
+  ];
+  const cited = new Set();
+  for (const d of leaf) {
+    // An item cites every K1 statement it rests on: one for most, more for the three in words.
+    const wanted = {
+      'alevel-maths-k1-0110': [2, 3],
+      'alevel-maths-k1-0111': [3, 2],
+      'alevel-maths-k1-0112': [0, 3, 2],
+    }[d.id];
+    assert.equal(
+      d.citations.length,
+      wanted?.length ?? 1,
+      `${d.id} has the wrong number of citations`,
+    );
+    for (const c of d.citations) {
+      assert.ok(statements.includes(c.quote), `${d.id} cites something that is not a K1 statement`);
+      assert.equal(c.location, d.citations[0].location, d.id);
+      assert.equal(c.sha256, d.citations[0].sha256, d.id);
+      cited.add(c.quote);
+    }
+    if (wanted)
+      assert.deepEqual(
+        d.citations.map((c) => statements.indexOf(c.quote)),
+        wanted,
+        d.id,
+      );
+    // Only simple random and opportunity sampling are named; other methods are described in plain words.
+    const text = [
+      d.prompt,
+      ...(d.options ?? []),
+      d.hint,
+      d.explanation,
+      ...(d.facts ?? []).map((f) => f.statement + f.ask),
+    ].join(' ');
+    assert.doesNotMatch(
+      text,
+      /stratif|systematic|quota|cluster|convenience/i,
+      `${d.id} names a technique the DfE does not`,
+    );
+    assert.doesNotMatch(text, /large data set/i, `${d.id} refers to the large data set`);
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      // An estimate is called one, and comes from a sample said to be random.
+      if (/estimate/i.test(d.prompt))
+        assert.match(
+          d.prompt,
+          /random sample/,
+          `${d.id} estimates from a sample not said to be random`,
+        );
+    }
+  }
+  assert.ok(cited.size >= 3, `only ${cited.size} of the K1 statements are cited`);
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  // Which method a description is, and whether a criticism is fair, are statements in words the
+  // engine cannot prove. Those keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no sampling item (K1) repeats the numbers of a GCSE Maths sampling item or another K1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-s[15]-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 15, `only ${earlier.length} GCSE Maths sampling items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-k1' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the sampling items (K1) are kept", () => {
+  const interval = items.find((x) => x.id === 'alevel-maths-k1-0104');
+  assert.equal(
+    interval.prompt,
+    'A membership list has 900 names, numbered from 1 to 900. The list is divided into 45 consecutive groups of equal size. One name is selected from the same position in each group. Find the interval between successive selected names.',
+  );
+  const bus = items.find((x) => x.id === 'alevel-maths-k1-0111');
+  assert.ok(
+    bus.prompt.includes(
+      'She interviews 40 adults from the town who are waiting at the bus station on a Tuesday morning.',
+    ),
+  );
+  assert.ok(!bus.prompt.includes('40 people'));
+});
+
+test("Newton's third law, equilibrium and connected particles (R4) has items, with at most one key the engine cannot check", () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r4');
+  assert.ok(leaf.length >= 12, `R4 has only ${leaf.length} items`);
+  // Which two forces form a third-law pair is a statement in words. That one key is the writer's,
+  // approved by the owner; weight and normal reaction, the usual wrong pairing, is among its options.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 1, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of leaf) {
+    if (writerOnly.includes(d)) {
+      assert.equal(d.type, 'multiple_choice', `${d.id} is a number the engine does not check`);
+      assert.equal(new Set(d.options).size, d.options.length, `${d.id} repeats an option`);
+      assert.ok(
+        d.options.some((o) => /normal reaction/.test(o)),
+        `${d.id} has no normal reaction option`,
+      );
+      continue;
+    }
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.ok(['N', 'm/s²'].includes(d.answer.unit), `${d.id} has no unit`);
+    // Where weight comes in, g is stated and limits the answer to 2 significant figures.
+    const usesG = /g = 9\.8 m\/s²/.test(d.prompt);
+    assert.equal(
+      /\bkg\b/.test(d.prompt) && /9\.8/.test(d.verify.expression),
+      usesG,
+      `${d.id} and its g disagree`,
+    );
+    if (usesG) {
+      assert.equal(d.answer.significant_figures, 2, d.id);
+      assert.match(d.prompt, /2 significant figures/, d.id);
+    }
+    // An angle in degrees is converted inside that item's own check.
+    for (const [, angle] of d.prompt.matchAll(/(\d+(?:\.\d+)?)°/g)) {
+      assert.ok(
+        d.verify.expression.includes(`${angle}*pi/180`),
+        `${d.id} gives ${angle}° unconverted`,
+      );
+    }
+    // No friction on this leaf: every surface and pulley is smooth, and friction is not a force here.
+    assert.doesNotMatch(d.prompt, /friction|rough/i, `${d.id} brings in friction`);
+    if (Number(d.answer.value) < 0) {
+      assert.match(d.prompt, /as (the )?positive/, `${d.id} has no sign convention`);
+    }
+    for (const m of d.prompt.matchAll(/deceleration/gi)) {
+      assert.match(
+        d.prompt.slice(0, m.index),
+        /magnitude of (the|its) $/,
+        `${d.id} asks for a bare deceleration`,
+      );
+    }
+  }
+  const resolving = leaf.filter((d) => /°/.test(d.prompt));
+  assert.ok(
+    resolving.length <= 1,
+    `${resolving.map((d) => d.id)} resolve a force; only one item may`,
+  );
+});
+
+test('no third law or connected particles item repeats the numbers of an earlier forces item, or of another', () => {
+  const numbers = (d) =>
+    [
+      ...[...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)].map((m) => m[0]).sort(),
+      ...[...d.prompt.matchAll(/\([^()]*\d[ij][^()]*\)/g)].map((m) => m[0]).sort(),
+    ].join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-(2-1-2|3-2-)|^alevel-maths-(j5|q3|r1|r2|r3)-/.test(d.id));
+  assert.ok(earlier.length >= 40, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r4' && Boolean(d.verify));
+  assert.ok(leaf.length >= 11, `only ${leaf.length} items with numbers`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the third law and connected particles items (R4) are kept", () => {
+  const pair = items.find((x) => x.id === 'alevel-maths-r4-0103');
+  assert.ok(
+    pair.prompt.endsWith(
+      "The weight of the book is the gravitational pull of the Earth on the book. Which force forms a Newton's third law pair with the weight of the book?",
+    ),
+  );
+  const pulley = items.find((x) => x.id === 'alevel-maths-r4-0112');
+  assert.ok(
+    pulley.prompt.includes(
+      'to a particle B of mass 1.5 kg that hangs freely. The part of the string between A and the pulley is horizontal. The string is light and inextensible',
+    ),
+  );
+});
+
+test('the R4 items cite the part of the DfE statement they rest on, and r4-0108 finishes its working', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r4');
+  const own = 'equilibrium of forces on a particle and motion in a straight line';
+  const third = 'Understand and use Newton’s third law';
+  const pulleys = 'application to problems involving smooth pulleys and connected particles';
+  for (const d of leaf) {
+    const n = Number(d.id.slice(-2));
+    const wanted = n <= 3 ? [own, third] : n >= 7 ? [own, pulleys] : [own];
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      wanted,
+      `${d.id} cites the wrong statements`,
+    );
+    for (const c of d.citations) {
+      assert.equal(c.location, d.citations[0].location, d.id);
+      assert.equal(c.sha256, d.citations[0].sha256, d.id);
+    }
+  }
+  const truck = items.find((x) => x.id === 'alevel-maths-r4-0108');
+  assert.ok(
+    truck.explanation.endsWith('so T = 1200 + 3000 = 4200 N.'),
+    'r4-0108 stops before its answer',
+  );
+});
+
+test('mutually exclusive and independent events (M1) has items, each saying which its events are', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m1');
+  assert.ok(leaf.length >= 12, `M1 has only ${leaf.length} items`);
+  const statement =
+    'Understand and use mutually exclusive and independent events when calculating probabilities';
+  let exclusive = 0;
+  let independent = 0;
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      [statement],
+      d.id,
+    );
+    // The question says the events are mutually exclusive or independent: it is never left to be assumed.
+    assert.match(
+      d.prompt,
+      /mutually exclusive|independent/,
+      `${d.id} does not say which its events are`,
+    );
+    if (/mutually exclusive/.test(d.prompt)) exclusive += 1;
+    if (/independent/.test(d.prompt)) independent += 1;
+    // Conditional probability, tree and Venn diagrams and two-way tables belong to M2.
+    assert.doesNotMatch(
+      [d.prompt, d.hint, d.explanation].join(' '),
+      /given that|conditional|tree diagram|Venn|two-way|P\([^)]*\|/i,
+      `${d.id} uses M2 material`,
+    );
+    // The form of the answer is stated: an exact decimal, or a fraction in its simplest form.
+    if (d.answer.form === 'simplest_fraction') {
+      assert.match(d.prompt, /fraction in its simplest form/, d.id);
+      assert.match(d.answer.value, /^\d+\/\d+$/, d.id);
+    } else {
+      assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+      assert.match(d.answer.value, /^0\.\d+$/, d.id);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+    }
+    const p = Number(
+      d.answer.value.includes('/')
+        ? d.answer.value.split('/').reduce((a, b) => a / b)
+        : d.answer.value,
+    );
+    assert.ok(p > 0 && p < 1, `${d.id} is not a probability`);
+  }
+  assert.ok(
+    exclusive >= 3 && independent >= 8,
+    `${exclusive} exclusive, ${independent} independent`,
+  );
+});
+
+test('no M1 item repeats the numbers of a GCSE Maths probability item or another M1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} GCSE Maths probability items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m1');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edit to the M1 items is kept", () => {
+  const archer = items.find((x) => x.id === 'alevel-maths-m1-0112');
+  assert.equal(
+    archer.prompt,
+    "An archer hits the target with probability 0.6 on each shot. The outcomes of all shots are mutually independent. Find the probability that the archer's first hit is on the third shot. Give your answer as a decimal.",
+  );
+});
+
 test('averages and standard deviation (L3) has items, each stating the formula it wants', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-l3');
   assert.ok(leaf.length >= 12, `L3 has only ${leaf.length} items`);
