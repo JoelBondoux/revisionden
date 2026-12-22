@@ -10,7 +10,7 @@ const MATHS =
 // Sentences: quoted strings with a space, and JSX text.
 const SENTENCE = /'([^'\n]*[a-z] [^'\n]*)'|>\s*([A-Z][^<{}\n]*)</g;
 
-describe.each(['InequalitySteps.tsx', 'NumberLineLesson.tsx'])('%s', (file) => {
+describe.each(['InequalitySteps.tsx', 'NumberLineLesson.tsx', 'IntervalLine.tsx'])('%s', (file) => {
   it('adds no wording that states maths', () => {
     const source = readFileSync(new URL('./' + file, import.meta.url), 'utf8');
     // A stage label such as "2 · Test numbers" numbers the stage, so its number is dropped.

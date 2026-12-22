@@ -1865,3 +1865,60 @@ seen to fail before any item was built.
   now tell the student to keep full calculator accuracy until the final step, because 73.49... is
   close to a rounding boundary (rounding to 73.5 first would wrongly give 74 N). No answer,
   citation or other item changed.
+
+## Items, Statistics: modelling with probability (M3)
+
+12 draft items in `content/items/alevel-maths/statistics/probability/m3.json`: 9 numeric and 3
+multiple choice. 4 learning points with 3 items each: what a model predicts; changing one
+assumption; the effect of a changed assumption; critiquing a model. Every item has a hint and an
+explanation. No engine change was made. The tests for this leaf were written and seen to fail
+before any item was built.
+
+- **What the DfE document says.** Content reference M3 is one statement: "Modelling with
+  probability, including critiquing assumptions made and the likely effect of more realistic
+  assumptions". Every item cites it.
+- **Pinned to numbers where it can be.** The leaf is mostly judgement, so 9 of the 12 items make it
+  a calculation: what a stated model predicts, the same probability under a more realistic
+  assumption given as numbers, and the difference between the two models' answers, so that "the
+  likely effect" is a number. Every question names its model and says what it assumes; a test
+  holds this.
+- **Limit: the engine proves the arithmetic of each model, not that an assumption is realistic.**
+  Whether independence, equal chances or a fixed probability is realistic in a context is the
+  writer's judgement in every item.
+- **Predicted counts.** m3-0101 and m3-0109 ask how many the model predicts, which is n × p in
+  plain words. No item says "expected value" or uses the mean of a random variable, which the DfE
+  wording for N1 excludes; a test holds this (lead ruling, 2026-12-22).
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers, worked
+  out by the engine, and all are exact: 5 decimals, 2 fractions in simplest form and 2 counts. The
+  writer's reading in each: which probabilities are multiplied or added under each model, and in
+  the "effect" items which model's answer is taken from which.
+- **Multiple choice keys (3) are the writer's alone.** Which assumption is least realistic
+  (m3-0110), which change makes a model more realistic (m3-0111), and which way a more realistic
+  assumption moves a probability (m3-0112) are judgements in words that the engine cannot prove.
+  In m3-0112 the direction follows from the product of three factors, two of which increase, and
+  the explanation shows it. A test caps such keys at 3 on this leaf, requires four distinct
+  options, and requires the keys to sit in different slots (they are third, first and second).
+  The lead hand-checks each and flags them to the owner.
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed by one in its last digit
+  (or to a nearby fraction); `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths
+  probability item, an M1 or M2 item on dev, or another item here. It caught one while the items
+  were being written (m3-0102, which had no figures in its prompt), changed before anything was
+  committed. M1 and M2 were not on dev when this was written; the same comparison was run by hand
+  against their branches and found nothing shared.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with wording changes,
+  applied character for character and held by a test: the prompt, hint and explanation of m3-0101
+  and m3-0109 (which now ask for the "expected number"), and the explanations of m3-0107 and
+  m3-0111. No answer, option, citation or other item changed. The test that requires a count
+  question to say "how many" or "find the number" now also accepts "expected number"; it was seen
+  to fail on the owner's text first. The fact row on m3-0101 and m3-0109 kept its
+  earlier wording at that point; the owner reworded it later (next note).
+- **Owner's wording of the fact row (2026-12-22, later the same day).** On m3-0101 and m3-0109
+  the fact "the model predicts about n × p successes" now reads "If each of n trials succeeds
+  with probability p, the expected number of successes is n × p.", with the question "What is the
+  expected number of successes in n trials with success probability p?". Applied character for
+  character and held by a test that was seen to fail first. Nothing else changed.

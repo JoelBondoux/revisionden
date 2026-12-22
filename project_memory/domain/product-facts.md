@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (863 in all), all Pure but the 162 Mechanics items and the 108 Statistics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (875 in all), all Pure but the 162 Mechanics items and the 120 Statistics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1536,10 +1536,23 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and a force at an angle on a smooth floor; every answer worked out by the engine with the angle
   in degrees; every question states that the surface is smooth, the angle, the forces that act
   and a direction or magnitude, and states g where it is used, 9.8 m/s² for 2 significant figures
-  and 9.81 m/s² for 3, which a test holds; no multiple choice; no model check has been run).
+  and 9.81 m/s² for 3, which a test holds; no multiple choice; no model check has been run);
+  and modelling with probability (M3), 12 draft items in
+  `content/items/alevel-maths/statistics/probability/m3.json`, 4 learning points with 3 items each
+  (the owner approved all 12 on 2026-12-22, with Q1's prompt, hint and working, Q7's working, Q9's
+  prompt, hint and working, Q11's working, and the expected-number flashcard fact and its question
+  in the owner's approved wording, a `human-approval` check on each; they stay draft until the rest
+  of the verification pipeline runs; 9 numeric answers worked out by the engine and exact: what a stated model predicts, the same
+  probability under a more realistic assumption, and the difference between the two, so the effect
+  of an assumption is a number; every question names its model and what it assumes, which a test
+  holds; the engine proves each model's arithmetic, not that an assumption is realistic; a
+  predicted count is n × p in plain words and no item uses "expected value" or the mean of a
+  random variable (lead ruling 2026-12-22), though two items ask for the "expected number" in
+  the owner's wording of 2026-12-22; 3 multiple choice keys on critiquing an assumption are
+  the writer's alone, capped at 3 by a test; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
-  checked by the maths engine from the question itself (none is author-checked). Of the 129 multiple choice items, 112 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 599 items list
+  checked by the maths engine from the question itself (none is author-checked). Of the 132 multiple choice items, 115 have no engine check of the option; the engine proves the
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 611 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
@@ -2568,6 +2581,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   build the equation from the words, then solve) and A5 (0109, 0110, 0102: make x the subject).
   Same weak-spot and draft rules; A21 also needs the maths engine (two sources are typed
   working). Every line on the way is one the item writes; moves are described plainly.
+- AP6 adds draft number-line starts for N16 (bounds: 0007, 0008, 0009) and N15 (error
+  intervals: 0004, 0006, 0005), same rules as AP2. Error intervals use two labelled end sliders
+  and a ≤ or < choice for each end.
 - AP5 adds a reusable line-plotter puzzle (a point on a −5 to 5 grid; drag, tap, buttons or
   arrow keys), first for GCSE Maths Higher A8 (coordinates), draft serving only (sources 0101,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
