@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (767 in all), all Pure but the 138 Mechanics items and the 36 Statistics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (779 in all), all Pure but the 138 Mechanics items and the 48 Statistics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1448,10 +1448,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   say which divisor to use and no board document is read (lead ruling 2026-12-22), which a test
   holds; coding is left out; no multiple choice; no model check has been run). Statistics leaves
   L1 (diagrams for single-variable data) and L2 (scatter diagrams and correlation) wait on diagram
-  support and have no items (lead ruling 2026-12-22).
+  support and have no items (lead ruling 2026-12-22);
+  and hypothesis tests for a binomial proportion (O2), 12 draft items in
+  `content/items/alevel-maths/statistics/hypothesis-testing/o2.json`, 4 learning points with 3
+  items each (9 numeric answers worked out by the engine and exact: p-values, the probabilities of
+  critical regions and the probability of incorrectly rejecting the null hypothesis, with p = 1/2
+  or n at most 6, each binomial coefficient written into the check by the writer; every question
+  states the significance level and whether the test is 1-tail or 2-tail, and every numeric
+  question states both hypotheses and the binomial model, which a test holds; the 2-tail p-value
+  item says in the question that one tail is compared with half the significance level, because
+  the DfE document gives no convention; no Normal test is used; 3 multiple choice keys on
+  conclusions and the meaning of the significance level are the writer's alone, capped at 3 by a
+  test, with every keyed conclusion worded as evidence and never proof; no model check has been
+  run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
-  checked by the maths engine from the question itself (none is author-checked). Of the 112 multiple choice items, 95 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 503 items list
+  checked by the maths engine from the question itself (none is author-checked). Of the 115 multiple choice items, 98 have no engine check of the option; the engine proves the
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 515 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
