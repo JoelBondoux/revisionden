@@ -96,7 +96,9 @@ it('solves each inequality with pure moves that end at the source answer', () =>
   line.lessons.a22.forEach((task, i) => {
     const item = a22.find((x) => x.id === task.source)!;
     const solve = task.solve!;
-    expect(plain(line.format(solve.start))).toBe((item.prompt ?? item.front)!.replace('Solve ', ''));
+    expect(plain(line.format(solve.start))).toBe(
+      (item.prompt ?? item.front)!.replace('Solve ', ''),
+    );
     let q = solve.start;
     for (const step of solve.steps) {
       for (const op of step.choices) {
