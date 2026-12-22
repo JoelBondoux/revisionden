@@ -1481,7 +1481,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   choice; no model check has been run);
   and choosing a distribution (N3), 12 draft items in
   `content/items/alevel-maths/statistics/distributions/n3.json`, 4 learning points with 3 items
-  each (7 numeric answers worked out by the engine and exact: reading n and p off a context, and
+  each (the owner approved all 12 on 2026-12-22, with Q3, the workings of Q4 to Q6, Q10's option C
+  and working, and Q12 in the owner's approved wording, a `human-approval` check on each; they stay
+  draft until the rest of the verification pipeline runs; 7 numeric answers worked out by the engine and exact: reading n and p off a context, and
   where a Normal model allows impossible values, using the rule "almost all values lie within 3
   standard deviations of the mean", which each such question states; 5 multiple choice keys on
   which model fits and which binomial condition fails are the writer's alone, a cap of 5 on this

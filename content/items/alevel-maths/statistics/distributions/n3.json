@@ -57,6 +57,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:08Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -119,6 +127,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:09Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -181,6 +197,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:11Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -243,6 +267,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:12Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -305,6 +337,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:13Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -367,6 +407,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:15Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -434,6 +482,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:16Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -501,6 +557,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:18Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -568,6 +632,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:19Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -639,6 +711,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:20Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -710,6 +790,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:22Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -772,6 +860,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:23Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T06:13:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
