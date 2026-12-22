@@ -1451,7 +1451,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   support and have no items (lead ruling 2026-12-22);
   and conditional probability (M2), 12 draft items in
   `content/items/alevel-maths/statistics/probability/m2.json`, 4 learning points with 3 items each
-  (every answer is the value of an expression of the question's own numbers, worked out by the
+  (the owner approved all 12 on 2026-12-22, with the prompt of `m2-0106` and the prompt, working
+  and hint of `m2-0109` in the owner's approved wording, a `human-approval` check on each; they
+  stay draft until the rest of the verification pipeline runs; every answer is the value of an expression of the question's own numbers, worked out by the
   engine and exact; every probability and count is given in words, the condition is said in words,
   and no question shows a diagram or a table, which a test holds: a tree or Venn diagram is the
   pupil's method, so this leaf does not wait on diagram support (lead ruling 2026-12-22); three
