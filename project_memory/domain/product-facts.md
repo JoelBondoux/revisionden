@@ -1376,7 +1376,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   upwards stated as positive; no multiple choice; no item shares its numbers with a GCSE Physics
   weight item or an earlier A-Level mechanics one; no model check has been run);
   and friction (R6), 12 draft items in `content/items/alevel-maths/mechanics/forces/r6.json`, 3
-  learning points with 4 items each (every answer is the value of an expression of the question's
+  learning points with 4 items each (the owner approved all 12 as written on 2026-12-22, a
+  `human-approval` check on each; they stay draft until the rest of the verification pipeline runs;
+  every answer is the value of an expression of the question's
   own numbers, worked out and rounded by the engine to the figures its stated g supports; every
   item is on a rough surface and says whether the body is sliding or on the point of sliding, and a
   body said to slide down a slope has tan θ more than μ, all of which a test holds; two items ask
