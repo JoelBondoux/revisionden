@@ -1125,6 +1125,9 @@ made. The tests for this leaf were written and seen to fail before any item was 
   and B, and in s1-0111 the point found (0.4 m from D) is on the beam; the explanations say so.
   Every tilting item says "on the point of tilting about" a named support; a test holds this.
 - **Positions.** Every distance is measured from a named point, which a test holds.
+- **Owner's review edit (2026-12-22).** One sentence of s1-0104 was reworded at the owner's
+  request ("act at distances of 0.6 m and 1.4 m from P, respectively"). No number, answer, working
+  or check changed; a test holds the wording.
 - **Wrong answers are refused.** Each answer was changed by one in its last digit (280 to 281);
   `pnpm content:validate` refused all 12.
 - **Not repeated.** A test holds that no item shares its numbers (g aside) with a GCSE Physics

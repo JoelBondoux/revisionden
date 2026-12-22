@@ -1029,3 +1029,12 @@ test('no moments item (S1) repeats the numbers of a GCSE Physics moments item or
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edit to the moments items (S1) is kept", () => {
+  const d = items.find((x) => x.id === 'alevel-maths-s1-0104');
+  assert.ok(
+    d.prompt.includes(
+      'On one side of P, downward forces of 40 N and 25 N act at distances of 0.6 m and 1.4 m from P, respectively.',
+    ),
+  );
+});

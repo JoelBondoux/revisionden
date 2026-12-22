@@ -188,7 +188,7 @@
     "difficulty": 1,
     "learning_point": "alevel-maths-s1-lp-light-rod-on-a-pivot",
     "expected_seconds": 140,
-    "prompt": "A light horizontal rod rests in equilibrium on a pivot at the point P. On one side of P, downward forces of 40 N and 25 N act at the points 0.6 m from P and 1.4 m from P. On the other side of P, a single downward force acts at the point 2 m from P. Find the magnitude of this single force.",
+    "prompt": "A light horizontal rod rests in equilibrium on a pivot at the point P. On one side of P, downward forces of 40 N and 25 N act at distances of 0.6 m and 1.4 m from P, respectively. On the other side of P, a single downward force acts at the point 2 m from P. Find the magnitude of this single force.",
     "answer": { "value": "29.5", "unit": "N" },
     "verify": { "expression": "(40*0.6 + 25*1.4)/2" },
     "marks": 3,
