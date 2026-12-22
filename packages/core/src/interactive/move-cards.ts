@@ -43,6 +43,11 @@ export interface MoveTask {
   target: string;
   /** The item's explanation, or its steps when it has none. */
   explanation: string;
+  /**
+   * Where the item's hint applies: 'start' when it describes the first move (shown only while the
+   * line is the starting line), 'any' when it describes the whole method.
+   */
+  hintAt: 'start' | 'any';
 }
 
 /**
@@ -62,6 +67,7 @@ export const ui = {
   collect: 'Collect the terms',
   retry: 'Try again.',
   line: 'Your line',
+  hintLater: 'This hint is for the starting line. Tap Undo to go back to it.',
 } as const;
 
 const side = (...terms: Term[]): Side => ({ terms, d: 1, after: 0 });
@@ -99,6 +105,7 @@ export const lessons: Record<Topic, Sequence> = {
       },
       cards: [],
       target: 'n + 5 = 12',
+      hintAt: 'any',
       explanation: 'Adding 5 to n gives n + 5, and this equals 12, so n + 5 = 12.',
     },
     {
@@ -118,6 +125,7 @@ export const lessons: Record<Topic, Sequence> = {
       },
       cards: [add(7), add(-7), div(4), mul(4)],
       target: 'n = 8',
+      hintAt: 'any',
       explanation: '4n - 7 = 25; 4n = 32; n = 8',
     },
     {
@@ -137,6 +145,7 @@ export const lessons: Record<Topic, Sequence> = {
       },
       cards: [collect, add(-3), div(2), add(3)],
       target: 'b = 19',
+      hintAt: 'any',
       explanation: 'b + b + 3 = 41; 2b + 3 = 41; 2b = 38; b = 19',
     },
   ],
@@ -147,6 +156,7 @@ export const lessons: Record<Topic, Sequence> = {
       start: { left: side(v('y')), right: side(v('x'), n(5)) },
       cards: [add(-5), add(5), swap],
       target: 'x = y − 5',
+      hintAt: 'start',
       explanation:
         'x has 5 added to it. Do the inverse to both sides: subtract 5. y − 5 = x, so x = y − 5.',
     },
@@ -156,6 +166,7 @@ export const lessons: Record<Topic, Sequence> = {
       start: { left: side(v('y')), right: side(v('x', 4)) },
       cards: [div(4), mul(4), swap],
       target: 'x = y/4',
+      hintAt: 'start',
       explanation:
         'x is multiplied by 4. Do the inverse to both sides: divide by 4. y/4 = x, so x = y/4.',
     },
@@ -165,6 +176,7 @@ export const lessons: Record<Topic, Sequence> = {
       start: { left: side(v('y')), right: side(v('x', 3), n(-7)) },
       cards: [add(7), add(-7), div(3), mul(3), swap],
       target: 'x = (y + 7)/3',
+      hintAt: 'start',
       explanation: 'Add 7: y + 7 = 3x. Divide by 3: x = (y + 7)/3.',
     },
   ],
@@ -256,6 +268,10 @@ export function apply(eq: Equation, card: Card): Equation | null {
   }
   const right = onSide(eq.right, card);
   return right ? { left, right } : null;
+}
+/** The hint to show on this line: the item's own, or a plain note when it no longer applies. */
+export function hintFor(task: MoveTask, hint: string, eq: Equation, start: Equation) {
+  return task.hintAt === 'any' || equationText(eq) === equationText(start) ? hint : ui.hintLater;
 }
 export const solved = (task: Pick<MoveTask, 'target'>, eq: Equation) =>
   equationText(eq) === task.target;

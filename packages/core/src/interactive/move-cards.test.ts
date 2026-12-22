@@ -157,3 +157,14 @@ it('names the shown sources', () => {
   expect(cards.cardsTopicOf('gcse-maths-h-a5')).toBe('a5');
   expect(cards.cardsTopicOf('gcse-maths-h-a50')).toBeUndefined();
 });
+
+it('keeps an A5 hint to the starting line', () => {
+  const task = cards.lessons.a5[2];
+  const start = task.start!;
+  const moved = cards.apply(start, task.cards[0]!)!;
+  expect(cards.hintFor(task, 'item hint', start, start)).toBe('item hint');
+  expect(cards.hintFor(task, 'item hint', moved, start)).toBe(cards.ui.hintLater);
+  const a21 = cards.lessons.a21[1];
+  expect(cards.hintFor(a21, 'item hint', moved, start)).toBe('item hint');
+  for (const t of cards.lessons.a5) expect(t.hintAt).toBe('start');
+});

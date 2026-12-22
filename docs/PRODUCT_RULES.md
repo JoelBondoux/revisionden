@@ -642,7 +642,9 @@ while drafts are served, because the sources are drafts. A21 0101 and 0103 are t
 questions, so the A21 preview also needs the maths engine that makes them selectable. A card does
 the same to both sides (or, while forming, to the left expression); the algebra is pure core
 functions, each move is described plainly and never says what it gives, and every line on the
-way is one the item itself writes (a core test checks this). The lesson response carries
+way is one the item itself writes (a core test checks this). An A5 hint describes the first move, so it shows only
+while the line is the starting line; after a move the hint says it is for the starting line and
+points to Undo (`hintFor`; Codex on #1094). A21 hints describe the whole method and always show. The lesson response carries
 `moveCards` (the topic and the three items' own hints); the sources are left out of the marked
 questions, warm-ups and help after a miss in any topic. Nothing is stored per move.
 

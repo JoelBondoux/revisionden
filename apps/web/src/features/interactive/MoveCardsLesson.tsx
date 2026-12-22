@@ -9,7 +9,6 @@ const { ui } = moveCards;
 
 function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next: () => void }) {
   const task = moveCards.lessons[lesson.topic][index]!;
-  const hint = lesson.hints[index]!;
   const first: Equation = task.form
     ? { left: task.form.start, right: task.form.right }
     : task.start!;
@@ -23,6 +22,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
     heading.current?.focus({ preventScroll: true });
   }, [forming]);
   const now = history.at(-1)!;
+  const hint = moveCards.hintFor(task, lesson.hints[index]!, now, history[0]!);
   const deck = forming ? task.form!.cards : task.cards;
   const say = (text: string) => {
     setShowHint(false);

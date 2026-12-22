@@ -59,12 +59,33 @@ describe('the move-cards lesson (AP11)', () => {
     expect(line()).toHaveTextContent('y = x + 5');
     await tap(user, '− 5');
     await tap(user, 'Check');
-    expect(status()).toHaveTextContent('Try again. ' + hints[0]);
+    // The line has moved on, so the item's first-move hint no longer applies.
+    expect(status()).toHaveTextContent('Try again. ' + moveCards.ui.hintLater);
     await tap(user, 'Swap sides');
     expect(status()).toHaveTextContent('Sides swapped.');
     expect(line()).toHaveTextContent('x = y − 5');
     await tap(user, 'Check');
     expect(status()).toHaveTextContent(moveCards.lessons.a5[0].explanation);
+  });
+
+  it('shows an A5 hint only on the line it was written for (Codex P2)', async () => {
+    const user = userEvent.setup();
+    render(<MoveCardsLesson lesson={{ topic: 'a5', hints }} onFinish={() => {}} />, {
+      wrapper: MemoryRouter,
+    });
+    await tap(user, 'Hint');
+    expect(status()).toHaveTextContent('Hint: ' + hints[0]);
+    await tap(user, 'Hint');
+    await tap(user, '− 5');
+    await tap(user, 'Hint');
+    expect(status()).toHaveTextContent(moveCards.ui.hintLater);
+    expect(status()).not.toHaveTextContent(hints[0]);
+    await tap(user, 'Hint');
+    await tap(user, 'Check');
+    expect(status()).toHaveTextContent('Try again. ' + moveCards.ui.hintLater);
+    await tap(user, 'Undo');
+    await tap(user, 'Hint');
+    expect(status()).toHaveTextContent('Hint: ' + hints[0]);
   });
 
   it('adds no wording that states maths', () => {
