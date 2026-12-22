@@ -1569,3 +1569,16 @@ test('no N1 item repeats the numbers of a GCSE Maths probability item, an M item
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edits to the N1 items are kept", () => {
+  const starts = {
+    'alevel-maths-n1-0110': 'The number of heads follows the binomial distribution B(4, 0.6).',
+    'alevel-maths-n1-0111': 'The number correct follows the binomial distribution B(5, 1/4).',
+    'alevel-maths-n1-0112': 'The number defective follows the binomial distribution B(3, 0.05).',
+  };
+  for (const [id, sentence] of Object.entries(starts)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d.explanation.startsWith(sentence), `${id} does not start with the owner's sentence`);
+    assert.doesNotMatch(d.explanation, / is B\(/, `${id} still says "is B("`);
+  }
+});

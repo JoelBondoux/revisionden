@@ -569,7 +569,7 @@
     "verify": { "expression": "4*0.6^3*(1 - 0.6)" },
     "marks": 4,
     "hint": "There is a fixed number of independent tosses with the same probability each time, so the number of heads is binomial. Count the ways of choosing which 3 of the 4 tosses are heads.",
-    "explanation": "The number of heads is B(4, 0.6). There are 4 ways of choosing which 3 tosses are heads (the same as choosing the 1 toss that is tails). P(exactly 3 heads) = 4 × 0.6³ × 0.4 = 4 × 0.216 × 0.4 = 0.3456.",
+    "explanation": "The number of heads follows the binomial distribution B(4, 0.6). There are 4 ways of choosing which 3 tosses are heads (the same as choosing the 1 toss that is tails). P(exactly 3 heads) = 4 × 0.6³ × 0.4 = 4 × 0.216 × 0.4 = 0.3456.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -635,7 +635,7 @@
     "verify": { "expression": "(5*4)/(2*1)*(1/4)^2*(1 - 1/4)^3" },
     "marks": 4,
     "hint": "The number of correct answers is binomial with 5 trials. Count the ways of choosing which 2 questions are correct, then multiply by the probability of one such arrangement.",
-    "explanation": "The number correct is B(5, 1/4). The number of ways of choosing 2 questions from 5 is (5 × 4)/(2 × 1) = 10. One arrangement has probability (1/4)² × (3/4)³ = 1/16 × 27/64 = 27/1024. P(exactly 2 correct) = 10 × 27/1024 = 270/1024 = 135/512.",
+    "explanation": "The number correct follows the binomial distribution B(5, 1/4). The number of ways of choosing 2 questions from 5 is (5 × 4)/(2 × 1) = 10. One arrangement has probability (1/4)² × (3/4)³ = 1/16 × 27/64 = 27/1024. P(exactly 2 correct) = 10 × 27/1024 = 270/1024 = 135/512.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -701,7 +701,7 @@
     "verify": { "expression": "1 - (1 - 0.05)^3" },
     "marks": 3,
     "hint": "The number of defective items is binomial with 3 trials. 'At least one' is the opposite of 'none'.",
-    "explanation": "The number defective is B(3, 0.05). P(none defective) = 0.95³ = 0.857375. P(at least one defective) = 1 - 0.857375 = 0.142625.",
+    "explanation": "The number defective follows the binomial distribution B(3, 0.05). P(none defective) = 0.95³ = 0.857375. P(at least one defective) = 1 - 0.857375 = 0.142625.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N1",
     "checked_by": ["maths-engine", "author"],
     "facts": [

@@ -1432,6 +1432,9 @@ change was made. The tests for this leaf were written and seen to fail before an
 - **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths probability
   item, an M1 to M3 item on dev or another item here. M1 to M3 were not all on dev when this was
   written; the same comparison was run by hand against their branches and found nothing shared.
+- **Owner's review edits (2026-12-22).** The explanations of n1-0110 to 0112 now say the count
+  "follows the binomial distribution B(n, p)" where they said it "is B(n, p)". No prompt, hint,
+  answer or check changed; a test holds the three sentences.
 - **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
