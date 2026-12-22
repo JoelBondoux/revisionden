@@ -1350,6 +1350,101 @@ probed with a right and a wrong answer for every numeric item before any was wri
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements, in words); none has an engine proof of its own.
 
+## Items, Statistics: mutually exclusive and independent events (M1)
+
+12 draft items in `content/items/alevel-maths/statistics/probability/m1.json`, all numeric. 4
+learning points with 3 items each: mutually exclusive events; independent events; combining
+events; independent trials in context. Every item has a hint and an explanation. No engine change
+was made. The tests for this leaf were written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference M1 has two statements: "Understand and use
+  mutually exclusive and independent events when calculating probabilities" and "Link to discrete
+  and continuous distributions". Every item cites the first. **The second has no item here**: it
+  belongs with the distributions leaves (N1, N2) and is recorded for them (lead ruling,
+  2026-12-22).
+- **Said, never assumed.** Every question says in words that its events are mutually exclusive or
+  that they (or its trials) are independent; a test holds this. 3 items are on mutually exclusive
+  events and 9 on independent ones; the three context items also use the fact that different
+  orders are mutually exclusive, which their explanations say.
+- **Not M2.** No conditional probability, tree diagram, Venn diagram or two-way table: those are
+  the next leaf. A test holds that none appears.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine, and all are exact: 10 as decimals and 2 as fractions in their simplest form, and
+  each question says which form to give. No multiple choice, so no key is the writer's alone.
+- **Writer-assembled.** The expression in each item is the writer's reading of the question: which
+  rule applies (add for mutually exclusive, multiply for independent, 1 minus for "not" and "at
+  least one", and P(A or B) = P(A) + P(B) - P(A and B)). In m1-0108 the check is the writer's
+  rearrangement of 0.7 = 0.4 + p - 0.4p for p. In m1-0110 and m1-0111 the count of orders (2 and 3)
+  is the writer's. The engine proves the value, not the reading.
+- **Named unknown.** m1-0108 asks for the value of p and declares `answer.subject`.
+- **A change from the plan.** The plan had an item asking for P(A) × P(B) - P(A and B) as a test of
+  independence. It read awkwardly, so m1-0109 asks instead for P(A and not B) for independent
+  events; the lead was told with the answers.
+- **Wrong answers are refused.** Each answer was changed by one in its last digit (or to a nearby
+  fraction); `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths probability item
+  or another item here. It caught one while the items were being written (m1-0105), whose numbers
+  were changed before anything was committed.
+- **Owner's review edit (2026-12-22).** m1-0112's prompt was reworded at the owner's request to
+  say "The outcomes of all shots are mutually independent." No answer, working, hint or check
+  changed; a test holds the whole prompt.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
+## Items, Statistics: averages, spread and standard deviation (L3)
+
+12 draft items in `content/items/alevel-maths/statistics/data/l3.json`, all numeric. 4 learning
+points with 3 items each: the standard deviation of a data set; from summary statistics; from a
+frequency table; interpreting the mean and standard deviation. Every item has a hint and an
+explanation. No engine change was made. The tests for this leaf were written and seen to fail
+before any item was built.
+
+- **Leaves held for diagrams (lead ruling, 2026-12-22).** L1 (diagrams for single-variable data)
+  and L2 (scatter diagrams, regression lines and correlation) **wait on diagram support**: the
+  content has no diagrams, and describing a histogram, box plot or scatter diagram in words is not
+  interpreting one. No item exists for either. L3 is the next leaf that needs no diagram.
+- **What the DfE document says.** Content reference L3 has two statements: "Interpret measures of
+  central tendency and variation, extending to standard deviation" and "Be able to calculate
+  standard deviation, including from summary statistics". The second runs over a page break in the
+  DfE file (the page number falls between "summary" and "statistics"), so the quote checker matches
+  it only nearly. **Every item therefore cites the first statement**, which the checker matches
+  exactly; the second is quoted here by hand from the same page of the same file and is not used as
+  a citation.
+- **Divide by n, and say so.** The DfE document does not say whether a standard deviation divides
+  by n or by n - 1, and no board document is read. So every item that asks for a variance or a
+  standard deviation, or gives one to work back from, states the formula in the question
+  (variance = Σx²/n - x̄², or with Σfx²/Σf for a frequency table). A test holds this and that no
+  item divides by n - 1. This is the lead's ruling of 2026-12-22.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine: the data values, or n, Σx and Σx², exactly as the question gives them. 6 are exact
+  (9.2, 4, 20.96, 3825, 2.25 and 18) and 6 are rounded by the engine to 3 significant figures,
+  which the question asks for. No multiple choice, so no key is the writer's alone.
+- **Writer-assembled.** The expression in each item is the writer's reading: which formula applies,
+  and in l3-0106 the rearrangement Σx² = n(σ² + x̄²); in l3-0112 that removing a value takes 1 from
+  n, the value from Σx and its square from Σx². The engine proves the value, not the reading.
+- **More than GCSE asks.** GCSE Maths has the mean of a list and of a table. Only one item here
+  asks for a mean alone from a table (l3-0107), and one a combined mean (l3-0111); the rest are
+  about variance or standard deviation, which GCSE does not have.
+- **Left out.** Coding (y = (x - a)/b), which the DfE wording does not name; estimates from grouped
+  data, which belong with histograms; anything from the large data set, a Pearson resource.
+- **Wrong answers are refused.** Each answer was changed by one in its last digit;
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths averages or
+  sampling item or another item here.
+- **Owner's review edit (2026-12-22).** l3-0110's explanation was reworded at the owner's request
+  and no longer calls the mark unusually high. No prompt, answer, hint or check changed; a test
+  holds the whole explanation.
+- **Units declared (2026-12-22, review finding).** l3-0103 and l3-0109 ask for an answer in
+  kilograms but did not declare `answer.unit`, so "0.642 kg" was marked wrong. Both now declare
+  `kg`: marking data only, no wording changed. A test holds it, and the app's marker was run on
+  both (refused before, accepted now; the plain number is accepted either way).
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
 ## Items, Statistics: conditional probability (M2)
 
 12 draft items in `content/items/alevel-maths/statistics/probability/m2.json`, all numeric. 4
