@@ -2004,13 +2004,14 @@ test('modelling with probability (M3) has items that name each model and its ass
       assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
       assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
       // The form of the answer is stated: a decimal, a fraction in its simplest form, or a count.
+      // A count may be asked for as an "expected number" (the owner's wording, 2026-12-22).
       if (d.answer.form === 'simplest_fraction')
         assert.match(d.prompt, /fraction in its simplest form/, d.id);
       else if (/as a decimal/.test(d.prompt)) assert.match(d.answer.value, /^0\.\d+$/, d.id);
       else {
         assert.match(
           d.prompt,
-          /how many|Find the number/i,
+          /how many|Find the number|expected number/i,
           `${d.id} does not say how to give its answer`,
         );
         assert.match(d.answer.value, /^\d+$/, d.id);
@@ -2055,5 +2056,39 @@ test('no M3 item repeats the numbers of a GCSE Maths probability item, an M1 or 
     const key = numbers(d);
     assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
     seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits of 2026-12-22 to the M3 items are kept", () => {
+  // Each text is the owner's, character for character.
+  const kept = {
+    'alevel-maths-m3-0101': {
+      prompt:
+        'A gardener plants 200 seeds. A model assumes that each seed germinates with probability 0.85, independently of the others. Find the expected number of seeds that germinate, according to the model.',
+      hint: 'The model gives every seed the same probability, so the expected number is that fraction of the seeds.',
+      explanation:
+        'The expected number is n × p = 200 × 0.85 = 170 seeds. This is the expected number, not a certainty: the actual number will vary.',
+    },
+    'alevel-maths-m3-0107': {
+      explanation:
+        'Model A: P(two faults) = 0.2 × 0.2 = 0.04. Model B: P(two faults) = 0.2 × 0.35 = 0.07. The difference is 0.07 - 0.04 = 0.03, so Model B makes two faults more likely.',
+    },
+    'alevel-maths-m3-0109': {
+      prompt:
+        'A courier delivers 400 parcels in a year. Model A assumes each parcel is late with probability 0.05. Model B assumes the 150 parcels delivered in winter are each late with probability 0.08 and the other 250 are each late with probability 0.04. How much greater is the expected number of late parcels under model B than under model A?',
+      hint: 'Find the expected number of late parcels under each model (number of parcels × probability), then compare.',
+      explanation:
+        'Under model A the expected number of late parcels is 400 × 0.05 = 20. Under model B it is 150 × 0.08 + 250 × 0.04 = 12 + 10 = 22. The expected number under model B is 22 - 20 = 2 more.',
+    },
+    'alevel-maths-m3-0111': {
+      explanation:
+        'Once the first card is revealed, the probability that the second card is an ace is 3/51 if the first was an ace, or 4/51 otherwise. The outcomes are therefore dependent. Letting the probability change after each card matches what really happens. An outcome having two possibilities does not make them equally likely, the order of dealing changes nothing, and no card is certain to be an ace.',
+    },
+  };
+  for (const [id, fields] of Object.entries(kept)) {
+    const d = items.find((x) => x.id === id);
+    assert.ok(d, id);
+    for (const [field, text] of Object.entries(fields))
+      assert.equal(d[field], text, `${id} ${field}`);
   }
 });

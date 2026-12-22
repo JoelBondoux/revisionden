@@ -1686,3 +1686,10 @@ before any item was built.
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with wording changes,
+  applied character for character and held by a test: the prompt, hint and explanation of m3-0101
+  and m3-0109 (which now ask for the "expected number"), and the explanations of m3-0107 and
+  m3-0111. No answer, option, citation or other item changed. The test that requires a count
+  question to say "how many" or "find the number" now also accepts "expected number"; it was seen
+  to fail on the owner's text first. The fact row "the model predicts about n × p successes" on
+  m3-0101 and m3-0109 keeps its earlier wording; the lead is raising it with the owner.

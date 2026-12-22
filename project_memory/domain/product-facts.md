@@ -1498,7 +1498,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   of an assumption is a number; every question names its model and what it assumes, which a test
   holds; the engine proves each model's arithmetic, not that an assumption is realistic; a
   predicted count is n × p in plain words and no item uses "expected value" or the mean of a
-  random variable (lead ruling 2026-12-22); 3 multiple choice keys on critiquing an assumption are
+  random variable (lead ruling 2026-12-22), though two items ask for the "expected number" in
+  the owner's wording of 2026-12-22; 3 multiple choice keys on critiquing an assumption are
   the writer's alone, capped at 3 by a test; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 123 multiple choice items, 106 have no engine check of the option; the engine proves the
