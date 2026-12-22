@@ -1,0 +1,850 @@
+[
+  {
+    "id": "alevel-maths-r2-0101",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-resultant-force-and-acceleration",
+    "expected_seconds": 90,
+    "prompt": "A sledge of mass 25 kg is pulled along level snow by a horizontal force of 150 N. Two horizontal forces oppose its motion: friction of 46 N and air resistance of 24 N. Find the acceleration of the sledge.",
+    "answer": { "value": "3.2", "unit": "m/s²" },
+    "verify": { "expression": "(150 - 46 - 24)/25" },
+    "marks": 3,
+    "hint": "Find the resultant force first: the pull, less the two forces that oppose the motion. Then use F = ma.",
+    "explanation": "Resultant force = 150 - 46 - 24 = 80 N in the direction of the pull. From F = ma, 80 = 25a, so a = 80/25.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's second law: the resultant force on a particle of constant mass equals its mass times its acceleration, F = ma, and the acceleration is in the direction of the resultant force.",
+        "ask": "What does Newton's second law say about the resultant force on a particle?"
+      },
+      {
+        "statement": "In F = ma, F is the resultant force: all the forces along the line of motion added with their signs, not any one of them.",
+        "ask": "Which force is F in the equation F = ma?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:03Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0102",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r2-lp-resultant-force-and-acceleration",
+    "expected_seconds": 100,
+    "prompt": "A boat of mass 640 kg is moving in a straight line across a lake with its engine switched off. Along its line of motion the only forces are a drag of 290 N backwards and a force from the wind of 50 N forwards. Taking the direction of motion as positive, find the acceleration of the boat.",
+    "answer": { "value": "-0.375", "unit": "m/s²" },
+    "verify": { "expression": "(50 - 290)/640" },
+    "marks": 3,
+    "hint": "Add the two forces with their signs to get the resultant, then use F = ma. Keep the sign of your answer.",
+    "explanation": "Resultant force = 50 - 290 = -240 N. From F = ma, -240 = 640a, so a = -240/640. The acceleration is negative: the resultant force is backwards, so the boat is slowing down.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's second law: the resultant force on a particle of constant mass equals its mass times its acceleration, F = ma, and the acceleration is in the direction of the resultant force.",
+        "ask": "What does Newton's second law say about the resultant force on a particle?"
+      },
+      {
+        "statement": "A resultant force opposite to the direction of motion gives an acceleration opposite to the motion, so the particle slows down.",
+        "ask": "What does a resultant force opposite to the direction of motion do?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:04Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0103",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-resultant-force-and-acceleration",
+    "expected_seconds": 90,
+    "prompt": "A trolley of mass 18 kg is pushed along a level floor by two people. They push horizontally in the same direction with forces of 35 N and 28 N. A friction force of 13.5 N opposes the motion. Find the acceleration of the trolley.",
+    "answer": { "value": "2.75", "unit": "m/s²" },
+    "verify": { "expression": "(35 + 28 - 13.5)/18" },
+    "marks": 3,
+    "hint": "Add the two pushes, take off the friction to get the resultant force, then divide by the mass.",
+    "explanation": "Resultant force = 35 + 28 - 13.5 = 49.5 N. From F = ma, 49.5 = 18a, so a = 49.5/18.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's second law: the resultant force on a particle of constant mass equals its mass times its acceleration, F = ma, and the acceleration is in the direction of the resultant force.",
+        "ask": "What does Newton's second law say about the resultant force on a particle?"
+      },
+      {
+        "statement": "In F = ma, F is the resultant force: all the forces along the line of motion added with their signs, not any one of them.",
+        "ask": "Which force is F in the equation F = ma?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:05Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0104",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-finding-a-force-from-the-motion",
+    "expected_seconds": 90,
+    "prompt": "A car of mass 1150 kg moves along a straight horizontal road with an acceleration of 1.4 m/s². The forces opposing its motion total 520 N. Find the driving force of the car.",
+    "answer": { "value": "2130", "unit": "N" },
+    "verify": { "expression": "1150*1.4 + 520" },
+    "marks": 3,
+    "hint": "Use F = ma to find the resultant force. The driving force has to provide that and also overcome the forces opposing the motion.",
+    "explanation": "The resultant force is ma = 1150 × 1.4 = 1610 N. The resultant is the driving force less the opposing forces: D - 520 = 1610, so D = 1610 + 520.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's second law: the resultant force on a particle of constant mass equals its mass times its acceleration, F = ma, and the acceleration is in the direction of the resultant force.",
+        "ask": "What does Newton's second law say about the resultant force on a particle?"
+      },
+      {
+        "statement": "In F = ma, F is the resultant force: all the forces along the line of motion added with their signs, not any one of them.",
+        "ask": "Which force is F in the equation F = ma?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:07Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0105",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-finding-a-force-from-the-motion",
+    "expected_seconds": 90,
+    "prompt": "A van of mass 2400 kg moves along a straight horizontal road. Its driving force is 3100 N and its acceleration is 0.85 m/s². Find the total force opposing the motion of the van.",
+    "answer": { "value": "1060", "unit": "N" },
+    "verify": { "expression": "3100 - 2400*0.85" },
+    "marks": 3,
+    "hint": "Find the resultant force from F = ma. The difference between the driving force and the resultant is what opposes the motion.",
+    "explanation": "The resultant force is ma = 2400 × 0.85 = 2040 N. The resultant is the driving force less the opposing force: 3100 - R = 2040, so R = 3100 - 2040.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's second law: the resultant force on a particle of constant mass equals its mass times its acceleration, F = ma, and the acceleration is in the direction of the resultant force.",
+        "ask": "What does Newton's second law say about the resultant force on a particle?"
+      },
+      {
+        "statement": "In F = ma, F is the resultant force: all the forces along the line of motion added with their signs, not any one of them.",
+        "ask": "Which force is F in the equation F = ma?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:08Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0106",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r2-lp-finding-a-force-from-the-motion",
+    "expected_seconds": 100,
+    "prompt": "A cyclist stops pedalling and slows down along a straight horizontal road. The cyclist and bicycle have a total mass of 84 kg, and the magnitude of the deceleration is 0.45 m/s². The only horizontal forces are air resistance of 21 N and a friction force, both opposing the motion. Find the friction force.",
+    "answer": { "value": "16.8", "unit": "N" },
+    "verify": { "expression": "84*0.45 - 21" },
+    "marks": 3,
+    "hint": "The two opposing forces together are the resultant force. Find the size of the resultant from F = ma, then take off the air resistance.",
+    "explanation": "The size of the resultant force is ma = 84 × 0.45 = 37.8 N, acting against the motion. It is made up of the air resistance and the friction: 21 + F = 37.8, so F = 37.8 - 21.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's second law: the resultant force on a particle of constant mass equals its mass times its acceleration, F = ma, and the acceleration is in the direction of the resultant force.",
+        "ask": "What does Newton's second law say about the resultant force on a particle?"
+      },
+      {
+        "statement": "A resultant force opposite to the direction of motion gives an acceleration opposite to the motion, so the particle slows down.",
+        "ask": "What does a resultant force opposite to the direction of motion do?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:09Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0107",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-the-second-law-in-vector-form",
+    "expected_seconds": 100,
+    "prompt": "Two forces, (9i - 2j) N and (-3i + 10j) N, act on a particle of mass 4 kg. No other forces act. Find the magnitude of the acceleration of the particle.",
+    "answer": { "value": "2.5", "unit": "m/s²" },
+    "verify": {
+      "expression": "norm((f + h)/4)",
+      "mode": "matrix",
+      "where": { "f": "[[9], [-2]]", "h": "[[-3], [10]]" }
+    },
+    "marks": 3,
+    "hint": "Add the two forces to get the resultant, then divide by the mass to get the acceleration as a vector. Its magnitude comes from Pythagoras.",
+    "explanation": "Resultant force = (9 - 3)i + (-2 + 10)j = (6i + 8j) N. Acceleration = (6i + 8j)/4 = (1.5i + 2j) m/s². Magnitude = √(1.5² + 2²) = √6.25.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In vector form Newton's second law is F = ma, where F is the vector sum of the forces: the i components and the j components each obey it separately.",
+        "ask": "How is Newton's second law used when forces are given in terms of i and j?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:10Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0108",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r2-lp-the-second-law-in-vector-form",
+    "expected_seconds": 110,
+    "prompt": "Three forces, (2i + 5j) N, (-6i + j) N and (i - 3j) N, act on a particle of mass 0.5 kg. No other forces act. Find the i component of the acceleration of the particle.",
+    "answer": { "value": "-6", "unit": "m/s²" },
+    "verify": {
+      "expression": "entry((f + h + k)/0.5, 1, 1)",
+      "mode": "matrix",
+      "where": { "f": "[[2], [5]]", "h": "[[-6], [1]]", "k": "[[1], [-3]]" }
+    },
+    "marks": 3,
+    "hint": "Add the i components of the three forces to get the i component of the resultant, then use F = ma for that component.",
+    "explanation": "The i component of the resultant force is 2 - 6 + 1 = -3 N. From F = ma, -3 = 0.5a, so the i component of the acceleration is -3/0.5. (The j component is (5 + 1 - 3)/0.5 = 6 m/s².)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In vector form Newton's second law is F = ma, where F is the vector sum of the forces: the i components and the j components each obey it separately.",
+        "ask": "How is Newton's second law used when forces are given in terms of i and j?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:11Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0109",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r2-lp-the-second-law-in-vector-form",
+    "expected_seconds": 120,
+    "prompt": "A particle of mass 3 kg has acceleration (2i - 1.5j) m/s². Exactly two forces act on it. One of them is (10i + 4j) N. Find the j component of the other force.",
+    "answer": { "value": "-8.5", "unit": "N" },
+    "verify": {
+      "expression": "entry(3*a - f, 2, 1)",
+      "mode": "matrix",
+      "where": { "a": "[[2], [-1.5]]", "f": "[[10], [4]]" }
+    },
+    "marks": 4,
+    "hint": "Use F = ma to find the resultant force as a vector. The other force is the resultant less the force you are given.",
+    "explanation": "Resultant force = ma = 3 × (2i - 1.5j) = (6i - 4.5j) N. The other force is (6i - 4.5j) - (10i + 4j) = (-4i - 8.5j) N, so its j component is -8.5 N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In vector form Newton's second law is F = ma, where F is the vector sum of the forces: the i components and the j components each obey it separately.",
+        "ask": "How is Newton's second law used when forces are given in terms of i and j?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:13Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0110",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-with-the-constant-acceleration-formulae",
+    "expected_seconds": 110,
+    "prompt": "A block of mass 6 kg is at rest on a horizontal table. It is then pulled along the table by a horizontal force of 27 N, against a constant friction force of 6 N. Find the speed of the block after it has been pulled for 4 s.",
+    "answer": { "value": "14", "unit": "m/s" },
+    "verify": { "expression": "(27 - 6)/6*4" },
+    "marks": 4,
+    "hint": "Find the acceleration from the resultant force and the mass. The forces are constant, so the acceleration is constant: use v = u + at.",
+    "explanation": "Resultant force = 27 - 6 = 21 N, so a = 21/6 = 3.5 m/s². The block starts from rest: v = u + at = 0 + 3.5 × 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's second law: the resultant force on a particle of constant mass equals its mass times its acceleration, F = ma, and the acceleration is in the direction of the resultant force.",
+        "ask": "What does Newton's second law say about the resultant force on a particle?"
+      },
+      {
+        "statement": "A constant resultant force gives a constant acceleration, so the constant acceleration formulae can be used once the acceleration is found from F = ma.",
+        "ask": "Why can the constant acceleration formulae be used when the resultant force is constant?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:14Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0111",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r2-lp-with-the-constant-acceleration-formulae",
+    "expected_seconds": 130,
+    "prompt": "A car of mass 950 kg is travelling along a straight horizontal road at 24 m/s when the brakes are applied. From then on there is no driving force, and the only horizontal forces are a constant braking force of 5300 N and a constant resistance of 400 N, both opposing the motion. Find the distance the car travels before it comes to rest.",
+    "answer": { "value": "48", "unit": "m" },
+    "verify": { "expression": "24^2/(2*((5300 + 400)/950))" },
+    "marks": 4,
+    "hint": "Find the size of the deceleration from F = ma. Then use the formula that links u, v, a and s, with v = 0.",
+    "explanation": "The resultant force is 5300 + 400 = 5700 N against the motion, so the magnitude of the deceleration is 5700/950 = 6 m/s². Taking the direction of motion as positive, a = -6: v² = u² + 2as gives 0 = 24² - 2 × 6 × s, so s = 576/12.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's second law: the resultant force on a particle of constant mass equals its mass times its acceleration, F = ma, and the acceleration is in the direction of the resultant force.",
+        "ask": "What does Newton's second law say about the resultant force on a particle?"
+      },
+      {
+        "statement": "A constant resultant force gives a constant acceleration, so the constant acceleration formulae can be used once the acceleration is found from F = ma.",
+        "ask": "Why can the constant acceleration formulae be used when the resultant force is constant?"
+      },
+      {
+        "statement": "A resultant force opposite to the direction of motion gives an acceleration opposite to the motion, so the particle slows down.",
+        "ask": "What does a resultant force opposite to the direction of motion do?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:15Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0112",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r2-lp-with-the-constant-acceleration-formulae",
+    "expected_seconds": 130,
+    "prompt": "A lorry of mass 7500 kg moves along a straight horizontal road. It accelerates uniformly from 8 m/s to 20 m/s in 30 s. The forces opposing its motion total 1800 N. Find the driving force of the lorry.",
+    "answer": { "value": "4800", "unit": "N" },
+    "verify": { "expression": "7500*(20 - 8)/30 + 1800" },
+    "marks": 4,
+    "hint": "Find the acceleration from the change in velocity and the time. Then use F = ma for the resultant force, and remember the opposing forces.",
+    "explanation": "a = (v - u)/t = (20 - 8)/30 = 0.4 m/s². Resultant force = ma = 7500 × 0.4 = 3000 N. The resultant is the driving force less the opposing forces: D - 1800 = 3000, so D = 3000 + 1800.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's second law: the resultant force on a particle of constant mass equals its mass times its acceleration, F = ma, and the acceleration is in the direction of the resultant force.",
+        "ask": "What does Newton's second law say about the resultant force on a particle?"
+      },
+      {
+        "statement": "A constant resultant force gives a constant acceleration, so the constant acceleration formulae can be used once the acceleration is found from F = ma.",
+        "ask": "Why can the constant acceleration formulae be used when the resultant force is constant?"
+      },
+      {
+        "statement": "In F = ma, F is the resultant force: all the forces along the line of motion added with their signs, not any one of them.",
+        "ask": "Which force is F in the equation F = ma?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "Understand and use Newton’s second law for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:55:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:50:16Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:26:37Z",
+          "notes": "The owner checked all 12 answers and workings and approved them as written on 2026-12-17."
+        }
+      ]
+    }
+  }
+]

@@ -1,38 +1,46 @@
 # AP1 review
 
-The web app ran in headless Chromium with a stubbed lesson response and reduced motion.
-The API selection and source checks run separately. Doodle Diary captures use 390 × 844
-except for the full-page 320 × 844 captures at 200% text.
+The web app ran in headless Chromium against a stubbed lesson response with reduced motion.
+The API selection and source checks run separately. AP1b keeps the two contact sheets, the enlarged
+text pair, and each puzzle's light starting view and dark solved view. They are 1× captures
+(390 × 844 except where stated), indexed to at most 128 colours.
 
-| View                  | Light                          | Dark                         |
-| --------------------- | ------------------------------ | ---------------------------- |
-| 00 intro              | [Light](light-00-intro.png)    | [Dark](dark-00-intro.png)    |
-| 01 start              | [Light](light-01-start.png)    | [Dark](dark-01-start.png)    |
-| 02 hint               | [Light](light-02-hint.png)     | [Dark](dark-02-hint.png)     |
-| 03 tip                | [Light](light-03-tip.png)      | [Dark](dark-03-tip.png)      |
-| 04 groups             | [Light](light-04-groups.png)   | [Dark](dark-04-groups.png)   |
-| 05 solved             | [Light](light-05-solved.png)   | [Dark](dark-05-solved.png)   |
-| 06 start              | [Light](light-06-start.png)    | [Dark](dark-06-start.png)    |
-| 07 hint               | [Light](light-07-hint.png)     | [Dark](dark-07-hint.png)     |
-| 08 lean               | [Light](light-08-lean.png)     | [Dark](dark-08-lean.png)     |
-| 08 tip                | [Light](light-08-tip.png)      | [Dark](dark-08-tip.png)      |
-| 09 slider 1           | [Light](light-09-slider-1.png) | [Dark](dark-09-slider-1.png) |
-| 09 slider 2           | [Light](light-09-slider-2.png) | [Dark](dark-09-slider-2.png) |
-| 09 slider 3           | [Light](light-09-slider-3.png) | [Dark](dark-09-slider-3.png) |
-| 09 slider 4           | [Light](light-09-slider-4.png) | [Dark](dark-09-slider-4.png) |
-| 09 slider 5           | [Light](light-09-slider-5.png) | [Dark](dark-09-slider-5.png) |
-| 09 slider 6           | [Light](light-09-slider-6.png) | [Dark](dark-09-slider-6.png) |
-| 09 slider 7           | [Light](light-09-slider-7.png) | [Dark](dark-09-slider-7.png) |
-| 10 groups             | [Light](light-10-groups.png)   | [Dark](dark-10-groups.png)   |
-| 11 solved             | [Light](light-11-solved.png)   | [Dark](dark-11-solved.png)   |
-| 12 written            | [Light](light-12-written.png)  | [Dark](dark-12-written.png)  |
-| 13 guide              | [Light](light-13-guide.png)    | [Dark](dark-13-guide.png)    |
-| 14 subtract           | [Light](light-14-subtract.png) | [Dark](dark-14-subtract.png) |
-| 15 guide              | [Light](light-15-guide.png)    | [Dark](dark-15-guide.png)    |
-| 16 add                | [Light](light-16-add.png)      | [Dark](dark-16-add.png)      |
-| 17 divide             | [Light](light-17-divide.png)   | [Dark](dark-17-divide.png)   |
-| 18 check              | [Light](light-18-check.png)    | [Dark](dark-18-check.png)    |
-| 19 open               | [Light](light-19-open.png)     | [Dark](dark-19-open.png)     |
-| 20 handoff            | [Light](light-20-handoff.png)  | [Dark](dark-20-handoff.png)  |
-| 320 px at 200% text   | [Light](light-320-200.png)     | [Dark](dark-320-200.png)     |
-| Puzzle 2 in ten looks | [Light](light-contact.png)     | [Dark](dark-contact.png)     |
+| View                   | Start (light)                 | Solved (dark)                |
+| ---------------------- | ----------------------------- | ---------------------------- |
+| Puzzle 1: split        | [Start](light-01-start.png)   | [Solved](dark-05-solved.png) |
+| Puzzle 2: remove/split | [Start](light-06-start.png)   | [Solved](dark-11-solved.png) |
+| Puzzle 3: written      | [Start](light-12-written.png) | [Solved](dark-17-divide.png) |
+| 320 px at 200% text    | [Light](light-320-200.png)    | [Dark](dark-320-200.png)     |
+| Puzzle 2 in ten looks  | [Light](light-contact.png)    | [Dark](dark-contact.png)     |
+
+## Regenerate the full set
+
+Build the web app and run the keyboard, drag and motion browser checks from
+`e2e/tests/balance-lesson.spec.ts` (synthetic lesson items, no real student/account data):
+
+```sh
+pnpm --filter @revisionden/web build --mode development
+pnpm --filter @revisionden/e2e exec playwright test balance-lesson.spec.ts --project phone
+```
+
+For new captures, use the same stubbed lesson response and local preview as that spec. In
+Chromium use a 390 × 844 viewport, device scale factor 1, Doodle Diary and reduced motion.
+Repeat in light and dark. Capture each state in this order with `page.screenshot({ scale: 'css' })`:
+
+- `00-intro`, `01-start`, `02-hint`, `03-tip` (wrong lift), `04-groups`, `05-solved`.
+- `06-start`, `07-hint`, `08-lean` (drag one cube), restore, `08-tip` (wrong sweep), restore,
+  `09-slider-1` to `09-slider-7`, `10-groups`, `11-solved`.
+- `12-written`, `13-guide` (premature add), `14-subtract`, `15-guide` (premature divide),
+  `16-add`, `17-divide`, `18-check`, `19-open`, `20-handoff`.
+- For `320-200`, use a 320 × 844 viewport and `document.documentElement.style.fontSize = '200%'`;
+  capture puzzle 2 with `fullPage: true`.
+- For `contact`, set each of the ten look IDs from `EFFECT_STYLE_IDS` on
+  `document.documentElement.dataset.effectStyle` while on puzzle 2, then capture each look.
+  Tile the ten images in five columns and two rows, with their names.
+
+Export the captures to a temporary directory, not the repository. Use an indexed PNG export
+with 128 colours (for example Pillow: `Image.open(path).convert('RGB').quantize(colors=128).save(path)`),
+keeping the original pixel dimensions. Only the review subset above belongs in the repository.
+
+The untouched original 60 captures can also be recovered from the merged AP1 commit
+`330b517c511e1d0b5f9f625b02e71c81d10aa2fe` under `docs/design/j18/ap1/` without rerunning a browser.

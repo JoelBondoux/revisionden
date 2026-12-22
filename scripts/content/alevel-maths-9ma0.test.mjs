@@ -769,6 +769,108 @@ test("the owner's review edit to the projectiles items (Q5) is kept", () => {
   );
 });
 
+test("forces and Newton's first law (R1) has items, with at most two keys the engine cannot check", () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r1');
+  assert.ok(leaf.length >= 9, `R1 has only ${leaf.length} items`);
+  // What the first law says about the motion is a statement in words, which the engine cannot prove.
+  // Those keys are the writer's, approved item by item by the owner, and there are at most two.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 2, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of leaf) {
+    if (writerOnly.includes(d)) {
+      assert.equal(d.type, 'multiple_choice', `${d.id} is a number the engine does not check`);
+      assert.equal(new Set(d.options).size, d.options.length, `${d.id} repeats an option`);
+      continue;
+    }
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    // Where the question names its unknown and gives the unit with it ("F N", "(ai + bj) N"), the
+    // answer is the plain number, and an answer written as "F = 480" is accepted.
+    const named = { 'alevel-maths-r1-0104': 'F', 'alevel-maths-r1-0106': 'b' }[d.id];
+    assert.equal(d.answer.unit, named ? undefined : 'N', d.id);
+    assert.equal(d.answer.subject, named, d.id);
+    // A signed answer needs a stated positive direction; a vector item defines nothing new (i, j).
+    if (Number(d.answer.value) < 0 && d.verify.mode !== 'matrix') {
+      assert.match(d.prompt, /as (the )?positive/, `${d.id} has no sign convention`);
+    }
+  }
+});
+
+test('no first law item repeats the numbers of a GCSE Physics forces item, a vectors forces item, or another', () => {
+  // The plain numbers of a question, and any forces it gives in terms of i and j.
+  const numbers = (d) =>
+    [
+      ...[...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)].map((m) => m[0]).sort(),
+      ...[...d.prompt.matchAll(/\([^()]*\d[ij][^()]*\)/g)].map((m) => m[0]).sort(),
+    ].join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-3-2-|^alevel-maths-j5-/.test(d.id));
+  assert.ok(earlier.length >= 20, `only ${earlier.length} earlier forces items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r1' && Boolean(d.verify));
+  assert.ok(leaf.length >= 7, `only ${leaf.length} items with numbers`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("Newton's second law (R2) has items, each a value the engine works out from more than one force or step", () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2');
+  assert.ok(leaf.length >= 12, `R2 has only ${leaf.length} items`);
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.ok(['N', 'm/s²', 'm/s', 'm', 's'].includes(d.answer.unit), `${d.id} has no unit`);
+    assert.match(d.prompt, /\d kg/, `${d.id} does not give a mass in kg`);
+    // More than the one-force, one-step questions of GCSE Physics: the check combines forces,
+    // or goes on to a second step.
+    if (d.verify.mode === 'matrix') {
+      assert.ok(Object.keys(d.verify.where).length >= 2, `${d.id} has a single force`);
+    } else {
+      assert.match(d.verify.expression, /[+-]/, `${d.id} has a single force and a single step`);
+      assert.match(d.verify.expression, /[*/^]/, `${d.id} never uses the mass`);
+    }
+    // Weight and g belong to the next leaf.
+    assert.doesNotMatch(d.prompt, /\bweight\b|g = 9\.8|gravity/i, `${d.id} brings in weight or g`);
+    // A signed answer along a line needs a stated positive direction. A slowing body is asked for
+    // its acceleration under that direction, or for the magnitude of its deceleration.
+    if (Number(d.answer.value) < 0 && d.verify.mode !== 'matrix') {
+      assert.match(d.prompt, /as (the )?positive/, `${d.id} has no sign convention`);
+    }
+    for (const m of d.prompt.matchAll(/deceleration/gi)) {
+      assert.match(
+        d.prompt.slice(0, m.index),
+        /magnitude of (the|its) $/,
+        `${d.id} asks for a bare deceleration`,
+      );
+    }
+  }
+});
+
+test('no second law item repeats the numbers of a GCSE Physics forces item or an earlier A-Level one', () => {
+  // The plain numbers of a question, and any forces it gives in terms of i and j.
+  const numbers = (d) =>
+    [
+      ...[...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)].map((m) => m[0]).sort(),
+      ...[...d.prompt.matchAll(/\([^()]*\d[ij][^()]*\)/g)].map((m) => m[0]).sort(),
+    ].join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-3-2-|^alevel-maths-(j5|q3|r1)-/.test(d.id));
+  assert.ok(earlier.length >= 30, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r2');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
 test('weight and motion under gravity (R3) has items, each to the figures its value of g supports', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-r3');
   assert.ok(leaf.length >= 12, `R3 has only ${leaf.length} items`);
