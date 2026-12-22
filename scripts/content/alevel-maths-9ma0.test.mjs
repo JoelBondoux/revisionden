@@ -871,6 +871,67 @@ test('no second law item repeats the numbers of a GCSE Physics forces item or an
   }
 });
 
+test('weight and motion under gravity (R3) has items, each to the figures its value of g supports', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r3');
+  assert.ok(leaf.length >= 12, `R3 has only ${leaf.length} items`);
+  const used = new Set();
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.ok(
+      ['N', 'kN', 'kg', 'm/s²', 'm/s', 's', 'm'].includes(d.answer.unit),
+      `${d.id} has no unit`,
+    );
+    // The value of g is given, once, and it sets the figures asked for: 9.8 supports 2, 9.81 supports 3.
+    const given = [...d.prompt.matchAll(/g = (9\.81?) m\/s²/g)].map((m) => m[1]);
+    assert.equal(given.length, 1, `${d.id} states g ${given.length} times`);
+    const figures = given[0] === '9.81' ? 3 : 2;
+    used.add(given[0]);
+    assert.equal(
+      d.answer.significant_figures,
+      figures,
+      `${d.id} asks for the wrong number of figures`,
+    );
+    assert.match(d.prompt, new RegExp(`${figures} significant figures`), d.id);
+    assert.ok(d.verify.expression.includes(given[0]), `${d.id} does not use its g in the check`);
+    // More than W = mg in one step: the check converts a unit, combines forces or goes on a step.
+    assert.match(d.verify.expression, /[+-]|1000/, `${d.id} is a single multiplication`);
+    // A signed answer needs a stated positive direction; a slowing body is never asked for a bare deceleration.
+    if (Number(d.answer.value) < 0) {
+      assert.match(d.prompt, /as (the )?positive/, `${d.id} has no sign convention`);
+    }
+    for (const m of d.prompt.matchAll(/deceleration/gi)) {
+      assert.match(
+        d.prompt.slice(0, m.index),
+        /magnitude of (the|its) $/,
+        `${d.id} asks for a bare deceleration`,
+      );
+    }
+  }
+  assert.deepEqual([...used].sort(), ['9.8', '9.81'], 'both values of g are used on this leaf');
+});
+
+test('no weight item repeats the numbers of a GCSE Physics weight item or an earlier A-Level mechanics one', () => {
+  const numbers = (d) =>
+    [...d.prompt.matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-physics-(2-1-2|3-2-)|^alevel-maths-(q3|q5|r1|r2)-/.test(d.id));
+  assert.ok(earlier.length >= 40, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-r3');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
 test('a question that names its unknown declares it, so "k = 4" or "dy/dx = 3" is marked right', () => {
   // Numeric marking strips only a subject the item declares (packages/core/src/answer-format.ts).
   // A named unknown is a single letter or a derivative; f(4), log_2 32 and the like are values of
