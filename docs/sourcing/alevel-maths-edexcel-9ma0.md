@@ -611,6 +611,23 @@ the ones their working leans on in `relies_on`.
   values of sin and cos, and "a product is zero only when a factor is zero". The items keep
   their own `facts` for these, each with an engine proof by example.
 
+## Named unknowns declare their subject (2026-12-22)
+
+Numeric marking reads "k = 4" as 4 only when the item declares `answer.subject` (`docs/VERIFICATION.md`,
+"Answer format"). 26 older number items asked for "the value of" a named unknown without declaring
+it, so a right answer written with its name was marked wrong. Each now declares it: marking data
+only, with no prompt, answer value, working or check changed.
+
+- Single letter (14): b7-0113 to 0115 (y), c1-0108 (c), c1-0109 (a), d1-0114 to 0116 (k), d4-0108
+  (n), e6-0104 (R), e6-0105 and 0106 (α), q2-0103 and q2-0106 (t).
+- Derivative (12): g4-0107 to 0109 and g5-0101 to 0106 (dy/dx), g1-0107 to 0109 (d^2y/dx^2).
+- A test holds, for every number item in the subject, that a question asking for "the value of" a
+  single letter or a derivative declares it. Values of an expression (f(4), log_2 32, an integral,
+  a sum) are not names and are left alone.
+- Checked with the app's own marker (`markNumeric`) for all 26: the named answer ("t = 10 s",
+  "dy/dx = -3/4", "α = 53.1") was refused before and is accepted now, and the plain answer is still
+  accepted.
+
 ## Still open
 
 - **Pearson location citations.** Each leaf should also carry a location-only Pearson citation

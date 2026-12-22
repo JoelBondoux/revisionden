@@ -1378,7 +1378,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   stay draft until those run under a budget the owner approves. Seven of them (an equation answered
   to 3 significant figures) are checked as the value of the writer's rearranged expression; the
   engine's `solve` check confirmed each rearrangement when the items were built, and that check is
-  not stored in the item. Rule for this subject: no Pearson document is fetched, stored, quoted or
+  not stored in the item. Named unknowns (2026-12-22): a number item that asks for "the value of"
+  a single letter or a derivative (k, t, dy/dx, d^2y/dx^2) declares it as `answer.subject`, so an
+  answer typed "k = 4" or "dy/dx = 3" is marked right; a test holds this for the whole subject
+  (26 older items gained the field, marking data only, no wording changed). Rule for this subject: no Pearson document is fetched, stored, quoted or
   machine-read (Pearson reserves text and data mining and AI rights,
   `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE document only, and `spec_ref`
   holds the DfE reference. Pearson location-only citations are a follow-up. Sourcing record:

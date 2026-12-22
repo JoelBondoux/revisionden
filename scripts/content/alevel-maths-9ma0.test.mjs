@@ -870,3 +870,20 @@ test('no second law item repeats the numbers of a GCSE Physics forces item or an
     seen.set(key, d.id);
   }
 });
+
+test('a question that names its unknown declares it, so "k = 4" or "dy/dx = 3" is marked right', () => {
+  // Numeric marking strips only a subject the item declares (packages/core/src/answer-format.ts).
+  // A named unknown is a single letter or a derivative; f(4), log_2 32 and the like are values of
+  // an expression, not names, and are left alone.
+  const unknown = /[Ff]ind the value of (d\^2y\/dx\^2|d[A-Za-z]\/d[a-z]|[A-Za-zα-ω])(?![\w(^/])/;
+  const undeclared = items
+    .filter((d) => d.type === 'numeric')
+    .map((d) => [d, d.prompt.match(unknown)?.[1]])
+    .filter(([d, name]) => name && d.answer.subject !== name)
+    .map(([d, name]) => `${d.id} (${name})`);
+  assert.deepEqual(
+    undeclared,
+    [],
+    `${undeclared.length} items name an unknown without declaring it`,
+  );
+});
