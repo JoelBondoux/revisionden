@@ -1384,7 +1384,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   leaf (lead ruling 2026-12-22) and no item on them exists; no item shares its numbers with a GCSE
   Physics forces item or an earlier A-Level one; no model check has been run);
   and moments (S1), 12 draft items in `content/items/alevel-maths/mechanics/moments/s1.json`, 4
-  learning points with 3 items each (every answer is the value of an expression of the question's
+  learning points with 3 items each (the owner approved all 12 on 2026-12-22, with the second
+  sentence of `s1-0104` in the owner's own wording, a `human-approval` check on each; they stay draft
+  until the rest of the verification pipeline runs; every answer is the value of an expression of the question's
   own numbers, worked out by the engine; simple static settings only, which a test holds:
   horizontal light or uniform rods with vertical forces, no ladder, friction, angled force or
   unknown centre of mass; g is stated only where a weight comes from a mass, with the figures to

@@ -53,6 +53,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:05Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -115,6 +123,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:08Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -177,6 +193,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:10Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -239,6 +263,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:14Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -301,6 +333,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:16Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -363,6 +403,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:19Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -433,6 +481,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:22Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -499,6 +555,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:25Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -569,6 +633,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:28Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -635,6 +707,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:31Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -701,6 +781,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:33Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
@@ -771,6 +859,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T01:53:35Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:34:17Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's second sentence in the owner's own wording."
         }
       ]
     }
