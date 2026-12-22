@@ -2564,6 +2564,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   marking from 0105. The pilot needs all three steps and a selectable 0105. It adds no XP. The scene is drawn from the active look's tokens and drawing style in every look, light and
   dark. In Rainbow Parade the rainbow is only on the ground stripe and in sparkles, not on every
   prop (owner's note). Puzzle moves are never stored.
+- AP5 adds a reusable line-plotter puzzle (a point on a −5 to 5 grid; drag, tap, buttons or
+  arrow keys), first for GCSE Maths Higher A8 (coordinates), draft serving only (sources 0101,
+  0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
+  interface text that states no maths, enforced by tests. The sources never appear as marked
+  questions, warm-ups or help after a miss in any topic while drafts are served.
 - AP4 adds a reusable bar-model puzzle, first for GCSE Maths Higher R5 (dividing in a ratio),
   draft serving only (its sources 0111, 0112 and 0101 are drafts), same one-topic weak-spot
   rule. Split the bar, value one part, pick the share. Text comes from the items (prompt, hint,

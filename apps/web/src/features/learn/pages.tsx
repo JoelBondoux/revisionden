@@ -51,6 +51,7 @@ export function TopicLessonPage() {
         <LessonPlayer
           key={topicId}
           title={lesson.data.items[0]?.topicTitle ?? 'Lesson'}
+          linePlotter={lesson.data.linePlotter}
           barModel={lesson.data.barModel}
           numberLine={lesson.data.numberLine}
           items={lesson.data.items}

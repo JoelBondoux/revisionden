@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { LinePlotterLesson } from '../interactive/LinePlotterLesson';
 import { BarModelLesson } from '../interactive/BarModelLesson';
 import { NumberLineLesson } from '../interactive/NumberLineLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
@@ -146,6 +147,7 @@ function Feedback({
 }
 
 interface LessonPlayerProps {
+  linePlotter?: import('@revisionden/core').LessonResponse['linePlotter'];
   barModel?: import('@revisionden/core').LessonResponse['barModel'];
   numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
   title: string;
@@ -218,6 +220,13 @@ export function LessonPlayer(props: LessonPlayerProps) {
       </>
     );
   const puzzles = props.items.filter((i) => i.type === 'balance');
+  if (!ready && props.linePlotter)
+    return (
+      <>
+        <LinePlotterLesson lesson={props.linePlotter} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
   if (!ready && props.barModel)
     return (
       <>
