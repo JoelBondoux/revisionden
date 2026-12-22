@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (707 in all), all Pure but the 114 Mechanics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (719 in all), all Pure but the 126 Mechanics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1394,10 +1394,19 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   unknown centre of mass; g is stated only where a weight comes from a mass, with the figures to
   match; a signed moment states anticlockwise as positive; every tilting item says the body is on
   the point of tilting about a named support; no multiple choice; no item shares its numbers with
-  a GCSE Physics moments item or an earlier A-Level mechanics one; no model check has been run).
+  a GCSE Physics moments item or an earlier A-Level mechanics one; no model check has been run);
+  and resultant forces and motion in a plane (R5), 12 draft items in
+  `content/items/alevel-maths/mechanics/forces/r5.json`, 4 learning points with 3 items each (every
+  answer is the value of an expression of the question's own numbers, worked out by the engine: 9
+  rounded to 3 significant figures and 3 exact; angles in degrees are converted inside the check;
+  every question that asks for a direction says how the angle is measured, which a test holds; one
+  item names its unknown, p, and declares it; forces are in more than one direction in every item;
+  no g, slope or friction: the smooth inclined plane is left to R6 by the lead's ruling of
+  2026-12-22; no multiple choice; no item shares its numbers with a GCSE Physics forces item or an
+  earlier A-Level one; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 108 multiple choice items, 91 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 443 items list
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 455 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level
