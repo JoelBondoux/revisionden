@@ -1419,3 +1419,87 @@ test('the R4 items cite the part of the DfE statement they rest on, and r4-0108 
     'r4-0108 stops before its answer',
   );
 });
+
+test('modelling with probability (M3) has items that name each model and its assumption, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m3');
+  assert.ok(leaf.length >= 12, `M3 has only ${leaf.length} items`);
+  const statement =
+    'Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions';
+  for (const d of leaf) {
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      [statement],
+      d.id,
+    );
+    // Every question is about a stated model and says what the model assumes.
+    assert.match(d.prompt, /\bmodels?\b/i, `${d.id} names no model`);
+    assert.match(
+      d.prompt,
+      /assum|independent|equally likely|without replac/,
+      `${d.id} does not say what is assumed`,
+    );
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    // A predicted count is n × p in plain words; the mean of a random variable is not in this course.
+    assert.doesNotMatch(
+      text,
+      /expected value|expectation|\bmean\b|diagram|table/i,
+      `${d.id} is out of this leaf's plan`,
+    );
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+      // The form of the answer is stated: a decimal, a fraction in its simplest form, or a count.
+      if (d.answer.form === 'simplest_fraction')
+        assert.match(d.prompt, /fraction in its simplest form/, d.id);
+      else if (/as a decimal/.test(d.prompt)) assert.match(d.answer.value, /^0\.\d+$/, d.id);
+      else {
+        assert.match(
+          d.prompt,
+          /how many|Find the number/i,
+          `${d.id} does not say how to give its answer`,
+        );
+        assert.match(d.answer.value, /^\d+$/, d.id);
+      }
+    }
+  }
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  const effect = leaf.filter((d) => /effect/.test(d.learning_point)).length;
+  assert.ok(effect >= 3, `only ${effect} items put a number on the effect of a changed assumption`);
+  // Which assumption is unrealistic, and which way a change moves a probability, are judgements in
+  // words that the engine cannot prove. Those keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no M3 item repeats the numbers of a GCSE Maths probability item, an M1 or M2 item or another M3 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-m[12]-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier probability items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-m3' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
