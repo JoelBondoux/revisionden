@@ -1,16 +1,107 @@
 // Original J18 SVG artwork and spring simulation. Only local drawing constants and
 // numeric positions enter the SVG templates. React owns the controls and lesson state.
 import { balance } from '@revisionden/core';
+
+type Side = 'L' | 'R';
+type Place = Side | 'T';
+type Kind = 'bag' | 'cube';
+type Point = [number, number];
+type Mood = 'watch' | 'wince' | 'cheer';
+type Home =
+  { side: Side; rot?: number } | { side: 'T'; from?: Side; x: number; y: number; rot?: number };
+interface Flight {
+  sx: number;
+  sy: number;
+  t0: number;
+  dur: number;
+  arc: number;
+  keep: boolean;
+  spin: number;
+  fromSide?: Place | null;
+  onland?: (piece: Piece) => void;
+}
+interface Piece {
+  id: number;
+  kind: Kind;
+  w: number;
+  home: Home;
+  lx: number;
+  ly: number;
+  fl: Flight | null;
+  jy: number;
+  jv: number;
+  tilt: number;
+  x: number;
+  y: number;
+  el: SVGGElement;
+  group?: number;
+  opened?: boolean;
+}
+type HeldPiece = Piece & { p: Point; from: Side };
+interface Motion {
+  from?: Point;
+  delay?: number;
+  dur?: number;
+  arc?: number;
+  keep?: boolean;
+  spin?: number;
+  fromSide?: Place | null;
+  onland?: (piece: Piece) => void;
+  noRelayout?: boolean;
+}
+interface LayoutMotion {
+  instant?: boolean;
+  dur?: number;
+  arc?: number;
+  stagger?: number;
+}
+interface Art {
+  sw: number;
+  r: number;
+  part: string;
+  ground: string;
+  ledge: string;
+  note: string;
+  cube: string;
+  bag: string;
+  star: string;
+  clonk: string;
+  wob?: boolean;
+  deco?: string;
+  halftone?: boolean;
+  pixel?: boolean;
+  slant?: boolean;
+  rainbow?: boolean;
+}
+interface SceneOptions {
+  drag: boolean;
+  poke: boolean;
+}
+interface SceneEnvironment {
+  random: () => number;
+  now: () => number;
+  frameAt: (callback: FrameRequestCallback) => number;
+  sleep: (ms: number) => Promise<void>;
+  reduced: boolean;
+  weight: number;
+}
+const SIDES = ['L', 'R'] as const;
+export type Scene = ReturnType<typeof createScene>;
+
 export function createScene(
-  host,
-  init,
-  options,
-  { random, now: clock, frameAt, sleep, reduced: RM, weight: BAG_W },
+  host: HTMLElement,
+  init: balance.Scale,
+  options: SceneOptions,
+  { random, now: clock, frameAt, sleep, reduced: RM, weight: BAG_W }: SceneEnvironment,
 ) {
   const NS = 'http://www.w3.org/2000/svg';
-  const $ = (s, r = document) => r.querySelector(s);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const $ = <T extends Element = SVGGElement>(s: string, r: ParentNode = document): T => {
+    const element = r.querySelector<T>(s);
+    if (!element) throw new Error(`Missing balance scene element: ${s}`);
+    return element;
+  };
+  const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const PIP_FACE = `
         <polygon points="18,52 30,8 54,36" fill="#FF7A2F"/><polygon points="27,42 31,20 45,35" fill="#3A2622"/>
         <polygon points="102,52 90,8 66,36" fill="#E35F17"/><polygon points="93,42 89,20 75,35" fill="#3A2622"/>
@@ -28,7 +119,7 @@ export function createScene(
   /* ---------- Drawings (original). Shapes come from the look's drawing language (ART), colours from
          its tokens (looks.css, generated from looks.ts). Each item's origin is its bottom centre. ---------- */
   // part: the shadow every scale part gets (die-cut sticker edge, a drop in the look's 3D shadow, or a glow).
-  const ART = {
+  const ART: Record<string, Art> = {
     'doodle-diary': {
       sw: 2,
       r: 1,
@@ -163,15 +254,16 @@ export function createScene(
   // appear only on the ground stripe and in the sparkles; cubes and the beam use the look's main colour.
   const RAINBOW = Array.from({ length: 6 }, (_, i) => 'var(--stripe-' + i + ')');
 
-  const A = () => ART[document.documentElement.dataset.effectStyle] ?? ART['doodle-diary'];
-  const cssNum = (v, d) => parseFloat(getComputedStyle(host).getPropertyValue(v)) || d;
-  const ST = (w) =>
+  const A = () => ART[document.documentElement.dataset.effectStyle ?? ''] ?? ART['doodle-diary']!;
+  const cssNum = (v: string, d: number) =>
+    parseFloat(getComputedStyle(host).getPropertyValue(v)) || d;
+  const ST = (w?: number) =>
     `stroke="var(--s-line)" stroke-width="${w ?? A().sw}" stroke-linejoin="round" stroke-linecap="round"`;
-  const rr = (x, y, w, h, r) => {
+  const rr = (x: number, y: number, w: number, h: number, r: number) => {
     r = Math.min(r, w / 2, h / 2);
     return `M${x + r} ${y} h${w - 2 * r} q${r} 0 ${r} ${r} v${h - 2 * r} q0 ${r} ${-r} ${r} h${-(w - 2 * r)} q${-r} 0 ${-r} ${-r} v${-(h - 2 * r)} q0 ${-r} ${r} ${-r} z`;
   };
-  const HT = (d) => (A().halftone ? `<path d="${d}" fill="url(#ht)"/>` : '');
+  const HT = (d: string) => (A().halftone ? `<path d="${d}" fill="url(#ht)"/>` : '');
   function defs() {
     const k = 0.8,
       dx = cssNum('--s-dx', 0) * k,
@@ -195,7 +287,7 @@ export function createScene(
         [250, 26, 3.5, 'var(--color-primary)'],
         [120, 30, 4, 'var(--s-bag)'],
         [300, 180, 3, 'var(--color-primary)'],
-      ])
+      ] as const)
         g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${ST(1.4)}/>`;
     if (a.deco === 'stars')
       for (const [x, y, s] of [
@@ -205,7 +297,7 @@ export function createScene(
         [30, 120, 0.6],
         [300, 150, 0.5],
         [150, 150, 0.55],
-      ])
+      ] as const)
         g += `<path class="twinkle" d="M${x} ${y - 7 * s} L${x + 1.8 * s} ${y - 1.8 * s} L${x + 7 * s} ${y} L${x + 1.8 * s} ${y + 1.8 * s} L${x} ${y + 7 * s} L${x - 1.8 * s} ${y + 1.8 * s} L${x - 7 * s} ${y} L${x - 1.8 * s} ${y - 1.8 * s} Z" fill="var(--s-bag)" style="animation-delay:${(x % 7) * 0.3}s"/>`;
     if (a.deco === 'petals')
       for (const [x, y, rot] of [
@@ -213,7 +305,7 @@ export function createScene(
         [270, 40, -30],
         [350, 150, 40],
         [36, 140, -10],
-      ])
+      ] as const)
         g += `<ellipse class="drift" cx="${x}" cy="${y}" rx="6" ry="3.4" transform="rotate(${rot} ${x} ${y})" fill="var(--s-bag)" ${ST(1.2)} style="animation-delay:${(x % 5) * 0.6}s"/>`;
     return g;
   }
@@ -265,7 +357,7 @@ export function createScene(
   function note() {
     const a = A(),
       font = `style="font-family: var(--font-heading)"`,
-      txt = (y, s = 14) =>
+      txt = (y: number, s = 14) =>
         `<text x="23" y="${y}" text-anchor="middle" ${font} font-size="${s}" fill="var(--s-line)">x = ?</text>`;
     switch (a.note) {
       case 'tape':
@@ -377,7 +469,7 @@ export function createScene(
           <path d="M-5.5 -25 Q0 -23 5.5 -25" fill="none" stroke="var(--s-string)" stroke-width="2.4" stroke-linecap="round"/></g>
           <path class="mouth" style="display:none" d="M-9 -24 Q0 -31 9 -24 Q0 -19 -9 -24 Z" fill="var(--s-bag-shade)" stroke="var(--s-line)" stroke-width="1.5"/>${tag()}`;
   }
-  function sparkShape(i) {
+  function sparkShape(i: number) {
     const s = A().star,
       c = A().rainbow ? RAINBOW[i % 6] : i % 3 ? 'var(--s-bag)' : 'var(--s-accent)';
     const st = `stroke="var(--s-line)" stroke-width="1.2" stroke-linejoin="round"`;
@@ -411,9 +503,9 @@ export function createScene(
   }
 
   /* ---------- The scale: a small spring simulation, so the beam swings, overshoots and settles. ---------- */
-  function makeScene(host, init, opt = {}) {
+  function makeScene(host: HTMLElement, init: balance.Scale, opt: SceneOptions) {
     host.innerHTML = sceneMarkup();
-    const svg = host.querySelector('svg');
+    const svg = $<SVGSVGElement>('svg', host);
     const world = $('#world', svg);
     if (!opt.drag) svg.classList.add('static');
     const beam = $('#beam', svg),
@@ -430,24 +522,31 @@ export function createScene(
       phD = { L: 0, R: 0 },
       phv = { L: 0, R: 0 },
       mode = { L: 0, R: 0 };
-    const items = [];
+    const items: Piece[] = [];
     let nid = 0,
-      held = null,
-      mood = 'watch',
+      held: HeldPiece | null = null,
+      mood: Mood = 'watch',
       moodUntil = 0,
       bounce = 0,
       bounceV = 0,
       hops = 0,
       last = clock(),
       alive = true;
-    const S = { svg, items, busy: false, onChange: null, drag: !!opt.drag, poke: !!opt.poke };
+    const S = {
+      svg,
+      items,
+      busy: false,
+      onChange: null as (() => void) | null,
+      drag: !!opt.drag,
+      poke: !!opt.poke,
+    };
 
-    function add(kind, side) {
-      const it = {
+    function add(kind: Kind, side: Place) {
+      const it: Piece = {
         id: nid++,
         kind,
         w: kind === 'bag' ? BAG_W : 1,
-        home: { side },
+        home: side === 'T' ? { side, x: PX, y: 0 } : { side },
         lx: 0,
         ly: 0,
         fl: null,
@@ -456,36 +555,37 @@ export function createScene(
         tilt: (random() - 0.5) * 6,
         x: PX,
         y: 0,
+        el: document.createElementNS(NS, 'g'),
       };
-      it.el = document.createElementNS(NS, 'g');
       it.el.setAttribute('class', `item ${kind}`);
       it.el.innerHTML = `<g transform="scale(1.3)">${kind === 'bag' ? bagArt() : cubeArt()}</g>`;
-      it.el.dataset.id = it.id;
+      it.el.dataset.id = String(it.id);
       layer.appendChild(it.el);
       items.push(it);
       return it;
     }
-    const end = (s) => {
+    const end = (s: Side): Point => {
       const a = (thD * Math.PI) / 180,
         g = s === 'L' ? -1 : 1;
       return [PX + g * ARM * Math.cos(a), PY + g * ARM * Math.sin(a)];
     };
-    const onPan = (s, lx, ly) => {
+    const onPan = (s: Side, lx: number, ly: number): Point => {
       const [ex, ey] = end(s),
         p = (phD[s] * Math.PI) / 180,
         y = STR + ly;
       return [ex + lx * Math.cos(p) - y * Math.sin(p), ey + lx * Math.sin(p) + y * Math.cos(p)];
     };
-    const homePos = (it) =>
+    const homePos = (it: Piece): Point =>
       it.home.side === 'T' ? [it.home.x, it.home.y] : onPan(it.home.side, it.lx, it.ly);
-    const onSide = (s) =>
+    const onSide = (s: Side) =>
       items
         .filter((i) => i.home.side === s && i !== held)
         .sort((a, b) => (a.kind === b.kind ? a.id - b.id : a.kind === 'bag' ? -1 : 1));
 
-    function pile(list) {
-      const rows = [];
-      let row = { w: 0, h: 0, its: [] };
+    function pile(list: Piece[]) {
+      type Row = { w: number; h: number; its: [Piece, number][] };
+      const rows: Row[] = [];
+      let row: Row = { w: 0, h: 0, its: [] };
       for (const it of list) {
         const w = it.kind === 'bag' ? 35 : 15,
           h = it.kind === 'bag' ? 40 : 15;
@@ -509,7 +609,7 @@ export function createScene(
         y += r.h;
       }
     }
-    function groups(list, n, s) {
+    function groups(list: Piece[], n: number, s: Side) {
       const per = list.length / n,
         bag = list[0]?.kind === 'bag',
         cw = bag ? 35 : 30;
@@ -547,20 +647,20 @@ export function createScene(
           });
       }
     }
-    function relayout(s, o = {}) {
+    function relayout(s: Place, o: LayoutMotion = {}) {
       if (s !== 'L' && s !== 'R') return;
       const list = onSide(s),
-        before = list.map((i) => [i.lx, i.ly]);
+        before = list.map((i): Point => [i.lx, i.ly]);
       if (mode[s]) groups(list, mode[s], s);
       else {
         $('.dividers', pan[s]).innerHTML = '';
         pile(list);
       }
       list.forEach((it, k) => {
-        const moved = Math.abs(before[k][0] - it.lx) + Math.abs(before[k][1] - it.ly) > 0.6;
+        const moved = Math.abs(before[k]![0] - it.lx) + Math.abs(before[k]![1] - it.ly) > 0.6;
         if (!it.fl && moved && !o.instant)
           fly(it, {
-            from: onPan(s, before[k][0], before[k][1]),
+            from: onPan(s, before[k]![0], before[k]![1]),
             dur: o.dur ?? 360,
             arc: o.arc ?? 8,
             keep: true,
@@ -568,7 +668,7 @@ export function createScene(
           });
       });
     }
-    function fly(it, o) {
+    function fly(it: Piece, o: Motion) {
       const st = o.from || [it.x, it.y];
       it.fl = {
         sx: st[0],
@@ -583,8 +683,8 @@ export function createScene(
       };
       if (!it.fl.dur) land(it);
     }
-    function land(it) {
-      const f = it.fl;
+    function land(it: Piece) {
+      const f = it.fl!;
       it.fl = null;
       if (it.home.side !== 'T' && !f.keep && !RM) {
         phv[it.home.side] += (random() - 0.5) * 40;
@@ -592,11 +692,11 @@ export function createScene(
       }
       f.onland?.(it);
     }
-    function tableHome(from, it) {
+    function tableHome(from: Side, it: Piece): Home {
       const onT = items.filter((i) => i.home.side === 'T' && i.home.from === from && i !== it);
       let x = 0,
         row = 0;
-      const wOf = (i) => (i.kind === 'bag' ? 35 : 15);
+      const wOf = (i: Piece) => (i.kind === 'bag' ? 35 : 15);
       for (const i of onT) {
         if (x + wOf(i) > 160) {
           x = 0;
@@ -617,15 +717,15 @@ export function createScene(
       };
     }
     // Move an item to a new home (a pan, or the table under a pan) along an arc.
-    function send(it, dest, o = {}) {
+    function send(it: Piece, dest: Side | { from: Side; rot?: number }, o: Motion = {}) {
       const fromSide = it.home.side;
       it.home = dest === 'L' || dest === 'R' ? { side: dest } : tableHome(dest.from, it);
-      if (dest.rot) it.home.rot = dest.rot;
+      if (typeof dest !== 'string' && dest.rot) it.home.rot = dest.rot;
       relayout(it.home.side, { instant: true });
       fly(it, { arc: 34, dur: 560, ...o, fromSide, from: o.from || [it.x, it.y] });
       if (!o.noRelayout) relayout(fromSide, { dur: 300 });
     }
-    function weights() {
+    function weights(): Point {
       const now = clock();
       let L = 0,
         R = 0;
@@ -646,23 +746,24 @@ export function createScene(
     function counts() {
       const c = { L: { bags: 0, cubes: 0 }, R: { bags: 0, cubes: 0 } };
       for (const it of items) {
-        if (it === held || !c[it.home.side]) continue;
+        if (it === held || it.home.side === 'T') continue;
         c[it.home.side][it.kind === 'bag' ? 'bags' : 'cubes']++;
       }
-      c.diff = balance.difference(c, BAG_W);
-      return c;
+      return { ...c, diff: balance.difference(c, BAG_W) };
     }
-    function setMood(m, ms = 0) {
+    function setMood(m: Mood, ms = 0) {
       mood = m;
       moodUntil = ms ? clock() + ms : 0;
       for (const k of ['watch', 'wince', 'cheer'])
-        svg.querySelectorAll(`.e-${k}`).forEach((e) => (e.style.display = k === m ? '' : 'none'));
+        svg
+          .querySelectorAll<SVGElement>(`.e-${k}`)
+          .forEach((e) => (e.style.display = k === m ? '' : 'none'));
       if (m === 'cheer' && !RM) {
         bounceV = -170;
         hops = 2;
       }
     }
-    function fxText(x, y, txt) {
+    function fxText(x: number, y: number, txt: string) {
       const a = A(),
         t = document.createElementNS(NS, 'g');
       t.setAttribute('aria-hidden', 'true');
@@ -673,7 +774,8 @@ export function createScene(
           ? `<path d="M0 -20 L7 -11 L19 -15 L14 -4 L27 0 L14 5 L18 16 L6 10 L0 20 L-6 10 L-18 16 L-14 5 L-27 0 L-14 -4 L-19 -15 L-7 -11 Z" fill="var(--s-bag)" ${ST(2.4)}/>`
           : '') + label;
       fxl.appendChild(t);
-      const at = (dy, sc, r) => `translate(${x}px, ${y + dy}px) scale(${sc}) rotate(${r}deg)`;
+      const at = (dy: number, sc: number, r: number) =>
+        `translate(${x}px, ${y + dy}px) scale(${sc}) rotate(${r}deg)`;
       t.animate(
         RM
           ? [
@@ -694,7 +796,7 @@ export function createScene(
         { duration: 1000, easing: a.pixel ? 'steps(4)' : 'ease-out', fill: 'forwards' },
       ).onfinish = () => t.remove();
     }
-    function sparkle(x, y, n = 12, spread = 60) {
+    function sparkle(x: number, y: number, n = 12, spread = 60) {
       for (let i = 0; i < n; i++) {
         const s = document.createElementNS(NS, 'g');
         s.innerHTML = sparkShape(i);
@@ -730,7 +832,7 @@ export function createScene(
         ).onfinish = () => s.remove();
       }
     }
-    function clatter(heavy) {
+    function clatter(heavy: Side) {
       if (!RM) thv += (heavy === 'R' ? 1 : -1) * 170;
       for (const it of items)
         if (it.home.side !== 'T' && !it.fl && !RM) it.jv = -(70 + random() * 110);
@@ -746,7 +848,7 @@ export function createScene(
       for (let i = 0; i < 80 && items.some((i) => i.fl); i++) await sleep(40);
     };
 
-    function frame(now) {
+    function frame(now: number) {
       if (!alive) return;
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
@@ -760,7 +862,7 @@ export function createScene(
         const a = 80 * (tgt - th) - 8 * thv;
         thv += a * dt;
         th += thv * dt;
-        for (const s of ['L', 'R']) {
+        for (const s of SIDES) {
           const pa = -55 * ph[s] - 3.6 * phv[s] - 0.05 * a * (s === 'L' ? -1 : 1);
           phv[s] += pa * dt;
           ph[s] += phv[s] * dt;
@@ -768,9 +870,9 @@ export function createScene(
       }
       const px = A().pixel;
       thD = px ? Math.round(th / 2) * 2 : th;
-      for (const s of ['L', 'R']) phD[s] = px ? Math.round(ph[s] / 3) * 3 : ph[s];
+      for (const s of SIDES) phD[s] = px ? Math.round(ph[s] / 3) * 3 : ph[s];
       beam.setAttribute('transform', `rotate(${thD.toFixed(2)} ${PX} ${PY})`);
-      for (const s of ['L', 'R']) {
+      for (const s of SIDES) {
         const [ex, ey] = end(s),
           t = `translate(${ex.toFixed(1)} ${ey.toFixed(1)}) rotate(${phD[s].toFixed(2)})`;
         pan[s].setAttribute('transform', t);
@@ -788,7 +890,7 @@ export function createScene(
         let x,
           y,
           r = 0;
-        if (it === held) [x, y] = held.p;
+        if (held && it === held) [x, y] = held.p;
         else {
           const [hx, hy] = homePos(it);
           if (it.fl) {
@@ -800,7 +902,10 @@ export function createScene(
             if (t >= 1) land(it);
           } else [x, y] = [hx, hy];
           const onP = it.home.side !== 'T';
-          r += (onP ? phD[it.home.side] : 0) + it.tilt * (onP ? 0.4 : 1) + (it.home.rot || 0);
+          r +=
+            (it.home.side !== 'T' ? phD[it.home.side] : 0) +
+            it.tilt * (onP ? 0.4 : 1) +
+            (it.home.rot || 0);
         }
         y += it.jy;
         if (px) {
@@ -833,33 +938,31 @@ export function createScene(
     }
 
     // Dragging: pick up any cube or bag on a pan and drop it on the table (or the other pan).
-    const pt = (e) => {
+    const pt = (e: PointerEvent): Point => {
       const p = svg.createSVGPoint();
       p.x = e.clientX;
       p.y = e.clientY;
-      const q = p.matrixTransform(svg.getScreenCTM().inverse());
+      const q = p.matrixTransform(svg.getScreenCTM()!.inverse());
       return [q.x, q.y];
     };
-    const panAt = ([x, y]) => {
-      for (const s of ['L', 'R']) {
+    const panAt = ([x, y]: Point): Side | null => {
+      for (const s of SIDES) {
         const [ex, ey] = end(s);
         if (Math.abs(x - ex) < 84 && y > ey + STR - 80 && y < ey + STR + 18) return s;
       }
       return null;
     };
     svg.addEventListener('pointerdown', (e) => {
-      const el = e.target.closest('.item');
+      const el = e.target instanceof Element ? e.target.closest<SVGGElement>('.item') : null;
       const p = pt(e);
       if (el && S.drag && !S.busy) {
         const it = items.find((i) => i.id === Number(el.dataset.id));
         if (!it || it.fl || it.home.side === 'T' || mode[it.home.side]) return;
-        held = it;
-        it.p = p;
-        it.from = it.home.side;
+        held = Object.assign(it, { p, from: it.home.side });
         it.el.classList.add('held');
         layer.appendChild(it.el);
         svg.setPointerCapture(e.pointerId);
-        relayout(it.from, { dur: 260 });
+        relayout(held.from, { dur: 260 });
         setMood('watch');
         e.preventDefault();
       } else if (S.poke && !S.busy && !RM) {
@@ -870,7 +973,7 @@ export function createScene(
     svg.addEventListener('pointermove', (e) => {
       if (held) held.p = pt(e);
     });
-    const drop = (e) => {
+    const drop = (e: PointerEvent) => {
       if (!held) return;
       const it = held,
         p = pt(e),
@@ -899,7 +1002,7 @@ export function createScene(
       beam.innerHTML = beamArt();
       if (A().wob) world.setAttribute('filter', 'url(#wob)');
       else world.removeAttribute('filter');
-      for (const s of ['L', 'R']) {
+      for (const s of SIDES) {
         pan[s].innerHTML = panBack();
         lip[s].innerHTML = panLip();
         if (mode[s]) relayout(s, { instant: true });
@@ -910,14 +1013,14 @@ export function createScene(
       }
       setMood(mood);
     }
-    function openLook(it) {
+    function openLook(it: Piece) {
       it.opened = true;
       const t = it.el.querySelector('.tag text');
       if (t) t.textContent = String(BAG_W);
-      it.el.querySelector('.shut').style.display = 'none';
-      it.el.querySelector('.mouth').style.display = '';
+      $<SVGElement>('.shut', it.el).style.display = 'none';
+      $<SVGElement>('.mouth', it.el).style.display = '';
     }
-    Object.assign(S, {
+    const scene = Object.assign(S, {
       restyle,
       openLook,
       add,
@@ -933,20 +1036,20 @@ export function createScene(
       end,
       onSide,
       mode,
-      kick: (v) => {
+      kick: (v: number) => {
         if (!RM) thv += v;
       },
-      label: (t) => svg.setAttribute('aria-label', t),
+      label: (t: string) => svg.setAttribute('aria-label', t),
       stop: () => (alive = false),
     });
     restyle();
-    for (const s of ['L', 'R']) {
+    for (const s of SIDES) {
       for (let i = 0; i < (init[s].bags || 0); i++) add('bag', s);
       for (let i = 0; i < (init[s].cubes || 0); i++) add('cube', s);
       relayout(s, { instant: true });
     }
     frameAt(frame);
-    return S;
+    return scene;
   }
 
   const scene = makeScene(host, init, options);

@@ -42,12 +42,49 @@ it('removes only available pairs, then keeps one of the equal groups', () => {
     expect(core.solved(s, 6)).toBe(false);
   }
 });
-it('marks written moves in order and stops at the last line', () => {
-  for (const i of [0, 1, 2]) {
-    expect(core.writtenMove(i, i)).toBe(true);
-    expect(core.writtenMove(i, (i + 1) % 3)).toBe(false);
-  }
-  expect(core.writtenMove(3, 3)).toBe(false);
+it('requires the complete ordered balance prelude and an ordinary hand-off', () => {
+  const steps = core.BALANCE_SOURCES.map((source) => ({ type: 'balance', source }));
+  const handoff = { type: 'worked_maths', contentId: 'gcse-maths-h-a17-0105' };
+  expect(core.hasCompleteBalancePrelude([...steps, handoff])).toBe(true);
+  expect(core.hasCompleteBalancePrelude([...steps])).toBe(false);
+  expect(core.hasCompleteBalancePrelude([...steps, handoff, steps[0]!])).toBe(false);
+  expect(core.hasCompleteBalancePrelude([...steps, { type: 'short_answer' }, handoff])).toBe(false);
+  expect(core.hasCompleteBalancePrelude([...steps.slice(1), handoff])).toBe(false);
+  expect(core.hasCompleteBalancePrelude([...steps.slice(1), steps[1]!, handoff])).toBe(false);
+  expect(core.hasCompleteBalancePrelude([...steps.slice().reverse(), handoff])).toBe(false);
+  expect(core.hasCompleteBalancePrelude([...steps, { ...handoff, contentId: 'other' }])).toBe(
+    false,
+  );
+});
+it('applies valid written operations to both sides and refuses premature or repeated ones', () => {
+  const first = { L: { x: 7, constant: -4 }, R: { x: 3, constant: 20 } };
+  const second = { L: { x: 4, constant: -4 }, R: { x: 0, constant: 20 } };
+  const third = { L: { x: 4, constant: 0 }, R: { x: 0, constant: 24 } };
+  const last = { L: { x: 1, constant: 0 }, R: { x: 0, constant: 6 } };
+  expect(core.writtenSide(first.L)).toBe('7x - 4');
+  expect(core.writtenSide(first.R)).toBe('3x + 20');
+  expect(core.writtenSide(last.L)).toBe('x');
+  expect(core.writtenSide({ x: 1, constant: -4 })).toBe('x - 4');
+  expect(core.writtenSide(last.R)).toBe('6');
+  expect(core.writtenSide({ x: -1, constant: 0 })).toBe('-x');
+  expect(core.writtenMove(first, 'add-four')).toBeNull();
+  expect(core.writtenMove(first, 'divide-four')).toBeNull();
+  expect(core.writtenMove(first, 'subtract-three-x')).toEqual(second);
+  expect(core.writtenMove(second, 'subtract-three-x')).toBeNull();
+  expect(core.writtenMove(second, 'divide-four')).toBeNull();
+  expect(core.writtenMove(second, 'add-four')).toEqual(third);
+  expect(core.writtenMove(third, 'add-four')).toBeNull();
+  expect(core.writtenMove(third, 'subtract-three-x')).toBeNull();
+  expect(core.writtenMove(third, 'divide-four')).toEqual(last);
+  for (const move of ['subtract-three-x', 'add-four', 'divide-four'] as const)
+    expect(core.writtenMove(last, move)).toBeNull();
+  expect(first).toEqual({ L: { x: 7, constant: -4 }, R: { x: 3, constant: 20 } });
+  // It is the equation that is transformed, not an index into the expected working.
+  expect(core.writtenMove({ ...first, R: { x: 3, constant: 24 } }, 'subtract-three-x')).toEqual({
+    ...second,
+    R: { x: 0, constant: 24 },
+  });
+  expect(core.writtenMove({ ...third, R: { x: 0, constant: 25 } }, 'divide-four')).toBeNull();
 });
 it('accepts only a known source for a balance lesson step', () => {
   expect(ItemTypeSchema.safeParse('balance').success).toBe(true);

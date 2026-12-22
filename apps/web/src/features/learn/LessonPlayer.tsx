@@ -7,6 +7,7 @@ import { useMyAvatar } from '../me/MyAvatarContext';
 import { reactToAnswer } from '../juice/pip/reactions';
 import { Link } from 'react-router-dom';
 import {
+  balance,
   endOnSuccess,
   planAfterMiss,
   type LearnAttemptResponse,
@@ -204,7 +205,7 @@ function RightAnswerEffects({ combo }: { combo: number }) {
 export function LessonPlayer(props: LessonPlayerProps) {
   const [ready, setReady] = useState(false);
   const puzzles = props.items.filter((i) => i.type === 'balance');
-  if (!ready && puzzles.length === 3)
+  if (!ready && balance.hasCompleteBalancePrelude(props.items))
     return (
       <>
         <BalanceStep steps={puzzles} onFinish={() => setReady(true)} />

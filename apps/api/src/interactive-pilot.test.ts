@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { LessonResponseSchema } from '@revisionden/core';
+import { balance, LessonResponseSchema } from '@revisionden/core';
 import { mastery, reviewPoints } from '@revisionden/db';
 import { syncContent, type ContentItem } from './learning/content-sync';
 import { createTestContext, type TestContext } from './test/helpers';
@@ -121,6 +121,16 @@ describe('the interactive pilot in the lesson route', () => {
     });
   });
 });
+function balanceSteps(): ContentItem[] {
+  return balance.BALANCE_SOURCES.map((source, i) => ({
+    ...pilotStep,
+    type: 'balance',
+    id: 'test-balance-' + i,
+    difficulty: balance.BALANCE_SOURCES.length - i,
+    source,
+  }));
+}
+
 it('keeps a complete local balance sequence before the first marked question even at count one', async () => {
   const ctx = await createTestContext({
     mathsEngine: {
@@ -130,14 +140,7 @@ it('keeps a complete local balance sequence before the first marked question eve
     },
   });
   try {
-    const sources = ['0110', '0101', '0103'];
-    const steps = sources.map((s, i) => ({
-      ...pilotStep,
-      type: 'balance',
-      id: 'test-balance-' + i,
-      difficulty: 3 - i,
-      source: 'gcse-maths-h-a17-' + s,
-    }));
+    const steps = balanceSteps();
     await syncContent(ctx.db, {
       topicTrees: [testTopicTree],
       items: [
@@ -145,7 +148,7 @@ it('keeps a complete local balance sequence before the first marked question eve
         ...steps,
         {
           ...pilotStep,
-          id: 'gcse-maths-h-a17-0105',
+          id: balance.BALANCE_HANDOFF,
           type: 'worked_maths',
           tags: [],
           difficulty: 4,
@@ -166,7 +169,7 @@ it('keeps a complete local balance sequence before the first marked question eve
     const list = await get();
     expect(list.map((i) => i.contentId)).toEqual([
       ...steps.map((s) => s.id),
-      'gcse-maths-h-a17-0105',
+      balance.BALANCE_HANDOFF,
     ]);
     expect(list[0]).toMatchObject({ type: 'balance', source: steps[0]!.source });
     expect(list[0]).not.toHaveProperty('answer');
@@ -176,6 +179,40 @@ it('keeps a complete local balance sequence before the first marked question eve
       body: JSON.stringify({ itemId: list[0]!.id, answer: '6', timeMs: 500, mode: 'learn' }),
     });
     expect(res.status).toBe(400);
+  } finally {
+    await ctx.close();
+  }
+});
+
+it('runs the normal lesson without the balance puzzles when the hand-off cannot be served', async () => {
+  // Without a maths engine, the worked-maths hand-off is not selectable.
+  const ctx = await createTestContext();
+  try {
+    await syncContent(ctx.db, {
+      topicTrees: [testTopicTree],
+      items: [
+        ...testItems,
+        ...balanceSteps(),
+        {
+          ...pilotStep,
+          id: balance.BALANCE_HANDOFF,
+          type: 'worked_maths',
+          tags: [],
+          difficulty: 4,
+        },
+      ],
+    });
+    const { headers, studentId } = await ctx.familyStudent('balance_fallback');
+    await ctx.db.insert(mastery).values({ studentId, topicId: 'test-topic-a', value: 0.4 });
+    const response = await ctx.app.request(
+      '/v1/student/learn/lesson?topicId=test-topic-a&count=1',
+      { headers },
+    );
+    expect(response.status).toBe(200);
+    const { items } = LessonResponseSchema.parse(await response.json());
+    expect(items).toHaveLength(1);
+    expect(items[0]?.type).not.toBe('balance');
+    expect(items[0]?.contentId).not.toBe(balance.BALANCE_HANDOFF);
   } finally {
     await ctx.close();
   }

@@ -990,6 +990,84 @@ answer for every numeric item before any was written.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All 9
   items list `facts` (5 distinct statements, in words); none has an engine proof of its own.
 
+## Items, Mechanics: Newton's second law (R2)
+
+12 draft items in `content/items/alevel-maths/mechanics/forces/r2.json`, all numeric. 4 learning
+points with 3 items each: resultant force and acceleration; finding a force from the motion; the
+second law in vector form; with the constant acceleration formulae. Every item has a hint and an
+explanation. No engine change was made: the existing value and matrix-mode checks were probed with
+a right and a wrong answer for every planned item before any was written.
+
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine. All 12 are exact, so nothing is rounded. 3 items give forces or an acceleration in
+  i and j and are worked out in matrix mode (a magnitude by `norm`, two components). No multiple
+  choice.
+- **More than GCSE Physics asks.** The GCSE Physics families are one force and one step (find the
+  acceleration, the force or the mass). Every item here combines more than one force or goes on to
+  a second step, and a test holds that each check does so and uses the mass.
+- **No weight and no g.** Vertical motion, lifts and weight belong to the next leaf (R3). Every item
+  here is horizontal, or in i and j with the forces given; a test holds that no item mentions
+  weight, gravity or g.
+- **Writer-assembled.** In every item the expression is the writer's reading of the question: which
+  forces oppose the motion, and which formula follows. The engine proves the value of that
+  expression from the question's numbers; it does not prove the reading.
+- **Signs and slowing down.** One item asks for the acceleration of a body that is slowing, with the
+  direction of motion stated as positive, so the sign is required. One gives "the magnitude of the
+  deceleration". No item asks for a bare "the deceleration"; a test holds this.
+- **Still where the question says.** The braking item asks for the distance to rest, so the car is
+  moving throughout; the block starts from rest and is pulled for the whole time asked.
+- **Wrong answers are refused.** Each answer was changed by 1; `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers, or its i, j forces, with a GCSE
+  Physics forces item, a vectors-strand forces item, a constant acceleration item (Q3), a first law
+  item (R1, once it is on dev) or another item here.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (5 distinct statements, in words and symbols); none has an engine proof of
+  its own.
+
+## Items, Mechanics: weight and motion under gravity (R3)
+
+12 draft items in `content/items/alevel-maths/mechanics/forces/r3.json`, all numeric. 4 learning
+points with 3 items each: weight and mass; vertical motion with a cable; falling and rising with
+resistance; the value of g. Every item has a hint and an explanation. No engine change was made:
+the existing value check was probed with a right and a wrong answer for every planned item before
+any was written.
+
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  and rounded by the engine. No multiple choice.
+- **The value of g and the figures it supports.** Every item states the g it uses, once: 9.8 m/s²
+  (9 items) or 9.81 m/s² (3 items). The answer is asked for to the significant figures of that
+  value, 2 or 3, and the check uses the same value. A test reads the g in each question and holds
+  all of this. g = 10 is not used, because whether it has 1 or 2 significant figures is arguable
+  (lead's ruling).
+- **More than W = mg.** The GCSE Physics weight family is one multiplication. Every item here
+  converts a unit (grams, tonnes, kilonewtons), combines the weight with a tension or a resistance,
+  or goes on to a second step; a test holds that no check is a single multiplication.
+- **Writer-assembled.** In every item the expression is the writer's reading of the question: which
+  way each force acts (air resistance against the motion) and which formula follows. The engine
+  proves the value and the rounding of that expression.
+- **Signs.** A signed acceleration is asked for with upwards stated as positive (3 items). Where
+  only a size is wanted the item asks for "the magnitude of the acceleration". No item asks for a
+  bare "the deceleration"; a test holds this.
+- **Still where the question says.** The package dropped from 60 m has fallen 25 m at the time
+  asked, so it is still in the air (the working says so). The ball is asked about "while it is
+  rising". The other items ask about an instant of steady motion on a cable or in free fall.
+- **Named unknowns.** No item here names an unknown letter. A new test holds, for the forces leaves
+  (R), that a numeric item whose question says "find the value of" a letter declares that letter as
+  its answer subject, so "F = 480" is marked right. It does not yet cover older leaves, where some
+  items name an unknown without declaring it; those are listed in this PR for the lead.
+- **Wrong answers are refused.** Each answer was moved by one step in its last significant figure;
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Physics weight or
+  forces item, a constant acceleration item (Q3), a projectiles item (Q5), a first or second law
+  item (R1, R2) or another item here.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (5 distinct statements, in words and symbols); none has an engine proof of
+  its own.
+
 ## Items, Mechanics: Newton's third law, equilibrium and connected particles (R4)
 
 12 draft items in `content/items/alevel-maths/mechanics/forces/r4.json`: 11 numeric and 1 multiple
