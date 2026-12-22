@@ -1170,6 +1170,10 @@ probed with a right and a wrong answer for every numeric item before any was wri
 - **Not repeated.** A test holds that no item shares its numbers, or its i, j forces, with a GCSE
   Physics forces or weight item, a vectors-strand forces item, a Q3, R1, R2 or R3 item (once on
   dev) or another item here.
+- **Owner's review edits (2026-12-22).** Two wording changes at the owner's request: r4-0103 now
+  asks "Which force forms a Newton's third law pair with the weight of the book?", and r4-0112 adds
+  "The part of the string between A and the pulley is horizontal." No option, answer, working or
+  check changed; a test holds both wordings.
 - **Quotes.** 12 of 12 exact against the DfE document, one citation per item. The leaf's quote is
   the part of the DfE statement that this leaf covers. No Pearson document was opened or quoted, no
   item names the board, and no Pearson section number is used.

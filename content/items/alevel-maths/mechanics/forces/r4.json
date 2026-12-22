@@ -126,7 +126,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-r4-lp-newtons-third-law-and-contact-forces",
     "expected_seconds": 80,
-    "prompt": "A book rests on a horizontal table. The weight of the book is the gravitational pull of the Earth on the book. Which force is the other member of the Newton's third law pair with this weight?",
+    "prompt": "A book rests on a horizontal table. The weight of the book is the gravitational pull of the Earth on the book. Which force forms a Newton's third law pair with the weight of the book?",
     "options": [
       "The normal reaction of the table on the book.",
       "The force of the book pressing down on the table.",
@@ -673,7 +673,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-r4-lp-particles-over-a-smooth-pulley",
     "expected_seconds": 140,
-    "prompt": "A particle A of mass 2.5 kg rests on a smooth horizontal table. It is joined by a string, which passes over a fixed pulley at the edge of the table, to a particle B of mass 1.5 kg that hangs freely. The string is light and inextensible and the pulley is smooth. The system is released from rest with the string taut. Take g = 9.8 m/s². Find the tension in the string while A is moving towards the pulley. Give your answer correct to 2 significant figures.",
+    "prompt": "A particle A of mass 2.5 kg rests on a smooth horizontal table. It is joined by a string, which passes over a fixed pulley at the edge of the table, to a particle B of mass 1.5 kg that hangs freely. The part of the string between A and the pulley is horizontal. The string is light and inextensible and the pulley is smooth. The system is released from rest with the string taut. Take g = 9.8 m/s². Find the tension in the string while A is moving towards the pulley. Give your answer correct to 2 significant figures.",
     "answer": { "value": "9.2", "significant_figures": 2, "unit": "N" },
     "verify": { "expression": "2.5*1.5*9.8/(2.5 + 1.5)" },
     "marks": 5,

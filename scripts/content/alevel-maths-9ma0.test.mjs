@@ -1111,3 +1111,18 @@ test('no third law or connected particles item repeats the numbers of an earlier
     seen.set(key, d.id);
   }
 });
+
+test("the owner's review edits to the third law and connected particles items (R4) are kept", () => {
+  const pair = items.find((x) => x.id === 'alevel-maths-r4-0103');
+  assert.ok(
+    pair.prompt.endsWith(
+      "The weight of the book is the gravitational pull of the Earth on the book. Which force forms a Newton's third law pair with the weight of the book?",
+    ),
+  );
+  const pulley = items.find((x) => x.id === 'alevel-maths-r4-0112');
+  assert.ok(
+    pulley.prompt.includes(
+      'to a particle B of mass 1.5 kg that hangs freely. The part of the string between A and the pulley is horizontal. The string is light and inextensible',
+    ),
+  );
+});
