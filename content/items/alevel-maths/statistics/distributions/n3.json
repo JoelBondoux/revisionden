@@ -1,0 +1,779 @@
+[
+  {
+    "id": "alevel-maths-n3-0101",
+    "topic": "alevel-maths-n3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-n3-lp-reading-off-a-binomial-model",
+    "expected_seconds": 80,
+    "prompt": "A fair six-sided die is rolled 12 times and the number of sixes is counted. The number of sixes is modelled by a binomial distribution B(n, p). Find the value of p. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "1/6", "subject": "p", "form": "simplest_fraction" },
+    "verify": { "expression": "1/6" },
+    "marks": 2,
+    "hint": "p is the probability of a success in one trial. Here a success is rolling a six with a fair die.",
+    "explanation": "Each roll is a trial and a six is a success. A fair die has six equally likely faces, so p = 1/6. (The 12 is n, the number of trials.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A binomial model B(n, p) is suitable when there is a fixed number n of trials, each trial has two outcomes, the probability p of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      },
+      {
+        "statement": "In a binomial model B(n, p), n is the number of trials and p is the probability of success in one trial; the model predicts about n × p successes.",
+        "ask": "What do n and p stand for in a binomial model B(n, p)?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:08Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0102",
+    "topic": "alevel-maths-n3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n3-lp-reading-off-a-binomial-model",
+    "expected_seconds": 90,
+    "prompt": "A box contains 40 seeds. A gardener plants 15 of them, and each planted seed germinates with probability 0.9, independently of the others. The number of planted seeds that germinate is modelled by a binomial distribution B(n, p). Find the value of n.",
+    "answer": { "value": "15", "subject": "n" },
+    "verify": { "expression": "15" },
+    "marks": 2,
+    "hint": "n is the number of trials. Which seeds are actually given the chance to germinate?",
+    "explanation": "Only the 15 planted seeds are trials, so n = 15. The 40 is the number of seeds in the box, which the model does not use, and 0.9 is p.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A binomial model B(n, p) is suitable when there is a fixed number n of trials, each trial has two outcomes, the probability p of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      },
+      {
+        "statement": "In a binomial model B(n, p), n is the number of trials and p is the probability of success in one trial; the model predicts about n × p successes.",
+        "ask": "What do n and p stand for in a binomial model B(n, p)?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:09Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0103",
+    "topic": "alevel-maths-n3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-n3-lp-reading-off-a-binomial-model",
+    "expected_seconds": 110,
+    "prompt": "Each call to a helpline is a complaint with probability 0.2, independently of the other calls. The number of complaints in a day is modelled by a binomial distribution B(n, p), and the model predicts 14 complaints. How many calls does the helpline receive in the day?",
+    "answer": { "value": "70" },
+    "verify": { "expression": "14/0.2" },
+    "marks": 3,
+    "hint": "The model predicts n × p complaints. You know p and the predicted number.",
+    "explanation": "The model predicts n × p complaints, so n × 0.2 = 14 and n = 14/0.2 = 70 calls.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A binomial model B(n, p) is suitable when there is a fixed number n of trials, each trial has two outcomes, the probability p of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      },
+      {
+        "statement": "In a binomial model B(n, p), n is the number of trials and p is the probability of success in one trial; the model predicts about n × p successes.",
+        "ask": "What do n and p stand for in a binomial model B(n, p)?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:11Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0104",
+    "topic": "alevel-maths-n3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-n3-lp-where-a-normal-model-breaks",
+    "expected_seconds": 120,
+    "prompt": "The time a customer waits in a queue is modelled by a Normal distribution with mean 4 minutes and standard deviation 2.5 minutes. In a Normal model, almost all values lie within 3 standard deviations of the mean. Find the lowest waiting time, in minutes, that lies within 3 standard deviations of the mean.",
+    "answer": { "value": "-3.5", "unit": "minutes" },
+    "verify": { "expression": "4 - 3*2.5" },
+    "marks": 3,
+    "hint": "Go 3 standard deviations below the mean. Then think about what a waiting time of that size would be.",
+    "explanation": "Lowest value = mean - 3 × standard deviation = 4 - 7.5 = -3.5 minutes. A waiting time cannot be negative, so the model gives room to impossible values: a Normal model is not appropriate here.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In a Normal model, almost all values lie within 3 standard deviations of the mean. If that range includes values the quantity cannot take, the model is not a good fit there.",
+        "ask": "How can the range of a Normal model show that it does not fit?"
+      },
+      {
+        "statement": "A Normal model is symmetrical and has no lowest or highest value, so it does not suit a quantity that is strongly skewed or that is close to a limit it cannot pass, such as zero.",
+        "ask": "When is a Normal model not appropriate?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:12Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0105",
+    "topic": "alevel-maths-n3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n3-lp-where-a-normal-model-breaks",
+    "expected_seconds": 120,
+    "prompt": "The marks in a test out of 20 are modelled by a Normal distribution with mean 17 marks and standard deviation 2 marks. In a Normal model, almost all values lie within 3 standard deviations of the mean. Find the highest mark that lies within 3 standard deviations of the mean.",
+    "answer": { "value": "23", "unit": "marks" },
+    "verify": { "expression": "17 + 3*2" },
+    "marks": 3,
+    "hint": "Go 3 standard deviations above the mean, then compare with the highest mark that is possible.",
+    "explanation": "Highest value = mean + 3 × standard deviation = 17 + 6 = 23 marks. The test is out of 20, so the model allows marks that cannot happen: the marks are bunched up against the top of the scale and a Normal model is not appropriate.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In a Normal model, almost all values lie within 3 standard deviations of the mean. If that range includes values the quantity cannot take, the model is not a good fit there.",
+        "ask": "How can the range of a Normal model show that it does not fit?"
+      },
+      {
+        "statement": "A Normal model is symmetrical and has no lowest or highest value, so it does not suit a quantity that is strongly skewed or that is close to a limit it cannot pass, such as zero.",
+        "ask": "When is a Normal model not appropriate?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:13Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0106",
+    "topic": "alevel-maths-n3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-n3-lp-where-a-normal-model-breaks",
+    "expected_seconds": 130,
+    "prompt": "The height of a seedling, which cannot be negative, is modelled by a Normal distribution with mean 6 cm and standard deviation 4 cm. In a Normal model, almost all values lie within 3 standard deviations of the mean. Find how many standard deviations below the mean a height of 0 cm lies.",
+    "answer": { "value": "1.5" },
+    "verify": { "expression": "(6 - 0)/4" },
+    "marks": 3,
+    "hint": "Find how far 0 is below the mean, then divide by the standard deviation.",
+    "explanation": "0 cm is 6 cm below the mean, and 6 ÷ 4 = 1.5 standard deviations. That is well inside the 3 standard deviations where a Normal model puts almost all of its values, so the model would give a noticeable share to negative heights: it is not appropriate.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In a Normal model, almost all values lie within 3 standard deviations of the mean. If that range includes values the quantity cannot take, the model is not a good fit there.",
+        "ask": "How can the range of a Normal model show that it does not fit?"
+      },
+      {
+        "statement": "A Normal model is symmetrical and has no lowest or highest value, so it does not suit a quantity that is strongly skewed or that is close to a limit it cannot pass, such as zero.",
+        "ask": "When is a Normal model not appropriate?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:15Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0107",
+    "topic": "alevel-maths-n3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n3-lp-when-the-binomial-is-not-appropriate",
+    "expected_seconds": 90,
+    "prompt": "A coin is tossed until it first lands heads, and X is the number of tosses needed. Why is a binomial model not appropriate for X?",
+    "options": [
+      "The tosses are not independent of each other.",
+      "There is no fixed number of trials.",
+      "The probability of heads changes from one toss to the next.",
+      "Each toss has more than two possible outcomes."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Go through the conditions for a binomial model one at a time. Before the tossing starts, do you know how many tosses there will be?",
+    "explanation": "A binomial model needs a fixed number of trials, decided in advance. Here the tossing goes on until a head appears, so the number of tosses is not fixed: it is the very thing being counted. The other conditions hold: tosses are independent, the probability of heads stays the same, and each toss has two outcomes.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A binomial model B(n, p) is suitable when there is a fixed number n of trials, each trial has two outcomes, the probability p of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      },
+      {
+        "statement": "To choose a model, decide first whether the quantity is a count of successes in trials (possibly binomial) or a measurement on a continuous scale (possibly Normal), then check that model's conditions against the context.",
+        "ask": "How is a probability distribution chosen for a context?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:16Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0108",
+    "topic": "alevel-maths-n3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n3-lp-when-the-binomial-is-not-appropriate",
+    "expected_seconds": 100,
+    "prompt": "A basketball player takes 10 shots, each from a different distance, and her chance of scoring is different from each distance. The shots are independent of each other. X is the number of shots she scores. Why is a binomial model not appropriate for X?",
+    "options": [
+      "There is no fixed number of trials.",
+      "The trials are not independent.",
+      "Each trial has more than two possible outcomes.",
+      "The probability of success is not the same for every trial."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "There are 10 shots, each scored or missed, and the question says they are independent. Which condition is left?",
+    "explanation": "A binomial model needs the same probability of success in every trial. Here the chance of scoring changes with the distance, so that condition fails. The others hold: there are exactly 10 shots, each is scored or missed, and the shots are independent.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A binomial model B(n, p) is suitable when there is a fixed number n of trials, each trial has two outcomes, the probability p of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      },
+      {
+        "statement": "To choose a model, decide first whether the quantity is a count of successes in trials (possibly binomial) or a measurement on a continuous scale (possibly Normal), then check that model's conditions against the context.",
+        "ask": "How is a probability distribution chosen for a context?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:18Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0109",
+    "topic": "alevel-maths-n3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n3-lp-when-the-binomial-is-not-appropriate",
+    "expected_seconds": 100,
+    "prompt": "In a town, each day of a week is wet with probability 0.3, but a wet day makes the next day more likely to be wet. X is the number of wet days in the 7 days of a week. Why is a binomial model not appropriate for X?",
+    "options": [
+      "The trials are not independent.",
+      "There is no fixed number of trials.",
+      "Each trial has more than two possible outcomes.",
+      "The number of wet days cannot be counted."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "There are 7 days, and each is wet or not. What does the question say about how one day affects the next?",
+    "explanation": "A binomial model needs independent trials. Here a wet day makes the next day more likely to be wet, so the days are not independent. The other conditions are not the problem: there are exactly 7 days, each day is wet or not wet, and wet days can be counted.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A binomial model B(n, p) is suitable when there is a fixed number n of trials, each trial has two outcomes, the probability p of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      },
+      {
+        "statement": "To choose a model, decide first whether the quantity is a count of successes in trials (possibly binomial) or a measurement on a continuous scale (possibly Normal), then check that model's conditions against the context.",
+        "ask": "How is a probability distribution chosen for a context?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:19Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0110",
+    "topic": "alevel-maths-n3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-n3-lp-which-model-and-why",
+    "expected_seconds": 100,
+    "prompt": "A very large batch of components has 3% that are defective. A random sample of 20 components is taken, and X is the number of defective components in the sample. Is a binomial model or a Normal model appropriate for X, and why?",
+    "options": [
+      "A Normal model, because the number of defective components can be any value on a continuous scale.",
+      "A Normal model, because the number of defective components is spread symmetrically about 10.",
+      "A binomial model, because there is a fixed number of independent trials, each with the same probability of a defective component.",
+      "Neither model, because a number of defective components cannot be treated as a random variable."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Is X a count of successes in a fixed number of trials, or a measurement on a continuous scale? Then check the conditions for that kind of model.",
+    "explanation": "X counts defective components among 20 sampled. The batch is very large, so each component sampled is defective with probability 0.03 whatever the others are: a fixed number of independent trials with the same probability, which is a binomial model, B(20, 0.03). A count is not continuous, and it is not centred on 10 (the model predicts about 0.6 defective), so the Normal options are wrong.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "To choose a model, decide first whether the quantity is a count of successes in trials (possibly binomial) or a measurement on a continuous scale (possibly Normal), then check that model's conditions against the context.",
+        "ask": "How is a probability distribution chosen for a context?"
+      },
+      {
+        "statement": "A binomial model B(n, p) is suitable when there is a fixed number n of trials, each trial has two outcomes, the probability p of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      },
+      {
+        "statement": "In a binomial model B(n, p), n is the number of trials and p is the probability of success in one trial; the model predicts about n × p successes.",
+        "ask": "What do n and p stand for in a binomial model B(n, p)?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:20Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0111",
+    "topic": "alevel-maths-n3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-n3-lp-which-model-and-why",
+    "expected_seconds": 110,
+    "prompt": "The time, in minutes, that callers wait to be answered is recorded. Most callers wait less than 2 minutes, but a few wait more than 20 minutes, and no wait can be less than 0. Which statement about using a binomial or a Normal model for the waiting time is correct?",
+    "options": [
+      "A binomial model is appropriate, because each caller either waits or does not wait.",
+      "Neither a binomial nor a Normal model is appropriate: the time is not a count of successes, and its distribution is strongly skewed.",
+      "A Normal model is appropriate, because every quantity measured on a continuous scale follows a Normal distribution.",
+      "A binomial model is appropriate, because the number of callers is fixed."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "First decide whether the quantity is a count or a measurement. Then think about the shape described: is it symmetrical?",
+    "explanation": "A waiting time is a measurement on a continuous scale, not a count of successes in trials, so a binomial model does not fit. A Normal model is symmetrical, but these times are bunched just above 0 with a long tail of large values: strongly skewed. So neither model is appropriate. Being continuous is not enough to make a quantity Normal.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "To choose a model, decide first whether the quantity is a count of successes in trials (possibly binomial) or a measurement on a continuous scale (possibly Normal), then check that model's conditions against the context.",
+        "ask": "How is a probability distribution chosen for a context?"
+      },
+      {
+        "statement": "A Normal model suits a continuous quantity whose values are spread symmetrically about the centre, with most values near the centre and fewer further away.",
+        "ask": "What kind of quantity does a Normal model suit?"
+      },
+      {
+        "statement": "A Normal model is symmetrical and has no lowest or highest value, so it does not suit a quantity that is strongly skewed or that is close to a limit it cannot pass, such as zero.",
+        "ask": "When is a Normal model not appropriate?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:22Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-n3-0112",
+    "topic": "alevel-maths-n3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-n3-lp-which-model-and-why",
+    "expected_seconds": 110,
+    "prompt": "A quiz has 10 questions, each with 4 possible answers, and a student guesses every answer independently. The number of correct answers is modelled by a binomial distribution B(n, p). How many correct answers does the model predict?",
+    "answer": { "value": "2.5" },
+    "verify": { "expression": "10*(1/4)" },
+    "marks": 2,
+    "hint": "Read n and p off the context first: the number of questions, and the chance that one guess is right. The model predicts n × p.",
+    "explanation": "There are n = 10 trials, and each guess is right with probability p = 1/4. The model predicts n × p = 10 × 1/4 = 2.5 correct answers: a prediction for the long run, not a number of answers the student could get in one quiz.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A binomial model B(n, p) is suitable when there is a fixed number n of trials, each trial has two outcomes, the probability p of success is the same for every trial, and the trials are independent.",
+        "ask": "What conditions are needed for a binomial model?"
+      },
+      {
+        "statement": "In a binomial model B(n, p), n is the number of trials and p is the probability of success in one trial; the model predicts about n × p successes.",
+        "ask": "What do n and p stand for in a binomial model B(n, p)?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+        "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T05:50:23Z",
+          "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        }
+      ]
+    }
+  }
+]

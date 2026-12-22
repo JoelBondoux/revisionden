@@ -1499,3 +1499,86 @@ test("the owner's review edit to the M1 items is kept", () => {
     "An archer hits the target with probability 0.6 on each shot. The outcomes of all shots are mutually independent. Find the probability that the archer's first hit is on the third shot. Give your answer as a decimal.",
   );
 });
+
+test('choosing a distribution (N3) has items that give a reason, with at most five writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n3');
+  assert.ok(leaf.length >= 12, `N3 has only ${leaf.length} items`);
+  const statement =
+    'Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate';
+  const rule = 'In a Normal model, almost all values lie within 3 standard deviations of the mean.';
+  let ruled = 0;
+  for (const d of leaf) {
+    assert.deepEqual(
+      d.citations.map((c) => c.quote),
+      [statement],
+      d.id,
+    );
+    assert.match(d.prompt, /binomial|Normal|B\(n, p\)/, `${d.id} names no model`);
+    // The Normal distribution's probabilities wait on an engine check (N2): no item asks for one.
+    if (/Normal/.test(d.prompt)) {
+      assert.doesNotMatch(
+        d.prompt,
+        /[Ff]ind (the probability|P\()|~ N\(|z-value|standardis/,
+        `${d.id} uses held N2 material`,
+      );
+    }
+    // The "within 3 standard deviations" rule is stated wherever a question uses it.
+    if (d.type === 'numeric' && /standard deviation/.test(d.prompt)) {
+      ruled += 1;
+      assert.ok(d.prompt.includes(rule), `${d.id} does not state the rule it uses`);
+    }
+    assert.doesNotMatch(
+      [d.prompt, ...(d.options ?? [])].join(' '),
+      /diagram|table|shown|\bmean and variance\b|expected value/i,
+      d.id,
+    );
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
+    }
+  }
+  assert.ok(ruled >= 3, `only ${ruled} items use the 3 standard deviations rule`);
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 7, 'seven numeric items');
+  // Choosing a model and saying why is judgement in words, which the engine cannot prove. On this
+  // leaf only, up to five keys are the writer's alone (lead ruling 2026-12-22).
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 5, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  // Five keys cannot all sit in different slots of four: every slot is used and none more than twice.
+  const uses = [0, 1, 2, 3].map((s) => writerOnly.filter((d) => d.answer.option === s).length);
+  assert.ok(
+    uses.every((n) => n >= 1 && n <= 2),
+    `the keys are not spread across the slots: ${uses}`,
+  );
+});
+
+test('no N3 item repeats the numbers of an earlier probability or distribution item or another N3 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:[./]\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .filter((n) => n !== '3')
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-p\d+-|^alevel-maths-(m[123]|n1|l[34])-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 60, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-n3' && d.type === 'numeric');
+  assert.ok(leaf.length >= 7, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});

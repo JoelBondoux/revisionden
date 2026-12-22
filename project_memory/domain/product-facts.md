@@ -1437,7 +1437,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   engine and exact, 10 decimals and 2 fractions in simplest form; every question says in words that
   its events are mutually exclusive or independent, which a test holds; no conditional
   probability, tree or Venn diagram or two-way table, which belong to M2; the DfE statement linking
-  to distributions is left for N1 and N2; no multiple choice; no model check has been run).
+  to distributions is left for N1 and N2; no multiple choice; no model check has been run);
+  and choosing a distribution (N3), 12 draft items in
+  `content/items/alevel-maths/statistics/distributions/n3.json`, 4 learning points with 3 items
+  each (7 numeric answers worked out by the engine and exact: reading n and p off a context, and
+  where a Normal model allows impossible values, using the rule "almost all values lie within 3
+  standard deviations of the mean", which each such question states; 5 multiple choice keys on
+  which model fits and which binomial condition fails are the writer's alone, a cap of 5 on this
+  leaf only (lead ruling 2026-12-22), with exactly one condition failing in each; no item asks for
+  a Normal probability; no model check has been run). Statistics leaves N2 (the Normal
+  distribution) and O3 (hypothesis tests for a Normal mean) wait on a Normal probability check in
+  the maths engine and have no items (lead ruling 2026-12-22).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
   checked by the maths engine from the question itself (none is author-checked). Of the 112 multiple choice items, 95 have no engine check of the option; the engine proves the
   key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 491 items list
