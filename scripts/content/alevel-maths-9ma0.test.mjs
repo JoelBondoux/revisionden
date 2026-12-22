@@ -1500,6 +1500,89 @@ test("the owner's review edit to the M1 items is kept", () => {
   );
 });
 
+test('averages and standard deviation (L3) has items, each stating the formula it wants', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l3');
+  assert.ok(leaf.length >= 12, `L3 has only ${leaf.length} items`);
+  // L3 has two DfE statements. The second ("Be able to calculate standard deviation, including from
+  // summary statistics") runs over a page break in the DfE file, so the quote checker can only match
+  // it nearly. Every item cites the first, which the checker matches exactly.
+  const statements = [
+    'Interpret measures of central tendency and variation, extending to standard deviation',
+  ];
+  let spread = 0;
+  for (const d of leaf) {
+    assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+    assert.equal(d.type, 'numeric', `${d.id} is not a number`);
+    assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    assert.equal(d.citations.length, 1, d.id);
+    assert.ok(
+      statements.includes(d.citations[0].quote),
+      `${d.id} cites something that is not an L3 statement`,
+    );
+    // The DfE does not say whether to divide by n or n - 1, so an item that asks for a variance or a
+    // standard deviation, or gives one to work back from, states the formula: divide by n.
+    if (/[Ff]ind the (variance|standard deviation)|Σx² (for|of)/.test(d.prompt)) {
+      spread += 1;
+      assert.match(d.prompt, /Σf?x²\/(n|Σf) - x̄²/, `${d.id} does not state its formula`);
+      assert.doesNotMatch(d.prompt, /n - 1/, `${d.id} divides by n - 1`);
+    }
+    // Rounded answers are to 3 significant figures, and the question says so.
+    if (d.answer.significant_figures !== undefined) {
+      assert.equal(d.answer.significant_figures, 3, d.id);
+      assert.match(d.prompt, /correct to 3 significant figures/, d.id);
+    }
+    const text = [d.prompt, d.hint, d.explanation].join(' ');
+    assert.doesNotMatch(
+      text,
+      /large data set|histogram|box plot|coding|coded/i,
+      `${d.id} is out of this leaf's plan`,
+    );
+  }
+  assert.ok(spread >= 7, `only ${spread} items on variance or standard deviation`);
+});
+
+test('no L3 item repeats the numbers of a GCSE Maths averages item or another L3 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-s[45]-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 30, `only ${earlier.length} GCSE Maths averages items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l3');
+  assert.ok(leaf.length >= 12, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edit to the L3 items is kept", () => {
+  const mark = items.find((x) => x.id === 'alevel-maths-l3-0110');
+  assert.equal(
+    mark.explanation,
+    "The mark is 80 - 62 = 18 above the mean. 18 ÷ 8 = 2.25. The student's mark is 2.25 standard deviations above the mean.",
+  );
+});
+
+test('an L3 question that asks for its answer in kilograms declares the unit, so "0.642 kg" is marked right', () => {
+  // Numeric marking strips only a unit the item declares (packages/core/src/answer-format.ts).
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l3');
+  const asked = leaf.filter((d) => /in kilograms/.test(d.prompt));
+  assert.deepEqual(
+    asked.map((d) => d.id),
+    ['alevel-maths-l3-0103', 'alevel-maths-l3-0109'],
+  );
+  for (const d of asked)
+    assert.equal(d.answer.unit, 'kg', `${d.id} asks for kilograms without declaring the unit`);
+  for (const d of leaf.filter((x) => !asked.includes(x)))
+    assert.equal(d.answer.unit, undefined, d.id);
+});
+
 test('the language of hypothesis testing (O1) has items that state the level and the tails, with at most three writer-only keys', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-o1');
   assert.ok(leaf.length >= 12, `O1 has only ${leaf.length} items`);
