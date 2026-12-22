@@ -1127,7 +1127,7 @@ test("the owner's review edits to the sampling items (K1) are kept", () => {
   const bus = items.find((x) => x.id === 'alevel-maths-k1-0111');
   assert.ok(
     bus.prompt.includes(
-      'She interviews 40 adults who live in the town who are waiting at the bus station',
+      'She interviews 40 adults from the town who are waiting at the bus station on a Tuesday morning.',
     ),
   );
   assert.ok(!bus.prompt.includes('40 people'));

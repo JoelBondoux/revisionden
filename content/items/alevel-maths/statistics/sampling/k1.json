@@ -607,7 +607,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-k1-lp-choosing-and-criticising-a-method",
     "expected_seconds": 100,
-    "prompt": "A researcher wants to know what the adults in a town think of its bus service. She interviews 40 adults who live in the town who are waiting at the bus station on a Tuesday morning. Which statement correctly names her method and gives a fair criticism of it?",
+    "prompt": "A researcher wants to know what the adults in a town think of its bus service. She interviews 40 adults from the town who are waiting at the bus station on a Tuesday morning. Which statement correctly names her method and gives a fair criticism of it?",
     "options": [
       "Opportunity sampling: it is quick, but people at the bus station are more likely than other adults in the town to use buses, so the sample is likely to be biased.",
       "Simple random sampling: every adult in the town was equally likely to be chosen, so the sample cannot be biased.",
