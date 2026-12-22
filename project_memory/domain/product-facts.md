@@ -1528,7 +1528,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   alone, capped at 3 by a test; no model check has been run);
   and forces that need resolving (R2, second file), 12 more draft items in
   `content/items/alevel-maths/mechanics/forces/r2-resolving.json` (ids r2-0113 to r2-0124; the
-  first file `r2.json` is unchanged), 4 learning points with 3 items each (smooth inclined planes
+  first file `r2.json` is unchanged), 4 learning points with 3 items each (the owner approved all
+  12 on 2026-12-22, with Q11's hint and working in the owner's approved wording, a `human-approval`
+  check on each; they stay draft until the rest of the verification pipeline runs; smooth inclined planes
   and a force at an angle on a smooth floor; every answer worked out by the engine with the angle
   in degrees; every question states that the surface is smooth, the angle, the forces that act
   and a direction or magnitude, and states g where it is used, 9.8 m/s² for 2 significant figures
