@@ -1350,6 +1350,49 @@ probed with a right and a wrong answer for every numeric item before any was wri
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements, in words); none has an engine proof of its own.
 
+## Items, Statistics: mutually exclusive and independent events (M1)
+
+12 draft items in `content/items/alevel-maths/statistics/probability/m1.json`, all numeric. 4
+learning points with 3 items each: mutually exclusive events; independent events; combining
+events; independent trials in context. Every item has a hint and an explanation. No engine change
+was made. The tests for this leaf were written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference M1 has two statements: "Understand and use
+  mutually exclusive and independent events when calculating probabilities" and "Link to discrete
+  and continuous distributions". Every item cites the first. **The second has no item here**: it
+  belongs with the distributions leaves (N1, N2) and is recorded for them (lead ruling,
+  2026-12-22).
+- **Said, never assumed.** Every question says in words that its events are mutually exclusive or
+  that they (or its trials) are independent; a test holds this. 3 items are on mutually exclusive
+  events and 9 on independent ones; the three context items also use the fact that different
+  orders are mutually exclusive, which their explanations say.
+- **Not M2.** No conditional probability, tree diagram, Venn diagram or two-way table: those are
+  the next leaf. A test holds that none appears.
+- **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
+  by the engine, and all are exact: 10 as decimals and 2 as fractions in their simplest form, and
+  each question says which form to give. No multiple choice, so no key is the writer's alone.
+- **Writer-assembled.** The expression in each item is the writer's reading of the question: which
+  rule applies (add for mutually exclusive, multiply for independent, 1 minus for "not" and "at
+  least one", and P(A or B) = P(A) + P(B) - P(A and B)). In m1-0108 the check is the writer's
+  rearrangement of 0.7 = 0.4 + p - 0.4p for p. In m1-0110 and m1-0111 the count of orders (2 and 3)
+  is the writer's. The engine proves the value, not the reading.
+- **Named unknown.** m1-0108 asks for the value of p and declares `answer.subject`.
+- **A change from the plan.** The plan had an item asking for P(A) × P(B) - P(A and B) as a test of
+  independence. It read awkwardly, so m1-0109 asks instead for P(A and not B) for independent
+  events; the lead was told with the answers.
+- **Wrong answers are refused.** Each answer was changed by one in its last digit (or to a nearby
+  fraction); `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with a GCSE Maths probability item
+  or another item here. It caught one while the items were being written (m1-0105), whose numbers
+  were changed before anything was committed.
+- **Owner's review edit (2026-12-22).** m1-0112's prompt was reworded at the owner's request to
+  say "The outcomes of all shots are mutually independent." No answer, working, hint or check
+  changed; a test holds the whole prompt.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+
 ## Items, Statistics: discrete distributions and the binomial distribution (N1)
 
 12 draft items in `content/items/alevel-maths/statistics/distributions/n1.json`, all numeric. 4
