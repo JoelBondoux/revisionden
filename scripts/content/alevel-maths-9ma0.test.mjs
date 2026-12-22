@@ -1675,6 +1675,93 @@ test("the owner's review edits to the M2 items are kept", () => {
   );
 });
 
+test('outliers and cleaning data (L4) has items, each stating the outlier rule it uses, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l4');
+  assert.ok(leaf.length >= 12, `L4 has only ${leaf.length} items`);
+  // Two of the three L4 statements; the third (data presentation techniques) waits on diagrams.
+  const statements = [
+    'Recognise and interpret possible outliers in data sets and statistical diagrams',
+    'Be able to clean data, including dealing with missing data, errors and outliers',
+  ];
+  const quartileRule =
+    'more than 1.5 × the interquartile range above the upper quartile or below the lower quartile';
+  const deviationRule = 'more than 2 standard deviations from the mean';
+  let ruled = 0;
+  for (const d of leaf) {
+    assert.ok(d.citations.length >= 1, d.id);
+    for (const c of d.citations) {
+      assert.ok(
+        statements.includes(c.quote),
+        `${d.id} cites something that is not one of the two L4 statements`,
+      );
+      assert.equal(c.sha256, d.citations[0].sha256, d.id);
+    }
+    const text = [d.prompt, ...(d.options ?? []), d.hint, d.explanation].join(' ');
+    assert.doesNotMatch(
+      text,
+      /large data set|histogram|box plot|scatter|diagram|chart|graph/i,
+      `${d.id} leans on a diagram`,
+    );
+    // The DfE gives no rule for an outlier, so a question that uses one states it.
+    if (
+      /outlier/.test(d.prompt) &&
+      d.type === 'numeric' &&
+      /boundary|lies (above|below)|exactly/.test(d.prompt)
+    ) {
+      ruled += 1;
+      assert.ok(
+        d.prompt.includes(quartileRule) || d.prompt.includes(deviationRule),
+        `${d.id} does not state its outlier rule`,
+      );
+    }
+    if (/Σx²/.test(d.prompt))
+      assert.match(d.prompt, /Σx²\/n - x̄²/, `${d.id} does not state its formula`);
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+    }
+  }
+  assert.ok(ruled >= 5, `only ${ruled} items state an outlier rule`);
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  // Whether to keep, correct or remove a value is a judgement in words that the engine cannot
+  // prove. Those keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no L4 item repeats the numbers of a GCSE Maths averages item or another L4 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .filter((n) => n !== '1.5' && n !== '2')
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-s[45]-|^alevel-maths-l3-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 30, `only ${earlier.length} earlier items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-l4' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
 test('quantities and units (P1) has items in S.I. units only, each naming the unit it wants, with at most three writer-only keys', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-p1');
   assert.ok(leaf.length >= 12, `P1 has only ${leaf.length} items`);
