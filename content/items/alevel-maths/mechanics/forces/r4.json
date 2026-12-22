@@ -65,6 +65,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T04:14:16Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -139,6 +147,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T04:14:18Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -218,6 +234,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T04:14:20Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -280,6 +304,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T14:28:40Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -342,6 +374,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T14:28:41Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -400,6 +440,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T14:28:42Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -470,6 +518,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T04:14:22Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -544,6 +600,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T04:14:23Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -618,6 +682,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T04:14:26Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -688,6 +760,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T04:14:28Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -758,6 +838,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T04:14:29Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
@@ -828,6 +916,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T04:14:31Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
         }
       ]
     }
