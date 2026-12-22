@@ -48,3 +48,17 @@ test('the bug button never covers a puzzle on a lesson page at 320 px with 200% 
   });
   expect(await bugButtonOverlaps(page)).toEqual([]);
 });
+
+test('the bug button never covers move cards at 320 px with 200% text', async ({ page }) => {
+  test.skip(page.viewportSize()!.width !== 390, 'one size is enough');
+  await openLesson(
+    page,
+    {
+      draftContent: true,
+      moveCards: { topic: 'a21', hints: ['First clue', 'Second clue', 'Third clue'] },
+      items: [],
+    },
+    'gcse-maths-h-a21',
+  );
+  expect(await bugButtonOverlaps(page)).toEqual([]);
+});
