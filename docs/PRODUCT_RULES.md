@@ -636,13 +636,53 @@ Each cell is a signed product, so negative terms never represent lengths. The gr
 the actual expansion for every choice, including unsuccessful ones. Hints and retries
 stay local; each hint is the source item's own hint. The three examples are excluded from
 subsequent marked items and warm-ups in this lesson, and never come back as help after a miss
-(a similar, easier or confidence question) in A4 while drafts are served (`helpable` in
+(a similar, easier or confidence question) in any topic while drafts are served, because a
+confidence question can come from anywhere in the subject (`factorGrid.allSources`, `helpable` in
 `apps/api/src/routes/learn.ts`). In other cases the existing pilot rules below still apply.
 
 AP1 uses the same one-topic weak-spot rule for Linear equations (A17). The draft `balance`
 steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally before the first
 ordinary question, 0105. Only ordinary answers count towards progress and XP. Without all three
 steps and a selectable 0105 the normal lesson runs. See `docs/design/j18/` for the design.
+
+Check learner-facing instructions, diagrams, hints, retries and explanations against
+the current task and the learner's actual progress at every step. Include partial moves,
+alternative operations, undo and transitions in the checks. A mathematically true
+instruction for a previous step can still mislead on the current screen.
+
+AP2 adds three number-line previews under the same rule for GCSE Maths Higher. These
+use source items directly. With draft serving enabled, the lesson can return a `numberLine`
+topic and three source hints alongside its ordinary questions. No new question records or
+answer keys travel with that preview. The lesson leaves the three examples out of that
+session's marked queue, including warm-ups, and never return as help after a miss (a
+similar, easier or confidence question) in any topic while drafts are served, because a
+confidence question can come from anywhere in the subject (`numberLine.allSources`, `helpable`
+in `apps/api/src/routes/learn.ts`). If a source or
+hint is unavailable, or there is no other question, it uses the normal lesson.
+
+| Topic | Source suffixes in order | What the pupil does                                        |
+| ----- | ------------------------ | ---------------------------------------------------------- |
+| N1    | 0009, 0010, 0011         | Compare negatives, decimals, then a fraction and a decimal |
+| P3    | 0110, 0109, 0102         | Place impossible, certain and even chances on a scale      |
+| A22   | 0110, 0101, 0102         | Solve on a balance, test values, then draw the solution    |
+
+**What the puzzle may say (lead ruling, 22 Dec).** Puzzle text states only maths that its
+source item states. Every hint is the source item's own hint, every solved puzzle shows the
+item's own explanation, and a prompt is the item's prompt or a question using only its
+numbers. Anything else is interface text that states no maths, or a plain description of a
+move ("Both sides multiplied by 2.") that leaves the pupil to read the result off the scale.
+`packages/core/src/interactive/number-line.ts` holds all of it; its tests check the hints and
+explanations against the items and reject digits, relation symbols and maths words in
+interface text, and `numberLineText.test.ts` rejects any such wording in the components.
+
+For A22 the animated balance illustrates the comparison without assigning a fixed
+weight to x. Signed expressions use labelled tiles. The learner applies an operation to both
+sides; the inequality after each move is worked out by pure core functions (`apply`,
+`format`) and a move that does not isolate x shows its result until the pupil undoes it. The
+learner then tries numbers in the original inequality (`evaluate`, `holds`). Only after finding
+all the examples that work does the line appear. It starts unshaded. Choosing one of four
+inequalities (x < n, x > n, x ≤ n, x ≥ n, for the dot's number) draws the ray and dot
+together; no text explains the dot. The item's prompt stays as the heading.
 
 The owner pulled one interactive (Brilliant-style) lesson forward from Stage 4 as a pilot:
 factorising quadratics (spec A4) with an area model, scope A only (x² + bx + c with b and c

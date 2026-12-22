@@ -51,6 +51,7 @@ export function TopicLessonPage() {
         <LessonPlayer
           key={topicId}
           title={lesson.data.items[0]?.topicTitle ?? 'Lesson'}
+          numberLine={lesson.data.numberLine}
           items={lesson.data.items}
           draftContent={lesson.data.draftContent}
           factorGrid={lesson.data.factorGrid}

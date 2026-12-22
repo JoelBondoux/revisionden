@@ -14,6 +14,11 @@ export type Challenge = {
 };
 /** The topic whose lesson opens with the grids (A4). */
 export const TOPIC = 'gcse-maths-h-a4';
+/**
+ * The grid examples' item ids. Help after a miss can come from any topic in the subject (a
+ * confidence question), so none of these may come back as marked help while drafts are served.
+ */
+export const allSources = (): string[] => challenges.map((task) => task.id);
 export const challenges: Challenge[] = [
   {
     id: 'gcse-maths-h-a4-0105',

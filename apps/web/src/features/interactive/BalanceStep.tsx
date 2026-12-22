@@ -75,8 +75,8 @@ const prompts = {
 };
 const titles = {
   intro: "What's in the bag?",
-  first: 'Three bags, 18 cubes',
-  second: 'Loose cubes in the way',
+  first: 'What does one bag weigh?',
+  second: 'Find the weight of one bag',
   check: "Let's check",
 };
 const cleared = 'Loose cubes gone, still level: 4x = 24. Now get one bag on its own.';
@@ -156,10 +156,10 @@ function ScalePuzzle({ mode, next }: { mode: keyof typeof prompts; next: () => v
         }
         say(
           !canonical
-            ? 'Level again. Same off both sides, so it stays put. Keep going?'
+            ? 'Both sides weigh the same. Put it all back to try the guided moves.'
             : isSecond && !c.L.cubes
               ? cleared
-              : 'Level again. Same off both sides, so it stays put.',
+              : 'Level again. Both sides weigh the same.',
         );
       }
     };
@@ -206,7 +206,7 @@ function ScalePuzzle({ mode, next }: { mode: keyof typeof prompts; next: () => v
     const c = update(sc);
     say(
       c.L.cubes
-        ? balance.equation(c, weight) + '. Still level, because both sides lost the same.'
+        ? balance.equation(c, weight) + '. Both sides changed by the same amount.'
         : cleared,
     );
     if (!c.L.cubes) sc.setMood('cheer', 900);
@@ -334,9 +334,16 @@ function ScalePuzzle({ mode, next }: { mode: keyof typeof prompts; next: () => v
           {hint ? (
             <>
               <b>Hint:</b>{' '}
-              {isSecond
-                ? 'Undo the + 7 first, then divide by the number multiplying x.'
-                : 'Do the inverse of multiplying by 3 to both sides.'}
+              {phase === 'free'
+                ? 'Put it all back to start from the original equation.'
+                : state.L.cubes
+                  ? 'Undo the addition. Take ' +
+                    state.L.cubes +
+                    (state.L.cubes === 1 ? ' cube' : ' cubes') +
+                    ' off each side.'
+                  : 'Split both sides into ' +
+                    state.L.bags +
+                    ' equal groups so each group on the left has one bag.'}
             </>
           ) : (
             message
@@ -355,14 +362,12 @@ function ScalePuzzle({ mode, next }: { mode: keyof typeof prompts; next: () => v
       {reveal && done && (
         <div className="card reveal">
           <Stars />
-          <p>Every move you made happened to both sides, so the scale never tipped.</p>
+          <p>Doing the same operation on both sides of an equation keeps the scale level.</p>
           <div className="checks" aria-label="Checking x = 6 in 7x − 4 = 3x + 20">
             <span>7 × 6 − 4 = 38</span>
             <span>3 × 6 + 20 = 38</span>
           </div>
-          <p>
-            x was 6 in every puzzle today. Coincidence? Yes, actually. The next one's different.
-          </p>
+          <p>These three puzzles all gave x = 6. Check each new equation for yourself.</p>
         </div>
       )}
       <div className="moves">
@@ -406,12 +411,17 @@ function ScalePuzzle({ mode, next }: { mode: keyof typeof prompts; next: () => v
                 )}
                 {(!isSecond || state.L.cubes > 0) && (
                   <button disabled={sliding} onClick={() => act('wrong')}>
-                    {isSecond ? 'Sweep the 7 off the left only' : 'Lift 3 cubes off the right'}
+                    {isSecond
+                      ? 'Sweep ' +
+                        state.L.cubes +
+                        (state.L.cubes === 1 ? ' cube' : ' cubes') +
+                        ' off the left only'
+                      : 'Lift 3 cubes off the right'}
                   </button>
                 )}
               </>
             )}
-            <button aria-pressed={hint} onClick={() => setHint(!hint)}>
+            <button disabled={sliding} aria-pressed={hint} onClick={() => setHint(!hint)}>
               Hint
             </button>
             {!isSecond && phase === 'play' && (
@@ -483,8 +493,8 @@ const PRAISE = [
   'And there’s x on its own: x = 6. You never touched a cube.',
 ];
 const GUIDE = [
-  'Ooh, bold. But first, gather the x’s on one side: take 3x from both sides.',
-  'Nearly. Clear the − 4 first: add 4 to both sides.',
+  'Ooh, bold. Other orders can work too. For this route, take 3x from both sides first.',
+  'For this route, cancel the −4 by adding 4 to both sides.',
   'Last one: divide both sides by 4.',
 ];
 

@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { challenges, expand } from './factor-grid';
+import { allSources, challenges, expand } from './factor-grid';
 import bank from '../../../../content/items/gcse-maths-higher/algebra/a4.json';
 for (const task of challenges) {
   it(
@@ -26,3 +26,11 @@ for (const task of challenges) {
     },
   );
 }
+
+it('lists every grid example as a source', () => {
+  expect(allSources()).toEqual([
+    'gcse-maths-h-a4-0105',
+    'gcse-maths-h-a4-0107',
+    'gcse-maths-h-a4-0106',
+  ]);
+});

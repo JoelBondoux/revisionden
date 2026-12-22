@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- The three grid examples never come back as help after a missed A4 question, and each
+- The three grid examples never come back as help after a missed question, in any topic, and each
   puzzle hint is now the source question's own hint.
 
 ### What's new

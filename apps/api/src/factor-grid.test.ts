@@ -5,6 +5,7 @@ import { createTestContext, jsonRequest } from './test/helpers';
 import { testTopicTree } from './test/learning-fixtures';
 import { syncContent } from './learning/content-sync';
 import bank from '../../../content/items/gcse-maths-higher/algebra/a4.json';
+import inequalities from '../../../content/items/gcse-maths-higher/algebra/a22.json';
 
 it('only previews a complete factor grid in a weak topic with drafts enabled, preserving the marked question budget', async () => {
   const topic = 'gcse-maths-h-a4';
@@ -98,6 +99,54 @@ it('never offers a demonstrated grid example as help after a missed factorising 
       for (const offered of [help.similar, help.easier, help.confidence])
         expect(demos.has(offered?.id ?? '')).toBe(false);
     }
+  } finally {
+    await t.close();
+  }
+});
+
+it('never offers a grid example as a confidence question after a miss in another topic', async () => {
+  const t = await createTestContext({ serveDraftContent: true });
+  try {
+    await syncContent(t.db, {
+      topicTrees: [
+        {
+          ...testTopicTree,
+          topics: [
+            { id: 'gcse-maths-h-a4', title: 'Factorising', spec_ref: ['A4'] },
+            { id: 'gcse-maths-h-a22', title: 'Inequalities', spec_ref: ['A22'] },
+          ],
+        },
+      ],
+      items: [...bank, ...inequalities].map((i) => ({
+        ...i,
+        verification: { ...i.verification, status: 'verified' },
+      })),
+    });
+    const ids = Object.fromEntries(
+      (await t.db.select({ id: items.id, contentId: items.contentId }).from(items)).map((r) => [
+        r.contentId!,
+        r.id,
+      ]),
+    );
+    const { headers } = await t.familyStudent('grid_confidence');
+    const attempt = async (contentId: string, answer: unknown) => {
+      const r = await t.app.request(
+        '/v1/student/learn/attempts',
+        jsonRequest(
+          'POST',
+          { itemId: ids[contentId], answer, timeMs: 1000, mode: 'learn' },
+          headers,
+        ),
+      );
+      expect(r.status).toBe(200);
+      return LearnAttemptResponseSchema.parse(await r.json());
+    };
+    // An earlier session: the student got A4 0105 right.
+    expect((await attempt('gcse-maths-h-a4-0105', 0)).correct).toBe(true);
+    // Now an A22 question is missed.
+    const help = await attempt('gcse-maths-h-a22-0104', 1);
+    expect(help.correct).toBe(false);
+    expect(help.confidence?.id).not.toBe(ids['gcse-maths-h-a4-0105']);
   } finally {
     await t.close();
   }

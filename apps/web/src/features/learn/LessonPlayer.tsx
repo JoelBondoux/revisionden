@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { NumberLineLesson } from '../interactive/NumberLineLesson';
 import { BalanceStep } from '../interactive/BalanceStep';
 import { FactorGrid } from '../interactive/FactorGrid';
 import { useOnScreenContent } from '../feedback/details';
@@ -144,6 +145,7 @@ function Feedback({
 }
 
 interface LessonPlayerProps {
+  numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
   title: string;
   factorGrid?: boolean;
   items: LearnItem[];
@@ -214,6 +216,13 @@ export function LessonPlayer(props: LessonPlayerProps) {
       </>
     );
   const puzzles = props.items.filter((i) => i.type === 'balance');
+  if (!ready && props.numberLine)
+    return (
+      <>
+        <NumberLineLesson lesson={props.numberLine} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
   if (!ready && balance.hasCompleteBalancePrelude(props.items))
     return (
       <>

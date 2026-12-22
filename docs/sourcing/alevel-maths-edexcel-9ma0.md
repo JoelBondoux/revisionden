@@ -1095,9 +1095,10 @@ change was made. The tests for this leaf were written and seen to fail before an
 - **Scope, and what is not placed.** Plan agreed with the lead on 2026-12-22. Every item is on a
   rough surface, so each sits under the leaf's quote (coefficient of friction; motion of a body on
   a rough surface; limiting friction and statics); a test holds that every item says "rough" and
-  none says "smooth". **Smooth inclined planes are not yet placed under any leaf**: they were left
-  out of R5 (whose quote is about adding forces and motion in a plane) and are not covered by this
-  quote either. No item on them exists; the lead is to rule where they go.
+  none says "smooth". **Smooth inclined planes were not placed under any leaf when these items were written**: they
+  were left out of R5 (whose quote is about adding forces and motion in a plane) and are not
+  covered by this quote either. The lead has since placed them under R2 (ruling 2026-12-22); see
+  "forces that need resolving (R2, second file)" below.
 - **Answers.** Every answer is the value of an expression of the question's own numbers, worked out
   and rounded by the engine. Each item states the g it uses once: 9 use 9.8 m/s² and ask for 2
   significant figures, 3 use 9.81 m/s² and ask for 3, which a test holds. No multiple choice, so no
@@ -1641,3 +1642,226 @@ before any item was built.
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (6 distinct statements); none has an engine proof of its own.
+
+## Items, Statistics: the language of hypothesis testing (O1)
+
+12 draft items in `content/items/alevel-maths/statistics/hypothesis-testing/o1.json`: 9 numeric
+and 3 multiple choice. 4 learning points with 3 items each: setting up and concluding a test;
+p-values from a binomial model; critical and acceptance regions; interpreting a correlation
+coefficient. Every item has a hint and an explanation. No engine change was made. The tests for
+this leaf were written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference O1 reads "Understand and apply the language of
+  statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative
+  hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value,
+  critical region, acceptance region, p-value", and then "extend to correlation coefficients as
+  measures of how close data points lie to a straight line and be able to interpret a given
+  correlation coefficient using a given p-value or critical value (calculation of correlation
+  coefficients is excluded)". **Citations:** the 9 binomial items cite the first part up to
+  "acceptance region": the DfE file sets the p of "p-value" in italics and the quote checker only
+  near-matches the full list, so the citation stops one term short (this is the quote the topic
+  tree's leaf already carries). The 3 correlation items cite the second part, which matches
+  exactly. The term p-value is therefore used by items whose exact citation does not include the
+  word, though the DfE statement does; this is recorded here.
+- **Every item states the significance level and whether the test is 1-tail or 2-tail**; a test
+  holds this.
+- **No Normal test, and no calculated correlation coefficient.** The Normal test is O3, held for an
+  engine check. A correlation coefficient is always given, with its critical value or p-value, as
+  the DfE wording requires; a test holds both. The critical values and p-values in the correlation
+  items are data given in the question, not values from any published table, and no sample size is
+  stated, so no claim is made that they come from one.
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers, worked
+  out by the engine, and all are exact (5 fractions in simplest form, 4 decimals). The engine has
+  no nCr, so each binomial coefficient is written into the check by the writer, for hand-checking:
+  o1-0104, 8 ways and 1 way; o1-0105, 1 way and 10 ways; o1-0106, (5×4)/(2×1) = 10, 5 and 1;
+  o1-0107, 1, 12 and (12×11)/(2×1) = 66; o1-0108, the complement of 8 ways and 1 way; o1-0109, 1
+  way at each end. Binomial items use p = 1/2 (n up to 12, exact as a fraction) or n ≤ 6; a test
+  holds this.
+- **Multiple choice keys (3) are the writer's alone.** Which hypotheses fit a claim (o1-0102), a
+  conclusion in context from a p-value (o1-0103) and what a correlation result allows us to say
+  (o1-0112) are judgements in words. Each keyed conclusion is worded "there is evidence, at the
+  ... level, that", and a test holds that no key claims proof. A test caps such keys at 3,
+  requires four distinct options and puts the keys in different slots (second, third, fourth).
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed (by one in its last
+  digit, or to a nearby fraction); `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths
+  probability item, an M1 to M3, N1 or N3 item on dev, or another item here; the same comparison
+  was run by hand against the branches not yet on dev and found nothing shared.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with wording changes,
+  applied character for character and held by a test: the prompt, hint and explanation of o1-0101
+  (which now says "two-tailed" and that the level is divided equally between the tails) and of
+  o1-0108 (which now also names the non-rejection region and says that not rejecting H0 does not
+  show it is true). No answer, option, citation or other item changed. The test that requires
+  every prompt to say "1-tail" or "2-tail" now also accepts "one-tailed" and "two-tailed"; it was
+  seen to fail on the owner's text first. The mixed terms within the leaf are the owner's choice.
+
+## Items, Statistics: hypothesis tests for a binomial proportion (O2)
+
+12 draft items in `content/items/alevel-maths/statistics/hypothesis-testing/o2.json`: 9 numeric
+and 3 multiple choice. 4 learning points with 3 items each: the p-value of a test; the critical
+region of a test; incorrectly rejecting the null hypothesis; interpreting a test in context. Every
+item has a hint and an explanation. No engine change was made. The tests for this leaf were
+written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference O2 reads "Conduct a statistical hypothesis
+  test for the proportion in the binomial distribution and interpret the results in context", and
+  then "Understand that a sample is being used to make an inference about the population and
+  appreciate that the significance level is the probability of incorrectly rejecting the null
+  hypothesis". **Citations:** 8 items cite the first statement and 4 (o2-0107 to o2-0109 and
+  o2-0112, on incorrectly rejecting the null hypothesis and the meaning of the significance
+  level) cite the second. Both match the DfE file exactly; a test holds that each item cites one
+  of the two and that both are used.
+- **Every item is a whole test in context.** Each question states the significance level and
+  whether the test is 1-tail or 2-tail; each numeric question also states both hypotheses, says
+  what p is the probability of, and names the binomial model under the null hypothesis. A test
+  holds all of this.
+- **Conventions stated in the question.** The DfE document does not say how a 2-tail test is to be
+  judged, so the 2-tail p-value item (o2-0103) says in the question that the probability in one
+  tail is compared with half the significance level, the convention O1 teaches (lead ruling
+  2026-12-22); a test holds it. The 2-tail critical region item (o2-0108) gives its critical
+  region in the question. Every numeric question says whether to answer as a fraction in its
+  simplest form or as a decimal.
+- **No Normal test, no tables and nothing from the large data set**; a test holds this. Every
+  context and every figure is the writer's own.
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers, worked
+  out by the engine, and all are exact (7 fractions in simplest form, 2 decimals). The engine has
+  no nCr, so each binomial coefficient is written into the check by the writer, for hand-checking:
+  o2-0101, 9 ways and 1 way; o2-0102, 1, 6, (6×5)/(2×1) = 15 and (6×5×4)/(3×2×1) = 20; o2-0103, 11
+  ways and 1 way; o2-0104, (11×10)/(2×1) = 55, 11 and 1; o2-0105, 1 way and 7 ways; o2-0106,
+  (6×5)/(2×1) = 15, 6 and 1; o2-0107, 1 way; o2-0108, 1 way and 10 ways at each end; o2-0109, the
+  complement of 1 way and 4 ways. Binomial items use p = 1/2 (n up to 12, exact as a fraction) or
+  n ≤ 6; a test holds this.
+- **Writer's steps beyond the engine.** The engine checks each probability. The comparison with
+  the significance level and the conclusion in each explanation are the writer's, as is the remark
+  in o2-0105 that the critical region would have to be X = 0, with probability 1/128.
+- **Multiple choice keys (3) are the writer's alone.** A conclusion when the result is in the
+  critical region (o2-0110), a conclusion when the p-value is above the level (o2-0111) and what
+  the significance level means (o2-0112) are judgements in words. Each keyed conclusion is worded
+  "there is evidence, at the 5% level, that" or "there is not enough evidence, at the 5% level,
+  that"; a test holds that no key claims proof and that no explanation says to accept the null
+  hypothesis. The key of o2-0112 says "at most 5%" because a binomial critical region rarely has
+  probability exactly 5%. A test caps such keys at 3, requires four distinct options and puts the
+  keys in different slots (fourth, second, third). o2-0111 reuses the context and p-value of
+  o2-0102 on purpose, to ask for the conclusion.
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed (by one in its last
+  digit, or to a nearby fraction); `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths
+  probability item, an M1 to M3, N1, N3 or O1 item on dev, or another item here; the same
+  comparison was run by hand against the branches not yet on dev. With p = 1/2 and n at most 12
+  some distributions recur: o2-0108 and o1-0105 both use B(10, 1/2) and the region X ≤ 1, but
+  o2-0108 is a 2-tail test with a second region and a different answer; o2-0107 uses B(8, 1/2), as
+  two O1 items do, with a different region.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with wording changes,
+  applied character for character and held by a test: the explanation of o2-0107 (which now adds
+  that the critical region could be extended to include X = 1 within the 5% level; checked by
+  hand, P(X ≤ 1) = 9/256, about 0.035) and the prompt of o2-0109 (which now says "one-tailed" and
+  that a researcher proposes the rule). No answer, option, citation or other item changed. The
+  test that requires every prompt to say "1-tail" or "2-tail" now also accepts "one-tailed" and
+  "two-tailed"; it was seen to fail on the owner's text first. The mixed terms within the leaf
+  are the owner's choice.
+
+## Items, Mechanics: quantities and units (P1)
+
+12 draft items in `content/items/alevel-maths/mechanics/quantities/p1.json`: 9 numeric and 3
+multiple choice. 4 learning points with 3 items each: length, time and mass in S.I. units;
+velocity and acceleration in S.I. units; force and weight in newtons; naming quantities and units.
+Every item has a hint and an explanation. No engine change was made. The tests for this leaf were
+written and seen to fail before any item was built.
+
+- **What the DfE document says.** Content reference P1 reads "Understand and use fundamental
+  quantities and units in the S.I. system: length, time, mass" and then "Understand and use
+  derived quantities and units: velocity, acceleration, force, weight", followed, outside the
+  square brackets, by ", moment". **Citations:** 4 items (p1-0101 to p1-0103 and p1-0110) cite
+  the first statement and 8 cite the second, as far as "weight". Both match the DfE file exactly.
+  With ", moment" added the quote is only a near match, because the bracket closes before the
+  word, so no item cites it and no item here is about the unit of a moment (S1 teaches it); a
+  test holds that the word is not used.
+- **S.I. and metric only.** Conversions are between metric multiples only (km, g, tonnes, kN,
+  minutes, hours, km/h) and the S.I. units of the quantities the DfE names (m, s, kg, m/s, m/s²,
+  N). A test refuses imperial units.
+- **Every numeric question names the unit it wants and declares it** as `answer.unit`, so an
+  answer typed with its unit is marked right; a test holds both.
+- **g is stated.** The two weight items say "Take g = 9.8 m/s²" and, as elsewhere in Mechanics,
+  are answered to 2 significant figures, which the question says; a test holds this. The other 7
+  numeric answers are exact.
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers,
+  worked out by the engine. The conversion factors are written into each check by the writer, for
+  hand-checking: 1000 (km to m, tonnes to kg, kg to g, kN to N), 60 (minutes to seconds) and 3600
+  (hours to seconds). p1-0101, ×1000; p1-0102, ×3600 and ×60; p1-0103, ×1000 and ÷1000; p1-0104,
+  ×1000 ÷ 3600; p1-0105, ×1000 and ×60; p1-0106, ×1000 ÷ 3600; p1-0107, ÷1000; p1-0108, ×1000;
+  p1-0109, ×1000.
+- **Multiple choice keys (3) are the writer's alone.** Which quantity is fundamental (p1-0110,
+  mass, the other options being three derived quantities the DfE lists), the unit of acceleration
+  (p1-0111) and the newton in kilograms, metres and seconds (p1-0112). A test caps such keys at 3,
+  requires four distinct options and puts the keys in different slots (third, first, fourth).
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed by one in its last
+  digit; `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with another A-Level
+  Mechanics item (Q, R and S leaves) or another item here.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with two wording changes,
+  applied character for character and held by tests: the explanation of p1-0109 (which now adds
+  "which is 6.0 × 10¹ kg to 2 significant figures"), and "SI" in place of "S.I." in every string
+  outside the citations (29 strings: the prompts of p1-0110 to p1-0112, 15 fact statements and 11
+  fact questions). The citations keep the government's exact "S.I.". No answer, option, citation
+  or other text changed; the answer 60 to p1-0109 is still accepted.
+
+## Items, Mechanics: forces that need resolving (R2, second file)
+
+12 more draft items for Newton's second law, in a new file
+`content/items/alevel-maths/mechanics/forces/r2-resolving.json`, ids r2-0113 to r2-0124, all
+numeric. 4 learning points with 3 items each: resolving the weight on a smooth plane; acceleration
+on a smooth plane; a force along a smooth plane; a force at an angle on a smooth floor. Every item
+has a hint and an explanation. No engine change was made. The test for these items was written and
+seen to fail before any item was built.
+
+- **Why a second file.** Smooth inclined planes had no home (recorded under R6, which is about
+  rough surfaces). The lead placed them under R2 (ruling 2026-12-22). The first file, `r2.json`,
+  holds 12 owner-approved items and is unchanged, byte for byte. The two earlier R2 tests (no
+  weight or g; a check with more than one force or step) now apply to items r2-0101 to r2-0112
+  only, because the new items need weight and g by design; the new items have their own test.
+- **What the DfE document says.** Content reference R2 ends "extend to situations where forces
+  need to be resolved (restricted to 2 dimensions)". All 12 items cite exactly that part, which
+  matches the DfE file exactly; the whole R2 sentence joined is only a near match, so it is not
+  used. This part sits outside the DfE's square brackets, so it is A-level content and not AS
+  content; nothing else follows from that here.
+- **Stated in every question**, and held by a test: the surface is smooth; the angle in degrees,
+  to, above or below the horizontal; the forces that act ("the only forces on ... are ..."); and a
+  direction or a magnitude for the answer (down the plane, up the plane, magnitude of, speed of).
+  No answer is signed. The three items with a force at an angle on a floor say that the body stays
+  in contact, or that the force pushes downwards. No item needs a diagram.
+- **g and figures**, as in R3 and R6: a question that uses g states it once; g = 9.8 m/s² gives an
+  answer to 2 significant figures (6 items) and g = 9.81 m/s² to 3 (4 items). Two items need no g
+  (a weight given in newtons, r2-0115, and a horizontal equation of motion, r2-0122) and ask for 3
+  significant figures. The question says how many. A test holds all of this.
+- **Numeric answers (12).** Each is the value of an expression of the question's own numbers,
+  worked out by the engine with the angle written as degrees × π/180. The writer's steps are the
+  resolving itself (which of sin and cos goes with which direction) and, in three items, the
+  choice of constant acceleration formula: r2-0113 mg sin θ; r2-0114 and r2-0115 mg cos θ or
+  W cos θ; r2-0116 g sin θ; r2-0117 v² = 2(g sin θ)s; r2-0118 s = u²/(2g sin θ); r2-0119
+  P = mg sin θ; r2-0120 a = (P - mg sin θ)/m; r2-0121 T = ma + mg sin θ; r2-0122 a = P cos θ/m;
+  r2-0123 R = mg - T sin θ; r2-0124 R = mg + P sin θ.
+- **Wrong answers are refused.** Each of the 12 answers was changed by one in its last digit;
+  `pnpm content:validate` refused all 12.
+- **Not repeated.** A test holds that no item shares its numbers with an R2 to R6 item or another
+  item here; the angles differ from every angle used in R5 and R6.
+- **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
+  was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
+- **Owner's review edits (2026-12-22).** The owner approved the 12 items with one wording change,
+  applied character for character and held by a test: the hint and explanation of r2-0123, which
+  now tell the student to keep full calculator accuracy until the final step, because 73.49... is
+  close to a rounding boundary (rounding to 73.5 first would wrongly give 74 N). No answer,
+  citation or other item changed.
