@@ -109,26 +109,42 @@ const LOOKS = [
 
 test('grid lines, axes and points stand out 3:1 from the card in every look', async ({ page }) => {
   test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
-  const area = await open(page);
-  await area.locator('.plot-grid').waitFor();
   const low: string[] = [];
-  for (const look of LOOKS)
-    for (const theme of ['light', 'dark'] as const) {
+  // As the contrast sweep does: light or dark comes from the browser on a fresh load, then each
+  // look is set and two frames pass before anything is measured.
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    const area = await open(page);
+    await area.locator('.plot-grid').waitFor();
+    await page.waitForLoadState('networkidle');
+    for (const look of LOOKS) {
+      await page.evaluate((effectStyle) => {
+        document.documentElement.dataset.effectStyle = effectStyle;
+      }, look);
       await page.evaluate(
-        ([effectStyle, theme]) =>
-          Object.assign(document.documentElement.dataset, { effectStyle, theme }),
-        [look, theme],
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
       );
+      expect(await page.evaluate(() => ({ ...document.documentElement.dataset }))).toMatchObject({
+        effectStyle: look,
+        theme,
+      });
       const ratios = await page.evaluate(() => {
         // Resolve any CSS colour (including color-mix and transparency) to sRGB by painting one
-        // pixel of it over the card's own colour.
+        // pixel of it, on a cleared canvas, over the colour behind it.
         const ctx = document.createElement('canvas').getContext('2d')!;
         const rgb = (css: string, under = 'white') => {
+          ctx.clearRect(0, 0, 1, 1);
           ctx.fillStyle = under;
           ctx.fillRect(0, 0, 1, 1);
           ctx.fillStyle = css;
           ctx.fillRect(0, 0, 1, 1);
           return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+        };
+        const alpha = (css: string) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return ctx.getImageData(0, 0, 1, 1).data[3]!;
         };
         const lum = (c: number[]) => {
           const [r, g, b] = c.map((v) => {
@@ -141,7 +157,11 @@ test('grid lines, axes and points stand out 3:1 from the card in every look', as
           const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
           return (x! + 0.05) / (y! + 0.05);
         };
-        const surface = getComputedStyle(document.querySelector('.plot-card')!).backgroundColor;
+        // The nearest opaque background behind the grid, as the contrast sweep measures.
+        let behind: Element | null = document.querySelector('.plot-grid');
+        while (behind && alpha(getComputedStyle(behind).backgroundColor) < 255)
+          behind = behind.parentElement;
+        const surface = behind ? getComputedStyle(behind).backgroundColor : 'white';
         const card = rgb(surface);
         const stroke = (sel: string) =>
           rgb(getComputedStyle(document.querySelector(sel)!).stroke, surface);
@@ -156,5 +176,6 @@ test('grid lines, axes and points stand out 3:1 from the card in every look', as
       for (const [part, value] of Object.entries(ratios))
         if (value < 3) low.push(`${look} ${theme} ${part} ${value.toFixed(2)}:1`);
     }
+  }
   expect(low).toEqual([]);
 });
