@@ -1186,6 +1186,122 @@ test('no plane forces item (R5) repeats the numbers of a GCSE Physics forces ite
   }
 });
 
+test('sampling (K1) has items that name only the techniques the DfE names, with at most three writer-only keys', () => {
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-k1');
+  assert.ok(leaf.length >= 12, `K1 has only ${leaf.length} items`);
+  // The four statements of DfE content reference K1; each item cites those it rests on.
+  const statements = [
+    'Understand and use the terms ‘population’ and ‘sample’',
+    'Use samples to make informal inferences about the population',
+    'Understand and use sampling techniques, including simple random sampling and opportunity sampling',
+    'Select or critique sampling techniques in the context of solving a statistical problem, including understanding that different samples can lead to different conclusions about the population',
+  ];
+  const cited = new Set();
+  for (const d of leaf) {
+    // An item cites every K1 statement it rests on: one for most, more for the three in words.
+    const wanted = {
+      'alevel-maths-k1-0110': [2, 3],
+      'alevel-maths-k1-0111': [3, 2],
+      'alevel-maths-k1-0112': [0, 3, 2],
+    }[d.id];
+    assert.equal(
+      d.citations.length,
+      wanted?.length ?? 1,
+      `${d.id} has the wrong number of citations`,
+    );
+    for (const c of d.citations) {
+      assert.ok(statements.includes(c.quote), `${d.id} cites something that is not a K1 statement`);
+      assert.equal(c.location, d.citations[0].location, d.id);
+      assert.equal(c.sha256, d.citations[0].sha256, d.id);
+      cited.add(c.quote);
+    }
+    if (wanted)
+      assert.deepEqual(
+        d.citations.map((c) => statements.indexOf(c.quote)),
+        wanted,
+        d.id,
+      );
+    // Only simple random and opportunity sampling are named; other methods are described in plain words.
+    const text = [
+      d.prompt,
+      ...(d.options ?? []),
+      d.hint,
+      d.explanation,
+      ...(d.facts ?? []).map((f) => f.statement + f.ask),
+    ].join(' ');
+    assert.doesNotMatch(
+      text,
+      /stratif|systematic|quota|cluster|convenience/i,
+      `${d.id} names a technique the DfE does not`,
+    );
+    assert.doesNotMatch(text, /large data set/i, `${d.id} refers to the large data set`);
+    if (d.type === 'numeric') {
+      assert.ok(d.checked_by.includes('maths-engine'), `${d.id} is not engine-checked`);
+      assert.ok(d.verify?.expression, `${d.id} has nothing for the engine to evaluate`);
+      // An estimate is called one, and comes from a sample said to be random.
+      if (/estimate/i.test(d.prompt))
+        assert.match(
+          d.prompt,
+          /random sample/,
+          `${d.id} estimates from a sample not said to be random`,
+        );
+    }
+  }
+  assert.ok(cited.size >= 3, `only ${cited.size} of the K1 statements are cited`);
+  assert.equal(leaf.filter((d) => d.type === 'numeric').length, 9, 'nine numeric items');
+  // Which method a description is, and whether a criticism is fair, are statements in words the
+  // engine cannot prove. Those keys are the writer's alone, and there are at most three.
+  const writerOnly = leaf.filter((d) => !d.checked_by.includes('maths-engine'));
+  assert.ok(writerOnly.length <= 3, `${writerOnly.map((d) => d.id)} are keyed by the writer alone`);
+  for (const d of writerOnly) {
+    assert.equal(d.type, 'multiple_choice', d.id);
+    assert.equal(d.options.length, 4, d.id);
+    assert.equal(
+      new Set(d.options.map((o) => o.trim().toLowerCase())).size,
+      4,
+      `${d.id} has two equal options`,
+    );
+    assert.match(d.verification.checks[0].notes, /No engine check applies/, d.id);
+  }
+  const slots = writerOnly.map((d) => d.answer.option);
+  assert.equal(new Set(slots).size, slots.length, `the keys share a slot: ${slots}`);
+});
+
+test('no sampling item (K1) repeats the numbers of a GCSE Maths sampling item or another K1 item', () => {
+  const numbers = (d) =>
+    [...(d.prompt ?? '').matchAll(/(?<![\w.])\d+(?:\.\d+)?(?![\w²])/g)]
+      .map((m) => m[0])
+      .sort()
+      .join(',');
+  const earlier = content.items
+    .map(({ data }) => data)
+    .filter((d) => /^gcse-maths-h-s[15]-/.test(d.id) && d.prompt);
+  assert.ok(earlier.length >= 15, `only ${earlier.length} GCSE Maths sampling items found`);
+  const seen = new Map(earlier.map((d) => [numbers(d), d.id]));
+  const leaf = items.filter((d) => d.topic === 'alevel-maths-k1' && d.type === 'numeric');
+  assert.ok(leaf.length >= 9, `only ${leaf.length} items`);
+  for (const d of leaf) {
+    const key = numbers(d);
+    assert.ok(!seen.has(key), `${d.id} uses the same numbers (${key}) as ${seen.get(key)}`);
+    seen.set(key, d.id);
+  }
+});
+
+test("the owner's review edits to the sampling items (K1) are kept", () => {
+  const interval = items.find((x) => x.id === 'alevel-maths-k1-0104');
+  assert.equal(
+    interval.prompt,
+    'A membership list has 900 names, numbered from 1 to 900. The list is divided into 45 consecutive groups of equal size. One name is selected from the same position in each group. Find the interval between successive selected names.',
+  );
+  const bus = items.find((x) => x.id === 'alevel-maths-k1-0111');
+  assert.ok(
+    bus.prompt.includes(
+      'She interviews 40 adults from the town who are waiting at the bus station on a Tuesday morning.',
+    ),
+  );
+  assert.ok(!bus.prompt.includes('40 people'));
+});
+
 test('mutually exclusive and independent events (M1) has items, each saying which its events are', () => {
   const leaf = items.filter((d) => d.topic === 'alevel-maths-m1');
   assert.ok(leaf.length >= 12, `M1 has only ${leaf.length} items`);
