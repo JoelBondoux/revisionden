@@ -1281,7 +1281,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (719 in all), all Pure but the 126 Mechanics items at the end:
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far (731 in all), all Pure but the 126 Mechanics items and the 12 Statistics items at the end:
   algebra and functions (B1 to B11), 120 draft items in
   `content/items/alevel-maths/pure/algebra-functions/`, 40 learning points with 3 items each;
   coordinate geometry (C1 to C4), 67 draft items in
@@ -1403,10 +1403,18 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   item names its unknown, p, and declares it; forces are in more than one direction in every item;
   no g, slope or friction: the smooth inclined plane is left to R6 by the lead's ruling of
   2026-12-22; no multiple choice; no item shares its numbers with a GCSE Physics forces item or an
-  earlier A-Level one; no model check has been run).
+  earlier A-Level one; no model check has been run);
+  and outliers and cleaning data (L4), 12 draft items in
+  `content/items/alevel-maths/statistics/data/l4.json`, 4 learning points with 3 items each (9
+  numeric answers worked out by the engine, all exact; every numeric outlier question states the
+  rule it uses, 1.5 × the interquartile range beyond a quartile or 2 standard deviations from the
+  mean, because the DfE document gives no rule and no board document is read (lead ruling
+  2026-12-22), which a test holds; 3 multiple choice keys on whether to keep, correct or remove a
+  value are the writer's alone, capped at 3 by a test; the L4 statement on data presentation
+  techniques has no item and waits on diagram support; no model check has been run).
   Every item has a hint and an explanation, and every numeric or worked answer is worked out or
-  checked by the maths engine from the question itself (none is author-checked). Of the 108 multiple choice items, 91 have no engine check of the option; the engine proves the
-  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 455 items list
+  checked by the maths engine from the question itself (none is author-checked). Of the 111 multiple choice items, 94 have no engine check of the option; the engine proves the
+  key of the other 17 (10 vectors items, 2 on the language of kinematics, 2 on kinematics graphs and 3 on deriving the constant acceleration formulae). 467 items list
   `facts` and the fact-check stage has not been run. None can be served: they stay draft until the
   remaining pipeline checks have run and the owner has signed them off. Live marking is no longer
   what holds them: since F47 and F48 (2026-12-15) the app sends the engine's options for A-Level

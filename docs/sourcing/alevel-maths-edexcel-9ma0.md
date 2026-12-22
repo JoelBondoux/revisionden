@@ -1240,3 +1240,45 @@ plane).
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
   12 items list `facts` (7 distinct statements, in words and symbols); none has an engine proof of
   its own.
+
+## Items, Statistics: outliers and cleaning data (L4)
+
+12 draft items in `content/items/alevel-maths/statistics/data/l4.json`: 9 numeric and 3 multiple
+choice. 4 learning points with 3 items each: outliers by a quartile rule; outliers by a standard
+deviation rule; cleaning data; keep, correct or remove. Every item has a hint and an explanation.
+No engine change was made. The tests for this leaf were written and seen to fail before any item
+was built.
+
+- **What the DfE document says.** Content reference L4 has three statements: "Recognise and
+  interpret possible outliers in data sets and statistical diagrams"; "Select or critique data
+  presentation techniques in the context of a statistical problem"; and "Be able to clean data,
+  including dealing with missing data, errors and outliers". Items cite the first and the third.
+  **The second (data presentation techniques) has no item and waits on diagram support**, as do
+  outliers in statistical diagrams (lead ruling, 2026-12-22). A test holds that no item here leans
+  on a diagram.
+- **The outlier rule is stated in each question.** The DfE document gives no rule for what counts
+  as an outlier, and no board document is read. So each numeric outlier item states the rule it
+  uses: more than 1.5 × the interquartile range beyond a quartile (l4-0101 to 0103), or more than 2
+  standard deviations from the mean (l4-0104 to 0106). A test holds this. l4-0105 also states the
+  standard deviation formula, dividing by n. Lead ruling, 2026-12-22.
+- **Numeric answers (9).** Each is the value of an expression of the question's own numbers, worked
+  out by the engine, and all are exact. The writer's reading in each: l4-0101 to 0103, boundary =
+  quartile ± 1.5 × (upper quartile - lower quartile); l4-0104 to 0106, boundary = mean ± 2 ×
+  standard deviation (l4-0106 rearranged for the standard deviation); l4-0107, the total is
+  corrected by taking out the wrong reading and putting in the right one; l4-0108, a removed
+  reading leaves the total and leaves one fewer; l4-0109, the missing value is the full total less
+  the recorded total. Each cleaning item says what was done to the data and why.
+- **Multiple choice keys (3) are the writer's alone.** What to do with an impossible value
+  (l4-0110), whether to keep a genuine extreme value (l4-0111), and which measure an outlier
+  affects least (l4-0112) are judgements in words that the engine cannot prove. A test caps such
+  keys at 3 on this leaf, requires four distinct options, and requires the keys to sit in different
+  slots (they are fourth, second and third). l4-0110 and l4-0111 cite both statements they rest on.
+  The lead hand-checks each and flags them to the owner.
+- **Wrong answers are refused.** Each of the 9 numeric answers was changed by one in its last
+  digit; `pnpm content:validate` refused all 9.
+- **Not repeated.** A test holds that no numeric item shares its numbers with a GCSE Maths averages
+  or sampling item, an L3 item on dev, or another item here.
+- **Quotes.** 14 of 14 citations exact against the DfE document, across the 12 items. No Pearson
+  document was opened or quoted, no item names the board, and no Pearson section number is used.
+- **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
+  12 items list `facts` (7 distinct statements); none has an engine proof of its own.
