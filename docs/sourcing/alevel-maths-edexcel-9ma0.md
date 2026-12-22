@@ -1436,6 +1436,10 @@ before any item was built.
 - **Owner's review edit (2026-12-22).** l3-0110's explanation was reworded at the owner's request
   and no longer calls the mark unusually high. No prompt, answer, hint or check changed; a test
   holds the whole explanation.
+- **Units declared (2026-12-22, review finding).** l3-0103 and l3-0109 ask for an answer in
+  kilograms but did not declare `answer.unit`, so "0.642 kg" was marked wrong. Both now declare
+  `kg`: marking data only, no wording changed. A test holds it, and the app's marker was run on
+  both (refused before, accepted now; the plain number is accepted either way).
 - **Quotes.** 12 of 12 exact against the DfE document, one citation per item. No Pearson document
   was opened or quoted, no item names the board, and no Pearson section number is used.
 - **Not run.** Blind answer, adversarial review and the fact-check stage (no spend approved). All
