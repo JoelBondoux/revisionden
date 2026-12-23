@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -175,4 +176,37 @@ test('a question that rests on a definition result says so, and claims no more f
     assert.doesNotMatch(notes, /Every fact/, i.id);
     assert.match(notes, /definition result in relies_on \(decision 0008\)/, i.id);
   }
+});
+
+// The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
+const ROAD_ESTIMATES_WORDING = {
+  'gcse-physics-3-4-5-0101': 'e243213a2387',
+  'gcse-physics-3-4-5-0102': '257b9c180d37',
+  'gcse-physics-3-4-5-0103': '1f9efac6da1e',
+  'gcse-physics-3-4-6-0101': '273a0cca6181',
+  'gcse-physics-3-4-6-0102': 'bcd51f538842',
+  'gcse-physics-3-4-6-0103': 'bf8f22c02a4f',
+  'gcse-physics-3-4-7-0101': '6712e21fe8f8',
+  'gcse-physics-3-4-7-0102': 'e886239b26f4',
+  'gcse-physics-3-4-7-0103': 'd404cb92a71d',
+  'gcse-physics-3-4-8-0101': '37a48fca3f41',
+  'gcse-physics-3-4-8-0102': 'b1b9625abc2f',
+  'gcse-physics-3-4-8-0103': '098551677e24',
+};
+
+test('every physics road estimates question keeps its agreed wording and mark scheme', () => {
+  const found = Object.fromEntries(setItems().map((i) => [i.id, wordingOf(i)]));
+  assert.deepEqual(found, ROAD_ESTIMATES_WORDING);
+});
+
+test('the physics road estimates mark schemes add up, and every sum written out is right', () => {
+  let sums = 0;
+  for (const i of setItems()) {
+    if (i.mark_scheme) assert.equal(schemeMarks(i.mark_scheme), i.marks, i.id);
+    for (const { sum, right } of [i.explanation, ...(i.mark_scheme ?? [])].flatMap(writtenSums)) {
+      assert.ok(right, `${i.id}: ${sum}`);
+      sums += 1;
+    }
+  }
+  assert.ok(sums > 0);
 });
