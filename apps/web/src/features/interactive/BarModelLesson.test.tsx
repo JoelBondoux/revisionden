@@ -18,6 +18,7 @@ async function solve(
   { slips, topic = 'r5' }: { slips: boolean; topic?: barModel.Topic },
 ) {
   const task = barModel.lessons[topic][index]!;
+  if (!barModel.isShare(task)) throw new Error('a share puzzle');
   const parts = task.parts[0] + task.parts[1];
   const one = task.known
     ? task.known.amount / task.parts[task.known.share]
@@ -145,7 +146,7 @@ describe('the bar model lesson (AP4)', () => {
     expect(screen.getByText('?')).toBeInTheDocument();
   });
 
-  it('marks each share with a pattern and a label, never colour alone', async () => {
+  it('marks each share by its own label as well as its colour, never colour alone', async () => {
     const user = userEvent.setup();
     render(<BarModelLesson lesson={lesson} onFinish={() => {}} />, { wrapper: MemoryRouter });
     for (let n = 1; n < 5; n++)
@@ -159,6 +160,76 @@ describe('the bar model lesson (AP4)', () => {
       'second',
     ]);
     expect(screen.getByText('First share')).toBeVisible();
+  });
+
+  it('counts the parts in all for R4, then groups both bars, then hands over (AP7b)', async () => {
+    const user = userEvent.setup();
+    const onFinish = vi.fn();
+    render(<BarModelLesson lesson={{ ...lesson, topic: 'r4' }} onFinish={onFinish} />, {
+      wrapper: MemoryRouter,
+    });
+    const [parts, simplest, unit] = barModel.lessons.r4;
+    // 0110: the split is the answer, so a right split solves it with the item's explanation.
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(parts.prompt);
+    for (let n = 1; n < 8; n++)
+      await user.click(screen.getByRole('button', { name: 'Another part' }));
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(status()).toHaveTextContent('Try again. First hint');
+    await user.click(screen.getByRole('button', { name: 'Another part' }));
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(status()).toHaveTextContent('★ Spot on! ' + parts.explanation);
+    expect(screen.queryByRole('slider')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Next puzzle' }));
+
+    // 0101: two bars of blocks, grouped by the pupil.
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(simplest.prompt);
+    expect(screen.getAllByTestId('bar-block')).toHaveLength(30);
+    expect(screen.getByRole('button', { name: 'Shrink the groups' })).toBeDisabled();
+    const grow = () => user.click(screen.getByRole('button', { name: 'Grow the groups' }));
+    await grow();
+    await grow();
+    expect(status()).toHaveTextContent(barModel.groupText(simplest as barModel.Groups, 3));
+    // An equal ratio that still groups further is not the simplest form.
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(status()).toHaveTextContent('Try again. Second hint');
+    await grow();
+    expect(status()).toHaveTextContent('Groups of 4: 18 leaves 2 over.');
+    await grow();
+    await grow();
+    expect(status()).toHaveTextContent('so 12 : 18 = 2 : 3.');
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(status()).toHaveTextContent('★ Spot on! ' + simplest.explanation);
+    await user.click(screen.getByRole('button', { name: 'Next puzzle' }));
+
+    // 0111: make the first bar one group.
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(unit.prompt);
+    await grow();
+    expect(status()).toHaveTextContent('Groups of 2: 3 leaves 1 over.');
+    await grow();
+    expect(screen.getByRole('button', { name: 'Grow the groups' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(status()).toHaveTextContent('★ Spot on! ' + unit.explanation);
+    await user.click(screen.getByRole('button', { name: 'Try a question' }));
+    expect(onFinish).toHaveBeenCalledOnce();
+  });
+
+  it('shows groups and left-over blocks by shape and label, never colour alone', async () => {
+    const user = userEvent.setup();
+    render(<BarModelLesson lesson={{ ...lesson, topic: 'r4' }} onFinish={() => {}} />, {
+      wrapper: MemoryRouter,
+    });
+    for (let n = 1; n < 9; n++)
+      await user.click(screen.getByRole('button', { name: 'Another part' }));
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    await user.click(screen.getByRole('button', { name: 'Next puzzle' }));
+    for (let n = 1; n < 4; n++)
+      await user.click(screen.getByRole('button', { name: 'Grow the groups' }));
+    const blocks = screen.getAllByTestId('bar-block');
+    const second = blocks.filter((b) => b.dataset.bar === 'second');
+    expect(second).toHaveLength(18);
+    expect(second.slice(-3).map((b) => b.dataset.group)).toEqual(['3', 'over', 'over']);
+    expect(screen.getByText('First share')).toBeVisible();
+    expect(screen.getByText('Second share')).toBeVisible();
   });
 
   it('adds no wording that states maths', () => {

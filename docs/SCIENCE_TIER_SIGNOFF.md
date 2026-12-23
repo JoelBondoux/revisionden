@@ -125,4 +125,6 @@ found four underlined equations; the other 24 are for both tiers. Person's check
 
 Worth a second look: the transformer power equation (primary p.d. x primary current = secondary
 p.d. x secondary current) is **not** underlined, although the transformer content in the body
-(DfE-P7.3.2, DfE-P7.5.1) is.
+(DfE-P7.3.2, DfE-P7.5.1) is. It is not underlined in the combined-science document either (page
+38). The owner classed it as Higher in both courses (2026-12-23), so its questions sit on a Higher
+learning point of DfE-P6.4.3, a point that comes from that ruling and not from underlining.

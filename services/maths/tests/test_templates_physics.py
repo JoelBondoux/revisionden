@@ -233,7 +233,7 @@ def test_committed_physics_items_match_a_fresh_generation():
 def test_the_owner_preview_writes_the_unit_after_the_number():
     text = build.preview(REPO / COURSE.out_dir, COURSE)
     answers = re.findall(r"^- \*\*Answer:\*\* (.+)$", text, flags=re.M)
-    assert len(answers) == len(COURSE.templates) * COURSE.count
+    assert len(answers) == sum(t.count or COURSE.count for t in COURSE.templates)
     # An efficiency is the one answer with no unit: five plain decimals below one.
     plain = [a for a in answers if re.fullmatch(r"0\.[1-9]", a)]
     assert len(plain) == COURSE.count

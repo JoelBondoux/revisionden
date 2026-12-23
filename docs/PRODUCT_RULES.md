@@ -531,7 +531,7 @@ with a check constraint). It appears in the family data download. Existing enrol
 - **Numeric answers** also read the unicode minus and dashes (`−1`, `–1`) as a minus, a mixed
   number (`1 1/3` is 4/3, never 11/3; `withoutUnit`, `withMinus` in
   `packages/core/src/answer-format.ts`), and an answer typed with the item's own `answer.unit`:
-  the unit as written (with `^2` or `²`), its words and symbols (`m` or `metres`, `£9600` or
+  the unit as written (with `^2`, `²` or, F58, a plain `2`: `68 cm3` for cm³), its words and symbols (`m` or `metres`, `£9600` or
   `9600 pounds` for pounds, `100p` for pence, `4 h` for hours; F25 adds `°` as degrees or deg,
   ml (mL, millilitres), mg, `%` (percent, per cent), days, N/m² (N/m^2, newtons per square
   metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words;
@@ -691,8 +691,12 @@ question, the normal lesson runs. Only ordinary answers count.
 Puzzle text states only maths a source item states (lead ruling, 22 Dec): the prompt is the
 item's own, every hint is the item's own hint, a solved puzzle shows the item's explanation, and
 anything else is interface text that states no maths. Core and component tests reject digits,
-relation symbols and maths words in interface text. The two shares are hatched and dotted, each
-with a label, never colour alone. Nothing is stored per move.
+relation symbols and maths words in interface text. The two shares are solid colours from the
+look (owner, 23 Dec): a strong and a light tint of its primary, or in dark looks a deeper shade of
+its surface for the second share, so they differ in lightness. Each share also has its own label
+and, in the two-bar view, its own row, so meaning never rests on colour alone. Text on a fill reads
+4.5:1, and edges, group outlines and unit lines 3:1, in every look, light and dark
+(`e2e/tests/bar-model-fills.spec.ts`). Nothing is stored per move.
 
 AP7 reuses the bar model for N11 (0007, 0001, 0005) and N12 (0008, 0001, 0007), same rules. A
 fraction question (N11 0007, 0001) has no value stage and reads each share as a fraction of the
@@ -703,6 +707,29 @@ form, worked out by cross-multiplying (`equalFractions`, `judgeFraction`; 9/24 =
 puzzle shows the item's explanation when the pupil built the item's own bar; after a finer split it
 shows the pupil's own bar worked out ("There are 10 parts, so one part is 20 ÷ 10 = 2. …"), then
 the item's explanation unchanged after "Another way:" (`solvedText`; Codex on #1097).
+
+AP7b adds R4 (ratio notation), same rules. 0110 (2 : 7) asks how many parts there are, so the
+split is the answer and only the item's own count is right. 0101 (12 : 18, simplest form) and
+0111 (3 : 12 as 1 : n) use a two-bar view: one bar of blocks per share, the same block size on
+both, and the pupil chooses a group size. The live line works out what the groups make ("Groups of
+6: 12 is 2 groups and 18 is 3 groups, so 12 : 18 = 2 : 3.", or which bar leaves blocks over;
+`groupText`). Only the grouping the question asks for is right (`judgeGroups`): simplest form when
+the group counts share no factor, 1 : n when the first bar is one group, so the solved text is the
+item's explanation. Left-over blocks are empty with a dashed outline, and groups are outlined,
+never colour alone.
+
+AP8 adds R9 (percentage change) as a percentage bar in the bar-model family, same rules: the bar
+is 100% of the original, split into parts of a whole percentage (`percent-bar.ts`). 0102 (£45 less
+20%) and 0106 (20 cm to 27 cm) value one part, then grow or shrink the bar; 0108 (£68 after 15%
+off) has the original as "?", so the pupil marks the 85% first, then values a part from £68.
+Any fair split is accepted. A fair split that cannot show the change as whole parts (20 cm in ten
+parts for a 7 cm rise) is not a miss: Pip says so and the pupil splits again. While the original
+is "?", a split is judged only on 85% being whole parts and £68 sharing evenly, and the slider
+stops at £68, so nothing gives away £80. In 0106 the live line shows amounts only ("27 parts = 27
+cm"), never a percentage. A solved bar shows the pupil's own working, then the item's explanation
+after "Another way:". Parts taken away are empty with a dashed outline, parts past the start take the second
+share's colour with a heavy edge, and "Where it started" marks 100%. 0108 is typed working, so R9's puzzles appear only
+where a maths engine is connected.
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true
@@ -1203,7 +1230,9 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   Pip; the row wraps at 320px with text at 200%), or in the layout's Pip row when a lesson screen
   has no header of its own, so it never floats over a question, answer box or puzzle (lead's
   request, 22 Dec; `e2e/tests/lesson-bug-button.spec.ts`); the lesson's header sits outside its answer form, so sending a
-  bug report never submits or re-sends the answer (Codex on #1096); on other focused and public screens
+  bug report never submits or re-sends the answer (Codex on #1096); a puzzle's own button styles
+  apply only below its header, so Pip and the bug button look the same in every puzzle as in an
+  ordinary lesson (`e2e/tests/puzzle-header-buttons.spec.ts`); on other focused and public screens
   (welcome, About) it sits in a corner, with room left below the page. It is hidden during timed papers and Test mode
   questions. It opens the bug report
   sheet straight away, with the current screen filled in. Students can turn the icon off in

@@ -1771,6 +1771,15 @@
               "title": "The national grid and efficient transmission",
               "spec_ref": ["DfE-P6.4.3"],
               "board_spec_ref": [],
+              "learning_points": [
+                {
+                  "id": "gcse-physics-6-4-3-lp-core"
+                },
+                {
+                  "id": "gcse-physics-6-4-3-lp-higher",
+                  "tier": "higher"
+                }
+              ],
               "citations": [
                 {
                   "source_type": "dfe_subject_content",

@@ -8,6 +8,7 @@ import bank from '../../../content/items/gcse-maths-higher/ratio/r5.json';
 import fractionsInRatio from '../../../content/items/gcse-maths-higher/number/n11.json';
 import operators from '../../../content/items/gcse-maths-higher/number/n12.json';
 import ratios from '../../../content/items/gcse-maths-higher/ratio/r4.json';
+import percentages from '../../../content/items/gcse-maths-higher/ratio/r9.json';
 
 const topic = 'gcse-maths-h-r5';
 const tree = {
@@ -142,6 +143,7 @@ it('never offers a bar-model source as a confidence question after a miss in ano
 it.each([
   ['n11', fractionsInRatio],
   ['n12', operators],
+  ['r4', ratios],
 ] as const)('previews the %s bar model from its own sources', async (short, list) => {
   const id = 'gcse-maths-h-' + short;
   const t = await createTestContext({ serveDraftContent: true });
@@ -166,5 +168,49 @@ it.each([
     expect(result.items.length).toBeGreaterThan(0);
   } finally {
     await t.close();
+  }
+});
+
+it('previews the R9 percentage bars only when typed working can be served (AP8)', async () => {
+  // R9 0108 is typed working, which is only served when a maths engine can mark it.
+  const id = 'gcse-maths-h-r9';
+  for (const engine of [true, false]) {
+    const t = await createTestContext({
+      serveDraftContent: true,
+      ...(engine
+        ? {
+            mathsEngine: {
+              async checkWorking() {
+                return { firstWrongLine: 0, finalAnswerCorrect: false };
+              },
+            },
+          }
+        : {}),
+    });
+    try {
+      await syncContent(t.db, {
+        topicTrees: [{ ...testTopicTree, topics: [{ id, title: 'r9', spec_ref: ['R9'] }] }],
+        items: verified([...percentages]),
+      });
+      const { headers, studentId } = await t.familyStudent('bar_r9');
+      await t.db.insert(mastery).values({ studentId, topicId: id, value: 0.3 });
+      const r = await t.app.request('/v1/student/learn/lesson?topicId=' + id + '&count=3', {
+        headers,
+      });
+      const result = LessonResponseSchema.parse(await r.json());
+      if (!engine) {
+        expect(result.barModel).toBeUndefined();
+        continue;
+      }
+      expect(result.barModel).toEqual({
+        topic: 'r9',
+        hints: barModel.lessons.r9.map((s) => percentages.find((i) => i.id === s.source)!.hint),
+      });
+      for (const step of barModel.lessons.r9)
+        expect(result.items.map((i) => i.contentId)).not.toContain(step.source);
+      expect(result.items.length).toBeGreaterThan(0);
+    } finally {
+      await t.close();
+    }
   }
 });

@@ -66,7 +66,8 @@
     display: grid;
     place-items: center;
   }
-  & button:not(.pip-home) {
+  /* Not the header: Pip and the bug button keep their own look. */
+  & > :not(header) button {
     color: inherit;
     background: var(--color-surface);
     border: 2px solid var(--color-text);
@@ -126,7 +127,7 @@
   & .fg-actions .fg-go,
   & .fg-board .fg-product[aria-pressed='true'],
   & .fg-board [data-lit='true'],
-  & button[aria-pressed='true'] {
+  & > :not(header) button[aria-pressed='true'] {
     background: var(--color-primary);
     color: var(--color-text-on-primary);
   }
@@ -135,17 +136,17 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  & button[aria-pressed='true'] {
+  & > :not(header) button[aria-pressed='true'] {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  & button:disabled {
+  & > :not(header) button:disabled {
     cursor: default;
   }
   & .fg-go:disabled {
     opacity: 0.65;
   }
-  & button:focus-visible {
+  & > :not(header) button:focus-visible {
     outline: 3px solid var(--color-text);
     outline-offset: 2px;
   }

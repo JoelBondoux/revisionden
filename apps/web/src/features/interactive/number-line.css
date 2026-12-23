@@ -44,7 +44,8 @@
     text-align: center;
     text-wrap: balance;
   }
-  & button:not(.pip-home) {
+  /* Not the header: Pip and the bug button keep their own look. */
+  & > :not(header) button {
     font: inherit;
     font-weight: 700;
     min-width: 44px;
@@ -56,7 +57,7 @@
     padding: 6px 10px;
     cursor: pointer;
   }
-  & button[aria-pressed='true'] {
+  & > :not(header) button[aria-pressed='true'] {
     background: var(--color-primary-soft);
     box-shadow: inset 0 -5px var(--line-edge);
     text-decoration: underline;
