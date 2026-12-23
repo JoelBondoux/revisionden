@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { LessonBugButton } from '../feedback/BugButton';
-import { lineDraw, linePlotter, type LessonResponse } from '@revisionden/core';
-import { LessonPip } from '../juice/pip/LessonPip';
+import { lineDraw, linePlotter } from '@revisionden/core';
+import { PlotHeader, type Preview, type Props } from './plot-parts';
+import { CurvePuzzle } from './CurveReader';
 import './line-plotter.css';
 
-type Preview = NonNullable<LessonResponse['linePlotter']>;
 type Point = linePlotter.Point;
 const { ui, RANGE } = linePlotter;
 const PAD = 0.9;
@@ -141,28 +140,6 @@ function Grid({
         </g>
       ))}
     </svg>
-  );
-}
-
-type Props = { lesson: Preview; index: number; next: () => void };
-
-function PlotHeader({ lesson, index, done }: { lesson: Preview; index: number; done: boolean }) {
-  return (
-    <header>
-      <LessonPip />
-      <div>
-        <b>{ui[lesson.topic]}</b>
-        <p>Puzzle {index + 1} of 3</p>
-      </div>
-      <span aria-hidden="true">
-        {[0, 1, 2].map((n) => (
-          <span key={n} className={n < index || (n === index && done) ? 'won' : ''}>
-            ★
-          </span>
-        ))}
-      </span>
-      <LessonBugButton />
-    </header>
   );
 }
 
@@ -351,6 +328,7 @@ function LinePuzzle({ lesson, index, next, task }: Props & { task: lineDraw.Line
 
 function Puzzle(props: Props) {
   const task = linePlotter.lessons[props.lesson.topic][props.index]!;
+  if (linePlotter.isCurve(task)) return <CurvePuzzle {...props} task={task} />;
   return linePlotter.isLine(task) ? (
     <LinePuzzle {...props} task={task} />
   ) : (

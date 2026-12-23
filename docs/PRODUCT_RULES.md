@@ -689,6 +689,21 @@ into the item's own equation ("(0, 4): 2 × 4 = 8 and 6 × 0 + 8 = 8, so it fits
 says the pupil's two points and step, then the item's explanation after "Another way:". The
 pupil's line is solid, a given line dashed, and both reach 3:1 against the card in every look.
 Point and move buttons wrap onto whole words at large text sizes.
+
+AP10 adds a curve reader to the line plotter for A12 (0109, 0104, 0106), same rules
+(`packages/core/src/interactive/curve-reader.ts`). Each puzzle has its own axes: y = x³ for x from
+−3 to 3 and y from −10 to 10; four graphs for 0104 on −3 to 3 by −4 to 4; y = sin x for 0° to 360°
+and y from −1.5 to 1.5, with the ° sign on x. Gridlines fall on every whole number (every 0.5 for
+sine) and every second one is numbered; numbers sit outside the plotting area, so they never cover a
+curve, the marker or a guide. In 0109 and 0106 the pupil slides a marker along the curve to the x
+the item names (stopping in the wrong place says so, with no hint, and is not a miss), then sets the
+reading on the y-axis with a slider or Lower and Higher. In 0104 the pupil shows the item's four
+graphs in any order, as often as they like, slides to x = 0, and picks one; at x = 0, y = 1/x says
+plainly that it has no point there. The curve's y value is never printed before a correct Check: a
+screen reader instead hears how many gridlines from the x-axis the guide meets ("8 lines below the
+x-axis"), as a sighted pupil counts them. Solved: the pupil's reading, then the item's explanation
+after "Another way:" when it has one (0106 has none). Powers show as superscripts (2ˣ, x³).
+Curve, gridlines and guides reach 3:1 and the numbers 4.5:1 against the card in every look.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,

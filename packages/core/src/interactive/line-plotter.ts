@@ -3,8 +3,9 @@
  * item's prompt; the checks are pure functions here, so the web component only draws.
  */
 import * as draw from './line-draw';
+import * as curves from './curve-reader';
 
-export const topics = ['a8', 'a9', 'a10'] as const;
+export const topics = ['a8', 'a9', 'a10', 'a12'] as const;
 export type Topic = (typeof topics)[number];
 /** The grid runs from −RANGE to RANGE on both axes. */
 export const RANGE = 5;
@@ -35,6 +36,18 @@ export const ui = {
   first: 'First point',
   second: 'Second point',
   which: 'Point to move',
+  a12: 'Read the curve',
+  slide: 'Slide along the curve',
+  slideHow: 'Slide the marker to where the question asks, then check.',
+  notThere: 'That is not where the question asks. Slide on, then check again.',
+  read: 'Set your reading',
+  readHow: 'Follow the guide across and set the reading it meets.',
+  lower: 'Lower',
+  higher: 'Higher',
+  reading: 'Your reading',
+  graphs: 'The graphs',
+  pickThis: 'Pick this graph',
+  chooseHow: 'Choose a graph to look at, slide along it, then pick the one the question asks for.',
   how: 'Drag the point, or move it with the buttons.',
   point: 'Your point',
   left: 'Left',
@@ -49,8 +62,12 @@ export const ui = {
 
 /** AP9 (A9, A10): a line through points the pupil places, in `line-draw.ts`. */
 export type LineTask = draw.LineTask;
-export type Task = PlotTask | LineTask;
+/** AP10 (A12): reading a curve, in `curve-reader.ts`. */
+export type CurveTask = curves.CurveTask;
+export type Task = PlotTask | LineTask | CurveTask;
 export const isLine = (task: Task): task is LineTask => 'kind' in task && task.kind === 'line';
+export const isCurve = (task: Task): task is CurveTask =>
+  'kind' in task && (task.kind === 'read' || task.kind === 'pick');
 
 const a8: readonly [PlotTask, PlotTask, PlotTask] = [
   {
@@ -83,8 +100,8 @@ const a8: readonly [PlotTask, PlotTask, PlotTask] = [
       'The fourth corner lines up with the other corners. It has the same x-coordinate as (−2, 3) and the same y-coordinate as (5, −1), so it is (−2, −1).',
   },
 ];
-/** Three puzzles a topic: points (A8), then lines (A9, A10). */
-export const lessons = { a8, a9: draw.lessons.a9, a10: draw.lessons.a10 };
+/** Three puzzles a topic: points (A8), lines (A9, A10), then curves (A12). */
+export const lessons = { a8, a9: draw.lessons.a9, a10: draw.lessons.a10, a12: curves.lessons };
 
 /** The line-plotter topic behind a GCSE Maths Higher topic id, if it has one. */
 export const plotTopicOf = (topicId: string): Topic | undefined =>

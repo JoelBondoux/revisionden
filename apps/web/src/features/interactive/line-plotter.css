@@ -175,6 +175,60 @@
     flex: 1 1 max-content;
     overflow-wrap: normal;
   }
+  /* AP10 curve reader: its own axes, in screen units. Numbers sit outside the plotting area, so
+     they never cover the curve, the marker or a guide. */
+  & .curve-graph {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    user-select: none;
+  }
+  & .curve-stage {
+    text-align: center;
+    font-weight: 700;
+    color: var(--plot-ink);
+  }
+  & .plot-gridline {
+    /* Opaque, and at least 3:1 against the card in every look, as the grid lines are. */
+    stroke: color-mix(in srgb, var(--plot-edge) 60%, var(--plot-fill));
+    stroke-width: 0.75;
+  }
+  & .plot-axisline {
+    stroke: var(--plot-edge);
+    stroke-width: 2.2;
+  }
+  & .curve-number {
+    fill: var(--plot-edge);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  & .curve-line {
+    fill: none;
+    stroke: var(--plot-ink);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  & .curve-guides line {
+    stroke: var(--plot-edge);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 4;
+  }
+  & .curve-marker {
+    fill: var(--color-primary-soft);
+    stroke: var(--plot-ink);
+    stroke-width: 3;
+  }
+  & .curve-reading {
+    fill: var(--plot-fill);
+    stroke: var(--plot-edge);
+    stroke-width: 2.5;
+  }
+  & .curve-set input[type='range'] {
+    flex: 2 1 6rem;
+    min-height: 44px;
+    accent-color: var(--plot-ink);
+  }
   & .plot-actions {
     display: flex;
     gap: 8px;
