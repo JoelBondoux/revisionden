@@ -1,20 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
-import { numberLine, type LessonResponse } from '@revisionden/core';
+import { numberLine, placeValue, type LessonResponse } from '@revisionden/core';
 import { InequalitySteps } from './InequalitySteps';
 import { IntervalPuzzle } from './IntervalLine';
 import { PuzzleHeader } from './PuzzleHeader';
+import { PlaceValuePuzzle } from './PlaceValue';
 import './number-line.css';
 
 type Preview = NonNullable<LessonResponse['numberLine']>;
-type Task = (typeof numberLine.lessons)[numberLine.Topic][number];
+type Task = ReturnType<typeof numberLine.lineTask>;
 const { ui } = numberLine;
-const titles = { n1: ui.n1, p3: ui.p3, a22: ui.a22, n16: ui.n16, n15: ui.n15 };
+const titles = {
+  n1: ui.n1,
+  p3: ui.p3,
+  a22: ui.a22,
+  n16: ui.n16,
+  n15: ui.n15,
+  n2: placeValue.ui.n2,
+};
 const instructions = {
   n1: ui.slideN1,
   p3: ui.slideP3,
   a22: ui.slideA22,
   n16: ui.slideN1,
   n15: ui.slideN15,
+  n2: placeValue.ui.how,
 };
 const sides = ['left', 'right'] as const;
 function Track({
@@ -92,7 +101,7 @@ function Track({
   );
 }
 function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next: () => void }) {
-  const task = numberLine.lessons[lesson.topic][index]!;
+  const task = numberLine.lineTask(lesson.topic, index);
   const [drawing, setDrawing] = useState(!task.region);
   const [shaded, setShaded] = useState(false);
   const [incorrect, setIncorrect] = useState(false);
@@ -195,6 +204,8 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
 /** A two-ended answer gets the interval puzzle; every other task gets the single marker. */
 function Shown(props: { lesson: Preview; index: number; next: () => void }) {
   const task = numberLine.lessons[props.lesson.topic][props.index]!;
+  if (numberLine.isShift(task))
+    return <PlaceValuePuzzle {...props} task={task} title={titles[props.lesson.topic]} />;
   return task.interval ? (
     <IntervalPuzzle {...props} title={titles[props.lesson.topic]} />
   ) : (

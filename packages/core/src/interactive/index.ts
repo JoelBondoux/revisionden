@@ -9,3 +9,4 @@ export * as factorGrid from './factor-grid';
 export * as percentBar from './percent-bar';
 export * as lineDraw from './line-draw';
 export * as curveReader from './curve-reader';
+export * as placeValue from './place-value';

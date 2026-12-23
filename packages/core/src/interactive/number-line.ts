@@ -1,5 +1,7 @@
 /** J18 number line previews. Integer ticks keep tenths, thousandths and fifteenths exact. */
-export const topics = ['n1', 'p3', 'a22', 'n16', 'n15'] as const;
+import * as place from './place-value';
+
+export const topics = ['n1', 'p3', 'a22', 'n16', 'n15', 'n2'] as const;
 export type Topic = (typeof topics)[number];
 export type Choice = { tick: number; side: 'left' | 'right'; closed: boolean };
 export type Sign = '<' | '>' | '≤' | '≥';
@@ -81,7 +83,12 @@ const add = (k: number): Op => ({ kind: 'add', k });
 const mul = (k: number): Op => ({ kind: 'mul', k });
 const div = (k: number): Op => ({ kind: 'div', k });
 type Sequence = readonly [Task, Task, Task];
-export const lessons: Record<Topic, Sequence> = {
+/** AP12 (N2): the place-value slider, in `place-value.ts`. */
+export type Shift = place.Shift;
+export const isShift = (task: Task | Shift): task is Shift =>
+  'kind' in task && task.kind === 'shift';
+type LineTopic = Exclude<Topic, 'n2'>;
+const lineLessons: Record<LineTopic, Sequence> = {
   n1: [
     {
       source: 'gcse-maths-h-n1-0009',
@@ -275,6 +282,14 @@ export const lessons: Record<Topic, Sequence> = {
     },
   ],
 };
+/** Three puzzles a topic: the number-line topics, then the N2 place-value slider. */
+export const lessons = { ...lineLessons, n2: place.lessons };
+/** A number-line puzzle by topic and place; a place-value one is not a number-line task. */
+export function lineTask(topic: Topic, index: number): Task {
+  const task = lessons[topic][index]!;
+  if (isShift(task)) throw new Error('A place-value puzzle is not drawn on a number line.');
+  return task;
+}
 /** The number-line topic behind a GCSE Maths Higher topic id, if it has one. */
 export const lineTopicOf = (topicId: string): Topic | undefined =>
   topics.find((t) => topicId === 'gcse-maths-h-' + t);
