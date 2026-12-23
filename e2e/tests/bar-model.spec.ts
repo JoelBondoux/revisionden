@@ -383,3 +383,32 @@ for (const width of [390, 320])
       );
       expect(broken).toEqual([]);
     });
+
+test('r9: Lower and Higher keep whole words at 320 px with 200% text, and Check stays in view', async ({
+  page,
+}) => {
+  test.skip(page.viewportSize()!.width !== 390, 'one device is enough');
+  const { area, press } = await percentPage(page, 320);
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).fontSize))
+    .toBe('32px');
+  // 0102: split into five, then the value row.
+  await press('Another part', 4);
+  await press('Check');
+  await expect(area.getByRole('slider')).toBeVisible();
+  const broken = await page.evaluate(() =>
+    Array.from(document.querySelectorAll<HTMLElement>('.bar-controls > button'))
+      .filter((b) => {
+        const range = document.createRange();
+        range.selectNodeContents(b);
+        return new Set(Array.from(range.getClientRects()).map((r) => Math.round(r.top))).size > 1;
+      })
+      .map((b) => b.textContent),
+  );
+  expect(broken).toEqual([]);
+  const check = area.getByRole('button', { name: 'Check', exact: true });
+  await check.scrollIntoViewIfNeeded();
+  await expect(check).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
