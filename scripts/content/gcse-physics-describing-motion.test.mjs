@@ -115,3 +115,42 @@ test('every physics describing motion question keeps its marks and its right ans
   );
   assert.deepEqual(found, DESCRIBING_MOTION_KEYS);
 });
+
+// The prompt's own figures must give the answer, so a slip in either one fails here. Left out:
+// questions with no figures to work from (counting forces, a typical value to recall).
+const largest = (values) => values.indexOf(Math.max(...values));
+// The option nearest the worked value, each size of number compared as a ratio.
+const closest = (value, options, sizes = {}) => {
+  const gaps = options.map((option) => {
+    const [, number, unit] = /(\d[\d ]*(?:\.\d+)?) (\S+?),?(?: |$)/.exec(option);
+    return Math.abs(Math.log((Number(number.replaceAll(' ', '')) * (sizes[unit] ?? 1)) / value));
+  });
+  return gaps.indexOf(Math.min(...gaps));
+};
+const DESCRIBING_MOTION_SUMS = {
+  'gcse-physics-3-1-2-0101': ([t, v], options) => closest(v / t, options),
+  'gcse-physics-3-1-2-0104': ([minutes], options) =>
+    closest((1.3 * minutes * 60) / 1000, options, { km: 1, m: 0.001 }),
+  'gcse-physics-3-1-2-0106': ([t, p, q, r]) =>
+    ['P', 'Q', 'R'][[p, q, r].findIndex((d) => d / t >= 4.5 && d / t <= 6.7)],
+  'gcse-physics-3-1-4-0101': ([d, a, b, c]) => d / ((a + b + c) / 3),
+  'gcse-physics-3-1-4-0102': (n) => largest([n[4] - n[2], n[6] - n[4], n[8] - n[6], n[10] - n[8]]),
+  'gcse-physics-3-1-4-0103': ([card, t1, gap, t2]) => (card / t2 - card / t1) / gap,
+  'gcse-physics-3-4-1-0101': ([v, t]) => ((v * 1000) / 3600) * t,
+  'gcse-physics-3-4-1-0102': ([mm, s, hours]) => (mm * ((hours * 3600) / s)) / 1000,
+};
+
+test('the figures in each physics describing motion question give its answer', () => {
+  const numbers = (text) =>
+    [...text.matchAll(/\d+(?: \d{3}(?!\d))*(?:\.\d+)?/g)].map((m) =>
+      Number(m[0].replaceAll(' ', '')),
+    );
+  const items = setItems();
+  for (const [id, work] of Object.entries(DESCRIBING_MOTION_SUMS)) {
+    const item = items.find((i) => i.id === id);
+    const result = work(numbers(item.prompt), item.options);
+    if (item.type === 'multiple_choice') assert.equal(result, item.answer.option, id);
+    else if (item.type === 'short_answer') assert.equal(result, item.answer.accepted[0], id);
+    else assert.ok(Math.abs(result - Number(item.answer.value)) < 1e-6, `${id}: ${result}`);
+  }
+});

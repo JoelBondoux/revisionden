@@ -403,7 +403,13 @@
         "Q is cycling",
         "Q is the cyclist",
         "person Q is cycling",
-        "Q is most likely to be cycling"
+        "Q is most likely to be cycling",
+        "it's Q",
+        "it’s Q",
+        "its Q",
+        "it is person Q",
+        "it's person Q",
+        "it’s person Q"
       ]
     },
     "marks": 1,

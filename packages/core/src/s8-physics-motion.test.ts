@@ -78,3 +78,35 @@ describe('GCSE physics describing motion questions, more forms a student may typ
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
   });
 });
+
+describe('GCSE physics describing motion questions, units in words and short sentences', () => {
+  it.each([
+    ['gcse-physics-3-1-2-0103', '9.8 metres per second squared'],
+    ['gcse-physics-3-1-2-0105', '5.6 metres per second'],
+    ['gcse-physics-3-1-4-0101', '0.5 metres per second'],
+    ['gcse-physics-3-1-4-0103', '0.5 metres per second squared'],
+    ['gcse-physics-3-4-1-0101', '150 metres'],
+    ['gcse-physics-3-4-1-0102', '5.4 metres'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-3-1-2-0106', "it's Q"],
+    ['gcse-physics-3-1-2-0106', 'it’s Q'],
+    ['gcse-physics-3-1-2-0106', 'its Q'],
+    ['gcse-physics-3-1-2-0106', 'it is person Q'],
+    ['gcse-physics-3-1-2-0106', "it's person Q"],
+    ['gcse-physics-3-1-2-0106', 'it’s person Q'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-3-1-2-0106', 'P'],
+    ['gcse-physics-3-1-2-0106', 'R'],
+    ['gcse-physics-3-1-2-0106', 'P and Q'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(false);
+  });
+});
