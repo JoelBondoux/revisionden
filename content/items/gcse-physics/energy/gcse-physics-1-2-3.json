@@ -286,7 +286,7 @@
     "answer": { "value": "1350", "unit": "J" },
     "verify": { "expression": "(45 - 18)*50" },
     "marks": 2,
-    "mark_scheme": ["M1 for 45 − 18", "A1 for 1350"],
+    "mark_scheme": ["M1 for 45 − 18 (or 45 × 50 and 18 × 50)", "A1 for 1350"],
     "hint": "First find how much less energy is wasted in one turn.",
     "explanation": "In each turn, 45 − 18 = 27 J less is wasted. In 50 turns that is 27 × 50 = 1350 J. Lubrication reduces the unwanted energy transfer but does not stop it completely.",
     "source_ref": "DfE GCSE physics subject content DfE-P1.2.3",

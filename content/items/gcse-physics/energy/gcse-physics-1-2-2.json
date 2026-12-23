@@ -75,7 +75,7 @@
     "difficulty": 1,
     "learning_point": "gcse-physics-1-2-2-lp-energy-dissipated",
     "expected_seconds": 45,
-    "prompt": "Whenever a system changes, some energy ends up stored in less useful ways. Which scientific word, beginning with d, describes this?",
+    "prompt": "Whenever a system changes, some energy ends up stored in less useful ways. Which scientific word, beginning with \"diss\", describes this?",
     "answer": {
       "accepted": [
         "dissipation",
@@ -87,7 +87,7 @@
       ]
     },
     "marks": 1,
-    "hint": "The word starts with \"diss\".",
+    "hint": "The word means spread out, so that it is less useful.",
     "explanation": "The energy is dissipated. This happens in every system change: the energy still exists, but it is stored in less useful ways.",
     "source_ref": "DfE GCSE physics subject content DfE-P1.2.2",
     "checked_by": ["author"],

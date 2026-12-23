@@ -63,3 +63,15 @@ test('the insulation questions keep to what the source says: insulation and heat
     );
   }
 });
+
+test('the dissipation question gives enough letters to rule out "degraded"', () => {
+  const item = setItems().find((i) => i.id === 'gcse-physics-1-2-2-0102');
+  assert.match(item.prompt, /beginning with "diss"/);
+  assert.ok(!item.answer.accepted.includes('degraded'));
+});
+
+test('the mark schemes allow the other valid method', () => {
+  const scheme = (id) => setItems().find((i) => i.id === id).mark_scheme;
+  assert.ok(scheme('gcse-physics-1-2-4-0103').includes('M1 for 36 − 8 (or 48 − 20)'));
+  assert.ok(scheme('gcse-physics-1-2-3-0105').includes('M1 for 45 − 18 (or 45 × 50 and 18 × 50)'));
+});
