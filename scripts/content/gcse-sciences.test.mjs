@@ -337,3 +337,42 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
   assert.equal(new URL(avogadro.citations[0].url).hostname, 'www.bipm.org');
   assert.match(avogadro.statement, /6\.02214076 × 10\^23/);
 });
+
+// Physics set 2 (S8): energy resources and choosing equations. Written by hand.
+const PHYSICS_RESOURCES = {
+  'gcse-physics-1-2-5': 3,
+  'gcse-physics-1-2-6': 4,
+  'gcse-physics-1-3-1': 3,
+  'gcse-physics-2-5-2': 2,
+};
+const physicsResourceItems = () =>
+  content.items
+    .flatMap((f) => (Array.isArray(f.data) ? f.data : [f.data]))
+    .filter((i) => i.topic in PHYSICS_RESOURCES && !i.template);
+
+test('the physics energy resources set has 12 draft questions, every quote found and every sum checked', () => {
+  const counts = {};
+  for (const i of physicsResourceItems()) {
+    counts[i.topic] = (counts[i.topic] ?? 0) + 1;
+    const passed = (name) =>
+      i.verification.checks.some((c) => c.name === name && c.result === 'pass');
+    assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(!passed('human-approval'), i.id);
+    assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
+  }
+  assert.deepEqual(counts, PHYSICS_RESOURCES);
+});
+
+test('the energy resources questions keep to what their sources say', () => {
+  const items = physicsResourceItems();
+  assert.ok(items.length > 0);
+  for (const i of items) {
+    const words = JSON.stringify([i.prompt, i.options, i.hint, i.explanation]);
+    assert.doesNotMatch(words, /run out|\bsafe\b|\bbest source\b|biomass|wave power/i, i.id);
+    if (i.topic === 'gcse-physics-1-2-6')
+      assert.match(i.prompt, /\bUK\b.*\b20\d\d\b|\b20\d\d\b.*\bUK\b/, i.id);
+    if (/gravitational/i.test(i.explanation))
+      assert.match(i.prompt, /gravitational field strength is 10 N\/kg/, i.id);
+  }
+});

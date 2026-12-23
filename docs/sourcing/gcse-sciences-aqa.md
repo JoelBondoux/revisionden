@@ -257,6 +257,31 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   methane equation). This is the standard meaning of atom economy and what the approved
   definition's wording covers; it is why a one-product equation gives 100%.
 
+## Physics set 2: energy resources and choosing equations
+
+**12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`
+(DfE-P1.2.5, 1.2.6, 1.3.1 and 2.5.2). The calculations rest on the DfE GCSE text. The lead cleared
+these gov.uk documents the same day, all under the Open Government Licence v3.0:
+
+- **National Planning Policy Framework** (August 2026, glossary, page 114): what renewable energy is.
+  Ask which source fits the definition. Biomass is not the thing being tested.
+- **National Policy Statement for Energy, EN-1** (December 2025, pages 32 and 37): wind and solar need
+  other supply alongside them, and nuclear is continuous. Facts about supply only, never which source
+  is best. Page 38 also calls tidal "relatively predictable" (not used yet); leave wave power out,
+  because the next sentence ties it to the wind.
+- **UK Energy in Brief 2025** (page 29): generation by fuel. Every question names the UK and the year
+  and gives the figures. The figures were checked by eye against the table in the PDF.
+- **Digest of UK Energy Statistics 2026, chapter 6** (page 9): for 2016 only, lower wind speeds, sun
+  hours and rainfall kept renewable output flat although capacity grew.
+
+1 N m = 1 J follows from the approved work done equation (force in N × distance in m gives J).
+
+**Gaps, no source yet, so no questions:**
+
+- That fossil fuels and nuclear fuel are non-renewable, or will run out.
+- Which fuels count as fossil fuels.
+- What each source is used for besides electricity (transport, heating).
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
