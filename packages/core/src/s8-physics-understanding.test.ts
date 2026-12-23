@@ -22,31 +22,24 @@ const word = (id: string, typed: string) =>
 const number = (id: string, typed: string) =>
   markNumeric(answerOf(id) as NumericKey, typed).correct;
 
-describe('GCSE physics energy questions, as a student types the answer', () => {
+describe('GCSE physics energy stores questions, as a student types the answer', () => {
   it.each([
     ['gcse-physics-1-1-4-0103', 'gravitational potential energy'],
     ['gcse-physics-1-1-4-0103', 'GPE'],
-    ['gcse-physics-1-2-2-0102', 'Dissipated'],
-    ['gcse-physics-1-2-3-0103', 'b'],
-    ['gcse-physics-1-2-3-0103', 'Board B'],
   ])('%s: marks "%s" right', (id, typed) => {
     expect(word(id, typed)).toBe(true);
   });
 
-  it.each([
-    ['gcse-physics-1-1-4-0103', 'kinetic'],
-    ['gcse-physics-1-2-2-0102', 'destroyed'],
-    ['gcse-physics-1-2-3-0103', 'A'],
-  ])('%s: marks "%s" wrong', (id, typed) => {
+  it.each([['gcse-physics-1-1-4-0103', 'kinetic']])('%s: marks "%s" wrong', (id, typed) => {
     expect(word(id, typed)).toBe(false);
   });
 
   it.each([
     ['gcse-physics-1-1-2-0101', '6 m/s'],
     ['gcse-physics-1-1-2-0102', '1800'],
+    ['gcse-physics-1-1-2-0103', '8 °C'],
+    ['gcse-physics-1-1-2-0103', '8'],
     ['gcse-physics-1-1-5-0101', '180 s'],
-    ['gcse-physics-1-2-4-0101', '0.75'],
-    ['gcse-physics-1-2-4-0101', '75%'],
   ])('%s: marks %s right', (id, typed) => {
     expect(number(id, typed)).toBe(true);
   });

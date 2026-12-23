@@ -63,7 +63,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
-          "at": "2026-12-23T01:00:00Z",
+          "at": "2026-12-23T02:15:54Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
         },
         {
@@ -71,15 +71,15 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T01:10:00Z",
-          "notes": "The engine worked out the expression, built from the numbers in the question, and it equals the answer exactly."
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T01:07:32Z",
+          "at": "2026-12-23T02:16:11Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -165,7 +165,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
-          "at": "2026-12-23T01:00:00Z",
+          "at": "2026-12-23T02:15:54Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
         },
         {
@@ -173,16 +173,95 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T01:10:00Z",
-          "notes": "The engine worked out the expression, built from the numbers in the question, and it equals the answer exactly."
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T01:07:34Z",
+          "at": "2026-12-23T02:16:14Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 4: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-1-2-0103",
+    "topic": "gcse-physics-1-1-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-1-1-2-lp-linking-energy-changes",
+    "expected_seconds": 150,
+    "prompt": "A blunt drill bit rubs against a metal block of mass 0.5 kg. The drill does 1800 J of work against friction, and all of this energy heats the block. The specific heat capacity of the metal is 450 J/kg °C. Calculate the rise in temperature of the block. Give your answer in degrees Celsius (°C).",
+    "answer": { "value": "8", "unit": "°C" },
+    "verify": { "expression": "1800/(0.5*450)" },
+    "marks": 4,
+    "mark_scheme": [
+      "B1 for 1800 J of energy heating the block",
+      "M1 for 0.5 × 450",
+      "M1 for 1800 ÷ 225",
+      "A1 for 8"
+    ],
+    "hint": "The work done and the energy that heats the block are the same amount.",
+    "explanation": "The block gains 1800 J, so 1800 = 0.5 × 450 × change in temperature. The change in temperature is 1800 ÷ 225 = 8 °C.",
+    "relies_on": ["gcse-physics-result-specific-heat-capacity"],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe and calculate the changes in energy involved when a system is changed by heating (in terms of temperature change and specific heat capacity), by work done by forces and by work done when a current flows",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "change in thermal energy = m x specific heat capacity x change in temperature",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:16Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
