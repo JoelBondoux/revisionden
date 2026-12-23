@@ -2598,6 +2598,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP8 adds R9 (percentage change) as a percentage bar, draft serving only: 0102 (£45 less 20%),
   0106 (20 cm to 27 cm) and 0108 (£68 after 15% off, original unknown). Shown only where a maths
   engine is connected, because 0108 is typed working.
+- Bar-model shares are solid colours from each look, not stripes or dots (owner, 23 Dec): a strong
+  and a light tint of the look's primary (in dark looks, a deeper shade of the surface for the
+  second share). Left-over blocks are empty with a dashed outline. Labels and rows keep meaning off
+  colour alone.
 - AP4 adds a reusable bar-model puzzle, first for GCSE Maths Higher R5 (dividing in a ratio),
   draft serving only (its sources 0111, 0112 and 0101 are drafts), same one-topic weak-spot
   rule. Split the bar, value one part, pick the share. Text comes from the items (prompt, hint,

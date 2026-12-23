@@ -11,7 +11,8 @@ motion and Doodle Diary. Captures are 1× at 390 × 844 unless stated, indexed t
   amounts only ("27 parts = 27 cm"), never the percentage asked for.
 - **0108** (£68 after a 15% reduction): the original is "?", so the pupil first shrinks the bar to
   "17 parts: 85%", then values a part from £68. Nothing gives away £80 before it is built.
-- Parts taken away are dashed and hatched; parts past the start are dotted with a heavy edge;
+- Parts taken away are empty with a dashed outline; parts past the start take the second share's
+  colour with a heavy edge;
   "Where it started" marks 100%. Nothing relies on colour alone.
 
 | Puzzle                    | Light                                                                              | Dark                                     |

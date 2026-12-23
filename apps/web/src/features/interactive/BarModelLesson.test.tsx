@@ -146,7 +146,7 @@ describe('the bar model lesson (AP4)', () => {
     expect(screen.getByText('?')).toBeInTheDocument();
   });
 
-  it('marks each share with a pattern and a label, never colour alone', async () => {
+  it('marks each share by its own label as well as its colour, never colour alone', async () => {
     const user = userEvent.setup();
     render(<BarModelLesson lesson={lesson} onFinish={() => {}} />, { wrapper: MemoryRouter });
     for (let n = 1; n < 5; n++)
