@@ -20,7 +20,3 @@ Captured from the built app in headless Chromium against a stubbed lesson respon
 | Group the bars, Pop Burst dark    | [Before](before-group-pop-burst-dark.png)                                                 | [After](after-group-pop-burst-dark.png)                                                 |
 | Share bar (R5, pick the share)    | [Before](before-share-doodle-diary-light.png)                                             | [After](after-share-doodle-diary-light.png)                                             |
 | Parts in all (R4 0110, solved)    | [Before](before-parts-doodle-diary-light.png)                                             | [After](after-parts-doodle-diary-light.png)                                             |
-
-Not changed, for the owner to decide: the faint ruled lines behind the number line
-(`number-line.css`, `.line-track`): [light](number-line-track-light.png),
-[dark](number-line-track-dark.png).
