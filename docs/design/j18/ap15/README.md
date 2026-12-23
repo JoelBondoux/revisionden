@@ -1,0 +1,16 @@
+# AP15 gallery: two proposed puzzle types, for the owner to see first
+
+Still pictures only: nothing here is built. Each is the real app at 390 × 844 (Doodle Diary,
+light) with the puzzle card replaced by a static mock-up in the app's own styles, using a real
+draft item's own words and numbers.
+
+- **Outcome grid** ([P7 0101](outcome-grid-p7-0101.png)): a grid of the two dice's outcomes; each
+  cell shows its total (live arithmetic of its row and column). The pupil taps the outcomes the
+  question asks for. A marked cell has a thick border and a tick, not just a colour. Pip counts
+  only what is marked ("You have marked 3 of the 36 outcomes."), never whether it is right, before
+  Check. It would serve P7, P6 (counting outcomes), P8 (two dice) and N5.
+- **Frequency tree** ([P9 0101](frequency-tree-p9-0101.png)): the pupil splits the club into the
+  item's groups, then each group, by choosing a box and setting its number with Fewer and More.
+  Each split shows its live sum. A second step would ask the pupil to tap the boxes the question
+  chooses from (the chess players). It would serve P1 and P9, and later P8's expected-frequency
+  items.
