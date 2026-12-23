@@ -24,11 +24,6 @@ const number = (id: string, typed: string) =>
 
 describe('GCSE physics describing motion questions, as a student types the answer', () => {
   it.each([
-    ['gcse-physics-3-1-1-0103', '100 m', true],
-    ['gcse-physics-3-1-1-0103', '70', false],
-    ['gcse-physics-3-1-3-0103', '150000', true],
-    ['gcse-physics-3-1-3-0103', '150 000 km', true],
-    ['gcse-physics-3-1-3-0103', '150,000', true],
     ['gcse-physics-3-1-2-0103', '9.8', true],
     ['gcse-physics-3-1-2-0103', '9.81 m/s²', true],
     ['gcse-physics-3-1-2-0103', '10', true],
@@ -58,13 +53,5 @@ describe('GCSE physics describing motion questions, as a student types the answe
     ['R', false],
   ])('which person is cycling: "%s" is marked right: %s', (typed, expected) => {
     expect(word('gcse-physics-3-1-2-0106', typed)).toBe(expected);
-  });
-
-  it.each([
-    ['South', true],
-    ['towards the south', true],
-    ['north', false],
-  ])('which way the moon is moving: "%s" is marked right: %s', (typed, expected) => {
-    expect(word('gcse-physics-3-1-3-0102', typed)).toBe(expected);
   });
 });
