@@ -396,7 +396,15 @@
     "expected_seconds": 90,
     "prompt": "Three people travel along the same level road. In 10 seconds, P covers 13 m, Q covers 55 m and R covers 250 m. One is walking, one is cycling and one is in a car. Which one is most likely to be cycling? Answer P, Q or R.",
     "answer": {
-      "accepted": ["Q", "person Q"]
+      "accepted": [
+        "Q",
+        "person Q",
+        "it is Q",
+        "Q is cycling",
+        "Q is the cyclist",
+        "person Q is cycling",
+        "Q is most likely to be cycling"
+      ]
     },
     "marks": 1,
     "hint": "Work out each speed, then compare it with the typical speeds you know.",

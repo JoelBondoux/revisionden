@@ -89,3 +89,29 @@ test('physics describing motion: the values in a question match in significant f
     assert.ok(least <= most, `${i.id}: ${words}`);
   }
 });
+
+// Marks for every question, with the right option or the number. A changed key must fail here.
+const DESCRIBING_MOTION_KEYS = {
+  'gcse-physics-3-1-2-0101': [1, 'About 3 m/s²'],
+  'gcse-physics-3-1-2-0102': [1, 'A sprinter who reaches 8.0 m/s in 2.0 s'],
+  'gcse-physics-3-1-2-0103': [1, '9.8'],
+  'gcse-physics-3-1-2-0104': [1, 'About 1.6 km'],
+  'gcse-physics-3-1-2-0105': [1, '5.6'],
+  'gcse-physics-3-1-2-0106': [1],
+  'gcse-physics-3-1-4-0101': [3, '0.5'],
+  'gcse-physics-3-1-4-0102': [1, 'From 10 s to 20 s'],
+  'gcse-physics-3-1-4-0103': [4, '0.5'],
+  'gcse-physics-3-4-1-0101': [3, '150'],
+  'gcse-physics-3-4-1-0102': [3, '5.4'],
+  'gcse-physics-3-4-1-0103': [1, 'One that travels 1.5 km in 1 minute'],
+};
+
+test('every physics describing motion question keeps its marks and its right answer', () => {
+  const found = Object.fromEntries(
+    setItems().map((i) => {
+      const key = i.type === 'multiple_choice' ? i.options[i.answer.option] : i.answer.value;
+      return [i.id, key === undefined ? [i.marks] : [i.marks, key]];
+    }),
+  );
+  assert.deepEqual(found, DESCRIBING_MOTION_KEYS);
+});

@@ -55,3 +55,26 @@ describe('GCSE physics describing motion questions, as a student types the answe
     expect(word('gcse-physics-3-1-2-0106', typed)).toBe(expected);
   });
 });
+
+describe('GCSE physics describing motion questions, more forms a student may type', () => {
+  it.each([
+    ['gcse-physics-3-1-2-0106', 'it is Q'],
+    ['gcse-physics-3-1-2-0106', 'Q is cycling'],
+    ['gcse-physics-3-1-2-0106', 'Q is the cyclist'],
+    ['gcse-physics-3-1-2-0106', 'person Q is cycling'],
+    ['gcse-physics-3-1-2-0106', 'Q is most likely to be cycling'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-3-1-2-0103', '98'],
+    ['gcse-physics-3-1-2-0105', '20'],
+    ['gcse-physics-3-1-4-0101', '4.5'],
+    ['gcse-physics-3-1-4-0103', '1.5'],
+    ['gcse-physics-3-4-1-0101', '540'],
+    ['gcse-physics-3-4-1-0102', '5400'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
+  });
+});
