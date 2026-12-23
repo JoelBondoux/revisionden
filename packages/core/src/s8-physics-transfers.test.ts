@@ -27,7 +27,10 @@ describe('GCSE physics energy transfers questions, as a student types the answer
     ['gcse-physics-1-2-1-0102', 'stay the same'],
     ['gcse-physics-1-2-1-0102', 'It stays the same'],
     ['gcse-physics-1-2-1-0102', 'No change'],
+    ['gcse-physics-1-2-2-0102', 'dissipation'],
     ['gcse-physics-1-2-2-0102', 'Dissipated'],
+    ['gcse-physics-1-2-2-0102', 'dissipate'],
+    ['gcse-physics-1-2-2-0102', 'dissipating'],
     ['gcse-physics-1-2-3-0103', 'b'],
     ['gcse-physics-1-2-3-0103', 'Board B'],
     ['gcse-physics-1-2-3-0104', 'a'],
@@ -39,6 +42,7 @@ describe('GCSE physics energy transfers questions, as a student types the answer
   it.each([
     ['gcse-physics-1-2-1-0102', 'decrease'],
     ['gcse-physics-1-2-2-0102', 'destroyed'],
+    ['gcse-physics-1-2-2-0102', 'degraded'],
     ['gcse-physics-1-2-3-0103', 'A'],
     ['gcse-physics-1-2-3-0104', 'C'],
   ])('%s: marks "%s" wrong', (id, typed) => {

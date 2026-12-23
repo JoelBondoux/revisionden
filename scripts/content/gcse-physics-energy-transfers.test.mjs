@@ -75,3 +75,21 @@ test('the mark schemes allow the other valid method', () => {
   assert.ok(scheme('gcse-physics-1-2-4-0103').includes('M1 for 36 − 8 (or 48 − 20)'));
   assert.ok(scheme('gcse-physics-1-2-3-0105').includes('M1 for 45 − 18 (or 45 × 50 and 18 × 50)'));
 });
+
+test('the wording the owner asked for on 2026-12-23 is in place', () => {
+  const item = (id) => setItems().find((i) => i.id === `gcse-physics-${id}`);
+  const starts = {
+    '1-2-1-0101':
+      'A hot metal spoon is dropped into cold water in a sealed container. No energy enters or leaves the container, and neither the container nor any air inside takes in energy.',
+    '1-2-3-0102': 'A wall of a heated house is covered with one kind of insulation.',
+    '1-2-3-0103':
+      'Two insulation boards of equal thickness are fitted side by side on the wall of a heated house.',
+  };
+  for (const [id, start] of Object.entries(starts))
+    assert.ok(item(id).prompt.startsWith(`${start} `), id);
+  assert.equal(item('1-2-3-0106').options[3], 'Filling the gaps with metal strips');
+  const lamp = item('1-2-4-0103');
+  assert.match(lamp.prompt, /its efficiency is 0\.60\./);
+  assert.match(lamp.explanation, /12 ÷ 0\.60 = 20 J/);
+  assert.ok(lamp.mark_scheme.includes('M1 for 12 ÷ 0.60'));
+});

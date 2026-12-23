@@ -6,7 +6,7 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-1-2-1-lp-total-energy-stays-the-same",
     "expected_seconds": 75,
-    "prompt": "A hot metal spoon is dropped into cold water in a sealed container. No energy enters or leaves the container, and the container itself takes in no energy. What happens to the energy stored by the water while the spoon cools?",
+    "prompt": "A hot metal spoon is dropped into cold water in a sealed container. No energy enters or leaves the container, and neither the container nor any air inside takes in energy. What happens to the energy stored by the water while the spoon cools?",
     "options": [
       "It increases by exactly the same amount as the spoon's energy decreases.",
       "It increases by less than the spoon's energy decreases, as some is used up.",

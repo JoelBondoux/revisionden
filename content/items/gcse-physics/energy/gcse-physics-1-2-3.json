@@ -75,7 +75,7 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-1-2-3-lp-insulation-and-heat-loss",
     "expected_seconds": 75,
-    "prompt": "A wall is covered with one kind of insulation. In one patch, the insulation is thinner than it is everywhere else on the wall. What is the effect of the thinner patch on a cold day?",
+    "prompt": "A wall of a heated house is covered with one kind of insulation. In one patch, the insulation is thinner than it is everywhere else on the wall. What is the effect of the thinner patch on a cold day?",
     "options": [
       "Heat loss is the same all over the wall, as the material is the same.",
       "Heat loss is smaller at the patch, as there is less insulation to warm up.",
@@ -156,7 +156,7 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-1-2-3-lp-insulation-and-heat-loss",
     "expected_seconds": 60,
-    "prompt": "Two insulation boards of equal thickness are fitted side by side on the same wall. Board A has a thermal conductivity of 0.022 W/m °C. Board B has a thermal conductivity of 0.040 W/m °C. The boards have the same area. On a cold day, through which board is the heat loss greater? Answer A or B.",
+    "prompt": "Two insulation boards of equal thickness are fitted side by side on the wall of a heated house. Board A has a thermal conductivity of 0.022 W/m °C. Board B has a thermal conductivity of 0.040 W/m °C. The boards have the same area. On a cold day, through which board is the heat loss greater? Answer A or B.",
     "answer": { "accepted": ["B", "board B"] },
     "marks": 1,
     "hint": "Thermal conductivity tells you how well a material conducts. Do you want a high or a low value to keep heat in?",
@@ -348,7 +348,7 @@
       "Making every one of the boards thinner than it is now",
       "Moving the boards further apart from each other",
       "Filling the gaps with the same insulation as the boards",
-      "Filling the gaps with metal, which is a good conductor"
+      "Filling the gaps with metal strips"
     ],
     "answer": { "option": 2 },
     "marks": 1,
