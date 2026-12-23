@@ -259,7 +259,7 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
 
 ## Physics set 2: energy resources and choosing equations
 
-**12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`
+**13 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`
 (DfE-P1.2.5, 1.2.6, 1.3.1 and 2.5.2). The calculations rest on the DfE GCSE text. The lead cleared
 these gov.uk documents the same day, all under the Open Government Licence v3.0:
 

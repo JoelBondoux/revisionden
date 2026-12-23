@@ -343,14 +343,14 @@ const PHYSICS_RESOURCES = {
   'gcse-physics-1-2-5': 3,
   'gcse-physics-1-2-6': 4,
   'gcse-physics-1-3-1': 3,
-  'gcse-physics-2-5-2': 2,
+  'gcse-physics-2-5-2': 3,
 };
 const physicsResourceItems = () =>
   content.items
     .flatMap((f) => (Array.isArray(f.data) ? f.data : [f.data]))
     .filter((i) => i.topic in PHYSICS_RESOURCES && !i.template);
 
-test('the physics energy resources set has 12 draft questions, every quote found and every sum checked', () => {
+test('the physics energy resources set has 13 draft questions, every quote found and every sum checked', () => {
   const counts = {};
   for (const i of physicsResourceItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;

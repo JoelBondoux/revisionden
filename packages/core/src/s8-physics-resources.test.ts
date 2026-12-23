@@ -43,6 +43,8 @@ describe('GCSE physics energy resources questions, as a student types the answer
     ['gcse-physics-1-3-1-0102', '6 m', true],
     ['gcse-physics-1-3-1-0103', '60%', true],
     ['gcse-physics-2-5-2-0102', '3', true],
+    ['gcse-physics-2-5-2-0103', '24', true],
+    ['gcse-physics-2-5-2-0103', '25', false],
   ])('%s: "%s" is right: %s', (id, typed, expected) => {
     expect(number(id, typed)).toBe(expected);
   });
