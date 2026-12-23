@@ -267,8 +267,9 @@ these gov.uk documents the same day, all under the Open Government Licence v3.0:
   Ask which source fits the definition. Biomass is not the thing being tested.
 - **National Policy Statement for Energy, EN-1** (December 2025, pages 32 and 37): wind and solar need
   other supply alongside them, and nuclear is continuous. Facts about supply only, never which source
-  is best. Page 38 also calls tidal "relatively predictable" (not used yet); leave wave power out,
-  because the next sentence ties it to the wind.
+  is best. Leave wave power out, because the next sentence ties it to the wind. The nuclear
+  sentence (paragraph 3.3.51, page 37) is cited as two exact quotes, because the PDF splits the
+  word "provides" between them and one longer quote only nearly matches.
 - **UK Energy in Brief 2025** (page 29): generation by fuel. Every question names the UK and the year
   and gives the figures. The figures were checked by eye against the table in the PDF.
 - **Digest of UK Energy Statistics 2026, chapter 6** (page 9): for 2016 only, lower wind speeds, sun
@@ -281,6 +282,8 @@ these gov.uk documents the same day, all under the Open Government Licence v3.0:
 - That fossil fuels and nuclear fuel are non-renewable, or will run out.
 - Which fuels count as fossil fuels.
 - What each source is used for besides electricity (transport, heating).
+- That the tides are predictable. EN-1 page 38 says only "relatively predictable", so no question
+  uses it.
 
 ## Open
 
