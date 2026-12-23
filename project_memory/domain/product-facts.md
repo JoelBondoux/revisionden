@@ -1967,6 +1967,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Numeric answers read standard form (`6.4 × 10^8`, `6.4x10⁸`, `6.4e8`) by value; a standard form
   answer key needs proper standard form back (1 ≤ a < 10), and the validator sends the engine the
   plain value (S2, rule in PRODUCT_RULES "Learning loop").
+- One full stop at the end of a typed short or numeric answer is ignored when marking (F59,
+  `packages/core/src/learning.ts`).
 - Typed short answers (F6, `packages/core/src/answer-normalise.ts`; rules in PRODUCT_RULES
   "Learning loop"): spaces, case, minus signs, multiply and divide signs, superscripts, ≤/≥ and √
   are normalised, so content lists one written form. `answer.any_order: true` also accepts
