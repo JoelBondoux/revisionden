@@ -452,3 +452,29 @@ test('every physics forces question keeps its marks and its right answer', () =>
   );
   assert.deepEqual(found, FORCES_KEYS);
 });
+
+// The prompt's own figures must give the answer, so a slip in either one fails here. Left out:
+// questions with no figures to work from (counting forces, a typical value to recall).
+const largest = (values) => values.indexOf(Math.max(...values));
+const FORCES_SUMS = {
+  'gcse-physics-3-2-1-0101': ([v]) => v,
+  'gcse-physics-3-2-3-0102': ([f, a1, a2]) => f / a2 - f / a1,
+  'gcse-physics-3-2-3-0103': (n) => largest([n[0] / n[1], n[2] / n[3], n[4] / n[5], n[6] / n[7]]),
+  'gcse-physics-3-2-4-0102': ([person, bag]) => person + bag,
+  'gcse-physics-3-2-4-0103': ([push]) => push,
+};
+
+test('the figures in each physics forces question give its answer', () => {
+  const numbers = (text) =>
+    [...text.matchAll(/\d+(?: \d{3}(?!\d))*(?:\.\d+)?/g)].map((m) =>
+      Number(m[0].replaceAll(' ', '')),
+    );
+  const items = physicsForceItems();
+  for (const [id, work] of Object.entries(FORCES_SUMS)) {
+    const item = items.find((i) => i.id === id);
+    const result = work(numbers(item.prompt), item.options);
+    if (item.type === 'multiple_choice') assert.equal(result, item.answer.option, id);
+    else if (item.type === 'short_answer') assert.equal(result, item.answer.accepted[0], id);
+    else assert.ok(Math.abs(result - Number(item.answer.value)) < 1e-6, `${id}: ${result}`);
+  }
+});

@@ -8,7 +8,8 @@
     "expected_seconds": 75,
     "prompt": "A magnet lies at rest on a rough wooden table. A second magnet, which is not touching it, pulls it sideways, but it does not move. Four forces act on the first magnet: its weight, a normal contact force, friction and a magnetic force. How many of these four are contact forces?",
     "answer": {
-      "value": "2"
+      "value": "2",
+      "unit": "forces"
     },
     "verify": {
       "expression": "4 - 2"
@@ -62,7 +63,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T02:20:00Z",
+          "at": "2026-12-23T07:27:31Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -164,7 +165,27 @@
         "static force",
         "electrostatic force of attraction",
         "electrostatic attraction force",
-        "the force of static electricity"
+        "the force of static electricity",
+        "it's electrostatic",
+        "it’s electrostatic",
+        "its electrostatic",
+        "it's electrostatic force",
+        "it’s electrostatic force",
+        "its electrostatic force",
+        "it's an electrostatic force",
+        "it’s an electrostatic force",
+        "its an electrostatic force",
+        "it's the electrostatic force",
+        "it’s the electrostatic force",
+        "its the electrostatic force",
+        "it's static electricity",
+        "it’s static electricity",
+        "its static electricity",
+        "it is electrostatic",
+        "it is the electrostatic force",
+        "it is static electricity",
+        "an electrostatic attraction",
+        "electrostatic forces"
       ]
     },
     "marks": 1,

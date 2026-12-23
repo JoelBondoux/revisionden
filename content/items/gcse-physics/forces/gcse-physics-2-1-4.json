@@ -13,7 +13,9 @@
       "The student's pull down and the spring's pull on the student",
       "The spring's weight and the student's push up"
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "Both forces must act on the spring itself, and they must pull its ends apart.",
     "explanation": "To stretch an object, more than one force has to be applied. The student pulls one end of the spring down and the hook pulls the other end up. The spring's pull on the student acts on the student, not on the spring.",
@@ -64,8 +66,13 @@
     "learning_point": "gcse-physics-2-1-4-lp-more-than-one-force",
     "expected_seconds": 75,
     "prompt": "A plastic ruler lies across the gap between two desks, with one end resting on each desk. A student presses down on the middle of the ruler and it bends. Ignore the weight of the ruler. How many vertical forces act on the ruler?",
-    "answer": { "value": "3" },
-    "verify": { "expression": "1 + 2" },
+    "answer": {
+      "value": "3",
+      "unit": "forces"
+    },
+    "verify": {
+      "expression": "1 + 2"
+    },
     "marks": 1,
     "mark_scheme": ["B1 for 3"],
     "hint": "Find every object that touches the ruler. Each one pushes on it.",
@@ -103,7 +110,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T02:20:00Z",
+          "at": "2026-12-23T07:27:31Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -131,7 +138,9 @@
       "Push down on the table next to the spring",
       "Push both ends towards each other"
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "Would one push hold the spring in place and squash it as well?",
     "explanation": "To compress an object, more than one force has to be applied. Pushing both ends towards each other squashes the spring. With only one push the spring slides away, and pulling the ends apart stretches it.",

@@ -67,3 +67,56 @@ describe('GCSE physics forces questions, more forms a student may type', () => {
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
   });
 });
+
+describe('GCSE physics forces questions, units in words and short sentences', () => {
+  it.each([
+    ['gcse-physics-3-2-1-0101', '900 metres per second'],
+    ['gcse-physics-3-2-3-0102', '2 kilograms'],
+    ['gcse-physics-3-2-4-0102', '700 newtons'],
+    ['gcse-physics-3-2-4-0103', '40 newtons'],
+    ['gcse-physics-2-1-1-0101', '2 forces'],
+    ['gcse-physics-2-1-4-0102', '3 forces'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-2-1-1-0101', '3 forces'],
+    ['gcse-physics-2-1-4-0102', '2 forces'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
+  });
+
+  it.each([
+    ['gcse-physics-2-1-1-0103', "it's electrostatic"],
+    ['gcse-physics-2-1-1-0103', 'it’s electrostatic'],
+    ['gcse-physics-2-1-1-0103', 'its electrostatic'],
+    ['gcse-physics-2-1-1-0103', "it's electrostatic force"],
+    ['gcse-physics-2-1-1-0103', 'it’s electrostatic force'],
+    ['gcse-physics-2-1-1-0103', 'its electrostatic force'],
+    ['gcse-physics-2-1-1-0103', "it's an electrostatic force"],
+    ['gcse-physics-2-1-1-0103', 'it’s an electrostatic force'],
+    ['gcse-physics-2-1-1-0103', 'its an electrostatic force'],
+    ['gcse-physics-2-1-1-0103', "it's the electrostatic force"],
+    ['gcse-physics-2-1-1-0103', 'it’s the electrostatic force'],
+    ['gcse-physics-2-1-1-0103', 'its the electrostatic force'],
+    ['gcse-physics-2-1-1-0103', "it's static electricity"],
+    ['gcse-physics-2-1-1-0103', 'it’s static electricity'],
+    ['gcse-physics-2-1-1-0103', 'its static electricity'],
+    ['gcse-physics-2-1-1-0103', 'it is electrostatic'],
+    ['gcse-physics-2-1-1-0103', 'it is the electrostatic force'],
+    ['gcse-physics-2-1-1-0103', 'it is static electricity'],
+    ['gcse-physics-2-1-1-0103', 'an electrostatic attraction'],
+    ['gcse-physics-2-1-1-0103', 'electrostatic forces'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-2-1-1-0103', 'gravitational'],
+    ['gcse-physics-2-1-1-0103', 'not electrostatic'],
+    ['gcse-physics-2-1-1-0103', 'magnetic force'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(false);
+  });
+});
