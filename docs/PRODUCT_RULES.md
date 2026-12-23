@@ -523,6 +523,9 @@ with a check constraint). It appears in the family data download. Existing enrol
   `answer.kind: "hex"` (F24, opt-in per item) compares a hexadecimal value: case, a `0x` prefix
   and leading zeros are ignored (`0x2F`, `2f` and `02F` all match `2F`); ordinary answers are
   unchanged. Different forms of a value (`√32` and `4√2`, `three` and `3`) still need listing.
+- **A full stop at the end** of a typed short or numeric answer is ignored (F59, `readings` in
+  `packages/core/src/learning.ts`): `260 J.` is `260 J` and `It stays the same.` is right. Only one
+  is ignored, so `3..` stays wrong, and a stored answer that ends in a full stop still needs it.
 - **Numeric answers** accept a UK thousands separator (`withoutThousands` in
   `packages/core/src/answer-format.ts`): a space (also a thin or non-breaking space) or a comma
   between groups of exactly three digits, the same one throughout, so `38 700` and `38,700` are
@@ -537,7 +540,7 @@ with a check constraint). It appears in the family data download. Existing enrol
   metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words;
   F46 adds the GCSE physics units: °C (degrees C, deg C, degrees Celsius), J/kg °C (J/kg°C,
   J/kg/°C, J kg^-1 °C^-1, J per kg per °C), J, kJ, kJ/kg, N, N/kg, N/m, N m (Nm), W, Pa, Hz, A,
-  V, C, Ω, kg m/s and (F49) T for teslas, each also in words (joules, newtons per kilogram, watts, amps, ohms…);
+  V, C, Ω, kg m/s and (F49) T for teslas and TWh (terawatt-hours or terawatt hours), each also in words (joules, newtons per kilogram, watts, amps, ohms…);
   one list, `unitSpellings`, serves numeric and short answers). Symbols stay case-sensitive
   (`j` is not J), and a bare `C` is coulombs, never °C. A different unit (`15 cm` when the
   unit is m) or a unit on an item without one stays wrong, with one exception (F51, lead
@@ -677,6 +680,73 @@ any topic (a confidence question can come from anywhere in the subject; `helpabl
 ordinary question, the normal lesson runs. Only ordinary answers count; nothing is stored per
 move. Puzzle text follows the lead's ruling of 22 Dec: the item's own prompt, hint and
 explanation, or interface text that tests prove states no maths.
+
+AP9 adds straight lines to the line plotter for A9 (0104, 0109, 0111) and A10 (0101, 0103,
+0110), same rules (`packages/core/src/interactive/line-draw.ts`). The pupil places one point beside
+a point the item gives (A9 0104, 0109), or two points, and the line through them is drawn right
+across the grid; A9 0109 also draws the item's line y = 5x + 2, dashed. Any two different grid
+points on the item's line are right, in any order and spacing (`judgeLine`). The live line says
+where the moved point is and the step between the points ("Across 2, down 6."; flat, straight up
+and "both in the same place" too), never right or wrong in A9; in A10 it also puts the moved point
+into the item's own equation ("(0, 4): 2 × 4 = 8 and 6 × 0 + 8 = 8, so it fits."). A solved line
+says the pupil's two points and step, then the item's explanation after "Another way:". The
+pupil's line is solid, a given line dashed, and both reach 3:1 against the card in every look.
+Point and move buttons wrap onto whole words at large text sizes.
+
+AP10 adds a curve reader to the line plotter for A12 (0109, 0104, 0106), same rules
+(`packages/core/src/interactive/curve-reader.ts`). Each puzzle has its own axes: y = x³ for x from
+−3 to 3 and y from −10 to 10; four graphs for 0104 on −3 to 3 by −4 to 4; y = sin x for 0° to 360°
+and y from −1.5 to 1.5, with the ° sign on x. Gridlines fall on every whole number (every 0.5 for
+sine) and every second one is numbered; numbers sit outside the plotting area, so they never cover a
+curve, the marker or a guide. In 0109 and 0106 the pupil slides a marker along the curve to the x
+the item names, by buttons, arrow keys or dragging along the graph (stopping in the wrong place says
+so, with no hint, and is not a miss), then sets the
+reading on the y-axis with a slider or Lower and Higher. In 0104 the pupil shows the item's four
+graphs in any order, as often as they like, slides to x = 0, and picks one; at x = 0, y = 1/x says
+plainly that it has no point there. The curve's y value is never printed before a correct Check: a
+screen reader instead hears how many gridlines from the x-axis the guide meets ("8 lines below the
+x-axis"), as a sighted pupil counts them. Each puzzle opens with its marker on the grid, away from the
+answer; where the curve leaves the grid, Pip says so to everyone. A solved 0104 moves the marker to
+x = 0. Solved: the pupil's reading, then the item's explanation
+after "Another way:" when it has one (0106 has none). Powers show as superscripts (2ˣ, x³).
+Curve, gridlines and guides reach 3:1 and the numbers 4.5:1 against the card in every look.
+
+AP12 adds a place-value slider to the number-line family for N2 (0013 0.3 × 0.2, 0009 3.7 × 0.64,
+0010 0.23 × 4.5), same rules (`packages/core/src/interactive/place-value.ts`). Seven fixed
+columns, thousands to thousandths, with short labels on screen and full names for screen readers;
+the point never moves, always between the ones and the tenths. The item's whole-number
+calculation shows above ("37 × 64 = 2368"), and its product's digits start whole and slide right
+through the columns by drag (by the columns dragged, from whichever digit is picked up; a tap
+changes nothing), buttons or arrow keys; they stop at the last column, so no digit is
+ever dropped. Empty columns up to the point, and an empty ones column, show a placed zero that is
+dashed and lighter than the product's own digits. The live line shows only the number made ("Your
+number: 23.68"). Solved: "You moved the digits 3 places right: 2.368." then the item's explanation
+after "Another way:". Digits and placed zeros read 4.5:1 in every look. A18 is left out (its
+factorising items have no explanation and need the maths engine; its flashcards are already
+factorised), and so is N2 0008, whose sign step this puzzle does not show.
+
+AP13 adds an angle turner to the line-plotter family for G3 (0101 angles on a straight line, 0103
+vertically opposite angles, 0102 angles around a point), same rules
+(`packages/core/src/interactive/angle-turner.ts`). The item's diagram is drawn to scale from its
+numbers, and the pupil turns one arm to set x in whole degrees, by dragging its handle (by how far
+the pointer goes round from where it was picked up; a tap changes nothing), by Back and
+On buttons (a little or a lot) or by arrow and page keys. Nothing snaps, and nothing changes or
+sounds when the arm meets a line. x starts well away from the answer and stays between 1° and 359°,
+stopping cleanly at each end; only the exact whole number is right, and a near miss gets the
+normal "Try again" with the item's hint. The live line shows the pupil's x and, where the item adds
+angles, the total of what is on screen ("128° + 52° = 180°"), never a target and never "too big"
+or "too small". A screen reader has the drawing described in words throughout: which angles are
+given and where x is, never its size. Each given label's text box sits clear of its own arc and arms; x's label moves within its own
+angle to the nearest spot clear of every line, arm, arc, the handle and the given labels, with a
+clear gap from them (checked at every x in all three puzzles, sized for the dyslexia font). Labels
+are drawn above the pupil's arm, with an outline, so the arm never hides one. The drawing takes touch itself (touch-action none),
+so a vertical drag turns the arm rather than scrolling the page; only the finger that picked the
+handle up turns it, the turn adds up unclamped and only the result is kept between the ends, and the
+handle has a target at least 44 px across and answers only the main mouse button. Pip's box keeps
+its height once the handle is picked up, so the drawing never moves under a finger. Buttons at an
+end are aria-disabled, so focus stays on them. Solved: "Your arm makes x = 52°." then the item's explanation after "Another way:". G15
+(bearings) is left out: only two of its items fit a turner and pass every check. So are G3's
+parallel-line items, which need a second line.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,
@@ -717,6 +787,19 @@ both, and the pupil chooses a group size. The live line works out what the group
 the group counts share no factor, 1 : n when the first bar is one group, so the solved text is the
 item's explanation. Left-over blocks are empty with a dashed outline, and groups are outlined,
 never colour alone.
+
+AP8 adds R9 (percentage change) as a percentage bar in the bar-model family, same rules: the bar
+is 100% of the original, split into parts of a whole percentage (`percent-bar.ts`). 0102 (£45 less
+20%) and 0106 (20 cm to 27 cm) value one part, then grow or shrink the bar; 0108 (£68 after 15%
+off) has the original as "?", so the pupil marks the 85% first, then values a part from £68.
+Any fair split is accepted. A fair split that cannot show the change as whole parts (20 cm in ten
+parts for a 7 cm rise) is not a miss: Pip says so and the pupil splits again. While the original
+is "?", a split is judged only on 85% being whole parts and £68 sharing evenly, and the slider
+stops at £68, so nothing gives away £80. In 0106 the live line shows amounts only ("27 parts = 27
+cm"), never a percentage. A solved bar shows the pupil's own working, then the item's explanation
+after "Another way:". Parts taken away are empty with a dashed outline, parts past the start take the second
+share's colour with a heavy edge, and "Where it started" marks 100%. 0108 is typed working, so R9's puzzles appear only
+where a maths engine is connected.
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true

@@ -30,7 +30,9 @@ const SCIENCES = [
     leaves: 123,
     higher: 23,
     // Partly underlined bullets: a learning point for both tiers and a Higher one.
-    partHigher: ['gcse-physics-1-2-4', 'gcse-physics-3-3-3'],
+    // 6.4.3 is not underlined: its Higher point holds the transformer power questions, which the
+    // owner classed as Higher in both courses (2026-12-23), so Combined Higher pupils get them.
+    partHigher: ['gcse-physics-1-2-4', 'gcse-physics-3-3-3', 'gcse-physics-6-4-3'],
     separate: 36,
     // 3.3.3: Combined has only the first half; the Higher half is separate-only.
     separatePoints: ['gcse-physics-3-3-3-lp-higher'],
@@ -333,67 +335,62 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
   assert.match(avogadro.statement, /6\.02214076 × 10\^23/);
 });
 
-// Physics set 3 (S8): forces and Newton's laws. The DfE document names Newton's first and third
-// laws but does not state them, so each is a definition (decision 0008) in the words the owner
-// approved on 2026-12-23. Only the lead records that approval.
-const NEWTON = {
-  'gcse-physics-result-newton-first-law':
-    'An object stays at rest, or keeps moving at a steady speed in a straight line, unless a resultant force acts on it.',
-  'gcse-physics-result-newton-third-law':
-    'When two objects interact, the forces they exert on each other are equal in size, opposite in direction and of the same type.',
+// Physics set 2 (S8): energy resources and choosing equations. Written by hand.
+const PHYSICS_RESOURCES = {
+  'gcse-physics-1-2-5': 3,
+  'gcse-physics-1-2-6': 4,
+  'gcse-physics-1-3-1': 3,
+  'gcse-physics-2-5-2': 3,
 };
-
-test("Newton's first and third laws are definitions in the owner's approved words", () => {
-  const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
-  assert.deepEqual(
-    results.filter((r) => r.route !== 'quote').map((r) => r.id),
-    ['gcse-physics-result-deceleration', ...Object.keys(NEWTON)],
-  );
-  for (const [id, statement] of Object.entries(NEWTON)) {
-    const r = results.find((x) => x.id === id);
-    assert.equal(r.statement, statement);
-    assert.equal(r.route, 'definition', id);
-    assert.equal(r.needs_human_approval, true, id);
-    assert.ok(r.verification.checks.some((c) => c.name === 'quote-check' && c.result === 'pass'));
-    assert.equal(r.citations[0].url, DFE_SINGLE, id);
-    assert.match(r.citations[0].quote, /Newton’s (First|Third) Law/, id);
-  }
-});
-
-const PHYSICS_FORCES = {
-  'gcse-physics-2-1-1': 3,
-  'gcse-physics-2-1-4': 3,
-  'gcse-physics-3-2-1': 3,
-  'gcse-physics-3-2-3': 3,
-  'gcse-physics-3-2-4': 3,
-};
-const physicsForceItems = () =>
+const physicsResourceItems = () =>
   content.items
     .flatMap((f) => (Array.isArray(f.data) ? f.data : [f.data]))
-    .filter((i) => i.topic in PHYSICS_FORCES && !i.template);
+    .filter((i) => i.topic in PHYSICS_RESOURCES && !i.template);
 
-test('the physics forces set has 15 draft questions, every quote found and every sum checked', () => {
+test('the physics energy resources set has 13 draft questions, every quote found and every sum checked', () => {
   const counts = {};
-  for (const i of physicsForceItems()) {
+  for (const i of physicsResourceItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     const passed = (name) =>
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
     if (i.type === 'multiple_choice') assert.equal(i.marks, 1, i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
   }
-  assert.deepEqual(counts, PHYSICS_FORCES);
+  assert.deepEqual(counts, PHYSICS_RESOURCES);
 });
 
-test("every question on Newton's first or third law relies on the approved wording of that law", () => {
-  const items = physicsForceItems();
-  const on = (leaf) => items.filter((i) => i.topic === `gcse-physics-${leaf}`);
-  assert.equal(on('3-2-1').length + on('3-2-4').length, 6);
-  for (const i of on('3-2-1'))
-    assert.ok(i.relies_on?.includes('gcse-physics-result-newton-first-law'), i.id);
-  for (const i of on('3-2-4'))
-    assert.ok(i.relies_on?.includes('gcse-physics-result-newton-third-law'), i.id);
+test('the energy resources questions keep to what their sources say', () => {
+  const items = physicsResourceItems();
+  assert.ok(items.length > 0);
+  for (const i of items) {
+    const words = JSON.stringify([i.prompt, i.options, i.hint, i.explanation]);
+    assert.doesNotMatch(words, /run out|\bsafe\b|\bbest source\b|biomass|wave power/i, i.id);
+    if (i.topic === 'gcse-physics-1-2-6')
+      assert.match(i.prompt, /\bUK\b.*\b20\d\d\b|\b20\d\d\b.*\bUK\b/, i.id);
+    if (/gravitational/i.test(i.explanation))
+      assert.match(i.prompt, /gravitational field strength is 10 N\/kg/, i.id);
+  }
+});
+
+// A student may use another correct method, so the mark scheme names it.
+const PHYSICS_RESOURCE_METHODS = [
+  ['gcse-physics-1-3-1-0101', 'M1 for 0.50 × 7.2 × 10 (or 2 × 10 × 7.2)'],
+  ['gcse-physics-1-3-1-0101', 'A1 for 36 (or 144)'],
+  ['gcse-physics-1-3-1-0101', 'M1 for 36 ÷ (0.5 × 0.50) (or √144)'],
+  ['gcse-physics-1-3-1-0103', 'M1 for 12 × 4.0 × 10 (or 12 × 4.0 for the input power)'],
+  ['gcse-physics-1-3-1-0103', 'M1 for 16 × 1.8 × 10 (or 288 ÷ 10 for the useful output power)'],
+  ['gcse-physics-1-3-1-0103', 'M1 for 288 ÷ 480 (or 28.8 ÷ 48)'],
+  ['gcse-physics-2-5-2-0102', 'B1 for 3600 J (or a weight of 1200 N)'],
+];
+
+test('the physics energy resources mark schemes allow the other valid method', () => {
+  for (const [id, line] of PHYSICS_RESOURCE_METHODS) {
+    const { mark_scheme: scheme } = physicsResourceItems().find((i) => i.id === id);
+    assert.ok(scheme.includes(line), `${id}: ${line}`);
+  }
 });
 
 // Owner, 2026-12-23: the values in one question are given to the same number of significant figures.
@@ -405,9 +402,9 @@ const figures = (number) => {
   const most = digits.replace('.', '').length;
   return [number.includes('.') ? most : digits.replace(/0+$/, '').length, most];
 };
-test('physics forces: the values in a question match in significant figures', () => {
+test('physics energy resources: the values in a question match in significant figures', () => {
   const official = new Set([]);
-  for (const i of physicsForceItems().filter((q) => !official.has(q.id))) {
+  for (const i of physicsResourceItems().filter((q) => !official.has(q.id))) {
     const words = [i.prompt, ...(i.options?.[0]?.match(/^About/) ? [] : (i.options ?? []))].join(
       ' ',
     );
@@ -422,59 +419,100 @@ test('physics forces: the values in a question match in significant figures', ()
 });
 
 // Marks for every question, with the right option or the number. A changed key must fail here.
-const FORCES_KEYS = {
-  'gcse-physics-2-1-1-0101': [1, '2'],
-  'gcse-physics-2-1-1-0102': [1, "The Moon's gravity pulls on the Earth."],
-  'gcse-physics-2-1-1-0103': [1],
-  'gcse-physics-2-1-4-0101': [1, "The student's pull down and the hook's pull up"],
-  'gcse-physics-2-1-4-0102': [1, '3'],
-  'gcse-physics-2-1-4-0103': [1, 'Push both ends towards each other'],
-  'gcse-physics-3-2-1-0101': [1, '900'],
-  'gcse-physics-3-2-1-0102': [
+const ENERGY_RESOURCES_KEYS = {
+  'gcse-physics-1-2-5-0101': [1, 'The wind, the tides and the Sun'],
+  'gcse-physics-1-2-5-0102': [
     1,
-    'A resultant force acted in the opposite direction to its motion.',
+    'Another way to supply electricity, or a way to reduce the demand',
   ],
-  'gcse-physics-3-2-1-0103': [1, 'Yes, because its direction of motion is changing'],
-  'gcse-physics-3-2-3-0101': [1, 'The inertial mass of Q is twice that of P.'],
-  'gcse-physics-3-2-3-0102': [3, '2'],
-  'gcse-physics-3-2-3-0103': [1, 'Object Z'],
-  'gcse-physics-3-2-4-0101': [1, 'The pull of the basket down on the chain'],
-  'gcse-physics-3-2-4-0102': [2, '700'],
-  'gcse-physics-3-2-4-0103': [1, '40'],
+  'gcse-physics-1-2-5-0103': [1],
+  'gcse-physics-1-2-6-0101': [1, '87.4'],
+  'gcse-physics-1-2-6-0102': [2, '34.3'],
+  'gcse-physics-1-2-6-0103': [
+    1,
+    'Wind and solar generated less than gas in 2010, but more than gas in 2024.',
+  ],
+  'gcse-physics-1-2-6-0104': [
+    1,
+    'There was less wind, sunshine and rainfall in 2016 than in 2015.',
+  ],
+  'gcse-physics-1-3-1-0101': [4, '12'],
+  'gcse-physics-1-3-1-0102': [4, '6'],
+  'gcse-physics-1-3-1-0103': [4, '0.6'],
+  'gcse-physics-2-5-2-0101': [1, '60 J'],
+  'gcse-physics-2-5-2-0102': [3, '3'],
+  'gcse-physics-2-5-2-0103': [2, '24'],
 };
 
-test('every physics forces question keeps its marks and its right answer', () => {
+test('every physics energy resources question keeps its marks and its right answer', () => {
   const found = Object.fromEntries(
-    physicsForceItems().map((i) => {
+    physicsResourceItems().map((i) => {
       const key = i.type === 'multiple_choice' ? i.options[i.answer.option] : i.answer.value;
       return [i.id, key === undefined ? [i.marks] : [i.marks, key]];
     }),
   );
-  assert.deepEqual(found, FORCES_KEYS);
+  assert.deepEqual(found, ENERGY_RESOURCES_KEYS);
 });
 
-// The prompt's own figures must give the answer, so a slip in either one fails here. Left out:
-// questions with no figures to work from (counting forces, a typical value to recall).
-const largest = (values) => values.indexOf(Math.max(...values));
-const FORCES_SUMS = {
-  'gcse-physics-3-2-1-0101': ([v]) => v,
-  'gcse-physics-3-2-3-0102': ([f, a1, a2]) => f / a2 - f / a1,
-  'gcse-physics-3-2-3-0103': (n) => largest([n[0] / n[1], n[2] / n[3], n[4] / n[5], n[6] / n[7]]),
-  'gcse-physics-3-2-4-0102': ([person, bag]) => person + bag,
-  'gcse-physics-3-2-4-0103': ([push]) => push,
+// The prompt's own figures must give the answer, so a slip in either one fails here.
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+const promptNumbers = (item) => (item.prompt.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+const RESOURCE_SUMS = {
+  'gcse-physics-1-2-6-0101': ([before, , after]) => after - before,
+  'gcse-physics-1-2-6-0102': ([, total, part]) => Math.round((part / total) * 1000) / 10,
+  'gcse-physics-1-3-1-0101': ([, fall, g]) => Math.sqrt(2 * g * fall),
+  'gcse-physics-1-3-1-0102': ([k, e, m, g]) => (0.5 * k * e ** 2) / (m * g),
+  'gcse-physics-1-3-1-0103': ([m, h, t, v, i, g]) => (m * g * h) / (v * i * t),
+  'gcse-physics-2-5-2-0102': ([work, m, g]) => work / (m * g),
+  'gcse-physics-2-5-2-0103': ([energy, work]) => energy / work,
 };
 
-test('the figures in each physics forces question give its answer', () => {
-  const numbers = (text) =>
-    [...text.matchAll(/\d+(?: \d{3}(?!\d))*(?:\.\d+)?/g)].map((m) =>
-      Number(m[0].replaceAll(' ', '')),
-    );
-  const items = physicsForceItems();
-  for (const [id, work] of Object.entries(FORCES_SUMS)) {
-    const item = items.find((i) => i.id === id);
-    const result = work(numbers(item.prompt), item.options);
-    if (item.type === 'multiple_choice') assert.equal(result, item.answer.option, id);
-    else if (item.type === 'short_answer') assert.equal(result, item.answer.accepted[0], id);
-    else assert.ok(Math.abs(result - Number(item.answer.value)) < 1e-6, `${id}: ${result}`);
+test('the figures in each energy resources sum give its answer', () => {
+  const sums = physicsResourceItems().filter((i) => i.type === 'numeric');
+  assert.deepEqual(sums.map((i) => i.id).sort(), Object.keys(RESOURCE_SUMS).sort());
+  for (const i of sums) {
+    const result = RESOURCE_SUMS[i.id](promptNumbers(i));
+    assert.ok(near(result, Number(i.answer.value)), `${i.id}: ${result}`);
   }
+});
+
+// UK Energy in Brief 2025, page 29: each quoted row runs 1990, 2000, 2010, 2021, 2022, 2023, 2024.
+test('the UK electricity figures in the prompts are the ones in the quoted table rows', () => {
+  const find = (n) => physicsResourceItems().find((i) => i.id === `gcse-physics-1-2-6-010${n}`);
+  const row = (item, label) => {
+    const { quote } = item.citations.find((c) =>
+      label ? c.quote.startsWith(label) : /^\d/.test(c.quote),
+    );
+    const cells = quote.slice(label.length).trim().split(' ');
+    assert.equal(cells.length, 7, quote);
+    return { 2010: cells[2], 2024: cells[6] };
+  };
+  const wind = row(find(1), 'Wind & Solar');
+  assert.ok(
+    find(1).prompt.includes(
+      `wind and solar together generated ${wind[2010]} TWh of electricity in 2010 and ${wind[2024]} TWh in 2024`,
+    ),
+  );
+  const total = Number(row(find(2), '')[2024]);
+  assert.ok(
+    find(2).prompt.includes(`In 2024 the UK generated ${total} TWh of electricity in total`),
+  );
+  assert.ok(find(2).prompt.includes(`Wind and solar together generated ${wind[2024]} TWh of this`));
+  for (const [name, label] of [
+    ['Coal', 'Coal'],
+    ['Gas', 'Gas'],
+    ['Nuclear', 'Nuclear'],
+    ['Wind and solar together', 'Wind & Solar'],
+  ]) {
+    const cells = row(find(3), label);
+    const words = `${name}: ${cells[2010]} in 2010 and ${cells[2024]} in 2024.`;
+    assert.ok(find(3).prompt.includes(words), words);
+  }
+});
+
+test('the renewable sources question cites why coal, gas and nuclear do not fit', () => {
+  const { citations } = physicsResourceItems().find((i) => i.id === 'gcse-physics-1-2-5-0101');
+  const quotes = citations.map((c) => c.quote).join('\n');
+  assert.match(quotes, /cannot be replenished\. They include coal, oil, and gas/);
+  assert.match(quotes, /Low carbon includes all forms of renewable generation, plus nuclear/);
 });

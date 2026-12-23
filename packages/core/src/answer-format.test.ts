@@ -375,6 +375,28 @@ describe('magnetic flux density (F49)', () => {
   });
 });
 
+describe('terawatt-hours', () => {
+  // S8's UK electricity questions: the prompt itself says "terawatt-hours (TWh)".
+  it('accepts TWh and the unit in words, with or without the hyphen', () => {
+    for (const answer of [
+      '87.4 TWh',
+      '87.4TWh',
+      '87.4 terawatt-hours',
+      '87.4 terawatt-hour',
+      '87.4 terawatt hours',
+      '87.4 terawatt hour',
+      '87.4 Terawatt-hours',
+      '87.4 Terawatt Hours',
+    ])
+      expect(withoutUnit(answer, 'TWh'), answer).toBe('87.4');
+  });
+
+  it('does not accept another size of unit', () => {
+    for (const answer of ['87.4 GWh', '87.4 gigawatt-hours', '87.4 terawatts', '87.4 TW'])
+      expect(withoutUnit(answer, 'TWh'), answer).toBe(answer);
+  });
+});
+
 describe('a percentage as the decimal it stands for (F51)', () => {
   it('moves the point two places and keeps the accuracy typed', () => {
     expect(percentAsDecimal('80%')).toBe('0.80');

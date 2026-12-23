@@ -3,7 +3,9 @@
  * ratio. Every number comes from the source item's prompt; the pupil's checks are worked out
  * here, so the web component only draws and calls these pure functions.
  */
-export const topics = ['r5', 'n11', 'n12', 'r4'] as const;
+import * as percent from './percent-bar';
+
+export const topics = ['r5', 'n11', 'n12', 'r4', 'r9'] as const;
 export type Topic = (typeof topics)[number];
 export const MAX_PARTS = 10;
 
@@ -43,9 +45,12 @@ export interface Groups {
   goal: 'simplest' | 'unit';
   explanation: string;
 }
-export type Task = Share | Groups;
-export const isGroups = (task: Task): task is Groups => 'kind' in task;
-export const isShare = (task: Task): task is Share => !isGroups(task);
+/** AP8 (R9): a percentage bar, in `percent-bar.ts`. */
+export type Change = percent.Change;
+export type Task = Share | Groups | Change;
+export const isGroups = (task: Task): task is Groups => 'kind' in task && task.kind === 'groups';
+export const isPercent = (task: Task): task is Change => 'kind' in task && task.kind === 'percent';
+export const isShare = (task: Task): task is Share => !('kind' in task);
 
 /**
  * Interface text. It says what to do or what happened, never a mathematical fact: a test
@@ -56,6 +61,7 @@ export const ui = {
   n11: 'Parts of a whole',
   n12: 'Part of an amount',
   r4: 'Group it up',
+  r9: percent.ui.r9,
   group: 'Group the bars',
   groupHow: 'Choose a group size that fits both bars.',
   shrink: 'Shrink the groups',
@@ -77,7 +83,7 @@ export const ui = {
   bar: 'The bar',
 } as const;
 
-type ShareTopic = Exclude<Topic, 'r4'>;
+type ShareTopic = Exclude<Topic, 'r4' | 'r9'>;
 const shareLessons: Record<ShareTopic, readonly [Share, Share, Share]> = {
   r5: [
     {
@@ -202,8 +208,8 @@ const r4: readonly [Share, Groups, Groups] = [
     explanation: 'Divide both parts by 3: 3 : 12 = 1 : 4.',
   },
 ];
-/** Three puzzles a topic: the share-bar topics, then R4 (parts in all, then two-bar grouping). */
-export const lessons = { ...shareLessons, r4 };
+/** Three puzzles a topic: the share-bar topics, R4 (parts in all, then grouping), R9 (percentage). */
+export const lessons = { ...shareLessons, r4, r9: percent.lessons };
 
 /** The bar-model topic behind a GCSE Maths Higher topic id, if it has one. */
 export const barTopicOf = (topicId: string): Topic | undefined =>

@@ -1,6 +1,9 @@
 import { it, expect } from 'vitest';
 import * as plot from './line-plotter';
 import a8 from '../../../../content/items/gcse-maths-higher/algebra/a8.json';
+import * as draw from './line-draw';
+import * as curves from './curve-reader';
+import * as turns from './angle-turner';
 
 const items = [...a8];
 const plain = (s: string) => s.replaceAll('−', '-');
@@ -9,7 +12,7 @@ const RELATION = /[<>≤≥=]/;
 const MATHS_WORDS =
   /\b(positive|negative|sign|axis|axes|origin|coordinates?|same|equal\w*|add\w*|subtract\w*|plus|minus|more|less|greater|larger|smaller)\b/i;
 
-for (const topic of plot.topics) {
+for (const topic of ['a8'] as const) {
   it('matches every ' + topic + ' source, its marks and its answer', () => {
     for (const task of plot.lessons[topic]) {
       const item = items.find((i) => i.id === task.source)!;
@@ -64,5 +67,36 @@ it('names the shown sources only for a line-plotter topic', () => {
   ]);
   expect(plot.shownSources('gcse-maths-h-a80')).toEqual([]);
   expect(plot.plotTopicOf('gcse-maths-h-a8')).toBe('a8');
-  expect(plot.allSources()).toEqual(plot.shownSources('gcse-maths-h-a8'));
+  expect(plot.allSources().slice(0, 3)).toEqual(plot.shownSources('gcse-maths-h-a8'));
+});
+
+it('serves the A9 and A10 line drawings as line-plotter topics (AP9)', () => {
+  expect(plot.lessons.a9).toBe(draw.lessons.a9);
+  expect(plot.lessons.a10).toBe(draw.lessons.a10);
+  for (const topic of ['a9', 'a10'] as const) {
+    expect(plot.plotTopicOf('gcse-maths-h-' + topic)).toBe(topic);
+    for (const task of plot.lessons[topic]) expect(plot.isLine(task)).toBe(true);
+  }
+  for (const task of plot.lessons.a8) expect(plot.isLine(task)).toBe(false);
+  expect(plot.allSources().length).toBeGreaterThanOrEqual(9);
+  expect(plot.shownSources('gcse-maths-h-a10')).toEqual(draw.lessons.a10.map((t) => t.source));
+});
+
+it('serves the A12 curve readers as a line-plotter topic (AP10)', () => {
+  expect(plot.lessons.a12).toBe(curves.lessons);
+  expect(plot.plotTopicOf('gcse-maths-h-a12')).toBe('a12');
+  for (const task of plot.lessons.a12) {
+    expect(plot.isCurve(task)).toBe(true);
+    expect(plot.isLine(task)).toBe(false);
+  }
+  for (const task of plot.lessons.a9) expect(plot.isCurve(task)).toBe(false);
+  expect(plot.allSources().length).toBeGreaterThanOrEqual(12);
+});
+
+it('serves the G3 angle turner as a line-plotter topic (AP13)', () => {
+  expect(plot.lessons.g3).toBe(turns.lessons);
+  expect(plot.plotTopicOf('gcse-maths-h-g3')).toBe('g3');
+  for (const task of plot.lessons.g3) expect(plot.isTurn(task)).toBe(true);
+  for (const task of plot.lessons.a12) expect(plot.isTurn(task)).toBe(false);
+  expect(plot.ui.g3).toBe(turns.ui.g3);
 });

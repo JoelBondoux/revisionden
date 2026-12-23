@@ -6,3 +6,8 @@ export * as moveCards from './move-cards';
 export * as linePlotter from './line-plotter';
 export * as barModel from './bar-model';
 export * as factorGrid from './factor-grid';
+export * as percentBar from './percent-bar';
+export * as lineDraw from './line-draw';
+export * as curveReader from './curve-reader';
+export * as placeValue from './place-value';
+export * as angleTurner from './angle-turner';

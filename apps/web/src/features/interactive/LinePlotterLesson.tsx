@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { LessonBugButton } from '../feedback/BugButton';
-import { linePlotter, type LessonResponse } from '@revisionden/core';
-import { LessonPip } from '../juice/pip/LessonPip';
+import { lineDraw, linePlotter } from '@revisionden/core';
+import { PlotHeader, type Preview, type Props } from './plot-parts';
+import { CurvePuzzle } from './CurveReader';
+import { TurnPuzzle } from './AngleTurner';
 import './line-plotter.css';
 
-type Preview = NonNullable<LessonResponse['linePlotter']>;
 type Point = linePlotter.Point;
 const { ui, RANGE } = linePlotter;
 const PAD = 0.9;
@@ -20,17 +20,43 @@ const edge = (x: number) => (x >= RANGE - 1 ? 1 : x <= 1 - RANGE ? -1 : 0);
 const ANCHORS = { [-1]: 'start', 0: 'middle', 1: 'end' } as const;
 const where = (p: Point) => ui.at + ' ' + linePlotter.pointText(p) + '.';
 
+/** A straight line drawn right across the grid (y upwards). */
+function Stretch({ line, id }: { line: lineDraw.Linear; id: string }) {
+  const [a, b] = lineDraw.ends(line, RANGE);
+  if (!a || !b) return null;
+  return (
+    <line
+      data-testid={id}
+      className={id === 'given-line' ? 'plot-given' : 'plot-drawn'}
+      x1={a[0]}
+      y1={-a[1]}
+      x2={b[0]}
+      y2={-b[1]}
+    />
+  );
+}
+
 /** The grid, drawn with y upwards. Dragging or tapping moves the point to the nearest corner. */
 function Grid({
-  task,
-  point,
+  marks,
+  points,
+  active = 0,
   done,
   place,
+  given,
+  drawn,
+  beside = false,
 }: {
-  task: linePlotter.PlotTask;
-  point: Point;
+  marks: linePlotter.PlotTask['marks'];
+  points: readonly Point[];
+  active?: number;
   done: boolean;
   place: (p: Point) => void;
+  /** AP9: a line the item gives, and the line through the pupil's points. */
+  given?: lineDraw.Linear;
+  drawn?: lineDraw.Linear;
+  /** Labels go beside their points rather than above or below them. */
+  beside?: boolean;
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const dragging = useRef(false);
@@ -81,32 +107,44 @@ function Grid({
       <text className="plot-name" x={0.25} y={-RANGE - 0.3}>
         y
       </text>
-      {task.marks.map(({ at: [x, y], label }) => (
+      {given && <Stretch line={given} id="given-line" />}
+      {drawn && <Stretch line={drawn} id="drawn-line" />}
+      {marks.map(({ at: [x, y], label }) => (
         <g key={x + ',' + y} className="plot-mark" transform={`translate(${x} ${-y})`}>
           <rect x={-0.28} y={-0.28} width={0.56} height={0.56} transform="rotate(45)" />
-          <text
-            y={y < 0 || y >= RANGE - 1 ? 0.95 : -0.55}
-            textAnchor={ANCHORS[edge(x)]}
-            dx={edge(x) * 0.35}
-          >
-            {label ?? linePlotter.pointText([x, y])}
-          </text>
+          {beside ? (
+            // AP9: beside the point, clear of a steep line through it and the axis numbers.
+            <text x={0.45} y={0.2} textAnchor="start">
+              {label ?? linePlotter.pointText([x, y])}
+            </text>
+          ) : (
+            <text
+              y={y < 0 || y >= RANGE - 1 ? 0.95 : -0.55}
+              textAnchor={ANCHORS[edge(x)]}
+              dx={edge(x) * 0.35}
+            >
+              {label ?? linePlotter.pointText([x, y])}
+            </text>
+          )}
         </g>
       ))}
-      <g
-        className={'plot-point' + (done ? ' done' : '')}
-        style={{ transform: `translate(${point[0]}px, ${-point[1]}px)` }}
-      >
-        <circle className="plot-hit" r={0.9} />
-        <circle className="plot-ring" r={0.42} />
-        <circle className="plot-dot" r={0.2} />
-      </g>
+      {points.map((point, i) => (
+        <g
+          key={i}
+          data-active={points.length > 1 && i === active}
+          className={'plot-point' + (done ? ' done' : '')}
+          style={{ transform: `translate(${point[0]}px, ${-point[1]}px)` }}
+        >
+          <circle className="plot-hit" r={0.9} />
+          <circle className="plot-ring" r={0.42} />
+          <circle className="plot-dot" r={0.2} />
+        </g>
+      ))}
     </svg>
   );
 }
 
-function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next: () => void }) {
-  const task = linePlotter.lessons[lesson.topic][index]!;
+function PointPuzzle({ lesson, index, next, task }: Props & { task: linePlotter.PlotTask }) {
   const hint = lesson.hints[index]!;
   const [point, setPoint] = useState<Point>(task.start);
   const [message, setMessage] = useState(ui.how + ' ' + where(task.start));
@@ -137,21 +175,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
   }
   return (
     <>
-      <header>
-        <LessonPip />
-        <div>
-          <b>{ui[lesson.topic]}</b>
-          <p>Puzzle {index + 1} of 3</p>
-        </div>
-        <span aria-hidden="true">
-          {[0, 1, 2].map((n) => (
-            <span key={n} className={n < index || (n === index && done) ? 'won' : ''}>
-              ★
-            </span>
-          ))}
-        </span>
-        <LessonBugButton />
-      </header>
+      <PlotHeader lesson={lesson} index={index} done={done} />
       <div className="plot-card">
         <h2 ref={heading} tabIndex={-1}>
           {task.prompt}
@@ -164,7 +188,7 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
           tabIndex={0}
           onKeyDown={onKey}
         >
-          <Grid task={task} point={point} done={done} place={place} />
+          <Grid marks={task.marks} points={[point]} done={done} place={place} />
         </div>
         {!done && (
           <div className="plot-moves" role="group" aria-label={ui.point}>
@@ -191,6 +215,126 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
         </button>
       </div>
     </>
+  );
+}
+
+/**
+ * AP9 (A9, A10): the pupil places one point beside a given one, or two points, and the line
+ * through them is drawn. Any two different points on the item's line are right.
+ */
+function LinePuzzle({ lesson, index, next, task }: Props & { task: lineDraw.LineTask }) {
+  const hint = lesson.hints[index]!;
+  const [points, setPoints] = useState<Point[]>(() => lineDraw.starts(task));
+  const [active, setActive] = useState(0);
+  const [message, setMessage] = useState(
+    ui.how + ' ' + lineDraw.liveText(task, lineDraw.starts(task), 0),
+  );
+  const [showHint, setShowHint] = useState(false);
+  const [done, setDone] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, []);
+  function place(p: Point) {
+    if (done) return;
+    const next = points.map((q, i) => (i === active ? p : q));
+    setPoints(next);
+    setShowHint(false);
+    setMessage(lineDraw.liveText(task, next, active));
+  }
+  function pick(i: number) {
+    setActive(i);
+    setShowHint(false);
+    setMessage(lineDraw.liveText(task, points, i));
+  }
+  const step = (direction: linePlotter.Direction) =>
+    place(linePlotter.move(points[active]!, direction));
+  function onKey(event: KeyboardEvent) {
+    const direction = keys[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    step(direction);
+  }
+  function check() {
+    setShowHint(false);
+    if (!lineDraw.judgeLine(task, points)) return setMessage(ui.retry + ' ' + hint);
+    setDone(true);
+    setMessage(lineDraw.solvedText(task, points));
+  }
+  const all = task.fixed ? [task.fixed, ...points] : points;
+  const drawn = lineDraw.lineThrough(all[0]!, all[1]!);
+  const marks = task.fixed ? [{ at: task.fixed }] : [];
+  return (
+    <>
+      <PlotHeader lesson={lesson} index={index} done={done} />
+      <div className="plot-card">
+        <h2 ref={heading} tabIndex={-1}>
+          {task.prompt}
+        </h2>
+        <div
+          className="plot-frame"
+          role="group"
+          aria-label={ui.grid}
+          aria-describedby={'plot-status-' + index}
+          tabIndex={0}
+          onKeyDown={onKey}
+        >
+          <Grid
+            marks={marks}
+            points={points}
+            active={active}
+            done={done}
+            place={place}
+            given={task.given}
+            drawn={drawn}
+            beside
+          />
+        </div>
+        {!done && points.length > 1 && (
+          <div className="plot-which" role="group" aria-label={ui.which}>
+            {[ui.first, ui.second].map((name, i) => (
+              <button type="button" key={name} aria-pressed={active === i} onClick={() => pick(i)}>
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
+        {!done && (
+          <div className="plot-moves" role="group" aria-label={ui.point}>
+            {(['left', 'up', 'down', 'right'] as const).map((direction) => (
+              <button type="button" key={direction} onClick={() => step(direction)}>
+                {ui[direction]}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <p role="status" id={'plot-status-' + index} className="plot-bubble">
+        <b>{done ? '★ Spot on! ' : showHint ? 'Hint: ' : 'Pip: '}</b>
+        {showHint ? hint : message}
+      </p>
+      <div className="plot-actions">
+        {!done && (
+          <button type="button" aria-pressed={showHint} onClick={() => setShowHint(!showHint)}>
+            Hint
+          </button>
+        )}
+        <button type="button" className="plot-go" onClick={done ? next : check}>
+          {done ? (index === 2 ? 'Try a question' : 'Next puzzle') : 'Check'}
+        </button>
+      </div>
+    </>
+  );
+}
+
+function Puzzle(props: Props) {
+  const task = linePlotter.lessons[props.lesson.topic][props.index]!;
+  if (linePlotter.isCurve(task)) return <CurvePuzzle {...props} task={task} />;
+  if (linePlotter.isTurn(task)) return <TurnPuzzle {...props} task={task} />;
+  return linePlotter.isLine(task) ? (
+    <LinePuzzle {...props} task={task} />
+  ) : (
+    <PointPuzzle {...props} task={task} />
   );
 }
 

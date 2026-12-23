@@ -78,10 +78,10 @@ def test_slowing_down_is_asked_three_ways_in_its_own_family():
     assert not {t.look_alike for t in TEMPLATES} & {t.look_alike for t in BRAKING_TEMPLATES}
 
 
-def test_the_slowing_templates_come_last_in_the_physics_course_with_their_own_ids():
+def test_the_slowing_templates_follow_the_braking_ones_in_the_physics_course_with_their_own_ids():
     before = (list(TWO_FACTOR) + list(THREE_FACTOR) + list(SQUARED) + list(MOTION)
               + list(WHOLE_TEMPLATES) + list(BRAKING_TEMPLATES))
-    # The fourth way of asking about speeding up follows (its own test file checks it).
+    # Later batches follow (each batch's own test file checks where it sits).
     full = before + list(TEMPLATES)
     assert list(COURSE.templates)[:len(full)] == full
     assert not {t.id for t in TEMPLATES} & {t.id for t in before}

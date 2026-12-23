@@ -4,8 +4,10 @@ import r5 from '../../../../content/items/gcse-maths-higher/ratio/r5.json';
 import n11 from '../../../../content/items/gcse-maths-higher/number/n11.json';
 import n12 from '../../../../content/items/gcse-maths-higher/number/n12.json';
 import r4 from '../../../../content/items/gcse-maths-higher/ratio/r4.json';
+import r9 from '../../../../content/items/gcse-maths-higher/ratio/r9.json';
+import * as percent from './percent-bar';
 
-const items = [...r5, ...n11, ...n12, ...r4];
+const items = [...r5, ...n11, ...n12, ...r4, ...r9];
 const plain = (s: string) => s.replaceAll('−', '-');
 const RELATION = /[<>≤≥=]/;
 /** Words that would state a mathematical fact in interface text. */
@@ -273,4 +275,16 @@ it('says what the pupil’s groups make, worked out live', () => {
   expect([0, 5, 6, 11].map((i) => bar.groupOfBlock(simplest, 0, 6, i))).toEqual([0, 0, 1, 1]);
   expect([0, 7, 8, 11].map((i) => bar.groupOfBlock(simplest, 0, 4, i))).toEqual([0, 1, 2, 2]);
   expect([15, 16, 17].map((i) => bar.groupOfBlock(simplest, 1, 4, i))).toEqual([3, 'over', 'over']);
+});
+
+it('serves the R9 percentage bars as a bar-model topic (AP8)', () => {
+  expect(bar.lessons.r9).toBe(percent.lessons);
+  expect(bar.barTopicOf('gcse-maths-h-r9')).toBe('r9');
+  expect(bar.shownSources('gcse-maths-h-r9')).toEqual(percent.lessons.map((t) => t.source));
+  for (const task of bar.lessons.r9) {
+    expect(bar.isPercent(task)).toBe(true);
+    expect(bar.isShare(task)).toBe(false);
+    expect(bar.isGroups(task)).toBe(false);
+  }
+  expect(bar.ui.r9).toBe(percent.ui.r9);
 });

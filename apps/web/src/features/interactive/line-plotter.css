@@ -1,4 +1,5 @@
-/* AP5 line plotter. The point is a ringed dot; given points are diamonds with labels. */
+/* AP5 line plotter. The point is a ringed dot; given points are diamonds with labels. AP9 adds
+   lines: the pupil's solid, a given one dashed. */
 .line-plotter {
   --plot-edge: var(--color-text);
   --plot-fill: var(--color-surface);
@@ -144,10 +145,169 @@
   & .plot-point.done .plot-ring {
     stroke-width: 0.18;
   }
+  /* AP9: the pupil's line is solid and thick, a given line is dashed; the point being moved has a
+     heavier ring than the other one, so none of this rests on colour alone. */
+  & .plot-drawn {
+    stroke: var(--plot-ink);
+    stroke-width: 0.1;
+    stroke-linecap: round;
+  }
+  & .plot-given {
+    stroke: var(--plot-edge);
+    stroke-width: 0.08;
+    stroke-dasharray: 0.3 0.2;
+  }
+  & .plot-point[data-active='true'] .plot-ring {
+    stroke-width: 0.2;
+  }
+  & .plot-point[data-active='false'] .plot-ring {
+    fill: var(--plot-fill);
+  }
+  /* Whole words on every button: at large text sizes the rows wrap instead of breaking words. */
+  & .plot-which,
   & .plot-moves {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 6px;
+  }
+  & .plot-which > button,
+  & .plot-moves > button {
+    flex: 1 1 max-content;
+    overflow-wrap: normal;
+  }
+  /* AP10 curve reader: its own axes, in screen units. Numbers sit outside the plotting area, so
+     they never cover the curve, the marker or a guide. */
+  & .curve-graph {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    user-select: none;
+  }
+  /* Dragging across slides the marker; up and down still scroll the page on a phone. */
+  & .curve-graph.draggable {
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+  & .curve-stage {
+    text-align: center;
+    font-weight: 700;
+    color: var(--plot-ink);
+  }
+  & .plot-gridline {
+    /* Opaque, and at least 3:1 against the card in every look, as the grid lines are. */
+    stroke: color-mix(in srgb, var(--plot-edge) 60%, var(--plot-fill));
+    stroke-width: 0.75;
+  }
+  & .plot-axisline {
+    stroke: var(--plot-edge);
+    stroke-width: 2.2;
+  }
+  & .curve-number {
+    fill: var(--plot-edge);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  & .curve-line {
+    fill: none;
+    stroke: var(--plot-ink);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  & .curve-guides line {
+    stroke: var(--plot-edge);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 4;
+  }
+  & .curve-marker {
+    fill: var(--color-primary-soft);
+    stroke: var(--plot-ink);
+    stroke-width: 3;
+  }
+  & .curve-reading {
+    fill: var(--plot-fill);
+    stroke: var(--plot-edge);
+    stroke-width: 2.5;
+  }
+  & .curve-set input[type='range'] {
+    flex: 2 1 6rem;
+    min-height: 44px;
+    accent-color: var(--plot-ink);
+  }
+  /* AP13 angle turner: the item's lines thin and dark, the pupil's arm thick in the look's ink
+     with a round handle to drag. Arcs mark each angle; labels sit off the arms. */
+  /* Pip's line keeps two lines of room, so the drawing never shifts under a finger as the
+     message grows or shrinks while the arm is dragged. */
+  & .turn-bubble {
+    min-height: calc(2lh + 28px);
+  }
+  /* The drawing takes every touch itself: a mostly vertical drag turns the arm rather than
+     scrolling the page (touch-action on the handle alone has no effect in Chromium). The page
+     still scrolls from anywhere outside the drawing. */
+  & .turn-drawing {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    user-select: none;
+    touch-action: none;
+  }
+  & .turn-line {
+    stroke: var(--plot-edge);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  & .turn-arc {
+    fill: none;
+    stroke: var(--plot-edge);
+    stroke-width: 2;
+  }
+  & .turn-x {
+    stroke: var(--plot-ink);
+    stroke-width: 2.5;
+    stroke-dasharray: 4 3;
+  }
+  & .turn-label {
+    pointer-events: none;
+    fill: var(--plot-edge);
+    font-size: 17px;
+    font-weight: 800;
+    paint-order: stroke;
+    stroke: var(--plot-fill);
+    stroke-width: 4px;
+  }
+  & .turn-x-label {
+    fill: var(--plot-ink);
+    font-style: italic;
+  }
+  & .turn-arm {
+    stroke: var(--plot-ink);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  & .turn-handle {
+    fill: var(--color-primary-soft);
+    stroke: var(--plot-ink);
+    stroke-width: 3;
+    pointer-events: none;
+  }
+  & .turn-hit {
+    fill: transparent;
+    cursor: grab;
+    touch-action: none;
+  }
+  /* Two rows of two (back and on, a lot then a little); one column at large text sizes. */
+  /* At an end, a button stays focusable (so focus never drops to the page) but looks and is
+     announced as unavailable, and pressing it does nothing (turn() clamps). */
+  & .turn-moves > button[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.55;
+  }
+  & .turn-moves {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
+  }
+  & .turn-centre {
+    fill: var(--plot-edge);
   }
   & .plot-actions {
     display: flex;

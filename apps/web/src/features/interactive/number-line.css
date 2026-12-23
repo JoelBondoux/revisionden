@@ -375,3 +375,104 @@
     gap: 6px;
   }
 }
+
+/* AP12 place-value slider: seven fixed columns with the point after the ones. The product's
+   digits are solid tiles; placed zeros are dashed and lighter, so they never look like digits;
+   empty columns are blank. */
+.number-line {
+  /* Room between the heading, the calculation and the column labels, so a focus box never
+     touches the line under it. */
+  & .pv-card {
+    gap: 10px;
+  }
+  & .pv-card h2 {
+    padding: 2px 0;
+  }
+  & .pv-calc {
+    margin: 6px 0 0;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  & .pv-table {
+    display: grid;
+    gap: 4px;
+    border-radius: var(--radius-md);
+  }
+  & .pv-table:focus-visible {
+    outline: 3px solid var(--line-edge);
+    outline-offset: 3px;
+  }
+  /* Four whole-number columns, a gap of its own for the point, then three decimal columns. */
+  & .pv-heads,
+  & .pv-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 16px repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  & .pv-heads {
+    margin-top: 6px;
+  }
+  & .pv-point {
+    align-self: end;
+    justify-self: center;
+    width: 12px;
+    height: 12px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: var(--line-edge);
+  }
+  & .pv-head {
+    text-align: center;
+    font-weight: 800;
+    /* Short labels stay on one line, however large the text is set. */
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-size: min(1rem, 4.5vw);
+    border-bottom: 2px solid var(--line-edge);
+    padding-bottom: 2px;
+  }
+  & .pv-row.draggable {
+    touch-action: pan-y;
+    cursor: ew-resize;
+  }
+  & .pv-cell {
+    display: grid;
+    place-items: center;
+    min-height: 52px;
+    font-size: min(1.5rem, 7.5vw);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    border-radius: var(--radius-sm, 8px);
+    position: relative;
+  }
+  & .pv-cell[data-kind='digit'] {
+    background: color-mix(in srgb, var(--color-primary) 18%, var(--color-surface));
+    border: 2px solid var(--line-edge);
+  }
+  & .pv-cell[data-kind='zero'] {
+    border: 2px dashed var(--line-edge);
+    color: var(--color-text-secondary, var(--line-edge));
+    font-style: italic;
+  }
+  & .pv-cell[data-kind='empty'] {
+    border: 2px dotted color-mix(in srgb, var(--line-edge) 45%, transparent);
+  }
+  /* A clear gap above the buttons, so a focus ring never covers the tiles or the point. */
+  & .pv-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  & .pv-controls > button {
+    flex: 1 1 max-content;
+    overflow-wrap: normal;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .number-line .pv-cell {
+    transition: background-color 0.15s ease-out;
+  }
+}

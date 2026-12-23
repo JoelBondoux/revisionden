@@ -136,3 +136,48 @@ describe('GCSE physics slowing-down items, as a student types the answer', () =>
     expect(right(velocity, `-${velocity.answer.value}`)).toBe(false);
   });
 });
+
+// Transformers and gases: a number of turns is a count, so its "unit" is the word turns.
+describe('GCSE physics transformer and gas items, as a student types the answer', () => {
+  const first = (name: string) => load(name)[0]!;
+  const turns = first('gcse-physics-7-5-1-transformer-turns-find-secondary-turns');
+  const volts = load(
+    'gcse-physics-6-4-3-transformer-power-find-secondary-potential-difference',
+  ).find((item) => item.answer.value === '30000');
+  const pressure = first('gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure');
+  const volume = first('gcse-physics-8-3-2-gas-pressure-volume-find-final-volume');
+
+  it.each(['75', '75.0', '75 turns', '75turns', '75 Turns'])(
+    'marks 75 turns right when typed as "%s"',
+    (typed) => {
+      expect(turns.answer).toEqual({ value: '75', unit: 'turns' });
+      expect(right(turns, typed)).toBe(true);
+    },
+  );
+
+  it.each(['30000', '30,000', '30 000', '30000 V', '30,000 volts'])(
+    'marks 30000 V right when typed as "%s"',
+    (typed) => {
+      expect(right(volts!, typed)).toBe(true);
+    },
+  );
+
+  it.each([' kPa', 'kPa', ''])('marks a pressure right when it ends with "%s"', (unit) => {
+    expect(right(pressure, `${pressure.answer.value}${unit}`)).toBe(true);
+  });
+
+  it.each([' cm³', 'cm³', ' cm3', ' cm^3', ''])(
+    'marks a volume right when it ends with "%s"',
+    (unit) => {
+      expect(right(volume, `${volume.answer.value}${unit}`)).toBe(true);
+    },
+  );
+
+  it('still marks another number, or another unit, wrong', () => {
+    expect(right(turns, '74')).toBe(false);
+    expect(right(turns, '-75')).toBe(false);
+    expect(right(volts!, '30 kPa')).toBe(false);
+    expect(right(pressure, `${pressure.answer.value} Pa`)).toBe(false);
+    expect(right(volume, `${volume.answer.value} cm²`)).toBe(false);
+  });
+});
