@@ -81,6 +81,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:16:11Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T04:01:44Z",
+          "notes": "The owner read the set and approved it with two changes, both made here: the kettle question says the second kettle uses the same amount of electrical energy, and the four-appliances question is worth 1 mark."
         }
       ]
     }
@@ -183,6 +191,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:16:14Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 4: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T04:01:44Z",
+          "notes": "The owner read the set and approved it with two changes, both made here: the kettle question says the second kettle uses the same amount of electrical energy, and the four-appliances question is worth 1 mark."
         }
       ]
     }
@@ -257,6 +273,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:16:16Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T04:01:44Z",
+          "notes": "The owner read the set and approved it with two changes, both made here: the kettle question says the second kettle uses the same amount of electrical energy, and the four-appliances question is worth 1 mark."
         }
       ]
     }

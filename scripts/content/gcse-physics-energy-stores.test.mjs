@@ -14,14 +14,14 @@ const COUNTS = {
 const setItems = () =>
   content.items.map(({ data }) => data).filter((i) => i.topic in COUNTS && !i.template);
 
-test('the physics energy stores set has nine draft questions, every quote found and every sum checked', () => {
+test('the physics energy stores set has nine draft questions, each approved by the owner, every quote found and every sum checked', () => {
   const counts = {};
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     const passed = (name) =>
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
-    assert.ok(!passed('human-approval'), i.id);
+    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
     assert.ok(i.hint && i.explanation && i.learning_point, i.id);
