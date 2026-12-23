@@ -531,7 +531,7 @@ with a check constraint). It appears in the family data download. Existing enrol
 - **Numeric answers** also read the unicode minus and dashes (`−1`, `–1`) as a minus, a mixed
   number (`1 1/3` is 4/3, never 11/3; `withoutUnit`, `withMinus` in
   `packages/core/src/answer-format.ts`), and an answer typed with the item's own `answer.unit`:
-  the unit as written (with `^2` or `²`), its words and symbols (`m` or `metres`, `£9600` or
+  the unit as written (with `^2`, `²` or, F58, a plain `2`: `68 cm3` for cm³), its words and symbols (`m` or `metres`, `£9600` or
   `9600 pounds` for pounds, `100p` for pence, `4 h` for hours; F25 adds `°` as degrees or deg,
   ml (mL, millilitres), mg, `%` (percent, per cent), days, N/m² (N/m^2, newtons per square
   metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words;

@@ -517,3 +517,12 @@ describe('also accepted answers with a note (F53, owner ruling)', () => {
     expect(mark(rounded, '-2.50').correct).toBe(false);
   });
 });
+
+describe('a unit typed with a plain digit for its power (F58)', () => {
+  it('marks "68 cm3" right for 68 cm³ and "68 cm2" wrong', () => {
+    const key = { value: '68', unit: 'cm³' };
+    expect(markNumeric(key, '68 cm3').correct).toBe(true);
+    expect(markNumeric(key, '68 cm2').correct).toBe(false);
+    expect(markNumeric(key, '683').correct).toBe(false);
+  });
+});
