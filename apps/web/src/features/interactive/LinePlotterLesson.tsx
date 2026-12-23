@@ -347,7 +347,6 @@ export function LinePlotterLesson({ lesson, onFinish }: { lesson: Preview; onFin
       className="line-plotter"
       aria-label="Grid puzzles"
       onPointerDownCapture={held.onPointerDownCapture}
-      onTouchStartCapture={held.onTouchStartCapture}
     >
       <Puzzle
         key={index}

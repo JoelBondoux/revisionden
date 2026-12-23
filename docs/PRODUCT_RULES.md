@@ -743,21 +743,25 @@ are drawn above the pupil's arm, with an outline, so the arm never hides one. Th
 so a vertical drag turns the arm rather than scrolling the page; only the finger that picked the
 handle up turns it, the turn adds up unclamped and only the result is kept between the ends, and the
 handle has a target at least 44 px across and answers only the main mouse button. Pip's box keeps
-its height once the handle is picked up, so the drawing never moves under a finger. Buttons at an
+its height while the handle is held, so the drawing never moves under a finger. Buttons at an
 end are aria-disabled, so focus stays on them. Solved: "Your arm makes x = 52°." then the item's explanation after "Another way:". G15
 (bearings) is left out: only two of its items fit a turner and pass every check. So are G3's
 parallel-line items, which need a second line.
 Every drag puzzle follows the same touch rules (the AP-touch follow-up, checked with real touch,
-not a mouse, at 360 × 740 and 320 × 640 scrolled to the bottom): the grid's points, the curve
-reader's marker, the place-value digits, the angle turner's arm and the balance's cubes and bags
-answer one pointer at a time (only the main mouse button, a touch or a pen picks something up, and
-a second finger never moves, drops or takes over what is held); Pip's box in the grid, number-line
-and bar-model puzzles keeps its height from the moment a drag or slider starts until the next
-puzzle, so a shrinking message can never shorten the page and move what is under the finger; and a
-step button at an end (fewest parts, the leftmost column and so on) is aria-disabled rather than
-disabled, so keyboard focus stays on it and pressing it does nothing. The grid takes every touch
-itself; the curve reader and place-value row drag across only, so an up-and-down swipe there still
-scrolls the page, and the page always scrolls from outside a drawing.
+not a mouse, at 360 × 740 and 320 × 640, at the bottom of the page and 60 px above it). The grid's
+points, the curve reader's marker, the place-value digits, the angle turner's arm and the balance's
+cubes and bags answer one pointer at a time: only the main mouse button, a touch or a pen picks
+something up, and a second finger never moves, drops or takes over what is held. While a press on
+a drawing (the grid, the curve reader, the angle turner, the place-value row, the balance scene) or
+on any slider in the grid, number-line, bar-model or balance puzzles lasts, Pip's box keeps the
+height it had when the press began and the browser does not scroll to follow a message that grows,
+so nothing moves under the finger; the box lets go when the press ends, on a resize or rotation,
+and at the next puzzle, so no gap is left. A step button at an end (fewest parts, the leftmost
+column and so on) is aria-disabled rather than disabled, so keyboard focus stays on it and pressing
+it does nothing; it is marked by a dashed border and softer (still 4.5:1) text, never by fading the
+whole button, so its focus ring keeps 3:1 in every look. The grid takes every touch itself; the
+curve reader and place-value row drag across only, so an up-and-down swipe there still scrolls the
+page, and the page always scrolls from outside a drawing.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,

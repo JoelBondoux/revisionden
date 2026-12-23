@@ -270,7 +270,6 @@ export function BarModelLesson({ lesson, onFinish }: { lesson: Preview; onFinish
       className="bar-model"
       aria-label="Bar model puzzles"
       onPointerDownCapture={held.onPointerDownCapture}
-      onTouchStartCapture={held.onTouchStartCapture}
     >
       <Puzzle
         key={index}

@@ -57,10 +57,13 @@
     padding: 6px 10px;
     cursor: pointer;
   }
-  /* A step button at an end (EndButton): focusable, but looks unavailable. */
+  /* A step button at an end (EndButton) keeps focus, so its focus ring must keep full strength:
+     the colours fade and the border is dashed (not by colour alone), never the whole button. */
   & > :not(header) button[aria-disabled='true'] {
     cursor: default;
-    opacity: 0.55;
+    border-style: dashed;
+    color: color-mix(in srgb, var(--line-edge) 80%, var(--line-fill));
+    border-color: color-mix(in srgb, var(--line-edge) 55%, var(--line-fill));
   }
   & > :not(header) button[aria-pressed='true'] {
     background: var(--color-primary-soft);

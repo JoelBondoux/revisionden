@@ -2646,9 +2646,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   degrees with no snapping. G15 and G3's parallel-line items are not in it.
 - Every drag puzzle (grid points, curve reader, place value, angle turner, balance scales) takes
   one pointer at a time: the main mouse button, a touch or a pen, and a second finger is ignored.
-  Pip's box holds its height from the start of a drag or slider until the next puzzle. Step buttons
-  at an end stay focusable (aria-disabled). Checked with real touch at 360 × 740 and 320 × 640
-  (AP-touch, after AP13).
+  While a press on a drawing or on any slider in the grid, number-line, bar-model or balance
+  puzzles lasts, Pip's box keeps its height and the page does not scroll to follow it; it lets go
+  when the press ends, on a resize and at the next puzzle. Step buttons at an end stay focusable
+  (aria-disabled), marked by a dashed border, not faded. Checked with real touch at 360 × 740 and
+  320 × 640 (AP-touch, after AP13).
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
   and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
   any split into whole parts the question can use (e.g. 2/8 for 1 : 3).

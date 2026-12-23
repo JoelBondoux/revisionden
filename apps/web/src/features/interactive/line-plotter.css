@@ -60,10 +60,17 @@
     padding: 4px 8px;
     cursor: pointer;
   }
-  & > :not(header) button:disabled,
-  & > :not(header) button[aria-disabled='true'] {
+  & > :not(header) button:disabled {
     cursor: default;
     opacity: 0.55;
+  }
+  /* A step button at an end (EndButton) keeps focus, so its focus ring must keep full strength:
+     the colours fade and the border is dashed (not by colour alone), never the whole button. */
+  & > :not(header) button[aria-disabled='true'] {
+    cursor: default;
+    border-style: dashed;
+    color: color-mix(in srgb, var(--plot-edge) 80%, var(--plot-fill));
+    border-color: color-mix(in srgb, var(--plot-edge) 55%, var(--plot-fill));
   }
   & > :not(header) button[aria-pressed='true'] {
     background: var(--color-primary-soft);

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { settle } from './support/painted';
 
 // The touch follow-up to AP13: every other drag puzzle with real touch (CDP), not a mouse.
 const hints = [
@@ -36,6 +37,53 @@ async function open(page: Page, topic: string, field: Field) {
     puzzle.getByRole('button', { name, exact: true }).first().press('Enter');
   return { touch, press, status: puzzle.getByRole('status') };
 }
+/** Touch moves are delivered on the next frame: let two pass. */
+const frames = (page: Page) =>
+  page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+async function scrollNearBottom(page: Page, up: number) {
+  await page.evaluate((up) => {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    window.scrollBy(0, -up);
+  }, up);
+  await frames(page);
+}
+type Touch = (
+  type: 'touchStart' | 'touchMove' | 'touchEnd',
+  points: { x: number; y: number; id: number }[],
+) => Promise<unknown>;
+/** A short drag on what is dragged: it must not move on the screen while the finger is down. */
+async function holdsStill(page: Page, touch: Touch, target: string, measure = target) {
+  const top = () =>
+    page.evaluate((s) => document.querySelector(s)!.getBoundingClientRect().top, measure);
+  const before = await top();
+  // A slider is taken by its thumb and moved one step; anything else is moved a little.
+  const slider = await page
+    .locator(target)
+    .first()
+    .evaluate((el) => {
+      if (!(el instanceof HTMLInputElement) || el.type !== 'range') return null;
+      const [min, max, value] = [el.min, el.max, el.value].map(Number);
+      const b = el.getBoundingClientRect();
+      const step = (b.width - 24) / (max! - min!);
+      return { x: b.left + 12 + (value! - min!) * step, y: b.top + b.height / 2, step };
+    });
+  const p = { ...(slider ?? (await centre(page, target))), id: 1 };
+  const step = slider ? (slider.step < 0 ? 0 : Math.min(slider.step, 40)) : 12;
+  await touch('touchStart', [p]);
+  await touch('touchMove', [{ ...p, x: p.x + 2 }]);
+  await touch('touchMove', [{ ...p, x: p.x + step }]);
+  // Watch for most of a second with the finger still down: some messages change after a pause.
+  let moved = 0;
+  for (let i = 0; i < 8; i++) {
+    await frames(page);
+    moved = Math.max(moved, Math.abs((await top()) - before));
+    await page.waitForTimeout(100);
+  }
+  await touch('touchEnd', [{ ...p, x: p.x + step }]);
+  expect(moved).toBeLessThanOrEqual(1);
+}
 const centre = async (page: Page, selector: string) => {
   const b = (await page.locator(selector).first().boundingBox())!;
   return { x: b.x + Math.min(b.width / 2, 20), y: b.y + b.height / 2 };
@@ -68,48 +116,55 @@ const drags = [
     topic: 'r5',
     field: 'barModel',
     target: 'input[type=range]',
-    split: 4,
+    reach: [...Array<string>(4).fill('Another part'), 'Check'],
   },
   {
     name: 'percentage bar value slider (R9)',
     topic: 'r9',
     field: 'barModel',
     target: 'input[type=range]',
-    split: 4,
+    reach: [...Array<string>(4).fill('Another part'), 'Check'],
+  },
+  {
+    name: 'inequality "Draw it" slider (A22)',
+    topic: 'a22',
+    field: 'numberLine',
+    target: 'input[type=range]',
+    // Solved and its numbers tested (as number-line.spec does), then drawn.
+    reach: ['÷ 2', 'Test numbers', '6', '10', 'Check numbers', 'Draw it'],
   },
 ] as const;
 
 test.describe('drag puzzles with real touch', () => {
   test.skip(({ isMobile }) => !isMobile, 'touch is a phone matter');
 
-  for (const [width, height] of [
-    [360, 740],
-    [320, 640],
-  ] as const)
-    for (const d of drags)
-      test(`${d.name}: holds still under the finger at ${width} x ${height}, scrolled down`, async ({
+  // From the very bottom, and from 60 px above it, at the sizes where each one moved before the
+  // fix (a case that cannot fail is left out; the bar model's N11 slider never moved).
+  const jumps: Record<string, string[]> = {
+    a8: ['360x740@0', '320x640@0'],
+    a9: ['360x740@0', '320x640@0'],
+    a12: ['360x740@0', '320x640@0'],
+    n2: ['360x740@0', '360x740@60', '320x640@0'],
+    n1: ['360x740@0', '360x740@60'],
+    r5: ['360x740@0', '360x740@60', '320x640@0'],
+    r9: ['360x740@0', '360x740@60', '320x640@0'],
+    a22: ['320x640@0'],
+  };
+  for (const d of drags)
+    for (const at of jumps[d.topic] ?? []) {
+      const [width, height, up] = at.split(/[x@]/).map(Number) as [number, number, number];
+      test(`${d.name}: holds still under the finger at ${width} x ${height}, ${up} px above the bottom`, async ({
         page,
       }) => {
         await page.setViewportSize({ width, height });
         const { touch, press } = await open(page, d.topic, d.field);
-        if ('split' in d) {
-          for (let i = 0; i < d.split; i++) await press('Another part');
-          await press('Check');
-        }
+        if ('reach' in d) for (const name of d.reach) await press(name);
         // Pip's message at its longest: a check that is not yet right brings the hint.
         await press('Check').catch(() => undefined);
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        const top = () =>
-          page.evaluate((s) => document.querySelector(s)!.getBoundingClientRect().top, d.target);
-        const before = await top();
-        const p = { ...(await centre(page, d.target)), id: 1 };
-        await touch('touchStart', [p]);
-        await touch('touchMove', [{ ...p, x: p.x + 2 }]);
-        await touch('touchMove', [{ ...p, x: p.x + 3 }]);
-        const during = await top();
-        await touch('touchEnd', []);
-        expect(Math.abs(during - before)).toBeLessThanOrEqual(1);
+        await scrollNearBottom(page, up);
+        await holdsStill(page, touch, d.target);
       });
+    }
 
   for (const d of drags.slice(0, 4))
     test(`${d.name}: a second finger never moves, releases or takes over what is held`, async ({
@@ -124,10 +179,17 @@ test.describe('drag puzzles with real touch', () => {
       // What the first finger has set, once it is down.
       const before = await said();
       await touch('touchStart', [held, other]);
-      await touch('touchMove', [held, { ...other, x: other.x - 30, y: other.y + 30 }]);
-      await touch('touchEnd', [held]);
-      await touch('touchEnd', []);
+      const moved = { ...other, x: other.x - 30, y: other.y + 30 };
+      await touch('touchMove', [held, moved]);
+      // In CDP, the points listed in touchEnd are the ones lifted: the second finger lifts first.
+      await touch('touchEnd', [moved]);
+      await frames(page);
       expect(await said()).toBe(before);
+      // The first finger still holds, and still drags.
+      await touch('touchMove', [{ ...held, x: held.x - 60 }]);
+      // A touch move is delivered on the next frame, so wait for it.
+      await expect.poll(said).not.toBe(before);
+      await touch('touchEnd', [{ ...held, x: held.x - 60 }]);
     });
 
   // The curve reader and the place-value row drag across only; up and down scroll the page by
@@ -238,37 +300,38 @@ test.describe('balance scales with real touch', () => {
     const other = { ...(await centre(page, '.scene .cube')), id: 2 };
     await touch('touchStart', [held]);
     await touch('touchStart', [held, other]);
-    // The second finger drags off the pan, to the corner of the scene, and lifts there.
+    // The second finger drags off the pan, to the corner of the scene.
     const scene = (await page.locator('.scene').boundingBox())!;
     const corner = { x: scene.x + 12, y: scene.y + 12, id: 2 };
     await touch('touchMove', [held, corner]);
-    await touch('touchEnd', [held]);
-    // The first finger puts the bag back where it was.
-    await touch('touchEnd', []);
+    // In CDP, the points listed in touchEnd are the ones lifted: the second finger lifts first.
+    await touch('touchEnd', [corner]);
     await page.waitForTimeout(500);
     await expect(page.locator('.eq')).toHaveText('3x = 18');
+    await expect(page.locator('.scene .item.held')).toHaveCount(1);
+    // The first finger still holds the bag, and drags it off the pan.
+    const off = { x: scene.x + scene.width - 12, y: scene.y + 12, id: 1 };
+    await touch('touchMove', [off]);
+    await touch('touchEnd', [off]);
+    await expect(page.locator('.eq')).toContainText('≠');
   });
 
+  // Puzzle 2, "4x + 7 = 31": its slider takes cubes off both sides. It moved 60 px above the
+  // bottom (fully down, the scroll clamp hid it); the scene itself never moved.
   for (const [width, height] of [
     [360, 740],
     [320, 640],
   ] as const)
-    test(`the scene holds still under the finger at ${width} x ${height}, scrolled down`, async ({
+    test(`the puzzle 2 slider holds still under the finger at ${width} x ${height}, 60 px above the bottom`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height });
       const { touch } = await balance(page);
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      const top = () =>
-        page.evaluate(() => document.querySelector('.scene')!.getBoundingClientRect().top);
-      const before = await top();
-      const p = { ...(await centre(page, '.scene .bag')), id: 1 };
-      await touch('touchStart', [p]);
-      await touch('touchMove', [{ ...p, x: p.x + 2 }]);
-      await touch('touchMove', [{ ...p, x: p.x + 3 }]);
-      const during = await top();
-      await touch('touchEnd', []);
-      expect(Math.abs(during - before)).toBeLessThanOrEqual(1);
+      for (const name of [/Split both/, /Keep one/, /Next puzzle/])
+        await page.getByRole('button', { name }).press('Enter');
+      await expect(page.getByRole('slider')).toBeVisible();
+      await scrollNearBottom(page, 60);
+      await holdsStill(page, touch, '.balance input[type=range]');
     });
 });
 
@@ -282,4 +345,96 @@ test('balance scales: a right-button drag moves nothing', async ({ page }) => {
   await page.mouse.up({ button: 'right' });
   await page.waitForTimeout(500);
   await expect(page.locator('.eq')).toHaveText('3x = 18');
+});
+
+// An end button (aria-disabled) stays focusable, so its focus ring must still stand out 3:1, and
+// its text must still read 4.5:1, in every look, light and dark. The contrast sweep skips
+// aria-disabled elements, so this checks one from each stylesheet.
+const LOOKS = [
+  'doodle-diary',
+  'sticker-book',
+  'pop-burst',
+  'starlight',
+  'comic-pop',
+  'garden-grow',
+  'pixel-arcade',
+  'petal-glow',
+  'turbo-drive',
+  'rainbow-parade',
+] as const;
+test('an end button keeps a 3:1 focus ring and readable text in every look', async ({ page }) => {
+  test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
+  test.setTimeout(120_000);
+  const low: string[] = [];
+  for (const theme of ['light', 'dark'] as const)
+    for (const [topic, field, name] of [
+      ['r5', 'barModel', 'Remove a part'],
+      ['a12', 'linePlotter', 'Left'],
+      ['n2', 'numberLine', 'Left'],
+    ] as const) {
+      await page.emulateMedia({ colorScheme: theme });
+      await open(page, topic, field);
+      // Walk to the end (the curve reader's marker starts in the middle).
+      for (let i = 0; i < 30; i++) {
+        const b = page.getByRole('button', { name, exact: true }).first();
+        if ((await b.getAttribute('aria-disabled')) === 'true') break;
+        await b.press('Enter');
+      }
+      const button = page.getByRole('button', { name, exact: true }).first();
+      await expect(button).toHaveAttribute('aria-disabled', 'true');
+      await button.focus();
+      for (const look of LOOKS) {
+        await page.evaluate((l) => (document.documentElement.dataset.effectStyle = l), look);
+        await settle(page);
+        const r = await button.evaluate((el) => {
+          const ctx = document.createElement('canvas').getContext('2d')!;
+          const paint = (css: string, under: number[], alpha = 1) => {
+            ctx.clearRect(0, 0, 1, 1);
+            ctx.fillStyle = `rgb(${under.join(',')})`;
+            ctx.fillRect(0, 0, 1, 1);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = css;
+            ctx.fillRect(0, 0, 1, 1);
+            ctx.globalAlpha = 1;
+            return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+          };
+          const lum = (c: number[]) => {
+            const [a, b, d] = c.map((v) => {
+              const s = v / 255;
+              return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * a! + 0.7152 * b! + 0.0722 * d!;
+          };
+          const ratio = (a: number[], b: number[]) => {
+            const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+            return (x! + 0.05) / (y! + 0.05);
+          };
+          // What is painted behind the button: the nearest opaque background.
+          let behind = el.parentElement;
+          let opacity = 1;
+          for (let e: Element | null = el; e; e = e.parentElement)
+            opacity *= Number(getComputedStyle(e).opacity);
+          while (behind) {
+            const bg = getComputedStyle(behind).backgroundColor;
+            if (paint(bg, [1, 2, 3]).join() === paint(bg, [250, 251, 252]).join()) break;
+            behind = behind.parentElement;
+          }
+          const backdrop = paint(
+            behind ? getComputedStyle(behind).backgroundColor : 'white',
+            [255, 255, 255],
+          );
+          const cs = getComputedStyle(el);
+          // The ring's outer colour, as the --focus-ring box-shadow paints it.
+          const ring = cs.boxShadow.match(/rgba?\([^)]*\)/g)!.pop()!;
+          const face = paint(cs.backgroundColor, backdrop, opacity);
+          return {
+            ring: ratio(paint(ring, backdrop, opacity), backdrop),
+            text: ratio(paint(cs.color, face, opacity), face),
+          };
+        });
+        if (r.ring < 3) low.push(`${theme} ${look} ${topic} ring ${r.ring.toFixed(2)}`);
+        if (r.text < 4.5) low.push(`${theme} ${look} ${topic} text ${r.text.toFixed(2)}`);
+      }
+    }
+  expect(low).toEqual([]);
 });

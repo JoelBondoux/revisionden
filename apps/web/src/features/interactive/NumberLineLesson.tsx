@@ -222,7 +222,6 @@ export function NumberLineLesson({ lesson, onFinish }: { lesson: Preview; onFini
       className="number-line"
       aria-label="Number line puzzles"
       onPointerDownCapture={held.onPointerDownCapture}
-      onTouchStartCapture={held.onTouchStartCapture}
     >
       <Shown
         key={index}
