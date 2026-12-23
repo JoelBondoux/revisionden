@@ -105,3 +105,23 @@ test('physics scalars and vectors: the values in a question match in significant
     assert.ok(least <= most, `${i.id}: ${words}`);
   }
 });
+
+// Marks for every question, with the right option or the number. A changed key must fail here.
+const SCALARS_AND_VECTORS_KEYS = {
+  'gcse-physics-3-1-1-0101': [1, 'Displacement and velocity'],
+  'gcse-physics-3-1-1-0102': [1, 'Their speeds are the same but their velocities are different.'],
+  'gcse-physics-3-1-1-0103': [2, '100'],
+  'gcse-physics-3-1-3-0101': [1, 'It changes, because the direction of motion keeps changing.'],
+  'gcse-physics-3-1-3-0102': [1],
+  'gcse-physics-3-1-3-0103': [2, '150000'],
+};
+
+test('every physics scalars and vectors question keeps its marks and its right answer', () => {
+  const found = Object.fromEntries(
+    setItems().map((i) => {
+      const key = i.type === 'multiple_choice' ? i.options[i.answer.option] : i.answer.value;
+      return [i.id, key === undefined ? [i.marks] : [i.marks, key]];
+    }),
+  );
+  assert.deepEqual(found, SCALARS_AND_VECTORS_KEYS);
+});

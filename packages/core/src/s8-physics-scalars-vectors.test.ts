@@ -41,3 +41,22 @@ describe('GCSE physics scalars and vectors questions, as a student types the ans
     expect(word('gcse-physics-3-1-3-0102', typed)).toBe(expected);
   });
 });
+
+describe('GCSE physics scalars and vectors questions, more forms a student may type', () => {
+  it.each([
+    ['gcse-physics-3-1-3-0102', 'to the south'],
+    ['gcse-physics-3-1-3-0102', 'towards south'],
+    ['gcse-physics-3-1-3-0102', 'southwards'],
+    ['gcse-physics-3-1-3-0102', 'southward'],
+    ['gcse-physics-3-1-3-0102', 'it is moving south'],
+    ['gcse-physics-3-1-3-0102', 'it is moving towards the south'],
+    ['gcse-physics-3-1-3-0102', 'it moves south'],
+    ['gcse-physics-3-1-3-0102', 'the south'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+  });
+
+  it.each([['gcse-physics-3-1-3-0103', '50000']])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
+  });
+});
