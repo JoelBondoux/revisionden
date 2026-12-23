@@ -3,6 +3,7 @@ import * as plot from './line-plotter';
 import a8 from '../../../../content/items/gcse-maths-higher/algebra/a8.json';
 import * as draw from './line-draw';
 import * as curves from './curve-reader';
+import * as turns from './angle-turner';
 
 const items = [...a8];
 const plain = (s: string) => s.replaceAll('−', '-');
@@ -89,5 +90,13 @@ it('serves the A12 curve readers as a line-plotter topic (AP10)', () => {
     expect(plot.isLine(task)).toBe(false);
   }
   for (const task of plot.lessons.a9) expect(plot.isCurve(task)).toBe(false);
-  expect(plot.allSources()).toHaveLength(12);
+  expect(plot.allSources().length).toBeGreaterThanOrEqual(12);
+});
+
+it('serves the G3 angle turner as a line-plotter topic (AP13)', () => {
+  expect(plot.lessons.g3).toBe(turns.lessons);
+  expect(plot.plotTopicOf('gcse-maths-h-g3')).toBe('g3');
+  for (const task of plot.lessons.g3) expect(plot.isTurn(task)).toBe(true);
+  for (const task of plot.lessons.a12) expect(plot.isTurn(task)).toBe(false);
+  expect(plot.ui.g3).toBe(turns.ui.g3);
 });

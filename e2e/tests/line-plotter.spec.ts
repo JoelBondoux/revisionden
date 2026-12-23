@@ -12,7 +12,7 @@ const moves = [
 
 async function open(
   page: import('@playwright/test').Page,
-  topic: 'a8' | 'a9' | 'a10' | 'a12' = 'a8',
+  topic: 'a8' | 'a9' | 'a10' | 'a12' | 'g3' = 'a8',
 ) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
@@ -461,4 +461,426 @@ test('a12 marker can be dragged along the curve, snapping to the nearest stop', 
   // The buttons still work after a drag.
   await area.getByRole('button', { name: 'Right', exact: true }).press('Enter');
   await expect(status).toContainText('x = −1.');
+});
+
+// AP13: the G3 angle turner by keyboard, buttons and drag.
+test('g3 angle turner works by keyboard, buttons and drag, fits the screen and records no moves', async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  const area = await open(page, 'g3');
+  const status = area.getByRole('status');
+  const press = async (name: string, times = 1) => {
+    for (let n = 0; n < times; n++) {
+      const b = area.getByRole('button', { name, exact: true });
+      await expect(b).toBeInViewport({ ratio: 1 });
+      await b.press('Enter');
+    }
+  };
+  // 0101 by page and arrow keys on the drawing: 140 → 60 → 52.
+  await area.getByRole('group', { name: 'The drawing' }).focus();
+  for (let n = 0; n < 8; n++) await page.keyboard.press('PageDown');
+  for (let n = 0; n < 8; n++) await page.keyboard.press('ArrowLeft');
+  await expect(status).toContainText('x = 52°.');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  const audit = await axeWhenSettled(page, (b) => b.include('.line-plotter').withTags(WCAG_TAGS));
+  expect(audit.violations).toEqual([]);
+  if (page.viewportSize()!.width === 390)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      845,
+    );
+  await press('Next puzzle');
+  // 0103 by dragging the arm's handle round, then whole-degree buttons to finish.
+  let box = (await area.locator('.turn-drawing').boundingBox())!;
+  const point = (deg: number, r = 110) => {
+    const a = (deg * Math.PI) / 180;
+    return [
+      // The drawing's 300 units sit inside 22 units of room on every side.
+      box.x + ((172 + r * Math.cos(a)) / 344) * box.width,
+      box.y + ((172 - r * Math.sin(a)) / 344) * box.height,
+    ] as const;
+  };
+  const [hx, hy] = point(180 + 130);
+  // A tap on the edge of the handle changes nothing: the drag is relative to the pick-up.
+  await page.mouse.click(hx + 6, hy + 6);
+  await expect(status).toContainText('x = 130°.');
+  // Late-loading content above can move the page: let it settle, then measure again.
+  await page.waitForLoadState('networkidle');
+  box = (await area.locator('.turn-drawing').boundingBox())!;
+  const [gx, gy] = point(180 + 130);
+  await page.mouse.move(gx, gy);
+  await page.mouse.down();
+  const [tx, ty] = point(180 + 60);
+  await page.mouse.move(tx, ty, { steps: 8 });
+  await page.mouse.up();
+  // The drawing stays where it was under the finger while Pip's message changes.
+  expect((await area.locator('.turn-drawing').boundingBox())!.y).toBeCloseTo(box.y, 0);
+  const dragged = Number((await status.innerText()).match(/x = (\d+)°/)![1]);
+  // Turning the pointer 70° round turns x by about 70°, in whole degrees with no pull, and
+  // never onto the answer by itself.
+  expect(Math.abs(dragged - 60)).toBeLessThanOrEqual(3);
+  expect(dragged).not.toBe(47);
+  const by = 47 - dragged;
+  for (let n = 0; n < Math.abs(by); n++) await press(by < 0 ? 'Back a little' : 'On a little');
+  await expect(status).toContainText('x = 47°.');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await press('Next puzzle');
+  // 0102 by buttons.
+  await press('On a lot', 5);
+  await press('On a little', 5);
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await press('Try a question');
+  await expect(page.getByText('Ordinary question')).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
+test('g3 angle turner fits 320 px with 200% text, with full-size targets', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  const area = await open(page, 'g3');
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  for (const name of ['Back a lot', 'Back a little', 'On a little', 'On a lot', 'Check']) {
+    const b = area.getByRole('button', { name, exact: true });
+    await b.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(b).toBeInViewport({ ratio: 1 });
+    const size = (await b.boundingBox())!;
+    expect(size.height).toBeGreaterThanOrEqual(44);
+    expect(size.width).toBeGreaterThanOrEqual(44);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('angle lines, the arm and labels stand out from the card in every look (AP13)', async ({
+  page,
+}) => {
+  test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
+  const low: string[] = [];
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    const area = await open(page, 'g3');
+    await area.locator('.turn-drawing').waitFor();
+    await page.waitForLoadState('networkidle');
+    for (const look of LOOKS) {
+      await page.evaluate((effectStyle) => {
+        document.documentElement.dataset.effectStyle = effectStyle;
+      }, look);
+      await settle(page);
+      const ratios = await page.evaluate(() => {
+        const ctx = document.createElement('canvas').getContext('2d')!;
+        const rgb = (css: string, under = 'white') => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = under;
+          ctx.fillRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+        };
+        const lum = (c: number[]) => {
+          const [r, g, b] = c.map((v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const ratio = (a: number[], b: number[]) => {
+          const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+          return (x! + 0.05) / (y! + 0.05);
+        };
+        const card = getComputedStyle(document.querySelector('.plot-card')!).backgroundColor;
+        const paint = (sel: string, prop: 'stroke' | 'fill') =>
+          rgb(getComputedStyle(document.querySelector(sel)!)[prop], card);
+        return {
+          line: ratio(paint('.turn-line', 'stroke'), rgb(card)),
+          arm: ratio(paint('.turn-arm', 'stroke'), rgb(card)),
+          label: ratio(paint('.turn-label', 'fill'), rgb(card)) / 1.5,
+        };
+      });
+      // Lines need 3:1; labels are text, 4.5:1 (3:1 once divided by 1.5).
+      for (const [part, value] of Object.entries(ratios))
+        if (value < 3) low.push(`${look} ${theme} ${part} ${value.toFixed(2)}`);
+    }
+  }
+  expect(low).toEqual([]);
+});
+
+test('angle labels clear their arcs and every arm, the buttons sit 2 × 2 and the handle is easy to hit (AP13)', async ({
+  page,
+}) => {
+  test.skip(page.viewportSize()!.width !== 390, 'one phone-sized layout is enough here');
+  const area = await open(page, 'g3');
+  await area.locator('.turn-drawing').waitFor();
+  const press = (name: string) => area.getByRole('button', { name, exact: true }).press('Enter');
+  // In the page: every label's text box against its own arc and each arm and line, in SVG units.
+  const clashes = () =>
+    page.evaluate(() => {
+      const svg = document.querySelector('.turn-drawing') as SVGSVGElement;
+      const out: string[] = [];
+      const segments = Array.from(svg.querySelectorAll('.turn-line, .turn-arm')).map((l) =>
+        ['x1', 'y1', 'x2', 'y2'].map((a) => Number(l.getAttribute(a))),
+      );
+      for (const label of Array.from(svg.querySelectorAll<SVGTextElement>('.turn-label'))) {
+        const b = label.getBBox();
+        const r = Number(label.dataset.arc);
+        const corners = [
+          [b.x, b.y],
+          [b.x + b.width, b.y],
+          [b.x, b.y + b.height],
+          [b.x + b.width, b.y + b.height],
+        ];
+        if (corners.some(([x, y]) => Math.hypot(x! - 150, y! - 150) <= r + 1))
+          out.push(label.textContent + ' touches its arc');
+        for (const [x1, y1, x2, y2] of segments)
+          for (let t = 0; t <= 1; t += 0.005) {
+            const [x, y] = [x1! + (x2! - x1!) * t, y1! + (y2! - y1!) * t];
+            if (x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height) {
+              out.push(label.textContent + ' touches an arm');
+              break;
+            }
+          }
+      }
+      return out;
+    });
+  expect(await clashes()).toEqual([]);
+  // The buttons: two rows of two.
+  const top = async (name: string) =>
+    Math.round((await area.getByRole('button', { name, exact: true }).boundingBox())!.y);
+  expect(await top('Back a lot')).toBe(await top('On a lot'));
+  expect(await top('Back a little')).toBe(await top('On a little'));
+  expect(await top('Back a little')).toBeGreaterThan(await top('Back a lot'));
+  // The handle's hit area is at least 44 px across, though the handle looks the same.
+  const hit = (await area.locator('.turn-hit').boundingBox())!;
+  expect(hit.width).toBeGreaterThanOrEqual(44);
+  expect(hit.height).toBeGreaterThanOrEqual(44);
+  // Puzzle 1 solved, puzzle 2 at its start and solved, puzzle 3 at its start and solved.
+  for (const step of [
+    ['Back a lot', 8, 'Back a little', 8],
+    ['Back a lot', 8, 'Back a little', 3],
+    ['On a lot', 5, 'On a little', 5],
+  ] as const) {
+    for (let n = 0; n < step[1]; n++) await press(step[0]);
+    for (let n = 0; n < step[3]; n++) await press(step[2]);
+    await press('Check');
+    expect(await clashes()).toEqual([]);
+    if (step[0] !== 'On a lot') {
+      await press('Next puzzle');
+      expect(await clashes()).toEqual([]);
+    }
+  }
+});
+
+// AP13, with real touch (not mouse): a reviewer found faults mouse-based tests cannot see.
+test.describe('angle turner with real touch', () => {
+  test.skip(({ isMobile }) => !isMobile, 'touch is a phone matter');
+
+  async function touchSetup(page: import('@playwright/test').Page) {
+    const area = await open(page, 'g3');
+    await area.locator('.turn-drawing').waitFor();
+    await page.waitForLoadState('networkidle');
+    const cdp = await page.context().newCDPSession(page);
+    type Kind = 'touchStart' | 'touchMove' | 'touchEnd';
+    const touch = (type: Kind, points: { x: number; y: number; id: number }[]) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+    // Where a direction and distance from the centre are on screen.
+    const at = async (deg: number, r = 110) => {
+      const box = (await area.locator('.turn-drawing').boundingBox())!;
+      const unit = box.width / 344;
+      const a = (deg * Math.PI) / 180;
+      return {
+        x: box.x + (172 + r * Math.cos(a)) * unit,
+        y: box.y + (172 - r * Math.sin(a)) * unit,
+      };
+    };
+    return { area, touch, at, status: area.getByRole('status') };
+  }
+
+  test('a mostly vertical touch drag turns the arm and does not scroll the page', async ({
+    page,
+  }) => {
+    const { area, touch, at, status } = await touchSetup(page);
+    // Puzzle 1 at x = 72: the arm points at 128° + 72° = 200°.
+    for (let i = 0; i < 6; i++) await area.getByRole('button', { name: 'Back a lot' }).click();
+    for (let i = 0; i < 8; i++) await area.getByRole('button', { name: 'Back a little' }).click();
+    await expect(status).toContainText('x = 72°.');
+    const scrolled = await page.evaluate(() => window.scrollY);
+    // Along the arc from 200° to 180°: on the left of the drawing, almost straight up.
+    let p = await at(200);
+    await touch('touchStart', [{ ...p, id: 1 }]);
+    for (let deg = 199; deg >= 180; deg--) {
+      p = await at(deg);
+      await touch('touchMove', [{ ...p, id: 1 }]);
+    }
+    await touch('touchEnd', []);
+    const x = Number((await status.innerText()).match(/x = (\d+)°/)![1]);
+    expect(Math.abs(x - 52)).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
+  });
+
+  test('a second finger never moves the arm', async ({ page }) => {
+    const { touch, at, status } = await touchSetup(page);
+    // Hold the handle at x = 140 (the arm at 268°), then move another finger on the drawing.
+    const held = await at(268);
+    const other = await at(60, 60);
+    await touch('touchStart', [{ ...held, id: 1 }]);
+    await touch('touchStart', [
+      { ...held, id: 1 },
+      { ...other, id: 2 },
+    ]);
+    await touch('touchMove', [
+      { ...held, id: 1 },
+      { x: other.x + 6, y: other.y, id: 2 },
+    ]);
+    await touch('touchEnd', [{ ...held, id: 1 }]);
+    await touch('touchEnd', []);
+    await expect(status).toContainText('x = 140°.');
+  });
+
+  // On a small screen scrolled to the bottom, Pip's shrinking message must not move the drawing
+  // under a finger that is turning the arm (a reviewer saw a 1 px move jump x from 137 to 148).
+  for (const [width, height, puzzle] of [
+    [360, 740, 2],
+    [320, 640, 1],
+    [320, 640, 3],
+  ] as const)
+    test(`the arm stays under the finger at ${width} x ${height}, puzzle ${puzzle}, scrolled down`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      const { area, touch, status } = await touchSetup(page);
+      const press = (name: string) =>
+        area.getByRole('button', { name, exact: true }).press('Enter');
+      // Reach the puzzle by the answers, then make Pip's message as long as it gets.
+      for (const [answer, at] of [
+        [52, 140],
+        [47, 130],
+      ] as const) {
+        if (puzzle === 1 || (puzzle === 2 && answer === 47)) break;
+        const drawing = area.getByRole('group', { name: 'The drawing' });
+        await drawing.focus();
+        for (let i = 0; i < Math.abs(at - answer); i++)
+          await page.keyboard.press(at > answer ? 'ArrowLeft' : 'ArrowRight');
+        await press('Check');
+        await press('Next puzzle');
+      }
+      if (puzzle === 2) await press('Check');
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const before = Number((await status.innerText()).match(/x = (\d+)°/)?.[1] ?? NaN);
+      const handle = (await area.locator('.turn-handle').boundingBox())!;
+      const from = { x: handle.x + handle.width / 2, y: handle.y + handle.height / 2, id: 1 };
+      await touch('touchStart', [from]);
+      await touch('touchMove', [{ ...from, x: from.x + 1 }]);
+      await touch('touchMove', [{ ...from, x: from.x + 1, y: from.y + 1 }]);
+      const during = Number((await status.innerText()).match(/x = (\d+)°/)![1]);
+      await touch('touchEnd', []);
+      // A 1 px move turns the arm by at most a degree or so, never ten.
+      if (!Number.isNaN(before)) expect(Math.abs(during - before)).toBeLessThanOrEqual(2);
+      // Picked up again after release, the arm is still under the finger.
+      const again = (await area.locator('.turn-handle').boundingBox())!;
+      const second = { x: again.x + again.width / 2, y: again.y + again.height / 2, id: 2 };
+      await touch('touchStart', [second]);
+      await touch('touchMove', [{ ...second, x: second.x + 1 }]);
+      const after = Number((await status.innerText()).match(/x = (\d+)°/)![1]);
+      await touch('touchEnd', []);
+      expect(Math.abs(after - during)).toBeLessThanOrEqual(2);
+    });
+
+  test('the page still scrolls from outside the drawing', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 520 });
+    const { area, touch } = await touchSetup(page);
+    const bubble = (await area.getByRole('status').boundingBox())!;
+    const from = { x: bubble.x + 20, y: Math.min(bubble.y + 10, 500), id: 1 };
+    await touch('touchStart', [from]);
+    for (let dy = 10; dy <= 200; dy += 10) await touch('touchMove', [{ ...from, y: from.y - dy }]);
+    await touch('touchEnd', []);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  });
+});
+
+test('the x label finds a clear spot at every x from 1 to 359 in all three puzzles (AP13)', async ({
+  page,
+}) => {
+  test.skip(page.viewportSize()!.width !== 390, 'one layout is enough for this sweep');
+  test.setTimeout(240_000);
+  const area = await open(page, 'g3');
+  const drawing = area.getByRole('group', { name: 'The drawing' });
+  await drawing.waitFor();
+  const xClashes = () =>
+    page.evaluate(() => {
+      const svg = document.querySelector('.turn-drawing') as SVGSVGElement;
+      const label = svg.querySelector('.turn-x-label') as SVGTextElement;
+      const b = label.getBBox();
+      const hit = (x: number, y: number) =>
+        x >= b.x - 1 && x <= b.x + b.width + 1 && y >= b.y - 1 && y <= b.y + b.height + 1;
+      const out: string[] = [];
+      for (const l of Array.from(svg.querySelectorAll('.turn-line, .turn-arm'))) {
+        const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map((a) => Number(l.getAttribute(a)));
+        for (let t = 0; t <= 1; t += 0.005)
+          if (hit(x1! + (x2! - x1!) * t, y1! + (y2! - y1!) * t)) {
+            out.push('a line or arm');
+            break;
+          }
+      }
+      for (const path of Array.from(svg.querySelectorAll<SVGPathElement>('.turn-arc'))) {
+        const n = path.getTotalLength();
+        for (let d = 0; d <= n; d += 1) {
+          const q = path.getPointAtLength(d);
+          if (hit(q.x, q.y)) {
+            out.push('an arc');
+            break;
+          }
+        }
+      }
+      for (const other of Array.from(svg.querySelectorAll<SVGTextElement>('.turn-label'))) {
+        if (other === label) continue;
+        const o = other.getBBox();
+        if (
+          o.x < b.x + b.width &&
+          b.x < o.x + o.width &&
+          o.y < b.y + b.height &&
+          b.y < o.y + o.height
+        )
+          out.push('the ' + other.textContent + ' label');
+      }
+      const h = svg.querySelector('.turn-handle') as SVGCircleElement;
+      const [cx, cy, r] = ['cx', 'cy', 'r'].map((a) => Number(h.getAttribute(a)));
+      const nx = Math.max(b.x, Math.min(cx!, b.x + b.width));
+      const ny = Math.max(b.y, Math.min(cy!, b.y + b.height));
+      if (Math.hypot(cx! - nx, cy! - ny) < r! + 1) out.push('the handle');
+      return out;
+    });
+  const bad: string[] = [];
+  for (const puzzle of [1, 2, 3]) {
+    await drawing.focus();
+    for (let i = 0; i < 40; i++) await page.keyboard.press('PageDown');
+    for (let x = 1; x <= 359; x++) {
+      if (x > 1) await page.keyboard.press('ArrowRight');
+      const found = await xClashes();
+      if (found.length) bad.push(`puzzle ${puzzle} x = ${x}: ${found.join(', ')}`);
+    }
+    if (puzzle < 3) {
+      // Move on: set the answer with the keys, check, next.
+      const answer = [52, 47][puzzle - 1]!;
+      for (let i = 0; i < 40; i++) await page.keyboard.press('PageDown');
+      for (let x = 1; x < answer; x++) await page.keyboard.press('ArrowRight');
+      await area.getByRole('button', { name: 'Check', exact: true }).press('Enter');
+      await area.getByRole('button', { name: 'Next puzzle', exact: true }).press('Enter');
+    }
+  }
+  expect(bad).toEqual([]);
+});
+
+test('only the main mouse button picks the handle up (AP13)', async ({ page }) => {
+  const area = await open(page, 'g3');
+  const status = area.getByRole('status');
+  const handle = (await area.locator('.turn-handle').boundingBox())!;
+  const [hx, hy] = [handle.x + handle.width / 2, handle.y + handle.height / 2];
+  await page.mouse.move(hx, hy);
+  await page.mouse.down({ button: 'right' });
+  await page.mouse.move(hx + 60, hy - 60, { steps: 6 });
+  await page.mouse.up({ button: 'right' });
+  await expect(status).toContainText('x = 140°.');
 });

@@ -234,6 +234,81 @@
     min-height: 44px;
     accent-color: var(--plot-ink);
   }
+  /* AP13 angle turner: the item's lines thin and dark, the pupil's arm thick in the look's ink
+     with a round handle to drag. Arcs mark each angle; labels sit off the arms. */
+  /* Pip's line keeps two lines of room, so the drawing never shifts under a finger as the
+     message grows or shrinks while the arm is dragged. */
+  & .turn-bubble {
+    min-height: calc(2lh + 28px);
+  }
+  /* The drawing takes every touch itself: a mostly vertical drag turns the arm rather than
+     scrolling the page (touch-action on the handle alone has no effect in Chromium). The page
+     still scrolls from anywhere outside the drawing. */
+  & .turn-drawing {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    user-select: none;
+    touch-action: none;
+  }
+  & .turn-line {
+    stroke: var(--plot-edge);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  & .turn-arc {
+    fill: none;
+    stroke: var(--plot-edge);
+    stroke-width: 2;
+  }
+  & .turn-x {
+    stroke: var(--plot-ink);
+    stroke-width: 2.5;
+    stroke-dasharray: 4 3;
+  }
+  & .turn-label {
+    pointer-events: none;
+    fill: var(--plot-edge);
+    font-size: 17px;
+    font-weight: 800;
+    paint-order: stroke;
+    stroke: var(--plot-fill);
+    stroke-width: 4px;
+  }
+  & .turn-x-label {
+    fill: var(--plot-ink);
+    font-style: italic;
+  }
+  & .turn-arm {
+    stroke: var(--plot-ink);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  & .turn-handle {
+    fill: var(--color-primary-soft);
+    stroke: var(--plot-ink);
+    stroke-width: 3;
+    pointer-events: none;
+  }
+  & .turn-hit {
+    fill: transparent;
+    cursor: grab;
+    touch-action: none;
+  }
+  /* Two rows of two (back and on, a lot then a little); one column at large text sizes. */
+  /* At an end, a button stays focusable (so focus never drops to the page) but looks and is
+     announced as unavailable, and pressing it does nothing (turn() clamps). */
+  & .turn-moves > button[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.55;
+  }
+  & .turn-moves {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
+  }
+  & .turn-centre {
+    fill: var(--plot-edge);
+  }
   & .plot-actions {
     display: flex;
     gap: 8px;

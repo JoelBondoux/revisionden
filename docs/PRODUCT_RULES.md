@@ -724,6 +724,29 @@ number: 23.68"). Solved: "You moved the digits 3 places right: 2.368." then the 
 after "Another way:". Digits and placed zeros read 4.5:1 in every look. A18 is left out (its
 factorising items have no explanation and need the maths engine; its flashcards are already
 factorised), and so is N2 0008, whose sign step this puzzle does not show.
+
+AP13 adds an angle turner to the line-plotter family for G3 (0101 angles on a straight line, 0103
+vertically opposite angles, 0102 angles around a point), same rules
+(`packages/core/src/interactive/angle-turner.ts`). The item's diagram is drawn to scale from its
+numbers, and the pupil turns one arm to set x in whole degrees, by dragging its handle (by how far
+the pointer goes round from where it was picked up; a tap changes nothing), by Back and
+On buttons (a little or a lot) or by arrow and page keys. Nothing snaps, and nothing changes or
+sounds when the arm meets a line. x starts well away from the answer and stays between 1° and 359°,
+stopping cleanly at each end; only the exact whole number is right, and a near miss gets the
+normal "Try again" with the item's hint. The live line shows the pupil's x and, where the item adds
+angles, the total of what is on screen ("128° + 52° = 180°"), never a target and never "too big"
+or "too small". A screen reader has the drawing described in words throughout: which angles are
+given and where x is, never its size. Each given label's text box sits clear of its own arc and arms; x's label moves within its own
+angle to the nearest spot clear of every line, arm, arc, the handle and the given labels, with a
+clear gap from them (checked at every x in all three puzzles, sized for the dyslexia font). Labels
+are drawn above the pupil's arm, with an outline, so the arm never hides one. The drawing takes touch itself (touch-action none),
+so a vertical drag turns the arm rather than scrolling the page; only the finger that picked the
+handle up turns it, the turn adds up unclamped and only the result is kept between the ends, and the
+handle has a target at least 44 px across and answers only the main mouse button. Pip's box keeps
+its height once the handle is picked up, so the drawing never moves under a finger. Buttons at an
+end are aria-disabled, so focus stays on them. Solved: "Your arm makes x = 52°." then the item's explanation after "Another way:". G15
+(bearings) is left out: only two of its items fit a turner and pass every check. So are G3's
+parallel-line items, which need a second line.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,

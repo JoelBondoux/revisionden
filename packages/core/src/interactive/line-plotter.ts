@@ -4,8 +4,9 @@
  */
 import * as draw from './line-draw';
 import * as curves from './curve-reader';
+import * as turns from './angle-turner';
 
-export const topics = ['a8', 'a9', 'a10', 'a12'] as const;
+export const topics = ['a8', 'a9', 'a10', 'a12', 'g3'] as const;
 export type Topic = (typeof topics)[number];
 /** The grid runs from −RANGE to RANGE on both axes. */
 export const RANGE = 5;
@@ -37,6 +38,7 @@ export const ui = {
   second: 'Second point',
   which: 'Point to move',
   a12: 'Read the curve',
+  g3: turns.ui.g3,
   slide: 'Slide along the curve',
   slideHow: 'Slide the marker to where the question asks, then check.',
   notThere: 'That is not where the question asks. Slide on, then check again.',
@@ -64,8 +66,11 @@ export const ui = {
 export type LineTask = draw.LineTask;
 /** AP10 (A12): reading a curve, in `curve-reader.ts`. */
 export type CurveTask = curves.CurveTask;
-export type Task = PlotTask | LineTask | CurveTask;
+/** AP13 (G3): the angle turner, in `angle-turner.ts`. */
+export type TurnTask = turns.Turn;
+export type Task = PlotTask | LineTask | CurveTask | TurnTask;
 export const isLine = (task: Task): task is LineTask => 'kind' in task && task.kind === 'line';
+export const isTurn = (task: Task): task is TurnTask => 'kind' in task && task.kind === 'turn';
 export const isCurve = (task: Task): task is CurveTask =>
   'kind' in task && (task.kind === 'read' || task.kind === 'pick');
 
@@ -101,7 +106,13 @@ const a8: readonly [PlotTask, PlotTask, PlotTask] = [
   },
 ];
 /** Three puzzles a topic: points (A8), lines (A9, A10), then curves (A12). */
-export const lessons = { a8, a9: draw.lessons.a9, a10: draw.lessons.a10, a12: curves.lessons };
+export const lessons = {
+  a8,
+  a9: draw.lessons.a9,
+  a10: draw.lessons.a10,
+  a12: curves.lessons,
+  g3: turns.lessons,
+};
 
 /** The line-plotter topic behind a GCSE Maths Higher topic id, if it has one. */
 export const plotTopicOf = (topicId: string): Topic | undefined =>
