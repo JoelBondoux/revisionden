@@ -141,7 +141,7 @@ export function PercentPuzzle({ lesson, index, next, task }: Props & { task: per
           </div>
         )}
         {!done && stage === 'value' && (
-          <div className="bar-controls">
+          <div className="bar-controls bar-value">
             <EndButton end={value === 1} onPress={() => worth(value - 1)}>
               {ui.lower}
             </EndButton>

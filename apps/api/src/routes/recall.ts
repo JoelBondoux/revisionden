@@ -12,7 +12,7 @@ import { z } from 'zod';
 import { createRng, lookAlikeGroup, selectRecallItems, type Candidate } from '@revisionden/core';
 import { attempts, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
-import { selectableItem, toLearnItem } from '../learning/items';
+import { markableItem, toLearnItem } from '../learning/items';
 import { topicAndDescendants } from '../learning/topic-tree';
 import type { LearnDeps } from './learn';
 import { pickableFor } from '../learning/tier-filter';
@@ -22,8 +22,10 @@ const RecallQuerySchema = z.object({ topicId: z.string().min(1) });
 
 export function studentRecallRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   const app = new Hono<AppEnv>();
-  // Picked for students: without the maths engine, no typed working (F12).
-  const servable = selectableItem(config.serveDraftContent, mathsEngine !== undefined);
+  // Picked for students: without the maths engine, no typed working (F12), and no puzzle's item
+  // while puzzles are served. Recall is rebuilt from the pupil's answers on every request, so
+  // nothing is left due that never appears.
+  const servable = markableItem(config.serveDraftContent, mathsEngine !== undefined);
 
   app.get('/recall', async (c) => {
     const { topicId } = RecallQuerySchema.parse(c.req.query());

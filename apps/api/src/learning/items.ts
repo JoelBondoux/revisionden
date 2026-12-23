@@ -1,7 +1,8 @@
-import { and, inArray, ne, sql, type SQL } from 'drizzle-orm';
+import { and, inArray, isNull, ne, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import {
   explainSteps,
   INTERACTIVE_PILOT_TAG,
+  puzzleSources,
   checkAreaModelPair,
   factorisedForm,
   parseAreaModelAnswer,
@@ -45,16 +46,35 @@ export const selectableItem = (serveDrafts: boolean, canMarkWorking: boolean): S
     ? servableItem(serveDrafts)
     : and(servableItem(serveDrafts), ne(items.type, 'worked_maths'))!;
 
+const notPilotTagged = sql`not coalesce(${items.tags} @> ${JSON.stringify([INTERACTIVE_PILOT_TAG])}::jsonb, false)`;
+
+/**
+ * While puzzles are served (drafts on), no item a puzzle shows unmarked may be picked as a marked
+ * question: every puzzle's sources (one list from the puzzle data, `puzzleSources`), balance steps
+ * and the area-model pilot steps. With drafts off this is nothing, so production is unchanged.
+ * Flashcards keep theirs (the deck is not filtered), and answers are still accepted through
+ * `servableItem`, so a question already given can be submitted.
+ */
+export const notPuzzleItem = (serveDrafts: boolean): SQL | undefined =>
+  serveDrafts
+    ? and(
+        or(isNull(items.contentId), notInArray(items.contentId, puzzleSources())),
+        ne(items.type, 'balance'),
+        notPilotTagged,
+      )
+    : undefined;
+
+/** What may be picked as a marked question now: selectable, and no puzzle's item. */
+export const markableItem = (serveDrafts: boolean, canMarkWorking: boolean): SQL =>
+  and(selectableItem(serveDrafts, canMarkWorking), notPuzzleItem(serveDrafts))!;
+
 /**
  * What makes a topic ready for a lesson (UX-3): a selectable item that is not an interactive
  * pilot step (those only lead a weak spot's lesson, W8). The map and the subject's topic list
  * count these, so a topic that is open there never opens a lesson with no questions.
  */
 export const lessonReadyItem = (serveDrafts: boolean, canMarkWorking: boolean): SQL =>
-  and(
-    selectableItem(serveDrafts, canMarkWorking),
-    sql`not coalesce(${items.tags} @> ${JSON.stringify([INTERACTIVE_PILOT_TAG])}::jsonb, false)`,
-  )!;
+  and(markableItem(serveDrafts, canMarkWorking), notPilotTagged)!;
 
 const body = (row: ItemRow) => row.body as ItemBody;
 const answerOf = (row: ItemRow) => row.answer as ItemAnswer;
