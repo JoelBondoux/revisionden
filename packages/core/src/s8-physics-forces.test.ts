@@ -3,18 +3,19 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { markNumeric, type NumericKey } from './learning';
+import { markNumeric, markShortAnswer, type NumericKey, type ShortAnswerKey } from './learning';
 
 const FORCES = join(
   dirname(fileURLToPath(import.meta.url)),
   '../../../content/items/gcse-physics/forces',
 );
-const right = (id: string, typed: string) => {
+const answerOf = (id: string): unknown => {
   const items = JSON.parse(
     readFileSync(join(FORCES, `${id.replace(/-\d{4}$/, '')}.json`), 'utf8'),
-  ) as { id: string; answer: NumericKey }[];
-  return markNumeric(items.find((i) => i.id === id)!.answer, typed).correct;
+  ) as { id: string; answer: unknown }[];
+  return items.find((i) => i.id === id)!.answer;
 };
+const right = (id: string, typed: string) => markNumeric(answerOf(id) as NumericKey, typed).correct;
 
 describe('GCSE physics forces questions, as a student types the answer', () => {
   it.each([
@@ -32,5 +33,18 @@ describe('GCSE physics forces questions, as a student types the answer', () => {
     ['gcse-physics-3-2-4-0103', '40N', true],
   ])('%s: "%s" is right: %s', (id, typed, expected) => {
     expect(right(id, typed)).toBe(expected);
+  });
+
+  it.each([
+    ['electrostatic', true],
+    ['Electrostatic force', true],
+    ['static electricity', true],
+    ['magnetic', false],
+    ['gravity', false],
+    ['', false],
+  ])('the force that lifts the paper, typed as "%s", is right: %s', (typed, expected) => {
+    expect(
+      markShortAnswer(answerOf('gcse-physics-2-1-1-0103') as ShortAnswerKey, typed).correct,
+    ).toBe(expected);
   });
 });

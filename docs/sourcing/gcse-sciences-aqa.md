@@ -259,8 +259,8 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
 
 ## Physics understanding, set 3: forces and Newton's laws (2026-12-23)
 
-12 draft questions, written by hand, in `content/items/gcse-physics/forces/`: DfE-P2.1.1 (2), P2.1.4 (2),
-P3.2.1 (3), P3.2.3 (2, Higher) and P3.2.4 (3). Six are multiple choice. No paid model check was run.
+15 draft questions, written by hand, in `content/items/gcse-physics/forces/`: DfE-P2.1.1 (3), P2.1.4 (3),
+P3.2.1 (3), P3.2.3 (3, Higher) and P3.2.4 (3). Eight are multiple choice. No paid model check was run.
 
 - **Newton's first and third laws.** The DfE document names both (pages 36 and 37) but states
   neither. No official source we may use states them well enough: the key stage 3 programme of

@@ -230,7 +230,7 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
   const results = file.data.results.filter((r) => r.route === 'quote');
   assert.equal(results.length, 28);
   assert.equal(new Set(results.map((r) => r.id)).size, 28);
-  assert.equal(file.data.results.length, 29, '28 equations and one definition');
+  assert.equal(file.data.results.length, 31, '28 equations and three definitions');
   const lists = { a: 0, b: 0 };
   for (const r of results) {
     assert.match(r.id, /^gcse-physics-result-[a-z0-9-]+$/);
@@ -361,10 +361,10 @@ test("Newton's first and third laws are definitions in the owner's approved word
 });
 
 const PHYSICS_FORCES = {
-  'gcse-physics-2-1-1': 2,
-  'gcse-physics-2-1-4': 2,
+  'gcse-physics-2-1-1': 3,
+  'gcse-physics-2-1-4': 3,
   'gcse-physics-3-2-1': 3,
-  'gcse-physics-3-2-3': 2,
+  'gcse-physics-3-2-3': 3,
   'gcse-physics-3-2-4': 3,
 };
 const physicsForceItems = () =>
@@ -372,7 +372,7 @@ const physicsForceItems = () =>
     .flatMap((f) => (Array.isArray(f.data) ? f.data : [f.data]))
     .filter((i) => i.topic in PHYSICS_FORCES && !i.template);
 
-test('the physics forces set has 12 draft questions, every quote found and every sum checked', () => {
+test('the physics forces set has 15 draft questions, every quote found and every sum checked', () => {
   const counts = {};
   for (const i of physicsForceItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;

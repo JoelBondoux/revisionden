@@ -54,7 +54,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
-          "at": "2026-12-23T02:10:00Z",
+          "at": "2026-12-23T02:20:00Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
         },
         {
@@ -62,7 +62,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T02:02:13Z",
+          "at": "2026-12-23T02:09:31Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -132,7 +132,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
-          "at": "2026-12-23T02:10:00Z",
+          "at": "2026-12-23T02:20:00Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
         },
         {
@@ -140,7 +140,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T02:10:00Z",
+          "at": "2026-12-23T02:20:00Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -148,8 +148,72 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T02:02:15Z",
+          "at": "2026-12-23T02:09:34Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-2-3-0103",
+    "topic": "gcse-physics-3-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-2-3-lp-inertial-mass",
+    "expected_seconds": 120,
+    "prompt": "Four objects are each acted on by a resultant force. Object W: 10 N gives an acceleration of 2 m/s². Object X: 12 N gives 4 m/s². Object Y: 36 N gives 6 m/s². Object Z: 24 N gives 3 m/s². Which object's velocity is the hardest to change?",
+    "options": ["Object W", "Object X", "Object Y", "Object Z"],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "You cannot compare the forces alone or the accelerations alone. Which quantity uses both?",
+    "explanation": "Inertial mass measures how difficult it is to change an object's velocity, and it is force ÷ acceleration. W is 10 ÷ 2 = 5 kg, X is 12 ÷ 4 = 3 kg, Y is 36 ÷ 6 = 6 kg and Z is 24 ÷ 3 = 8 kg. Z has the greatest inertial mass.",
+    "source_ref": "DfE GCSE physics subject content DfE-P3.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "explain that inertial mass is a measure of how difficult it is to change the velocity of",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "an object and that it is defined as the ratio of force over acceleration",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:20:00Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:09:36Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
