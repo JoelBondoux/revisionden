@@ -85,6 +85,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T00:43:37Z",
           "notes": "V is a unit of potential_difference"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T01:24:30Z",
+          "notes": "The owner was sent all 24 transformer and gas questions, each with its answer and working, and approved them, classing transformer power as Higher in separate Physics and Combined Science, transformer turns as Higher in separate Physics only, and gas pressure and volume as both tiers of separate Physics only. Wording unchanged since."
         }
       ]
     }
@@ -175,6 +183,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T00:43:40Z",
           "notes": "V is a unit of potential_difference"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T01:24:30Z",
+          "notes": "The owner was sent all 24 transformer and gas questions, each with its answer and working, and approved them, classing transformer power as Higher in separate Physics and Combined Science, transformer turns as Higher in separate Physics only, and gas pressure and volume as both tiers of separate Physics only. Wording unchanged since."
         }
       ]
     }

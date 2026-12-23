@@ -558,7 +558,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   2026-12-23; the DfE lists it for both courses), transformer turns on leaf `gcse-physics-7-5-1`
   (Higher, separate-only) and pressure × volume
   for a gas on leaf `gcse-physics-8-3-2` (separate-only, both tiers). Each of the four quantities
-  is asked for in its own situation, 2 questions each: 12 templates, 24 draft items, look-alike
+  is asked for in its own situation, 2 questions each: 12 templates, 24 draft items (the owner
+  approved all 24 on 2026-12-23, a `human-approval` check on each; they stay draft until the rest
+  of the verification pipeline runs), look-alike
   families `transformer-power-four-ways`, `transformer-turns-four-ways` and
   `gas-pressure-volume-four-ways`. A transformer power question always says the transformer is
   100% efficient; a gas question always says that no gas escapes and the temperature stays the

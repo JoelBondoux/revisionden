@@ -85,6 +85,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T01:29:20Z",
           "notes": "kPa is a unit of pressure"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T01:24:30Z",
+          "notes": "The owner was sent all 24 transformer and gas questions, each with its answer and working, and approved them, classing transformer power as Higher in separate Physics and Combined Science, transformer turns as Higher in separate Physics only, and gas pressure and volume as both tiers of separate Physics only. The owner asked for one wording change here, \"an evacuated flask\" in place of \"an empty flask\"; it was made as asked, and nothing else in the question changed."
         }
       ]
     }
@@ -175,6 +183,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T01:29:22Z",
           "notes": "kPa is a unit of pressure"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T01:24:30Z",
+          "notes": "The owner was sent all 24 transformer and gas questions, each with its answer and working, and approved them, classing transformer power as Higher in separate Physics and Combined Science, transformer turns as Higher in separate Physics only, and gas pressure and volume as both tiers of separate Physics only. The owner asked for one wording change here, \"an evacuated flask\" in place of \"an empty flask\"; it was made as asked, and nothing else in the question changed."
         }
       ]
     }
