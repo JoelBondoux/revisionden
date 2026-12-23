@@ -280,6 +280,24 @@ an allowed host, and its gov.uk release page has the usual Open Government Licen
 manual's own introduction says it may not be copied or shared with unauthorised people and allows
 downloads for personal use only. Do not clear it on the strength of the footer.
 
+## Physics understanding questions: energy transfers
+
+**Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in
+`content/items/gcse-physics/energy/`: DfE-P1.2.1 (3), 1.2.2 (3), 1.2.3 (6, three for each of its two
+learning points) and 1.2.4 (3 Higher questions; calculating efficiency itself is for both tiers). Most rest on the DfE GCSE text itself. The lead cleared one
+more source the same day, on gov.uk under the Open Government Licence v3.0: **"Retrofit Internal Wall
+Insulation: Guide to Best Practice"** (September 2021, glossary, page 3). It is for insulation only:
+insulation that is missing, thinner or a better conductor in one place means more heat loss there.
+Ask about heat loss, never the rate of cooling. Each part of the glossary entry is its own exact
+quote.
+
+**Gaps, no source yet, so no questions:**
+
+- Bare wall thickness and the rate at which a building cools (rest of DfE-P1.2.3). The source above
+  covers insulation only.
+- Named ways to make a particular machine more efficient (DfE-P1.2.4).
+- Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "gcse-physics-1-2-1-0101",
+    "topic": "gcse-physics-1-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-1-lp-total-energy-stays-the-same",
+    "expected_seconds": 75,
+    "prompt": "A hot metal spoon is dropped into cold water in a sealed container. No energy enters or leaves the container, and neither the container nor any air inside takes in energy. What happens to the energy stored by the water while the spoon cools?",
+    "options": [
+      "It increases by exactly the same amount as the spoon's energy decreases.",
+      "It increases by less than the spoon's energy decreases, as some is used up.",
+      "It increases by more than the spoon's energy decreases, as there is more water.",
+      "It does not change, because the total energy of a closed system is constant."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The spoon and the water together are a closed system. What must be true of their total energy?",
+    "explanation": "The spoon and the water make up a closed system, so there is no net change to their total energy. Whatever energy the spoon loses, the water gains.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe with examples where there are energy transfers in a system, that there is no net change to the total energy of a closed system (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:20Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-1-0102",
+    "topic": "gcse-physics-1-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-1-2-1-lp-total-energy-stays-the-same",
+    "expected_seconds": 60,
+    "prompt": "A battery-powered torch is switched on inside a sealed box. No energy can enter or leave the box. While the battery runs down, does the total energy of the box and everything in it increase, decrease or stay the same?",
+    "answer": {
+      "accepted": [
+        "stay the same",
+        "stays the same",
+        "it stays the same",
+        "stay same",
+        "same",
+        "the same",
+        "no change",
+        "unchanged",
+        "it does not change",
+        "does not change",
+        "constant",
+        "stays constant",
+        "remains the same",
+        "remain the same",
+        "it remains the same",
+        "it will stay the same",
+        "the energy stays the same",
+        "the total energy stays the same",
+        "total energy stays the same",
+        "the total energy remains the same",
+        "the total energy stays constant",
+        "the total energy does not change",
+        "the total energy doesn't change",
+        "the total energy doesn’t change",
+        "there is no change",
+        "it stays constant",
+        "remains constant",
+        "it is constant",
+        "doesn't change",
+        "doesn’t change",
+        "it doesn't change",
+        "it doesn’t change"
+      ]
+    },
+    "marks": 1,
+    "hint": "The box and its contents are a closed system.",
+    "explanation": "The box and its contents are a closed system, so there is no net change to the total energy. The battery stores less energy as it runs down, but that energy is still in the box, stored in other ways.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe with examples where there are energy transfers in a system, that there is no net change to the total energy of a closed system (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:22Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-1-0103",
+    "topic": "gcse-physics-1-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-1-lp-total-energy-stays-the-same",
+    "expected_seconds": 90,
+    "prompt": "A mug of hot tea cools down on a desk, so the energy stored by the tea decreases. A student says, \"This proves that the total energy of a closed system can fall.\" Why is the student wrong?",
+    "options": [
+      "The tea is a closed system, but its energy did not really decrease.",
+      "The tea lost energy only because some of its energy was destroyed.",
+      "The tea is not a closed system: it transfers energy to its surroundings.",
+      "The rule about closed systems does not apply to anything that is hot."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Can energy leave the tea? What does that tell you about the system the student chose?",
+    "explanation": "The tea on its own is not a closed system, because energy is transferred from it to the mug, the desk and the air. In a closed system that includes everything the tea warms, there is no net change to the total energy.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe with examples where there are energy transfers in a system, that there is no net change to the total energy of a closed system (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:25Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
