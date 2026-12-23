@@ -96,7 +96,7 @@
     "answer": { "value": "700", "unit": "N" },
     "verify": { "expression": "5*14/0.1" },
     "marks": 3,
-    "mark_scheme": ["M1 for 14 ÷ 0.1", "A1 for 140", "A1 for 700"],
+    "mark_scheme": ["M1 for 14 ÷ 0.1 (or 5 × 14)", "A1 for 140 (or 70)", "A1 for 700"],
     "hint": "Find the size of the bag's deceleration first.",
     "explanation": "The size of the deceleration is 14 ÷ 0.1 = 140 m/s². The force needed is 5 × 140 = 700 N. That is as much as the weight of a 70 kg person where g = 10 N/kg, which is why loose bags are dangerous in a crash.",
     "relies_on": [
@@ -186,7 +186,7 @@
     "answer": { "value": "25" },
     "verify": { "expression": "16/0.08/8" },
     "marks": 3,
-    "mark_scheme": ["M1 for 16 ÷ 0.08", "A1 for 200", "A1 for 25"],
+    "mark_scheme": ["M1 for 16 ÷ 0.08 (or 16 ÷ 8)", "A1 for 200 (or 2)", "A1 for 25"],
     "hint": "Work out the size of the deceleration in the crash, then compare it with 8 m/s².",
     "explanation": "In the crash, the size of the deceleration is 16 ÷ 0.08 = 200 m/s². This is 200 ÷ 8 = 25 times greater than when braking hard.",
     "relies_on": ["gcse-physics-result-acceleration", "gcse-physics-result-deceleration"],
@@ -342,9 +342,9 @@
     "verify": { "expression": "0.5*1200*20**2/40" },
     "marks": 4,
     "mark_scheme": [
-      "M1 for 0.5 × 1200 × 20²",
-      "A1 for 240 000",
-      "M1 for 240 000 ÷ 40",
+      "M1 for 0.5 × 1200 × 20² (or 20² ÷ (2 × 40))",
+      "A1 for 240 000 (or 5)",
+      "M1 for 240 000 ÷ 40 (or 1200 × 5)",
       "A1 for 6000"
     ],
     "hint": "How much kinetic energy does the car have before it brakes? The braking force must do that much work.",
@@ -432,7 +432,12 @@
     "answer": { "value": "0.25", "unit": "s" },
     "verify": { "expression": "25/(7000/70)" },
     "marks": 4,
-    "mark_scheme": ["M1 for 7000 ÷ 70", "A1 for 100", "M1 for 25 ÷ 100", "A1 for 0.25"],
+    "mark_scheme": [
+      "M1 for 7000 ÷ 70 (or 70 × 25)",
+      "A1 for 100 (or 1750)",
+      "M1 for 25 ÷ 100 (or 1750 ÷ 7000)",
+      "A1 for 0.25"
+    ],
     "hint": "Use the greatest force and the mass to find the greatest deceleration allowed.",
     "explanation": "The greatest deceleration allowed is 7000 ÷ 70 = 100 m/s². The dummy's velocity changes by 25 m/s, so the shortest time is 25 ÷ 100 = 0.25 s.",
     "relies_on": [

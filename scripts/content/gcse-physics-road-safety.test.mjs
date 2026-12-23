@@ -47,3 +47,26 @@ test('multiple choice in the physics road safety set does not give the answer aw
     `answer positions ${positions}`,
   );
 });
+
+// A student may use another correct method, so the mark scheme names it.
+const OTHER_METHODS = [
+  ['gcse-physics-3-3-1-0101', 'M1 for 0.2 = 0.5 × 10 × t² (or t² = 2 × 0.2 ÷ 10)'],
+  ['gcse-physics-3-3-1-0101', 'M1 for 0.2 ÷ 5 (or 0.4 ÷ 10)'],
+  ['gcse-physics-3-3-3-0102', 'M1 for 14 ÷ 0.1 (or 5 × 14)'],
+  ['gcse-physics-3-3-3-0102', 'A1 for 140 (or 70)'],
+  ['gcse-physics-3-3-3-0103', 'M1 for 16 ÷ 0.08 (or 16 ÷ 8)'],
+  ['gcse-physics-3-3-3-0103', 'A1 for 200 (or 2)'],
+  ['gcse-physics-3-3-3-0105', 'M1 for 0.5 × 1200 × 20² (or 20² ÷ (2 × 40))'],
+  ['gcse-physics-3-3-3-0105', 'A1 for 240 000 (or 5)'],
+  ['gcse-physics-3-3-3-0105', 'M1 for 240 000 ÷ 40 (or 1200 × 5)'],
+  ['gcse-physics-3-3-3-0106', 'M1 for 7000 ÷ 70 (or 70 × 25)'],
+  ['gcse-physics-3-3-3-0106', 'A1 for 100 (or 1750)'],
+  ['gcse-physics-3-3-3-0106', 'M1 for 25 ÷ 100 (or 1750 ÷ 7000)'],
+];
+
+test('the mark schemes allow the other valid method', () => {
+  for (const [id, line] of OTHER_METHODS) {
+    const { mark_scheme: scheme } = setItems().find((i) => i.id === id);
+    assert.ok(scheme.includes(line), `${id}: ${line}`);
+  }
+});
