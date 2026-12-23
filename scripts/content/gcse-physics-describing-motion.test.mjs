@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -187,4 +188,37 @@ test('the typical value questions say what the engine did not check', () => {
       id,
     );
   }
+});
+
+// The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
+const DESCRIBING_MOTION_WORDING = {
+  'gcse-physics-3-1-2-0101': 'a8d859dc31e1',
+  'gcse-physics-3-1-2-0102': 'c326e6ecf6d8',
+  'gcse-physics-3-1-2-0103': '55f5d2551ac3',
+  'gcse-physics-3-1-2-0104': 'b46af31d89e9',
+  'gcse-physics-3-1-2-0105': '1b3d04613a75',
+  'gcse-physics-3-1-2-0106': '0e99b6ffcb03',
+  'gcse-physics-3-1-4-0101': 'ae8a471125d7',
+  'gcse-physics-3-1-4-0102': '7255d0c26eec',
+  'gcse-physics-3-1-4-0103': 'ff82e61bff18',
+  'gcse-physics-3-4-1-0101': '878b4e50b859',
+  'gcse-physics-3-4-1-0102': '8dd9fbddb0fa',
+  'gcse-physics-3-4-1-0103': '34fdcace096e',
+};
+
+test('every physics describing motion question keeps its agreed wording and mark scheme', () => {
+  const found = Object.fromEntries(setItems().map((i) => [i.id, wordingOf(i)]));
+  assert.deepEqual(found, DESCRIBING_MOTION_WORDING);
+});
+
+test('the physics describing motion mark schemes add up, and every sum written out is right', () => {
+  let sums = 0;
+  for (const i of setItems()) {
+    if (i.mark_scheme) assert.equal(schemeMarks(i.mark_scheme), i.marks, i.id);
+    for (const { sum, right } of [i.explanation, ...(i.mark_scheme ?? [])].flatMap(writtenSums)) {
+      assert.ok(right, `${i.id}: ${sum}`);
+      sums += 1;
+    }
+  }
+  assert.ok(sums > 0);
 });
