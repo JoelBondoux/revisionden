@@ -58,7 +58,8 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
       : barModel.judgeShare(task, share);
     if (!right) return say(ui.retry + ' ' + hint);
     setDone(true);
-    say(task.explanation);
+    // The pupil's own bar when their split differs from the item's (Codex on #1097).
+    say(barModel.solvedText(task, parts, value));
   }
   // Until the split is right the bar just has `parts` slices; then they belong to the shares.
   const shareOf = (i: number) => barModel.shareOfCell(task, parts, i);

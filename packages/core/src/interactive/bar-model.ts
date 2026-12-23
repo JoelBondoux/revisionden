@@ -223,3 +223,24 @@ export const judgeFraction = (task: Share, share: 0 | 1, parts: number) =>
     fractionOf(task, share, parts),
     fractionOf(task, task.ask, task.parts[0] + task.parts[1]),
   );
+/**
+ * What a solved puzzle says. On the item's own bar it is the item's explanation, word for word.
+ * On a finer split it is the pupil's own bar worked out (live arithmetic, no other maths), then
+ * the item's explanation, set apart as "Another way:" (Codex on #1097).
+ */
+export function solvedText(task: Share, parts: number, value?: number) {
+  if (parts === count(task)) return task.explanation;
+  const asked = task.parts[task.ask] * scale(task, parts);
+  let own: string;
+  if (task.answer === 'fraction')
+    own = `There are ${parts} parts and the share is ${asked} of them: ${asked}/${parts}.`;
+  else {
+    const one = money(task, value!);
+    const counted = task.known ? task.parts[task.known.share] * scale(task, parts) : parts;
+    own = task.known
+      ? `${counted} parts are ${money(task, task.known.amount)}, so one part is ${money(task, task.known.amount)} ÷ ${counted} = ${one}.`
+      : `There are ${parts} parts, so one part is ${money(task, task.total!)} ÷ ${parts} = ${one}.`;
+    own += ` The share is ${asked} parts: ${asked} × ${one} = ${money(task, asked * value!)}.`;
+  }
+  return own + ' Another way: ' + task.explanation;
+}

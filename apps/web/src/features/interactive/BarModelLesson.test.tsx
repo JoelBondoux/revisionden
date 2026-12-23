@@ -108,7 +108,26 @@ describe('the bar model lesson (AP4)', () => {
     expect(screen.getAllByTestId('bar-part').map((p) => p.textContent)).toEqual(Array(8).fill(''));
     expect(screen.queryByText('?')).toBeNull();
     await user.click(screen.getByRole('button', { name: 'First share: 2/8' }));
-    expect(status()).toHaveTextContent(barModel.lessons.n11[0].explanation);
+    // The pupil's own eight parts, then the item's way, set apart (Codex on #1097).
+    expect(status()).toHaveTextContent(
+      'There are 8 parts and the share is 2 of them: 2/8. Another way: ' +
+        barModel.lessons.n11[0].explanation,
+    );
+  });
+
+  it("works out a finer R5 split from the pupil's own bar (Codex on #1097)", async () => {
+    const user = userEvent.setup();
+    render(<BarModelLesson lesson={lesson} onFinish={() => {}} />, { wrapper: MemoryRouter });
+    for (let n = 1; n < 10; n++)
+      await user.click(screen.getByRole('button', { name: 'Another part' }));
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    await user.click(screen.getByRole('button', { name: 'Higher' }));
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    await user.click(screen.getByRole('button', { name: 'First share: 4' }));
+    expect(status()).toHaveTextContent(
+      'There are 10 parts, so one part is 20 ÷ 10 = 2. The share is 2 parts: 2 × 2 = 4.',
+    );
+    expect(status()).toHaveTextContent('Another way: ' + barModel.lessons.r5[0].explanation);
   });
 
   it('shows the known share and an unknown whole for N11 0005', async () => {

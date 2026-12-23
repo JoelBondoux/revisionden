@@ -147,3 +147,54 @@ it('accepts every equal form of a fraction answer, worked out (9/24 = 3/8)', () 
     }
   }
 });
+
+it('says what the pupil built when their split differs from the item’s (Codex P2)', () => {
+  for (const topic of bar.topics)
+    for (const task of bar.lessons[topic]) {
+      const c = count(task);
+      for (let n = 1; n <= bar.MAX_PARTS; n++) {
+        if (!bar.judgeSplit(task, n)) continue;
+        const k = n / c;
+        const asked = task.parts[task.ask] * k;
+        const one =
+          task.answer === 'fraction'
+            ? undefined
+            : task.known
+              ? task.known.amount / (task.parts[task.known.share] * k)
+              : task.total! / n;
+        const text = bar.solvedText(task, n, one);
+        if (n === c) {
+          // The pupil built the item's own bar: its explanation, word for word.
+          expect(text).toBe(task.explanation);
+          continue;
+        }
+        // Otherwise the numbers are the pupil's own, worked out here apart from the code...
+        if (task.answer === 'fraction') {
+          expect(text).toContain(
+            `There are ${n} parts and the share is ${asked} of them: ${asked}/${n}.`,
+          );
+        } else {
+          const money = (x: number) => task.unit + x;
+          const answer = asked * one!;
+          expect(answer).toBe(bar.shareValue(task, task.ask));
+          if (task.known) {
+            const counted = task.parts[task.known.share] * k;
+            expect(text).toContain(
+              `${counted} parts are ${money(task.known.amount)}, so one part is ${money(task.known.amount)} ÷ ${counted} = ${money(one!)}.`,
+            );
+          } else
+            expect(text).toContain(
+              `There are ${n} parts, so one part is ${money(task.total!)} ÷ ${n} = ${money(one!)}.`,
+            );
+          expect(text).toContain(
+            `The share is ${asked} parts: ${asked} × ${money(one!)} = ${money(answer)}.`,
+          );
+        }
+        // ...and the item's explanation follows, set apart and unchanged.
+        expect(text.endsWith(' Another way: ' + task.explanation)).toBe(true);
+      }
+    }
+  // At least one finer split is checked in each kind of puzzle.
+  expect(bar.solvedText(bar.lessons.r5[0], 10, 2)).toContain('There are 10 parts');
+  expect(bar.solvedText(bar.lessons.n11[0], 8)).toContain('2/8');
+});
