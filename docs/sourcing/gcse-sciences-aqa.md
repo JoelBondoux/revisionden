@@ -266,6 +266,18 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   methane equation). This is the standard meaning of atom economy and what the approved
   definition's wording covers; it is why a one-product equation gives 100%.
 
+## Physics set 4a: scalars, vectors and circular orbits
+
+**6 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.1
+(3) and 3.1.3 (3, Higher).
+
+**Scalars and vectors** are a definition result (decision 0008),
+`gcse-physics-result-scalars-and-vectors`, because the DfE names the distinction (page 36) but does not
+define it. The owner settled the exact words on 2026-12-23. The record stays draft until the lead
+records the sign-off. DfE-P3.1.1 rests on it, and so do the questions about changing velocity in a
+circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
+velocity".
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
