@@ -720,6 +720,21 @@ number: 23.68"). Solved: "You moved the digits 3 places right: 2.368." then the 
 after "Another way:". Digits and placed zeros read 4.5:1 in every look. A18 is left out (its
 factorising items have no explanation and need the maths engine; its flashcards are already
 factorised), and so is N2 0008, whose sign step this puzzle does not show.
+
+AP13 adds an angle turner to the line-plotter family for G3 (0101 angles on a straight line, 0103
+vertically opposite angles, 0102 angles around a point), same rules
+(`packages/core/src/interactive/angle-turner.ts`). The item's diagram is drawn to scale from its
+numbers, and the pupil turns one arm to set x in whole degrees, by dragging its handle, by Back and
+On buttons (a little or a lot) or by arrow and page keys. Nothing snaps, and nothing changes or
+sounds when the arm meets a line. x starts well away from the answer and stays between 1° and 359°,
+stopping cleanly at each end; only the exact whole number is right, and a near miss gets the
+normal "Try again" with the item's hint. The live line shows the pupil's x and, where the item adds
+angles, the total of what is on screen ("128° + 52° = 180°"), never a target and never "too big"
+or "too small". A screen reader has the drawing described in words throughout: which angles are
+given and where x is, never its size. Labels sit off the arms and arcs, further out for small
+angles. Solved: "Your arm makes x = 52°." then the item's explanation after "Another way:". G15
+(bearings) is left out: only two of its items fit a turner and pass every check. So are G3's
+parallel-line items, which need a second line.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,

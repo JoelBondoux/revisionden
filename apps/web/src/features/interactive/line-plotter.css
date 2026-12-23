@@ -234,6 +234,57 @@
     min-height: 44px;
     accent-color: var(--plot-ink);
   }
+  /* AP13 angle turner: the item's lines thin and dark, the pupil's arm thick in the look's ink
+     with a round handle to drag. Arcs mark each angle; labels sit off the arms. */
+  & .turn-drawing {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    user-select: none;
+    touch-action: pan-y;
+  }
+  & .turn-line {
+    stroke: var(--plot-edge);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  & .turn-arc {
+    fill: none;
+    stroke: var(--plot-edge);
+    stroke-width: 2;
+  }
+  & .turn-x {
+    stroke: var(--plot-ink);
+    stroke-width: 2.5;
+    stroke-dasharray: 4 3;
+  }
+  & .turn-label {
+    fill: var(--plot-edge);
+    font-size: 17px;
+    font-weight: 800;
+    paint-order: stroke;
+    stroke: var(--plot-fill);
+    stroke-width: 4px;
+  }
+  & .turn-x-label {
+    fill: var(--plot-ink);
+    font-style: italic;
+  }
+  & .turn-arm {
+    stroke: var(--plot-ink);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  & .turn-handle {
+    fill: var(--color-primary-soft);
+    stroke: var(--plot-ink);
+    stroke-width: 3;
+    cursor: grab;
+    touch-action: none;
+  }
+  & .turn-centre {
+    fill: var(--plot-edge);
+  }
   & .plot-actions {
     display: flex;
     gap: 8px;

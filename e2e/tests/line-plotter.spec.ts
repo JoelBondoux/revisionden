@@ -12,7 +12,7 @@ const moves = [
 
 async function open(
   page: import('@playwright/test').Page,
-  topic: 'a8' | 'a9' | 'a10' | 'a12' = 'a8',
+  topic: 'a8' | 'a9' | 'a10' | 'a12' | 'g3' = 'a8',
 ) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
@@ -461,4 +461,139 @@ test('a12 marker can be dragged along the curve, snapping to the nearest stop', 
   // The buttons still work after a drag.
   await area.getByRole('button', { name: 'Right', exact: true }).press('Enter');
   await expect(status).toContainText('x = −1.');
+});
+
+// AP13: the G3 angle turner by keyboard, buttons and drag.
+test('g3 angle turner works by keyboard, buttons and drag, fits the screen and records no moves', async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  const area = await open(page, 'g3');
+  const status = area.getByRole('status');
+  const press = async (name: string, times = 1) => {
+    for (let n = 0; n < times; n++) {
+      const b = area.getByRole('button', { name, exact: true });
+      await expect(b).toBeInViewport({ ratio: 1 });
+      await b.press('Enter');
+    }
+  };
+  // 0101 by page and arrow keys on the drawing: 140 → 60 → 52.
+  await area.getByRole('group', { name: 'The drawing' }).focus();
+  for (let n = 0; n < 8; n++) await page.keyboard.press('PageDown');
+  for (let n = 0; n < 8; n++) await page.keyboard.press('ArrowLeft');
+  await expect(status).toContainText('x = 52°.');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  const audit = await axeWhenSettled(page, (b) => b.include('.line-plotter').withTags(WCAG_TAGS));
+  expect(audit.violations).toEqual([]);
+  if (page.viewportSize()!.width === 390)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      845,
+    );
+  await press('Next puzzle');
+  // 0103 by dragging the arm's handle round, then whole-degree buttons to finish.
+  const box = (await area.locator('.turn-drawing').boundingBox())!;
+  const point = (deg: number, r = 110) => {
+    const a = (deg * Math.PI) / 180;
+    return [
+      box.x + ((150 + r * Math.cos(a)) / 300) * box.width,
+      box.y + ((150 - r * Math.sin(a)) / 300) * box.height,
+    ] as const;
+  };
+  const [hx, hy] = point(180 + 130);
+  await page.mouse.move(hx, hy);
+  await page.mouse.down();
+  const [tx, ty] = point(180 + 60);
+  await page.mouse.move(tx, ty, { steps: 8 });
+  await page.mouse.up();
+  const dragged = Number((await status.innerText()).match(/x = (\d+)°/)![1]);
+  // Dragging moves in whole degrees with no pull: it lands near where the pointer is (within a
+  // few degrees of measuring error), never on the answer by itself.
+  expect(Math.abs(dragged - 60)).toBeLessThanOrEqual(6);
+  expect(dragged).not.toBe(47);
+  const by = 47 - dragged;
+  for (let n = 0; n < Math.abs(by); n++) await press(by < 0 ? 'Back a little' : 'On a little');
+  await expect(status).toContainText('x = 47°.');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await press('Next puzzle');
+  // 0102 by buttons.
+  await press('On a lot', 5);
+  await press('On a little', 5);
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await press('Try a question');
+  await expect(page.getByText('Ordinary question')).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
+test('g3 angle turner fits 320 px with 200% text, with full-size targets', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  const area = await open(page, 'g3');
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  for (const name of ['Back a lot', 'Back a little', 'On a little', 'On a lot', 'Check']) {
+    const b = area.getByRole('button', { name, exact: true });
+    await b.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(b).toBeInViewport({ ratio: 1 });
+    const size = (await b.boundingBox())!;
+    expect(size.height).toBeGreaterThanOrEqual(44);
+    expect(size.width).toBeGreaterThanOrEqual(44);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('angle lines, the arm and labels stand out from the card in every look (AP13)', async ({
+  page,
+}) => {
+  test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
+  const low: string[] = [];
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    const area = await open(page, 'g3');
+    await area.locator('.turn-drawing').waitFor();
+    await page.waitForLoadState('networkidle');
+    for (const look of LOOKS) {
+      await page.evaluate((effectStyle) => {
+        document.documentElement.dataset.effectStyle = effectStyle;
+      }, look);
+      await settle(page);
+      const ratios = await page.evaluate(() => {
+        const ctx = document.createElement('canvas').getContext('2d')!;
+        const rgb = (css: string, under = 'white') => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = under;
+          ctx.fillRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+        };
+        const lum = (c: number[]) => {
+          const [r, g, b] = c.map((v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const ratio = (a: number[], b: number[]) => {
+          const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+          return (x! + 0.05) / (y! + 0.05);
+        };
+        const card = getComputedStyle(document.querySelector('.plot-card')!).backgroundColor;
+        const paint = (sel: string, prop: 'stroke' | 'fill') =>
+          rgb(getComputedStyle(document.querySelector(sel)!)[prop], card);
+        return {
+          line: ratio(paint('.turn-line', 'stroke'), rgb(card)),
+          arm: ratio(paint('.turn-arm', 'stroke'), rgb(card)),
+          label: ratio(paint('.turn-label', 'fill'), rgb(card)) / 1.5,
+        };
+      });
+      // Lines need 3:1; labels are text, 4.5:1 (3:1 once divided by 1.5).
+      for (const [part, value] of Object.entries(ratios))
+        if (value < 3) low.push(`${look} ${theme} ${part} ${value.toFixed(2)}`);
+    }
+  }
+  expect(low).toEqual([]);
 });

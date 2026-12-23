@@ -1,0 +1,192 @@
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { angleTurner } from '@revisionden/core';
+import { PlotHeader, type Props } from './plot-parts';
+
+const { ui, ARM, MIN, MAX } = angleTurner;
+type Turn = angleTurner.Turn;
+const SIZE = 300;
+const ARC = 30;
+
+/** A point at a direction (degrees anticlockwise from the right) and distance from the centre. */
+const at = (cx: number, cy: number, direction: number, r: number) => {
+  const a = (direction * Math.PI) / 180;
+  return [cx + r * Math.cos(a), cy - r * Math.sin(a)] as const;
+};
+/** An arc from one direction to another, turning anticlockwise. */
+function arc(cx: number, cy: number, from: number, sweep: number, r: number) {
+  const [x1, y1] = at(cx, cy, from, r);
+  const [x2, y2] = at(cx, cy, from + sweep, r);
+  return `M ${x1} ${y1} A ${r} ${r} 0 ${sweep > 180 ? 1 : 0} 0 ${x2} ${y2}`;
+}
+
+/** The item's diagram to scale, with the pupil's arm. Nothing marks the arm meeting a line. */
+function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) => void }) {
+  const cx = SIZE / 2;
+  // Centred, so the arm's handle stays inside the drawing whichever way it points.
+  const cy = SIZE / 2;
+  const svg = useRef<SVGSVGElement>(null);
+  const dragging = useRef(false);
+  function point(event: PointerEvent<SVGSVGElement>) {
+    const box = svg.current?.getBoundingClientRect();
+    if (!box || !box.width || !turn) return;
+    const px = ((event.clientX - box.left) / box.width) * SIZE;
+    const py = ((event.clientY - box.top) / box.height) * SIZE;
+    const direction = (Math.atan2(cy - py, px - cx) * 180) / Math.PI;
+    turn(angleTurner.xAtPointer(task, direction));
+  }
+  const arms = angleTurner.arms(task);
+  // Each given angle sits between consecutive arms, starting from the one on the right.
+  const angles =
+    task.shape === 'cross'
+      ? [{ from: 0, size: task.given[0]! }]
+      : task.given.map((size, i) => ({ from: arms[task.shape === 'line' ? 0 : i]!, size }));
+  const from = angleTurner.xFrom(task);
+  const pupil = angleTurner.pupilArm(task, x);
+  const [hx, hy] = at(cx, cy, pupil, ARM);
+  const label = (direction: number, size: number) =>
+    at(cx, cy, direction + size / 2, angleTurner.labelDistance(size));
+  const [xx, xy] = label(from, x);
+  return (
+    <svg
+      ref={svg}
+      className="turn-drawing"
+      viewBox={`0 0 ${SIZE} ${SIZE}`}
+      aria-hidden="true"
+      onPointerMove={(event) => dragging.current && point(event)}
+      onPointerUp={() => (dragging.current = false)}
+      onPointerCancel={() => (dragging.current = false)}
+    >
+      {arms.map((direction) => {
+        const [ex, ey] = at(cx, cy, direction, ARM);
+        return <line key={direction} className="turn-line" x1={cx} y1={cy} x2={ex} y2={ey} />;
+      })}
+      {angles.map(({ from: f, size }, i) => {
+        const [lx, ly] = label(f, size);
+        return (
+          <g key={i}>
+            <path className="turn-arc" d={arc(cx, cy, f, size, ARC + 6 * (i % 2))} />
+            <text className="turn-label" x={lx} y={ly + 5} textAnchor="middle">
+              {size + '°'}
+            </text>
+          </g>
+        );
+      })}
+      <path className="turn-arc turn-x" d={arc(cx, cy, from, x, ARC - 8)} />
+      <text className="turn-label turn-x-label" x={xx} y={xy + 5} textAnchor="middle">
+        x
+      </text>
+      <line data-testid="pupil-arm" className="turn-arm" x1={cx} y1={cy} x2={hx} y2={hy} />
+      <circle
+        className="turn-handle"
+        cx={hx}
+        cy={hy}
+        r={14}
+        onPointerDown={(event) => {
+          if (!turn) return;
+          dragging.current = true;
+          svg.current?.setPointerCapture?.(event.pointerId);
+        }}
+      />
+      <circle className="turn-centre" cx={cx} cy={cy} r={4} />
+    </svg>
+  );
+}
+
+/**
+ * AP13 (G3): the item's diagram drawn to scale, and an arm the pupil turns to set x in whole
+ * degrees, by dragging its end, by buttons or by arrow and page keys. Nothing snaps or signals
+ * when the arm meets a line. A screen reader has the drawing described in words, all the way
+ * through. Nothing is sent or stored.
+ */
+export function TurnPuzzle({ lesson, index, next, task }: Props & { task: Turn }) {
+  const hint = lesson.hints[index]!;
+  const [x, setX] = useState(task.start);
+  const [message, setMessage] = useState(ui.how + ' ' + angleTurner.liveText(task, task.start));
+  const [showHint, setShowHint] = useState(false);
+  const [done, setDone] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+  }, []);
+  function turn(to: number) {
+    if (done) return;
+    const next = angleTurner.clamp(to);
+    setX(next);
+    setShowHint(false);
+    setMessage(angleTurner.liveText(task, next));
+  }
+  const keys: Record<string, number> = {
+    ArrowRight: 1,
+    ArrowUp: 1,
+    ArrowLeft: -1,
+    ArrowDown: -1,
+    PageUp: 10,
+    PageDown: -10,
+  };
+  function onKey(event: KeyboardEvent) {
+    const by = keys[event.key];
+    if (!by) return;
+    event.preventDefault();
+    turn(x + by);
+  }
+  function check() {
+    setShowHint(false);
+    if (!angleTurner.judge(task, x)) return setMessage(ui.retry + ' ' + hint);
+    setDone(true);
+    setMessage(angleTurner.solvedText(task));
+  }
+  const describedBy = 'plot-status-' + index + ' turn-words-' + index;
+  return (
+    <>
+      <PlotHeader lesson={lesson} index={index} done={done} />
+      <div className="plot-card">
+        <h2 ref={heading} tabIndex={-1}>
+          {task.prompt}
+        </h2>
+        <div
+          className="plot-frame"
+          role="group"
+          aria-label={ui.drawing}
+          aria-describedby={describedBy}
+          tabIndex={0}
+          onKeyDown={onKey}
+        >
+          <Drawing task={task} x={x} turn={done ? undefined : turn} />
+        </div>
+        <p id={'turn-words-' + index} className="visually-hidden">
+          {angleTurner.describe(task)}
+        </p>
+        {!done && (
+          <div className="plot-moves" role="group" aria-label={ui.turning}>
+            <button type="button" onClick={() => turn(x - 10)} disabled={x === MIN}>
+              {ui.backLot}
+            </button>
+            <button type="button" onClick={() => turn(x - 1)} disabled={x === MIN}>
+              {ui.back}
+            </button>
+            <button type="button" onClick={() => turn(x + 1)} disabled={x === MAX}>
+              {ui.on}
+            </button>
+            <button type="button" onClick={() => turn(x + 10)} disabled={x === MAX}>
+              {ui.onLot}
+            </button>
+          </div>
+        )}
+      </div>
+      <p role="status" id={'plot-status-' + index} className="plot-bubble">
+        <b>{done ? '★ Spot on! ' : showHint ? 'Hint: ' : 'Pip: '}</b>
+        {showHint ? hint : message}
+      </p>
+      <div className="plot-actions">
+        {!done && (
+          <button type="button" aria-pressed={showHint} onClick={() => setShowHint(!showHint)}>
+            Hint
+          </button>
+        )}
+        <button type="button" className="plot-go" onClick={done ? next : check}>
+          {done ? (index === 2 ? 'Try a question' : 'Next puzzle') : 'Check'}
+        </button>
+      </div>
+    </>
+  );
+}

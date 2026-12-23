@@ -1,0 +1,106 @@
+import { it, expect } from 'vitest';
+import * as turn from './angle-turner';
+import g3 from '../../../../content/items/gcse-maths-higher/geometry/g3.json';
+
+const plain = (s: string) => s.replaceAll('−', '-');
+const [line, cross, round] = turn.lessons;
+const RELATION = /[<>≤≥=]/;
+const MATHS_WORDS =
+  /\b(equal\w*|add\w*|sum|total|straight|opposite|vertical\w*|around|full|right|acute|obtuse|reflex|bigger|smaller|more|less|too)\b/i;
+
+it('matches every G3 source: prompt, explanation, given angles and checks', () => {
+  expect(turn.lessons.map((t) => t.source)).toEqual([
+    'gcse-maths-h-g3-0101',
+    'gcse-maths-h-g3-0103',
+    'gcse-maths-h-g3-0102',
+  ]);
+  for (const task of turn.lessons) {
+    const item = g3.find((i) => i.id === task.source)!;
+    expect(item.verification.checks.every((c) => c.result === 'pass')).toBe(true);
+    expect(plain(task.prompt)).toBe(item.prompt);
+    expect(plain(task.explanation)).toBe(item.explanation);
+    expect(String(task.answer)).toBe((item.answer as { value: string }).value);
+    for (const a of task.given) expect(item.prompt).toContain(a + '°');
+    // Never "not drawn accurately": the diagram is drawn to scale.
+    expect(item.prompt).not.toMatch(/accurate/i);
+  }
+});
+
+it('accepts only the exact whole number, and starts well away from it', () => {
+  for (const task of turn.lessons) {
+    const right = [];
+    for (let x = turn.MIN; x <= turn.MAX; x++) if (turn.judge(task, x)) right.push(x);
+    expect(right).toEqual([task.answer]);
+    expect(Math.abs(task.start - task.answer)).toBeGreaterThanOrEqual(40);
+    expect(task.start).toBeGreaterThanOrEqual(turn.MIN);
+    expect(task.start).toBeLessThanOrEqual(turn.MAX);
+  }
+  // The arm never passes a full turn, and stops cleanly at each end.
+  expect(turn.clamp(0)).toBe(turn.MIN);
+  expect(turn.clamp(400)).toBe(turn.MAX);
+  expect(turn.clamp(52.6)).toBe(53);
+  expect(turn.MAX).toBeLessThan(360);
+});
+
+it('draws to scale: each arm at the angle the item gives', () => {
+  expect(turn.arms(line)).toEqual([0, 180, 128]);
+  expect(turn.arms(cross)).toEqual([0, 180, 47, 227]);
+  expect(turn.arms(round)).toEqual([0, 95, 205, 275]);
+  // x is measured from this arm, turning the same way.
+  expect([line, cross, round].map((t) => turn.xFrom(t))).toEqual([128, 180, 275]);
+  expect(turn.pupilArm(line, 52)).toBe(180);
+  expect(turn.pupilArm(round, 85)).toBe(0);
+});
+
+it('shows the total only where the item adds angles, never a target or a verdict', () => {
+  expect(turn.liveText(line, 140)).toBe('x = 140°. 128° + 140° = 268°.');
+  expect(turn.liveText(round, 30)).toBe('x = 30°. 95° + 110° + 70° + 30° = 305°.');
+  expect(turn.liveText(cross, 130)).toBe('x = 130°.');
+  for (const task of turn.lessons)
+    for (let x = turn.MIN; x <= turn.MAX; x++) {
+      const said = turn.liveText(task, x);
+      // No 180° or 360° appears unless it is the pupil's own x or the total on screen.
+      const total = [...(task.shape === 'cross' ? [] : task.given), x].reduce((a, b) => a + b, 0);
+      for (const target of [180, 360])
+        if (x !== target && total !== target && !task.given.includes(target))
+          expect(said).not.toContain(target + '°');
+      expect(said).not.toMatch(/too|big|small|right|wrong/i);
+    }
+});
+
+it('describes the drawing in words without giving the answer', () => {
+  for (const task of turn.lessons) {
+    const words = turn.describe(task);
+    // The answer's size never appears, unless the item gives that same angle (0103's 47°).
+    if (!task.given.includes(task.answer)) expect(words).not.toContain(String(task.answer) + '°');
+    for (const a of task.given) expect(words).toContain(a + '°');
+  }
+  // 0103's own prompt says x is vertically opposite the 47° angle.
+  expect(turn.describe(cross)).toContain('opposite');
+});
+
+it('places each label off the arms, even for a small angle', () => {
+  expect(turn.labelDistance(47)).toBeGreaterThanOrEqual(48);
+  expect(turn.labelDistance(2)).toBeGreaterThan(turn.ARM);
+  expect(turn.labelDistance(120)).toBe(48);
+});
+
+it('says what the pupil made once solved, then the item’s way', () => {
+  expect(turn.solvedText(line)).toBe('Your arm makes x = 52°. Another way: ' + line.explanation);
+});
+
+it('reads a dragged pointer as whole degrees from the measuring arm', () => {
+  // A pointer straight up from the centre is at 90°; from the 0101 arm at 128° that is 322°.
+  expect(turn.xAtPointer(line, 90)).toBe(322);
+  expect(turn.xAtPointer(line, 180.4)).toBe(52);
+  // Nothing snaps: a pointer just short of the measuring arm is the largest x.
+  expect(turn.xAtPointer(round, 274.6)).toBe(turn.MAX);
+});
+
+it('states no relation, number or maths word in interface text', () => {
+  for (const text of Object.values(turn.ui)) {
+    expect(text).not.toMatch(RELATION);
+    expect(text).not.toMatch(/\d/);
+    expect(text).not.toMatch(MATHS_WORDS);
+  }
+});
