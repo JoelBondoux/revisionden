@@ -14,7 +14,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from app.templates import (alevel_cs, gcse_chemistry, gcse_maths_higher, gcse_physics,
+from app.templates import (alevel_cs, gcse_chemistry, gcse_chemistry_volumes,
+                           gcse_maths_higher, gcse_physics,
                            gcse_physics_braking, gcse_physics_motion, gcse_physics_products,
                            gcse_physics_slowing,
                            gcse_physics_squares)
@@ -50,7 +51,10 @@ COURSES = {
                            + tuple(gcse_physics_slowing.TEMPLATES),
                            Path("content/items/gcse-physics/templated"), 5,
                            "GCSE Physics"),
-    "gcse-chemistry": Course("gcse-chemistry", tuple(gcse_chemistry.TEMPLATES),
+    "gcse-chemistry": Course("gcse-chemistry",
+                             tuple(gcse_chemistry.TEMPLATES)
+                             + tuple(gcse_chemistry_volumes.TEMPLATES)
+                             + tuple(gcse_chemistry_volumes.MOLAR_TEMPLATES),
                              Path("content/items/gcse-chemistry/templated"), 5,
                              "GCSE Chemistry"),
 }
