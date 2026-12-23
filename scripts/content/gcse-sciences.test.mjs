@@ -379,10 +379,10 @@ test('the energy resources questions keep to what their sources say', () => {
 
 // A student may use another correct method, so the mark scheme names it.
 const PHYSICS_RESOURCE_METHODS = [
-  ['gcse-physics-1-3-1-0101', 'M1 for 0.5 × 7.2 × 10 (or 2 × 10 × 7.2)'],
+  ['gcse-physics-1-3-1-0101', 'M1 for 0.50 × 7.2 × 10 (or 2 × 10 × 7.2)'],
   ['gcse-physics-1-3-1-0101', 'A1 for 36 (or 144)'],
-  ['gcse-physics-1-3-1-0101', 'M1 for 36 ÷ (0.5 × 0.5) (or √144)'],
-  ['gcse-physics-1-3-1-0103', 'M1 for 12 × 4 × 10 (or 12 × 4 for the input power)'],
+  ['gcse-physics-1-3-1-0101', 'M1 for 36 ÷ (0.5 × 0.50) (or √144)'],
+  ['gcse-physics-1-3-1-0103', 'M1 for 12 × 4.0 × 10 (or 12 × 4.0 for the input power)'],
   ['gcse-physics-1-3-1-0103', 'M1 for 16 × 1.8 × 10 (or 288 ÷ 10 for the useful output power)'],
   ['gcse-physics-1-3-1-0103', 'M1 for 288 ÷ 480 (or 28.8 ÷ 48)'],
   ['gcse-physics-2-5-2-0102', 'B1 for 3600 J (or a weight of 1200 N)'],
@@ -392,5 +392,30 @@ test('the physics energy resources mark schemes allow the other valid method', (
   for (const [id, line] of PHYSICS_RESOURCE_METHODS) {
     const { mark_scheme: scheme } = physicsResourceItems().find((i) => i.id === id);
     assert.ok(scheme.includes(line), `${id}: ${line}`);
+  }
+});
+
+// Owner, 2026-12-23: the values in one question are given to the same number of significant figures.
+// "20" can be 1 or 2, so a value has a range, and the ranges must overlap. Counts, times of day and
+// "1 hour" or "1 minute" (exact) are left out.
+const UNIT = String.raw`(?:m\/s²|m\/s|km\/h|N\/kg|N\/m|N m|TWh|kg|km|cm|mm|m|s|seconds|N|J|V|A)(?![A-Za-z/])`;
+const figures = (number) => {
+  const digits = number.replaceAll(' ', '').replace(/^0?\./, '').replace(/^0+/, '');
+  const most = digits.replace('.', '').length;
+  return [number.includes('.') ? most : digits.replace(/0+$/, '').length, most];
+};
+test('physics energy resources: the values in a question match in significant figures', () => {
+  const official = new Set([]);
+  for (const i of physicsResourceItems().filter((q) => !official.has(q.id))) {
+    const words = [i.prompt, ...(i.options?.[0]?.match(/^About/) ? [] : (i.options ?? []))].join(
+      ' ',
+    );
+    const ranges = [...words.matchAll(new RegExp(String.raw`(\d[\d ]*(?:\.\d+)?) ${UNIT}`, 'g'))]
+      .filter((m) => Number(m[1].replaceAll(' ', '')) !== 0)
+      .map((m) => figures(m[1]));
+    if (!ranges.length) continue;
+    const least = Math.max(...ranges.map((r) => r[0]));
+    const most = Math.min(...ranges.map((r) => r[1]));
+    assert.ok(least <= most, `${i.id}: ${words}`);
   }
 });

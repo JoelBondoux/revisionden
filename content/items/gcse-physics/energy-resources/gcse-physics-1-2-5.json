@@ -13,7 +13,9 @@
       "The wind, the tides and the Sun",
       "Natural gas, the tides and the Sun"
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "Check every source in each list. One that does not fit is enough to rule the list out.",
     "explanation": "The wind, the tides and the Sun are all energy flows that occur naturally and repeatedly in the environment. Each of the other lists includes a fuel that does not fit the description: coal, nuclear fuel or natural gas.",
@@ -80,9 +82,11 @@
       "More solar panels, so that they generate more during the evening",
       "Another way to supply electricity, or a way to reduce the demand",
       "Nothing else, because renewable sources never stop supplying energy",
-      "More wind turbines, so that they can turn without any wind"
+      "More wind turbines, so that more of them are turning"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "hint": "What do wind turbines and solar panels need in order to generate? Do they have it on this evening?",
     "explanation": "With no wind and no sunshine, wind turbines and solar panels generate little or nothing. The country needs other technologies that can supply electricity at that time, or a way to reduce demand.",
