@@ -267,6 +267,7 @@
     stroke-dasharray: 4 3;
   }
   & .turn-label {
+    pointer-events: none;
     fill: var(--plot-edge);
     font-size: 17px;
     font-weight: 800;

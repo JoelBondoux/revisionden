@@ -18,7 +18,18 @@ function arc(cx: number, cy: number, from: number, sweep: number, r: number) {
 }
 
 /** The item's diagram to scale, with the pupil's arm. Nothing marks the arm meeting a line. */
-function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) => void }) {
+function Drawing({
+  task,
+  x,
+  turn,
+  onGrab,
+}: {
+  task: Turn;
+  x: number;
+  turn?: (x: number) => void;
+  /** Called as the handle is picked up, before anything moves. */
+  onGrab?: () => void;
+}) {
   const cx = SIZE / 2;
   // Centred, so the arm's handle stays inside the drawing whichever way it points.
   const cy = SIZE / 2;
@@ -67,29 +78,9 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
         return <line key={direction} className="turn-line" x1={cx} y1={cy} x2={ex} y2={ey} />;
       })}
       {angleTurner.givenArcs(task).map(({ from: f, size, r }, i) => (
-        <g key={i}>
-          <path className="turn-arc" d={arc(cx, cy, f, size, r)} />
-          <text
-            className="turn-label"
-            data-arc={r}
-            x={labels[i]!.x}
-            y={labels[i]!.y + 5}
-            textAnchor="middle"
-          >
-            {labels[i]!.text}
-          </text>
-        </g>
+        <path key={i} className="turn-arc" d={arc(cx, cy, f, size, r)} />
       ))}
       <path className="turn-arc turn-x" d={arc(cx, cy, from, x, X_ARC)} />
-      <text
-        className="turn-label turn-x-label"
-        data-arc={X_ARC}
-        x={xSpot.x}
-        y={xSpot.y + 5}
-        textAnchor="middle"
-      >
-        x
-      </text>
       <line data-testid="pupil-arm" className="turn-arm" x1={cx} y1={cy} x2={hx} y2={hy} />
       <circle className="turn-handle" cx={hx} cy={hy} r={14} />
       {/* An invisible ring round the handle: a target at least 44 px across on a phone. */}
@@ -99,14 +90,39 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
         cy={hy}
         r={34}
         onPointerDown={(event) => {
+          // Only the main button (and any touch or pen) picks the handle up.
+          if (event.button !== 0) return;
           const direction = directionOf(event);
           // A second finger never takes over a handle that is already held.
           if (!turn || direction === undefined || grab.current) return;
+          onGrab?.();
           grab.current = { x, directions: [direction], pointer: event.pointerId };
           svg.current?.setPointerCapture?.(event.pointerId);
         }}
       />
       <circle className="turn-centre" cx={cx} cy={cy} r={4} />
+      {/* Labels last, so they are painted above the arm; their outline keeps them readable. */}
+      {labels.map((label) => (
+        <text
+          key={label.text}
+          className="turn-label"
+          data-arc={label.arc}
+          x={label.x}
+          y={label.y + 5}
+          textAnchor="middle"
+        >
+          {label.text}
+        </text>
+      ))}
+      <text
+        className="turn-label turn-x-label"
+        data-arc={X_ARC}
+        x={xSpot.x}
+        y={xSpot.y + 5}
+        textAnchor="middle"
+      >
+        x
+      </text>
     </svg>
   );
 }
@@ -127,6 +143,12 @@ export function TurnPuzzle({ lesson, index, next, task }: Props & { task: Turn }
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, []);
+  // Once the handle is picked up, Pip's box keeps the height it had, for the rest of the
+  // puzzle: a message that shrinks mid-drag would otherwise shorten the page and, with it
+  // scrolled down, move the drawing under the finger.
+  const bubble = useRef<HTMLParagraphElement>(null);
+  const [held, setHeld] = useState(0);
+  const hold = () => setHeld((h) => Math.max(h, bubble.current?.offsetHeight ?? 0));
   function turn(to: number) {
     if (done) return;
     const next = angleTurner.clamp(to);
@@ -170,7 +192,7 @@ export function TurnPuzzle({ lesson, index, next, task }: Props & { task: Turn }
           tabIndex={0}
           onKeyDown={onKey}
         >
-          <Drawing task={task} x={x} turn={done ? undefined : turn} />
+          <Drawing task={task} x={x} turn={done ? undefined : turn} onGrab={hold} />
         </div>
         <p id={'turn-words-' + index} className="visually-hidden">
           {angleTurner.describe(task)}
@@ -192,7 +214,13 @@ export function TurnPuzzle({ lesson, index, next, task }: Props & { task: Turn }
           </div>
         )}
       </div>
-      <p role="status" id={'plot-status-' + index} className="plot-bubble turn-bubble">
+      <p
+        ref={bubble}
+        role="status"
+        id={'plot-status-' + index}
+        className="plot-bubble turn-bubble"
+        style={held ? { minHeight: held } : undefined}
+      >
         <b>{done ? '★ Spot on! ' : showHint ? 'Hint: ' : 'Pip: '}</b>
         {showHint ? hint : message}
       </p>

@@ -153,3 +153,21 @@ it('keeps the given labels clear of each other, the lines and their arcs', () =>
       expect(turn.clashes(task, task.start, l).filter((c) => !c.startsWith('your'))).toEqual([]);
   }
 });
+
+it('sizes labels for the widest font a family can choose (the dyslexia font)', () => {
+  // Measured in the browser: "x" is 13.5 units wide in the dyslexia font at 17 units.
+  expect(turn.halfWidth('x') * 2).toBeGreaterThanOrEqual(13.5);
+  expect(turn.halfWidth('128°') * 2).toBeGreaterThanOrEqual(4 * 13.5);
+});
+
+it('leaves a clear gap between the x label and every given label, so they never read as one', () => {
+  for (const task of turn.lessons)
+    for (let x = turn.MIN; x <= turn.MAX; x++) {
+      const spot = turn.xLabelSpot(task, x)!;
+      for (const l of turn.givenLabels(task)) {
+        const gapX = Math.abs(spot.x - l.x) - spot.hw - l.hw;
+        const gapY = Math.abs(spot.y - l.y) - spot.hh - l.hh;
+        expect(Math.max(gapX, gapY)).toBeGreaterThanOrEqual(8);
+      }
+    }
+});

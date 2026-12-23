@@ -160,9 +160,15 @@ export interface Box {
   hh: number;
   text?: string;
 }
-const halfWidth = (text: string) => (text.length * FONT * 0.62) / 2 + 1;
+/**
+ * Half a label's width, wide enough for the widest font a family can choose: in the dyslexia
+ * font "x" measures 13.5 units at 17 units, so 0.8 of the font size a letter, plus a little.
+ */
+export const halfWidth = (text: string) => (text.length * FONT * 0.8) / 2 + 1;
 // Measured in the browser: the text box of a 17-unit label is about 23.5 units tall.
 const HALF_HEIGHT = 12.5;
+/** The least space between two labels, so "x" never reads as part of "95°". */
+const LABEL_GAP = 8;
 const point = (direction: number, r: number) => {
   const a = (direction * Math.PI) / 180;
   return [CENTRE + r * Math.cos(a), CENTRE - r * Math.sin(a)] as const;
@@ -227,8 +233,8 @@ export function clashes(task: Turn, x: number, box: Box): string[] {
   for (const l of givenLabels(task))
     if (
       l.text !== box.text &&
-      Math.abs(l.x - box.x) < l.hw + box.hw + 2 &&
-      Math.abs(l.y - box.y) < l.hh + box.hh + 2
+      Math.abs(l.x - box.x) < l.hw + box.hw + LABEL_GAP &&
+      Math.abs(l.y - box.y) < l.hh + box.hh + LABEL_GAP
     )
       found.push('the ' + l.text + ' label');
   const lo = -PAD + 1;

@@ -108,6 +108,19 @@ describe('turning an angle (AP13, G3)', () => {
     expect(onLot).toHaveAttribute('aria-disabled', 'false');
   });
 
+  it('draws every label above the arm and its handle, so the arm never hides a label', () => {
+    render(<LinePlotterLesson lesson={{ topic: 'g3', hints }} onFinish={() => {}} />, {
+      wrapper: MemoryRouter,
+    });
+    const arm = screen.getByTestId('pupil-arm');
+    const handle = document.querySelector('.turn-hit')!;
+    for (const label of Array.from(document.querySelectorAll('.turn-label'))) {
+      // Later in the drawing is painted on top.
+      expect(arm.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(handle.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+
   it('adds no wording that states maths', () => {
     const source = readFileSync(join(__dirname, 'AngleTurner.tsx'), 'utf8');
     const said = [...source.matchAll(/'([^'\n]*[a-z] [^'\n]*)'|>\s*([A-Z][^<{}\n]*)</g)].map((m) =>

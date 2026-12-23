@@ -739,6 +739,55 @@ test.describe('angle turner with real touch', () => {
     await expect(status).toContainText('x = 140°.');
   });
 
+  // On a small screen scrolled to the bottom, Pip's shrinking message must not move the drawing
+  // under a finger that is turning the arm (a reviewer saw a 1 px move jump x from 137 to 148).
+  for (const [width, height, puzzle] of [
+    [360, 740, 2],
+    [320, 640, 1],
+    [320, 640, 3],
+  ] as const)
+    test(`the arm stays under the finger at ${width} x ${height}, puzzle ${puzzle}, scrolled down`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      const { area, touch, status } = await touchSetup(page);
+      const press = (name: string) =>
+        area.getByRole('button', { name, exact: true }).press('Enter');
+      // Reach the puzzle by the answers, then make Pip's message as long as it gets.
+      for (const [answer, at] of [
+        [52, 140],
+        [47, 130],
+      ] as const) {
+        if (puzzle === 1 || (puzzle === 2 && answer === 47)) break;
+        const drawing = area.getByRole('group', { name: 'The drawing' });
+        await drawing.focus();
+        for (let i = 0; i < Math.abs(at - answer); i++)
+          await page.keyboard.press(at > answer ? 'ArrowLeft' : 'ArrowRight');
+        await press('Check');
+        await press('Next puzzle');
+      }
+      if (puzzle === 2) await press('Check');
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const before = Number((await status.innerText()).match(/x = (\d+)°/)?.[1] ?? NaN);
+      const handle = (await area.locator('.turn-handle').boundingBox())!;
+      const from = { x: handle.x + handle.width / 2, y: handle.y + handle.height / 2, id: 1 };
+      await touch('touchStart', [from]);
+      await touch('touchMove', [{ ...from, x: from.x + 1 }]);
+      await touch('touchMove', [{ ...from, x: from.x + 1, y: from.y + 1 }]);
+      const during = Number((await status.innerText()).match(/x = (\d+)°/)![1]);
+      await touch('touchEnd', []);
+      // A 1 px move turns the arm by at most a degree or so, never ten.
+      if (!Number.isNaN(before)) expect(Math.abs(during - before)).toBeLessThanOrEqual(2);
+      // Picked up again after release, the arm is still under the finger.
+      const again = (await area.locator('.turn-handle').boundingBox())!;
+      const second = { x: again.x + again.width / 2, y: again.y + again.height / 2, id: 2 };
+      await touch('touchStart', [second]);
+      await touch('touchMove', [{ ...second, x: second.x + 1 }]);
+      const after = Number((await status.innerText()).match(/x = (\d+)°/)![1]);
+      await touch('touchEnd', []);
+      expect(Math.abs(after - during)).toBeLessThanOrEqual(2);
+    });
+
   test('the page still scrolls from outside the drawing', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 520 });
     const { area, touch } = await touchSetup(page);
@@ -822,4 +871,16 @@ test('the x label finds a clear spot at every x from 1 to 359 in all three puzzl
     }
   }
   expect(bad).toEqual([]);
+});
+
+test('only the main mouse button picks the handle up (AP13)', async ({ page }) => {
+  const area = await open(page, 'g3');
+  const status = area.getByRole('status');
+  const handle = (await area.locator('.turn-handle').boundingBox())!;
+  const [hx, hy] = [handle.x + handle.width / 2, handle.y + handle.height / 2];
+  await page.mouse.move(hx, hy);
+  await page.mouse.down({ button: 'right' });
+  await page.mouse.move(hx + 60, hy - 60, { steps: 6 });
+  await page.mouse.up({ button: 'right' });
+  await expect(status).toContainText('x = 140°.');
 });
