@@ -361,6 +361,7 @@ test('the physics energy resources set has 13 draft questions, every quote found
     assert.equal(i.verification.status, 'draft', i.id);
     if (i.type === 'multiple_choice') assert.equal(i.marks, 1, i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
   }
   assert.deepEqual(counts, PHYSICS_RESOURCES);
