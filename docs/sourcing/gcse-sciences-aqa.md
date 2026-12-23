@@ -78,7 +78,8 @@ How each tree is made (the same for all three sciences):
 ### Physics (`content/topic-trees/gcse-physics-aqa.json`, 2026-12-08)
 
 - 10 topics, 43 groups, 123 leaves (DfE pages 34 to 45).
-- 23 leaves are Higher only; 2 are part Higher (DfE-P1.2.4 and DfE-P3.3.3).
+- 23 leaves are Higher only; 2 are part Higher (DfE-P1.2.4 and DfE-P3.3.3). DfE-P6.4.3 has a
+  Higher learning point too, by the owner's ruling of 2026-12-23, not by underlining.
 - 36 leaves are separate-only. All 87 physics bullets of the combined document are matched: 83
   word for word, 3 with small differences (a maths reference, and two typing slips in the single
   document, "expain" and "and and", which our quotes keep as printed), and 1 that is the first
@@ -138,6 +139,11 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 - Quote check, 2026-12-08: all 28 exact. Squared terms keep the extracted spacing, "(speed) 2".
 - Higher only (underlined): momentum, force on a conductor, transformer turns ratio, pressure
   due to a column of liquid. Listed in `docs/SCIENCE_TIER_SIGNOFF.md`.
+- Transformer power is not underlined in either DfE appendix, but the owner classed it as Higher
+  in both courses (2026-12-23). It is in the combined-science appendix (page 38), so its
+  questions sit on DfE-P6.4.3, on a Higher learning point, and cite that line too.
+- Checked 2026-12-23: every equation's questions sit on a topic that matches the combined
+  appendix (pages 37 and 38) and the underlining, transformer power's tier aside.
 - Not in the DfE combined-science appendix (so separate-only): moment of a force, pressure,
   transformer turns ratio, gases (pressure x volume), pressure due to a column of liquid.
 - "Quote states the result" check (lead's go-ahead, run once, 2026-12-08): all 28 passed both
@@ -163,7 +169,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 505 draft template items from 101 templates (21 two-factor relations, each asked three ways). Batch 1:
+- 529 draft template items from 113 templates (21 two-factor relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
@@ -193,7 +199,10 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   the deceleration (a typed negative deceleration is also marked right, with a note);
   these also rely on the deceleration definition. Slowing down (2026-12-15): the same
   equation for a car that slows from one velocity to another without stopping, asking for
-  the distance, the deceleration or the final velocity. `docs/TEMPLATES.md`, preview
+  the distance, the deceleration or the final velocity. Two equal products (2026-12-23):
+  transformer power (Higher, separate and Combined), transformer turns (Higher, separate-only) and pressure × volume for a
+  gas (separate-only), each asked four ways, two questions each; these were the last of the 28
+  equations without a question. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
   exact on all 255. Engine check, recheck and units check pass on all 255.
@@ -256,6 +265,20 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   as many times as the balanced equation shows, like each reactant (2H2O counts for 36 in the
   methane equation). This is the standard meaning of atom economy and what the approved
   definition's wording covers; it is why a one-product equation gives 100%.
+
+## Physics understanding questions
+
+**Set 1a, energy stores (2026-12-23):** 9 draft items, written by hand, in
+`content/items/gcse-physics/energy/`: three each for DfE-P1.1.2, 1.1.4 and 1.1.5. Most rest on the
+DfE GCSE text itself. The lead cleared one more source the same day, on gov.uk under the Open
+Government Licence v3.0: the **DfE key stage 3 science programme of study** (September 2013, page 10,
+"Changes in systems"), for which energy store goes up or down. Condition: the question states every
+visible change the answer relies on (speed, height, temperature, stretch).
+
+**Not allowed: the MOD flying manual AP3456**, including its Volume 13, "Maths and Physics". It is on
+an allowed host, and its gov.uk release page has the usual Open Government Licence footer, but the
+manual's own introduction says it may not be copied or shared with unauthorised people and allows
+downloads for personal use only. Do not clear it on the strength of the footer.
 
 ## Physics understanding questions: energy transfers
 

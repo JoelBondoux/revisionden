@@ -356,7 +356,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `docs/design/biology-curriculum-cited-rows.md`.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
-  Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
+  Higher only, 3 part Higher (two by underlining, 6.4.3 by the owner's ruling of 2026-12-23), 36 separate-only (plus one separate-only Higher learning point);
   all 123 DfE quotes exact. Draft. The app does not read `separate_only` yet, and the Combined
   Science subject is not built.
 - GCSE Chemistry tree (S8, 2026-12-08): `content/topic-trees/gcse-chemistry-aqa.json`, subject
@@ -435,7 +435,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   is leaf `gcse-biology-6-6-7`, marked `combined_only` and quoted from the combined document
   (page 15), which the tree names as `combined_specification`; the separate Biology view does
   not show it.
-  Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
+  Across the three trees: 427 leaves, 67 Higher only, 7 part Higher, 115 separate-only.
 - GCSE Physics equations (S8, 2026-12-08): `content/standard-results/gcse-physics.json` holds the
   28 equations of DfE Appendix 1 as quote-route standard results (19 recalled, 9 selected from a
   list); all 28 DfE quotes exact; statements restate the DfE line and add nothing. Four are
@@ -552,13 +552,37 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `gcse-physics-result-elastic-energy`; extension 0.1 to 0.4 m, spring constant 40 to 400 N/m in
   forties, so the energy ends within one decimal place. A relation that could have one half as
   an answer is refused, because every hint shows the 0.5 of the equation.
+- GCSE Physics equal-products questions (S8, 2026-12-23): DfE equations of the form a × b = c × d
+  come from `services/maths/app/templates/gcse_physics_balances.py`: transformer power on
+  the Higher learning point of leaf `gcse-physics-6-4-3` (Higher, separate and Combined: owner,
+  2026-12-23; the DfE lists it for both courses), transformer turns on leaf `gcse-physics-7-5-1`
+  (Higher, separate-only) and pressure × volume
+  for a gas on leaf `gcse-physics-8-3-2` (separate-only, both tiers). Each of the four quantities
+  is asked for in its own situation, 2 questions each: 12 templates, 24 draft items (the owner
+  approved all 24 on 2026-12-23, a `human-approval` check on each; they stay draft until the rest
+  of the verification pipeline runs), look-alike
+  families `transformer-power-four-ways`, `transformer-turns-four-ways` and
+  `gas-pressure-volume-four-ways`. A transformer power question always says the transformer is
+  100% efficient; a gas question always says that no gas escapes and the temperature stays the
+  same. A number of turns has the unit "turns", which may be left off. With these, all 28 DfE
+  physics equations have questions, on 23 of the 123 physics leaves.
+- GCSE Physics understanding questions (S8, from 2026-12-23) are written by hand, not from templates,
+  one small set per tree section. Every learning point needs at least 3 of them, because the bank
+  must have a similar question to follow a missed one. Each rests on an exact official quote; a
+  topic without a source is left out and logged in `docs/sourcing/gcse-sciences-aqa.md`. At most
+  half of a set is multiple choice.
+  - Set 1a, energy stores: 9 draft items in `content/items/gcse-physics/energy/`, three each on
+    leaves `gcse-physics-1-1-2`, `-1-1-4` and `-1-1-5`.
+  - Set 1b, energy transfers: 15 draft items in the same folder on leaves `gcse-physics-1-2-1` (3),
+    `-1-2-2` (3), `-1-2-3` (6) and `-1-2-4` (3, Higher), awaiting the owner's approval. With these,
+    29 of the 123 physics leaves have questions.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 101 templates, 505 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
+  lists: 113 templates, 529 draft items (with the squared-term, uniform-acceleration and equal-products lists below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
@@ -2601,12 +2625,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
   interface text that states no maths, enforced by tests. The sources never appear as marked
   questions, warm-ups or help after a miss in any topic while drafts are served.
+- AP9 adds straight lines to the line plotter, draft serving only: A9 0104, 0109 and 0111 and
+  A10 0101, 0103 and 0110. The pupil places one or two points and the line through them is drawn;
+  any two different points on the item's line are right. A10 checks each point in the item's own
+  equation as it moves.
+- AP10 adds a curve reader for A12, draft serving only: 0109 (y = x³ at x = −2), 0104 (which of
+  four graphs passes through (0, 1)) and 0106 (y = sin x at 270°). The y value is never printed
+  before a correct Check; a screen reader hears the gridline count instead.
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
   and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
   any split into whole parts the question can use (e.g. 2/8 for 1 : 3).
 - AP7b adds R4 (ratio notation) to the bar model, draft serving only: 0110 (how many parts in
   2 : 7, answered by the split), then a two-bar grouping view for 0101 (12 : 18 in simplest form)
   and 0111 (3 : 12 as 1 : n). Only the grouping the question asks for is accepted.
+- AP8 adds R9 (percentage change) as a percentage bar, draft serving only: 0102 (£45 less 20%),
+  0106 (20 cm to 27 cm) and 0108 (£68 after 15% off, original unknown). Shown only where a maths
+  engine is connected, because 0108 is typed working.
 - Bar-model shares are solid colours from each look, not stripes or dots (owner, 23 Dec): a strong
   and a light tint of the look's primary (in dark looks, a deeper shade of the surface for the
   second share). Left-over blocks are empty with a dashed outline. Labels and rows keep meaning off

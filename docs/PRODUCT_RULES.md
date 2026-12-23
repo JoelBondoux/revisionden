@@ -677,6 +677,36 @@ any topic (a confidence question can come from anywhere in the subject; `helpabl
 ordinary question, the normal lesson runs. Only ordinary answers count; nothing is stored per
 move. Puzzle text follows the lead's ruling of 22 Dec: the item's own prompt, hint and
 explanation, or interface text that tests prove states no maths.
+
+AP9 adds straight lines to the line plotter for A9 (0104, 0109, 0111) and A10 (0101, 0103,
+0110), same rules (`packages/core/src/interactive/line-draw.ts`). The pupil places one point beside
+a point the item gives (A9 0104, 0109), or two points, and the line through them is drawn right
+across the grid; A9 0109 also draws the item's line y = 5x + 2, dashed. Any two different grid
+points on the item's line are right, in any order and spacing (`judgeLine`). The live line says
+where the moved point is and the step between the points ("Across 2, down 6."; flat, straight up
+and "both in the same place" too), never right or wrong in A9; in A10 it also puts the moved point
+into the item's own equation ("(0, 4): 2 × 4 = 8 and 6 × 0 + 8 = 8, so it fits."). A solved line
+says the pupil's two points and step, then the item's explanation after "Another way:". The
+pupil's line is solid, a given line dashed, and both reach 3:1 against the card in every look.
+Point and move buttons wrap onto whole words at large text sizes.
+
+AP10 adds a curve reader to the line plotter for A12 (0109, 0104, 0106), same rules
+(`packages/core/src/interactive/curve-reader.ts`). Each puzzle has its own axes: y = x³ for x from
+−3 to 3 and y from −10 to 10; four graphs for 0104 on −3 to 3 by −4 to 4; y = sin x for 0° to 360°
+and y from −1.5 to 1.5, with the ° sign on x. Gridlines fall on every whole number (every 0.5 for
+sine) and every second one is numbered; numbers sit outside the plotting area, so they never cover a
+curve, the marker or a guide. In 0109 and 0106 the pupil slides a marker along the curve to the x
+the item names, by buttons, arrow keys or dragging along the graph (stopping in the wrong place says
+so, with no hint, and is not a miss), then sets the
+reading on the y-axis with a slider or Lower and Higher. In 0104 the pupil shows the item's four
+graphs in any order, as often as they like, slides to x = 0, and picks one; at x = 0, y = 1/x says
+plainly that it has no point there. The curve's y value is never printed before a correct Check: a
+screen reader instead hears how many gridlines from the x-axis the guide meets ("8 lines below the
+x-axis"), as a sighted pupil counts them. Each puzzle opens with its marker on the grid, away from the
+answer; where the curve leaves the grid, Pip says so to everyone. A solved 0104 moves the marker to
+x = 0. Solved: the pupil's reading, then the item's explanation
+after "Another way:" when it has one (0106 has none). Powers show as superscripts (2ˣ, x³).
+Curve, gridlines and guides reach 3:1 and the numbers 4.5:1 against the card in every look.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,
@@ -717,6 +747,19 @@ both, and the pupil chooses a group size. The live line works out what the group
 the group counts share no factor, 1 : n when the first bar is one group, so the solved text is the
 item's explanation. Left-over blocks are empty with a dashed outline, and groups are outlined,
 never colour alone.
+
+AP8 adds R9 (percentage change) as a percentage bar in the bar-model family, same rules: the bar
+is 100% of the original, split into parts of a whole percentage (`percent-bar.ts`). 0102 (£45 less
+20%) and 0106 (20 cm to 27 cm) value one part, then grow or shrink the bar; 0108 (£68 after 15%
+off) has the original as "?", so the pupil marks the 85% first, then values a part from £68.
+Any fair split is accepted. A fair split that cannot show the change as whole parts (20 cm in ten
+parts for a 7 cm rise) is not a miss: Pip says so and the pupil splits again. While the original
+is "?", a split is judged only on 85% being whole parts and £68 sharing evenly, and the slider
+stops at £68, so nothing gives away £80. In 0106 the live line shows amounts only ("27 parts = 27
+cm"), never a percentage. A solved bar shows the pupil's own working, then the item's explanation
+after "Another way:". Parts taken away are empty with a dashed outline, parts past the start take the second
+share's colour with a heavy edge, and "Where it started" marks 100%. 0108 is typed working, so R9's puzzles appear only
+where a maths engine is connected.
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true
