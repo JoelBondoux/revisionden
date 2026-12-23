@@ -191,7 +191,8 @@
     "expected_seconds": 150,
     "prompt": "When a driver brakes hard, the size of a car's deceleration is 8.0 m/s². In a crash, the same car goes from 16 m/s to rest in 0.080 s. How many times greater is the size of the average deceleration in the crash?",
     "answer": {
-      "value": "25"
+      "value": "25",
+      "unit": "times"
     },
     "verify": {
       "expression": "16/0.08/8"
@@ -246,7 +247,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T05:32:01Z",
+          "at": "2026-12-23T07:27:52Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {

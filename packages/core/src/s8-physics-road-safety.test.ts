@@ -98,3 +98,58 @@ describe('GCSE physics road safety questions, more forms a student may type', ()
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
   });
 });
+
+describe('GCSE physics road safety questions, units in words and short sentences', () => {
+  it.each([
+    ['gcse-physics-3-3-1-0101', '0.2 seconds'],
+    ['gcse-physics-3-3-1-0102', '0.25 seconds'],
+    ['gcse-physics-3-3-2-0101', '52 metres'],
+    ['gcse-physics-3-3-3-0102', '700 newtons'],
+    ['gcse-physics-3-3-3-0105', '6000 newtons'],
+    ['gcse-physics-3-3-3-0106', '0.25 seconds'],
+    ['gcse-physics-3-3-3-0103', '25 times'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(true);
+  });
+
+  it.each([['gcse-physics-3-3-3-0103', '200 times']])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
+  });
+
+  it.each([
+    ['gcse-physics-3-3-1-0103', "it's Priya"],
+    ['gcse-physics-3-3-1-0103', 'it’s Priya'],
+    ['gcse-physics-3-3-1-0103', 'its Priya'],
+    ['gcse-physics-3-3-1-0103', 'Priya did'],
+    ['gcse-physics-3-3-1-0103', 'Priya has a shorter reaction time'],
+    ['gcse-physics-3-3-1-0103', 'Priya has the shortest reaction time'],
+    ['gcse-physics-3-3-2-0103', 'it is increased'],
+    ['gcse-physics-3-3-2-0103', "it's longer"],
+    ['gcse-physics-3-3-2-0103', 'it’s longer'],
+    ['gcse-physics-3-3-2-0103', 'its longer'],
+    ['gcse-physics-3-3-2-0103', "it's increased"],
+    ['gcse-physics-3-3-2-0103', 'it’s increased'],
+    ['gcse-physics-3-3-2-0103', "it's greater"],
+    ['gcse-physics-3-3-2-0103', 'it’s greater'],
+    ['gcse-physics-3-3-2-0103', 'bigger'],
+    ['gcse-physics-3-3-2-0103', 'larger'],
+    ['gcse-physics-3-3-2-0103', 'more'],
+    ['gcse-physics-3-3-2-0103', 'farther'],
+    ['gcse-physics-3-3-2-0103', 'it goes further'],
+    ['gcse-physics-3-3-2-0103', 'the car goes further'],
+    ['gcse-physics-3-3-2-0103', 'it would be longer'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-3-3-1-0103', 'not Priya'],
+    ['gcse-physics-3-3-1-0103', 'both'],
+    ['gcse-physics-3-3-2-0103', 'shorter'],
+    ['gcse-physics-3-3-2-0103', 'it stays the same'],
+    ['gcse-physics-3-3-2-0103', "it's shorter"],
+    ['gcse-physics-3-3-2-0103', 'does not increase'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(false);
+  });
+});

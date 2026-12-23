@@ -121,3 +121,41 @@ test('every physics road safety question keeps its marks and its right answer', 
   );
   assert.deepEqual(found, ROAD_SAFETY_KEYS);
 });
+
+// The prompt's own figures must give the answer, so a slip in either one fails here. Left out:
+// questions with no figures to work from (counting forces, a typical value to recall).
+// The option nearest the worked value, each size of number compared as a ratio.
+const closest = (value, options, sizes = {}) => {
+  const gaps = options.map((option) => {
+    const [, number, unit] = /(\d[\d ]*(?:\.\d+)?) (\S+?),?(?: |$)/.exec(option);
+    return Math.abs(Math.log((Number(number.replaceAll(' ', '')) * (sizes[unit] ?? 1)) / value));
+  });
+  return gaps.indexOf(Math.min(...gaps));
+};
+const ROAD_SAFETY_SUMS = {
+  'gcse-physics-3-3-1-0101': ([d, half, g]) => Math.sqrt(d / (half * g)),
+  'gcse-physics-3-3-1-0102': ([a, b, , c, d]) => (a + b + c + d) / 4,
+  'gcse-physics-3-3-1-0103': ([priya, sam]) => (priya < sam ? 'Priya' : 'Sam'),
+  'gcse-physics-3-3-2-0101': ([v, t, braking]) => v * t + braking,
+  'gcse-physics-3-3-2-0102': ([dry], options) => closest(2 * dry, options),
+  'gcse-physics-3-3-3-0102': ([m, v, t]) => (m * v) / t,
+  'gcse-physics-3-3-3-0103': ([braking, v, t]) => v / t / braking,
+  'gcse-physics-3-3-3-0104': ([m, v, t], options) => closest((m * v) / t, options),
+  'gcse-physics-3-3-3-0105': ([m, v, d]) => (0.5 * m * v ** 2) / d,
+  'gcse-physics-3-3-3-0106': ([m, v, f]) => v / (f / m),
+};
+
+test('the figures in each physics road safety question give its answer', () => {
+  const numbers = (text) =>
+    [...text.matchAll(/\d+(?: \d{3}(?!\d))*(?:\.\d+)?/g)].map((m) =>
+      Number(m[0].replaceAll(' ', '')),
+    );
+  const items = setItems();
+  for (const [id, work] of Object.entries(ROAD_SAFETY_SUMS)) {
+    const item = items.find((i) => i.id === id);
+    const result = work(numbers(item.prompt), item.options);
+    if (item.type === 'multiple_choice') assert.equal(result, item.answer.option, id);
+    else if (item.type === 'short_answer') assert.equal(result, item.answer.accepted[0], id);
+    else assert.ok(Math.abs(result - Number(item.answer.value)) < 1e-6, `${id}: ${result}`);
+  }
+});
