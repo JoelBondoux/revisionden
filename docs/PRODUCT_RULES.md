@@ -725,7 +725,8 @@ factorised), and so is N2 0008, whose sign step this puzzle does not show.
 AP13 adds an angle turner to the line-plotter family for G3 (0101 angles on a straight line, 0103
 vertically opposite angles, 0102 angles around a point), same rules
 (`packages/core/src/interactive/angle-turner.ts`). The item's diagram is drawn to scale from its
-numbers, and the pupil turns one arm to set x in whole degrees, by dragging its handle, by Back and
+numbers, and the pupil turns one arm to set x in whole degrees, by dragging its handle (by how far
+the pointer goes round from where it was picked up; a tap changes nothing), by Back and
 On buttons (a little or a lot) or by arrow and page keys. Nothing snaps, and nothing changes or
 sounds when the arm meets a line. x starts well away from the answer and stays between 1° and 359°,
 stopping cleanly at each end; only the exact whole number is right, and a near miss gets the

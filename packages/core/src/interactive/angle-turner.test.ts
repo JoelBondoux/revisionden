@@ -89,12 +89,20 @@ it('says what the pupil made once solved, then the item’s way', () => {
   expect(turn.solvedText(line)).toBe('Your arm makes x = 52°. Another way: ' + line.explanation);
 });
 
-it('reads a dragged pointer as whole degrees from the measuring arm', () => {
-  // A pointer straight up from the centre is at 90°; from the 0101 arm at 128° that is 322°.
-  expect(turn.xAtPointer(line, 90)).toBe(322);
-  expect(turn.xAtPointer(line, 180.4)).toBe(52);
-  // Nothing snaps: a pointer just short of the measuring arm is the largest x.
-  expect(turn.xAtPointer(round, 274.6)).toBe(turn.MAX);
+it('turns by how far the pointer goes round from where the handle was picked up', () => {
+  // The shortest way round between two pointer directions, either way across 0°.
+  expect(turn.turnStep(350, 10)).toBe(20);
+  expect(turn.turnStep(10, 350)).toBe(-20);
+  expect(turn.turnStep(90, 80)).toBe(-10);
+  // Picked up at x = 140 with the pointer at 268°, then moved to 258°: x = 130.
+  expect(turn.dragTurn(140, [268, 258])).toBe(130);
+  // A tap with no movement changes nothing, wherever on the handle it lands.
+  expect(turn.dragTurn(140, [271])).toBe(140);
+  // Round and round still stops cleanly at the ends.
+  expect(turn.dragTurn(350, [0, 90, 180, 270, 0])).toBe(turn.MAX);
+  expect(turn.dragTurn(5, [0, 270, 180])).toBe(turn.MIN);
+  // Whole degrees, with no pull towards any arm.
+  expect(turn.dragTurn(50, [180, 181.6])).toBe(52);
 });
 
 it('states no relation, number or maths word in interface text', () => {

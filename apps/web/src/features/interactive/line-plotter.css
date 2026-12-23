@@ -236,6 +236,11 @@
   }
   /* AP13 angle turner: the item's lines thin and dark, the pupil's arm thick in the look's ink
      with a round handle to drag. Arcs mark each angle; labels sit off the arms. */
+  /* Pip's line keeps two lines of room, so the drawing never shifts under a finger as the
+     message grows or shrinks while the arm is dragged. */
+  & .turn-bubble {
+    min-height: calc(2lh + 28px);
+  }
   & .turn-drawing {
     display: block;
     width: 100%;

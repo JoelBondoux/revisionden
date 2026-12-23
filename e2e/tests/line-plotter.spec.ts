@@ -495,7 +495,7 @@ test('g3 angle turner works by keyboard, buttons and drag, fits the screen and r
     );
   await press('Next puzzle');
   // 0103 by dragging the arm's handle round, then whole-degree buttons to finish.
-  const box = (await area.locator('.turn-drawing').boundingBox())!;
+  let box = (await area.locator('.turn-drawing').boundingBox())!;
   const point = (deg: number, r = 110) => {
     const a = (deg * Math.PI) / 180;
     return [
@@ -504,15 +504,24 @@ test('g3 angle turner works by keyboard, buttons and drag, fits the screen and r
     ] as const;
   };
   const [hx, hy] = point(180 + 130);
-  await page.mouse.move(hx, hy);
+  // A tap on the edge of the handle changes nothing: the drag is relative to the pick-up.
+  await page.mouse.click(hx + 6, hy + 6);
+  await expect(status).toContainText('x = 130°.');
+  // Late-loading content above can move the page: let it settle, then measure again.
+  await page.waitForLoadState('networkidle');
+  box = (await area.locator('.turn-drawing').boundingBox())!;
+  const [gx, gy] = point(180 + 130);
+  await page.mouse.move(gx, gy);
   await page.mouse.down();
   const [tx, ty] = point(180 + 60);
   await page.mouse.move(tx, ty, { steps: 8 });
   await page.mouse.up();
+  // The drawing stays where it was under the finger while Pip's message changes.
+  expect((await area.locator('.turn-drawing').boundingBox())!.y).toBeCloseTo(box.y, 0);
   const dragged = Number((await status.innerText()).match(/x = (\d+)°/)![1]);
-  // Dragging moves in whole degrees with no pull: it lands near where the pointer is (within a
-  // few degrees of measuring error), never on the answer by itself.
-  expect(Math.abs(dragged - 60)).toBeLessThanOrEqual(6);
+  // Turning the pointer 70° round turns x by about 70°, in whole degrees with no pull, and
+  // never onto the answer by itself.
+  expect(Math.abs(dragged - 60)).toBeLessThanOrEqual(3);
   expect(dragged).not.toBe(47);
   const by = 47 - dragged;
   for (let n = 0; n < Math.abs(by); n++) await press(by < 0 ? 'Back a little' : 'On a little');

@@ -97,9 +97,19 @@ export function xFrom(task: Turn) {
 }
 /** The direction of the pupil's arm for an x. */
 export const pupilArm = (task: Turn, x: number) => (xFrom(task) + x) % 360;
-/** The x a pointer at this direction sets: whole degrees, no pull towards any arm. */
-export const xAtPointer = (task: Turn, direction: number) =>
-  clamp((((direction - xFrom(task)) % 360) + 360) % 360);
+/** The shortest way round from one pointer direction to the next, in degrees (either sign). */
+export const turnStep = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) - 180;
+/**
+ * A drag turns x by how far the pointer goes round from where the handle was picked up, step by
+ * step, kept between the ends as it goes. A tap with no movement changes nothing; nothing pulls
+ * towards an arm.
+ */
+export function dragTurn(startX: number, directions: readonly number[]) {
+  let x = startX;
+  for (let i = 1; i < directions.length; i++)
+    x = Math.min(MAX, Math.max(MIN, x + turnStep(directions[i - 1]!, directions[i]!)));
+  return clamp(x);
+}
 
 const deg = (n: number) => n + '°';
 /** The pupil's x and, where the item adds angles, the total of what is on screen. */

@@ -25,14 +25,21 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
   // Centred, so the arm's handle stays inside the drawing whichever way it points.
   const cy = SIZE / 2;
   const svg = useRef<SVGSVGElement>(null);
-  const dragging = useRef(false);
-  function point(event: PointerEvent<SVGSVGElement>) {
+  // A drag turns x by how far the pointer goes round from where the handle was picked up:
+  // the x then, and each pointer direction since. A tap with no movement changes nothing.
+  const grab = useRef<{ x: number; directions: number[] } | null>(null);
+  function directionOf(event: PointerEvent<SVGElement>) {
     const box = svg.current?.getBoundingClientRect();
-    if (!box || !box.width || !turn) return;
+    if (!box || !box.width) return undefined;
     const px = ((event.clientX - box.left) / box.width) * SIZE;
     const py = ((event.clientY - box.top) / box.height) * SIZE;
-    const direction = (Math.atan2(cy - py, px - cx) * 180) / Math.PI;
-    turn(angleTurner.xAtPointer(task, direction));
+    return (Math.atan2(cy - py, px - cx) * 180) / Math.PI;
+  }
+  function point(event: PointerEvent<SVGSVGElement>) {
+    const direction = directionOf(event);
+    if (!grab.current || direction === undefined || !turn) return;
+    grab.current.directions.push(direction);
+    turn(angleTurner.dragTurn(grab.current.x, grab.current.directions));
   }
   const arms = angleTurner.arms(task);
   // Each given angle sits between consecutive arms, starting from the one on the right.
@@ -52,9 +59,9 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
       className="turn-drawing"
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       aria-hidden="true"
-      onPointerMove={(event) => dragging.current && point(event)}
-      onPointerUp={() => (dragging.current = false)}
-      onPointerCancel={() => (dragging.current = false)}
+      onPointerMove={point}
+      onPointerUp={() => (grab.current = null)}
+      onPointerCancel={() => (grab.current = null)}
     >
       {arms.map((direction) => {
         const [ex, ey] = at(cx, cy, direction, ARM);
@@ -82,8 +89,9 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
         cy={hy}
         r={14}
         onPointerDown={(event) => {
-          if (!turn) return;
-          dragging.current = true;
+          const direction = directionOf(event);
+          if (!turn || direction === undefined) return;
+          grab.current = { x, directions: [direction] };
           svg.current?.setPointerCapture?.(event.pointerId);
         }}
       />
@@ -173,7 +181,7 @@ export function TurnPuzzle({ lesson, index, next, task }: Props & { task: Turn }
           </div>
         )}
       </div>
-      <p role="status" id={'plot-status-' + index} className="plot-bubble">
+      <p role="status" id={'plot-status-' + index} className="plot-bubble turn-bubble">
         <b>{done ? '★ Spot on! ' : showHint ? 'Hint: ' : 'Pip: '}</b>
         {showHint ? hint : message}
       </p>
