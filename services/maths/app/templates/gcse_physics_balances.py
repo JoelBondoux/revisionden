@@ -30,6 +30,14 @@ from app.templates.gcse_physics import (
     Quantity, Source, _fraction, _leaf, _result, _show, _times,
 )
 
+# The DfE's Combined Science subject content (Open Government Licence v3.0).
+_COMBINED_PDF = {
+    "title": "Combined science: GCSE subject content",
+    "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/"
+           "Combined_science_GCSE_updated_May_2019.pdf",
+    "retrieved_at": "2026-12-23",
+    "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c",
+}
 KEYS = ("a", "b", "c", "d")
 # a x b = c x d: the number on the same side as each one.
 _PARTNER = {"a": "b", "b": "a", "c": "d", "d": "c"}
@@ -75,6 +83,7 @@ class Way:
     answer: tuple[int, int]
     lowers: bool
     tenths: bool = False  # True where the answer may have one decimal place
+    version: int = 1  # goes up when the wording changes
     _draws: list = field(init=False, repr=False, compare=False)
 
     def __post_init__(self):
@@ -115,7 +124,9 @@ class Way:
 @dataclass(frozen=True)
 class Balance:
     """a x b = c x d. ``equation`` is the DfE's line as the working starts it and ``hint`` how
-    the hint names it."""
+    the hint names it. ``point`` is the learning point where the topic declares its own,
+    ``combined`` says where the DfE's Combined Science list has the equation, and ``drawn_as``
+    is the topic the questions were first written under, whose numbers they keep."""
 
     slug: str
     topic: str
@@ -127,12 +138,17 @@ class Balance:
     c: Quantity
     d: Quantity
     ways: tuple
+    point: str = ""
+    combined: str = ""
+    drawn_as: str = ""
 
 
 def _source(rel: Balance) -> Source:
     leaf = _leaf(rel.topic)
-    citations = ({**leaf["citations"][0], "supports": ["question"]},
-                 _result(rel.result)["citations"][0])
+    equation = _result(rel.result)["citations"][0]
+    citations = ({**leaf["citations"][0], "supports": ["question"]}, equation)
+    if rel.combined:  # the same line, word for word, in the Combined Science document
+        citations += ({**equation, **_COMBINED_PDF, "location": rel.combined},)
     return Source("physics", leaf, citations, (rel.result,))
 
 
@@ -206,9 +222,9 @@ def _template(rel: Balance, unknown: str) -> Template:
 
     return Template(
         id=f"{rel.topic}-{rel.slug}-find-{way.name}",
-        version=1,
+        version=way.version,
         topic=rel.topic,
-        learning_point=f"{rel.topic}-lp-{rel.slug}-rearrange",
+        learning_point=rel.point or f"{rel.topic}-lp-{rel.slug}-rearrange",
         type="numeric",
         # Always a rearrangement with three numbers; a decimal current is a step harder.
         difficulty=3 if way.tenths or any(r.places for r in way.given.values()) else 2,
@@ -225,6 +241,7 @@ def _template(rel: Balance, unknown: str) -> Template:
         look_alike=f"{rel.slug}-four-ways",
         distinct_answers=True,
         count=_COUNT,
+        drawn_as=f"{rel.drawn_as}-{rel.slug}-find-{way.name}" if rel.drawn_as else None,
     )
 
 
@@ -241,9 +258,12 @@ _TURNS_LINE = ("potential difference across primary coil ÷ potential difference
                "coil = number of turns in primary coil ÷ number of turns in secondary coil")
 
 BALANCES = (
-    # Higher tier and separate science only (the leaf says so).
+    # Higher tier, separate and Combined Science (owner, 2026-12-23): the DfE lists it for both, so
+    # it sits on the national grid topic, which both share, on that topic's Higher learning point.
     Balance(
-        slug="transformer-power", topic="gcse-physics-7-5-1",
+        slug="transformer-power", topic="gcse-physics-6-4-3",
+        point="gcse-physics-6-4-3-lp-higher", drawn_as="gcse-physics-7-5-1",
+        combined="Appendix 1, Equations in physics, list (b) (page 38)",
         result="gcse-physics-result-transformer-power",
         equation=_POWER_LINE, hint=f"Use the equation {_POWER_LINE}",
         a=_PRIMARY_PD, b=Quantity("current in primary coil", **_AMPS),
@@ -280,6 +300,7 @@ BALANCES = (
                 (10, 60), lowers=True),
         ),
     ),
+    # Higher tier and separate science only (the leaf says so).
     Balance(
         slug="transformer-turns", topic="gcse-physics-7-5-1",
         result="gcse-physics-result-transformer-turns",
@@ -337,12 +358,12 @@ BALANCES = (
                 {"b": Range(100, 400, 20), "a": Range(200, 600, 20), "c": Range(110, 300, 10)},
                 (150, 900), lowers=True),
             Way("a", "initial-pressure",
-                "A tap joins a flask of gas to an empty flask. When the tap is opened, the gas "
+                "A tap joins a flask of gas to an evacuated flask. When the tap is opened, the gas "
                 "spreads out from a volume of {b} cm³ to a volume of {d} cm³, and its pressure "
                 "becomes {c} kPa. No gas gets in or out, and the temperature of the gas stays "
                 "the same. Calculate the pressure of the gas before the tap was opened.",
                 {"b": Range(150, 500, 50), "d": Range(400, 1500, 50), "c": Range(40, 120, 5)},
-                (100, 480), lowers=True),
+                (100, 480), lowers=True, version=2),
             Way("b", "initial-volume",
                 "Air trapped in a tube is squeezed into a smaller space at constant temperature. "
                 "Its pressure rises from {a} kPa to {c} kPa and its volume becomes {d} cm³. No "

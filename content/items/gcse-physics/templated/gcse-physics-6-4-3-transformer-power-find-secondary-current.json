@@ -1,10 +1,10 @@
 [
   {
-    "id": "gcse-physics-7-5-1-t-transformer-power-find-secondary-current-01",
-    "topic": "gcse-physics-7-5-1",
+    "id": "gcse-physics-6-4-3-t-transformer-power-find-secondary-current-01",
+    "topic": "gcse-physics-6-4-3",
     "type": "numeric",
     "difficulty": 3,
-    "learning_point": "gcse-physics-7-5-1-lp-transformer-power-rearrange",
+    "learning_point": "gcse-physics-6-4-3-lp-higher",
     "expected_seconds": 120,
     "prompt": "A transformer supplies a set of garden lights. The potential difference across its primary coil is 210 V and the current in its primary coil is 0.6 A. The potential difference across its secondary coil is 10 V. The transformer is 100% efficient. Calculate the current in the secondary coil. Give your answer in amperes (A).",
     "look_alike": "transformer-power-four-ways",
@@ -17,7 +17,7 @@
     "exact": { "quantity": "current" },
     "relies_on": ["gcse-physics-result-transformer-power"],
     "tags": ["calculation", "rearrange"],
-    "source_ref": "DfE GCSE physics subject content DfE-P7.5.1",
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -26,8 +26,8 @@
         "title": "Biology, Chemistry and Physics: GCSE subject content",
         "document_ref": "June 2015 (file updated May 2019)",
         "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Physics: Magnetism and electromagnetism (page 42)",
-        "quote": "apply the equations linking the p.d.s and numbers of turns in the two coils of a transformer, to the currents and the power transfer involved, and relate these to the advantages of power transmission at high voltages (1c, 3b, 3c).",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that, in the national grid, electrical power is transferred at high voltages from power stations, and then transferred at lower voltages in each locality for domestic use, and explain how this system is an efficient way to transfer energy.",
         "retrieved_at": "2026-12-08",
         "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
@@ -43,10 +43,22 @@
         "retrieved_at": "2026-12-08",
         "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 38)",
+        "quote": "potential difference across primary coil x current in primary coil = potential difference across secondary coil x current in secondary coil",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
       }
     ],
     "template": {
-      "id": "gcse-physics-7-5-1-transformer-power-find-secondary-current",
+      "id": "gcse-physics-6-4-3-transformer-power-find-secondary-current",
       "version": 1,
       "seed": 1
     },
@@ -58,16 +70,16 @@
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-physics-7-5-1-transformer-power-find-secondary-current v1",
-          "at": "2026-12-23T00:43:09Z",
-          "notes": "Generated from template gcse-physics-7-5-1-transformer-power-find-secondary-current (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-physics-6-4-3-transformer-power-find-secondary-current v1",
+          "at": "2026-12-23T01:28:44Z",
+          "notes": "Generated from template gcse-physics-6-4-3-transformer-power-find-secondary-current (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T00:43:09Z",
+          "at": "2026-12-23T01:28:44Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -75,26 +87,26 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T00:43:36Z",
-          "notes": "citation 1: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          "at": "2026-12-23T01:29:06Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 38 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
         },
         {
           "name": "units",
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T00:43:37Z",
+          "at": "2026-12-23T01:29:07Z",
           "notes": "A is a unit of current"
         }
       ]
     }
   },
   {
-    "id": "gcse-physics-7-5-1-t-transformer-power-find-secondary-current-02",
-    "topic": "gcse-physics-7-5-1",
+    "id": "gcse-physics-6-4-3-t-transformer-power-find-secondary-current-02",
+    "topic": "gcse-physics-6-4-3",
     "type": "numeric",
     "difficulty": 3,
-    "learning_point": "gcse-physics-7-5-1-lp-transformer-power-rearrange",
+    "learning_point": "gcse-physics-6-4-3-lp-higher",
     "expected_seconds": 120,
     "prompt": "A transformer supplies a set of garden lights. The potential difference across its primary coil is 230 V and the current in its primary coil is 0.4 A. The potential difference across its secondary coil is 10 V. The transformer is 100% efficient. Calculate the current in the secondary coil. Give your answer in amperes (A).",
     "look_alike": "transformer-power-four-ways",
@@ -107,7 +119,7 @@
     "exact": { "quantity": "current" },
     "relies_on": ["gcse-physics-result-transformer-power"],
     "tags": ["calculation", "rearrange"],
-    "source_ref": "DfE GCSE physics subject content DfE-P7.5.1",
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
@@ -116,8 +128,8 @@
         "title": "Biology, Chemistry and Physics: GCSE subject content",
         "document_ref": "June 2015 (file updated May 2019)",
         "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Physics: Magnetism and electromagnetism (page 42)",
-        "quote": "apply the equations linking the p.d.s and numbers of turns in the two coils of a transformer, to the currents and the power transfer involved, and relate these to the advantages of power transmission at high voltages (1c, 3b, 3c).",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that, in the national grid, electrical power is transferred at high voltages from power stations, and then transferred at lower voltages in each locality for domestic use, and explain how this system is an efficient way to transfer energy.",
         "retrieved_at": "2026-12-08",
         "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
@@ -133,10 +145,22 @@
         "retrieved_at": "2026-12-08",
         "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 38)",
+        "quote": "potential difference across primary coil x current in primary coil = potential difference across secondary coil x current in secondary coil",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
       }
     ],
     "template": {
-      "id": "gcse-physics-7-5-1-transformer-power-find-secondary-current",
+      "id": "gcse-physics-6-4-3-transformer-power-find-secondary-current",
       "version": 1,
       "seed": 2
     },
@@ -148,16 +172,16 @@
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "gcse-physics-7-5-1-transformer-power-find-secondary-current v1",
-          "at": "2026-12-23T00:43:09Z",
-          "notes": "Generated from template gcse-physics-7-5-1-transformer-power-find-secondary-current (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "gcse-physics-6-4-3-transformer-power-find-secondary-current v1",
+          "at": "2026-12-23T01:28:44Z",
+          "notes": "Generated from template gcse-physics-6-4-3-transformer-power-find-secondary-current (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T00:43:09Z",
+          "at": "2026-12-23T01:28:44Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
         },
         {
@@ -165,15 +189,15 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T00:43:39Z",
-          "notes": "citation 1: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          "at": "2026-12-23T01:29:08Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 38 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
         },
         {
           "name": "units",
           "result": "pass",
           "tool": "revisionden-exact-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T00:43:40Z",
+          "at": "2026-12-23T01:29:09Z",
           "notes": "A is a unit of current"
         }
       ]

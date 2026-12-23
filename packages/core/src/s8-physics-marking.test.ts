@@ -142,7 +142,7 @@ describe('GCSE physics transformer and gas items, as a student types the answer'
   const first = (name: string) => load(name)[0]!;
   const turns = first('gcse-physics-7-5-1-transformer-turns-find-secondary-turns');
   const volts = load(
-    'gcse-physics-7-5-1-transformer-power-find-secondary-potential-difference',
+    'gcse-physics-6-4-3-transformer-power-find-secondary-potential-difference',
   ).find((item) => item.answer.value === '30000');
   const pressure = first('gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure');
   const volume = first('gcse-physics-8-3-2-gas-pressure-volume-find-final-volume');

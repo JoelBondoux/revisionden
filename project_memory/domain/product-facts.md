@@ -356,7 +356,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `docs/design/biology-curriculum-cited-rows.md`.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
-  Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
+  Higher only, 3 part Higher (two by underlining, 6.4.3 by the owner's ruling of 2026-12-23), 36 separate-only (plus one separate-only Higher learning point);
   all 123 DfE quotes exact. Draft. The app does not read `separate_only` yet, and the Combined
   Science subject is not built.
 - GCSE Chemistry tree (S8, 2026-12-08): `content/topic-trees/gcse-chemistry-aqa.json`, subject
@@ -435,7 +435,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   is leaf `gcse-biology-6-6-7`, marked `combined_only` and quoted from the combined document
   (page 15), which the tree names as `combined_specification`; the separate Biology view does
   not show it.
-  Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
+  Across the three trees: 427 leaves, 67 Higher only, 7 part Higher, 115 separate-only.
 - GCSE Physics equations (S8, 2026-12-08): `content/standard-results/gcse-physics.json` holds the
   28 equations of DfE Appendix 1 as quote-route standard results (19 recalled, 9 selected from a
   list); all 28 DfE quotes exact; statements restate the DfE line and add nothing. Four are
@@ -542,15 +542,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   forties, so the energy ends within one decimal place. A relation that could have one half as
   an answer is refused, because every hint shows the 0.5 of the equation.
 - GCSE Physics equal-products questions (S8, 2026-12-23): DfE equations of the form a × b = c × d
-  come from `services/maths/app/templates/gcse_physics_balances.py`: transformer power and
-  transformer turns on leaf `gcse-physics-7-5-1` (Higher, separate-only) and pressure × volume
+  come from `services/maths/app/templates/gcse_physics_balances.py`: transformer power on
+  the Higher learning point of leaf `gcse-physics-6-4-3` (Higher, separate and Combined: owner,
+  2026-12-23; the DfE lists it for both courses), transformer turns on leaf `gcse-physics-7-5-1`
+  (Higher, separate-only) and pressure × volume
   for a gas on leaf `gcse-physics-8-3-2` (separate-only, both tiers). Each of the four quantities
   is asked for in its own situation, 2 questions each: 12 templates, 24 draft items, look-alike
   families `transformer-power-four-ways`, `transformer-turns-four-ways` and
   `gas-pressure-volume-four-ways`. A transformer power question always says the transformer is
   100% efficient; a gas question always says that no gas escapes and the temperature stays the
   same. A number of turns has the unit "turns", which may be left off. With these, all 28 DfE
-  physics equations have questions, on 22 of the 123 physics leaves.
+  physics equations have questions, on 23 of the 123 physics leaves.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:

@@ -983,9 +983,16 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
   | Relation                                                               | Leaf                 | Tier                  |
   | ---------------------------------------------------------------------- | -------------------- | --------------------- |
-  | primary p.d. × primary current = secondary p.d. × secondary current    | `gcse-physics-7-5-1` | Higher; separate-only |
+  | primary p.d. × primary current = secondary p.d. × secondary current    | `gcse-physics-6-4-3` | Higher; also Combined |
   | primary p.d. ÷ secondary p.d. = primary turns ÷ secondary turns        | `gcse-physics-7-5-1` | Higher; separate-only |
   | gas: initial pressure × initial volume = final pressure × final volume | `gcse-physics-8-3-2` | both; separate-only   |
+
+  The transformer power equation is on the DfE's Combined Science list as well (Appendix 1, page
+  38); the other two are not. So its questions sit on the national grid topic, which both courses
+  share, on that topic's Higher learning point, and also cite the Combined line (owner and lead,
+  2026-12-23). They were first written under `gcse-physics-7-5-1`: a template's numbers are drawn
+  from its id, so `drawn_as` in `core.Template` keeps the old id for the draw and the approved
+  numbers did not change.
 
   Every transformer power question says the transformer is 100% efficient, and every gas
   question says that no gas escapes and the temperature stays the same: the equations hold only

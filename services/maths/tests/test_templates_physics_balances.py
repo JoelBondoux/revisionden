@@ -29,6 +29,8 @@ COURSE = build.COURSES["gcse-physics"]
 PLAIN = r"(?:0|[1-9]\d*)(?:\.[1-9])?"
 ALL = pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
 POWER, TURNS, GAS = BALANCES
+COMBINED_PDF = ("https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/"
+                "Combined_science_GCSE_updated_May_2019.pdf")
 WAYS = {t.id: (rel, way) for t, (rel, way) in
         zip(TEMPLATES, [(rel, way) for rel in BALANCES for way in rel.ways])}
 
@@ -66,10 +68,10 @@ def test_the_three_equations_are_each_asked_for_all_four_quantities():
                                           "gas-pressure-volume"]
     assert all(sorted(w.unknown for w in r.ways) == list(KEYS) for r in BALANCES)
     assert [t.id for t in TEMPLATES] == [
-        "gcse-physics-7-5-1-transformer-power-find-secondary-current",
-        "gcse-physics-7-5-1-transformer-power-find-primary-current",
-        "gcse-physics-7-5-1-transformer-power-find-secondary-potential-difference",
-        "gcse-physics-7-5-1-transformer-power-find-primary-potential-difference",
+        "gcse-physics-6-4-3-transformer-power-find-secondary-current",
+        "gcse-physics-6-4-3-transformer-power-find-primary-current",
+        "gcse-physics-6-4-3-transformer-power-find-secondary-potential-difference",
+        "gcse-physics-6-4-3-transformer-power-find-primary-potential-difference",
         "gcse-physics-7-5-1-transformer-turns-find-secondary-potential-difference",
         "gcse-physics-7-5-1-transformer-turns-find-primary-potential-difference",
         "gcse-physics-7-5-1-transformer-turns-find-secondary-turns",
@@ -93,14 +95,47 @@ def test_they_follow_the_slowing_down_templates_in_the_physics_course():
 def test_each_template_cites_its_leaf_and_its_equation_from_the_dfe_only(template):
     rel, _ = WAYS[template.id]
     leaf = LEAVES[template.topic]
-    topic, equation = template.citations
+    topic, equation, *combined = template.citations
     assert topic == {**leaf["citations"][0], "supports": ["question"]}
     assert equation == RESULTS[rel.result]["citations"][0]
     assert all("aqa" not in c["url"] for c in template.citations)
     assert template.source_ref == f"DfE GCSE physics subject content {leaf['spec_ref'][0]}"
-    # Tier and separate-science flags come from the leaf (provisional until signed off).
-    assert bool(leaf.get("higher_only")) == (rel is not GAS)
-    assert leaf["separate_only"] is True
+    # Transformer power is on the Combined Science list too, so its items also cite that line.
+    assert [c["url"] for c in combined] == ([COMBINED_PDF] if rel is POWER else [])
+    if rel is POWER:
+        assert combined[0]["location"].endswith("list (b) (page 38)")
+        assert combined[0]["quote"] == equation["quote"]
+
+
+def test_tier_and_course_flags_follow_the_owners_classification():
+    """Power: Higher, separate and Combined. Turns: Higher, separate only. Gas: separate only."""
+    power, turns, gas = (LEAVES[rel.topic] for rel in BALANCES)
+    assert "separate_only" not in power and "higher_only" not in power
+    for template in TEMPLATES[:4]:
+        point = next(p for p in power["learning_points"] if p["id"] == template.learning_point)
+        assert point == {"id": "gcse-physics-6-4-3-lp-higher", "tier": "higher"}
+    assert turns["higher_only"] is turns["separate_only"] is True
+    assert gas["separate_only"] is True and "higher_only" not in gas
+
+
+def test_moving_the_power_questions_to_another_topic_kept_the_approved_numbers():
+    """A template's numbers come from its name, so the moved ones keep the name they had."""
+    shown = [[re.findall(r"[\d.]+(?= [VA]\b)", i["prompt"]) + [i["answer"]["value"]]
+              for i in _items(t)] for t in TEMPLATES[:4]]
+    assert shown == [
+        [["210", "0.6", "10", "12.6"], ["230", "0.4", "10", "9.2"]],
+        [["240", "6", "4", "0.1"], ["220", "24", "5.5", "0.6"]],
+        [["800", "320", "10", "25600"], ["800", "300", "8", "30000"]],
+        [["7", "1.2", "0.6", "14"], ["3", "2.6", "0.2", "39"]],
+    ]
+
+
+def test_the_flask_the_gas_spreads_into_is_evacuated():
+    """"Empty" could mean full of air, which would change the answer (owner, 2026-12-23)."""
+    for item in _items(_of(GAS, "a")):
+        assert item["prompt"].startswith(
+            "A tap joins a flask of gas to an evacuated flask. When the tap is opened, ")
+        assert item["template"]["version"] == 2, "a wording change is a new version"
 
 
 @ALL
@@ -114,7 +149,9 @@ def test_items_are_drafts_that_rely_on_one_signed_off_equation(template):
         assert item["verification"]["status"] == "draft"
         assert "human-approval" not in [c["name"] for c in item["verification"]["checks"]]
         assert item["look_alike"] == f"{rel.slug}-four-ways" and len(item["look_alike"]) <= 40
-        assert item["learning_point"] == f"{rel.topic}-lp-{rel.slug}-rearrange"
+        assert item["learning_point"] == (
+            "gcse-physics-6-4-3-lp-higher" if rel is POWER
+            else f"{rel.topic}-lp-{rel.slug}-rearrange")
         assert set(item["answer"]) == {"value", "unit"}, "exact: no tolerance, no rounding"
         kind = getattr(rel, way.unknown).kind
         # A number of turns is a count, so the units checker has nothing to check.
