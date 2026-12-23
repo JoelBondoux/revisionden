@@ -125,3 +125,25 @@ test('every physics scalars and vectors question keeps its marks and its right a
   );
   assert.deepEqual(found, SCALARS_AND_VECTORS_KEYS);
 });
+
+// The prompt's own figures must give the answer, so a slip in either one fails here. Left out:
+// questions with no figures to work from (counting forces, a typical value to recall).
+const SCALARS_AND_VECTORS_SUMS = {
+  'gcse-physics-3-1-1-0103': ([out, back]) => out + back - (out - back),
+  'gcse-physics-3-1-3-0103': ([round, days, part]) => (round / days) * part,
+};
+
+test('the figures in each physics scalars and vectors question give its answer', () => {
+  const numbers = (text) =>
+    [...text.matchAll(/\d+(?: \d{3}(?!\d))*(?:\.\d+)?/g)].map((m) =>
+      Number(m[0].replaceAll(' ', '')),
+    );
+  const items = setItems();
+  for (const [id, work] of Object.entries(SCALARS_AND_VECTORS_SUMS)) {
+    const item = items.find((i) => i.id === id);
+    const result = work(numbers(item.prompt), item.options);
+    if (item.type === 'multiple_choice') assert.equal(result, item.answer.option, id);
+    else if (item.type === 'short_answer') assert.equal(result, item.answer.accepted[0], id);
+    else assert.ok(Math.abs(result - Number(item.answer.value)) < 1e-6, `${id}: ${result}`);
+  }
+});

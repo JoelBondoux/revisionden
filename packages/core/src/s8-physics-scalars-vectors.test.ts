@@ -60,3 +60,36 @@ describe('GCSE physics scalars and vectors questions, more forms a student may t
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
   });
 });
+
+describe('GCSE physics scalars and vectors questions, units in words and short sentences', () => {
+  it.each([
+    ['gcse-physics-3-1-1-0103', '100 metres'],
+    ['gcse-physics-3-1-3-0103', '150000 kilometres'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-3-1-3-0102', 'it is south'],
+    ['gcse-physics-3-1-3-0102', 'it is towards the south'],
+    ['gcse-physics-3-1-3-0102', "it's south"],
+    ['gcse-physics-3-1-3-0102', 'it’s south'],
+    ['gcse-physics-3-1-3-0102', 'its south'],
+    ['gcse-physics-3-1-3-0102', "it's moving south"],
+    ['gcse-physics-3-1-3-0102', 'it’s moving south'],
+    ['gcse-physics-3-1-3-0102', 'its moving south'],
+    ['gcse-physics-3-1-3-0102', "it's moving towards the south"],
+    ['gcse-physics-3-1-3-0102', 'it’s moving towards the south'],
+    ['gcse-physics-3-1-3-0102', 'moving south'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-3-1-3-0102', 'east'],
+    ['gcse-physics-3-1-3-0102', 'west'],
+    ['gcse-physics-3-1-3-0102', 'not south'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(false);
+  });
+});
