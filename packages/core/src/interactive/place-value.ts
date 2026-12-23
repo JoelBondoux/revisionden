@@ -112,9 +112,12 @@ export const placesWord = (n: number) => n + (n === 1 ? ' place' : ' places');
 export const solvedText = (task: Shift) =>
   `You moved the digits ${placesWord(task.places)} right: ${numberText(task, task.places)}. Another way: ${task.explanation}`;
 
-/** A drag that puts the last digit over a column: the slide that does it, kept in range. */
-export function shiftForColumn(task: Shift, column: number) {
+/**
+ * A drag moves the digits by the number of columns the pointer travelled since it went down,
+ * from whichever digit was picked up, kept in range. A tap with no movement changes nothing.
+ */
+export function dragShift(task: Shift, startShift: number, startColumn: number, column: number) {
   const allowed = shiftsFor(task);
-  const want = column - POINT_AFTER;
+  const want = startShift + (column - startColumn);
   return Math.min(allowed[allowed.length - 1]!, Math.max(allowed[0]!, want));
 }

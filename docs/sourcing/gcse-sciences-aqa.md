@@ -266,6 +266,20 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   methane equation). This is the standard meaning of atom economy and what the approved
   definition's wording covers; it is why a one-product equation gives 100%.
 
+## Physics understanding questions
+
+**Set 1a, energy stores (2026-12-23):** 9 draft items, written by hand, in
+`content/items/gcse-physics/energy/`: three each for DfE-P1.1.2, 1.1.4 and 1.1.5. Most rest on the
+DfE GCSE text itself. The lead cleared one more source the same day, on gov.uk under the Open
+Government Licence v3.0: the **DfE key stage 3 science programme of study** (September 2013, page 10,
+"Changes in systems"), for which energy store goes up or down. Condition: the question states every
+visible change the answer relies on (speed, height, temperature, stretch).
+
+**Not allowed: the MOD flying manual AP3456**, including its Volume 13, "Maths and Physics". It is on
+an allowed host, and its gov.uk release page has the usual Open Government Licence footer, but the
+manual's own introduction says it may not be copied or shared with unauthorised people and allows
+downloads for personal use only. Do not clear it on the strength of the footer.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

@@ -48,12 +48,26 @@ export function PlaceValuePuzzle({
     event.preventDefault();
     slide(shift + by);
   }
-  // Dragging: the column under the pointer is where the last digit goes.
+  // Dragging moves the digits by the columns the pointer has travelled since it went down,
+  // whichever digit was picked up; a tap with no movement changes nothing.
+  const grab = useRef<{ shift: number; column: number } | null>(null);
+  /** The column whose tile is nearest the pointer, across the gap the point sits in. */
+  function columnAt(event: PointerEvent<HTMLDivElement>) {
+    const tiles = row.current?.querySelectorAll('.pv-cell');
+    if (!tiles?.length) return undefined;
+    let best = 0;
+    let far = Infinity;
+    tiles.forEach((tile, i) => {
+      const box = tile.getBoundingClientRect();
+      const gap = Math.abs(event.clientX - (box.left + box.width / 2));
+      if (gap < far) [best, far] = [i, gap];
+    });
+    return best;
+  }
   function at(event: PointerEvent<HTMLDivElement>) {
-    const box = row.current?.getBoundingClientRect();
-    if (!box || !box.width) return;
-    const column = Math.floor(((event.clientX - box.left) / box.width) * COLUMNS.length);
-    slide(placeValue.shiftForColumn(task, column));
+    const column = columnAt(event);
+    if (column === undefined || !grab.current) return;
+    slide(placeValue.dragShift(task, grab.current.shift, grab.current.column, column));
   }
   function check() {
     setShowHint(false);
@@ -83,12 +97,13 @@ export function PlaceValuePuzzle({
           onKeyDown={onKey}
         >
           <div className="pv-heads">
-            {COLUMNS.map((c, i) => (
-              <span key={c.name} className="pv-head" data-ones={i === POINT_AFTER}>
+            {COLUMNS.map((c, i) => [
+              <span key={c.name} className="pv-head">
                 <span aria-hidden="true">{c.short}</span>
                 <span className="visually-hidden">{c.name}</span>
-              </span>
-            ))}
+              </span>,
+              i === POINT_AFTER && <span key="gap" className="pv-gap" aria-hidden="true" />,
+            ])}
           </div>
           <div
             ref={row}
@@ -96,25 +111,23 @@ export function PlaceValuePuzzle({
             aria-hidden="true"
             onPointerDown={(event) => {
               if (done) return;
+              const column = columnAt(event);
+              if (column === undefined) return;
               dragging.current = true;
+              grab.current = { shift, column };
               event.currentTarget.setPointerCapture?.(event.pointerId);
-              at(event);
             }}
             onPointerMove={(event) => dragging.current && at(event)}
             onPointerUp={() => (dragging.current = false)}
             onPointerCancel={() => (dragging.current = false)}
           >
-            {cells.map((c, i) => (
-              <span
-                key={i}
-                data-testid="pv-cell"
-                data-kind={kindOf(c)}
-                className="pv-cell"
-                data-ones={i === POINT_AFTER}
-              >
+            {cells.map((c, i) => [
+              <span key={i} data-testid="pv-cell" data-kind={kindOf(c)} className="pv-cell">
                 {c.digit ?? ''}
-              </span>
-            ))}
+              </span>,
+              // The point: fixed, in its own gap between the ones and the tenths.
+              i === POINT_AFTER && <span key="point" className="pv-point" />,
+            ])}
           </div>
         </div>
         {!done && (
