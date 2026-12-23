@@ -10,8 +10,6 @@ import * as moveCards from './move-cards';
 import * as factorGrid from './factor-grid';
 import { BALANCE_SOURCES } from './balance';
 
-const BALANCE_TOPIC = 'gcse-maths-h-a17';
-
 export const puzzleSources = (): string[] => [
   ...new Set([
     ...numberLine.allSources(),
@@ -20,16 +18,5 @@ export const puzzleSources = (): string[] => [
     ...moveCards.allSources(),
     ...factorGrid.allSources(),
     ...BALANCE_SOURCES,
-  ]),
-];
-
-/** Every topic with a puzzle. */
-export const puzzleTopics = (): string[] => [
-  ...new Set([
-    ...[numberLine.topics, barModel.topics, linePlotter.topics, moveCards.topics].flatMap((list) =>
-      list.map((t) => 'gcse-maths-h-' + t),
-    ),
-    factorGrid.TOPIC,
-    BALANCE_TOPIC,
   ]),
 ];

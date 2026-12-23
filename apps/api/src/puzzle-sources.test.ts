@@ -9,7 +9,13 @@ import {
   reviewPoints,
   students,
 } from '@revisionden/db';
-import { INTERACTIVE_PILOT_TAG, TopicMapSchema, localDate } from '@revisionden/core';
+import {
+  INTERACTIVE_PILOT_TAG,
+  TopicMapSchema,
+  barModel,
+  localDate,
+  numberLine,
+} from '@revisionden/core';
 import { syncContent, type ContentItem, type ContentTopicTree } from './learning/content-sync';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
 import { COMMAND_WORD_TAG } from './routes/learn';
@@ -87,6 +93,7 @@ const PUZZLE = [
   'gcse-maths-h-r4-0101',
   'gcse-maths-h-r4-0111',
   'ps-pilot-step',
+  'ps-balance-step',
 ];
 const content: ContentItem[] = [
   question('gcse-maths-h-r5-0111', 'gcse-maths-h-r5', {
@@ -110,6 +117,13 @@ const content: ContentItem[] = [
     tags: [INTERACTIVE_PILOT_TAG],
   }),
   question('ps-other-1', 'ps-other', { learning_point: 'ps-lp-other' }),
+  // A balance step without the pilot tag: still never a marked question.
+  question('ps-balance-step', 'gcse-maths-h-a17', {
+    type: 'balance',
+    source: 'gcse-maths-h-a17-0110',
+    prompt: 'Solve 3x = 18',
+    answer: { solutions: ['6'] },
+  } as Partial<ContentItem>),
   question('gcse-maths-h-r4-0110', 'gcse-maths-h-r4'),
   question('gcse-maths-h-r4-0101', 'gcse-maths-h-r4'),
   question('gcse-maths-h-r4-0111', 'gcse-maths-h-r4'),
@@ -129,9 +143,16 @@ async function world(serveDraftContent: boolean) {
     { topicTrees: [tree], items: content },
     { now: new Date(t.clock.now().getTime() - 86_400_000) },
   );
+  // An item with no content id (made outside the bank): the filter must keep it.
+  const [model] = await t.db.select().from(items).where(eq(items.contentId, 'ps-other-1'));
+  const { id: _id, ...copy } = model!;
+  const [orphan] = await t.db
+    .insert(items)
+    .values({ ...copy, contentId: null })
+    .returning({ id: items.id });
   const idOf = new Map<string, string>();
   for (const r of await t.db.select().from(items)) if (r.contentId) idOf.set(r.contentId, r.id);
-  return { t, idOf, puzzleIds: PUZZLE.map((c) => idOf.get(c)!) };
+  return { t, idOf, orphan: orphan!.id, puzzleIds: PUZZLE.map((c) => idOf.get(c)!) };
 }
 
 /** A pupil who answered every question once, three days ago, and is strong in R5. */
@@ -256,6 +277,8 @@ describe('puzzle sources are never picked as marked questions while puzzles are 
       Object.entries(bodies).map(([path, body]) => [path, found(body, on.puzzleIds).length]),
     );
     expect(leaks).toEqual(Object.fromEntries(Object.keys(bodies).map((path) => [path, 0])));
+    // An item with no content id is not a puzzle's: it is still served.
+    expect(JSON.stringify(bodies.subjectLesson)).toContain(on.orphan);
   });
 
   it('serves a short lesson of what is left, without an error', async () => {
@@ -327,10 +350,14 @@ describe('puzzle sources are never picked as marked questions while puzzles are 
     expect(await status(off, 'ps_map_off')).not.toBe('locked');
   });
 
-  it('changes nothing with drafts off: a subject lesson can still serve a source', async () => {
+  it('changes nothing with drafts off: every path can still serve a source', async () => {
     const kid = await pupil(off.t, off.idOf, 'ps_off');
     const bodies = await everyPath(off.t, off.idOf, kid.headers);
-    expect(found(bodies.subjectLesson, off.puzzleIds).length).toBeGreaterThan(0);
+    // Every path still offers what it did before: a source shows up on each of them.
+    const served = Object.fromEntries(
+      Object.entries(bodies).map(([path, body]) => [path, found(body, off.puzzleIds).length > 0]),
+    );
+    expect(served).toEqual(Object.fromEntries(Object.keys(bodies).map((path) => [path, true])));
     const short = (await json(
       off.t,
       '/v1/student/learn/lesson?topicId=gcse-maths-h-r5&count=10',
@@ -379,4 +406,110 @@ describe('puzzle sources are never picked as marked questions while puzzles are 
       }
     }
   });
+});
+
+describe('look-alikes stay apart once the sources are taken out (F42)', () => {
+  // Found by search: spreading first and then removing the three sources leaves the two "x"
+  // questions side by side; removing first and then spreading keeps them apart.
+  const spreadTree: ContentTopicTree = {
+    id: 'ps-spread-tree',
+    subject: SUBJECT,
+    board: 'test-board',
+    topics: [
+      {
+        id: 'gcse-maths-h-r5',
+        title: 'R5',
+        spec_ref: ['T'],
+        citations,
+        learning_points: [{ id: 'ps-sp-x' }, { id: 'ps-sp-y' }, { id: 'ps-sp-z' }],
+      },
+    ],
+  };
+  const spreadContent: ContentItem[] = [
+    question('ps-sp-a', 'gcse-maths-h-r5', { learning_point: 'ps-sp-x', difficulty: 1 }),
+    question('gcse-maths-h-r5-0111', 'gcse-maths-h-r5', {
+      learning_point: 'ps-sp-y',
+      difficulty: 2,
+      hint: 'A test hint',
+    }),
+    question('gcse-maths-h-r5-0112', 'gcse-maths-h-r5', {
+      learning_point: 'ps-sp-z',
+      difficulty: 3,
+      hint: 'A test hint',
+    }),
+    question('gcse-maths-h-r5-0101', 'gcse-maths-h-r5', {
+      learning_point: 'ps-sp-z',
+      difficulty: 4,
+      hint: 'A test hint',
+    }),
+    question('ps-sp-b', 'gcse-maths-h-r5', { learning_point: 'ps-sp-x', difficulty: 5 }),
+    question('ps-sp-c', 'gcse-maths-h-r5', { learning_point: 'ps-sp-z', difficulty: 6 }),
+  ];
+  for (const [branch, value] of [
+    ['an ordinary lesson (R5 strong)', 0.9],
+    ['the bar-model branch (R5 weak)', 0.3],
+  ] as const)
+    it(`never puts two of a kind side by side in ${branch}`, async () => {
+      const t = await createTestContext({ serveDraftContent: true });
+      try {
+        await syncContent(t.db, { topicTrees: [spreadTree], items: spreadContent });
+        const kid = await t.familyStudent('ps_spread', [SUBJECT]);
+        await t.db
+          .insert(mastery)
+          .values({ studentId: kid.studentId, topicId: 'gcse-maths-h-r5', value });
+        const body = (await json(
+          t,
+          '/v1/student/learn/lesson?topicId=gcse-maths-h-r5&count=10',
+          kid.headers,
+        )) as { items: { contentId: string; warmUp?: boolean }[]; barModel?: unknown };
+        expect(body.barModel !== undefined).toBe(value < 0.5);
+        const order = body.items.filter((i) => !i.warmUp).map((i) => i.contentId);
+        expect(order).toEqual(['ps-sp-a', 'ps-sp-c', 'ps-sp-b']);
+      } finally {
+        await t.close();
+      }
+    });
+});
+
+describe("a puzzle branch leaves out other puzzles' sources too", () => {
+  // A topic whose puzzle shows (weak, all three sources with hints) and which also holds another
+  // puzzle's source: that source must not be one of the lesson's marked questions.
+  for (const [branch, topicId, field, sources] of [
+    ['bar-model', 'gcse-maths-h-r5', 'barModel', barModel.shownSources('gcse-maths-h-r5')],
+    ['number-line', 'gcse-maths-h-n1', 'numberLine', numberLine.shownSources('gcse-maths-h-n1')],
+  ] as const)
+    it(`the ${branch} branch`, async () => {
+      const branchTree: ContentTopicTree = {
+        id: 'ps-branch-tree',
+        subject: SUBJECT,
+        board: 'test-board',
+        topics: [{ id: topicId, title: branch, spec_ref: ['T'], citations }],
+      };
+      const t = await createTestContext({ serveDraftContent: true });
+      try {
+        await syncContent(t.db, {
+          topicTrees: [branchTree],
+          items: [
+            ...sources.map((id) => question(id, topicId, { hint: 'A test hint' })),
+            question('ps-branch-1', topicId),
+            question('ps-branch-2', topicId),
+            // Another puzzle's source, filed under this topic.
+            question('gcse-maths-h-n12-0001', topicId),
+          ],
+        });
+        const kid = await t.familyStudent('ps_branch', [SUBJECT]);
+        await t.db.insert(mastery).values({ studentId: kid.studentId, topicId, value: 0.3 });
+        const body = (await json(
+          t,
+          `/v1/student/learn/lesson?topicId=${topicId}&count=10`,
+          kid.headers,
+        )) as {
+          items: { contentId: string; warmUp?: boolean }[];
+        } & Record<string, unknown>;
+        expect(body[field], 'the puzzle shows').toBeDefined();
+        expect(body.items.map((i) => i.contentId).sort()).toEqual(['ps-branch-1', 'ps-branch-2']);
+      } finally {
+        await t.close();
+      }
+    });
 });

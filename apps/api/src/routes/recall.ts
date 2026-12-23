@@ -22,9 +22,9 @@ const RecallQuerySchema = z.object({ topicId: z.string().min(1) });
 
 export function studentRecallRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   const app = new Hono<AppEnv>();
-  // Picked for students: without the maths engine, no typed working (F12).
-  // Picked for students: no puzzle's item while puzzles are served. Recall is rebuilt from the
-  // pupil's answers on every request, so nothing is left due that never appears.
+  // Picked for students: without the maths engine, no typed working (F12), and no puzzle's item
+  // while puzzles are served. Recall is rebuilt from the pupil's answers on every request, so
+  // nothing is left due that never appears.
   const servable = markableItem(config.serveDraftContent, mathsEngine !== undefined);
 
   app.get('/recall', async (c) => {

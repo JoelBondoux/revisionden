@@ -640,8 +640,8 @@ the actual expansion for every choice, including unsuccessful ones. Hints and re
 stay local; each hint is the source item's own hint. The three examples are excluded from
 subsequent marked items and warm-ups in this lesson, and never come back as help after a miss
 (a similar, easier or confidence question) in any topic while drafts are served, because a
-confidence question can come from anywhere in the subject (`factorGrid.allSources`, `helpable` in
-`apps/api/src/routes/learn.ts`). In other cases the existing pilot rules below still apply.
+confidence question can come from anywhere in the subject (the shared puzzle filter below:
+`puzzleSources()` and `markableItem`). In other cases the existing pilot rules below still apply.
 
 AP1 uses the same one-topic weak-spot rule for Linear equations (A17). The draft `balance`
 steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally before the first
@@ -675,8 +675,8 @@ axes and the point reach 3:1 against the card in every look (decision 0012; chec
 `e2e/tests/line-plotter.spec.ts`, because the contrast sweep does not read SVG strokes). The lesson
 response carries `linePlotter` (the topic and the three items' own hints) beside the ordinary
 questions, which leave out the three sources, including as warm-ups and as help after a miss in
-any topic (a confidence question can come from anywhere in the subject; `helpable` and
-`linePlotter.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another
+any topic (a confidence question can come from anywhere in the subject; the shared puzzle
+filter, `puzzleSources()` and `markableItem`). Without all three sources with hints and another
 ordinary question, the normal lesson runs. Only ordinary answers count; nothing is stored per
 move. Puzzle text follows the lead's ruling of 22 Dec: the item's own prompt, hint and
 explanation, or interface text that tests prove states no maths.
@@ -814,8 +814,8 @@ while drafts are served, because its source items are drafts. Its three puzzles 
 out what the parts come to), then tap the share the question asks for. The lesson response
 carries `barModel` (the topic and the three items' own hints) beside the ordinary questions,
 which leave out the three sources, including as warm-ups and as help after a miss in any topic
-(a confidence question can come from anywhere in the subject; `helpable` and
-`barModel.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another ordinary
+(a confidence question can come from anywhere in the subject; the shared puzzle filter,
+`puzzleSources()` and `markableItem`). Without all three sources with hints and another ordinary
 question, the normal lesson runs. Only ordinary answers count.
 
 Puzzle text states only maths a source item states (lead ruling, 22 Dec): the prompt is the
@@ -871,8 +871,8 @@ topic and three source hints alongside its ordinary questions. No new question r
 answer keys travel with that preview. The lesson leaves the three examples out of that
 session's marked queue, including warm-ups, and never return as help after a miss (a
 similar, easier or confidence question) in any topic while drafts are served, because a
-confidence question can come from anywhere in the subject (`numberLine.allSources`, `helpable`
-in `apps/api/src/routes/learn.ts`). If a source or
+confidence question can come from anywhere in the subject (the shared puzzle filter,
+`puzzleSources()` and `markableItem`). If a source or
 hint is unavailable, or there is no other question, it uses the normal lesson.
 
 | Topic | Source suffixes in order | What the pupil does                                        |

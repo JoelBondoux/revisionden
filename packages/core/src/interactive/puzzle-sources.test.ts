@@ -1,39 +1,42 @@
 import { it, expect } from 'vitest';
-import * as sources from './puzzle-sources';
-import * as numberLine from './number-line';
-import * as barModel from './bar-model';
-import * as linePlotter from './line-plotter';
-import * as moveCards from './move-cards';
-import * as factorGrid from './factor-grid';
-import { BALANCE_SOURCES } from './balance';
+import * as interactive from './index';
+import { puzzleSources } from './puzzle-sources';
 
-// One list of every item a puzzle shows unmarked, so no route serves one as a marked question.
-it('lists every source of every puzzle type, from the puzzle data itself', () => {
-  const all = new Set(sources.puzzleSources());
-  const families = [
-    [numberLine, numberLine.topics],
-    [barModel, barModel.topics],
-    [linePlotter, linePlotter.topics],
-    [moveCards, moveCards.topics],
-  ] as const;
-  for (const [family, topics] of families)
-    for (const topic of topics)
-      for (const id of family.shownSources('gcse-maths-h-' + topic)) expect(all).toContain(id);
-  for (const id of factorGrid.allSources()) expect(all).toContain(id);
-  for (const id of BALANCE_SOURCES) expect(all).toContain(id);
-  // Every topic with a puzzle is covered: each has three sources here.
-  const topics = [
-    ...families.flatMap(([, list]) => list.map((t) => 'gcse-maths-h-' + t)),
-    factorGrid.TOPIC,
-    'gcse-maths-h-a17',
-  ];
-  for (const topic of topics)
-    expect([...all].filter((id) => id.startsWith(topic + '-')).length, topic).toBeGreaterThan(0);
-  expect(sources.puzzleTopics().sort()).toEqual([...new Set(topics)].sort());
-  // Nothing else: every listed id belongs to a puzzle topic.
-  for (const id of all)
-    expect(
-      topics.some((t) => id.startsWith(t + '-')),
-      id,
-    ).toBe(true);
+/**
+ * Every source of every puzzle, found by walking everything the puzzle index exports rather than
+ * by a list kept by hand: any `source` in any module's lessons, the A4 grids' ids
+ * (`challenges`) and the balance's `BALANCE_SOURCES`. A new puzzle type exported from the index
+ * cannot be missed.
+ */
+function sourcesIn(value: unknown, seen = new Set<unknown>()): string[] {
+  if (value === null || typeof value !== 'object' || seen.has(value)) return [];
+  seen.add(value);
+  const own =
+    typeof (value as { source?: unknown }).source === 'string'
+      ? [(value as { source: string }).source]
+      : [];
+  return [...own, ...Object.values(value).flatMap((v) => sourcesIn(v, seen))];
+}
+function everySource(): string[] {
+  const found = new Set<string>();
+  for (const exported of Object.values(interactive)) {
+    if (exported === null || typeof exported !== 'object') continue;
+    const module = exported as Record<string, unknown>;
+    for (const id of sourcesIn(module.lessons)) found.add(id);
+    if (Array.isArray(module.challenges))
+      for (const c of module.challenges as { id: string }[]) found.add(c.id);
+    if (Array.isArray(module.BALANCE_SOURCES))
+      for (const id of module.BALANCE_SOURCES as string[]) found.add(id);
+  }
+  return [...found];
+}
+
+it('lists every source of every puzzle the index exports', () => {
+  const listed = new Set(puzzleSources());
+  const found = everySource();
+  // Every puzzle type has lessons, so a walk that found nothing would prove nothing.
+  expect(found.length).toBeGreaterThanOrEqual(60);
+  expect(found.filter((id) => !listed.has(id))).toEqual([]);
+  // And nothing that is not a puzzle source.
+  expect([...listed].filter((id) => !found.includes(id))).toEqual([]);
 });

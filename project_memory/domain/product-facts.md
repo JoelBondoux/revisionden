@@ -2654,11 +2654,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   5-a-day sets and What's new; the map counts the same way, so a topic with only puzzle items is
   locked. Exceptions: flashcards keep theirs (a pupil may already be learning the card); a 5-a-day
   set already made keeps what it was given; an answer to a question already given is still
-  accepted. Drafts off (production) is unchanged. A lesson left short serves what is left. With
-  drafts on, these puzzle topics' lessons drop below 10 questions when their puzzle is not shown
-  (more questions wanted): A5, A8, A10, N1, N11, N15, N16, P2, P3, R4 (6 to 9 left). Separately and
-  older: A17 and A4 are short without a maths engine (2 and 7 questions), because most of their
-  questions are typed working.
+  accepted. Drafts off (production) is unchanged. A lesson left short serves what is left, and
+  look-alikes are spread after the puzzle items are taken out. 23 of the 69 puzzle sources are
+  flashcards: they stay in the deck but no longer appear in lessons or new 5-a-day sets while
+  drafts are on. With drafts on, these puzzle topics' lessons drop below 10 questions when their
+  puzzle is not shown (more questions wanted): with a maths engine, A5, A8, A10, N1, N11, N15,
+  N16, P2, P3, R4 (6 to 9 left); without one, also A21, A22, N2 and R5, and N11 drops to 5.
+  Separately and older: A17 and A4 are short without a maths engine (2 and 7 questions), because
+  most of their questions are typed working. All three questions on
+  `gcse-maths-h-g3-lp-angle-facts` (G3 0101, 0102, 0103) are puzzle sources, so a point already due
+  there gets no warm-up while drafts are on (a new question for it is on the content list).
 - AP15 serves P2 expected outcomes (0101, 0103, 0104) on the bar model, draft serving only: the
   trials split into the item's equally likely parts, titled "What to expect"; its picks read "1
   part: 20" and so on. On every share bar a share worth the asked share's value is right (either
