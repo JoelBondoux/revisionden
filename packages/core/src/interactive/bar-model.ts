@@ -208,3 +208,18 @@ export function shareOfCell(task: Share, parts: number, cell: number) {
 }
 /** The largest value one part can take on the slider: the whole, or the known share. */
 export const valueMax = (task: Share) => (task.known ? task.known.amount : task.total!);
+/** Two fractions written as "a/b" are equal when a × d = c × b (so 9/24 = 3/8). */
+export function equalFractions(a: string, b: string) {
+  const [p, q] = a.split('/').map(Number);
+  const [r, s] = b.split('/').map(Number);
+  return p! * s! === r! * q! && q !== 0 && s !== 0;
+}
+/**
+ * A fraction answer is right when the picked share, as a fraction of the pupil's own split, is
+ * equal to the item's: every equal form counts, never only the simplest.
+ */
+export const judgeFraction = (task: Share, share: 0 | 1, parts: number) =>
+  equalFractions(
+    fractionOf(task, share, parts),
+    fractionOf(task, task.ask, task.parts[0] + task.parts[1]),
+  );

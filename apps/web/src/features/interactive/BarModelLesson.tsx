@@ -52,7 +52,11 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
     say(stages[after][1]);
   }
   function pick(share: 0 | 1) {
-    if (!barModel.judgeShare(task, share)) return say(ui.retry + ' ' + hint);
+    // A fraction answer is right in any equal form (2/8 for 1/4), worked out in core.
+    const right = isFraction
+      ? barModel.judgeFraction(task, share, parts)
+      : barModel.judgeShare(task, share);
+    if (!right) return say(ui.retry + ' ' + hint);
     setDone(true);
     say(task.explanation);
   }

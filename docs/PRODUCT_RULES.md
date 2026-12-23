@@ -698,7 +698,8 @@ AP7 reuses the bar model for N11 (0007, 0001, 0005) and N12 (0008, 0001, 0007), 
 fraction question (N11 0007, 0001) has no value stage and reads each share as a fraction of the
 pupil's own split; N11 0005 gives one share's amount (24 toffees) instead of the whole. Any split
 the question can use is right, in every bar model: a whole number of the item's parts each, with
-whole parts (`judgeSplit`), so 1 : 3 split into eight (2/8) is accepted.
+whole parts (`judgeSplit`), so 1 : 3 split into eight (2/8) is accepted. A fraction answer is right in any equal
+form, worked out by cross-multiplying (`equalFractions`, `judgeFraction`; 9/24 = 3/8).
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true

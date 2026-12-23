@@ -128,3 +128,22 @@ it('says which share each part of the bar belongs to, at any split the question 
   // Before a usable split there are no shares yet.
   expect(bar.shareOfCell(quarter, 3, 0)).toBe('none');
 });
+
+it('accepts every equal form of a fraction answer, worked out (9/24 = 3/8)', () => {
+  expect(bar.equalFractions('9/24', '3/8')).toBe(true);
+  expect(bar.equalFractions('2/8', '1/4')).toBe(true);
+  expect(bar.equalFractions('3/5', '3/8')).toBe(false);
+  expect(bar.equalFractions('6/8', '1/4')).toBe(false);
+  for (const task of bar.lessons.n11.filter((t) => t.answer === 'fraction')) {
+    const item = items.find((i) => i.id === task.source)!;
+    const answer = String(item.back ?? item.answer?.value);
+    for (let n = 1; n <= bar.MAX_PARTS; n++) {
+      if (!bar.judgeSplit(task, n)) continue;
+      for (const share of [0, 1] as const)
+        expect(bar.judgeFraction(task, share, n)).toBe(
+          bar.equalFractions(bar.fractionOf(task, share, n), answer),
+        );
+      expect(bar.judgeFraction(task, task.ask, n)).toBe(true);
+    }
+  }
+});
