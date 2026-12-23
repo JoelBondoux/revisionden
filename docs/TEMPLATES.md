@@ -876,8 +876,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 100 templates
-     and 500 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 112 templates
+     and 524 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -972,6 +972,26 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   given twice, different answers, no question another run backwards, a given number in at
   most two of a template's items), and no question uses an (initial velocity, deceleration)
   pair that a braking item uses.
+
+  Two equal products (`services/maths/app/templates/gcse_physics_balances.py`, 2026-12-23):
+  DfE equations of the form a × b = c × d. Three of the four numbers are drawn and the fourth
+  is worked out; a draw is allowed only if the answer is exact (whole, or one decimal place for
+  a current), of a sensible size and not a number the question gives, and no number is given
+  twice. Each of the four quantities is asked for in its own situation, two questions each, so
+  the owner has 24 to read, not 60. The second check works in whole tenths. 3 relations, 12
+  templates, 24 items, each relation its own look-alike family (`<slug>-four-ways`):
+
+  | Relation                                                               | Leaf                 | Tier                  |
+  | ---------------------------------------------------------------------- | -------------------- | --------------------- |
+  | primary p.d. × primary current = secondary p.d. × secondary current    | `gcse-physics-7-5-1` | Higher; separate-only |
+  | primary p.d. ÷ secondary p.d. = primary turns ÷ secondary turns        | `gcse-physics-7-5-1` | Higher; separate-only |
+  | gas: initial pressure × initial volume = final pressure × final volume | `gcse-physics-8-3-2` | both; separate-only   |
+
+  Every transformer power question says the transformer is 100% efficient, and every gas
+  question says that no gas escapes and the temperature stays the same: the equations hold only
+  then. The words fit the numbers ("lowers", "raises", "pushed in", "expands"). A number of
+  turns is a count: its unit is the word "turns", which a student may leave off, and it has no
+  units check. Difficulty 3 where a current may be a decimal, else 2.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever

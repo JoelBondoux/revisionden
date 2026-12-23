@@ -1,0 +1,182 @@
+[
+  {
+    "id": "gcse-physics-8-3-2-t-gas-pressure-volume-find-final-pressure-01",
+    "topic": "gcse-physics-8-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-3-2-lp-gas-pressure-volume-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A sealed syringe holds 95 cm³ of air at a pressure of 108 kPa. The plunger is pushed in slowly until the volume of the air is 30 cm³. No air escapes and the temperature of the air stays the same. Calculate the new pressure of the air. Give your answer in kilopascals (kPa).",
+    "look_alike": "gas-pressure-volume-four-ways",
+    "answer": { "value": "342", "unit": "kPa" },
+    "verify": { "expression": "108 * 95 / 30" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 108 × 95 ÷ 30", "A1 for 342"],
+    "hint": "For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make final pressure the subject.",
+    "explanation": "Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so final pressure = initial pressure × initial volume ÷ final volume = 108 × 95 ÷ 30 = 342 kPa.",
+    "exact": { "quantity": "pressure" },
+    "relies_on": ["gcse-physics-result-gas-pressure-volume"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "for gases: pressure x volume = constant (for a given mass of gas and at a constant temperature)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure v1",
+          "at": "2026-12-23T00:43:09Z",
+          "notes": "Generated from template gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T00:43:09Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T00:43:42Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T00:43:43Z",
+          "notes": "kPa is a unit of pressure"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-3-2-t-gas-pressure-volume-find-final-pressure-02",
+    "topic": "gcse-physics-8-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-3-2-lp-gas-pressure-volume-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A sealed syringe holds 75 cm³ of air at a pressure of 102 kPa. The plunger is pushed in slowly until the volume of the air is 25 cm³. No air escapes and the temperature of the air stays the same. Calculate the new pressure of the air. Give your answer in kilopascals (kPa).",
+    "look_alike": "gas-pressure-volume-four-ways",
+    "answer": { "value": "306", "unit": "kPa" },
+    "verify": { "expression": "102 * 75 / 25" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 102 × 75 ÷ 25", "A1 for 306"],
+    "hint": "For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make final pressure the subject.",
+    "explanation": "Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so final pressure = initial pressure × initial volume ÷ final volume = 102 × 75 ÷ 25 = 306 kPa.",
+    "exact": { "quantity": "pressure" },
+    "relies_on": ["gcse-physics-result-gas-pressure-volume"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "for gases: pressure x volume = constant (for a given mass of gas and at a constant temperature)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure v1",
+          "at": "2026-12-23T00:43:09Z",
+          "notes": "Generated from template gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T00:43:09Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T00:43:45Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T00:43:47Z",
+          "notes": "kPa is a unit of pressure"
+        }
+      ]
+    }
+  }
+]

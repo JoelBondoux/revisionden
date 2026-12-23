@@ -541,13 +541,23 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `gcse-physics-result-elastic-energy`; extension 0.1 to 0.4 m, spring constant 40 to 400 N/m in
   forties, so the energy ends within one decimal place. A relation that could have one half as
   an answer is refused, because every hint shows the 0.5 of the equation.
+- GCSE Physics equal-products questions (S8, 2026-12-23): DfE equations of the form a × b = c × d
+  come from `services/maths/app/templates/gcse_physics_balances.py`: transformer power and
+  transformer turns on leaf `gcse-physics-7-5-1` (Higher, separate-only) and pressure × volume
+  for a gas on leaf `gcse-physics-8-3-2` (separate-only, both tiers). Each of the four quantities
+  is asked for in its own situation, 2 questions each: 12 templates, 24 draft items, look-alike
+  families `transformer-power-four-ways`, `transformer-turns-four-ways` and
+  `gas-pressure-volume-four-ways`. A transformer power question always says the transformer is
+  100% efficient; a gas question always says that no gas escapes and the temperature stays the
+  same. A number of turns has the unit "turns", which may be left off. With these, all 28 DfE
+  physics equations have questions, on 22 of the 123 physics leaves.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
   gravitational potential energy = mass × height × gravitational field strength on leaf
   `gcse-physics-1-1-1` (4 templates, 20 draft items, family `gpe-four-ways`), relying on
   `gcse-physics-result-gravitational-potential-energy`. The physics course builds both template
-  lists: 100 templates, 500 draft items (with the squared-term and uniform-acceleration lists below). Second relation (2026-12-15): change in thermal energy =
+  lists: 112 templates, 524 draft items (with the squared-term, uniform-acceleration and equal-products lists below). Second relation (2026-12-15): change in thermal energy =
   mass × specific heat capacity × change in temperature on leaf `gcse-physics-8-4-2` (4
   templates, 20 draft items, family `heat-capacity-four-ways`), relying on
   `gcse-physics-result-specific-heat-capacity`; the specific heat capacity is a whole number of
