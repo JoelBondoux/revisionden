@@ -13,7 +13,9 @@
       "The passenger's mass is smaller.",
       "The passenger's deceleration is greater."
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "The change in velocity is the same with or without the stretch. What happens to the deceleration if the time is longer?",
     "explanation": "The passenger's velocity changes by the same amount, but over a longer time, so the deceleration is smaller. Force = mass × acceleration, so a smaller deceleration means a smaller force on the passenger.",
@@ -92,13 +94,18 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-3-3-3-lp-core",
     "expected_seconds": 150,
-    "prompt": "A passenger holds a 5 kg bag on their lap. The car crashes and goes from 14 m/s to rest in 0.1 s. Calculate the size of the average force the passenger would need to stop the bag in the same time. Give your answer in newtons (N).",
-    "answer": { "value": "700", "unit": "N" },
-    "verify": { "expression": "5*14/0.1" },
+    "prompt": "A passenger holds a 5.0 kg bag on their lap. The car crashes and goes from 14 m/s to rest in 0.10 s. Calculate the size of the average force the passenger would need to stop the bag in the same time. Give your answer in newtons (N).",
+    "answer": {
+      "value": "700",
+      "unit": "N"
+    },
+    "verify": {
+      "expression": "5*14/0.1"
+    },
     "marks": 3,
-    "mark_scheme": ["M1 for 14 ÷ 0.1 (or 5 × 14)", "A1 for 140 (or 70)", "A1 for 700"],
+    "mark_scheme": ["M1 for 14 ÷ 0.10 (or 5.0 × 14)", "A1 for 140 (or 70)", "A1 for 700"],
     "hint": "Find the size of the bag's deceleration first.",
-    "explanation": "The size of the deceleration is 14 ÷ 0.1 = 140 m/s². The force needed is 5 × 140 = 700 N. That is as much as the weight of a 70 kg person where g = 10 N/kg, which is why loose bags are dangerous in a crash.",
+    "explanation": "The size of the deceleration is 14 ÷ 0.10 = 140 m/s². The force needed is 5.0 × 140 = 700 N. That is as much as the weight of a 70 kg person where g = 10 N/kg, which is why loose bags are dangerous in a crash.",
     "relies_on": [
       "gcse-physics-result-acceleration",
       "gcse-physics-result-force-mass-acceleration",
@@ -161,7 +168,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T04:57:37Z",
+          "at": "2026-12-23T05:32:01Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -182,13 +189,17 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-3-3-3-lp-core",
     "expected_seconds": 150,
-    "prompt": "When a driver brakes hard, the size of a car's deceleration is 8 m/s². In a crash, the same car goes from 16 m/s to rest in 0.08 s. How many times greater is the size of the average deceleration in the crash?",
-    "answer": { "value": "25" },
-    "verify": { "expression": "16/0.08/8" },
+    "prompt": "When a driver brakes hard, the size of a car's deceleration is 8.0 m/s². In a crash, the same car goes from 16 m/s to rest in 0.080 s. How many times greater is the size of the average deceleration in the crash?",
+    "answer": {
+      "value": "25"
+    },
+    "verify": {
+      "expression": "16/0.08/8"
+    },
     "marks": 3,
-    "mark_scheme": ["M1 for 16 ÷ 0.08 (or 16 ÷ 8)", "A1 for 200 (or 2)", "A1 for 25"],
-    "hint": "Work out the size of the deceleration in the crash, then compare it with 8 m/s².",
-    "explanation": "In the crash, the size of the deceleration is 16 ÷ 0.08 = 200 m/s². This is 200 ÷ 8 = 25 times greater than when braking hard.",
+    "mark_scheme": ["M1 for 16 ÷ 0.080 (or 16 ÷ 8.0)", "A1 for 200 (or 2)", "A1 for 25"],
+    "hint": "Work out the size of the deceleration in the crash, then compare it with 8.0 m/s².",
+    "explanation": "In the crash, the size of the deceleration is 16 ÷ 0.080 = 200 m/s². This is 200 ÷ 8.0 = 25 times greater than when braking hard.",
     "relies_on": ["gcse-physics-result-acceleration", "gcse-physics-result-deceleration"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.3.3",
     "checked_by": ["maths-engine", "author"],
@@ -235,7 +246,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T04:57:37Z",
+          "at": "2026-12-23T05:32:01Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -258,7 +269,9 @@
     "expected_seconds": 120,
     "prompt": "A loaded lorry has a mass of about 20 000 kg. It brakes from about 20 m/s to rest in about 10 s. Which is the best estimate of the size of the average resultant force on the lorry while it brakes?",
     "options": ["About 4000 N", "About 40 000 N", "About 400 000 N", "About 4 000 000 N"],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "hint": "Estimate the size of the deceleration first, then use the mass.",
     "explanation": "The size of the deceleration is about 20 ÷ 10 = 2 m/s². The size of the force is about 20 000 × 2 = 40 000 N.",
@@ -338,8 +351,13 @@
     "learning_point": "gcse-physics-3-3-3-lp-higher",
     "expected_seconds": 180,
     "prompt": "A car of mass 1200 kg travels at 20 m/s along a level road. The driver brakes and the car stops after travelling a further 40 m. Assume that all the car's kinetic energy is transferred by the work done by the braking force. Estimate the size of the average braking force. Give your answer in newtons (N).",
-    "answer": { "value": "6000", "unit": "N" },
-    "verify": { "expression": "0.5*1200*20**2/40" },
+    "answer": {
+      "value": "6000",
+      "unit": "N"
+    },
+    "verify": {
+      "expression": "0.5*1200*20**2/40"
+    },
     "marks": 4,
     "mark_scheme": [
       "M1 for 0.5 × 1200 × 20² (or 20² ÷ (2 × 40))",
@@ -429,8 +447,13 @@
     "learning_point": "gcse-physics-3-3-3-lp-higher",
     "expected_seconds": 180,
     "prompt": "A crash-test dummy of mass 70 kg is in a car travelling at 25 m/s. The engineers want the average force on the dummy to be no more than 7000 N when the car crashes and stops. Estimate the shortest time in which the dummy can come to rest. Give your answer in seconds (s).",
-    "answer": { "value": "0.25", "unit": "s" },
-    "verify": { "expression": "25/(7000/70)" },
+    "answer": {
+      "value": "0.25",
+      "unit": "s"
+    },
+    "verify": {
+      "expression": "25/(7000/70)"
+    },
     "marks": 4,
     "mark_scheme": [
       "M1 for 7000 ÷ 70 (or 70 × 25)",

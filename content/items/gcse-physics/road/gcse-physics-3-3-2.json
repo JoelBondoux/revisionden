@@ -6,13 +6,18 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-3-3-2-lp-stopping-in-an-emergency",
     "expected_seconds": 120,
-    "prompt": "A car travels at 20 m/s. The driver sees a hazard and brakes 0.7 s later. The car then travels a further 38 m while it is braking, and stops. How far does the car travel altogether, from the moment the driver sees the hazard? Give your answer in metres (m).",
-    "answer": { "value": "52", "unit": "m" },
-    "verify": { "expression": "20*0.7 + 38" },
+    "prompt": "A car travels at 20 m/s. The driver sees a hazard and brakes 0.70 s later. The car then travels a further 38 m while it is braking, and stops. How far does the car travel altogether, from the moment the driver sees the hazard? Give your answer in metres (m).",
+    "answer": {
+      "value": "52",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "20*0.7 + 38"
+    },
     "marks": 3,
-    "mark_scheme": ["M1 for 20 × 0.7", "A1 for 14", "A1 for 52"],
+    "mark_scheme": ["M1 for 20 × 0.70", "A1 for 14", "A1 for 52"],
     "hint": "The car keeps moving at 20 m/s until the brakes go on.",
-    "explanation": "During the 0.7 s before the brakes go on, the car travels 20 × 0.7 = 14 m. It then travels 38 m while braking. Altogether it travels 14 + 38 = 52 m.",
+    "explanation": "During the 0.70 s before the brakes go on, the car travels 20 × 0.70 = 14 m. It then travels 38 m while braking. Altogether it travels 14 + 38 = 52 m.",
     "relies_on": ["gcse-physics-result-distance-speed-time"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.3.2",
     "checked_by": ["maths-engine", "author"],
@@ -59,7 +64,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T04:57:37Z",
+          "at": "2026-12-23T05:32:01Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -87,7 +92,9 @@
       "It will need at least 72 m, double or more",
       "It will need about 18 m, half as much"
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "Tyres have less grip on a wet road. How big a difference does the Highway Code say this makes?",
     "explanation": "The Highway Code says that in wet weather, stopping distances will be at least double those on dry roads. 2 × 36 = 72, so the car will need at least 72 m.",
