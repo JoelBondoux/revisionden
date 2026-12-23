@@ -176,7 +176,25 @@ describe('transformations on the grid (AP14: G7, G8)', () => {
     expect(plot.verdict(reflections, [2, -3])).toBe('middle');
     expect(plot.verdict(reflections, [2, 3])).toBe('wrong');
     expect(plot.verdict(plot.lessons.g7[0], [3, -5])).toBe('right');
-    expect(plot.middleText([2, -3])).toBe('Your point is at (−2, −3).'.replace('−2', '2'));
+    expect(plot.middleText([2, -3])).toBe('Your point is at (2, −3).');
     expect(plot.ui.yours).not.toMatch(/nearly|step|almost/i);
+  });
+
+  it('describes for a screen reader exactly what is drawn, from the task', () => {
+    expect(plot.lessons.g7.map(plot.drawnText)).toEqual([
+      'Start at (3, 5).',
+      'Start at (5, 2). Centre at (0, 0).',
+      'Start at (2, 1). Centre at (0, 0).',
+    ]);
+    expect(plot.lessons.g8.map(plot.drawnText)).toEqual([
+      'Start at (2, 3).',
+      'Start at (1, 4).',
+      'Start at (5, 1). Centre at (0, 0). Dashed line y = x.',
+    ]);
+    // A8's unlabelled marks are named as marked points; a lesson with none says nothing.
+    expect(plot.drawnText(plot.lessons.a8[2])).toBe(
+      'Marked point at (−2, 3). Marked point at (5, 3). Marked point at (5, −1).',
+    );
+    expect(plot.drawnText(plot.lessons.a8[0])).toBe('');
   });
 });

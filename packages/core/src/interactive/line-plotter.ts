@@ -74,6 +74,8 @@ export const ui = {
   g8: 'Moves in turn',
   centre: 'Centre',
   yours: 'Your point is at',
+  marked: 'Marked point',
+  dashed: 'Dashed line',
 } as const;
 
 /** AP9 (A9, A10): a line through points the pupil places, in `line-draw.ts`. */
@@ -234,3 +236,14 @@ export function verdict(task: PlotTask, p: Point): 'right' | 'middle' | 'wrong' 
 }
 /** What a pupil who stopped at a middle position is told: where their point is, nothing more. */
 export const middleText = (p: Point) => ui.yours + ' ' + pointText(p) + '.';
+
+/**
+ * AP14: what the grid draws besides the pupil's point, in words, for a screen reader: each mark,
+ * the centre and a mirror line. Built only from the task, so it names nothing that is not drawn.
+ */
+export function drawnText(task: PlotTask): string {
+  const parts = task.marks.map((m) => (m.label ?? ui.marked) + ' at ' + pointText(m.at) + '.');
+  if (task.centre) parts.push(ui.centre + ' at ' + pointText([0, 0]) + '.');
+  if (task.mirror) parts.push(ui.dashed + ' ' + (task.mirrorLabel ?? '') + '.');
+  return parts.join(' ');
+}

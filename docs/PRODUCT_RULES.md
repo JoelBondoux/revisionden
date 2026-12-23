@@ -758,8 +758,13 @@ mirror line where the question names y = x. Nothing that gives the answer away i
 turn arrow or halfway point. Only the final position is judged. A point left at a middle position
 that the item's own explanation names (G8 0101 at (2, −3), 0105 at (1, 5)) is told "Your point is
 at (2, −3)." and the item's hint, never that it is nearly right or which step is missing; anywhere
-else that is wrong is the usual "Try again" with the hint. A13, G11 and G24 are left out: only one
-item each has an answer inside the grid.
+else that is wrong is the usual "Try again" with the hint. A screen reader hears what is drawn
+besides the point, from the task, in a description outside the live region ("Start at (5, 1).
+Centre at (0, 0). Dashed line y = x."). Exactly one mark is drawn, at the start. The question keeps
+"y = x", "x-axis" and "y-axis" on one line when it wraps (display only). Every grid puzzle's move
+buttons are EndButtons: at the grid's edge a button is marked ended and keeps focus. The "y = x"
+label and the axis names stay clear of the line, the grid's numbers and the edge in both fonts.
+A13, G11 and G24 are left out: only one item each has an answer inside the grid.
 Every drag puzzle follows the same touch rules (the AP-touch follow-up, checked with real touch,
 not a mouse, at 360 × 740 and 320 × 640, at the bottom of the page and 60 px above it). The grid's
 points, the curve reader's marker, the place-value digits, the angle turner's arm and the balance's

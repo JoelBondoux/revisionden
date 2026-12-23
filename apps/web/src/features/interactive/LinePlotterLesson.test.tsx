@@ -5,6 +5,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { linePlotter } from '@revisionden/core';
 import { LinePlotterLesson } from './LinePlotterLesson';
+import { unbroken } from './plot-parts';
 
 const lesson: { topic: 'a8'; hints: [string, string, string] } = {
   topic: 'a8',
@@ -30,7 +31,7 @@ describe('the line plotter lesson (AP5)', () => {
     const onFinish = vi.fn();
     render(<LinePlotterLesson lesson={lesson} onFinish={onFinish} />, { wrapper: MemoryRouter });
     for (const [i, task] of linePlotter.lessons.a8.entries()) {
-      expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(task.prompt);
+      expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(unbroken(task.prompt));
       expect(status()).toHaveTextContent(
         linePlotter.ui.how + ' Point at ' + linePlotter.pointText(task.start),
       );

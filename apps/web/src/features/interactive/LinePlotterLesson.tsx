@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useHeldStatus, useOnePointer } from './drag';
 import { lineDraw, linePlotter } from '@revisionden/core';
-import { PlotHeader, type Preview, type Props } from './plot-parts';
+import { PlotHeader, unbroken, type Preview, type Props } from './plot-parts';
+import { EndButton } from './EndButton';
 import { CurvePuzzle } from './CurveReader';
 import { TurnPuzzle } from './AngleTurner';
 import './line-plotter.css';
@@ -105,7 +106,7 @@ function Grid({
             </text>
           </g>
         ))}
-      <text className="plot-name" x={RANGE + 0.45} y={0.2}>
+      <text className="plot-name" x={RANGE + 0.2} y={0.2}>
         x
       </text>
       <text className="plot-name" x={0.25} y={-RANGE - 0.3}>
@@ -118,9 +119,9 @@ function Grid({
           <text
             data-testid="mirror-label"
             className="plot-name plot-mirror"
-            x={-RANGE + 0.2}
-            y={RANGE - 2.6}
-            textAnchor="start"
+            x={RANGE - 1.8}
+            y={-RANGE + 1.1}
+            textAnchor="end"
           >
             {mirror.label}
           </text>
@@ -172,12 +173,33 @@ function Grid({
   );
 }
 
+/** The four move buttons; at the grid's edge a button is ended (EndButton), never disabled. */
+function Moves({ at, step }: { at: Point; step: (d: linePlotter.Direction) => void }) {
+  return (
+    <>
+      {(['left', 'up', 'down', 'right'] as const).map((direction) => {
+        const [x, y] = linePlotter.move(at, direction);
+        return (
+          <EndButton
+            key={direction}
+            end={x === at[0] && y === at[1]}
+            onPress={() => step(direction)}
+          >
+            {ui[direction]}
+          </EndButton>
+        );
+      })}
+    </>
+  );
+}
+
 function PointPuzzle({ lesson, index, next, task }: Props & { task: linePlotter.PlotTask }) {
   const hint = lesson.hints[index]!;
   const [point, setPoint] = useState<Point>(task.start);
   const [message, setMessage] = useState(ui.how + ' ' + where(task.start));
   const [showHint, setShowHint] = useState(false);
   const [done, setDone] = useState(false);
+  const drawn = linePlotter.drawnText(task);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -209,13 +231,13 @@ function PointPuzzle({ lesson, index, next, task }: Props & { task: linePlotter.
       <PlotHeader lesson={lesson} index={index} done={done} />
       <div className="plot-card">
         <h2 ref={heading} tabIndex={-1}>
-          {task.prompt}
+          {unbroken(task.prompt)}
         </h2>
         <div
           className="plot-frame"
           role="group"
           aria-label={ui.grid}
-          aria-describedby={'plot-status-' + index}
+          aria-describedby={'plot-status-' + index + (drawn ? ' plot-words-' + index : '')}
           tabIndex={0}
           onKeyDown={onKey}
         >
@@ -230,14 +252,16 @@ function PointPuzzle({ lesson, index, next, task }: Props & { task: linePlotter.
         </div>
         {!done && (
           <div className="plot-moves" role="group" aria-label={ui.point}>
-            {(['left', 'up', 'down', 'right'] as const).map((direction) => (
-              <button type="button" key={direction} disabled={done} onClick={() => step(direction)}>
-                {ui[direction]}
-              </button>
-            ))}
+            <Moves at={point} step={step} />
           </div>
         )}
       </div>
+      {drawn && (
+        // What the grid draws besides the point, for a screen reader: outside the live region.
+        <p id={'plot-words-' + index} className="visually-hidden">
+          {drawn}
+        </p>
+      )}
       <p role="status" id={'plot-status-' + index} className="plot-bubble">
         <b>{done ? '★ Spot on! ' : showHint ? 'Hint: ' : 'Pip: '}</b>
         {showHint ? hint : message}
@@ -307,7 +331,7 @@ function LinePuzzle({ lesson, index, next, task }: Props & { task: lineDraw.Line
       <PlotHeader lesson={lesson} index={index} done={done} />
       <div className="plot-card">
         <h2 ref={heading} tabIndex={-1}>
-          {task.prompt}
+          {unbroken(task.prompt)}
         </h2>
         <div
           className="plot-frame"
@@ -339,11 +363,7 @@ function LinePuzzle({ lesson, index, next, task }: Props & { task: lineDraw.Line
         )}
         {!done && (
           <div className="plot-moves" role="group" aria-label={ui.point}>
-            {(['left', 'up', 'down', 'right'] as const).map((direction) => (
-              <button type="button" key={direction} onClick={() => step(direction)}>
-                {ui[direction]}
-              </button>
-            ))}
+            <Moves at={points[active]!} step={step} />
           </div>
         )}
       </div>

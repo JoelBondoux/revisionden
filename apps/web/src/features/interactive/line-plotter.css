@@ -134,12 +134,6 @@
     font-size: 0.7px;
     font-style: italic;
   }
-  /* Drawn marks never take a touch: the pupil's point, drawn above them, always gets it. */
-  & .plot-mark,
-  & .plot-centre,
-  & .plot-mirror {
-    pointer-events: none;
-  }
   & .plot-centre circle,
   & .plot-centre path {
     fill: none;
