@@ -523,6 +523,9 @@ with a check constraint). It appears in the family data download. Existing enrol
   `answer.kind: "hex"` (F24, opt-in per item) compares a hexadecimal value: case, a `0x` prefix
   and leading zeros are ignored (`0x2F`, `2f` and `02F` all match `2F`); ordinary answers are
   unchanged. Different forms of a value (`√32` and `4√2`, `three` and `3`) still need listing.
+- **A full stop at the end** of a typed short or numeric answer is ignored (F59, `readings` in
+  `packages/core/src/learning.ts`): `260 J.` is `260 J` and `It stays the same.` is right. Only one
+  is ignored, so `3..` stays wrong, and a stored answer that ends in a full stop still needs it.
 - **Numeric answers** accept a UK thousands separator (`withoutThousands` in
   `packages/core/src/answer-format.ts`): a space (also a thin or non-breaking space) or a comma
   between groups of exactly three digits, the same one throughout, so `38 700` and `38,700` are
