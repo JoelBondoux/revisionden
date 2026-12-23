@@ -13,7 +13,9 @@
       "P and Q have the same inertial mass.",
       "P has no inertial mass while it is at rest."
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "Which trolley's velocity is harder to change?",
     "explanation": "Inertial mass is force ÷ acceleration. The force is the same but Q has half the acceleration, so Q has twice the inertial mass. It is harder to change the velocity of Q.",
@@ -75,13 +77,18 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-3-2-3-lp-inertial-mass",
     "expected_seconds": 150,
-    "prompt": "Astronauts in orbit cannot use weighing scales, so they find a mass by pushing. A resultant force of 24 N gives an empty crate an acceleration of 4 m/s². With tools inside, the same resultant force gives the crate an acceleration of 3 m/s². Calculate the inertial mass of the tools. Give your answer in kilograms (kg).",
-    "answer": { "value": "2", "unit": "kg" },
-    "verify": { "expression": "24/3 - 24/4" },
+    "prompt": "Astronauts in orbit cannot use weighing scales, so they find a mass by pushing. A resultant force of 24 N gives an empty crate an acceleration of 4.0 m/s². With tools inside, the same resultant force gives the crate an acceleration of 3.0 m/s². Calculate the inertial mass of the tools. Give your answer in kilograms (kg).",
+    "answer": {
+      "value": "2",
+      "unit": "kg"
+    },
+    "verify": {
+      "expression": "24/3 - 24/4"
+    },
     "marks": 3,
-    "mark_scheme": ["M1 for 24 ÷ 4 or 24 ÷ 3", "A1 for 6 and 8", "A1 for 2"],
+    "mark_scheme": ["M1 for 24 ÷ 4.0 or 24 ÷ 3.0", "A1 for 6 and 8", "A1 for 2"],
     "hint": "Find the inertial mass of the crate twice: first empty, then with the tools inside.",
-    "explanation": "Inertial mass = force ÷ acceleration. The empty crate is 24 ÷ 4 = 6 kg. With the tools it is 24 ÷ 3 = 8 kg. The tools are 8 − 6 = 2 kg.",
+    "explanation": "Inertial mass = force ÷ acceleration. The empty crate is 24 ÷ 4.0 = 6 kg. With the tools it is 24 ÷ 3.0 = 8 kg. The tools are 8 − 6 = 2 kg.",
     "relies_on": ["gcse-physics-result-force-mass-acceleration"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.2.3",
     "checked_by": ["maths-engine", "author"],
@@ -140,7 +147,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T02:20:00Z",
+          "at": "2026-12-23T05:26:47Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -161,12 +168,14 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-3-2-3-lp-inertial-mass",
     "expected_seconds": 120,
-    "prompt": "Four objects are each acted on by a resultant force. Object W: 10 N gives an acceleration of 2 m/s². Object X: 12 N gives 4 m/s². Object Y: 36 N gives 6 m/s². Object Z: 24 N gives 3 m/s². Which object's velocity is the hardest to change?",
+    "prompt": "Four objects are each acted on by a resultant force. Object W: 10 N gives an acceleration of 2.0 m/s². Object X: 12 N gives 4.0 m/s². Object Y: 36 N gives 6.0 m/s². Object Z: 24 N gives 3.0 m/s². Which object's velocity is the hardest to change?",
     "options": ["Object W", "Object X", "Object Y", "Object Z"],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "You cannot compare the forces alone or the accelerations alone. Which quantity uses both?",
-    "explanation": "Inertial mass measures how difficult it is to change an object's velocity, and it is force ÷ acceleration. W is 10 ÷ 2 = 5 kg, X is 12 ÷ 4 = 3 kg, Y is 36 ÷ 6 = 6 kg and Z is 24 ÷ 3 = 8 kg. Z has the greatest inertial mass.",
+    "explanation": "Inertial mass measures how difficult it is to change an object's velocity, and it is force ÷ acceleration. W is 10 ÷ 2.0 = 5 kg, X is 12 ÷ 4.0 = 3 kg, Y is 36 ÷ 6.0 = 6 kg and Z is 24 ÷ 3.0 = 8 kg. Z has the greatest inertial mass.",
     "source_ref": "DfE GCSE physics subject content DfE-P3.2.3",
     "checked_by": ["author"],
     "citations": [
