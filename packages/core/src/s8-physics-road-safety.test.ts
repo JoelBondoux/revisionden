@@ -59,3 +59,42 @@ describe('GCSE physics road safety questions, as a student types the answer', ()
     expect(number(id, typed)).toBe(false);
   });
 });
+
+describe('GCSE physics road safety questions, more forms a student may type', () => {
+  it.each([
+    ['gcse-physics-3-3-1-0103', 'it is Priya'],
+    ['gcse-physics-3-3-1-0103', 'Priya does'],
+    ['gcse-physics-3-3-1-0103', 'Priya has'],
+    ['gcse-physics-3-3-1-0103', 'Priya has the shorter reaction time'],
+    ['gcse-physics-3-3-1-0103', "Priya's"],
+    ['gcse-physics-3-3-1-0103', 'Priya’s'],
+    ['gcse-physics-3-3-2-0103', 'it gets longer'],
+    ['gcse-physics-3-3-2-0103', 'it is longer'],
+    ['gcse-physics-3-3-2-0103', 'becomes longer'],
+    ['gcse-physics-3-3-2-0103', 'it becomes longer'],
+    ['gcse-physics-3-3-2-0103', 'it goes up'],
+    ['gcse-physics-3-3-2-0103', 'it will increase'],
+    ['gcse-physics-3-3-2-0103', 'it would increase'],
+    ['gcse-physics-3-3-2-0103', 'the distance increases'],
+    ['gcse-physics-3-3-2-0103', 'the distance gets longer'],
+    ['gcse-physics-3-3-2-0103', 'the distance goes up'],
+    ['gcse-physics-3-3-2-0103', 'the distance is longer'],
+    ['gcse-physics-3-3-2-0103', 'the distance would increase'],
+    ['gcse-physics-3-3-2-0103', 'greater'],
+    ['gcse-physics-3-3-2-0103', 'it is greater'],
+    ['gcse-physics-3-3-2-0103', 'further'],
+    ['gcse-physics-3-3-2-0103', 'it travels further'],
+    ['gcse-physics-3-3-2-0103', 'the car travels further'],
+    ['gcse-physics-3-3-2-0103', 'the car travels a greater distance'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-3-3-3-0102', '7'],
+    ['gcse-physics-3-3-3-0105', '12000'],
+    ['gcse-physics-3-3-3-0106', '4'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
+  });
+});

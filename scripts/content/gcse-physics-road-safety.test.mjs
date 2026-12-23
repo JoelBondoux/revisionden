@@ -95,3 +95,29 @@ test('physics road safety: the values in a question match in significant figures
     assert.ok(least <= most, `${i.id}: ${words}`);
   }
 });
+
+// Marks for every question, with the right option or the number. A changed key must fail here.
+const ROAD_SAFETY_KEYS = {
+  'gcse-physics-3-3-1-0101': [3, '0.2'],
+  'gcse-physics-3-3-1-0102': [2, '0.25'],
+  'gcse-physics-3-3-1-0103': [1],
+  'gcse-physics-3-3-2-0101': [3, '52'],
+  'gcse-physics-3-3-2-0102': [1, 'It will need at least 72 m, double or more'],
+  'gcse-physics-3-3-2-0103': [1],
+  'gcse-physics-3-3-3-0101': [1, "The passenger's deceleration is smaller."],
+  'gcse-physics-3-3-3-0102': [3, '700'],
+  'gcse-physics-3-3-3-0103': [3, '25'],
+  'gcse-physics-3-3-3-0104': [1, 'About 40 000 N'],
+  'gcse-physics-3-3-3-0105': [4, '6000'],
+  'gcse-physics-3-3-3-0106': [4, '0.25'],
+};
+
+test('every physics road safety question keeps its marks and its right answer', () => {
+  const found = Object.fromEntries(
+    setItems().map((i) => {
+      const key = i.type === 'multiple_choice' ? i.options[i.answer.option] : i.answer.value;
+      return [i.id, key === undefined ? [i.marks] : [i.marks, key]];
+    }),
+  );
+  assert.deepEqual(found, ROAD_SAFETY_KEYS);
+});

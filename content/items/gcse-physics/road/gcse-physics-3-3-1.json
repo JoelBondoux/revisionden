@@ -7,8 +7,13 @@
     "learning_point": "gcse-physics-3-3-1-lp-measuring-reaction-time",
     "expected_seconds": 150,
     "prompt": "In a test, one student holds a ruler upright and lets go of it without warning. A second student catches it as soon as they see it move. The ruler falls 0.2 m before it is caught. The distance fallen is given by: distance = 0.5 × g × (reaction time)². Use g = 10 m/s². Calculate the reaction time of the second student. Give your answer in seconds (s).",
-    "answer": { "value": "0.2", "unit": "s" },
-    "verify": { "expression": "sqrt(0.2/(0.5*10))" },
+    "answer": {
+      "value": "0.2",
+      "unit": "s"
+    },
+    "verify": {
+      "expression": "sqrt(0.2/(0.5*10))"
+    },
     "marks": 3,
     "mark_scheme": [
       "M1 for 0.2 = 0.5 × 10 × t² (or t² = 2 × 0.2 ÷ 10)",
@@ -72,8 +77,13 @@
     "learning_point": "gcse-physics-3-3-1-lp-measuring-reaction-time",
     "expected_seconds": 90,
     "prompt": "A computer measures the time between a light coming on and a student pressing a key. The student's results are 0.27 s, 0.23 s, 0.91 s, 0.26 s and 0.24 s. The student looked away during the third test, so that result should be ignored. Calculate the student's mean reaction time. Give your answer in seconds (s).",
-    "answer": { "value": "0.25", "unit": "s" },
-    "verify": { "expression": "(0.27 + 0.23 + 0.26 + 0.24)/4" },
+    "answer": {
+      "value": "0.25",
+      "unit": "s"
+    },
+    "verify": {
+      "expression": "(0.27 + 0.23 + 0.26 + 0.24)/4"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for (0.27 + 0.23 + 0.26 + 0.24) ÷ 4", "A1 for 0.25"],
     "hint": "How many results are left once you ignore the third one?",
@@ -133,7 +143,17 @@
     "learning_point": "gcse-physics-3-3-1-lp-measuring-reaction-time",
     "expected_seconds": 75,
     "prompt": "Two students take turns to catch a ruler that is dropped without warning. The ruler starts from rest each time. It falls 12 cm before Priya catches it and 21 cm before Sam catches it. Who has the shorter reaction time? Answer Priya or Sam.",
-    "answer": { "accepted": ["Priya"] },
+    "answer": {
+      "accepted": [
+        "Priya",
+        "it is Priya",
+        "Priya does",
+        "Priya has",
+        "Priya has the shorter reaction time",
+        "Priya's",
+        "Priya’s"
+      ]
+    },
     "marks": 1,
     "hint": "The longer the ruler falls for, the further it goes.",
     "explanation": "The ruler falls for as long as the student takes to react. It falls a shorter distance for Priya, so it falls for a shorter time. Priya has the shorter reaction time.",
