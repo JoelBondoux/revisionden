@@ -1,0 +1,175 @@
+[
+  {
+    "id": "gcse-physics-3-3-1-0101",
+    "topic": "gcse-physics-3-3-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-3-1-lp-measuring-reaction-time",
+    "expected_seconds": 150,
+    "prompt": "In a test, one student holds a ruler upright and lets go of it without warning. A second student catches it as soon as they see it move. The ruler falls 0.2 m before it is caught. The distance fallen is given by: distance = 0.5 × g × (reaction time)². Use g = 10 m/s². Calculate the reaction time of the second student. Give your answer in seconds (s).",
+    "answer": { "value": "0.2", "unit": "s" },
+    "verify": { "expression": "sqrt(0.2/(0.5*10))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 0.2 = 0.5 × 10 × t²", "M1 for 0.2 ÷ 5", "A1 for 0.2"],
+    "hint": "Put the numbers you know into the equation, then work out the square of the reaction time.",
+    "explanation": "0.2 = 0.5 × 10 × (reaction time)², so (reaction time)² = 0.2 ÷ 5 = 0.04. The reaction time is the square root of 0.04, which is 0.2 s.",
+    "source_ref": "DfE GCSE physics subject content DfE-P3.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain methods of measuring human reaction times and recall typical results",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:57:37Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T04:57:37Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:57:45Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-3-1-0102",
+    "topic": "gcse-physics-3-3-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-3-1-lp-measuring-reaction-time",
+    "expected_seconds": 90,
+    "prompt": "A computer measures the time between a light coming on and a student pressing a key. The student's results are 0.27 s, 0.23 s, 0.91 s, 0.26 s and 0.24 s. The student looked away during the third test, so that result should be ignored. Calculate the student's mean reaction time. Give your answer in seconds (s).",
+    "answer": { "value": "0.25", "unit": "s" },
+    "verify": { "expression": "(0.27 + 0.23 + 0.26 + 0.24)/4" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (0.27 + 0.23 + 0.26 + 0.24) ÷ 4", "A1 for 0.25"],
+    "hint": "How many results are left once you ignore the third one?",
+    "explanation": "Leaving out 0.91 s, the mean is (0.27 + 0.23 + 0.26 + 0.24) ÷ 4 = 1.00 ÷ 4 = 0.25 s.",
+    "source_ref": "DfE GCSE physics subject content DfE-P3.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain methods of measuring human reaction times and recall typical results",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:57:37Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T04:57:37Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:57:46Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-3-1-0103",
+    "topic": "gcse-physics-3-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-3-1-lp-measuring-reaction-time",
+    "expected_seconds": 75,
+    "prompt": "Two students take turns to catch a ruler that is dropped without warning. The ruler starts from rest each time. It falls 12 cm before Priya catches it and 21 cm before Sam catches it. Who has the shorter reaction time? Answer Priya or Sam.",
+    "answer": { "accepted": ["Priya"] },
+    "marks": 1,
+    "hint": "The longer the ruler falls for, the further it goes.",
+    "explanation": "The ruler falls for as long as the student takes to react. It falls a shorter distance for Priya, so it falls for a shorter time. Priya has the shorter reaction time.",
+    "source_ref": "DfE GCSE physics subject content DfE-P3.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain methods of measuring human reaction times and recall typical results",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:57:37Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:57:48Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,232 @@
+[
+  {
+    "id": "gcse-physics-3-3-2-0101",
+    "topic": "gcse-physics-3-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-3-2-lp-stopping-in-an-emergency",
+    "expected_seconds": 120,
+    "prompt": "A car travels at 20 m/s. The driver sees a hazard and brakes 0.7 s later. The car then travels a further 38 m while it is braking, and stops. How far does the car travel altogether, from the moment the driver sees the hazard? Give your answer in metres (m).",
+    "answer": { "value": "52", "unit": "m" },
+    "verify": { "expression": "20*0.7 + 38" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 20 × 0.7", "A1 for 14", "A1 for 52"],
+    "hint": "The car keeps moving at 20 m/s until the brakes go on.",
+    "explanation": "During the 0.7 s before the brakes go on, the car travels 20 × 0.7 = 14 m. It then travels 38 m while braking. Altogether it travels 14 + 38 = 52 m.",
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the factors which affect the distance required for road transport vehicles to come to rest in emergencies and the implications for safety",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:57:37Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T04:57:37Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:57:39Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-3-2-0102",
+    "topic": "gcse-physics-3-3-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-3-2-lp-stopping-in-an-emergency",
+    "expected_seconds": 60,
+    "prompt": "At a certain speed, a car needs 36 m to stop on a dry road. What does the Highway Code say about the distance it will need at the same speed in wet weather?",
+    "options": [
+      "It will need 36 m, the same distance",
+      "It will need about 40 m, a little more",
+      "It will need at least 72 m, double or more",
+      "It will need about 18 m, half as much"
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Tyres have less grip on a wet road. How big a difference does the Highway Code say this makes?",
+    "explanation": "The Highway Code says that in wet weather, stopping distances will be at least double those on dry roads. 2 × 36 = 72, so the car will need at least 72 m.",
+    "source_ref": "DfE GCSE physics subject content DfE-P3.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the factors which affect the distance required for road transport vehicles to come to rest in emergencies and the implications for safety",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Transport",
+        "title": "Safe Use of Automated Lane Keeping System (ALKS): Call for evidence, quoting the Highway Code",
+        "document_ref": "Rule 227 Wet weather",
+        "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/980644/Safe-Use-of-Automated-Lane-Keeping-System-ALKS-Call-for-Evidence-FINAL-accessible.pdf",
+        "location": "Rule 227 Wet weather (page 45)",
+        "quote": "In wet weather, stopping distances will be at least double those required for stopping on dry roads",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "5935d713c1a5e982d15ba46ca71c47f05b44c6eb58f94725d67a624dcbf0e1dc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:57:37Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:57:41Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 45 (sha256 5935d713c1a5e982d15ba46ca71c47f05b44c6eb58f94725d67a624dcbf0e1dc)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-3-2-0103",
+    "topic": "gcse-physics-3-3-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-3-2-lp-stopping-in-an-emergency",
+    "expected_seconds": 75,
+    "prompt": "A driver has been drinking alcohol. Think about the time between a hazard appearing and the driver pressing the brake. At a given speed, does the distance the car travels in that time increase, decrease or stay the same, compared with when the driver has had no alcohol?",
+    "answer": {
+      "accepted": [
+        "increase",
+        "increases",
+        "it increases",
+        "it increase",
+        "increased",
+        "gets longer",
+        "longer",
+        "goes up"
+      ]
+    },
+    "marks": 1,
+    "hint": "What does alcohol do to a person's reactions?",
+    "explanation": "Alcohol slows down reactions, so the driver takes longer to press the brake. The car is still moving at the same speed during that longer time, so it travels further.",
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "explain the factors which affect the distance required for road transport vehicles to come to rest in emergencies and the implications for safety",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Transport",
+        "title": "Enforcement Procedures against Drink Drivers and Other Offenders: A Consultation Document",
+        "document_ref": "Risk of driving with alcohol in the body",
+        "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/14959/drink-driving-consultation.pdf",
+        "location": "Risk of driving with alcohol in the body (page 18)",
+        "quote": "having slower reaction times, impaired multi-tasking and having their driving impaired in other ways, as alcohol concentrations increase",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "f394087922af97ce5f8a1f2b569f7c31dea7d4c6877305536738e38ff76c260c"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:57:37Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:57:43Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 18 (sha256 f394087922af97ce5f8a1f2b569f7c31dea7d4c6877305536738e38ff76c260c); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

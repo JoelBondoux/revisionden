@@ -280,6 +280,31 @@ an allowed host, and its gov.uk release page has the usual Open Government Licen
 manual's own introduction says it may not be copied or shared with unauthorised people and allows
 downloads for personal use only. Do not clear it on the strength of the footer.
 
+## Physics set 5a: road safety
+
+**12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/road/`: DfE-P3.3.1
+(3), 3.3.2 (3) and 3.3.3 (6, three for each of its two learning points). The calculations rest on
+the DfE GCSE text and equations, or on an equation given in the question. Two questions in 3.3.2 rest
+on facts the DfE names but does not state:
+
+- **Wet roads: Department for Transport, "Safe Use of Automated Lane Keeping System (ALKS): Call for
+  evidence"** (2020, page 45), which quotes Highway Code rule 227: "In wet weather, stopping
+  distances will be at least double those required for stopping on dry roads". © Crown copyright
+  2020, Open Government Licence v3.0 (page 2), not including logos or third-party material. The
+  source is about stopping distances, so the question is not about braking distances.
+- **Alcohol: Department for Transport, "Enforcement Procedures against Drink Drivers and Other
+  Offenders: A Consultation Document"** (November 2012, page 18), "having slower reaction times ...
+  as alcohol concentrations increase". © Crown copyright 2011, Open Government Licence (page 71),
+  not including logos or third-party material.
+
+Both are PDFs. The same facts are in the live Highway Code (rules 227 and 95), but the item quote
+check cannot confirm a web page that has no page number or specification code.
+
+**Gaps, no usable source, so no questions:** ways of measuring reaction time (questions describe the
+test in full instead), typical reaction times to recall, injuries caused by large decelerations, worn
+tyres and brakes, tiredness slowing reactions, and the Highway Code's stopping distance chart. The
+terms "thinking distance" and "braking distance" are not used until the owner approves a definition.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
