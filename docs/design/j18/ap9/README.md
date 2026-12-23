@@ -11,7 +11,8 @@ colours.
   ("Across 1, up 4."), never right or wrong before Check. 0109 also draws the item's own line,
   dashed.
 - **A10** (0101 2y = 6x + 8; 0103 4y − 2x = 12; 0110 x + 2y = 10): two points, each put into the
-  item's own equation as it moves ("(0, 3): 2 × 3 = 6 and 6 × 0 + 8 = 8, so it does not fit.").
+  item's own equation as it moves ("Second point (0, 3): 2 × 3 = 6 and 6 × 0 + 8 = 8, so it does
+  not fit.").
 - Any two different grid points on the item's line are right. Solved: the pupil's two points and
   step, then the item's explanation after "Another way:".
 - The point being moved has the heavier ring and its button is pressed; the pupil's line is solid,

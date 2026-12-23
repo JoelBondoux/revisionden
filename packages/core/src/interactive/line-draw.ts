@@ -192,11 +192,9 @@ export function liveText(task: LineTask, moved: readonly Point[], active: number
   const name = task.fixed ? 'Your point' : active === 0 ? 'First point' : 'Second point';
   const point = moved[active]!;
   const [p, q] = pointsOf(task, moved);
-  return [
-    `${name} at ${pointText(point)}.`,
-    ...(task.form ? [fitText(task, point)] : []),
-    stepText(p!, q!),
-  ].join(' ');
+  // A10 names the point once, in its equation check: "First point (0, 4): 2 × 4 = 8 ...".
+  const where = task.form ? `${name} ${fitText(task, point)}` : `${name} at ${pointText(point)}.`;
+  return where + ' ' + stepText(p!, q!);
 }
 
 /** What a solved puzzle says: the pupil's own line, then the item's way, set apart. */

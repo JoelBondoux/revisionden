@@ -45,6 +45,7 @@ function Grid({
   place,
   given,
   drawn,
+  beside = false,
 }: {
   marks: linePlotter.PlotTask['marks'];
   points: readonly Point[];
@@ -54,6 +55,8 @@ function Grid({
   /** AP9: a line the item gives, and the line through the pupil's points. */
   given?: lineDraw.Linear;
   drawn?: lineDraw.Linear;
+  /** Labels go beside their points rather than above or below them. */
+  beside?: boolean;
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const dragging = useRef(false);
@@ -109,13 +112,20 @@ function Grid({
       {marks.map(({ at: [x, y], label }) => (
         <g key={x + ',' + y} className="plot-mark" transform={`translate(${x} ${-y})`}>
           <rect x={-0.28} y={-0.28} width={0.56} height={0.56} transform="rotate(45)" />
-          <text
-            y={y < 0 || y >= RANGE - 1 ? 0.95 : -0.55}
-            textAnchor={ANCHORS[edge(x)]}
-            dx={edge(x) * 0.35}
-          >
-            {label ?? linePlotter.pointText([x, y])}
-          </text>
+          {beside ? (
+            // AP9: beside the point, clear of a steep line through it and the axis numbers.
+            <text x={0.45} y={0.2} textAnchor="start">
+              {label ?? linePlotter.pointText([x, y])}
+            </text>
+          ) : (
+            <text
+              y={y < 0 || y >= RANGE - 1 ? 0.95 : -0.55}
+              textAnchor={ANCHORS[edge(x)]}
+              dx={edge(x) * 0.35}
+            >
+              {label ?? linePlotter.pointText([x, y])}
+            </text>
+          )}
         </g>
       ))}
       {points.map((point, i) => (
@@ -299,6 +309,7 @@ function LinePuzzle({ lesson, index, next, task }: Props & { task: lineDraw.Line
             place={place}
             given={task.given}
             drawn={drawn}
+            beside
           />
         </div>
         {!done && points.length > 1 && (

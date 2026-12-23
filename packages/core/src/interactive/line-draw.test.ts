@@ -113,9 +113,7 @@ it('never says right or wrong in A9 before Check', () => {
       ],
       0,
     ),
-  ).toBe(
-    'First point at (0, 4). (0, 4): 2 × 4 = 8 and 6 × 0 + 8 = 8, so it fits. Across 3, down 4.',
-  );
+  ).toBe('First point (0, 4): 2 × 4 = 8 and 6 × 0 + 8 = 8, so it fits. Across 3, down 4.');
 });
 
 it('says what the pupil built, then the item’s explanation set apart', () => {

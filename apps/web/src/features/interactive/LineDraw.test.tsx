@@ -30,6 +30,10 @@ describe('drawing a line (AP9, A9 and A10)', () => {
     // 0104: (2, 1) is given; the pupil places one more point.
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(steep.prompt);
     expect(screen.queryByRole('button', { name: 'First point' })).toBeNull();
+    // The given point's label sits beside it, clear of the steep line and the axis numbers.
+    const label = screen.getByText('(2, 1)');
+    expect(label).toHaveAttribute('text-anchor', 'start');
+    expect(Number(label.getAttribute('x'))).toBeGreaterThan(0.3);
     await user.click(screen.getByRole('button', { name: 'Check' }));
     expect(status()).toHaveTextContent('Try again. First hint');
     await walk(user, [0, 0], [3, -2]);
@@ -78,11 +82,13 @@ describe('drawing a line (AP9, A9 and A10)', () => {
     const [twoY] = linePlotter.lessons.a10;
     await walk(user, [-3, 0], [-1, 1]);
     expect(status()).toHaveTextContent(
-      'First point at (−1, 1). (−1, 1): 2 × 1 = 2 and 6 × (−1) + 8 = 2, so it fits.',
+      'First point (−1, 1): 2 × 1 = 2 and 6 × (−1) + 8 = 2, so it fits.',
     );
     await choose(user, 'Second point');
     await walk(user, [3, 0], [0, 3]);
-    expect(status()).toHaveTextContent('(0, 3): 2 × 3 = 6 and 6 × 0 + 8 = 8, so it does not fit.');
+    expect(status()).toHaveTextContent(
+      'Second point (0, 3): 2 × 3 = 6 and 6 × 0 + 8 = 8, so it does not fit.',
+    );
     await user.click(screen.getByRole('button', { name: 'Check' }));
     expect(status()).toHaveTextContent('Try again. First hint');
     await user.click(screen.getByRole('button', { name: 'Up' }));
@@ -103,7 +109,7 @@ describe('drawing a line (AP9, A9 and A10)', () => {
     const grid = screen.getByRole('group', { name: 'Grid' });
     await choose(user, 'Second point');
     for (let i = 0; i < 6; i++) fireEvent.keyDown(grid, { key: 'ArrowLeft' });
-    expect(status()).toHaveTextContent('Second point at (−3, 0).');
+    expect(status()).toHaveTextContent('Second point (−3, 0):');
     expect(status()).toHaveTextContent('Both points are in the same place.');
     expect(screen.queryByTestId('drawn-line')).toBeNull();
   });
