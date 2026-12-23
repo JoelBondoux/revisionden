@@ -1,0 +1,472 @@
+[
+  {
+    "id": "gcse-physics-3-1-2-0101",
+    "topic": "gcse-physics-3-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-1-2-lp-everyday-accelerations",
+    "expected_seconds": 75,
+    "prompt": "A family car takes about 10 seconds to go from rest to 27 m/s. Which is the best estimate of its average acceleration?",
+    "options": ["About 0.3 m/s²", "About 3 m/s²", "About 30 m/s²", "About 300 m/s²"],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "By how much does the velocity change in each second?",
+    "explanation": "Acceleration = change in velocity ÷ time = 27 ÷ 10 = 2.7 m/s², which is about 3 m/s². In each second the car gets about 3 m/s faster.",
+    "relies_on": ["gcse-physics-result-acceleration"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "recall typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems; recall the acceleration in free fall and estimate the magnitudes of everyday accelerations",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "acceleration = change in velocity ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:41:35Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-1-2-0102",
+    "topic": "gcse-physics-3-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-1-2-lp-everyday-accelerations",
+    "expected_seconds": 120,
+    "prompt": "Which of these has the greatest average acceleration as it starts to move from rest?",
+    "options": [
+      "A train that reaches 30 m/s in 60 s",
+      "A bus that reaches 12 m/s in 10 s",
+      "A car that reaches 24 m/s in 8 s",
+      "A sprinter who reaches 8 m/s in 2 s"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "The highest final speed does not always win. How long does each one take to get there?",
+    "explanation": "Acceleration = change in velocity ÷ time. Train: 30 ÷ 60 = 0.5 m/s². Bus: 12 ÷ 10 = 1.2 m/s². Car: 24 ÷ 8 = 3 m/s². Sprinter: 8 ÷ 2 = 4 m/s². The sprinter has the greatest acceleration but the lowest final speed.",
+    "relies_on": ["gcse-physics-result-acceleration"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "recall typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems; recall the acceleration in free fall and estimate the magnitudes of everyday accelerations",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "acceleration = change in velocity ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:41:37Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-1-2-0103",
+    "topic": "gcse-physics-3-1-2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-1-2-lp-everyday-accelerations",
+    "expected_seconds": 45,
+    "prompt": "A stone is dropped near the Earth's surface. Air resistance is so small that it can be ignored. What is the approximate acceleration of the stone as it falls? Give your answer in metres per second squared (m/s²).",
+    "answer": { "value": "9.8", "tolerance": 0.2, "unit": "m/s²" },
+    "verify": { "expression": "9.81" },
+    "marks": 1,
+    "mark_scheme": ["B1 for a value from 9.6 to 10"],
+    "hint": "This is the acceleration in free fall. It is one of the values you need to remember.",
+    "explanation": "The acceleration in free fall near the Earth's surface is about 9.8 m/s². Rounding it to 10 m/s² is also accepted here. It means that the stone gets about 10 m/s faster in every second.",
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "recall typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems; recall the acceleration in free fall and estimate the magnitudes of everyday accelerations",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Rail Accident Investigation Branch, Department for Transport",
+        "title": "Derailment of a freight train at Carrbridge, Badenoch and Strathspey, 4 January 2010",
+        "document_ref": "Report 03/2011, February 2011 (Crown copyright 2011)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8031aa40f0b62302692112/110224_R032011_Carrbridge.pdf",
+        "location": "Footnote 17 (page 24)",
+        "quote": "a freely falling object, which is taken to be 9.81 m/s²",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "806e134341505afde771db5c277115d9323b38eb6bc8f5b59e0f76cc87f24964"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:41:39Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 24 (sha256 806e134341505afde771db5c277115d9323b38eb6bc8f5b59e0f76cc87f24964)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-1-2-0104",
+    "topic": "gcse-physics-3-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-1-2-lp-typical-speeds",
+    "expected_seconds": 100,
+    "prompt": "A student walks to school at a typical walking speed. The walk takes 20 minutes. Which is the best estimate of the distance?",
+    "options": ["About 1.6 km", "About 160 m", "About 26 m", "About 16 km"],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "What is a typical walking speed in metres per second? How many seconds are there in 20 minutes?",
+    "explanation": "A typical walking speed is about 1.3 m/s, and 20 minutes is 20 × 60 = 1200 s. The distance is about 1.3 × 1200 = 1560 m, which is about 1.6 km.",
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "recall typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems; recall the acceleration in free fall and estimate the magnitudes of everyday accelerations",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Transport",
+        "title": "Journey Time Statistics: Notes and Definitions",
+        "document_ref": "2019",
+        "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/853603/notes-and-definitions.pdf",
+        "location": "Walking speed (page 5)",
+        "quote": "Walking speed on road/path network of 4.8km/h",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "c518e54019f19392ae0a378766b036fd3a0b0feb4034bff52588f44f8bd4de17"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:41:41Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 5 (sha256 c518e54019f19392ae0a378766b036fd3a0b0feb4034bff52588f44f8bd4de17); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-1-2-0105",
+    "topic": "gcse-physics-3-1-2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-1-2-lp-typical-speeds",
+    "expected_seconds": 45,
+    "prompt": "Give a typical speed for a person cycling through a town on a level road. Give your answer in metres per second (m/s).",
+    "answer": { "value": "5.6", "tolerance": 1.15, "unit": "m/s" },
+    "verify": { "expression": "12.5*1609.344/3600" },
+    "marks": 1,
+    "mark_scheme": ["B1 for a value from 4.5 to 6.7"],
+    "hint": "A cyclist is several times faster than a person walking, but slower than most cars.",
+    "explanation": "Cyclists in towns average between 10 and 15 miles per hour, which is about 4.5 to 6.7 m/s. Any value in that range is right, such as 5 or 6 m/s.",
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "recall typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems; recall the acceleration in free fall and estimate the magnitudes of everyday accelerations",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Transport",
+        "title": "Cycle Infrastructure Design",
+        "document_ref": "Local Transport Note 1/20, July 2020",
+        "url": "https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf",
+        "location": "Paragraph 5.1.2 (page 39)",
+        "quote": "Urban cycling speed averages between",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Transport",
+        "title": "Cycle Infrastructure Design",
+        "document_ref": "Local Transport Note 1/20, July 2020",
+        "url": "https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf",
+        "location": "Paragraph 5.1.2 (page 39)",
+        "quote": "10mph and 15mph",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:41:45Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 39 (sha256 5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b); citation 3: found on page 39 (sha256 5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-1-2-0106",
+    "topic": "gcse-physics-3-1-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-1-2-lp-typical-speeds",
+    "expected_seconds": 90,
+    "prompt": "Three people travel along the same level road. In 10 seconds, P covers 13 m, Q covers 55 m and R covers 250 m. One is walking, one is cycling and one is in a car. Which one is most likely to be cycling? Answer P, Q or R.",
+    "answer": { "accepted": ["Q", "person Q"] },
+    "marks": 1,
+    "hint": "Work out each speed, then compare it with the typical speeds you know.",
+    "explanation": "P travels at 13 ÷ 10 = 1.3 m/s, a typical walking speed. Q travels at 55 ÷ 10 = 5.5 m/s, a typical cycling speed. R travels at 250 ÷ 10 = 25 m/s, much faster than either. Q is most likely to be cycling.",
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "recall typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems; recall the acceleration in free fall and estimate the magnitudes of everyday accelerations",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Transport",
+        "title": "Journey Time Statistics: Notes and Definitions",
+        "document_ref": "2019",
+        "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/853603/notes-and-definitions.pdf",
+        "location": "Walking speed (page 5)",
+        "quote": "Walking speed on road/path network of 4.8km/h",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "c518e54019f19392ae0a378766b036fd3a0b0feb4034bff52588f44f8bd4de17"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Transport",
+        "title": "Cycle Infrastructure Design",
+        "document_ref": "Local Transport Note 1/20, July 2020",
+        "url": "https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf",
+        "location": "Paragraph 5.1.2 (page 39)",
+        "quote": "Urban cycling speed averages between",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Transport",
+        "title": "Cycle Infrastructure Design",
+        "document_ref": "Local Transport Note 1/20, July 2020",
+        "url": "https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf",
+        "location": "Paragraph 5.1.2 (page 39)",
+        "quote": "10mph and 15mph",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:41:49Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 5 (sha256 c518e54019f19392ae0a378766b036fd3a0b0feb4034bff52588f44f8bd4de17); citation 3: found on page 39 (sha256 5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b); citation 4: found on page 39 (sha256 5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b); citation 5: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

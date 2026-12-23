@@ -1,0 +1,232 @@
+[
+  {
+    "id": "gcse-physics-3-1-4-0101",
+    "topic": "gcse-physics-3-1-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-1-4-lp-speed-and-acceleration-from-measurements",
+    "expected_seconds": 120,
+    "prompt": "A student uses a stopwatch to time a toy car as it travels 1.5 m along the floor. The three repeat times are 2.8 s, 3.1 s and 3.1 s. Use the mean time to calculate the average speed of the car. Give your answer in metres per second (m/s).",
+    "answer": { "value": "0.5", "unit": "m/s" },
+    "verify": { "expression": "1.5/((2.8 + 3.1 + 3.1)/3)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for (2.8 + 3.1 + 3.1) ÷ 3", "M1 for 1.5 ÷ 3", "A1 for 0.5"],
+    "hint": "Find the mean of the three times first.",
+    "explanation": "The mean time is (2.8 + 3.1 + 3.1) ÷ 3 = 9.0 ÷ 3 = 3.0 s. The average speed is distance ÷ time = 1.5 ÷ 3.0 = 0.5 m/s.",
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "make measurements of distances and times, calculate speeds, and make and use graphs of these to determine the speeds and accelerations involved.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:41:29Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-1-4-0102",
+    "topic": "gcse-physics-3-1-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-1-4-lp-speed-and-acceleration-from-measurements",
+    "expected_seconds": 90,
+    "prompt": "A runner's distance from the start is recorded every 10 s. At 0 s it is 0 m, at 10 s it is 40 m, at 20 s it is 95 m, at 30 s it is 140 m and at 40 s it is 190 m. In which 10 s interval was the runner's average speed greatest?",
+    "options": ["From 0 s to 10 s", "From 10 s to 20 s", "From 20 s to 30 s", "From 30 s to 40 s"],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Look at how far the runner goes in each interval, not at the total distance so far.",
+    "explanation": "The distances covered in each interval are 40 m, 95 − 40 = 55 m, 140 − 95 = 45 m and 190 − 140 = 50 m. Every interval lasts 10 s, so the speed is greatest where the distance is greatest: from 10 s to 20 s.",
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "make measurements of distances and times, calculate speeds, and make and use graphs of these to determine the speeds and accelerations involved.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:41:31Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-1-4-0103",
+    "topic": "gcse-physics-3-1-4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-1-4-lp-speed-and-acceleration-from-measurements",
+    "expected_seconds": 180,
+    "prompt": "A trolley speeds up as it rolls down a ramp. A card on the trolley is 0.1 m long. The card takes 0.2 s to pass through one light gate and, 3 s later, 0.05 s to pass through a second light gate. Use the average speed of the card at each gate as the speed of the trolley there. Calculate the average acceleration of the trolley between the gates. Give your answer in metres per second squared (m/s²).",
+    "answer": { "value": "0.5", "unit": "m/s²" },
+    "verify": { "expression": "(0.1/0.05 - 0.1/0.2)/3" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for 0.1 ÷ 0.2 or 0.1 ÷ 0.05",
+      "A1 for 0.5 and 2",
+      "M1 for (2 − 0.5) ÷ 3",
+      "A1 for 0.5"
+    ],
+    "hint": "The length of the card and the time it takes to pass give the speed at each gate.",
+    "explanation": "At the first gate the speed is 0.1 ÷ 0.2 = 0.5 m/s. At the second gate it is 0.1 ÷ 0.05 = 2 m/s. The change in velocity is 2 − 0.5 = 1.5 m/s in 3 s, so the acceleration is 1.5 ÷ 3 = 0.5 m/s².",
+    "relies_on": ["gcse-physics-result-distance-speed-time", "gcse-physics-result-acceleration"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "make measurements of distances and times, calculate speeds, and make and use graphs of these to determine the speeds and accelerations involved.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "acceleration = change in velocity ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:41:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:41:33Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
