@@ -2595,6 +2595,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP7b adds R4 (ratio notation) to the bar model, draft serving only: 0110 (how many parts in
   2 : 7, answered by the split), then a two-bar grouping view for 0101 (12 : 18 in simplest form)
   and 0111 (3 : 12 as 1 : n). Only the grouping the question asks for is accepted.
+- Bar-model shares are solid colours from each look, not stripes or dots (owner, 23 Dec): a strong
+  and a light tint of the look's primary (in dark looks, a deeper shade of the surface for the
+  second share). Left-over blocks are empty with a dashed outline. Labels and rows keep meaning off
+  colour alone.
 - AP4 adds a reusable bar-model puzzle, first for GCSE Maths Higher R5 (dividing in a ratio),
   draft serving only (its sources 0111, 0112 and 0101 are drafts), same one-topic weak-spot
   rule. Split the bar, value one part, pick the share. Text comes from the items (prompt, hint,

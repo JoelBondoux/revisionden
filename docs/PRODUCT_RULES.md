@@ -691,8 +691,12 @@ question, the normal lesson runs. Only ordinary answers count.
 Puzzle text states only maths a source item states (lead ruling, 22 Dec): the prompt is the
 item's own, every hint is the item's own hint, a solved puzzle shows the item's explanation, and
 anything else is interface text that states no maths. Core and component tests reject digits,
-relation symbols and maths words in interface text. The two shares are hatched and dotted, each
-with a label, never colour alone. Nothing is stored per move.
+relation symbols and maths words in interface text. The two shares are solid colours from the
+look (owner, 23 Dec): a strong and a light tint of its primary, or in dark looks a deeper shade of
+its surface for the second share, so they differ in lightness. Each share also has its own label
+and, in the two-bar view, its own row, so meaning never rests on colour alone. Text on a fill reads
+4.5:1, and edges, group outlines and unit lines 3:1, in every look, light and dark
+(`e2e/tests/bar-model-fills.spec.ts`). Nothing is stored per move.
 
 AP7 reuses the bar model for N11 (0007, 0001, 0005) and N12 (0008, 0001, 0007), same rules. A
 fraction question (N11 0007, 0001) has no value stage and reads each share as a fraction of the
@@ -711,8 +715,8 @@ both, and the pupil chooses a group size. The live line works out what the group
 6: 12 is 2 groups and 18 is 3 groups, so 12 : 18 = 2 : 3.", or which bar leaves blocks over;
 `groupText`). Only the grouping the question asks for is right (`judgeGroups`): simplest form when
 the group counts share no factor, 1 : n when the first bar is one group, so the solved text is the
-item's explanation. Left-over blocks are dashed and hatched, groups are outlined, never colour
-alone.
+item's explanation. Left-over blocks are empty with a dashed outline, and groups are outlined,
+never colour alone.
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true
