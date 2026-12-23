@@ -6,7 +6,7 @@ import * as draw from './line-draw';
 import * as curves from './curve-reader';
 import * as turns from './angle-turner';
 
-export const topics = ['a8', 'a9', 'a10', 'a12', 'g3'] as const;
+export const topics = ['a8', 'a9', 'a10', 'a12', 'g3', 'g7', 'g8'] as const;
 export type Topic = (typeof topics)[number];
 /** The grid runs from −RANGE to RANGE on both axes. */
 export const RANGE = 5;
@@ -24,6 +24,16 @@ export interface PlotTask {
   marks: readonly { at: Point; label?: string }[];
   /** The item's own explanation, shown once the puzzle is solved. */
   explanation: string;
+  /** AP14: the question turns or enlarges about the origin, so the centre is drawn. */
+  centre?: true;
+  /** AP14: the mirror line a reflection names (y = x), and its label as the item writes it. */
+  mirror?: draw.Linear;
+  mirrorLabel?: string;
+  /**
+   * AP14 (G8): the position after the first move, only where the item's own explanation names it.
+   * A pupil who stops there is told where their point is, never that it is nearly right.
+   */
+  middle?: Point;
 }
 
 /**
@@ -60,6 +70,10 @@ export const ui = {
   retry: 'Try again.',
   grid: 'Grid',
   start: 'Start',
+  g7: 'Move the point',
+  g8: 'Moves in turn',
+  centre: 'Centre',
+  yours: 'Your point is at',
 } as const;
 
 /** AP9 (A9, A10): a line through points the pupil places, in `line-draw.ts`. */
@@ -105,6 +119,74 @@ const a8: readonly [PlotTask, PlotTask, PlotTask] = [
       'The fourth corner lines up with the other corners. It has the same x-coordinate as (−2, 3) and the same y-coordinate as (5, −1), so it is (−2, −1).',
   },
 ];
+/**
+ * AP14 (G7, G8): the point the question moves starts on its labelled start mark, and the pupil
+ * moves it to the image. Only the final position is judged.
+ */
+const from = (at: Point) => ({ start: at, marks: [{ at, label: ui.start }] });
+const g7: readonly [PlotTask, PlotTask, PlotTask] = [
+  {
+    source: 'gcse-maths-h-g7-0101',
+    prompt: 'The point (3, 5) is reflected in the x-axis. Write down the coordinates of its image.',
+    ...from([3, 5]),
+    target: [3, -5],
+    explanation:
+      'Reflecting in the x-axis keeps the x-coordinate and changes the sign of the y-coordinate: (3, −5).',
+  },
+  {
+    source: 'gcse-maths-h-g7-0104',
+    prompt:
+      'The point (5, 2) is rotated 90° clockwise about the origin. Write down the coordinates of its image.',
+    ...from([5, 2]),
+    target: [2, -5],
+    centre: true,
+    explanation:
+      'A quarter turn clockwise about the origin takes (x, y) to (y, −x), so (5, 2) goes to (2, −5).',
+  },
+  {
+    source: 'gcse-maths-h-g7-0108',
+    prompt:
+      'The point (2, 1) is enlarged by scale factor −2 with centre (0, 0). Write down the coordinates of its image.',
+    ...from([2, 1]),
+    target: [-4, -2],
+    centre: true,
+    explanation:
+      'Multiply both coordinates by −2: (−4, −2). A negative scale factor puts the image on the other side of the centre.',
+  },
+];
+const g8: readonly [PlotTask, PlotTask, PlotTask] = [
+  {
+    source: 'gcse-maths-h-g8-0101',
+    prompt:
+      'The point (2, 3) is reflected in the x-axis, and then its image is reflected in the y-axis. Write down the final coordinates.',
+    ...from([2, 3]),
+    target: [-2, -3],
+    middle: [2, -3],
+    explanation: 'Reflect in the x-axis: (2, −3). Then reflect in the y-axis: (−2, −3).',
+  },
+  {
+    source: 'gcse-maths-h-g8-0103',
+    prompt:
+      'The point (1, 4) is translated 3 right, then 2 down, then 1 left. Write down the final coordinates.',
+    ...from([1, 4]),
+    target: [3, 2],
+    explanation: 'Overall it moves 3 − 1 = 2 right and 2 down: (1 + 2, 4 − 2) = (3, 2).',
+  },
+  {
+    source: 'gcse-maths-h-g8-0105',
+    prompt:
+      'The point (5, 1) is reflected in the line y = x, and then its image is rotated 180° about the origin. Write down the final coordinates.',
+    ...from([5, 1]),
+    target: [-1, -5],
+    centre: true,
+    mirror: { x: -1, y: 1, c: 0 },
+    mirrorLabel: 'y = x',
+    middle: [1, 5],
+    explanation:
+      'Reflecting in y = x swaps the coordinates: (1, 5). A half turn about the origin changes both signs: (−1, −5).',
+  },
+];
+
 /** Three puzzles a topic: points (A8), lines (A9, A10), then curves (A12). */
 export const lessons = {
   a8,
@@ -112,6 +194,8 @@ export const lessons = {
   a10: draw.lessons.a10,
   a12: curves.lessons,
   g3: turns.lessons,
+  g7,
+  g8,
 };
 
 /** The line-plotter topic behind a GCSE Maths Higher topic id, if it has one. */
@@ -142,3 +226,11 @@ export const judge = (task: PlotTask, [x, y]: Point) =>
   x === task.target[0] && y === task.target[1];
 const signed = (n: number) => String(n).replace('-', '−');
 export const pointText = ([x, y]: Point) => '(' + signed(x) + ', ' + signed(y) + ')';
+
+/** AP14: right at the item's answer; 'middle' only at a middle position the item names. */
+export function verdict(task: PlotTask, p: Point): 'right' | 'middle' | 'wrong' {
+  if (judge(task, p)) return 'right';
+  return task.middle && p[0] === task.middle[0] && p[1] === task.middle[1] ? 'middle' : 'wrong';
+}
+/** What a pupil who stopped at a middle position is told: where their point is, nothing more. */
+export const middleText = (p: Point) => ui.yours + ' ' + pointText(p) + '.';

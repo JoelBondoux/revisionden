@@ -28,7 +28,7 @@ function Stretch({ line, id }: { line: lineDraw.Linear; id: string }) {
   return (
     <line
       data-testid={id}
-      className={id === 'given-line' ? 'plot-given' : 'plot-drawn'}
+      className={id === 'drawn-line' ? 'plot-drawn' : 'plot-given'}
       x1={a[0]}
       y1={-a[1]}
       x2={b[0]}
@@ -47,6 +47,8 @@ function Grid({
   given,
   drawn,
   beside = false,
+  centre = false,
+  mirror,
 }: {
   marks: linePlotter.PlotTask['marks'];
   points: readonly Point[];
@@ -58,6 +60,9 @@ function Grid({
   drawn?: lineDraw.Linear;
   /** Labels go beside their points rather than above or below them. */
   beside?: boolean;
+  /** AP14: the centre a turn or enlargement is about, and a mirror line the question names. */
+  centre?: boolean;
+  mirror?: { line: lineDraw.Linear; label: string };
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const one = useOnePointer();
@@ -107,6 +112,30 @@ function Grid({
         y
       </text>
       {given && <Stretch line={given} id="given-line" />}
+      {mirror && (
+        <>
+          <Stretch line={mirror.line} id="mirror-line" />
+          <text
+            data-testid="mirror-label"
+            className="plot-name plot-mirror"
+            x={-RANGE + 0.2}
+            y={RANGE - 2.6}
+            textAnchor="start"
+          >
+            {mirror.label}
+          </text>
+        </>
+      )}
+      {centre && (
+        // The centre: a ring with a cross, labelled, so it never reads as a point to place.
+        <g data-testid="centre" className="plot-centre">
+          <circle r={0.3} />
+          <path d="M -0.3 0 H 0.3 M 0 -0.3 V 0.3" />
+          <text x={-0.35} y={-0.4} textAnchor="end">
+            {ui.centre}
+          </text>
+        </g>
+      )}
       {drawn && <Stretch line={drawn} id="drawn-line" />}
       {marks.map(({ at: [x, y], label }) => (
         <g key={x + ',' + y} className="plot-mark" transform={`translate(${x} ${-y})`}>
@@ -118,7 +147,7 @@ function Grid({
             </text>
           ) : (
             <text
-              y={y < 0 || y >= RANGE - 1 ? 0.95 : -0.55}
+              y={y < 0 || y >= RANGE - 1 ? 1.05 : -0.62}
               textAnchor={ANCHORS[edge(x)]}
               dx={edge(x) * 0.35}
             >
@@ -168,7 +197,10 @@ function PointPuzzle({ lesson, index, next, task }: Props & { task: linePlotter.
   }
   function check() {
     setShowHint(false);
-    if (!linePlotter.judge(task, point)) return setMessage(ui.retry + ' ' + hint);
+    const verdict = linePlotter.verdict(task, point);
+    // AP14: at a middle position the item names, say only where the point is, then the hint.
+    if (verdict === 'middle') return setMessage(linePlotter.middleText(point) + ' ' + hint);
+    if (verdict === 'wrong') return setMessage(ui.retry + ' ' + hint);
     setDone(true);
     setMessage(task.explanation);
   }
@@ -187,7 +219,14 @@ function PointPuzzle({ lesson, index, next, task }: Props & { task: linePlotter.
           tabIndex={0}
           onKeyDown={onKey}
         >
-          <Grid marks={task.marks} points={[point]} done={done} place={place} />
+          <Grid
+            marks={task.marks}
+            points={[point]}
+            done={done}
+            place={place}
+            centre={task.centre}
+            mirror={task.mirror && { line: task.mirror, label: task.mirrorLabel ?? '' }}
+          />
         </div>
         {!done && (
           <div className="plot-moves" role="group" aria-label={ui.point}>

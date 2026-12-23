@@ -12,7 +12,7 @@ const moves = [
 
 async function open(
   page: import('@playwright/test').Page,
-  topic: 'a8' | 'a9' | 'a10' | 'a12' | 'g3' = 'a8',
+  topic: 'a8' | 'a9' | 'a10' | 'a12' | 'g3' | 'g7' | 'g8' = 'a8',
 ) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
@@ -889,4 +889,112 @@ test('only the main mouse button picks the handle up (AP13)', async ({ page }) =
   await page.mouse.move(hx + 60, hy - 60, { steps: 6 });
   await page.mouse.up({ button: 'right' });
   await expect(status).toContainText('x = 140°.');
+});
+
+// AP14: transformations (G7, G8) on the grid's point puzzle.
+test.describe('transformations on the grid (AP14)', () => {
+  /** Boxes of the drawn labels that must stay readable: each one clear of the others. */
+  const labelClashes = (page: import('@playwright/test').Page) =>
+    page.evaluate(() => {
+      const svg = document.querySelector('.plot-grid') as SVGSVGElement;
+      const boxes = Array.from(
+        svg.querySelectorAll<SVGGraphicsElement>(
+          '.plot-tick text, .plot-name, .plot-mark text, .plot-centre text, .plot-point .plot-ring',
+        ),
+      ).map((el) => ({ name: el.textContent || 'your point', b: el.getBoundingClientRect(), el }));
+      const out: string[] = [];
+      for (const [i, a] of boxes.entries())
+        for (const c of boxes.slice(i + 1)) {
+          const [p, q] = [a.b, c.b];
+          // The pupil's point may sit over the grid's own numbers, as on every grid puzzle.
+          const tick = (e: Element) => e.closest('.plot-tick') !== null;
+          if ((tick(a.el) && c.name === 'your point') || (tick(c.el) && a.name === 'your point'))
+            continue;
+          if (
+            p.x < q.x + q.width &&
+            q.x < p.x + p.width &&
+            p.y < q.y + q.height &&
+            q.y < p.y + p.height
+          )
+            out.push(a.name + ' / ' + c.name);
+        }
+      return out;
+    });
+
+  for (const topic of ['g7', 'g8'] as const)
+    test(`${topic}: every label stays clear and the page fits at 320 px with 200% text`, async ({
+      page,
+    }) => {
+      test.skip(page.viewportSize()!.width !== 390, 'one layout check is enough');
+      const area = await open(page, topic);
+      await area.locator('.plot-grid').waitFor();
+      const press = (name: string) =>
+        area.getByRole('button', { name, exact: true }).press('Enter');
+      const bad: string[] = [];
+      const targets =
+        topic === 'g7'
+          ? [
+              [3, -5],
+              [2, -5],
+              [-4, -2],
+            ]
+          : [
+              [-2, -3],
+              [3, 2],
+              [-1, -5],
+            ];
+      const starts =
+        topic === 'g7'
+          ? [
+              [3, 5],
+              [5, 2],
+              [2, 1],
+            ]
+          : [
+              [2, 3],
+              [1, 4],
+              [5, 1],
+            ];
+      for (const [i, [tx, ty]] of targets.entries()) {
+        const [sx, sy] = starts[i]!;
+        for (const c of await labelClashes(page)) bad.push(`puzzle ${i + 1} at start: ${c}`);
+        for (let n = 0; n < Math.abs(tx! - sx!); n++) await press(tx! < sx! ? 'Left' : 'Right');
+        for (let n = 0; n < Math.abs(ty! - sy!); n++) await press(ty! < sy! ? 'Down' : 'Up');
+        for (const c of await labelClashes(page)) bad.push(`puzzle ${i + 1} at answer: ${c}`);
+        await press('Check');
+        await expect(area.getByRole('status')).toContainText('Spot on!');
+        if (i < 2) await press('Next puzzle');
+      }
+      expect(bad).toEqual([]);
+      await page.setViewportSize({ width: 320, height: 844 });
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        320,
+      );
+    });
+
+  test('a touch on the start mark picks up the pupil point and drags it to the image', async ({
+    page,
+  }) => {
+    test.skip(!(await page.evaluate(() => 'ontouchstart' in window)), 'touch is a phone matter');
+    const area = await open(page, 'g7');
+    await area.locator('.plot-grid').waitFor();
+    await page.waitForLoadState('networkidle');
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (
+      type: 'touchStart' | 'touchMove' | 'touchEnd',
+      touchPoints: { x: number; y: number; id: number }[],
+    ) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+    const grid = (await area.locator('.plot-grid').boundingBox())!;
+    // The grid spans −5.9 to 5.9 units.
+    const at = (x: number, y: number) => ({
+      x: grid.x + ((x + 5.9) / 11.8) * grid.width,
+      y: grid.y + ((5.9 - y) / 11.8) * grid.height,
+      id: 1,
+    });
+    await touch('touchStart', [at(3, 5)]);
+    for (let y = 5; y >= -5; y--) await touch('touchMove', [at(3, y)]);
+    await touch('touchEnd', [at(3, -5)]);
+    await expect(area.getByRole('status')).toContainText('Point at (3, −5).');
+  });
 });
