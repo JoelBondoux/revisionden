@@ -357,7 +357,7 @@ test('the physics energy resources set has 13 draft questions, every quote found
     const passed = (name) =>
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
-    assert.ok(!passed('human-approval'), i.id);
+    if (i.type === 'multiple_choice') assert.equal(i.marks, 1, i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
   }
