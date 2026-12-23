@@ -2,6 +2,7 @@ import { it, expect } from 'vitest';
 import * as plot from './line-plotter';
 import a8 from '../../../../content/items/gcse-maths-higher/algebra/a8.json';
 import * as draw from './line-draw';
+import * as curves from './curve-reader';
 
 const items = [...a8];
 const plain = (s: string) => s.replaceAll('−', '-');
@@ -76,6 +77,17 @@ it('serves the A9 and A10 line drawings as line-plotter topics (AP9)', () => {
     for (const task of plot.lessons[topic]) expect(plot.isLine(task)).toBe(true);
   }
   for (const task of plot.lessons.a8) expect(plot.isLine(task)).toBe(false);
-  expect(plot.allSources()).toHaveLength(9);
+  expect(plot.allSources().length).toBeGreaterThanOrEqual(9);
   expect(plot.shownSources('gcse-maths-h-a10')).toEqual(draw.lessons.a10.map((t) => t.source));
+});
+
+it('serves the A12 curve readers as a line-plotter topic (AP10)', () => {
+  expect(plot.lessons.a12).toBe(curves.lessons);
+  expect(plot.plotTopicOf('gcse-maths-h-a12')).toBe('a12');
+  for (const task of plot.lessons.a12) {
+    expect(plot.isCurve(task)).toBe(true);
+    expect(plot.isLine(task)).toBe(false);
+  }
+  for (const task of plot.lessons.a9) expect(plot.isCurve(task)).toBe(false);
+  expect(plot.allSources()).toHaveLength(12);
 });

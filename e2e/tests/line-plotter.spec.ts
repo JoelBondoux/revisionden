@@ -10,7 +10,10 @@ const moves = [
   { keys: ['Left', 'Left', 'Down'], at: '(−2, −1)' },
 ];
 
-async function open(page: import('@playwright/test').Page, topic: 'a8' | 'a9' | 'a10' = 'a8') {
+async function open(
+  page: import('@playwright/test').Page,
+  topic: 'a8' | 'a9' | 'a10' | 'a12' = 'a8',
+) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
   await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
@@ -312,4 +315,150 @@ test('drawn and given lines stand out 3:1 from the card in every look (AP9)', as
     }
   }
   expect(low).toEqual([]);
+});
+
+// AP10: A12 curve readers by keyboard: y = x³ at −2, the graph through (0, 1), sine at 270°.
+test('a12 curve readers work by keyboard, fit the screen and record no moves', async ({ page }) => {
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  const area = await open(page, 'a12');
+  const status = area.getByRole('status');
+  const press = async (name: string, times = 1) => {
+    for (let n = 0; n < times; n++) {
+      const b = area.getByRole('button', { name, exact: true });
+      await expect(b).toBeInViewport({ ratio: 1 });
+      await b.press('Enter');
+    }
+  };
+  const fits = async () => {
+    if (page.viewportSize()!.width === 390)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        845,
+      );
+  };
+  await press('Left', 3);
+  await press('Check');
+  // The reading is set with the slider's own keys.
+  const slider = area.getByRole('slider', { name: 'Your reading' });
+  await slider.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(slider).toHaveAttribute('aria-valuetext', 'y = −8');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await fits();
+  const audit = await axeWhenSettled(page, (b) => b.include('.line-plotter').withTags(WCAG_TAGS));
+  expect(audit.violations).toEqual([]);
+  await press('Next puzzle');
+  await press('y = 2ˣ');
+  await press('Right');
+  await press('Pick this graph');
+  await expect(status).toContainText('Spot on!');
+  await fits();
+  await press('Next puzzle');
+  await press('Right', 9);
+  await press('Check');
+  await press('Higher');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await fits();
+  await press('Try a question');
+  await expect(page.getByText('Ordinary question')).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
+test('a12 curve reader fits 320 px with 200% text, with full-size targets', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  const area = await open(page, 'a12');
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  for (const name of ['Left', 'Left', 'Left', 'Check', 'Higher']) {
+    const b = area.getByRole('button', { name, exact: true });
+    await b.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(b).toBeInViewport({ ratio: 1 });
+    const box = (await b.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    await b.press('Enter');
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('curve, gridlines, guides and numbers stand out from the card in every look (AP10)', async ({
+  page,
+}) => {
+  test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
+  const low: string[] = [];
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    const area = await open(page, 'a12');
+    // At x = −3 the cube is below the grid; one step on, the guides show.
+    await area.getByRole('button', { name: 'Right', exact: true }).press('Enter');
+    await area.locator('.curve-guides').waitFor();
+    await page.waitForLoadState('networkidle');
+    for (const look of LOOKS) {
+      await page.evaluate((effectStyle) => {
+        document.documentElement.dataset.effectStyle = effectStyle;
+      }, look);
+      await settle(page);
+      const ratios = await page.evaluate(() => {
+        const ctx = document.createElement('canvas').getContext('2d')!;
+        const rgb = (css: string, under = 'white') => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = under;
+          ctx.fillRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+        };
+        const lum = (c: number[]) => {
+          const [r, g, b] = c.map((v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const ratio = (a: number[], b: number[]) => {
+          const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+          return (x! + 0.05) / (y! + 0.05);
+        };
+        const card = getComputedStyle(document.querySelector('.plot-card')!).backgroundColor;
+        const paint = (sel: string, prop: 'stroke' | 'fill') =>
+          rgb(getComputedStyle(document.querySelector(sel)!)[prop], card);
+        return {
+          curve: ratio(paint('.curve-line', 'stroke'), rgb(card)),
+          gridline: ratio(paint('.plot-gridline', 'stroke'), rgb(card)),
+          guide: ratio(paint('.curve-guides line', 'stroke'), rgb(card)),
+          number: ratio(paint('.curve-number', 'fill'), rgb(card)) / 1.5,
+        };
+      });
+      // Lines need 3:1; numbers are text, 4.5:1 (so 3:1 once divided by 1.5).
+      for (const [part, value] of Object.entries(ratios))
+        if (value < 3) low.push(`${look} ${theme} ${part} ${value.toFixed(2)}`);
+    }
+  }
+  expect(low).toEqual([]);
+});
+
+test('a12 marker can be dragged along the curve, snapping to the nearest stop', async ({
+  page,
+}) => {
+  const area = await open(page, 'a12');
+  const status = area.getByRole('status');
+  const graph = area.locator('.curve-graph');
+  await expect(area.getByTestId('marker')).toBeVisible();
+  const box = (await graph.boundingBox())!;
+  // The plotting area runs from 44 to 288 of 300 across; x = −2 is a sixth of the way along.
+  const across = (x: number) => box.x + ((44 + ((x + 3) / 6) * 244) / 300) * box.width;
+  const mid = box.y + box.height / 2;
+  await page.mouse.move(across(1), mid);
+  await page.mouse.down();
+  await page.mouse.move(across(-1.8), mid, { steps: 6 });
+  await page.mouse.up();
+  await expect(status).toContainText('x = −2.');
+  await expect(area.getByTestId('marker')).toHaveAttribute('data-x', '-2');
+  // The buttons still work after a drag.
+  await area.getByRole('button', { name: 'Right', exact: true }).press('Enter');
+  await expect(status).toContainText('x = −1.');
 });
