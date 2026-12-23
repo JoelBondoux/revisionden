@@ -30,9 +30,12 @@ describe('GCSE physics energy resources questions, as a student types the answer
     },
   );
 
-  it.each(['wind farm', 'solar farm', ''])('marks "%s" wrong', (typed) => {
-    expect(word('gcse-physics-1-2-5-0103', typed)).toBe(false);
-  });
+  it.each(['wind farm', 'solar farm', 'not nuclear', 'nuclear and solar', ''])(
+    'marks "%s" wrong',
+    (typed) => {
+      expect(word('gcse-physics-1-2-5-0103', typed)).toBe(false);
+    },
+  );
 
   it.each([
     ['gcse-physics-1-2-6-0101', '87.4 TWh', true],
@@ -44,7 +47,12 @@ describe('GCSE physics energy resources questions, as a student types the answer
     ['gcse-physics-1-3-1-0103', '60%', true],
     ['gcse-physics-2-5-2-0102', '3', true],
     ['gcse-physics-2-5-2-0103', '24', true],
+    ['gcse-physics-2-5-2-0103', '24 times', true],
     ['gcse-physics-2-5-2-0103', '25', false],
+    ['gcse-physics-2-5-2-0103', '25 times', false],
+    ['gcse-physics-1-2-6-0101', '87.4 terawatt-hours', true],
+    ['gcse-physics-1-2-6-0101', '87.4 terawatt hours', true],
+    ['gcse-physics-1-2-6-0101', '108 terawatt-hours', false],
   ])('%s: "%s" is right: %s', (id, typed, expected) => {
     expect(number(id, typed)).toBe(expected);
   });
@@ -53,6 +61,25 @@ describe('GCSE physics energy resources questions, as a student types the answer
 describe('GCSE physics energy resources questions, more forms a student may type', () => {
   it.each([
     ['gcse-physics-1-2-5-0103', 'the nuclear one'],
+    ['gcse-physics-1-2-5-0103', "it's the nuclear power station"],
+    ['gcse-physics-1-2-5-0103', 'it’s the nuclear power station'],
+    ['gcse-physics-1-2-5-0103', 'its the nuclear power station'],
+    ['gcse-physics-1-2-5-0103', 'it is nuclear'],
+    ['gcse-physics-1-2-5-0103', "it's nuclear"],
+    ['gcse-physics-1-2-5-0103', 'it’s nuclear'],
+    ['gcse-physics-1-2-5-0103', 'its nuclear'],
+    ['gcse-physics-1-2-5-0103', 'it is nuclear power'],
+    ['gcse-physics-1-2-5-0103', "it's nuclear power"],
+    ['gcse-physics-1-2-5-0103', 'it’s nuclear power'],
+    ['gcse-physics-1-2-5-0103', 'a nuclear station'],
+    ['gcse-physics-1-2-5-0103', 'nuclear plants'],
+    ['gcse-physics-1-2-5-0103', 'nuclear stations'],
+    ['gcse-physics-1-2-5-0103', 'nuclear power station can'],
+    ['gcse-physics-1-2-5-0103', 'only the nuclear power station'],
+    ['gcse-physics-1-2-5-0103', 'nuclear reactor'],
+    ['gcse-physics-1-2-5-0103', 'a nuclear reactor'],
+    ['gcse-physics-1-2-5-0103', 'nuclear powerstation'],
+    ['gcse-physics-1-2-5-0103', 'the nuclear powerstation'],
     ['gcse-physics-1-2-5-0103', 'a nuclear power plant'],
     ['gcse-physics-1-2-5-0103', 'nuclear fission'],
     ['gcse-physics-1-2-5-0103', 'nuclear power plants'],

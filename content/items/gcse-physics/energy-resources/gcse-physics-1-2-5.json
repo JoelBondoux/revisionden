@@ -13,9 +13,7 @@
       "The wind, the tides and the Sun",
       "Natural gas, the tides and the Sun"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "Check every source in each list. One that does not fit is enough to rule the list out.",
     "explanation": "The wind, the tides and the Sun are all energy flows that occur naturally and repeatedly in the environment. Each of the other lists includes a fuel that does not fit the description: coal, nuclear fuel or natural gas.",
@@ -45,6 +43,30 @@
         "retrieved_at": "2026-12-23",
         "supports": ["answer"],
         "sha256": "8387b6f994ec48d4ba23cdb4fec04de1c2d0a83d5cc21c5dbcbf5f9fe28a4545"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Energy Security and Net Zero",
+        "title": "Electricity statistics: Technical information & methodologies",
+        "document_ref": "January 2026",
+        "url": "https://assets.publishing.service.gov.uk/media/697a2370ed48165466652fec/Electricity_statistics_methodology_note.pdf",
+        "location": "1.2.1 Key terms and categories (page 5)",
+        "quote": "which cannot be replenished. They include coal, oil, and gas.",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "ef838e4fb96f5ca7675a36fcd96e727b9766c917ea9da0e96d6800ca333d8609"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Energy Security and Net Zero",
+        "title": "Electricity statistics: Technical information & methodologies",
+        "document_ref": "January 2026",
+        "url": "https://assets.publishing.service.gov.uk/media/697a2370ed48165466652fec/Electricity_statistics_methodology_note.pdf",
+        "location": "1.2.1 Key terms and categories (page 5)",
+        "quote": "Low carbon includes all forms of renewable generation, plus nuclear generation.",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "ef838e4fb96f5ca7675a36fcd96e727b9766c917ea9da0e96d6800ca333d8609"
       }
     ],
     "verification": {
@@ -64,8 +86,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T02:23:22Z",
-          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 114 (sha256 8387b6f994ec48d4ba23cdb4fec04de1c2d0a83d5cc21c5dbcbf5f9fe28a4545)"
+          "at": "2026-12-23T07:25:28Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 114 (sha256 8387b6f994ec48d4ba23cdb4fec04de1c2d0a83d5cc21c5dbcbf5f9fe28a4545); citation 3: found on page 5 (sha256 ef838e4fb96f5ca7675a36fcd96e727b9766c917ea9da0e96d6800ca333d8609); citation 4: found on page 5 (sha256 ef838e4fb96f5ca7675a36fcd96e727b9766c917ea9da0e96d6800ca333d8609)"
         }
       ]
     }
@@ -84,9 +106,7 @@
       "Nothing else, because renewable sources never stop supplying energy",
       "More wind turbines, so that more of them are turning"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "hint": "What do wind turbines and solar panels need in order to generate? Do they have it on this evening?",
     "explanation": "With no wind and no sunshine, wind turbines and solar panels generate little or nothing. The country needs other technologies that can supply electricity at that time, or a way to reduce demand.",
@@ -171,7 +191,26 @@
         "a nuclear power plant",
         "nuclear fission",
         "nuclear power plants",
-        "a nuclear plant"
+        "a nuclear plant",
+        "it's the nuclear power station",
+        "it’s the nuclear power station",
+        "its the nuclear power station",
+        "it is nuclear",
+        "it's nuclear",
+        "it’s nuclear",
+        "its nuclear",
+        "it is nuclear power",
+        "it's nuclear power",
+        "it’s nuclear power",
+        "a nuclear station",
+        "nuclear plants",
+        "nuclear stations",
+        "nuclear power station can",
+        "only the nuclear power station",
+        "nuclear reactor",
+        "a nuclear reactor",
+        "nuclear powerstation",
+        "the nuclear powerstation"
       ]
     },
     "marks": 1,

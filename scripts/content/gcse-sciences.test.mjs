@@ -457,3 +457,66 @@ test('every physics energy resources question keeps its marks and its right answ
   );
   assert.deepEqual(found, ENERGY_RESOURCES_KEYS);
 });
+
+// The prompt's own figures must give the answer, so a slip in either one fails here.
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+const promptNumbers = (item) => (item.prompt.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+const RESOURCE_SUMS = {
+  'gcse-physics-1-2-6-0101': ([before, , after]) => after - before,
+  'gcse-physics-1-2-6-0102': ([, total, part]) => Math.round((part / total) * 1000) / 10,
+  'gcse-physics-1-3-1-0101': ([, fall, g]) => Math.sqrt(2 * g * fall),
+  'gcse-physics-1-3-1-0102': ([k, e, m, g]) => (0.5 * k * e ** 2) / (m * g),
+  'gcse-physics-1-3-1-0103': ([m, h, t, v, i, g]) => (m * g * h) / (v * i * t),
+  'gcse-physics-2-5-2-0102': ([work, m, g]) => work / (m * g),
+  'gcse-physics-2-5-2-0103': ([energy, work]) => energy / work,
+};
+
+test('the figures in each energy resources sum give its answer', () => {
+  const sums = physicsResourceItems().filter((i) => i.type === 'numeric');
+  assert.deepEqual(sums.map((i) => i.id).sort(), Object.keys(RESOURCE_SUMS).sort());
+  for (const i of sums) {
+    const result = RESOURCE_SUMS[i.id](promptNumbers(i));
+    assert.ok(near(result, Number(i.answer.value)), `${i.id}: ${result}`);
+  }
+});
+
+// UK Energy in Brief 2025, page 29: each quoted row runs 1990, 2000, 2010, 2021, 2022, 2023, 2024.
+test('the UK electricity figures in the prompts are the ones in the quoted table rows', () => {
+  const find = (n) => physicsResourceItems().find((i) => i.id === `gcse-physics-1-2-6-010${n}`);
+  const row = (item, label) => {
+    const { quote } = item.citations.find((c) =>
+      label ? c.quote.startsWith(label) : /^\d/.test(c.quote),
+    );
+    const cells = quote.slice(label.length).trim().split(' ');
+    assert.equal(cells.length, 7, quote);
+    return { 2010: cells[2], 2024: cells[6] };
+  };
+  const wind = row(find(1), 'Wind & Solar');
+  assert.ok(
+    find(1).prompt.includes(
+      `wind and solar together generated ${wind[2010]} TWh of electricity in 2010 and ${wind[2024]} TWh in 2024`,
+    ),
+  );
+  const total = Number(row(find(2), '')[2024]);
+  assert.ok(
+    find(2).prompt.includes(`In 2024 the UK generated ${total} TWh of electricity in total`),
+  );
+  assert.ok(find(2).prompt.includes(`Wind and solar together generated ${wind[2024]} TWh of this`));
+  for (const [name, label] of [
+    ['Coal', 'Coal'],
+    ['Gas', 'Gas'],
+    ['Nuclear', 'Nuclear'],
+    ['Wind and solar together', 'Wind & Solar'],
+  ]) {
+    const cells = row(find(3), label);
+    const words = `${name}: ${cells[2010]} in 2010 and ${cells[2024]} in 2024.`;
+    assert.ok(find(3).prompt.includes(words), words);
+  }
+});
+
+test('the renewable sources question cites why coal, gas and nuclear do not fit', () => {
+  const { citations } = physicsResourceItems().find((i) => i.id === 'gcse-physics-1-2-5-0101');
+  const quotes = citations.map((c) => c.quote).join('\n');
+  assert.match(quotes, /cannot be replenished\. They include coal, oil, and gas/);
+  assert.match(quotes, /Low carbon includes all forms of renewable generation, plus nuclear/);
+});

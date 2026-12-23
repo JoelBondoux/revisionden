@@ -8,7 +8,9 @@
     "expected_seconds": 60,
     "prompt": "A student pushes a box with a force of 20 N and moves it 3 m in the direction of the force. The student works out 20 × 3 and writes the work done as 60 N m. What is the work done in joules?",
     "options": ["6 J", "60 J", "600 J", "6000 J"],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "hint": "How much work, in joules, does a force of 1 N do when it moves something 1 m in the direction of the force?",
     "explanation": "Work done = force × distance. With the force in newtons and the distance in metres, this gives the work done in joules, so 1 N m is the same as 1 J. The work done is 60 J.",
@@ -72,8 +74,13 @@
     "learning_point": "gcse-physics-2-5-2-lp-newton-metres-and-joules",
     "expected_seconds": 120,
     "prompt": "A forklift truck does 3600 N m of work to raise a crate of mass 120 kg at a steady speed. All the work goes into the crate's gravitational potential energy. The gravitational field strength is 10 N/kg. Calculate the height the crate is raised through. Give your answer in metres (m).",
-    "answer": { "value": "3", "unit": "m" },
-    "verify": { "expression": "3600/(120*10)" },
+    "answer": {
+      "value": "3",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "3600/(120*10)"
+    },
     "marks": 3,
     "mark_scheme": [
       "B1 for 3600 J (or a weight of 1200 N)",
@@ -165,8 +172,13 @@
     "learning_point": "gcse-physics-2-5-2-lp-newton-metres-and-joules",
     "expected_seconds": 90,
     "prompt": "A battery-powered winch has 6000 J of energy left in its battery. Each time the winch pulls in a boat, it does 250 N m of work. Assume that all the energy from the battery goes into this work. How many times can the winch pull in the boat?",
-    "answer": { "value": "24" },
-    "verify": { "expression": "6000/250" },
+    "answer": {
+      "value": "24",
+      "unit": "times"
+    },
+    "verify": {
+      "expression": "6000/250"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 6000 ÷ 250", "A1 for 24"],
     "hint": "The two amounts are in different units. How many joules is one newton-metre?",
@@ -217,7 +229,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T02:23:19Z",
+          "at": "2026-12-23T07:25:25Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {

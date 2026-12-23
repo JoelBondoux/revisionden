@@ -316,12 +316,18 @@ these gov.uk documents the same day, all under the Open Government Licence v3.0:
 - **Digest of UK Energy Statistics 2026, chapter 6** (page 9): for 2016 only, lower wind speeds, sun
   hours and rainfall kept renewable output flat although capacity grew.
 
+- **Electricity statistics: Technical information & methodologies** (DESNZ, January 2026, section
+  1.2.1, page 5): coal, oil and gas are fossil fuels, which cannot be replenished. For nuclear it
+  says "Low carbon includes all forms of renewable generation, plus nuclear generation", which counts
+  nuclear separately from renewables but does not call it non-renewable. Cited for why the wrong
+  options in `gcse-physics-1-2-5-0101` do not fit.
+
 1 N m = 1 J follows from the approved work done equation (force in N × distance in m gives J).
 
 **Gaps, no source yet, so no questions:**
 
-- That fossil fuels and nuclear fuel are non-renewable, or will run out.
-- Which fuels count as fossil fuels.
+- That fossil fuels or nuclear fuel will run out.
+- A source that calls nuclear fuel "non-renewable" in so many words.
 - What each source is used for besides electricity (transport, heating).
 - That the tides are predictable. EN-1 page 38 says only "relatively predictable", so no question
   uses it.
