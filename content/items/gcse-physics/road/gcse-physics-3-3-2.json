@@ -185,9 +185,9 @@
         "source_type": "other_authoritative",
         "publisher": "Department for Transport",
         "title": "Enforcement Procedures against Drink Drivers and Other Offenders: A Consultation Document",
-        "document_ref": "Risk of driving with alcohol in the body",
+        "document_ref": "Driver Impairment due to Drink, paragraph 5.1",
         "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/14959/drink-driving-consultation.pdf",
-        "location": "Risk of driving with alcohol in the body (page 18)",
+        "location": "Driver Impairment due to Drink, paragraph 5.1 (page 18)",
         "quote": "having slower reaction times, impaired multi-tasking and having their driving impaired in other ways, as alcohol concentrations increase",
         "retrieved_at": "2026-12-23",
         "supports": ["answer"],
@@ -223,7 +223,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T04:57:43Z",
+          "at": "2026-12-23T05:03:50Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 18 (sha256 f394087922af97ce5f8a1f2b569f7c31dea7d4c6877305536738e38ff76c260c); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

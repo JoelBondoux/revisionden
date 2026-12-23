@@ -289,12 +289,16 @@ on facts the DfE names but does not state:
 
 - **Wet roads: Department for Transport, "Safe Use of Automated Lane Keeping System (ALKS): Call for
   evidence"** (2020, page 45), which quotes Highway Code rule 227: "In wet weather, stopping
-  distances will be at least double those required for stopping on dry roads". © Crown copyright
+  distances will be at least double those required for stopping on dry roads". This is a reprint; the
+  live rule 227 on gov.uk was read on 2026-12-23 and has the same wording. © Crown copyright
   2020, Open Government Licence v3.0 (page 2), not including logos or third-party material. The
   source is about stopping distances, so the question is not about braking distances.
 - **Alcohol: Department for Transport, "Enforcement Procedures against Drink Drivers and Other
   Offenders: A Consultation Document"** (November 2012, page 18), "having slower reaction times ...
-  as alcohol concentrations increase". © Crown copyright 2011, Open Government Licence (page 71),
+  as alcohol concentrations increase". Paragraph 5.1 is
+  the Department's own statement of fact, not a respondent's view or a quotation; the North Review it
+  names is the source of the chart that follows. The question claims only that alcohol slows
+  reactions. © Crown copyright 2011, Open Government Licence (page 71),
   not including logos or third-party material.
 
 Both are PDFs. The same facts are in the live Highway Code (rules 227 and 95), but the item quote
