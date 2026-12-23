@@ -43,3 +43,13 @@ describe('GCSE physics road estimates questions, as a student types the answer',
     expect(number(id, typed)).toBe(false);
   });
 });
+
+describe('GCSE physics road estimates questions, more forms a student may type', () => {
+  it.each([
+    ['gcse-physics-3-4-6-0103', '3'],
+    ['gcse-physics-3-4-8-0102', '4500'],
+    ['gcse-physics-3-4-8-0103', '267'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
+  });
+});

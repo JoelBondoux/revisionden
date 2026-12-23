@@ -97,3 +97,29 @@ test('physics road estimates: the values in a question match in significant figu
     assert.ok(least <= most, `${i.id}: ${words}`);
   }
 });
+
+// Marks for every question, with the right option or the number. A changed key must fail here.
+const ROAD_ESTIMATES_KEYS = {
+  'gcse-physics-3-4-5-0101': [1, 'It becomes 4 times as great.'],
+  'gcse-physics-3-4-5-0102': [4, '84'],
+  'gcse-physics-3-4-5-0103': [2, '15'],
+  'gcse-physics-3-4-6-0101': [3, '22.2'],
+  'gcse-physics-3-4-6-0102': [1, 'X has the same weight as Y'],
+  'gcse-physics-3-4-6-0103': [3, '12'],
+  'gcse-physics-3-4-7-0101': [1, 'It stays the same as before.'],
+  'gcse-physics-3-4-7-0102': [3, '12'],
+  'gcse-physics-3-4-7-0103': [2, '9000'],
+  'gcse-physics-3-4-8-0101': [1, 'About 130 m/s²'],
+  'gcse-physics-3-4-8-0102': [4, '9000'],
+  'gcse-physics-3-4-8-0103': [3, '6'],
+};
+
+test('every physics road estimates question keeps its marks and its right answer', () => {
+  const found = Object.fromEntries(
+    setItems().map((i) => {
+      const key = i.type === 'multiple_choice' ? i.options[i.answer.option] : i.answer.value;
+      return [i.id, key === undefined ? [i.marks] : [i.marks, key]];
+    }),
+  );
+  assert.deepEqual(found, ROAD_ESTIMATES_KEYS);
+});
