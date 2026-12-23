@@ -10,7 +10,11 @@
     "answer": { "value": "150", "unit": "m" },
     "verify": { "expression": "108*1000/3600*5" },
     "marks": 3,
-    "mark_scheme": ["M1 for 108000 ÷ 3600", "A1 for 30", "A1 for 150"],
+    "mark_scheme": [
+      "M1 for 108000 ÷ 3600 (or 108 × 5 ÷ 3600)",
+      "A1 for 30 (or 0.15 km)",
+      "A1 for 150"
+    ],
     "hint": "Change the speed into metres per second before you use the time.",
     "explanation": "108 km is 108000 m and 1 hour is 3600 s, so the speed is 108000 ÷ 3600 = 30 m/s. In 5 s the train travels 30 × 5 = 150 m.",
     "relies_on": ["gcse-physics-result-distance-speed-time"],
@@ -84,7 +88,11 @@
     "answer": { "value": "5.4", "unit": "m" },
     "verify": { "expression": "45*(3600/30)/1000" },
     "marks": 3,
-    "mark_scheme": ["M1 for 3600 ÷ 30", "M1 for 45 × 120", "A1 for 5.4"],
+    "mark_scheme": [
+      "M1 for 3600 ÷ 30 (or 45 ÷ 30)",
+      "M1 for 45 × 120 (or 1.5 × 3600)",
+      "A1 for 5.4"
+    ],
     "hint": "How many lots of 30 s are there in an hour?",
     "explanation": "One hour is 3600 s, which is 3600 ÷ 30 = 120 lots of 30 s. The snail would move 45 × 120 = 5400 mm. There are 1000 mm in 1 m, so this is 5.4 m.",
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.1",

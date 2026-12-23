@@ -47,3 +47,20 @@ test('multiple choice in the physics describing motion set does not give the ans
     `answer positions ${positions}`,
   );
 });
+
+// A student may use another correct method, so the mark scheme names it.
+const OTHER_METHODS = [
+  ['gcse-physics-3-1-4-0101', 'M1 for (2.8 + 3.1 + 3.1) ÷ 3 (or 3 × 1.5)'],
+  ['gcse-physics-3-1-4-0101', 'M1 for 1.5 ÷ 3 (or 4.5 ÷ 9)'],
+  ['gcse-physics-3-4-1-0101', 'M1 for 108000 ÷ 3600 (or 108 × 5 ÷ 3600)'],
+  ['gcse-physics-3-4-1-0101', 'A1 for 30 (or 0.15 km)'],
+  ['gcse-physics-3-4-1-0102', 'M1 for 3600 ÷ 30 (or 45 ÷ 30)'],
+  ['gcse-physics-3-4-1-0102', 'M1 for 45 × 120 (or 1.5 × 3600)'],
+];
+
+test('the mark schemes allow the other valid method', () => {
+  for (const [id, line] of OTHER_METHODS) {
+    const { mark_scheme: scheme } = setItems().find((i) => i.id === id);
+    assert.ok(scheme.includes(line), `${id}: ${line}`);
+  }
+});
