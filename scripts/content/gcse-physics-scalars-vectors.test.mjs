@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -173,4 +174,31 @@ test('a DfE line that only names the topic is cited for the question, not the an
     const { citations } = setItems().find((i) => i.id === id);
     for (const c of citations) assert.deepEqual(c.supports, ['question'], id);
   }
+});
+
+// The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
+const SCALARS_AND_VECTORS_WORDING = {
+  'gcse-physics-3-1-1-0101': '29bbc46b3dc4',
+  'gcse-physics-3-1-1-0102': '74a875c71d74',
+  'gcse-physics-3-1-1-0103': '07a5b7f06c97',
+  'gcse-physics-3-1-3-0101': '4bc4944cf9fc',
+  'gcse-physics-3-1-3-0102': '98019e7c9ac7',
+  'gcse-physics-3-1-3-0103': '63828bba24f9',
+};
+
+test('every physics scalars and vectors question keeps its agreed wording and mark scheme', () => {
+  const found = Object.fromEntries(setItems().map((i) => [i.id, wordingOf(i)]));
+  assert.deepEqual(found, SCALARS_AND_VECTORS_WORDING);
+});
+
+test('the physics scalars and vectors mark schemes add up, and every sum written out is right', () => {
+  let sums = 0;
+  for (const i of setItems()) {
+    if (i.mark_scheme) assert.equal(schemeMarks(i.mark_scheme), i.marks, i.id);
+    for (const { sum, right } of [i.explanation, ...(i.mark_scheme ?? [])].flatMap(writtenSums)) {
+      assert.ok(right, `${i.id}: ${sum}`);
+      sums += 1;
+    }
+  }
+  assert.ok(sums > 0);
 });
