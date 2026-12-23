@@ -129,9 +129,16 @@ export function describe(task: Turn) {
   return `Angles around a point: ${task.given.map(deg).join(', ')}, going round in turn from the arm on the right. x is between the last of these arms and your arm, which turns from it.`;
 }
 
-/** How far from the centre a label sits so it never touches the arms of its angle. */
-export const labelDistance = (angle: number) =>
-  Math.min(ARM + 32, Math.max(48, 18 / Math.sin((angle * Math.PI) / 360)));
+/**
+ * How far from the centre a label sits, along the middle of its angle, so its whole text box
+ * (reaching `half` from its centre) clears its own arc (radius `arc`) and both arms. A very
+ * small angle puts it out past the ends of the arms and the handle instead.
+ */
+export function labelDistance(angle: number, half: number, arc: number) {
+  const pastArc = arc + half + 4;
+  const offArms = (half + 4) / Math.sin((Math.min(angle, 180) * Math.PI) / 360);
+  return Math.min(ARM + 40, Math.max(pastArc, offArms));
+}
 
 export const solvedText = (task: Turn) =>
   `Your arm makes x = ${deg(task.answer)}. Another way: ${task.explanation}`;

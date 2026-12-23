@@ -284,8 +284,17 @@
     fill: var(--color-primary-soft);
     stroke: var(--plot-ink);
     stroke-width: 3;
+    pointer-events: none;
+  }
+  & .turn-hit {
+    fill: transparent;
     cursor: grab;
     touch-action: none;
+  }
+  /* Two rows of two (back and on, a lot then a little); one column at large text sizes. */
+  & .turn-moves {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
   }
   & .turn-centre {
     fill: var(--plot-edge);

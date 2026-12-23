@@ -6,6 +6,10 @@ const { ui, ARM, MIN, MAX } = angleTurner;
 type Turn = angleTurner.Turn;
 const SIZE = 300;
 const ARC = 30;
+/** The labels' font size, in the drawing's units (as in the stylesheet). */
+const FONT = 17;
+/** Room round the drawing for labels pushed out past the arms. */
+const PAD = 22;
 
 /** A point at a direction (degrees anticlockwise from the right) and distance from the centre. */
 const at = (cx: number, cy: number, direction: number, r: number) => {
@@ -31,8 +35,8 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
   function directionOf(event: PointerEvent<SVGElement>) {
     const box = svg.current?.getBoundingClientRect();
     if (!box || !box.width) return undefined;
-    const px = ((event.clientX - box.left) / box.width) * SIZE;
-    const py = ((event.clientY - box.top) / box.height) * SIZE;
+    const px = ((event.clientX - box.left) / box.width) * (SIZE + 2 * PAD) - PAD;
+    const py = ((event.clientY - box.top) / box.height) * (SIZE + 2 * PAD) - PAD;
     return (Math.atan2(cy - py, px - cx) * 180) / Math.PI;
   }
   function point(event: PointerEvent<SVGSVGElement>) {
@@ -50,14 +54,16 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
   const from = angleTurner.xFrom(task);
   const pupil = angleTurner.pupilArm(task, x);
   const [hx, hy] = at(cx, cy, pupil, ARM);
-  const label = (direction: number, size: number) =>
-    at(cx, cy, direction + size / 2, angleTurner.labelDistance(size));
-  const [xx, xy] = label(from, x);
+  // A label's box reaches about half its diagonal from its centre: its width from its letters.
+  const halfOf = (text: string) => Math.hypot((text.length * FONT * 0.62) / 2, FONT / 2);
+  const label = (direction: number, size: number, text: string, r: number) =>
+    at(cx, cy, direction + size / 2, angleTurner.labelDistance(size, halfOf(text), r));
+  const [xx, xy] = label(from, x, 'x', ARC - 8);
   return (
     <svg
       ref={svg}
       className="turn-drawing"
-      viewBox={`0 0 ${SIZE} ${SIZE}`}
+      viewBox={`${-PAD} ${-PAD} ${SIZE + 2 * PAD} ${SIZE + 2 * PAD}`}
       aria-hidden="true"
       onPointerMove={point}
       onPointerUp={() => (grab.current = null)}
@@ -68,26 +74,35 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
         return <line key={direction} className="turn-line" x1={cx} y1={cy} x2={ex} y2={ey} />;
       })}
       {angles.map(({ from: f, size }, i) => {
-        const [lx, ly] = label(f, size);
+        const r = ARC + 6 * (i % 2);
+        const [lx, ly] = label(f, size, size + '°', r);
         return (
           <g key={i}>
-            <path className="turn-arc" d={arc(cx, cy, f, size, ARC + 6 * (i % 2))} />
-            <text className="turn-label" x={lx} y={ly + 5} textAnchor="middle">
+            <path className="turn-arc" d={arc(cx, cy, f, size, r)} />
+            <text className="turn-label" data-arc={r} x={lx} y={ly + 6} textAnchor="middle">
               {size + '°'}
             </text>
           </g>
         );
       })}
       <path className="turn-arc turn-x" d={arc(cx, cy, from, x, ARC - 8)} />
-      <text className="turn-label turn-x-label" x={xx} y={xy + 5} textAnchor="middle">
+      <text
+        className="turn-label turn-x-label"
+        data-arc={ARC - 8}
+        x={xx}
+        y={xy + 6}
+        textAnchor="middle"
+      >
         x
       </text>
       <line data-testid="pupil-arm" className="turn-arm" x1={cx} y1={cy} x2={hx} y2={hy} />
+      <circle className="turn-handle" cx={hx} cy={hy} r={14} />
+      {/* An invisible ring round the handle: a target at least 44 px across on a phone. */}
       <circle
-        className="turn-handle"
+        className="turn-hit"
         cx={hx}
         cy={hy}
-        r={14}
+        r={34}
         onPointerDown={(event) => {
           const direction = directionOf(event);
           if (!turn || direction === undefined) return;
@@ -165,18 +180,18 @@ export function TurnPuzzle({ lesson, index, next, task }: Props & { task: Turn }
           {angleTurner.describe(task)}
         </p>
         {!done && (
-          <div className="plot-moves" role="group" aria-label={ui.turning}>
+          <div className="plot-moves turn-moves" role="group" aria-label={ui.turning}>
             <button type="button" onClick={() => turn(x - 10)} disabled={x === MIN}>
               {ui.backLot}
+            </button>
+            <button type="button" onClick={() => turn(x + 10)} disabled={x === MAX}>
+              {ui.onLot}
             </button>
             <button type="button" onClick={() => turn(x - 1)} disabled={x === MIN}>
               {ui.back}
             </button>
             <button type="button" onClick={() => turn(x + 1)} disabled={x === MAX}>
               {ui.on}
-            </button>
-            <button type="button" onClick={() => turn(x + 10)} disabled={x === MAX}>
-              {ui.onLot}
             </button>
           </div>
         )}

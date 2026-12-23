@@ -79,10 +79,18 @@ it('describes the drawing in words without giving the answer', () => {
   expect(turn.describe(cross)).toContain('opposite');
 });
 
-it('places each label off the arms, even for a small angle', () => {
-  expect(turn.labelDistance(47)).toBeGreaterThanOrEqual(48);
-  expect(turn.labelDistance(2)).toBeGreaterThan(turn.ARM);
-  expect(turn.labelDistance(120)).toBe(48);
+it('places each label so its whole text box clears its arc and both arms', () => {
+  // A label's box reaches `half` from its centre (half its diagonal). Beyond its arc and far
+  // enough from both arms; never past the space round the drawing.
+  const clear = (angle: number, half: number, arc: number) => {
+    const d = turn.labelDistance(angle, half, arc);
+    const fromArms = d * Math.sin((Math.min(angle, 180) * Math.PI) / 360);
+    return d - half > arc && (fromArms > half || d - half > turn.ARM + 14);
+  };
+  // The given angles of all three puzzles, with a wide label (110°) and a short one (x).
+  for (const angle of [128, 47, 95, 110, 70]) expect(clear(angle, 22, 36)).toBe(true);
+  for (const angle of [2, 10, 52, 85, 300]) expect(clear(angle, 10, 22)).toBe(true);
+  expect(turn.labelDistance(2, 10, 22)).toBeLessThanOrEqual(turn.ARM + 40);
 });
 
 it('says what the pupil made once solved, then the item’s way', () => {

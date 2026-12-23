@@ -499,8 +499,9 @@ test('g3 angle turner works by keyboard, buttons and drag, fits the screen and r
   const point = (deg: number, r = 110) => {
     const a = (deg * Math.PI) / 180;
     return [
-      box.x + ((150 + r * Math.cos(a)) / 300) * box.width,
-      box.y + ((150 - r * Math.sin(a)) / 300) * box.height,
+      // The drawing's 300 units sit inside 22 units of room on every side.
+      box.x + ((172 + r * Math.cos(a)) / 344) * box.width,
+      box.y + ((172 - r * Math.sin(a)) / 344) * box.height,
     ] as const;
   };
   const [hx, hy] = point(180 + 130);
@@ -605,4 +606,69 @@ test('angle lines, the arm and labels stand out from the card in every look (AP1
     }
   }
   expect(low).toEqual([]);
+});
+
+test('angle labels clear their arcs and every arm, the buttons sit 2 × 2 and the handle is easy to hit (AP13)', async ({
+  page,
+}) => {
+  test.skip(page.viewportSize()!.width !== 390, 'one phone-sized layout is enough here');
+  const area = await open(page, 'g3');
+  await area.locator('.turn-drawing').waitFor();
+  const press = (name: string) => area.getByRole('button', { name, exact: true }).press('Enter');
+  // In the page: every label's text box against its own arc and each arm and line, in SVG units.
+  const clashes = () =>
+    page.evaluate(() => {
+      const svg = document.querySelector('.turn-drawing') as SVGSVGElement;
+      const out: string[] = [];
+      const segments = Array.from(svg.querySelectorAll('.turn-line, .turn-arm')).map((l) =>
+        ['x1', 'y1', 'x2', 'y2'].map((a) => Number(l.getAttribute(a))),
+      );
+      for (const label of Array.from(svg.querySelectorAll<SVGTextElement>('.turn-label'))) {
+        const b = label.getBBox();
+        const r = Number(label.dataset.arc);
+        const corners = [
+          [b.x, b.y],
+          [b.x + b.width, b.y],
+          [b.x, b.y + b.height],
+          [b.x + b.width, b.y + b.height],
+        ];
+        if (corners.some(([x, y]) => Math.hypot(x! - 150, y! - 150) <= r + 1))
+          out.push(label.textContent + ' touches its arc');
+        for (const [x1, y1, x2, y2] of segments)
+          for (let t = 0; t <= 1; t += 0.005) {
+            const [x, y] = [x1! + (x2! - x1!) * t, y1! + (y2! - y1!) * t];
+            if (x >= b.x && x <= b.x + b.width && y >= b.y && y <= b.y + b.height) {
+              out.push(label.textContent + ' touches an arm');
+              break;
+            }
+          }
+      }
+      return out;
+    });
+  expect(await clashes()).toEqual([]);
+  // The buttons: two rows of two.
+  const top = async (name: string) =>
+    Math.round((await area.getByRole('button', { name, exact: true }).boundingBox())!.y);
+  expect(await top('Back a lot')).toBe(await top('On a lot'));
+  expect(await top('Back a little')).toBe(await top('On a little'));
+  expect(await top('Back a little')).toBeGreaterThan(await top('Back a lot'));
+  // The handle's hit area is at least 44 px across, though the handle looks the same.
+  const hit = (await area.locator('.turn-hit').boundingBox())!;
+  expect(hit.width).toBeGreaterThanOrEqual(44);
+  expect(hit.height).toBeGreaterThanOrEqual(44);
+  // Puzzle 1 solved, puzzle 2 at its start and solved, puzzle 3 at its start and solved.
+  for (const step of [
+    ['Back a lot', 8, 'Back a little', 8],
+    ['Back a lot', 8, 'Back a little', 3],
+    ['On a lot', 5, 'On a little', 5],
+  ] as const) {
+    for (let n = 0; n < step[1]; n++) await press(step[0]);
+    for (let n = 0; n < step[3]; n++) await press(step[2]);
+    await press('Check');
+    expect(await clashes()).toEqual([]);
+    if (step[0] !== 'On a lot') {
+      await press('Next puzzle');
+      expect(await clashes()).toEqual([]);
+    }
+  }
 });
