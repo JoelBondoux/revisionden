@@ -48,3 +48,22 @@ describe('GCSE physics forces questions, as a student types the answer', () => {
     ).toBe(expected);
   });
 });
+
+describe('GCSE physics forces questions, more forms a student may type', () => {
+  it.each([
+    ['gcse-physics-2-1-1-0103', 'the electrostatic force'],
+    ['gcse-physics-2-1-1-0103', 'it is an electrostatic force'],
+    ['gcse-physics-2-1-1-0103', 'an electric force'],
+    ['gcse-physics-2-1-1-0103', 'an electrical force'],
+    ['gcse-physics-2-1-1-0103', 'static force'],
+    ['gcse-physics-2-1-1-0103', 'electrostatic force of attraction'],
+    ['gcse-physics-2-1-1-0103', 'electrostatic attraction force'],
+    ['gcse-physics-2-1-1-0103', 'the force of static electricity'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+  });
+
+  it.each([['gcse-physics-3-2-4-0103', '0']])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
+  });
+});

@@ -7,8 +7,12 @@
     "learning_point": "gcse-physics-2-1-1-lp-forces-between-objects",
     "expected_seconds": 75,
     "prompt": "A magnet lies at rest on a rough wooden table. A second magnet, which is not touching it, pulls it sideways, but it does not move. Four forces act on the first magnet: its weight, a normal contact force, friction and a magnetic force. How many of these four are contact forces?",
-    "answer": { "value": "2" },
-    "verify": { "expression": "4 - 2" },
+    "answer": {
+      "value": "2"
+    },
+    "verify": {
+      "expression": "4 - 2"
+    },
     "marks": 1,
     "mark_scheme": ["B1 for 2"],
     "hint": "For each force, ask whether the magnet has to be touching the other object to feel it.",
@@ -86,7 +90,9 @@
       "The Moon's gravity pulls on the Earth.",
       "The Earth is pulled only by objects that touch it."
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "An interaction always involves two objects. What does it do to each of them?",
     "explanation": "Gravity is an interaction between a pair of objects, and it produces a force on each one. The Earth pulls the Moon and the Moon pulls the Earth.",
@@ -150,7 +156,15 @@
         "electric",
         "electric force",
         "electrical",
-        "electrical force"
+        "electrical force",
+        "the electrostatic force",
+        "it is an electrostatic force",
+        "an electric force",
+        "an electrical force",
+        "static force",
+        "electrostatic force of attraction",
+        "electrostatic attraction force",
+        "the force of static electricity"
       ]
     },
     "marks": 1,

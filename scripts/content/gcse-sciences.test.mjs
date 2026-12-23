@@ -420,3 +420,35 @@ test('physics forces: the values in a question match in significant figures', ()
     assert.ok(least <= most, `${i.id}: ${words}`);
   }
 });
+
+// Marks for every question, with the right option or the number. A changed key must fail here.
+const FORCES_KEYS = {
+  'gcse-physics-2-1-1-0101': [1, '2'],
+  'gcse-physics-2-1-1-0102': [1, "The Moon's gravity pulls on the Earth."],
+  'gcse-physics-2-1-1-0103': [1],
+  'gcse-physics-2-1-4-0101': [1, "The student's pull down and the hook's pull up"],
+  'gcse-physics-2-1-4-0102': [1, '3'],
+  'gcse-physics-2-1-4-0103': [1, 'Push both ends towards each other'],
+  'gcse-physics-3-2-1-0101': [1, '900'],
+  'gcse-physics-3-2-1-0102': [
+    1,
+    'A resultant force acted in the opposite direction to its motion.',
+  ],
+  'gcse-physics-3-2-1-0103': [1, 'Yes, because its direction of motion is changing'],
+  'gcse-physics-3-2-3-0101': [1, 'The inertial mass of Q is twice that of P.'],
+  'gcse-physics-3-2-3-0102': [3, '2'],
+  'gcse-physics-3-2-3-0103': [1, 'Object Z'],
+  'gcse-physics-3-2-4-0101': [1, 'The pull of the basket down on the chain'],
+  'gcse-physics-3-2-4-0102': [2, '700'],
+  'gcse-physics-3-2-4-0103': [1, '40'],
+};
+
+test('every physics forces question keeps its marks and its right answer', () => {
+  const found = Object.fromEntries(
+    physicsForceItems().map((i) => {
+      const key = i.type === 'multiple_choice' ? i.options[i.answer.option] : i.answer.value;
+      return [i.id, key === undefined ? [i.marks] : [i.marks, key]];
+    }),
+  );
+  assert.deepEqual(found, FORCES_KEYS);
+});
