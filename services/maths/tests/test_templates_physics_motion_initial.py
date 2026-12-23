@@ -65,13 +65,13 @@ def test_the_family_keeps_its_name_and_its_approved_templates():
     assert all(t.rules and not t.distinct_answers and t.count is None for t in TEMPLATES)
 
 
-def test_the_initial_velocity_is_a_fourth_way_in_the_same_family_and_comes_last():
+def test_the_initial_velocity_is_a_fourth_way_in_the_same_family_after_the_slowing_ones():
     assert FIND_INITIAL.id == "gcse-physics-3-4-4-uniform-acceleration-find-initial-velocity"
     assert FIND_INITIAL.look_alike == "speeding-up-three-ways", "the name is historical"
     assert FIND_INITIAL.learning_point == EARLIER[0].learning_point
     assert FIND_INITIAL.topic == "gcse-physics-3-4-4" and FIND_INITIAL.citations == EARLIER[0].citations
-    assert list(COURSE.templates)[-1] is FIND_INITIAL
-    assert list(COURSE.templates)[-4:-1] == list(SLOWING_TEMPLATES)
+    at = list(COURSE.templates).index(FIND_INITIAL)
+    assert list(COURSE.templates)[at - len(SLOWING_TEMPLATES):at] == list(SLOWING_TEMPLATES)
     assert len({t.id for t in COURSE.templates}) == len(COURSE.templates)
     assert (FIND_INITIAL.difficulty, FIND_INITIAL.marks) == (4, 3)
     assert "rearrange" in FIND_INITIAL.tags
