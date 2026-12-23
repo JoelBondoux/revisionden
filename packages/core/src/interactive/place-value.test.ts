@@ -84,17 +84,22 @@ it('says the number made, and on solving how far the digits moved', () => {
       expect(pv.liveText(task, s)).toMatch(/^Your number: [\d.]+$/);
 });
 
-it('snaps a dragged column to the nearest allowed slide', () => {
-  // Dragging the last digit to a column: the slide that puts it there, kept in range.
-  expect(pv.shiftForColumn(told, 5)).toBe(2);
-  expect(pv.shiftForColumn(told, 0)).toBe(0);
-  expect(pv.shiftForColumn(told, 9)).toBe(3);
-});
-
 it('states no relation, number or maths word in interface text', () => {
   for (const text of Object.values(pv.ui)) {
     expect(text).not.toMatch(RELATION);
     expect(text).not.toMatch(/\d/);
     expect(text).not.toMatch(MATHS_WORDS);
   }
+});
+
+it('drags by the columns moved, from whichever digit is picked up', () => {
+  // 2368 starts in columns 0–3. Picking up its 2, a middle 6 or its last 8 and moving three
+  // columns right all slide it three; a tap with no movement changes nothing.
+  expect(pv.dragShift(told, 0, 0, 3)).toBe(3);
+  expect(pv.dragShift(told, 0, 2, 5)).toBe(3);
+  expect(pv.dragShift(told, 0, 3, 6)).toBe(3);
+  expect(pv.dragShift(told, 1, 4, 4)).toBe(1);
+  // It stops cleanly at both ends.
+  expect(pv.dragShift(told, 2, 2, 9)).toBe(3);
+  expect(pv.dragShift(told, 1, 4, 0)).toBe(0);
 });

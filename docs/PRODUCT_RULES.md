@@ -713,7 +713,8 @@ AP12 adds a place-value slider to the number-line family for N2 (0013 0.3 × 0.2
 columns, thousands to thousandths, with short labels on screen and full names for screen readers;
 the point never moves, always between the ones and the tenths. The item's whole-number
 calculation shows above ("37 × 64 = 2368"), and its product's digits start whole and slide right
-through the columns by drag, buttons or arrow keys; they stop at the last column, so no digit is
+through the columns by drag (by the columns dragged, from whichever digit is picked up; a tap
+changes nothing), buttons or arrow keys; they stop at the last column, so no digit is
 ever dropped. Empty columns up to the point, and an empty ones column, show a placed zero that is
 dashed and lighter than the product's own digits. The live line shows only the number made ("Your
 number: 23.68"). Solved: "You moved the digits 3 places right: 2.368." then the item's explanation

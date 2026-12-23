@@ -355,14 +355,30 @@ test('n2 place-value slider works by keyboard and drag, fits the screen and reco
       845,
     );
   await press('Next puzzle');
-  // 0009 by dragging the last digit to the thousandths column.
+  // 0009 by dragging: the digits move by the columns dragged, from whichever digit is picked up.
   const row = area.locator('.pv-row');
-  const box = (await row.boundingBox())!;
-  const column = (i: number) => box.x + ((i + 0.5) / 7) * box.width;
-  await page.mouse.move(column(3), box.y + box.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(column(6), box.y + box.height / 2, { steps: 6 });
-  await page.mouse.up();
+  const drag = async (from: number, to: number) => {
+    const cell = (i: number) => area.getByTestId('pv-cell').nth(i).boundingBox();
+    const [a, b] = [(await cell(from))!, (await cell(to))!];
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 6 });
+    await page.mouse.up();
+  };
+  await expect(row).toBeVisible();
+  // A tap on a tile changes nothing.
+  await drag(1, 1);
+  await expect(status).toContainText('Your number: 2368');
+  // Picked up by its first digit (the 2) and moved one column: 236.8.
+  await drag(0, 1);
+  await expect(status).toContainText('Your number: 236.8');
+  // Then by a middle digit, one more: 23.68.
+  await drag(2, 3);
+  await expect(status).toContainText('Your number: 23.68');
+  // Then by its last digit, one more: 2.368; and dragging on past the end stops cleanly.
+  await drag(5, 6);
+  await expect(status).toContainText('Your number: 2.368');
+  await drag(6, 6);
   await expect(status).toContainText('Your number: 2.368');
   await press('Check');
   await expect(status).toContainText('Spot on!');

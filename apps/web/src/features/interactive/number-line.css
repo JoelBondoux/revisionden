@@ -380,8 +380,16 @@
    digits are solid tiles; placed zeros are dashed and lighter, so they never look like digits;
    empty columns are blank. */
 .number-line {
+  /* Room between the heading, the calculation and the column labels, so a focus box never
+     touches the line under it. */
+  & .pv-card {
+    gap: 10px;
+  }
+  & .pv-card h2 {
+    padding: 2px 0;
+  }
   & .pv-calc {
-    margin: 0;
+    margin: 6px 0 0;
     text-align: center;
     font-weight: 800;
     font-size: 1.1rem;
@@ -396,11 +404,24 @@
     outline: 3px solid var(--line-edge);
     outline-offset: 3px;
   }
+  /* Four whole-number columns, a gap of its own for the point, then three decimal columns. */
   & .pv-heads,
   & .pv-row {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 16px repeat(3, minmax(0, 1fr));
     gap: 4px;
+  }
+  & .pv-heads {
+    margin-top: 6px;
+  }
+  & .pv-point {
+    align-self: end;
+    justify-self: center;
+    width: 12px;
+    height: 12px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: var(--line-edge);
   }
   & .pv-head {
     text-align: center;
@@ -438,21 +459,12 @@
   & .pv-cell[data-kind='empty'] {
     border: 2px dotted color-mix(in srgb, var(--line-edge) 45%, transparent);
   }
-  /* The point: a fixed dot on the line between the ones and the tenths. */
-  & .pv-cell[data-ones='true']::after {
-    content: '';
-    position: absolute;
-    right: -5px;
-    bottom: 6px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--line-edge);
-  }
+  /* A clear gap above the buttons, so a focus ring never covers the tiles or the point. */
   & .pv-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: 12px;
   }
   & .pv-controls > button {
     flex: 1 1 max-content;
