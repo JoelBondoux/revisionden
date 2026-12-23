@@ -85,3 +85,97 @@ describe('keeping kinds apart never breaks a rule of the caller', () => {
     expect(out.map((x) => x.id).sort()).toEqual(list.map((x) => x.id).sort());
   });
 });
+
+/**
+ * Lead, after #1121: the fewest look-alike pairs possible among orders that keep both rules (one
+ * of each kind before any repeat, kinds just served after the others), the first ten counted
+ * before the whole list. Checked against brute force on small random sets, with a short "first
+ * ten" so the prefix matters.
+ */
+describe('the fewest pairs that the rules allow', () => {
+  type I = { id: string; g: string };
+  const pairs = (list: readonly I[], from: number, to: number, last?: string) => {
+    let n = 0;
+    for (let i = from; i < Math.min(to, list.length); i++) {
+      const before = i === 0 ? last : list[i - 1]!.g;
+      if (before !== undefined && before === list[i]!.g) n++;
+    }
+    return n;
+  };
+  const score = (list: readonly I[], prefix: number, last?: string) =>
+    [pairs(list, 0, prefix, last), pairs(list, 0, list.length, last)] as const;
+  const keepsRules = (list: readonly I[], recent: readonly string[], given: readonly I[]) => {
+    const kinds = new Set(list.map((i) => i.g));
+    const seen: string[] = [];
+    for (const i of list) {
+      if (seen.includes(i.g)) {
+        // A repeat only once every kind has appeared.
+        if (seen.length < kinds.size) return false;
+      } else seen.push(i.g);
+    }
+    // Kinds just served are met after all the others.
+    const firstRecent = seen.findIndex((g) => recent.includes(g));
+    if (firstRecent !== -1 && seen.slice(firstRecent).some((g) => !recent.includes(g)))
+      return false;
+    // Each kind keeps the given order of its own items.
+    for (const g of kinds)
+      if (
+        list
+          .filter((i) => i.g === g)
+          .map((i) => i.id)
+          .join() !==
+        given
+          .filter((i) => i.g === g)
+          .map((i) => i.id)
+          .join()
+      )
+        return false;
+    return true;
+  };
+  function* permutations(list: I[]): Generator<I[]> {
+    if (list.length <= 1) {
+      yield list;
+      return;
+    }
+    for (let i = 0; i < list.length; i++)
+      for (const rest of permutations([...list.slice(0, i), ...list.slice(i + 1)]))
+        yield [list[i]!, ...rest];
+  }
+
+  it('matches brute force on small random sets', () => {
+    let seed = 11;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31;
+    for (let trial = 0; trial < 400; trial++) {
+      const n = 2 + Math.floor(rnd() * 6);
+      const given: I[] = Array.from({ length: n }, (_, k) => ({
+        id: 'i' + k,
+        g: 'ABCD'[Math.floor(rnd() * (1 + Math.floor(rnd() * 4)))]!,
+      }));
+      const kinds = [...new Set(given.map((i) => i.g))];
+      const recent = kinds.filter(() => rnd() < 0.25);
+      const prefix = 2 + Math.floor(rnd() * 4);
+      const last = recent.at(-1);
+      let best: readonly [number, number] | undefined;
+      for (const p of permutations(given)) {
+        if (!keepsRules(p, recent, given)) continue;
+        const s = score(p, prefix, last);
+        if (!best || s[0] < best[0] || (s[0] === best[0] && s[1] < best[1])) best = s;
+      }
+      const out = spreadLookAlikes(given, (i) => i.g, recent, { prefix });
+      const label = JSON.stringify({ given, recent, prefix });
+      expect(keepsRules(out, recent, given), label).toBe(true);
+      expect(score(out, prefix, last), label).toEqual(best);
+    }
+  });
+
+  it('gives N12 four pairs in its first ten, the fewest the rules allow', () => {
+    // N12's marked questions in lesson order (8 percentage, 2 fraction, 1 recall).
+    const groups = ['F', 'P', 'P', 'P', 'R', 'F', 'P', 'P', 'P', 'P', 'P'];
+    const out = spreadLookAlikes(
+      groups.map((g, k) => ({ id: 'n' + k, g })),
+      (i) => i.g,
+    );
+    expect(pairs(out, 0, 10)).toBe(4);
+    expect(new Set(out.slice(0, 3).map((i) => i.g)).size).toBe(3);
+  });
+});

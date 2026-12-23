@@ -692,9 +692,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
 - Look-alikes (F42): items sharing a learning point (every template's seeds share one) are
-  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives one
-  of each kind before a repeat and never two back to back while another kind is left; repeats
-  only when nothing else is (`packages/core/src/look-alikes.ts`). The key is the learning point
+  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives
+  every kind once before any repeat (kinds just served last), then as few pairs side by side as
+  that allows, first in the first ten and then overall, easier first where it can
+  (`packages/core/src/look-alikes.ts`, proven against brute force). Some pairs cannot be avoided:
+  N12 has 8 percentage-operator questions to 3 others, so its first ten hold 4 pairs. The key is the learning point
   because the template id is not stored in the database (content sync drops it).
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,

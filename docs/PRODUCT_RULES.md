@@ -90,9 +90,13 @@
   - Look-alikes (F42, owner bug report 2026-12-09): items on one learning point, which includes
     every seed of a template (for example seven Little Man Computer programs that differ only in
     their numbers), are look-alikes. Topic, unit and subject lessons, the starting test, the
-    5-a-day and recall give one of each kind before any repeat, and never two look-alikes back
-    to back while another kind is left. A repeat comes only when nothing else is, so no item is
-    dropped (`spreadLookAlikes`, `lookAlikeGroup` in `packages/core/src/look-alikes.ts`). The
+    5-a-day and recall order each list (`spreadLookAlikes`, `lookAlikeGroup` in
+    `packages/core/src/look-alikes.ts`) so that: every kind appears once before any kind repeats,
+    kinds just served after the others; within that, as few pairs of one kind side by side as
+    possible, first among the first ten (a lesson serves ten), then in the whole list, a pair
+    that is left coming as late as it can; and within that, the given order (easier first) as far
+    as it can be kept. No item is dropped. This is proven against every possible order on small
+    random lists. The
     3-in-a-row topic rule always wins over keeping kinds apart, and is never made worse than the
     order before. To keep two look-alike cards apart, a question can go between them; otherwise
     due cards still come first.
