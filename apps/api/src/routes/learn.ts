@@ -4,20 +4,7 @@
  * the content gate: verified only, unless the development flag also serves drafts.
  */
 import { Hono } from 'hono';
-import {
-  and,
-  asc,
-  desc,
-  eq,
-  inArray,
-  isNotNull,
-  isNull,
-  ne,
-  notInArray,
-  or,
-  sql,
-  type SQL,
-} from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull, ne, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
 import {
   LearnAttemptRequestSchema,
@@ -36,6 +23,7 @@ import {
   arrangeInteractivePilot,
   factorGrid,
   createRng,
+  puzzleSources,
   helpedMasteryScore,
   helpedXp,
   RETRY_WEIGHT,
@@ -75,6 +63,7 @@ import {
   helpSteps,
   markItem,
   lessonReadyItem,
+  markableItem,
   selectableItem,
   servableItem,
   toLearnItem,
@@ -167,14 +156,24 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   // What is picked for students: without the maths engine, no typed working (F12).
   const selectable = selectableItem(config.serveDraftContent, mathsEngine !== undefined);
   const lessonReady = lessonReadyItem(config.serveDraftContent, mathsEngine !== undefined);
+  // What may be a marked question: no puzzle's item while puzzles are served (one shared filter).
+  const markable = markableItem(config.serveDraftContent, mathsEngine !== undefined);
+  // A topic's lesson loads its puzzle's items too, then leaves every puzzle source out of its
+  // marked questions with the same list.
+  const shownByPuzzles = new Set(config.serveDraftContent ? puzzleSources() : []);
+  const isPuzzleSource = (r: { item: { contentId: string | null } }) =>
+    shownByPuzzles.has(r.item.contentId ?? '');
 
-  /** Items this student may be picked (tier filter, F30), with topic titles, in a stable order. */
-  async function loadItems(studentId: string, where: SQL, limit?: number) {
+  /**
+   * Items this student may be picked (tier filter, F30), with topic titles, in a stable order:
+   * marked questions only, unless `base` lets a puzzle's own items in.
+   */
+  async function loadItems(studentId: string, where: SQL, limit?: number, base: SQL = markable) {
     const query = db
       .select({ item: items, topicTitle: topics.title, subjectId: topics.subjectId })
       .from(items)
       .innerJoin(topics, eq(topics.id, items.topicId))
-      .where(and(await pickableFor(db, studentId, selectable), where))
+      .where(and(await pickableFor(db, studentId, base), where))
       .orderBy(asc(items.difficulty), asc(items.contentId));
     return limit === undefined ? query : query.limit(limit);
   }
@@ -229,30 +228,10 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   async function withWarmUps(studentId: string, subjectId: string | undefined, list: LearnItem[]) {
     if (!subjectId) return list;
     // A warm-up already in the lesson moves to the front instead of showing twice.
-    const pickable = await pickableFor(db, studentId, selectable);
+    const pickable = await pickableFor(db, studentId, markable);
     const warm = await warmUps(db, pickable, studentId, [subjectId], clock.now());
     const warmIds = new Set(warm.map((i) => i.id));
     return [...warm, ...list.filter((i) => !warmIds.has(i.id))];
-  }
-
-  /**
-   * What may come back as help after a miss. Puzzle sources (AP2's number lines, AP3's grid
-   * examples, AP4's bar models, AP5's grid points and AP11's move cards) are shown, not marked, so they never return as a similar, easier or confidence
-   * question. A confidence question can come from any topic in the subject, so every source is
-   * left out, whatever topic was missed.
-   */
-  function helpable(): SQL {
-    const shown = config.serveDraftContent
-      ? [
-          ...numberLine.allSources(),
-          ...factorGrid.allSources(),
-          ...barModel.allSources(),
-          ...linePlotter.allSources(),
-          ...moveCards.allSources(),
-        ]
-      : [];
-    if (!shown.length) return selectable;
-    return and(selectable, or(isNull(items.contentId), notInArray(items.contentId, shown)))!;
   }
 
   app.get('/lesson', async (c) => {
@@ -262,8 +241,19 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       // A unit's id gives its challenge: items from every topic in the unit.
       const topicIds = await topicAndDescendants(db, query.topicId);
       // F42: look-alikes (one template or learning point) spread out, never back to back.
-      const loaded = spreadLookAlikes(
-        await loadItems(studentId, inArray(items.topicId, topicIds)),
+      // Every item, puzzles' own included: puzzle branches look their sources up here.
+      const loaded = await loadItems(
+        studentId,
+        inArray(items.topicId, topicIds),
+        undefined,
+        selectable,
+      );
+      // The lesson's unmarked prelude (W8 pilot steps, A17 balance steps), in their own order.
+      const prelude = loaded.filter((r) => isPilotStep(r) || r.item.type === 'balance');
+      // The marked questions: every puzzle's sources and the prelude taken out first, then
+      // look-alikes spread (F42), so removing a source never leaves two of a kind side by side.
+      const marked = spreadLookAlikes(
+        loaded.filter((r) => !isPuzzleSource(r) && !prelude.includes(r)),
         (r) => lookAlikeGroup(r.item),
       );
       // AP3 uses existing A4 items as local demonstrations. Preserve W8 as the fallback.
@@ -278,7 +268,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         const sources = factorGrid.challenges.map((task) =>
           loaded.find((r) => r.item.contentId === task.id),
         );
-        const rest = loaded.filter((r) => !isPilotStep(r) && !sources.includes(r));
+        const rest = marked;
         if (sources.every(Boolean) && rest.length) {
           const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
           const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
@@ -301,7 +291,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         const steps = barModel.lessons[barTopic];
         const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
         const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
-        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        const rest = marked;
         if (hints.every(Boolean) && rest.length) {
           const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
           const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
@@ -326,7 +316,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         const steps = linePlotter.lessons[plotTopic];
         const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
         const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
-        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        const rest = marked;
         if (hints.every(Boolean) && rest.length) {
           const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
           const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
@@ -351,7 +341,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         const steps = moveCards.lessons[cardsTopic];
         const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
         const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
-        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        const rest = marked;
         if (hints.every(Boolean) && rest.length) {
           const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
           const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
@@ -377,7 +367,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
         const steps = numberLine.lessons[lineTopic];
         const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
         const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
-        const rest = loaded.filter((r) => !sources.includes(r) && !isPilotStep(r));
+        const rest = marked;
         if (hints.every(Boolean) && rest.length) {
           const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
           const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
@@ -388,7 +378,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
           });
         }
       }
-      const arranged = arrangeInteractivePilot(loaded, isPilotStep, show);
+      const arranged = arrangeInteractivePilot([...prelude, ...marked], isPilotStep, show);
       // AP1 is an unmarked prelude. It must not consume the ordinary question budget.
       const steps = arranged
         .filter((r) => r.item.type === 'balance')
@@ -692,7 +682,8 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     // Help after a miss: a similar question (unless this was the retry), an easier one for a
     // step down after a second miss, and a confidence question the student got right before.
     const missed = timed && (!marked.correct || helped);
-    const pickable = missed ? await pickableFor(db, studentId, helpable()) : selectable;
+    // Help after a miss is picked like any marked question: no puzzle's item (one shared filter).
+    const pickable = missed ? await pickableFor(db, studentId, markable) : selectable;
     const help = missed
       ? {
           similar: input.retry ? null : await findSimilar(db, pickable, studentId, row, now),

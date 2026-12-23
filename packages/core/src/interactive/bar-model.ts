@@ -278,10 +278,6 @@ export const money = (task: Share, n: number) => task.unit + n;
 export const wholeLabel = (task: Share) =>
   task.total === undefined ? '?' : money(task, task.total);
 /**
- * Any split the question can use is right: a whole number of the item's parts each, with every
- * part a whole number (so 1 : 3 may be split into 4 or 8, and 20 in 1 : 4 into 5 or 10).
- */
-/**
  * 'ok': a split the question can use. 'unusable': a fair split (a whole number of each share's
  * parts) whose parts would not be whole amounts, like 4 parts of 90: not a miss, the pupil is told
  * so and splits again, as R9 does. 'unfair': anything else.
@@ -297,6 +293,10 @@ export function splitVerdict(task: Share, parts: number): 'ok' | 'unusable' | 'u
     : Number.isInteger(task.total! / parts);
   return whole ? 'ok' : 'unusable';
 }
+/**
+ * Any split the question can use is right: a whole number of the item's parts each, with every
+ * part a whole number (so 1 : 3 may be split into 4 or 8, and 20 in 1 : 4 into 5 or 10).
+ */
 export const judgeSplit = (task: Share, parts: number) => splitVerdict(task, parts) === 'ok';
 /** A share named by the bar itself: how many of the pupil's parts it is, and what they come to. */
 export function countLabel(task: Share, share: 0 | 1, parts: number) {
