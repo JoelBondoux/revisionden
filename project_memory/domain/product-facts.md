@@ -2623,6 +2623,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
   interface text that states no maths, enforced by tests. The sources never appear as marked
   questions, warm-ups or help after a miss in any topic while drafts are served.
+- AP9 adds straight lines to the line plotter, draft serving only: A9 0104, 0109 and 0111 and
+  A10 0101, 0103 and 0110. The pupil places one or two points and the line through them is drawn;
+  any two different points on the item's line are right. A10 checks each point in the item's own
+  equation as it moves.
+- AP10 adds a curve reader for A12, draft serving only: 0109 (y = x³ at x = −2), 0104 (which of
+  four graphs passes through (0, 1)) and 0106 (y = sin x at 270°). The y value is never printed
+  before a correct Check; a screen reader hears the gridline count instead.
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
   and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
   any split into whole parts the question can use (e.g. 2/8 for 1 : 3).
