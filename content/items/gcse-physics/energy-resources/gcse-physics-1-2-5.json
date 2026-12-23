@@ -88,6 +88,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T07:25:28Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 114 (sha256 8387b6f994ec48d4ba23cdb4fec04de1c2d0a83d5cc21c5dbcbf5f9fe28a4545); citation 3: found on page 5 (sha256 ef838e4fb96f5ca7675a36fcd96e727b9766c917ea9da0e96d6800ca333d8609); citation 4: found on page 5 (sha256 ef838e4fb96f5ca7675a36fcd96e727b9766c917ea9da0e96d6800ca333d8609)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T07:22:06Z",
+          "notes": "The product owner read all thirteen questions in full and approved them on 2026-12-23."
         }
       ]
     }
@@ -157,6 +165,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:23:25Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 32 (sha256 6ba3fbb6d8ace1343201ece8bbe32557ca885155ccb2fe6bde156ff6dbb856af)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T07:22:06Z",
+          "notes": "The product owner read all thirteen questions in full and approved them on 2026-12-23."
         }
       ]
     }
@@ -287,6 +303,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:23:32Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 37 (sha256 6ba3fbb6d8ace1343201ece8bbe32557ca885155ccb2fe6bde156ff6dbb856af); citation 3: found on page 37 (sha256 6ba3fbb6d8ace1343201ece8bbe32557ca885155ccb2fe6bde156ff6dbb856af); citation 4: found on page 32 (sha256 6ba3fbb6d8ace1343201ece8bbe32557ca885155ccb2fe6bde156ff6dbb856af)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T07:22:06Z",
+          "notes": "The product owner read all thirteen questions in full and approved them on 2026-12-23."
         }
       ]
     }

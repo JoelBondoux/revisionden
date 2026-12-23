@@ -582,8 +582,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     verification pipeline runs.
   - Set 2, energy resources and choosing equations: 13 draft items in
     `content/items/gcse-physics/energy-resources/` on leaves `gcse-physics-1-2-5` (3), `-1-2-6` (4),
-    `-1-3-1` (3) and `-2-5-2` (3), awaiting the owner's approval. With these, 33 of the 123 physics
-    leaves have questions.
+    `-1-3-1` (3) and `-2-5-2` (3). The owner approved all 13 on 2026-12-23, a `human-approval`
+    check on each; they stay draft until the rest of the verification pipeline runs. With these,
+    33 of the 123 physics leaves have questions.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
