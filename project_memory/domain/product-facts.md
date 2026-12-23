@@ -577,7 +577,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     runs). A purely multiple-choice question is worth 1 mark (owner, 2026-12-23).
   - Set 1b, energy transfers: 15 draft items in the same folder on leaves `gcse-physics-1-2-1` (3),
     `-1-2-2` (3), `-1-2-3` (6) and `-1-2-4` (3 Higher
-    questions; calculating efficiency itself is for both tiers), awaiting the owner's approval.
+    questions; calculating efficiency itself is for both tiers). The owner approved all 15 on
+    2026-12-23, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs.
   - Set 2, energy resources and choosing equations: 13 draft items in
     `content/items/gcse-physics/energy-resources/` on leaves `gcse-physics-1-2-5` (3), `-1-2-6` (4),
     `-1-3-1` (3) and `-2-5-2` (3), awaiting the owner's approval. With these, 33 of the 123 physics
@@ -1973,6 +1975,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Numeric answers read standard form (`6.4 × 10^8`, `6.4x10⁸`, `6.4e8`) by value; a standard form
   answer key needs proper standard form back (1 ≤ a < 10), and the validator sends the engine the
   plain value (S2, rule in PRODUCT_RULES "Learning loop").
+- One full stop at the end of a typed short or numeric answer is ignored when marking (F59,
+  `packages/core/src/learning.ts`).
 - Typed short answers (F6, `packages/core/src/answer-normalise.ts`; rules in PRODUCT_RULES
   "Learning loop"): spaces, case, minus signs, multiply and divide signs, superscripts, ≤/≥ and √
   are normalised, so content lists one written form. `answer.any_order: true` also accepts
