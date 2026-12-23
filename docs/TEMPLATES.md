@@ -876,8 +876,8 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   a DfE equation of the form y = a × b × c gives four templates: find y (substitute, difficulty
   1. and find a, b or c (rearrange, difficulty 2, written as y ÷ (the other two multiplied)).
      Whole numbers only, each at least 2, so every answer is exact. The four ways of asking are one
-     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 100 templates
-     and 500 items:
+     look-alike family. 4 relations, 16 templates, 80 items; the physics course now has 101 templates
+     and 505 items:
 
   | Relation                                                                         | Leaf                 | Tier                  |
   | -------------------------------------------------------------------------------- | -------------------- | --------------------- |
@@ -972,6 +972,15 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
   given twice, different answers, no question another run backwards, a given number in at
   most two of a template's items), and no question uses an (initial velocity, deceleration)
   pair that a braking item uses.
+
+  Speeding up, a fourth way (2026-12-16): the family of the car that is already moving also
+  asks for the initial velocity, by an exact square root (difficulty 4, three marks; 1
+  template, 5 items; `INITIAL_TEMPLATES` in `gcse_physics_motion.py`). The family's name,
+  `speeding-up-three-ways`, is historical: it now has four ways of asking, and the name is
+  kept so the fifteen approved items are not touched. The newer rules apply to this
+  template only (no answer of 2 or of a given number, no number given twice, different
+  answers, a given number in at most two items); it also never repeats the numbers of one
+  of the family's earlier items, or of a slowing-down item run the other way.
 
   One decimal place (2026-12-15, lead ruling: realistic sizes matter). A factor may be given
   to one decimal place (`places=1`, values in tenths, never a whole number). Nothing is ever
