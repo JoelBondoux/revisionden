@@ -1,0 +1,448 @@
+[
+  {
+    "id": "gcse-physics-1-2-3-0101",
+    "topic": "gcse-physics-1-2-3",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-1-2-3-lp-reducing-unwanted-transfers",
+    "expected_seconds": 60,
+    "prompt": "A cyclist puts oil on a stiff bicycle chain. How does this help?",
+    "options": [
+      "It increases the friction, so that the chain grips better.",
+      "It supplies extra energy to the chain as the chain moves.",
+      "It stops any energy at all being dissipated by the bicycle.",
+      "It reduces the unwanted energy transfer as the chain moves."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "The oil is a lubricant. What does lubrication reduce?",
+    "explanation": "Oiling the chain is lubrication, which is a way of reducing unwanted energy transfer. It does not supply any energy, and it cannot stop energy being dissipated altogether.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe, with examples, how in all system changes, energy is dissipated, so that it is stored in less useful ways",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names lubrication as a way to reduce unwanted energy transfer. It does not say how lubrication works: that rests on the ordinary meaning of the word."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:34Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-3-0102",
+    "topic": "gcse-physics-1-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-3-lp-insulation-and-heat-loss",
+    "expected_seconds": 75,
+    "prompt": "A wall of a heated house is covered with one kind of insulation. In one patch, the insulation is thinner than it is everywhere else on the wall. What is the effect of the thinner patch on a cold day?",
+    "options": [
+      "Heat loss is the same all over the wall, as the material is the same.",
+      "Heat loss is smaller at the patch, as there is less insulation to warm up.",
+      "Heat loss stops at the patch, as thin insulation traps no energy.",
+      "Heat loss is greater at the patch than through the insulation around it."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Would you expect more or less energy to escape where there is less insulation?",
+    "explanation": "Where insulation is thinner than the insulation around it, the heat loss there is increased.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Business, Energy and Industrial Strategy",
+        "title": "Retrofit Internal Wall Insulation: Guide to Best Practice",
+        "document_ref": "September 2021",
+        "url": "https://assets.publishing.service.gov.uk/media/614b30aad3bf7f718a54c0be/iwi-guidance.pdf",
+        "location": "Glossary, Thermal bridge (page 3)",
+        "quote": "thinner than the adjacent insulation",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Business, Energy and Industrial Strategy",
+        "title": "Retrofit Internal Wall Insulation: Guide to Best Practice",
+        "document_ref": "September 2021",
+        "url": "https://assets.publishing.service.gov.uk/media/614b30aad3bf7f718a54c0be/iwi-guidance.pdf",
+        "location": "Glossary, Thermal bridge (page 3)",
+        "quote": "leading to locally increased heat loss",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:37Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7); citation 3: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-3-0103",
+    "topic": "gcse-physics-1-2-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-3-lp-insulation-and-heat-loss",
+    "expected_seconds": 60,
+    "prompt": "Two insulation boards of equal thickness are fitted side by side on the wall of a heated house. Board A has a thermal conductivity of 0.022 W/m °C. Board B has a thermal conductivity of 0.040 W/m °C. The boards have the same area. On a cold day, through which board is the heat loss greater? Answer A or B.",
+    "answer": { "accepted": ["B", "board B"] },
+    "marks": 1,
+    "hint": "Thermal conductivity tells you how well a material conducts. Do you want a high or a low value to keep heat in?",
+    "explanation": "Board B has the higher thermal conductivity, so the heat loss is greater through board B.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Business, Energy and Industrial Strategy",
+        "title": "Retrofit Internal Wall Insulation: Guide to Best Practice",
+        "document_ref": "September 2021",
+        "url": "https://assets.publishing.service.gov.uk/media/614b30aad3bf7f718a54c0be/iwi-guidance.pdf",
+        "location": "Glossary, Thermal bridge (page 3)",
+        "quote": "has higher thermal conductivity than the adjacent insulation",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Business, Energy and Industrial Strategy",
+        "title": "Retrofit Internal Wall Insulation: Guide to Best Practice",
+        "document_ref": "September 2021",
+        "url": "https://assets.publishing.service.gov.uk/media/614b30aad3bf7f718a54c0be/iwi-guidance.pdf",
+        "location": "Glossary, Thermal bridge (page 3)",
+        "quote": "leading to locally increased heat loss",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:40Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7); citation 3: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-3-0104",
+    "topic": "gcse-physics-1-2-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-1-2-3-lp-reducing-unwanted-transfers",
+    "expected_seconds": 60,
+    "prompt": "An engineer looks at three places where there is an unwanted energy transfer. A: a stiff metal hinge that rubs as it turns. B: the walls of a heated house in winter. C: a tank that keeps water hot. In which one would lubrication reduce the unwanted transfer? Answer A, B or C.",
+    "answer": {
+      "accepted": [
+        "A",
+        "hinge",
+        "the hinge",
+        "the stiff hinge",
+        "A, the hinge",
+        "metal hinge",
+        "the metal hinge",
+        "stiff metal hinge",
+        "a stiff metal hinge",
+        "stiff hinge",
+        "a hinge",
+        "A: the hinge",
+        "A, hinge"
+      ]
+    },
+    "marks": 1,
+    "hint": "Where are there moving parts that rub together?",
+    "explanation": "Lubrication means putting something like oil between parts that rub together, so it helps the hinge. The house and the tank need thermal insulation, because nothing is moving or rubbing there.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names lubrication as a way to reduce unwanted energy transfer. It does not say how lubrication works: that rests on the ordinary meaning of the word."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:41Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-3-0105",
+    "topic": "gcse-physics-1-2-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-3-lp-reducing-unwanted-transfers",
+    "expected_seconds": 90,
+    "prompt": "Every time a wheel turns once, 45 J of energy is wasted at its dry axle. After the axle is lubricated, only 18 J is wasted each time the wheel turns once. How much less energy is wasted in 50 turns? Give your answer in joules (J).",
+    "answer": { "value": "1350", "unit": "J" },
+    "verify": { "expression": "(45 - 18)*50" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 45 − 18 (or 45 × 50 and 18 × 50)", "A1 for 1350"],
+    "hint": "First find how much less energy is wasted in one turn.",
+    "explanation": "In each turn, 45 − 18 = 27 J less is wasted. In 50 turns that is 27 × 50 = 1350 J. Lubrication reduces the unwanted energy transfer but does not stop it completely.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:43Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-3-0106",
+    "topic": "gcse-physics-1-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-3-lp-insulation-and-heat-loss",
+    "expected_seconds": 75,
+    "prompt": "Insulation boards cover a wall, but there are narrow gaps between them. More heat is lost at the gaps than through the boards. Which change would reduce the heat loss at the gaps?",
+    "options": [
+      "Making every one of the boards thinner than it is now",
+      "Moving the boards further apart from each other",
+      "Filling the gaps with the same insulation as the boards",
+      "Filling the gaps with metal strips"
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Heat loss is greater where the insulation is missing, thinner or a better conductor. Which change removes one of these problems?",
+    "explanation": "The heat loss is greater at the gaps because the insulation is not continuous there. Filling the gaps with the same insulation makes the layer continuous.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Business, Energy and Industrial Strategy",
+        "title": "Retrofit Internal Wall Insulation: Guide to Best Practice",
+        "document_ref": "September 2021",
+        "url": "https://assets.publishing.service.gov.uk/media/614b30aad3bf7f718a54c0be/iwi-guidance.pdf",
+        "location": "Glossary, Thermal bridge (page 3)",
+        "quote": "discontinuous or thinner than the adjacent insulation",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Business, Energy and Industrial Strategy",
+        "title": "Retrofit Internal Wall Insulation: Guide to Best Practice",
+        "document_ref": "September 2021",
+        "url": "https://assets.publishing.service.gov.uk/media/614b30aad3bf7f718a54c0be/iwi-guidance.pdf",
+        "location": "Glossary, Thermal bridge (page 3)",
+        "quote": "has higher thermal conductivity than the adjacent insulation",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7"
+      },
+      {
+        "source_type": "other_authoritative",
+        "publisher": "Department for Business, Energy and Industrial Strategy",
+        "title": "Retrofit Internal Wall Insulation: Guide to Best Practice",
+        "document_ref": "September 2021",
+        "url": "https://assets.publishing.service.gov.uk/media/614b30aad3bf7f718a54c0be/iwi-guidance.pdf",
+        "location": "Glossary, Thermal bridge (page 3)",
+        "quote": "leading to locally increased heat loss",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T05:55:54Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7); citation 3: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7); citation 4: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7)"
+        }
+      ]
+    }
+  }
+]

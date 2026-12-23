@@ -53,6 +53,10 @@ describe('GCSE physics energy resources questions, as a student types the answer
 describe('GCSE physics energy resources questions, more forms a student may type', () => {
   it.each([
     ['gcse-physics-1-2-5-0103', 'the nuclear one'],
+    ['gcse-physics-1-2-5-0103', 'a nuclear power plant'],
+    ['gcse-physics-1-2-5-0103', 'nuclear fission'],
+    ['gcse-physics-1-2-5-0103', 'nuclear power plants'],
+    ['gcse-physics-1-2-5-0103', 'a nuclear plant'],
     ['gcse-physics-1-2-5-0103', 'the nuclear plant'],
     ['gcse-physics-1-2-5-0103', 'nuclear power stations'],
     ['gcse-physics-1-2-5-0103', 'it is the nuclear power station'],

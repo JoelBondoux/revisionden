@@ -1,19 +1,16 @@
-/* AP4 bar model. Shares are told apart by pattern and label as well as colour. */
+/* AP4 bar model. Shares are solid colours from the look (owner, 23 Dec): a strong and a light
+   tint of its primary, so they differ in lightness, and each also has its own label. */
+/* In dark looks the primary can sit close to the surface (Pop Burst), so the second share is a
+   deeper shade of the surface instead: the two shares still differ in lightness. */
+:root[data-theme='dark'] .bar-model {
+  --bar-second: color-mix(in srgb, var(--color-surface) 55%, black);
+}
 .bar-model {
   --bar-edge: var(--color-text);
   --bar-fill: var(--color-surface);
   --bar-ink: var(--color-primary-edge);
-  --bar-first: repeating-linear-gradient(
-    45deg,
-    var(--color-primary-soft) 0 6px,
-    color-mix(in srgb, var(--bar-ink) 45%, var(--color-primary-soft)) 6px 9px
-  );
-  --bar-second: radial-gradient(
-      circle at 4px 4px,
-      color-mix(in srgb, var(--bar-edge) 40%, transparent) 1.6px,
-      transparent 2px
-    )
-    0 0 / 9px 9px var(--bar-fill);
+  --bar-first: color-mix(in srgb, var(--color-primary) 55%, var(--color-surface));
+  --bar-second: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
   display: grid;
   gap: 12px;
   width: 100%;
@@ -54,7 +51,8 @@
     text-align: center;
     text-wrap: balance;
   }
-  & button {
+  /* Not the header: Pip and the bug button keep their own look. */
+  & > :not(header) button {
     font: inherit;
     font-weight: 700;
     min-width: 44px;
@@ -66,11 +64,11 @@
     padding: 6px 10px;
     cursor: pointer;
   }
-  & button:disabled {
+  & > :not(header) button:disabled {
     cursor: default;
     opacity: 0.55;
   }
-  & button[aria-pressed='true'] {
+  & > :not(header) button[aria-pressed='true'] {
     opacity: 1;
     background: var(--color-primary-soft);
     box-shadow: inset 0 -5px var(--bar-edge);
@@ -149,7 +147,7 @@
     outline: 4px solid var(--bar-ink);
     outline-offset: -6px;
   }
-  /* AP7b two bars: groups are outlined and spaced; left-over blocks are dashed and hatched. */
+  /* AP7b two bars: groups are outlined and spaced; left-over blocks are dashed and empty. */
   & .bar-pair {
     gap: 10px;
   }
@@ -190,25 +188,69 @@
   }
   & .bar-over {
     border-style: dashed;
-    opacity: 0.6;
   }
   & .bar-block {
     flex: 1 1 0;
-    border-left: 1px solid color-mix(in srgb, var(--bar-edge) 45%, transparent);
+    border-left: 1px solid var(--bar-edge);
   }
   & .bar-block:first-child {
     border-left: 0;
   }
+  /* Left-over blocks are empty: no fill, only the dashed outline. */
   & .bar-over .bar-block {
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--bar-fill) 0 4px,
-      color-mix(in srgb, var(--bar-edge) 35%, var(--bar-fill)) 4px 6px
-    ) !important;
+    background: none !important;
   }
   & .bar-blocks.picked .bar-group {
     outline: 3px solid var(--bar-ink);
     outline-offset: 1px;
+  }
+  /* AP8 percentage bar: a fixed scale with room past the start. Parts taken away are dashed and
+     empty, parts put on past the start take the second share's colour with a heavy edge, and
+     "Where it started" marks 100%: never colour alone. */
+  & .percent-total {
+    width: calc(var(--span, 1) * 100%);
+  }
+  & .percent-strip {
+    display: flex;
+    height: 56px;
+  }
+  & .percent-part {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid var(--bar-edge);
+    border-left-width: 0;
+    background: var(--bar-first);
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .percent-part:first-child {
+    border-left-width: 2px;
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+  }
+  & .percent-part[data-change='removed'] {
+    border-style: dashed;
+    background: none;
+  }
+  & .percent-part[data-change='added'] {
+    background: var(--bar-second);
+    border-width: 3px 3px 3px 0;
+  }
+  & .percent-part[data-change='empty'] {
+    background: none;
+    border-color: transparent;
+  }
+  & .percent-part[data-start='true'] {
+    box-shadow: inset -4px 0 var(--bar-ink);
+  }
+  & .percent-start {
+    width: calc(var(--span, 1) * 100%);
+    text-align: right;
+    font-weight: 700;
+    border-right: 4px solid var(--bar-ink);
+    padding-right: 6px;
   }
   & .bar-key {
     display: flex;

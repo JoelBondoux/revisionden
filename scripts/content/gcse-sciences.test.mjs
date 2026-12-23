@@ -30,7 +30,9 @@ const SCIENCES = [
     leaves: 123,
     higher: 23,
     // Partly underlined bullets: a learning point for both tiers and a Higher one.
-    partHigher: ['gcse-physics-1-2-4', 'gcse-physics-3-3-3'],
+    // 6.4.3 is not underlined: its Higher point holds the transformer power questions, which the
+    // owner classed as Higher in both courses (2026-12-23), so Combined Higher pupils get them.
+    partHigher: ['gcse-physics-1-2-4', 'gcse-physics-3-3-3', 'gcse-physics-6-4-3'],
     separate: 36,
     // 3.3.3: Combined has only the first half; the Higher half is separate-only.
     separatePoints: ['gcse-physics-3-3-3-lp-higher'],
