@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { LessonBugButton } from '../feedback/BugButton';
-import { barModel, type LessonResponse } from '@revisionden/core';
-import { LessonPip } from '../juice/pip/LessonPip';
+import { barModel } from '@revisionden/core';
+import { Footer, Header, useTalk, type Preview, type Props } from './bar-parts';
+import { PercentPuzzle } from './PercentBar';
 import './bar-model.css';
 
-type Preview = NonNullable<LessonResponse['barModel']>;
 type Stage = 'split' | 'value' | 'pick';
 const { ui } = barModel;
 const stages: Record<Stage, [string, string]> = {
@@ -14,78 +13,6 @@ const stages: Record<Stage, [string, string]> = {
 };
 const NAMES = { 0: 'first', 1: 'second' } as const;
 const said = (parts: number) => 'The bar has ' + parts + (parts === 1 ? ' part.' : ' parts.');
-
-type Props = { lesson: Preview; index: number; next: () => void };
-
-function Header({ topic, index, done }: { topic: barModel.Topic; index: number; done: boolean }) {
-  return (
-    <header>
-      <LessonPip />
-      <div>
-        <b>{ui[topic]}</b>
-        <p>Puzzle {index + 1} of 3</p>
-      </div>
-      <span aria-hidden="true">
-        {[0, 1, 2].map((n) => (
-          <span key={n} className={n < index || (n === index && done) ? 'won' : ''}>
-            ★
-          </span>
-        ))}
-      </span>
-      <LessonBugButton />
-    </header>
-  );
-}
-
-/** Pip's live line, the hint and the next step: the same for every kind of puzzle. */
-function useTalk(hint: string, first: string) {
-  const [message, setMessage] = useState(first);
-  const [showHint, setShowHint] = useState(false);
-  const [done, setDone] = useState(false);
-  const say = (text: string) => {
-    setShowHint(false);
-    setMessage(text);
-  };
-  return { message, showHint, setShowHint, done, setDone, say, hint };
-}
-type Talk = ReturnType<typeof useTalk>;
-
-function Footer({
-  talk,
-  index,
-  next,
-  check,
-}: { talk: Talk } & Omit<Props, 'lesson'> & {
-    check?: () => void;
-  }) {
-  const { done, showHint, hint, message } = talk;
-  return (
-    <>
-      <p role="status" className="bar-bubble">
-        <b>{done ? '★ Spot on! ' : showHint ? 'Hint: ' : 'Pip: '}</b>
-        {showHint ? hint : message}
-      </p>
-      <div className="bar-actions">
-        {!done && (
-          <button type="button" aria-pressed={showHint} onClick={() => talk.setShowHint(!showHint)}>
-            Hint
-          </button>
-        )}
-        {done ? (
-          <button type="button" className="bar-go" onClick={next}>
-            {index === 2 ? 'Try a question' : 'Next puzzle'}
-          </button>
-        ) : (
-          check && (
-            <button type="button" className="bar-go" onClick={check}>
-              Check
-            </button>
-          )
-        )}
-      </div>
-    </>
-  );
-}
 
 function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Share }) {
   const hint = lesson.hints[index]!;
@@ -335,6 +262,7 @@ function GroupPuzzle({ lesson, index, next, task }: Props & { task: barModel.Gro
 
 function Puzzle(props: Props) {
   const task = barModel.lessons[props.lesson.topic][props.index]!;
+  if (barModel.isPercent(task)) return <PercentPuzzle {...props} task={task} />;
   return barModel.isGroups(task) ? (
     <GroupPuzzle {...props} task={task} />
   ) : (
