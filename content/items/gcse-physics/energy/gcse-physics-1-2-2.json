@@ -1,0 +1,204 @@
+[
+  {
+    "id": "gcse-physics-1-2-2-0101",
+    "topic": "gcse-physics-1-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-2-lp-energy-dissipated",
+    "expected_seconds": 75,
+    "prompt": "A rubber ball is dropped onto a hard floor. Each bounce is lower than the one before. What is the best explanation for the energy the ball no longer has?",
+    "options": [
+      "It was destroyed each time the ball hit the floor.",
+      "It has been dissipated, so it is stored in less useful ways.",
+      "It was used up by gravity as the ball moved upwards.",
+      "It ran out, because the ball was only given energy once."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Energy is not destroyed. Think about where it goes, and how useful it is once it gets there.",
+    "explanation": "At every bounce some energy is dissipated: it becomes stored in less useful ways, spread through the ball's surroundings. It has not been destroyed, because energy transfers do not change the total.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe, with examples, how in all system changes, energy is dissipated, so that it is stored in less useful ways",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe with examples where there are energy transfers in a system, that there is no net change to the total energy of a closed system (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:47Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-2-0102",
+    "topic": "gcse-physics-1-2-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-1-2-2-lp-energy-dissipated",
+    "expected_seconds": 45,
+    "prompt": "Whenever a system changes, some energy ends up stored in less useful ways. Which scientific word, beginning with d, describes this?",
+    "answer": {
+      "accepted": [
+        "dissipation",
+        "dissipated",
+        "dissipate",
+        "dissipates",
+        "dissipating",
+        "energy dissipation"
+      ]
+    },
+    "marks": 1,
+    "hint": "The word starts with \"diss\".",
+    "explanation": "The energy is dissipated. This happens in every system change: the energy still exists, but it is stored in less useful ways.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe, with examples, how in all system changes, energy is dissipated, so that it is stored in less useful ways",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:49Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-2-2-0103",
+    "topic": "gcse-physics-1-2-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-1-2-2-lp-energy-dissipated",
+    "expected_seconds": 90,
+    "prompt": "A motor lifts a load. The motor is supplied with 900 J of energy, and 640 J of this ends up in the gravitational potential energy store of the load. The rest is dissipated. How much energy is dissipated? Give your answer in joules (J).",
+    "answer": { "value": "260", "unit": "J" },
+    "verify": { "expression": "900 - 640" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 900 − 640", "A1 for 260"],
+    "hint": "No energy is destroyed, so every joule supplied to the motor must be accounted for.",
+    "explanation": "The total energy does not change, so the energy dissipated is 900 − 640 = 260 J. It has not been destroyed: it is stored in less useful ways.",
+    "source_ref": "DfE GCSE physics subject content DfE-P1.2.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe, with examples, how in all system changes, energy is dissipated, so that it is stored in less useful ways",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe with examples where there are energy transfers in a system, that there is no net change to the total energy of a closed system (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:15:54Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:16:51Z",
+          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
