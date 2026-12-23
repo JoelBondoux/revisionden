@@ -352,10 +352,18 @@ test('the physics stopping distance definitions are in the exact words the owner
     assert.equal(r.statement, statement);
     assert.equal(r.route, 'definition');
     assert.equal(r.needs_human_approval, true);
+    // Decision 0008: an official definition is cited where one exists.
+    assert.ok(
+      r.citations.some((c) => c.publisher === 'Driver and Vehicle Standards Agency'),
+      name,
+    );
     assert.equal(r.verification.status, 'draft');
     assert.ok(
       r.verification.checks.some((c) => c.name === 'quote-check' && c.result === 'pass'),
       name,
     );
   }
+  const thinking = file.data.results.find((x) => x.id === 'gcse-physics-result-thinking-distance');
+  const note = thinking.verification.checks.find((c) => c.name === 'grounded-writing').notes;
+  assert.match(note, /differs from the whole reaction time used in GCSE physics/);
 });
