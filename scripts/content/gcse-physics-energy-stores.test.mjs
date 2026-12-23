@@ -36,6 +36,7 @@ test('multiple choice in the physics energy stores set does not give the answer 
   const positions = [0, 0, 0, 0];
   for (const i of choice) {
     assert.equal(i.options.length, 4, i.id);
+    assert.equal(i.marks, 1, `${i.id}: multiple choice is worth 1 mark`);
     positions[i.answer.option] += 1;
     const right = i.options[i.answer.option].length;
     const wrong = i.options.filter((_, n) => n !== i.answer.option).map((o) => o.length);

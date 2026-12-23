@@ -6,7 +6,7 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-1-1-5-lp-comparing-appliances",
     "expected_seconds": 90,
-    "prompt": "A 3000 W kettle takes 120 s to bring some water to the boil. A 2000 W kettle needs to transfer the same amount of energy. How long does the 2000 W kettle take? Give your answer in seconds (s).",
+    "prompt": "A 3000 W kettle takes 120 s to bring some water to the boil. A 2000 W kettle uses the same amount of electrical energy. How long does the 2000 W kettle take? Give your answer in seconds (s).",
     "answer": { "value": "180", "unit": "s" },
     "verify": { "expression": "3000*120/2000" },
     "marks": 2,
@@ -100,7 +100,7 @@
       "A 10 W lamp used for 10 hours"
     ],
     "answer": { "option": 2 },
-    "marks": 2,
+    "marks": 1,
     "hint": "The highest power does not always win: the time matters too. Put every time into the same unit before you compare.",
     "explanation": "Energy transferred = power × time, with the time in seconds. Kettle: 2000 × 180 = 360000 J. Microwave oven: 800 × 600 = 480000 J. Television: 100 × 7200 = 720000 J. Lamp: 10 × 36000 = 360000 J. The television transfers the most, even though its power is much lower than the kettle's.",
     "relies_on": ["gcse-physics-result-energy-transferred"],
