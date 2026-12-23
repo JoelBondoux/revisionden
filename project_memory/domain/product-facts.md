@@ -2634,8 +2634,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP5 adds a reusable line-plotter puzzle (a point on a −5 to 5 grid; drag, tap, buttons or
   arrow keys), first for GCSE Maths Higher A8 (coordinates), draft serving only (sources 0101,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
-  interface text that states no maths, enforced by tests. The sources never appear as marked
-  questions, warm-ups or help after a miss in any topic while drafts are served.
+  interface text that states no maths, enforced by tests. While drafts are served, the sources
+  never come back as help after a miss, and a topic's own lesson leaves its own puzzle sources out
+  of its marked questions. Today a subject lesson and warm-ups can still serve a puzzle source as a
+  marked question (open in operations/contradictions.md; a follow-up PR closes it).
 - AP9 adds straight lines to the line plotter, draft serving only: A9 0104, 0109 and 0111 and
   A10 0101, 0103 and 0110. The pupil places one or two points and the line through them is drawn;
   any two different points on the item's line are right. A10 checks each point in the item's own
