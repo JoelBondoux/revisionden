@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -185,4 +186,37 @@ test('a DfE line that only names the topic is cited for the question, not the an
     const { citations } = setItems().find((i) => i.id === id);
     for (const c of citations) assert.deepEqual(c.supports, ['question'], id);
   }
+});
+
+// The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
+const ROAD_SAFETY_WORDING = {
+  'gcse-physics-3-3-1-0101': 'b04b0b3e5f82',
+  'gcse-physics-3-3-1-0102': '0ada2086bbd9',
+  'gcse-physics-3-3-1-0103': '295bb0c0a31a',
+  'gcse-physics-3-3-2-0101': '7613ce736e95',
+  'gcse-physics-3-3-2-0102': '7f8eaec357a0',
+  'gcse-physics-3-3-2-0103': 'b1aa895dc770',
+  'gcse-physics-3-3-3-0101': '06bd2fe9639a',
+  'gcse-physics-3-3-3-0102': '12f97ca2c07f',
+  'gcse-physics-3-3-3-0103': 'e34b80dd56ee',
+  'gcse-physics-3-3-3-0104': 'e45f86a1d30b',
+  'gcse-physics-3-3-3-0105': 'af36417e6d59',
+  'gcse-physics-3-3-3-0106': '67801712d6e3',
+};
+
+test('every physics road safety question keeps its agreed wording and mark scheme', () => {
+  const found = Object.fromEntries(setItems().map((i) => [i.id, wordingOf(i)]));
+  assert.deepEqual(found, ROAD_SAFETY_WORDING);
+});
+
+test('the physics road safety mark schemes add up, and every sum written out is right', () => {
+  let sums = 0;
+  for (const i of setItems()) {
+    if (i.mark_scheme) assert.equal(schemeMarks(i.mark_scheme), i.marks, i.id);
+    for (const { sum, right } of [i.explanation, ...(i.mark_scheme ?? [])].flatMap(writtenSums)) {
+      assert.ok(right, `${i.id}: ${sum}`);
+      sums += 1;
+    }
+  }
+  assert.ok(sums > 0);
 });
