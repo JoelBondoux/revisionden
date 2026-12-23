@@ -127,7 +127,8 @@ const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 
 /**
  * Every way a unit may be written after the number (F25: shared by numeric and short answers):
- * the unit as written, its known spellings, area and volume words, and ^2/^3 as ²/³ and back.
+ * the unit as written, its known spellings, area and volume words, ^2/^3 as ²/³ and back, and the
+ * power as a plain digit ("cm3" for cm³, F58: the easiest way to type it on a phone).
  * Longest first, so "cm" is tried before "m".
  */
 export function unitSpellings(unit: string): string[] {
@@ -136,7 +137,11 @@ export function unitSpellings(unit: string): string[] {
   const spellings = new Set([written, ...(known.after ?? []), ...areaAndVolume(written)]);
   for (const [caret, superscript] of POWERS) {
     for (const spelling of [...spellings]) {
-      spellings.add(spelling.replace(caret, superscript)).add(spelling.replace(superscript, caret));
+      const raised = spelling.replace(caret, superscript);
+      spellings
+        .add(raised)
+        .add(raised.replace(superscript, caret))
+        .add(raised.replace(superscript, caret.slice(1)));
     }
   }
   return [...spellings].sort((a, b) => b.length - a.length);
