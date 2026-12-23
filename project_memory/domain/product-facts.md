@@ -572,7 +572,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   topic without a source is left out and logged in `docs/sourcing/gcse-sciences-aqa.md`. At most
   half of a set is multiple choice.
   - Set 1a, energy stores: 9 draft items in `content/items/gcse-physics/energy/`, three each on
-    leaves `gcse-physics-1-1-2`, `-1-1-4` and `-1-1-5`, awaiting the owner's approval. With these,
+    leaves `gcse-physics-1-1-2`, `-1-1-4` and `-1-1-5` (the owner approved all 9 on 2026-12-23, a
+    `human-approval` check on each; they stay draft until the rest of the verification pipeline
+    runs). A purely multiple-choice question is worth 1 mark (owner, 2026-12-23). With these,
     26 of the 123 physics leaves have questions.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
