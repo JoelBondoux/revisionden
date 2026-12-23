@@ -1,0 +1,173 @@
+[
+  {
+    "id": "gcse-physics-3-1-3-0101",
+    "topic": "gcse-physics-3-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-1-3-lp-steady-speed-changing-velocity",
+    "expected_seconds": 75,
+    "prompt": "A satellite moves in a circular orbit around the Earth at a constant speed. Which statement about its velocity is correct?",
+    "options": [
+      "It is constant, because the satellite's speed is constant.",
+      "It is constant, because the orbit is a perfect circle.",
+      "It changes, because the satellite keeps speeding up.",
+      "It changes, because the direction of motion keeps changing."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Velocity is a vector. What happens to the direction of the satellite's motion as it goes round?",
+    "explanation": "Velocity has both magnitude and direction. The satellite's speed stays the same, but the direction in which it moves changes all the time, so its velocity changes all the time.",
+    "relies_on": ["gcse-physics-result-scalars-and-vectors"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "explain with examples that motion in a circular orbit involves constant speed but changing velocity (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:09:46Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:09:49Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-1-3-0102",
+    "topic": "gcse-physics-3-1-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-1-3-lp-steady-speed-changing-velocity",
+    "expected_seconds": 75,
+    "prompt": "A moon moves in a circular orbit around a planet at a constant speed. At one moment its velocity is 2000 m/s towards the north. Exactly half an orbit later, in which direction is it moving? Answer north, south, east or west.",
+    "answer": { "accepted": ["south", "towards the south", "due south", "S"] },
+    "marks": 1,
+    "hint": "Sketch the circle and draw an arrow for the motion at each of the two points.",
+    "explanation": "Half an orbit later the moon is on the opposite side of the circle, moving the opposite way: towards the south. Its speed is still 2000 m/s, but its velocity has changed because its direction has changed.",
+    "relies_on": ["gcse-physics-result-scalars-and-vectors"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "explain with examples that motion in a circular orbit involves constant speed but changing velocity (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:09:46Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:09:52Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-1-3-0103",
+    "topic": "gcse-physics-3-1-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-1-3-lp-steady-speed-changing-velocity",
+    "expected_seconds": 90,
+    "prompt": "A moon moves in a circular orbit around a planet. The distance once round the orbit is 600 000 km, and the moon takes 12 days to go round once. How far does the moon travel along its orbit in 3 days? Give your answer in kilometres (km).",
+    "answer": { "value": "150000", "unit": "km" },
+    "verify": { "expression": "600000/12*3" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 600 000 ÷ 12 × 3", "A1 for 150 000"],
+    "hint": "What do you know about the speed of an object in a circular orbit?",
+    "explanation": "The speed is constant in a circular orbit, so the moon travels equal distances in equal times. 3 days is a quarter of 12 days, so it travels 600 000 ÷ 4 = 150 000 km. Its velocity still changes, because its direction changes.",
+    "source_ref": "DfE GCSE physics subject content DfE-P3.1.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "explain with examples that motion in a circular orbit involves constant speed but changing velocity (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:09:46Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T04:09:46Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:09:54Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

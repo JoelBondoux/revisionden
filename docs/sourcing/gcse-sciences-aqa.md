@@ -268,10 +268,18 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
 
 ## Physics set 4: describing motion
 
-**12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.2
-(6, three for each of its two learning points), 3.1.4 (3) and 3.4.1 (3). The calculations rest on the
-DfE GCSE text. The DfE names the values to recall in 3.1.2 but does not give them, so the lead
-cleared these three documents the same day:
+**18 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.1
+(3), 3.1.2 (6, three for each of its two learning points), 3.1.3 (3, Higher), 3.1.4 (3) and 3.4.1 (3).
+The calculations rest on the DfE GCSE text.
+
+**Scalars and vectors** are a definition result (decision 0008),
+`gcse-physics-result-scalars-and-vectors`, because the DfE names the distinction (page 36) but does not
+define it. The owner settled the exact words on 2026-12-23. The record stays draft until the lead
+records the sign-off. DfE-P3.1.1 rests on it, and so do the questions about changing velocity in a
+circular orbit (3.1.3).
+
+The DfE names the values to recall in 3.1.2 but does not give them, so the lead cleared these three
+documents the same day:
 
 - **Free fall, about 9.8 m/s²: Rail Accident Investigation Branch, "Derailment of a freight train at
   Carrbridge, Badenoch and Strathspey, 4 January 2010", Report 03/2011** (footnote 17, page 24).
@@ -291,8 +299,7 @@ cleared these three documents the same day:
 non-commercial use only.
 
 **Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
-speeds (rest of DfE-P3.1.2); vectors and scalars, and why velocity changes in a circular orbit
-(DfE-P3.1.1 and 3.1.3), which wait for a definition the owner approves.
+speeds (rest of DfE-P3.1.2).
 
 ## Open
 
