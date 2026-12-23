@@ -337,3 +337,71 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
   assert.equal(new URL(avogadro.citations[0].url).hostname, 'www.bipm.org');
   assert.match(avogadro.statement, /6\.02214076 × 10\^23/);
 });
+
+// Physics set 1 (S8): energy stores and transfers. Understanding questions, written by hand.
+const PHYSICS_ENERGY = {
+  'gcse-physics-1-1-2': 3,
+  'gcse-physics-1-1-4': 6,
+  'gcse-physics-1-1-5': 3,
+  'gcse-physics-1-2-1': 2,
+  'gcse-physics-1-2-2': 3,
+  'gcse-physics-1-2-3': 4,
+  'gcse-physics-1-2-4': 3,
+};
+const physicsEnergyItems = () =>
+  content.items
+    .flatMap((f) => (Array.isArray(f.data) ? f.data : [f.data]))
+    .filter((i) => i.topic in PHYSICS_ENERGY && !i.template);
+
+test('the physics energy set covers its seven topics with draft questions', () => {
+  const counts = {};
+  for (const i of physicsEnergyItems()) {
+    counts[i.topic] = (counts[i.topic] ?? 0) + 1;
+    assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(!i.verification.checks.some((c) => c.name === 'human-approval'), i.id);
+    assert.ok(i.hint && i.explanation && i.learning_point, i.id);
+  }
+  assert.deepEqual(counts, PHYSICS_ENERGY);
+});
+
+test('every quote in the physics energy set was found in its source, and every sum was checked', () => {
+  const items = physicsEnergyItems();
+  assert.ok(items.length > 0);
+  for (const i of items) {
+    const passed = (name) =>
+      i.verification.checks.some((c) => c.name === name && c.result === 'pass');
+    assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
+  }
+});
+
+test('multiple choice in the physics energy set does not give the answer away', () => {
+  const items = physicsEnergyItems();
+  const choice = items.filter((i) => i.type === 'multiple_choice');
+  assert.ok(choice.length > 0 && choice.length <= items.length / 2, 'at most half');
+  const positions = [0, 0, 0, 0];
+  for (const i of choice) {
+    assert.equal(i.options.length, 4, i.id);
+    positions[i.answer.option] += 1;
+    const right = i.options[i.answer.option].length;
+    const wrong = i.options.filter((_, n) => n !== i.answer.option).map((o) => o.length);
+    assert.ok(right <= Math.max(...wrong) + 8, `${i.id}: the right option stands out as longest`);
+    assert.ok(right >= Math.min(...wrong) - 8, `${i.id}: the right option stands out as shortest`);
+  }
+  assert.ok(Math.min(...positions) >= 2, `answer positions ${positions}`);
+});
+
+test('the insulation questions keep to what the source says: insulation and heat loss', () => {
+  const items = physicsEnergyItems().filter((i) =>
+    i.citations.some((c) => c.url.endsWith('/iwi-guidance.pdf')),
+  );
+  assert.equal(items.length, 2);
+  for (const i of items) {
+    assert.match(i.prompt, /insulation/, i.id);
+    assert.doesNotMatch(JSON.stringify([i.prompt, i.options, i.explanation]), /cooling/, i.id);
+    assert.ok(
+      i.citations.some((c) => c.quote === 'leading to locally increased heat loss'),
+      i.id,
+    );
+  }
+});

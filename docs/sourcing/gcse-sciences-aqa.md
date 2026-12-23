@@ -257,6 +257,33 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   methane equation). This is the standard meaning of atom economy and what the approved
   definition's wording covers; it is why a one-product equation gives 100%.
 
+## Physics understanding questions
+
+**Set 1, energy stores and transfers (2026-12-23):** 24 draft items, written by hand, in
+`content/items/gcse-physics/energy/` (DfE-P1.1.2, 1.1.4, 1.1.5 and 1.2.1 to 1.2.4). Most rest on the
+DfE GCSE text itself. The lead cleared two more sources the same day, both on gov.uk under the Open
+Government Licence v3.0:
+
+- **DfE key stage 3 science programme of study** (September 2013, page 10, "Changes in systems"), for
+  which energy store goes up or down. Condition: the question states every visible change the answer
+  relies on (speed, height, temperature, stretch).
+- **"Retrofit Internal Wall Insulation: Guide to Best Practice"** (September 2021, glossary, page 3),
+  only for insulation: thinner insulation, or insulation with a higher thermal conductivity, means
+  more heat loss there. Ask about heat loss, never the rate of cooling. Each part of the glossary
+  entry is its own exact quote.
+
+**Gaps, no source yet, so no questions:**
+
+- Bare wall thickness and the rate at which a building cools (rest of DfE-P1.2.3). The source above
+  covers insulation only.
+- Named ways to make a particular machine more efficient (DfE-P1.2.4).
+- Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
+
+**Not allowed: the MOD flying manual AP3456**, including its Volume 13, "Maths and Physics". It is on
+an allowed host, and its gov.uk release page has the usual Open Government Licence footer, but the
+manual's own introduction says it may not be copied or shared with unauthorised people and allows
+downloads for personal use only. Do not clear it on the strength of the footer.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
