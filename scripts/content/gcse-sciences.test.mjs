@@ -263,12 +263,7 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
 // The owner approved it as worded on 2026-12-15 and the lead recorded that approval.
 test('the physics deceleration result is an owner-approved definition resting on the DfE line that names it', () => {
   const file = content.standardResults.find((r) => r.data.subject === 'gcse-physics');
-  const others = file.data.results.filter((r) => r.route !== 'quote');
-  assert.deepEqual(
-    others.map((r) => r.id),
-    ['gcse-physics-result-deceleration'],
-  );
-  const [r] = others;
+  const r = file.data.results.find((x) => x.id === 'gcse-physics-result-deceleration');
   assert.equal(r.route, 'definition');
   assert.equal(r.needs_human_approval, true);
   assert.equal(r.verification.status, 'verified');
@@ -336,4 +331,67 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
   const avogadro = results.find((r) => r.id === 'gcse-chemistry-result-avogadro-constant');
   assert.equal(new URL(avogadro.citations[0].url).hostname, 'www.bipm.org');
   assert.match(avogadro.statement, /6\.02214076 × 10\^23/);
+});
+
+// Physics set 3 (S8): forces and Newton's laws. The DfE document names Newton's first and third
+// laws but does not state them, so each is a definition (decision 0008) in the words the owner
+// approved on 2026-12-23. Only the lead records that approval.
+const NEWTON = {
+  'gcse-physics-result-newton-first-law':
+    'An object stays at rest, or keeps moving at a steady speed in a straight line, unless a resultant force acts on it.',
+  'gcse-physics-result-newton-third-law':
+    'When two objects interact, the forces they exert on each other are equal in size, opposite in direction and of the same type.',
+};
+
+test("Newton's first and third laws are definitions in the owner's approved words", () => {
+  const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
+  assert.deepEqual(
+    results.filter((r) => r.route !== 'quote').map((r) => r.id),
+    ['gcse-physics-result-deceleration', ...Object.keys(NEWTON)],
+  );
+  for (const [id, statement] of Object.entries(NEWTON)) {
+    const r = results.find((x) => x.id === id);
+    assert.equal(r.statement, statement);
+    assert.equal(r.route, 'definition', id);
+    assert.equal(r.needs_human_approval, true, id);
+    assert.ok(r.verification.checks.some((c) => c.name === 'quote-check' && c.result === 'pass'));
+    assert.equal(r.citations[0].url, DFE_SINGLE, id);
+    assert.match(r.citations[0].quote, /Newton’s (First|Third) Law/, id);
+  }
+});
+
+const PHYSICS_FORCES = {
+  'gcse-physics-2-1-1': 2,
+  'gcse-physics-2-1-4': 2,
+  'gcse-physics-3-2-1': 3,
+  'gcse-physics-3-2-3': 2,
+  'gcse-physics-3-2-4': 3,
+};
+const physicsForceItems = () =>
+  content.items
+    .flatMap((f) => (Array.isArray(f.data) ? f.data : [f.data]))
+    .filter((i) => i.topic in PHYSICS_FORCES && !i.template);
+
+test('the physics forces set has 12 draft questions, every quote found and every sum checked', () => {
+  const counts = {};
+  for (const i of physicsForceItems()) {
+    counts[i.topic] = (counts[i.topic] ?? 0) + 1;
+    const passed = (name) =>
+      i.verification.checks.some((c) => c.name === name && c.result === 'pass');
+    assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(!passed('human-approval'), i.id);
+    assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
+  }
+  assert.deepEqual(counts, PHYSICS_FORCES);
+});
+
+test("every question on Newton's first or third law relies on the approved wording of that law", () => {
+  const items = physicsForceItems();
+  const on = (leaf) => items.filter((i) => i.topic === `gcse-physics-${leaf}`);
+  assert.equal(on('3-2-1').length + on('3-2-4').length, 6);
+  for (const i of on('3-2-1'))
+    assert.ok(i.relies_on?.includes('gcse-physics-result-newton-first-law'), i.id);
+  for (const i of on('3-2-4'))
+    assert.ok(i.relies_on?.includes('gcse-physics-result-newton-third-law'), i.id);
 });

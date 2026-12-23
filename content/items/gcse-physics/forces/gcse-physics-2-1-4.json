@@ -1,0 +1,120 @@
+[
+  {
+    "id": "gcse-physics-2-1-4-0101",
+    "topic": "gcse-physics-2-1-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-4-lp-more-than-one-force",
+    "expected_seconds": 75,
+    "prompt": "The top of a spring is fixed to a hook. A student pulls the bottom of the spring down and holds it still, so the spring stays stretched. Which two forces on the spring keep it stretched?",
+    "options": [
+      "The student's pull down and the hook's pull up",
+      "The student's pull down and the student's pull up",
+      "The student's pull down and the spring's pull on the student",
+      "The spring's weight and the student's push up"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Both forces must act on the spring itself, and they must pull its ends apart.",
+    "explanation": "To stretch an object, more than one force has to be applied. The student pulls one end of the spring down and the hook pulls the other end up. The spring's pull on the student acts on the student, not on the spring.",
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "explain, with examples, that to stretch, bend or compress an object, more than one force has to be applied",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:10:00Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:02:34Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-4-0102",
+    "topic": "gcse-physics-2-1-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-4-lp-more-than-one-force",
+    "expected_seconds": 75,
+    "prompt": "A plastic ruler lies across the gap between two desks, with one end resting on each desk. A student presses down on the middle of the ruler and it bends. Ignore the weight of the ruler. How many vertical forces act on the ruler?",
+    "answer": { "value": "3" },
+    "verify": { "expression": "1 + 2" },
+    "marks": 1,
+    "mark_scheme": ["B1 for 3"],
+    "hint": "Find every object that touches the ruler. Each one pushes on it.",
+    "explanation": "The student pushes the middle down, and each of the two desks pushes one end up. That makes 3 forces. One force alone could not bend the ruler: it would just move it.",
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "explain, with examples, that to stretch, bend or compress an object, more than one force has to be applied",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:10:00Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:10:00Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:02:36Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

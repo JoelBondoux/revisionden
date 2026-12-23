@@ -447,6 +447,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics Newton's laws (S8, 2026-12-23): the first and third laws are definition results
+  (decision 0008), `gcse-physics-result-newton-first-law` and `-newton-third-law`, in the words the
+  owner approved on 2026-12-23; the DfE document names the laws but does not state them. Every
+  question on DfE-P3.2.1 or P3.2.4 relies on them. Do not reword them without the owner.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
   definition-route standard result: "When an object slows down, its acceleration in the direction
   it is moving is negative. Its deceleration is the size of that acceleration, written as a

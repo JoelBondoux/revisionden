@@ -1,0 +1,132 @@
+[
+  {
+    "id": "gcse-physics-2-1-1-0101",
+    "topic": "gcse-physics-2-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-1-1-lp-contact-and-non-contact",
+    "expected_seconds": 75,
+    "prompt": "A magnet lies at rest on a rough wooden table. A second magnet, which is not touching it, pulls it sideways, but it does not move. Four forces act on the first magnet: its weight, a normal contact force, friction and a magnetic force. How many of these four are contact forces?",
+    "answer": { "value": "2" },
+    "verify": { "expression": "4 - 2" },
+    "marks": 1,
+    "mark_scheme": ["B1 for 2"],
+    "hint": "For each force, ask whether the magnet has to be touching the other object to feel it.",
+    "explanation": "The normal contact force and friction both come from the table, which the magnet is touching. The weight comes from gravity and the pull comes from the second magnet. Both of these act at a distance, so they are non-contact forces. That leaves 2 contact forces.",
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "recall examples of ways in which objects interact: by gravity, electrostatics, magnetism and by contact (including normal contact force and friction), and describe how such examples involve interactions between pairs of objects which produce a force on each object",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "National curriculum in England: science programmes of study",
+        "document_ref": "Key stage 3, September 2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7d563de5274a2af0ae2ffa/SECONDARY_national_curriculum_-_Science_220714.pdf",
+        "location": "Physics: Forces (page 11)",
+        "quote": "non-contact forces: gravity forces acting at a distance on Earth and in space, forces between magnets and forces due to static electricity",
+        "retrieved_at": "2026-12-23",
+        "supports": ["answer"],
+        "sha256": "8ec1ebae9fb00a6fff85a81e489117f036228106186aa8ab59486994ca0f6b42"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:10:00Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:10:00Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:02:30Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 11 (sha256 8ec1ebae9fb00a6fff85a81e489117f036228106186aa8ab59486994ca0f6b42)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-1-1-0102",
+    "topic": "gcse-physics-2-1-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-2-1-1-lp-pairs-of-objects",
+    "expected_seconds": 60,
+    "prompt": "The Earth's gravity pulls on the Moon. Which statement about the Earth is correct?",
+    "options": [
+      "There is no force on the Earth, because it is much bigger.",
+      "The Moon pushes the Earth away without touching it.",
+      "The Moon's gravity pulls on the Earth.",
+      "The Earth is pulled only by objects that touch it."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "An interaction always involves two objects. What does it do to each of them?",
+    "explanation": "Gravity is an interaction between a pair of objects, and it produces a force on each one. The Earth pulls the Moon and the Moon pulls the Earth.",
+    "source_ref": "DfE GCSE physics subject content DfE-P2.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "recall examples of ways in which objects interact: by gravity, electrostatics, magnetism and by contact (including normal contact force and friction), and describe how such examples involve interactions between pairs of objects which produce a force on each object",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:10:00Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:02:32Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
