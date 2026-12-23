@@ -13,7 +13,9 @@
       "It increases by more than the spoon's energy decreases, as there is more water.",
       "It does not change, because the total energy of a closed system is constant."
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "The spoon and the water together are a closed system. What must be true of their total energy?",
     "explanation": "The spoon and the water make up a closed system, so there is no net change to their total energy. Whatever energy the spoon loses, the water gains.",
@@ -77,7 +79,27 @@
         "it does not change",
         "does not change",
         "constant",
-        "stays constant"
+        "stays constant",
+        "remains the same",
+        "remain the same",
+        "it remains the same",
+        "it will stay the same",
+        "the energy stays the same",
+        "the total energy stays the same",
+        "total energy stays the same",
+        "the total energy remains the same",
+        "the total energy stays constant",
+        "the total energy does not change",
+        "the total energy doesn't change",
+        "the total energy doesn’t change",
+        "there is no change",
+        "it stays constant",
+        "remains constant",
+        "it is constant",
+        "doesn't change",
+        "doesn’t change",
+        "it doesn't change",
+        "it doesn’t change"
       ]
     },
     "marks": 1,
@@ -136,7 +158,9 @@
       "The tea is not a closed system: it transfers energy to its surroundings.",
       "The rule about closed systems does not apply to anything that is hot."
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "Can energy leave the tea? What does that tell you about the system the student chose?",
     "explanation": "The tea on its own is not a closed system, because energy is transferred from it to the mug, the desk and the air. In a closed system that includes everything the tea warms, there is no net change to the total energy.",

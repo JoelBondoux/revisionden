@@ -93,3 +93,60 @@ test('the wording the owner asked for on 2026-12-23 is in place', () => {
   assert.match(lamp.explanation, /12 ÷ 0\.60 = 20 J/);
   assert.ok(lamp.mark_scheme.includes('M1 for 12 ÷ 0.60'));
 });
+
+// Marks for every question, with the right option or the number. A changed key must fail here.
+const KEYS = {
+  'gcse-physics-1-2-1-0101': [
+    1,
+    "It increases by exactly the same amount as the spoon's energy decreases.",
+  ],
+  'gcse-physics-1-2-1-0102': [1],
+  'gcse-physics-1-2-1-0103': [
+    1,
+    'The tea is not a closed system: it transfers energy to its surroundings.',
+  ],
+  'gcse-physics-1-2-2-0101': [1, 'It has been dissipated, so it is stored in less useful ways.'],
+  'gcse-physics-1-2-2-0102': [1],
+  'gcse-physics-1-2-2-0103': [2, '260'],
+  'gcse-physics-1-2-3-0101': [1, 'It reduces the unwanted energy transfer as the chain moves.'],
+  'gcse-physics-1-2-3-0102': [
+    1,
+    'Heat loss is greater at the patch than through the insulation around it.',
+  ],
+  'gcse-physics-1-2-3-0103': [1],
+  'gcse-physics-1-2-3-0104': [1],
+  'gcse-physics-1-2-3-0105': [2, '1350'],
+  'gcse-physics-1-2-3-0106': [1, 'Filling the gaps with the same insulation as the boards'],
+  'gcse-physics-1-2-4-0101': [3, '0.75'],
+  'gcse-physics-1-2-4-0102': [1, 'Wasting less energy while the useful output stays the same'],
+  'gcse-physics-1-2-4-0103': [4, '28'],
+};
+
+test('every energy transfers question keeps its marks and its right answer', () => {
+  const found = Object.fromEntries(
+    setItems().map((i) => {
+      const key = i.type === 'multiple_choice' ? i.options[i.answer.option] : i.answer.value;
+      return [i.id, key === undefined ? [i.marks] : [i.marks, key]];
+    }),
+  );
+  assert.deepEqual(found, KEYS);
+});
+
+test('the lubrication questions say what rests on the meaning of the word', () => {
+  for (const id of ['gcse-physics-1-2-3-0101', 'gcse-physics-1-2-3-0104']) {
+    const { notes } = setItems()
+      .find((i) => i.id === id)
+      .verification.checks.find((c) => c.name === 'grounded-writing');
+    assert.doesNotMatch(notes, /Every fact/, id);
+    assert.match(notes, /ordinary meaning of the word/, id);
+  }
+});
+
+test('the metal strips question cites the source on higher thermal conductivity', () => {
+  const item = setItems().find((i) => i.id === 'gcse-physics-1-2-3-0106');
+  assert.ok(
+    item.citations.some(
+      (c) => c.quote === 'has higher thermal conductivity than the adjacent insulation',
+    ),
+  );
+});
