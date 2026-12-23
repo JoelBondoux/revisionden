@@ -6,6 +6,7 @@ import { testTopicTree } from './test/learning-fixtures';
 import { syncContent } from './learning/content-sync';
 import bank from '../../../content/items/gcse-maths-higher/algebra/a8.json';
 import lines from '../../../content/items/gcse-maths-higher/algebra/a9.json';
+import equations from '../../../content/items/gcse-maths-higher/algebra/a10.json';
 
 const topic = 'gcse-maths-h-a8';
 const tree = {
@@ -132,6 +133,36 @@ it('never offers a line-plotter source as a confidence question after a miss in 
     const help = await attempt('gcse-maths-h-a9-0106', 0);
     expect(help.correct).toBe(false);
     expect(help.confidence?.id).not.toBe(ids['gcse-maths-h-a8-0101']);
+  } finally {
+    await t.close();
+  }
+});
+
+it.each([
+  ['a9', lines],
+  ['a10', equations],
+] as const)('previews the %s line drawing from its own sources (AP9)', async (short, list) => {
+  const id = 'gcse-maths-h-' + short;
+  const t = await createTestContext({ serveDraftContent: true });
+  try {
+    await syncContent(t.db, {
+      topicTrees: [{ ...testTopicTree, topics: [{ id, title: short, spec_ref: [short] }] }],
+      items: verified([...list]),
+    });
+    const { headers, studentId } = await t.familyStudent('plot_' + short);
+    await t.db.insert(mastery).values({ studentId, topicId: id, value: 0.3 });
+    const r = await t.app.request('/v1/student/learn/lesson?topicId=' + id + '&count=3', {
+      headers,
+    });
+    const result = LessonResponseSchema.parse(await r.json());
+    const steps = linePlotter.lessons[short];
+    expect(result.linePlotter).toEqual({
+      topic: short,
+      hints: steps.map((s) => list.find((i) => i.id === s.source)!.hint),
+    });
+    for (const step of steps)
+      expect(result.items.map((i) => i.contentId)).not.toContain(step.source);
+    expect(result.items.length).toBeGreaterThan(0);
   } finally {
     await t.close();
   }
