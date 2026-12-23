@@ -4252,7 +4252,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, so current in secondary coil = potential difference across primary coil × current in primary coil ÷ potential difference across secondary coil = 210 × 0.6 ÷ 10 = 12.6 A.
 - **Hint:** Use the equation potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, then rearrange it to make current in secondary coil the subject.
 - **Marks (2):** M1 for 210 × 0.6 ÷ 10; A1 for 12.6
-- Seed 1, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-secondary-current-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-secondary-current-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. A transformer supplies a set of garden lights. The potential difference across its primary coil is 230 V and the current in its primary coil is 0.4 A. The potential difference across its secondary coil is 10 V. The transformer is 100% efficient. Calculate the current in the secondary coil. Give your answer in amperes (A).
 
@@ -4260,7 +4260,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, so current in secondary coil = potential difference across primary coil × current in primary coil ÷ potential difference across secondary coil = 230 × 0.4 ÷ 10 = 9.2 A.
 - **Hint:** Use the equation potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, then rearrange it to make current in secondary coil the subject.
 - **Marks (2):** M1 for 230 × 0.4 ÷ 10; A1 for 9.2
-- Seed 2, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-secondary-current-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-secondary-current-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ## gcse-physics-6-4-3-transformer-power-find-primary-current (gcse-physics-6-4-3, 2 questions)
 
@@ -4270,7 +4270,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, so current in primary coil = potential difference across secondary coil × current in secondary coil ÷ potential difference across primary coil = 6 × 4 ÷ 240 = 0.1 A.
 - **Hint:** Use the equation potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, then rearrange it to make current in primary coil the subject.
 - **Marks (2):** M1 for 6 × 4 ÷ 240; A1 for 0.1
-- Seed 1, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-primary-current-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-primary-current-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. A battery charger contains a transformer that is 100% efficient. The transformer lowers the potential difference from 220 V to 24 V. The charger needs a current of 5.5 A in the secondary coil. Calculate the current in the primary coil. Give your answer in amperes (A).
 
@@ -4278,7 +4278,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, so current in primary coil = potential difference across secondary coil × current in secondary coil ÷ potential difference across primary coil = 24 × 5.5 ÷ 220 = 0.6 A.
 - **Hint:** Use the equation potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, then rearrange it to make current in primary coil the subject.
 - **Marks (2):** M1 for 24 × 5.5 ÷ 220; A1 for 0.6
-- Seed 2, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-primary-current-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-primary-current-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ## gcse-physics-6-4-3-transformer-power-find-secondary-potential-difference (gcse-physics-6-4-3, 2 questions)
 
@@ -4288,7 +4288,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, so potential difference across secondary coil = potential difference across primary coil × current in primary coil ÷ current in secondary coil = 800 × 320 ÷ 10 = 25600 V.
 - **Hint:** Use the equation potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, then rearrange it to make potential difference across secondary coil the subject.
 - **Marks (2):** M1 for 800 × 320 ÷ 10; A1 for 25600
-- Seed 1, difficulty 2, `gcse-physics-6-4-3-t-transformer-power-find-secondary-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 2, `gcse-physics-6-4-3-t-transformer-power-find-secondary-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. A transformer beside a wind turbine raises the potential difference before the power is sent along a cable. The potential difference across the primary coil is 800 V, the current in the primary coil is 300 A and the current in the secondary coil is 8 A. The transformer is 100% efficient. Calculate the potential difference across the secondary coil. Give your answer in volts (V).
 
@@ -4296,7 +4296,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, so potential difference across secondary coil = potential difference across primary coil × current in primary coil ÷ current in secondary coil = 800 × 300 ÷ 8 = 30000 V.
 - **Hint:** Use the equation potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, then rearrange it to make potential difference across secondary coil the subject.
 - **Marks (2):** M1 for 800 × 300 ÷ 8; A1 for 30000
-- Seed 2, difficulty 2, `gcse-physics-6-4-3-t-transformer-power-find-secondary-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 2, `gcse-physics-6-4-3-t-transformer-power-find-secondary-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ## gcse-physics-6-4-3-transformer-power-find-primary-potential-difference (gcse-physics-6-4-3, 2 questions)
 
@@ -4306,7 +4306,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, so potential difference across primary coil = potential difference across secondary coil × current in secondary coil ÷ current in primary coil = 7 × 1.2 ÷ 0.6 = 14 V.
 - **Hint:** Use the equation potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, then rearrange it to make potential difference across primary coil the subject.
 - **Marks (2):** M1 for 7 × 1.2 ÷ 0.6; A1 for 14
-- Seed 1, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-primary-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-primary-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. In a model of a power line, the transformer at the far end is treated as 100% efficient. Its secondary coil has a potential difference of 3 V across it and a current of 2.6 A in it. The current in its primary coil is 0.2 A. Calculate the potential difference across the primary coil. Give your answer in volts (V).
 
@@ -4314,7 +4314,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, so potential difference across primary coil = potential difference across secondary coil × current in secondary coil ÷ current in primary coil = 3 × 2.6 ÷ 0.2 = 39 V.
 - **Hint:** Use the equation potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil, then rearrange it to make potential difference across primary coil the subject.
 - **Marks (2):** M1 for 3 × 2.6 ÷ 0.2; A1 for 39
-- Seed 2, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-primary-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 3, `gcse-physics-6-4-3-t-transformer-power-find-primary-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ## gcse-physics-7-5-1-transformer-turns-find-secondary-potential-difference (gcse-physics-7-5-1, 2 questions)
 
@@ -4324,7 +4324,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so potential difference across secondary coil = potential difference across primary coil × number of turns in secondary coil ÷ number of turns in primary coil = 240 × 85 ÷ 600 = 34 V.
 - **Hint:** Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make potential difference across secondary coil the subject.
 - **Marks (2):** M1 for 240 × 85 ÷ 600; A1 for 34
-- Seed 1, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-secondary-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-secondary-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. A transformer in a radio has 1000 turns in its primary coil and 120 turns in its secondary coil. The potential difference across the primary coil is 250 V. Calculate the potential difference across the secondary coil. Give your answer in volts (V).
 
@@ -4332,7 +4332,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so potential difference across secondary coil = potential difference across primary coil × number of turns in secondary coil ÷ number of turns in primary coil = 250 × 120 ÷ 1000 = 30 V.
 - **Hint:** Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make potential difference across secondary coil the subject.
 - **Marks (2):** M1 for 250 × 120 ÷ 1000; A1 for 30
-- Seed 2, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-secondary-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-secondary-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ## gcse-physics-7-5-1-transformer-turns-find-primary-potential-difference (gcse-physics-7-5-1, 2 questions)
 
@@ -4342,7 +4342,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so potential difference across primary coil = potential difference across secondary coil × number of turns in primary coil ÷ number of turns in secondary coil = 10 × 1100 ÷ 55 = 200 V.
 - **Hint:** Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make potential difference across primary coil the subject.
 - **Marks (2):** M1 for 10 × 1100 ÷ 55; A1 for 200
-- Seed 1, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-primary-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-primary-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. A doorbell works from the secondary coil of a transformer, which has 65 turns and a potential difference of 12 V across it. The primary coil has 1300 turns. Calculate the potential difference across the primary coil. Give your answer in volts (V).
 
@@ -4350,7 +4350,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so potential difference across primary coil = potential difference across secondary coil × number of turns in primary coil ÷ number of turns in secondary coil = 12 × 1300 ÷ 65 = 240 V.
 - **Hint:** Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make potential difference across primary coil the subject.
 - **Marks (2):** M1 for 12 × 1300 ÷ 65; A1 for 240
-- Seed 2, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-primary-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-primary-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ## gcse-physics-7-5-1-transformer-turns-find-secondary-turns (gcse-physics-7-5-1, 2 questions)
 
@@ -4360,7 +4360,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so number of turns in secondary coil = potential difference across secondary coil × number of turns in primary coil ÷ potential difference across primary coil = 15 × 1600 ÷ 320 = 75 turns.
 - **Hint:** Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make number of turns in secondary coil the subject.
 - **Marks (2):** M1 for 15 × 1600 ÷ 320; A1 for 75
-- Seed 1, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-secondary-turns-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-secondary-turns-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, human-approval pass.
 
 ### 2. An engineer is designing a transformer to change a potential difference of 600 V into one of 15 V. The primary coil will have 1200 turns. Calculate the number of turns the secondary coil needs. Give your answer in turns.
 
@@ -4368,7 +4368,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so number of turns in secondary coil = potential difference across secondary coil × number of turns in primary coil ÷ potential difference across primary coil = 15 × 1200 ÷ 600 = 30 turns.
 - **Hint:** Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make number of turns in secondary coil the subject.
 - **Marks (2):** M1 for 15 × 1200 ÷ 600; A1 for 30
-- Seed 2, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-secondary-turns-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-secondary-turns-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, human-approval pass.
 
 ## gcse-physics-7-5-1-transformer-turns-find-primary-turns (gcse-physics-7-5-1, 2 questions)
 
@@ -4378,7 +4378,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so number of turns in primary coil = potential difference across primary coil × number of turns in secondary coil ÷ potential difference across secondary coil = 6 × 250 ÷ 10 = 150 turns.
 - **Hint:** Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make number of turns in primary coil the subject.
 - **Marks (2):** M1 for 6 × 250 ÷ 10; A1 for 150
-- Seed 1, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-primary-turns-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-primary-turns-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, human-approval pass.
 
 ### 2. A student winds wire onto an iron core to make a transformer that raises a potential difference from 3 V to 10 V. The secondary coil has 210 turns. Calculate the number of turns in the primary coil. Give your answer in turns.
 
@@ -4386,7 +4386,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so number of turns in primary coil = potential difference across primary coil × number of turns in secondary coil ÷ potential difference across secondary coil = 3 × 210 ÷ 10 = 63 turns.
 - **Hint:** Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make number of turns in primary coil the subject.
 - **Marks (2):** M1 for 3 × 210 ÷ 10; A1 for 63
-- Seed 3, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-primary-turns-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 2, `gcse-physics-7-5-1-t-transformer-turns-find-primary-turns-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, human-approval pass.
 
 ## gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure (gcse-physics-8-3-2, 2 questions)
 
@@ -4396,7 +4396,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so final pressure = initial pressure × initial volume ÷ final volume = 108 × 95 ÷ 30 = 342 kPa.
 - **Hint:** For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make final pressure the subject.
 - **Marks (2):** M1 for 108 × 95 ÷ 30; A1 for 342
-- Seed 1, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-final-pressure-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-final-pressure-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. A sealed syringe holds 75 cm³ of air at a pressure of 102 kPa. The plunger is pushed in slowly until the volume of the air is 25 cm³. No air escapes and the temperature of the air stays the same. Calculate the new pressure of the air. Give your answer in kilopascals (kPa).
 
@@ -4404,7 +4404,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so final pressure = initial pressure × initial volume ÷ final volume = 102 × 75 ÷ 25 = 306 kPa.
 - **Hint:** For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make final pressure the subject.
 - **Marks (2):** M1 for 102 × 75 ÷ 25; A1 for 306
-- Seed 2, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-final-pressure-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-final-pressure-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ## gcse-physics-8-3-2-gas-pressure-volume-find-final-volume (gcse-physics-8-3-2, 2 questions)
 
@@ -4414,7 +4414,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so final volume = initial pressure × initial volume ÷ final pressure = 440 × 240 ÷ 300 = 352 cm³.
 - **Hint:** For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make final volume the subject.
 - **Marks (2):** M1 for 440 × 240 ÷ 300; A1 for 352
-- Seed 1, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-final-volume-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-final-volume-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. Gas in a cylinder pushes a piston outwards and expands at constant temperature. At first its volume is 380 cm³ and its pressure is 500 kPa. At the end its pressure is 250 kPa. No gas escapes. Calculate the volume of the gas at the end. Give your answer in cubic centimetres (cm³).
 
@@ -4422,7 +4422,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so final volume = initial pressure × initial volume ÷ final pressure = 500 × 380 ÷ 250 = 760 cm³.
 - **Hint:** For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make final volume the subject.
 - **Marks (2):** M1 for 500 × 380 ÷ 250; A1 for 760
-- Seed 2, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-final-volume-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-final-volume-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ## gcse-physics-8-3-2-gas-pressure-volume-find-initial-pressure (gcse-physics-8-3-2, 2 questions)
 
@@ -4432,7 +4432,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so initial pressure = final pressure × final volume ÷ initial volume = 60 × 900 ÷ 450 = 120 kPa.
 - **Hint:** For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make initial pressure the subject.
 - **Marks (2):** M1 for 60 × 900 ÷ 450; A1 for 120
-- Seed 1, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-pressure-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-pressure-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. A tap joins a flask of gas to an evacuated flask. When the tap is opened, the gas spreads out from a volume of 150 cm³ to a volume of 1050 cm³, and its pressure becomes 65 kPa. No gas gets in or out, and the temperature of the gas stays the same. Calculate the pressure of the gas before the tap was opened. Give your answer in kilopascals (kPa).
 
@@ -4440,7 +4440,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so initial pressure = final pressure × final volume ÷ initial volume = 65 × 1050 ÷ 150 = 455 kPa.
 - **Hint:** For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make initial pressure the subject.
 - **Marks (2):** M1 for 65 × 1050 ÷ 150; A1 for 455
-- Seed 2, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-pressure-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-pressure-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ## gcse-physics-8-3-2-gas-pressure-volume-find-initial-volume (gcse-physics-8-3-2, 2 questions)
 
@@ -4450,7 +4450,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so initial volume = final pressure × final volume ÷ initial pressure = 170 × 52 ÷ 130 = 68 cm³.
 - **Hint:** For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make initial volume the subject.
 - **Marks (2):** M1 for 170 × 52 ÷ 130; A1 for 68
-- Seed 1, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-volume-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 1, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-volume-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.
 
 ### 2. Air trapped in a tube is squeezed into a smaller space at constant temperature. Its pressure rises from 120 kPa to 330 kPa and its volume becomes 36 cm³. No air escapes. Calculate the volume of the air before it was squeezed. Give your answer in cubic centimetres (cm³).
 
@@ -4458,4 +4458,4 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so initial volume = final pressure × final volume ÷ initial pressure = 330 × 36 ÷ 120 = 99 cm³.
 - **Hint:** For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make initial volume the subject.
 - **Marks (2):** M1 for 330 × 36 ÷ 120; A1 for 99
-- Seed 2, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-volume-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass.
+- Seed 2, difficulty 2, `gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-volume-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, units pass, human-approval pass.

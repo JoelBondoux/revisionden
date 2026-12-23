@@ -76,6 +76,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T00:43:41Z",
           "notes": "citation 1: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T01:24:30Z",
+          "notes": "The owner was sent all 24 transformer and gas questions, each with its answer and working, and approved them, classing transformer power as Higher in separate Physics and Combined Science, transformer turns as Higher in separate Physics only, and gas pressure and volume as both tiers of separate Physics only. Wording unchanged since."
         }
       ]
     }
@@ -157,6 +165,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T00:43:43Z",
           "notes": "citation 1: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T01:24:30Z",
+          "notes": "The owner was sent all 24 transformer and gas questions, each with its answer and working, and approved them, classing transformer power as Higher in separate Physics and Combined Science, transformer turns as Higher in separate Physics only, and gas pressure and volume as both tiers of separate Physics only. Wording unchanged since."
         }
       ]
     }
