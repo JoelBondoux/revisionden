@@ -60,7 +60,8 @@
     padding: 4px 8px;
     cursor: pointer;
   }
-  & > :not(header) button:disabled {
+  & > :not(header) button:disabled,
+  & > :not(header) button[aria-disabled='true'] {
     cursor: default;
     opacity: 0.55;
   }
@@ -296,12 +297,6 @@
     touch-action: none;
   }
   /* Two rows of two (back and on, a lot then a little); one column at large text sizes. */
-  /* At an end, a button stays focusable (so focus never drops to the page) but looks and is
-     announced as unavailable, and pressing it does nothing (turn() clamps). */
-  & .turn-moves > button[aria-disabled='true'] {
-    cursor: default;
-    opacity: 0.55;
-  }
   & .turn-moves {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));

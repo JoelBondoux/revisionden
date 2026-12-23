@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useHeldStatus } from './drag';
 import { numberLine, placeValue, type LessonResponse } from '@revisionden/core';
 import { InequalitySteps } from './InequalitySteps';
 import { IntervalPuzzle } from './IntervalLine';
@@ -214,8 +215,15 @@ function Shown(props: { lesson: Preview; index: number; next: () => void }) {
 }
 export function NumberLineLesson({ lesson, onFinish }: { lesson: Preview; onFinish: () => void }) {
   const [index, setIndex] = useState(0);
+  const held = useHeldStatus(index);
   return (
-    <section className="number-line" aria-label="Number line puzzles">
+    <section
+      ref={held.ref}
+      className="number-line"
+      aria-label="Number line puzzles"
+      onPointerDownCapture={held.onPointerDownCapture}
+      onTouchStartCapture={held.onTouchStartCapture}
+    >
       <Shown
         key={index}
         lesson={lesson}

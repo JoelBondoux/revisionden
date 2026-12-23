@@ -57,6 +57,11 @@
     padding: 6px 10px;
     cursor: pointer;
   }
+  /* A step button at an end (EndButton): focusable, but looks unavailable. */
+  & > :not(header) button[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.55;
+  }
   & > :not(header) button[aria-pressed='true'] {
     background: var(--color-primary-soft);
     box-shadow: inset 0 -5px var(--line-edge);

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { EndButton } from './EndButton';
+import { useHeldStatus } from './drag';
 import { barModel } from '@revisionden/core';
 import { Footer, Header, useTalk, type Preview, type Props } from './bar-parts';
 import { PercentPuzzle } from './PercentBar';
@@ -108,23 +110,19 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
         </figure>
         {stage === 'split' && !done && (
           <div className="bar-controls">
-            <button type="button" onClick={() => split(parts - 1)} disabled={parts === 1}>
+            <EndButton end={parts === 1} onPress={() => split(parts - 1)}>
               {ui.fewer}
-            </button>
-            <button
-              type="button"
-              onClick={() => split(parts + 1)}
-              disabled={parts === barModel.MAX_PARTS}
-            >
+            </EndButton>
+            <EndButton end={parts === barModel.MAX_PARTS} onPress={() => split(parts + 1)}>
               {ui.moreParts}
-            </button>
+            </EndButton>
           </div>
         )}
         {stage === 'value' && (
           <div className="bar-controls">
-            <button type="button" onClick={() => worth(value - 1)} disabled={value === 1}>
+            <EndButton end={value === 1} onPress={() => worth(value - 1)}>
               {ui.lower}
-            </button>
+            </EndButton>
             <input
               type="range"
               aria-label={ui.value}
@@ -134,13 +132,9 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
               value={value}
               onChange={(event) => worth(Number(event.target.value))}
             />
-            <button
-              type="button"
-              onClick={() => worth(value + 1)}
-              disabled={value === barModel.valueMax(task)}
-            >
+            <EndButton end={value === barModel.valueMax(task)} onPress={() => worth(value + 1)}>
               {ui.higher}
-            </button>
+            </EndButton>
           </div>
         )}
         {stage === 'pick' && (
@@ -242,16 +236,12 @@ function GroupPuzzle({ lesson, index, next, task }: Props & { task: barModel.Gro
         </figure>
         {!done && (
           <div className="bar-controls bar-wrap">
-            <button type="button" onClick={() => resize(size - 1)} disabled={size === 1}>
+            <EndButton end={size === 1} onPress={() => resize(size - 1)}>
               {ui.shrink}
-            </button>
-            <button
-              type="button"
-              onClick={() => resize(size + 1)}
-              disabled={size === barModel.groupMax(task)}
-            >
+            </EndButton>
+            <EndButton end={size === barModel.groupMax(task)} onPress={() => resize(size + 1)}>
               {ui.grow}
-            </button>
+            </EndButton>
           </div>
         )}
       </div>
@@ -273,8 +263,15 @@ function Puzzle(props: Props) {
 /** AP4: three local bar-model puzzles before the topic's ordinary questions. Nothing is sent. */
 export function BarModelLesson({ lesson, onFinish }: { lesson: Preview; onFinish: () => void }) {
   const [index, setIndex] = useState(0);
+  const held = useHeldStatus(index);
   return (
-    <section className="bar-model" aria-label="Bar model puzzles">
+    <section
+      ref={held.ref}
+      className="bar-model"
+      aria-label="Bar model puzzles"
+      onPointerDownCapture={held.onPointerDownCapture}
+      onTouchStartCapture={held.onTouchStartCapture}
+    >
       <Puzzle
         key={index}
         lesson={lesson}

@@ -184,7 +184,10 @@ describe('the bar model lesson (AP4)', () => {
     // 0101: two bars of blocks, grouped by the pupil.
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(simplest.prompt);
     expect(screen.getAllByTestId('bar-block')).toHaveLength(30);
-    expect(screen.getByRole('button', { name: 'Shrink the groups' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Shrink the groups' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     const grow = () => user.click(screen.getByRole('button', { name: 'Grow the groups' }));
     await grow();
     await grow();
@@ -206,7 +209,10 @@ describe('the bar model lesson (AP4)', () => {
     await grow();
     expect(status()).toHaveTextContent('Groups of 2: 3 leaves 1 over.');
     await grow();
-    expect(screen.getByRole('button', { name: 'Grow the groups' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Grow the groups' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     await user.click(screen.getByRole('button', { name: 'Check' }));
     expect(status()).toHaveTextContent('★ Spot on! ' + unit.explanation);
     await user.click(screen.getByRole('button', { name: 'Try a question' }));

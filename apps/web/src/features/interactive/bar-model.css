@@ -64,7 +64,8 @@
     padding: 6px 10px;
     cursor: pointer;
   }
-  & > :not(header) button:disabled {
+  & > :not(header) button:disabled,
+  & > :not(header) button[aria-disabled='true'] {
     cursor: default;
     opacity: 0.55;
   }

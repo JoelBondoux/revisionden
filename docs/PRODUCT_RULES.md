@@ -747,6 +747,17 @@ its height once the handle is picked up, so the drawing never moves under a fing
 end are aria-disabled, so focus stays on them. Solved: "Your arm makes x = 52°." then the item's explanation after "Another way:". G15
 (bearings) is left out: only two of its items fit a turner and pass every check. So are G3's
 parallel-line items, which need a second line.
+Every drag puzzle follows the same touch rules (the AP-touch follow-up, checked with real touch,
+not a mouse, at 360 × 740 and 320 × 640 scrolled to the bottom): the grid's points, the curve
+reader's marker, the place-value digits, the angle turner's arm and the balance's cubes and bags
+answer one pointer at a time (only the main mouse button, a touch or a pen picks something up, and
+a second finger never moves, drops or takes over what is held); Pip's box in the grid, number-line
+and bar-model puzzles keeps its height from the moment a drag or slider starts until the next
+puzzle, so a shrinking message can never shorten the page and move what is under the finger; and a
+step button at an end (fewest parts, the leftmost column and so on) is aria-disabled rather than
+disabled, so keyboard focus stays on it and pressing it does nothing. The grid takes every touch
+itself; the curve reader and place-value row drag across only, so an up-and-down swipe there still
+scrolls the page, and the page always scrolls from outside a drawing.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,

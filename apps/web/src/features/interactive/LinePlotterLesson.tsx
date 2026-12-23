@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useHeldStatus, useOnePointer } from './drag';
 import { lineDraw, linePlotter } from '@revisionden/core';
 import { PlotHeader, type Preview, type Props } from './plot-parts';
 import { CurvePuzzle } from './CurveReader';
@@ -59,7 +60,7 @@ function Grid({
   beside?: boolean;
 }) {
   const svg = useRef<SVGSVGElement>(null);
-  const dragging = useRef(false);
+  const one = useOnePointer();
   function at(event: PointerEvent<SVGSVGElement>) {
     const matrix = svg.current?.getScreenCTM()?.inverse();
     if (!matrix) return;
@@ -74,14 +75,12 @@ function Grid({
       viewBox={`${-RANGE - PAD} ${-RANGE - PAD} ${size} ${size}`}
       aria-hidden="true"
       onPointerDown={(event) => {
-        if (done) return;
-        dragging.current = true;
-        event.currentTarget.setPointerCapture?.(event.pointerId);
+        if (done || !one.start(event)) return;
         at(event);
       }}
-      onPointerMove={(event) => dragging.current && at(event)}
-      onPointerUp={() => (dragging.current = false)}
-      onPointerCancel={() => (dragging.current = false)}
+      onPointerMove={(event) => one.owns(event) && at(event)}
+      onPointerUp={one.end}
+      onPointerCancel={one.end}
     >
       {ticks.map((n) => (
         <g key={n} className={n === 0 ? 'plot-axis' : 'plot-line'}>
@@ -341,8 +340,15 @@ function Puzzle(props: Props) {
 /** AP5: three local line-plotter puzzles before the topic's ordinary questions. Nothing is sent. */
 export function LinePlotterLesson({ lesson, onFinish }: { lesson: Preview; onFinish: () => void }) {
   const [index, setIndex] = useState(0);
+  const held = useHeldStatus(index);
   return (
-    <section className="line-plotter" aria-label="Grid puzzles">
+    <section
+      ref={held.ref}
+      className="line-plotter"
+      aria-label="Grid puzzles"
+      onPointerDownCapture={held.onPointerDownCapture}
+      onTouchStartCapture={held.onTouchStartCapture}
+    >
       <Puzzle
         key={index}
         lesson={lesson}
