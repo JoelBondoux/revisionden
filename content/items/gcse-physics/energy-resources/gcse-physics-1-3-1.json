@@ -1,0 +1,343 @@
+[
+  {
+    "id": "gcse-physics-1-3-1-0101",
+    "topic": "gcse-physics-1-3-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-1-3-1-lp-choosing-equations",
+    "expected_seconds": 150,
+    "prompt": "A ball of mass 0.50 kg is dropped from rest and falls 7.2 m. No energy is dissipated as it falls. The gravitational field strength is 10 N/kg. Calculate the speed of the ball after it has fallen 7.2 m. Give your answer in metres per second (m/s).",
+    "answer": {
+      "value": "12",
+      "unit": "m/s"
+    },
+    "verify": {
+      "expression": "sqrt(0.5*7.2*10/(0.5*0.5))"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for 0.50 × 7.2 × 10 (or 2 × 10 × 7.2)",
+      "A1 for 36 (or 144)",
+      "M1 for 36 ÷ (0.5 × 0.50) (or √144)",
+      "A1 for 12"
+    ],
+    "hint": "Which energy store does the falling ball lose from, and which does it gain in? The two amounts are equal.",
+    "explanation": "The ball loses gravitational potential energy of 0.50 × 7.2 × 10 = 36 J. None is dissipated, so it gains 36 J of kinetic energy. Then 36 = 0.5 × 0.50 × speed², so speed² = 36 ÷ 0.25 = 144 and the speed is 12 m/s.",
+    "relies_on": [
+      "gcse-physics-result-gravitational-potential-energy",
+      "gcse-physics-result-kinetic-energy"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 35)",
+        "quote": "make calculations of the energy changes associated with changes in a system, recalling or selecting the relevant equations for mechanical, electrical, and thermal processes",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential energy = mass x height x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "kinetic energy = 0.5 x mass x (speed) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe with examples where there are energy transfers in a system, that there is no net change to the total energy of a closed system (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:23:19Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T05:25:26Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:23:34Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 4: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-3-1-0102",
+    "topic": "gcse-physics-1-3-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-1-3-1-lp-choosing-equations",
+    "expected_seconds": 150,
+    "prompt": "A toy launcher contains a spring with a spring constant of 200 N/m. The spring is stretched by 0.30 m and then released. All the energy stored by the spring goes into raising a 0.15 kg ball straight up. The gravitational field strength is 10 N/kg. Calculate the greatest height the ball rises through. Give your answer in metres (m).",
+    "answer": {
+      "value": "6",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "(0.5*200*0.3**2)/(0.15*10)"
+    },
+    "marks": 4,
+    "mark_scheme": ["M1 for 0.5 × 200 × 0.30²", "A1 for 9", "M1 for 9 ÷ (0.15 × 10)", "A1 for 6"],
+    "hint": "Start with the energy stored by the stretched spring. At its greatest height, the ball has gained all of that energy.",
+    "explanation": "The spring stores 0.5 × 200 × 0.30² = 9 J. The ball gains 9 J of gravitational potential energy, so 9 = 0.15 × height × 10. The height is 9 ÷ 1.5 = 6 m.",
+    "relies_on": [
+      "gcse-physics-result-elastic-energy",
+      "gcse-physics-result-gravitational-potential-energy"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 35)",
+        "quote": "make calculations of the energy changes associated with changes in a system, recalling or selecting the relevant equations for mechanical, electrical, and thermal processes",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "energy transferred in stretching = 0.5 x spring constant x (extension) 2",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential energy = mass x height x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 34)",
+        "quote": "describe with examples where there are energy transfers in a system, that there is no net change to the total energy of a closed system (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:23:19Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T05:25:26Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:23:36Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 4: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-1-3-1-0103",
+    "topic": "gcse-physics-1-3-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-1-3-1-lp-choosing-equations",
+    "expected_seconds": 180,
+    "prompt": "An electric motor lifts a load of mass 16 kg through a height of 1.8 m in 10 s. The potential difference across the motor is 12 V and the current through it is 4.0 A. The gravitational field strength is 10 N/kg. The useful output is the gravitational potential energy gained by the load. Calculate the efficiency of the motor. Give your answer as a decimal.",
+    "answer": {
+      "value": "0.6"
+    },
+    "verify": {
+      "expression": "(16*1.8*10)/(12*4*10)"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for 12 × 4.0 × 10 (or 12 × 4.0 for the input power)",
+      "M1 for 16 × 1.8 × 10 (or 288 ÷ 10 for the useful output power)",
+      "M1 for 288 ÷ 480 (or 28.8 ÷ 48)",
+      "A1 for 0.6"
+    ],
+    "hint": "You need two energies: the electrical energy supplied in 10 s, and the energy the load gains.",
+    "explanation": "The input power is 12 × 4.0 = 48 W, so the motor is supplied with 48 × 10 = 480 J. The load gains 16 × 1.8 × 10 = 288 J. The efficiency is 288 ÷ 480 = 0.6.",
+    "relies_on": [
+      "gcse-physics-result-electrical-power",
+      "gcse-physics-result-energy-transferred",
+      "gcse-physics-result-gravitational-potential-energy",
+      "gcse-physics-result-efficiency"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P1.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Energy (page 35)",
+        "quote": "make calculations of the energy changes associated with changes in a system, recalling or selecting the relevant equations for mechanical, electrical, and thermal processes",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = potential difference x current = (current) 2 x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "energy transferred = power x time = charge flow x potential difference",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential energy = mass x height x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "efficiency = output energy transfer ÷ input energy transfer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:23:19Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T05:25:26Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:23:39Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 4: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 5: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

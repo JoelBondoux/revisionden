@@ -298,6 +298,40 @@ quote.
 - Named ways to make a particular machine more efficient (DfE-P1.2.4).
 - Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
 
+## Physics set 2: energy resources and choosing equations
+
+**13 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`
+(DfE-P1.2.5, 1.2.6, 1.3.1 and 2.5.2). The calculations rest on the DfE GCSE text. The lead cleared
+these gov.uk documents the same day, all under the Open Government Licence v3.0:
+
+- **National Planning Policy Framework** (August 2026, glossary, page 114): what renewable energy is.
+  Ask which source fits the definition. Biomass is not the thing being tested.
+- **National Policy Statement for Energy, EN-1** (December 2025, pages 32 and 37): wind and solar need
+  other supply alongside them, and nuclear is continuous. Facts about supply only, never which source
+  is best. Leave wave power out, because the next sentence ties it to the wind. The nuclear
+  sentence (paragraph 3.3.51, page 37) is cited as two exact quotes, because the PDF splits the
+  word "provides" between them and one longer quote only nearly matches.
+- **UK Energy in Brief 2025** (page 29): generation by fuel. Every question names the UK and the year
+  and gives the figures. The figures were checked by eye against the table in the PDF.
+- **Digest of UK Energy Statistics 2026, chapter 6** (page 9): for 2016 only, lower wind speeds, sun
+  hours and rainfall kept renewable output flat although capacity grew.
+
+- **Electricity statistics: Technical information & methodologies** (DESNZ, January 2026, section
+  1.2.1, page 5): coal, oil and gas are fossil fuels, which cannot be replenished. For nuclear it
+  says "Low carbon includes all forms of renewable generation, plus nuclear generation", which counts
+  nuclear separately from renewables but does not call it non-renewable. Cited for why the wrong
+  options in `gcse-physics-1-2-5-0101` do not fit.
+
+1 N m = 1 J follows from the approved work done equation (force in N × distance in m gives J).
+
+**Gaps, no source yet, so no questions:**
+
+- That fossil fuels or nuclear fuel will run out.
+- A source that calls nuclear fuel "non-renewable" in so many words.
+- What each source is used for besides electricity (transport, heating).
+- That the tides are predictable. EN-1 page 38 says only "relatively predictable", so no question
+  uses it.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

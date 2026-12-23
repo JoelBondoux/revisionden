@@ -255,8 +255,9 @@ as shared standard results (quote route, all quotes exact, draft until the owner
 It also holds one definition, deceleration, which the owner approved on 2026-12-15.
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
-units checker. `content/items/gcse-physics/energy/` holds the first understanding questions written by
-hand (24 draft items on energy stores and transfers). Record:
+units checker. `content/items/gcse-physics/energy/` and
+`content/items/gcse-physics/energy-resources/` hold the understanding questions written by hand (37 draft
+items: 24 on energy stores and transfers, 13 on energy resources and choosing equations). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula

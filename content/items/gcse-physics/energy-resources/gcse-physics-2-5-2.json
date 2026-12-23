@@ -1,0 +1,246 @@
+[
+  {
+    "id": "gcse-physics-2-5-2-0101",
+    "topic": "gcse-physics-2-5-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-2-5-2-lp-newton-metres-and-joules",
+    "expected_seconds": 60,
+    "prompt": "A student pushes a box with a force of 20 N and moves it 3 m in the direction of the force. The student works out 20 × 3 and writes the work done as 60 N m. What is the work done in joules?",
+    "options": ["6 J", "60 J", "600 J", "6000 J"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "How much work, in joules, does a force of 1 N do when it moves something 1 m in the direction of the force?",
+    "explanation": "Work done = force × distance. With the force in newtons and the distance in metres, this gives the work done in joules, so 1 N m is the same as 1 J. The work done is 60 J.",
+    "relies_on": ["gcse-physics-result-work-done"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.5.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "calculate relevant values of stored energy and energy transfers; convert between newton-metres and joules",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "work done = force x distance (along the line of action of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:23:19Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:23:48Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-5-2-0102",
+    "topic": "gcse-physics-2-5-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-5-2-lp-newton-metres-and-joules",
+    "expected_seconds": 120,
+    "prompt": "A forklift truck does 3600 N m of work to raise a crate of mass 120 kg at a steady speed. All the work goes into the crate's gravitational potential energy. The gravitational field strength is 10 N/kg. Calculate the height the crate is raised through. Give your answer in metres (m).",
+    "answer": {
+      "value": "3",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "3600/(120*10)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "B1 for 3600 J (or a weight of 1200 N)",
+      "M1 for 3600 ÷ (120 × 10)",
+      "A1 for 3"
+    ],
+    "hint": "First write the work done in joules. That is the energy the crate gains.",
+    "explanation": "Work done = force × distance, so a work done of 1 N m is 1 J, and 3600 N m is 3600 J. Then 3600 = 120 × height × 10, so the height is 3600 ÷ 1200 = 3 m.",
+    "relies_on": [
+      "gcse-physics-result-work-done",
+      "gcse-physics-result-gravitational-potential-energy"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.5.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "calculate relevant values of stored energy and energy transfers; convert between newton-metres and joules",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "work done = force x distance (along the line of action of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential energy = mass x height x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:23:19Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:23:19Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:23:50Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-5-2-0103",
+    "topic": "gcse-physics-2-5-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-5-2-lp-newton-metres-and-joules",
+    "expected_seconds": 90,
+    "prompt": "A battery-powered winch has 6000 J of energy left in its battery. Each time the winch pulls in a boat, it does 250 N m of work. Assume that all the energy from the battery goes into this work. How many times can the winch pull in the boat?",
+    "answer": {
+      "value": "24",
+      "unit": "times"
+    },
+    "verify": {
+      "expression": "6000/250"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 6000 ÷ 250", "A1 for 24"],
+    "hint": "The two amounts are in different units. How many joules is one newton-metre?",
+    "explanation": "Work done = force × distance, so 1 N m of work is 1 J. Each pull needs 250 J, so the battery has enough energy for 6000 ÷ 250 = 24 pulls.",
+    "relies_on": ["gcse-physics-result-work-done"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.5.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "calculate relevant values of stored energy and energy transfers; convert between newton-metres and joules",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "work done = force x distance (along the line of action of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:23:19Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T07:25:25Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:23:52Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
