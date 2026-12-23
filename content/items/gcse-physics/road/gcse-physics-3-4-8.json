@@ -75,7 +75,12 @@
     "answer": { "value": "9000", "unit": "N" },
     "verify": { "expression": "60*15**2/(2*0.75)" },
     "marks": 4,
-    "mark_scheme": ["M1 for 15² ÷ (2 × 0.75)", "A1 for 150", "M1 for 60 × 150", "A1 for 9000"],
+    "mark_scheme": [
+      "M1 for 15² ÷ (2 × 0.75) (or 0.5 × 60 × 15²)",
+      "A1 for 150 (or 6750)",
+      "M1 for 60 × 150 (or 6750 ÷ 0.75)",
+      "A1 for 9000"
+    ],
     "hint": "You know a distance but not a time. Which equation links velocity, acceleration and distance?",
     "explanation": "The final velocity is 0, so 15² = 2 × deceleration × 0.75. The size of the deceleration is 225 ÷ 1.5 = 150 m/s². The size of the force is 60 × 150 = 9000 N.",
     "relies_on": [
@@ -165,7 +170,11 @@
     "answer": { "value": "6", "unit": "m/s" },
     "verify": { "expression": "40000/1000*0.15" },
     "marks": 3,
-    "mark_scheme": ["M1 for 40 000 ÷ 1000", "M1 for 40 × 0.15", "A1 for 6"],
+    "mark_scheme": [
+      "M1 for 40 000 ÷ 1000 (or 40 000 × 0.15)",
+      "M1 for 40 × 0.15 (or 6000 ÷ 1000)",
+      "A1 for 6"
+    ],
     "hint": "Use the force and the mass to find the acceleration, then use the time.",
     "explanation": "The acceleration is 40 000 ÷ 1000 = 40 m/s². In 0.15 s the velocity changes by 40 × 0.15 = 6 m/s. The car was at rest, so its speed is about 6 m/s.",
     "relies_on": [

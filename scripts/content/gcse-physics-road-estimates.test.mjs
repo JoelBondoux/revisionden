@@ -48,3 +48,27 @@ test('multiple choice in the physics road estimates set does not give the answer
     `answer positions ${positions}`,
   );
 });
+
+// A student may use another correct method, so the mark scheme names it.
+const OTHER_METHODS = [
+  ['gcse-physics-3-4-5-0102', 'M1 for 30² ÷ (2 × 7.5) (or 0.5 × 30 × 4)'],
+  ['gcse-physics-3-4-6-0101', 'M1 for 60 ÷ 10 (or 3.7 ÷ 10)'],
+  ['gcse-physics-3-4-6-0101', 'M1 for 6 × 3.7 (or 60 × 0.37)'],
+  ['gcse-physics-3-4-6-0103', 'M1 for 24 ÷ 8 (or 36 ÷ 24)'],
+  ['gcse-physics-3-4-6-0103', 'M1 for 36 ÷ 3 (or 8 × 1.5)'],
+  ['gcse-physics-3-4-7-0102', 'M1 for 1500 × 12 ÷ 8 (or 2250 ÷ 1500)'],
+  ['gcse-physics-3-4-7-0102', 'M1 for 2250 ÷ 2250 (or 8 × 1.5)'],
+  ['gcse-physics-3-4-7-0103', 'M1 for 6 ÷ 2 = 3 times as great (or 3000 × 6)'],
+  ['gcse-physics-3-4-8-0102', 'M1 for 15² ÷ (2 × 0.75) (or 0.5 × 60 × 15²)'],
+  ['gcse-physics-3-4-8-0102', 'A1 for 150 (or 6750)'],
+  ['gcse-physics-3-4-8-0102', 'M1 for 60 × 150 (or 6750 ÷ 0.75)'],
+  ['gcse-physics-3-4-8-0103', 'M1 for 40 000 ÷ 1000 (or 40 000 × 0.15)'],
+  ['gcse-physics-3-4-8-0103', 'M1 for 40 × 0.15 (or 6000 ÷ 1000)'],
+];
+
+test('the mark schemes allow the other valid method', () => {
+  for (const [id, line] of OTHER_METHODS) {
+    const { mark_scheme: scheme } = setItems().find((i) => i.id === id);
+    assert.ok(scheme.includes(line), `${id}: ${line}`);
+  }
+});

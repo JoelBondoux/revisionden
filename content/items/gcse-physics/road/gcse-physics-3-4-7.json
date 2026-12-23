@@ -80,7 +80,11 @@
     "answer": { "value": "12", "unit": "s" },
     "verify": { "expression": "12/((1500*12/8)/2250)" },
     "marks": 3,
-    "mark_scheme": ["M1 for 1500 × 12 ÷ 8", "M1 for 2250 ÷ 2250", "A1 for 12"],
+    "mark_scheme": [
+      "M1 for 1500 × 12 ÷ 8 (or 2250 ÷ 1500)",
+      "M1 for 2250 ÷ 2250 (or 8 × 1.5)",
+      "A1 for 12"
+    ],
     "hint": "The mass is 1.5 times as great. What does that do to the acceleration, and then to the time?",
     "explanation": "The empty van's acceleration is 12 ÷ 8 = 1.5 m/s², so the force is 1500 × 1.5 = 2250 N. The loaded van's acceleration is 2250 ÷ 2250 = 1 m/s², so it takes 12 ÷ 1 = 12 s. The mass is 1.5 times as great, and so is the time.",
     "relies_on": [
@@ -169,7 +173,7 @@
     "answer": { "value": "9000", "unit": "N" },
     "verify": { "expression": "3000*6/2" },
     "marks": 2,
-    "mark_scheme": ["M1 for 6 ÷ 2 = 3 times as great", "A1 for 9000"],
+    "mark_scheme": ["M1 for 6 ÷ 2 = 3 times as great (or 3000 × 6)", "A1 for 9000"],
     "hint": "The change in velocity and the mass are the same. What happens to the deceleration if the time is shorter?",
     "explanation": "The time is a third as long, so the deceleration is 3 times as great. The mass is the same, so the force is 3 times as great: 3 × 3000 = 9000 N.",
     "relies_on": [
