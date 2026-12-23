@@ -1,4 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { LessonBugButton } from '../feedback/BugButton';
+import { LinePlotterLesson } from '../interactive/LinePlotterLesson';
+import { BarModelLesson } from '../interactive/BarModelLesson';
+import { NumberLineLesson } from '../interactive/NumberLineLesson';
+import { MoveCardsLesson } from '../interactive/MoveCardsLesson';
+import { BalanceStep } from '../interactive/BalanceStep';
+import { FactorGrid } from '../interactive/FactorGrid';
 import { useOnScreenContent } from '../feedback/details';
 import { LessonAvatar } from '../juice/pip/LessonAvatar';
 import { LessonPip } from '../juice/pip/LessonPip';
@@ -6,6 +13,7 @@ import { useMyAvatar } from '../me/MyAvatarContext';
 import { reactToAnswer } from '../juice/pip/reactions';
 import { Link } from 'react-router-dom';
 import {
+  balance,
   endOnSuccess,
   planAfterMiss,
   type LearnAttemptResponse,
@@ -141,7 +149,12 @@ function Feedback({
 }
 
 interface LessonPlayerProps {
+  moveCards?: import('@revisionden/core').LessonResponse['moveCards'];
+  linePlotter?: import('@revisionden/core').LessonResponse['linePlotter'];
+  barModel?: import('@revisionden/core').LessonResponse['barModel'];
+  numberLine?: import('@revisionden/core').LessonResponse['numberLine'];
   title: string;
+  factorGrid?: boolean;
   items: LearnItem[];
   draftContent: boolean;
   intro?: string;
@@ -200,7 +213,59 @@ function RightAnswerEffects({ combo }: { combo: number }) {
  * Runs a lesson in Learn mode on the dark arena (docs/GAME_FEEL.md): every answer is marked
  * straight away (feedback level 1) with a burst, shake, combo and Pip's line.
  */
-export function LessonPlayer({
+export function LessonPlayer(props: LessonPlayerProps) {
+  const [ready, setReady] = useState(false);
+  if (!ready && props.factorGrid && props.draftContent)
+    return (
+      <>
+        <FactorGrid onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
+  const puzzles = props.items.filter((i) => i.type === 'balance');
+  if (!ready && props.moveCards)
+    return (
+      <>
+        <MoveCardsLesson lesson={props.moveCards} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
+  if (!ready && props.linePlotter)
+    return (
+      <>
+        <LinePlotterLesson lesson={props.linePlotter} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
+  if (!ready && props.barModel)
+    return (
+      <>
+        <BarModelLesson lesson={props.barModel} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
+  if (!ready && props.numberLine)
+    return (
+      <>
+        <NumberLineLesson lesson={props.numberLine} onFinish={() => setReady(true)} />
+        <DraftNote />
+      </>
+    );
+  if (!ready && balance.hasCompleteBalancePrelude(props.items))
+    return (
+      <>
+        <BalanceStep steps={puzzles} onFinish={() => setReady(true)} />
+        {props.draftContent && <DraftNote />}
+      </>
+    );
+  return (
+    <MarkedLesson
+      {...props}
+      items={puzzles.length ? props.items.filter((i) => i.type !== 'balance') : props.items}
+    />
+  );
+}
+function MarkedLesson({
   title,
   items,
   draftContent,
@@ -415,7 +480,10 @@ export function LessonPlayer({
     extra: result?.correct && option === right ? <RightAnswerEffects combo={combo} /> : null,
   });
   return (
-    <form className="lesson arena" onSubmit={check}>
+    // The header (Pip, the way out, the bug button) sits outside the answer form, so a bug report
+    // sent from its sheet can never submit the answer (Codex P1 on #1096). The form lays out as
+    // if it were not there (display: contents), so the page looks the same.
+    <div className="lesson arena">
       <div className="lesson__top">
         {/* J14b: Pip, the Home button, in the lesson's own header row. */}
         <LessonPip />
@@ -430,86 +498,92 @@ export function LessonPlayer({
         <span className="lesson__xp" ref={xpRef}>
           <RollingNumber value={totals.xp} label="XP this lesson" suffix=" XP" />
         </span>
+        <LessonBugButton />
       </div>
-      {/* J14b: one Pip (in the header above); his line sits beside the student's avatar. */}
-      <div className="lesson__pip">
-        <p className="lesson__pip-line">{pipLine({ index, total: queue.length, combo })}</p>
-        <ComboBadge combo={combo} />
-        <LessonAvatar code={myAvatar?.code} />
-      </div>
-      <h1>{title}</h1>
-      {intro && <p className="secondary-text">{intro}</p>}
-      {aside}
-      {progress && <DailyGoal progress={progress} />}
-      {comeBackNote(entry) && <p className="lesson__comeback">{comeBackNote(entry)}</p>}
-      {/* The question and its answers: a calm stage each effect style keeps plain (J10a2). */}
-      <div className="lesson__stage">
-        <ReadAloudButton text={itemSpeechText(item, optionOrder)} label="Read the question aloud" />
-        <Shake key={`${item.id}-${index}`} active={result?.correct === false}>
-          <ItemInput
-            key={`${item.id}-${index}`}
-            optionOrder={optionOrder}
-            item={item}
-            draft={draft}
-            disabled={result !== null || skipped || checking}
-            onChange={setDraft}
-            onSelfCheck={(knewIt) => void submit(knewIt)}
-            optionMark={optionMark}
+      <form className="lesson__form" onSubmit={check}>
+        {/* J14b: one Pip (in the header above); his line sits beside the student's avatar. */}
+        <div className="lesson__pip">
+          <p className="lesson__pip-line">{pipLine({ index, total: queue.length, combo })}</p>
+          <ComboBadge combo={combo} />
+          <LessonAvatar code={myAvatar?.code} />
+        </div>
+        <h1>{title}</h1>
+        {intro && <p className="secondary-text">{intro}</p>}
+        {aside}
+        {progress && <DailyGoal progress={progress} />}
+        {comeBackNote(entry) && <p className="lesson__comeback">{comeBackNote(entry)}</p>}
+        {/* The question and its answers: a calm stage each effect style keeps plain (J10a2). */}
+        <div className="lesson__stage">
+          <ReadAloudButton
+            text={itemSpeechText(item, optionOrder)}
+            label="Read the question aloud"
           />
-        </Shake>
-        {item.type !== 'flashcard' && item.type !== 'extended_answer' && (
-          <HelpPanel
-            key={`help-${index}`}
-            item={item}
-            disabled={result !== null || skipped}
-            onHelped={() => setHelped(true)}
-          />
-        )}
-      </div>
-      <div className="lesson__footer">
-        {result?.correct && result.xpEarned > 0 && (
-          <span className="lesson__xp-pop">
-            <FloatUp key={index}>+{result.xpEarned} XP</FloatUp>
-          </span>
-        )}
-        {result?.correct && item.type !== 'multiple_choice' && (
-          <span className="lesson__burst">
-            <RightAnswerEffects combo={combo} />
-          </span>
-        )}
-        {error && (
-          <p role="alert" className="feedback feedback--wrong">
-            Couldn&apos;t check that answer. Please try again.
-          </p>
-        )}
-        {unreadableLine !== null && <UnreadableLineNote line={unreadableLine} />}
-        {skipped && (
-          <p role="status" className="feedback">
-            We can&apos;t mark typed working right now, so this one&apos;s skipped. No XP lost.
-          </p>
-        )}
-        {result && <Feedback result={result} item={item} miss={miss} comeback={comeback} />}
-        {result && <NewRewards rewards={result.newlyEarned} />}
-        {result || unmarked || skipped ? (
-          <Button block variant={result?.correct ? 'success' : 'primary'} onClick={advance}>
-            {finishing ? 'Finish' : 'Continue'}
-          </Button>
-        ) : (
-          item.type !== 'flashcard' && (
-            <>
-              <Button block type="submit" disabled={answer === null || checking}>
-                Check
-              </Button>
-              {isRetryEntry(entry) && (
-                <Button block variant="secondary" onClick={advance} disabled={checking}>
-                  Skip this one
+          <Shake key={`${item.id}-${index}`} active={result?.correct === false}>
+            <ItemInput
+              key={`${item.id}-${index}`}
+              optionOrder={optionOrder}
+              item={item}
+              draft={draft}
+              disabled={result !== null || skipped || checking}
+              onChange={setDraft}
+              onSelfCheck={(knewIt) => void submit(knewIt)}
+              optionMark={optionMark}
+            />
+          </Shake>
+          {item.type !== 'flashcard' && item.type !== 'extended_answer' && (
+            <HelpPanel
+              key={`help-${index}`}
+              item={item}
+              disabled={result !== null || skipped}
+              onHelped={() => setHelped(true)}
+            />
+          )}
+        </div>
+        <div className="lesson__footer">
+          {result?.correct && result.xpEarned > 0 && (
+            <span className="lesson__xp-pop">
+              <FloatUp key={index}>+{result.xpEarned} XP</FloatUp>
+            </span>
+          )}
+          {result?.correct && item.type !== 'multiple_choice' && (
+            <span className="lesson__burst">
+              <RightAnswerEffects combo={combo} />
+            </span>
+          )}
+          {error && (
+            <p role="alert" className="feedback feedback--wrong">
+              Couldn&apos;t check that answer. Please try again.
+            </p>
+          )}
+          {unreadableLine !== null && <UnreadableLineNote line={unreadableLine} />}
+          {skipped && (
+            <p role="status" className="feedback">
+              We can&apos;t mark typed working right now, so this one&apos;s skipped. No XP lost.
+            </p>
+          )}
+          {result && <Feedback result={result} item={item} miss={miss} comeback={comeback} />}
+          {result && <NewRewards rewards={result.newlyEarned} />}
+          {result || unmarked || skipped ? (
+            <Button block variant={result?.correct ? 'success' : 'primary'} onClick={advance}>
+              {finishing ? 'Finish' : 'Continue'}
+            </Button>
+          ) : (
+            item.type !== 'flashcard' && (
+              <>
+                <Button block type="submit" disabled={answer === null || checking}>
+                  Check
                 </Button>
-              )}
-            </>
-          )
-        )}
-      </div>
-      {draftContent && <DraftNote />}
-    </form>
+                {isRetryEntry(entry) && (
+                  <Button block variant="secondary" onClick={advance} disabled={checking}>
+                    Skip this one
+                  </Button>
+                )}
+              </>
+            )
+          )}
+        </div>
+        {draftContent && <DraftNote />}
+      </form>
+    </div>
   );
 }

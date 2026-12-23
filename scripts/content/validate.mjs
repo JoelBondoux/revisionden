@@ -42,7 +42,7 @@ const SCHEMA_FOR = {
 };
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
-const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
+const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model', 'balance']);
 // Items whose answer the maths engine works out: the maths types, and multiple choice that carries
 // engine claims for its options (S7, verify.mode: "matrix").
 const engineWorked = (item) =>
@@ -519,8 +519,23 @@ function linkErrors(content) {
       [...roundingErrors(item), ...formErrors(item), ...alsoAcceptErrors(item)].forEach(fail);
     }
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
+    if (item.type === 'balance') {
+      const original = content.items.find((r) => r.data.id === item.source)?.data;
+      if (
+        !original ||
+        original.topic !== item.topic ||
+        item.prompt !== (original.prompt ?? original.front) ||
+        item.prompt !== 'Solve ' + item.verify.equation ||
+        item.verify.method !== 'solve' ||
+        item.verify.variable !== 'x' ||
+        item.answer.solutions?.length !== 1 ||
+        'x = ' + item.answer.solutions[0] !==
+          (original.back ?? 'x = ' + original.answer?.solutions?.[0])
+      )
+        fail('balance step must match its source equation and answer');
+    }
     if (item.type === 'area_model') areaModelErrors(item).forEach(fail);
-    if (item.type === 'worked_maths') {
+    if (item.type === 'worked_maths' || item.type === 'balance') {
       const wants = SOLUTION_METHODS.has(item.verify.method) ? 'solutions' : 'expression';
       if (!(wants in item.answer))
         fail(`verify method ${item.verify.method} needs answer.${wants}`);
@@ -1035,7 +1050,7 @@ export function mathsChecks(items) {
         answer: `(x + ${p})(x + ${q})`,
         form: 'factorised',
       });
-    } else if (item.type === 'worked_maths') {
+    } else if (item.type === 'worked_maths' || item.type === 'balance') {
       const { verify, answer } = item;
       let expected;
       if (roots) {

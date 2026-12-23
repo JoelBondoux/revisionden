@@ -171,6 +171,7 @@ export function itemSpeechText(item: LearnItem, order?: readonly number[]): stri
     );
   }
   if (item.type === 'numeric' && item.unit) parts.push(`Answer in ${mathsToSpeech(item.unit)}.`);
+  if (item.type === 'balance') parts.push('Keep both sides level.');
   if (item.type === 'area_model') {
     const pairs = factorPairs(item.quadratic.c).map(([p, q]) => `${p} and ${q}`);
     parts.push(`Choose two numbers: ${pairs.join(', or ')}.`);

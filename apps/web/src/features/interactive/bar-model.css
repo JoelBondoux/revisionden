@@ -1,0 +1,276 @@
+/* AP4 bar model. Shares are told apart by pattern and label as well as colour. */
+.bar-model {
+  --bar-edge: var(--color-text);
+  --bar-fill: var(--color-surface);
+  --bar-ink: var(--color-primary-edge);
+  --bar-first: repeating-linear-gradient(
+    45deg,
+    var(--color-primary-soft) 0 6px,
+    color-mix(in srgb, var(--bar-ink) 45%, var(--color-primary-soft)) 6px 9px
+  );
+  --bar-second: radial-gradient(
+      circle at 4px 4px,
+      color-mix(in srgb, var(--bar-edge) 40%, transparent) 1.6px,
+      transparent 2px
+    )
+    0 0 / 9px 9px var(--bar-fill);
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 450px;
+  margin: auto;
+  color: var(--bar-edge);
+  overflow-wrap: anywhere;
+  & * {
+    min-width: 0;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & header > div {
+    flex: 1 1 8rem;
+  }
+  & header > span {
+    display: flex;
+    gap: 4px;
+    font-size: 1.25rem;
+  }
+  & header > span span {
+    color: var(--color-surface);
+    -webkit-text-stroke: 1.5px var(--bar-edge);
+  }
+  & header .won {
+    color: var(--bar-ink);
+  }
+  & h2,
+  & p {
+    margin: 0;
+  }
+  & h2 {
+    font: 700 1.2rem/1.3 var(--font-heading);
+    text-align: center;
+    text-wrap: balance;
+  }
+  & button {
+    font: inherit;
+    font-weight: 700;
+    min-width: 44px;
+    min-height: 46px;
+    border: 2px solid var(--bar-edge);
+    border-radius: var(--radius-md);
+    color: var(--bar-edge);
+    background: var(--bar-fill);
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  & button:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  & button[aria-pressed='true'] {
+    opacity: 1;
+    background: var(--color-primary-soft);
+    box-shadow: inset 0 -5px var(--bar-edge);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & .bar-card,
+  & .bar-bubble {
+    display: grid;
+    gap: 10px;
+    border: 2px solid var(--bar-edge);
+    border-radius: var(--radius-lg);
+    background: var(--bar-fill);
+    padding: 14px;
+    box-shadow: var(--shadow-card);
+  }
+  & .bar-bubble {
+    display: block;
+    background: var(--color-primary-soft);
+    box-shadow: none;
+    line-height: 1.35;
+  }
+  & .bar-stage {
+    text-align: center;
+    font-weight: 700;
+    color: var(--bar-ink);
+  }
+  & .bar-figure {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+  & .bar-total {
+    text-align: center;
+    font-weight: 800;
+    border: 2px solid var(--bar-edge);
+    border-bottom: 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .bar-strip {
+    display: flex;
+    height: 64px;
+    border: 3px solid var(--bar-edge);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  & .bar-part {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: var(--bar-fill);
+    border-left: 2px dashed var(--bar-edge);
+  }
+  & .bar-part:first-child {
+    border-left: 0;
+  }
+  & [data-share='first'] {
+    background: var(--bar-first);
+  }
+  & .bar-part[data-share='second'],
+  & .bar-key [data-share='second'],
+  & .bar-controls [data-share='second'] {
+    background: var(--bar-second);
+  }
+  & .bar-part > *,
+  & .bar-part {
+    text-shadow:
+      0 0 3px var(--bar-fill),
+      0 0 3px var(--bar-fill);
+  }
+  & .bar-part[data-picked='true'] {
+    outline: 4px solid var(--bar-ink);
+    outline-offset: -6px;
+  }
+  /* AP7b two bars: groups are outlined and spaced; left-over blocks are dashed and hatched. */
+  & .bar-pair {
+    gap: 10px;
+  }
+  & .bar-row {
+    display: grid;
+    gap: 4px;
+    background: none !important;
+  }
+  & .bar-label {
+    justify-self: start;
+    font-weight: 700;
+    border: 2px solid var(--bar-edge);
+    border-radius: var(--radius-md);
+    padding: 0 8px;
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .bar-row[data-share='first'] .bar-label,
+  & .bar-row[data-share='first'] .bar-block {
+    background: var(--bar-first);
+  }
+  & .bar-row[data-share='second'] .bar-label,
+  & .bar-row[data-share='second'] .bar-block {
+    background: var(--bar-second);
+  }
+  & .bar-blocks {
+    display: flex;
+    gap: 4px;
+    height: 40px;
+    width: calc(var(--span, 1) * 100%);
+  }
+  & .bar-group,
+  & .bar-over {
+    display: flex;
+    flex: var(--blocks, 1) 1 0;
+    border: 3px solid var(--bar-edge);
+    border-radius: var(--radius-sm, 6px);
+    overflow: hidden;
+  }
+  & .bar-over {
+    border-style: dashed;
+    opacity: 0.6;
+  }
+  & .bar-block {
+    flex: 1 1 0;
+    border-left: 1px solid color-mix(in srgb, var(--bar-edge) 45%, transparent);
+  }
+  & .bar-block:first-child {
+    border-left: 0;
+  }
+  & .bar-over .bar-block {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--bar-fill) 0 4px,
+      color-mix(in srgb, var(--bar-edge) 35%, var(--bar-fill)) 4px 6px
+    ) !important;
+  }
+  & .bar-blocks.picked .bar-group {
+    outline: 3px solid var(--bar-ink);
+    outline-offset: 1px;
+  }
+  & .bar-key {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-weight: 700;
+  }
+  & .bar-key span {
+    border: 2px solid var(--bar-edge);
+    border-radius: var(--radius-md);
+    padding: 2px 8px;
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .bar-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & .bar-controls > button {
+    flex: 1;
+  }
+  /* Whole words on each button: at large text sizes the buttons stack instead. */
+  & .bar-wrap {
+    flex-wrap: wrap;
+  }
+  & .bar-wrap > button {
+    flex: 1 1 max-content;
+    overflow-wrap: normal;
+  }
+  & .bar-controls input[type='range'] {
+    flex: 2;
+    min-height: 44px;
+    accent-color: var(--bar-ink);
+  }
+  & .bar-controls [data-share] {
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .bar-actions {
+    display: flex;
+    gap: 8px;
+  }
+  & .bar-go {
+    flex: 1;
+    background: var(--color-primary) !important;
+    color: var(--color-text-on-primary) !important;
+    box-shadow: var(--shadow-3d-primary);
+  }
+  & h2:focus {
+    outline: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar-model .bar-part {
+    transition:
+      flex-basis 0.25s ease-out,
+      background-color 0.2s;
+    animation: bar-part-in 0.25s ease-out;
+  }
+  @keyframes bar-part-in {
+    from {
+      flex-grow: 0;
+    }
+  }
+}

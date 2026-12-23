@@ -1,0 +1,181 @@
+import { test, expect } from '@playwright/test';
+import { axeWhenSettled, WCAG_TAGS } from './support/axe';
+
+// Synthetic hints (not educational). The points come from the built core lessons.
+const hints = ['First clue', 'Second clue', 'Third clue'];
+const moves = [
+  { keys: ['Left', 'Left', 'Left', 'Down', 'Down'], at: '(−3, −2)' },
+  { keys: [...Array(6).fill('Right'), ...Array(5).fill('Up')], at: '(2, 4)' },
+  { keys: ['Left', 'Left', 'Down'], at: '(−2, −1)' },
+];
+
+async function open(page: import('@playwright/test').Page) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({
+      json: {
+        draftContent: true,
+        linePlotter: { topic: 'a8', hints },
+        items: [
+          {
+            topicId: 'gcse-maths-h-a8',
+            topicTitle: 'Maths',
+            draft: true,
+            id: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a05',
+            type: 'short_answer',
+            prompt: 'Ordinary question',
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto('/learn/topic/gcse-maths-h-a8');
+  return page.locator('.line-plotter');
+}
+
+test('line plotter works by keyboard and drag, fits the screen and records no moves', async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  const area = await open(page);
+  const status = area.getByRole('status');
+  const press = async (name: string) => {
+    const b = area.getByRole('button', { name, exact: true });
+    await expect(b).toBeInViewport({ ratio: 1 });
+    await b.press('Enter');
+  };
+  for (const [i, m] of moves.entries()) {
+    if (i === 0) {
+      // Drag the point to the far corner, then put it back by keyboard on the grid.
+      const box = (await area.locator('.plot-grid').boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.15, { steps: 6 });
+      await page.mouse.up();
+      // The drag lands on the nearest corner to the pointer, up and to the right.
+      await expect(status).toHaveText(/^Pip: Point at \([1-5], [1-5]\)\.$/);
+      const [x, y] = (await status.innerText()).match(/\d+/g)!.map(Number);
+      await area.getByRole('group', { name: 'Grid' }).focus();
+      for (let k = 0; k < x!; k++) await page.keyboard.press('ArrowLeft');
+      for (let k = 0; k < y!; k++) await page.keyboard.press('ArrowDown');
+      await expect(status).toHaveText('Pip: Point at (0, 0).');
+      await press('Check');
+      await expect(status).toHaveText('Pip: Try again. ' + hints[0]);
+      const audit = await axeWhenSettled(page, (b) =>
+        b.include('.line-plotter').withTags(WCAG_TAGS),
+      );
+      expect(audit.violations).toEqual([]);
+    }
+    for (const key of m.keys) await press(key);
+    await expect(status).toHaveText('Pip: Point at ' + m.at + '.');
+    await press('Check');
+    await expect(status).toContainText('Spot on!');
+    // One screen at 390 × 844, the phone size the puzzles are designed for.
+    if (page.viewportSize()!.width === 390)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        845,
+      );
+    await press(i === 2 ? 'Try a question' : 'Next puzzle');
+  }
+  await expect(page.getByText('Ordinary question')).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
+test('line plotter fits 320 px with 200% text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  const area = await open(page);
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  await area.getByRole('button', { name: 'Left', exact: true }).press('Enter');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+const LOOKS = [
+  'doodle-diary',
+  'sticker-book',
+  'pop-burst',
+  'starlight',
+  'comic-pop',
+  'garden-grow',
+  'pixel-arcade',
+  'petal-glow',
+  'turbo-drive',
+  'rainbow-parade',
+] as const;
+
+test('grid lines, axes and points stand out 3:1 from the card in every look', async ({ page }) => {
+  test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
+  const low: string[] = [];
+  // As the contrast sweep does: light or dark comes from the browser on a fresh load, then each
+  // look is set and two frames pass before anything is measured.
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    const area = await open(page);
+    await area.locator('.plot-grid').waitFor();
+    await page.waitForLoadState('networkidle');
+    for (const look of LOOKS) {
+      await page.evaluate((effectStyle) => {
+        document.documentElement.dataset.effectStyle = effectStyle;
+      }, look);
+      await page.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+      );
+      expect(await page.evaluate(() => ({ ...document.documentElement.dataset }))).toMatchObject({
+        effectStyle: look,
+        theme,
+      });
+      const ratios = await page.evaluate(() => {
+        // Resolve any CSS colour (including color-mix and transparency) to sRGB by painting one
+        // pixel of it, on a cleared canvas, over the colour behind it.
+        const ctx = document.createElement('canvas').getContext('2d')!;
+        const rgb = (css: string, under = 'white') => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = under;
+          ctx.fillRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+        };
+        const alpha = (css: string) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return ctx.getImageData(0, 0, 1, 1).data[3]!;
+        };
+        const lum = (c: number[]) => {
+          const [r, g, b] = c.map((v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const ratio = (a: number[], b: number[]) => {
+          const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+          return (x! + 0.05) / (y! + 0.05);
+        };
+        // The nearest opaque background behind the grid, as the contrast sweep measures.
+        let behind: Element | null = document.querySelector('.plot-grid');
+        while (behind && alpha(getComputedStyle(behind).backgroundColor) < 255)
+          behind = behind.parentElement;
+        const surface = behind ? getComputedStyle(behind).backgroundColor : 'white';
+        const card = rgb(surface);
+        const stroke = (sel: string) =>
+          rgb(getComputedStyle(document.querySelector(sel)!).stroke, surface);
+        const fill = (sel: string) =>
+          rgb(getComputedStyle(document.querySelector(sel)!).fill, surface);
+        return {
+          grid: ratio(stroke('.plot-line line'), card),
+          axis: ratio(stroke('.plot-axis line'), card),
+          point: ratio(fill('.plot-dot'), card),
+        };
+      });
+      for (const [part, value] of Object.entries(ratios))
+        if (value < 3) low.push(`${look} ${theme} ${part} ${value.toFixed(2)}:1`);
+    }
+  }
+  expect(low).toEqual([]);
+});

@@ -630,6 +630,137 @@ with a check constraint). It appears in the family data download. Existing enrol
 
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
+In draft previews only, AP3 opens a single weak A4 topic with three local multiplication
+grids when 0105, 0107 and 0106 are selectable and another ordinary item is available.
+Each cell is a signed product, so negative terms never represent lengths. The grid shows
+the actual expansion for every choice, including unsuccessful ones. Hints and retries
+stay local; each hint is the source item's own hint. The three examples are excluded from
+subsequent marked items and warm-ups in this lesson, and never come back as help after a miss
+(a similar, easier or confidence question) in any topic while drafts are served, because a
+confidence question can come from anywhere in the subject (`factorGrid.allSources`, `helpable` in
+`apps/api/src/routes/learn.ts`). In other cases the existing pilot rules below still apply.
+
+AP1 uses the same one-topic weak-spot rule for Linear equations (A17). The draft `balance`
+steps adapt 0110, 0101 and 0103. The three puzzles and bag reveal run locally before the first
+ordinary question, 0105. Only ordinary answers count towards progress and XP. Without all three
+steps and a selectable 0105 the normal lesson runs. See `docs/design/j18/` for the design.
+
+AP11 adds move cards, the balance's written form (`packages/core/src/interactive/move-cards.ts`),
+for GCSE Maths Higher A21 (0112, 0101, 0103: build the equation from the words, then solve it)
+and A5 (0109, 0110, 0102: make x the subject), under the same one-topic weak-spot rule and only
+while drafts are served, because the sources are drafts. A21 0101 and 0103 are typed-working
+questions, so the A21 preview also needs the maths engine that makes them selectable. A card does
+the same to both sides (or, while forming, to the left expression); the algebra is pure core
+functions, each move is described plainly and never says what it gives, and every line on the
+way is one the item itself writes (a core test checks this). An A5 hint describes the first move, so it shows only
+while the line is the starting line; after a move the hint says it is for the starting line and
+points to Undo (`hintFor`; Codex on #1094). A21 hints describe the whole method and always show. A formed equation is right when each
+side has the same value as the item's for every value of the letter (`formed`), so b + 3 + b = 41 and
+2b + 3 = 41 are accepted for b + b + 3 = 41 and solving carries on from the pupil's own line; a puzzle
+is solved when the letter stands alone on the left and the right has the item's answer's value
+(`solved`), whatever route reached it (Codex on #1094). Core tests check this over every line the
+cards can make. The lesson response carries
+`moveCards` (the topic and the three items' own hints); the sources are left out of the marked
+questions, warm-ups and help after a miss in any topic. Nothing is stored per move.
+
+AP5 adds a reusable line-plotter puzzle (`packages/core/src/interactive/line-plotter.ts`), first
+for GCSE Maths Higher A8 (coordinates), under the same one-topic weak-spot rule and only while
+drafts are served, because its source items are drafts. Its three puzzles use A8 0101, 0106 and
+0103 directly: the pupil drags, taps or moves (buttons or arrow keys) a point on a −5 to 5 grid
+to the point the item asks for; given points are drawn as the prompt gives them. Grid lines,
+axes and the point reach 3:1 against the card in every look (decision 0012; checked in
+`e2e/tests/line-plotter.spec.ts`, because the contrast sweep does not read SVG strokes). The lesson
+response carries `linePlotter` (the topic and the three items' own hints) beside the ordinary
+questions, which leave out the three sources, including as warm-ups and as help after a miss in
+any topic (a confidence question can come from anywhere in the subject; `helpable` and
+`linePlotter.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another
+ordinary question, the normal lesson runs. Only ordinary answers count; nothing is stored per
+move. Puzzle text follows the lead's ruling of 22 Dec: the item's own prompt, hint and
+explanation, or interface text that tests prove states no maths.
+AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
+GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
+while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,
+0112 and 0101 directly: split the bar into parts, choose what one part is worth (the bar works
+out what the parts come to), then tap the share the question asks for. The lesson response
+carries `barModel` (the topic and the three items' own hints) beside the ordinary questions,
+which leave out the three sources, including as warm-ups and as help after a miss in any topic
+(a confidence question can come from anywhere in the subject; `helpable` and
+`barModel.allSources` in `apps/api/src/routes/learn.ts`). Without all three sources with hints and another ordinary
+question, the normal lesson runs. Only ordinary answers count.
+
+Puzzle text states only maths a source item states (lead ruling, 22 Dec): the prompt is the
+item's own, every hint is the item's own hint, a solved puzzle shows the item's explanation, and
+anything else is interface text that states no maths. Core and component tests reject digits,
+relation symbols and maths words in interface text. The two shares are hatched and dotted, each
+with a label, never colour alone. Nothing is stored per move.
+
+AP7 reuses the bar model for N11 (0007, 0001, 0005) and N12 (0008, 0001, 0007), same rules. A
+fraction question (N11 0007, 0001) has no value stage and reads each share as a fraction of the
+pupil's own split; N11 0005 gives one share's amount (24 toffees) instead of the whole. Any split
+the question can use is right, in every bar model: a whole number of the item's parts each, with
+whole parts (`judgeSplit`), so 1 : 3 split into eight (2/8) is accepted. A fraction answer is right in any equal
+form, worked out by cross-multiplying (`equalFractions`, `judgeFraction`; 9/24 = 3/8). A solved
+puzzle shows the item's explanation when the pupil built the item's own bar; after a finer split it
+shows the pupil's own bar worked out ("There are 10 parts, so one part is 20 ÷ 10 = 2. …"), then
+the item's explanation unchanged after "Another way:" (`solvedText`; Codex on #1097).
+
+AP7b adds R4 (ratio notation), same rules. 0110 (2 : 7) asks how many parts there are, so the
+split is the answer and only the item's own count is right. 0101 (12 : 18, simplest form) and
+0111 (3 : 12 as 1 : n) use a two-bar view: one bar of blocks per share, the same block size on
+both, and the pupil chooses a group size. The live line works out what the groups make ("Groups of
+6: 12 is 2 groups and 18 is 3 groups, so 12 : 18 = 2 : 3.", or which bar leaves blocks over;
+`groupText`). Only the grouping the question asks for is right (`judgeGroups`): simplest form when
+the group counts share no factor, 1 : n when the first bar is one group, so the solved text is the
+item's explanation. Left-over blocks are dashed and hatched, groups are outlined, never colour
+alone.
+Check learner-facing instructions, diagrams, hints, retries and explanations against
+the current task and the learner's actual progress at every step. Include partial moves,
+alternative operations, undo and transitions in the checks. A mathematically true
+instruction for a previous step can still mislead on the current screen.
+
+AP2 adds three number-line previews under the same rule for GCSE Maths Higher. These
+use source items directly. With draft serving enabled, the lesson can return a `numberLine`
+topic and three source hints alongside its ordinary questions. No new question records or
+answer keys travel with that preview. The lesson leaves the three examples out of that
+session's marked queue, including warm-ups, and never return as help after a miss (a
+similar, easier or confidence question) in any topic while drafts are served, because a
+confidence question can come from anywhere in the subject (`numberLine.allSources`, `helpable`
+in `apps/api/src/routes/learn.ts`). If a source or
+hint is unavailable, or there is no other question, it uses the normal lesson.
+
+| Topic | Source suffixes in order | What the pupil does                                        |
+| ----- | ------------------------ | ---------------------------------------------------------- |
+| N1    | 0009, 0010, 0011         | Compare negatives, decimals, then a fraction and a decimal |
+| P3    | 0110, 0109, 0102         | Place impossible, certain and even chances on a scale      |
+| A22   | 0110, 0101, 0102         | Solve on a balance, test values, then draw the solution    |
+| N16   | 0007, 0008, 0009         | Slide the marker from the rounded value to the bound       |
+| N15   | 0004, 0006, 0005         | Set both ends of the error interval and each end's symbol  |
+
+**What the puzzle may say (lead ruling, 22 Dec).** Puzzle text states only maths that its
+source item states. Every hint is the source item's own hint, every solved puzzle shows the
+item's own explanation, and a prompt is the item's prompt or a question using only its
+numbers. Anything else is interface text that states no maths, or a plain description of a
+move ("Both sides multiplied by 2.") that leaves the pupil to read the result off the scale.
+`packages/core/src/interactive/number-line.ts` holds all of it; its tests check the hints and
+explanations against the items and reject digits, relation symbols and maths words in
+interface text, and `numberLineText.test.ts` rejects any such wording in the components.
+
+For A22 the animated balance illustrates the comparison without assigning a fixed
+weight to x. Signed expressions use labelled tiles. The learner applies an operation to both
+sides; the inequality after each move is worked out by pure core functions (`apply`,
+`format`) and a move that does not isolate x shows its result until the pupil undoes it. The
+learner then tries numbers in the original inequality (`evaluate`, `holds`). Only after finding
+all the examples that work does the line appear. It starts unshaded. Choosing one of four
+inequalities (x < n, x > n, x ≤ n, x ≥ n, for the dot's number) draws the ray and dot
+together; no text explains the dot. The item's prompt stays as the heading.
+
+AP6 (N16, N15) reuses the same number line. For an error interval (N15) the pupil sets the lower
+and upper ends with two labelled sliders and picks ≤ or < for each end (`judgeInterval`,
+`intervalText` in core); the line draws a filled or hollow dot at each end, and the interval is
+read out in the item's own notation, with no text explaining the dots. The ends cannot cross
+(`moveEnd`), so the line never shades a span the inequality does not describe; on a narrow
+screen with enlarged text each end's slider takes its own full-width row.
+
 The owner pulled one interactive (Brilliant-style) lesson forward from Stage 4 as a pilot:
 factorising quadratics (spec A4) with an area model, scope A only (x² + bx + c with b and c
 positive whole numbers; negatives later).
@@ -1078,8 +1209,12 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
 
 - **Bug icon:** a small bug button is on every screen, never covering content: in the student app
   it sits in the top row beside Get help and the sound button, and on parent screens in a top row
-  of its own; on other focused and public screens (lessons, welcome, About) it sits in a corner,
-  with room left below the page. It is hidden during timed papers and Test mode
+  of its own; in a lesson or puzzle it sits at the end of the lesson's own header row (beside
+  Pip; the row wraps at 320px with text at 200%), or in the layout's Pip row when a lesson screen
+  has no header of its own, so it never floats over a question, answer box or puzzle (lead's
+  request, 22 Dec; `e2e/tests/lesson-bug-button.spec.ts`); the lesson's header sits outside its answer form, so sending a
+  bug report never submits or re-sends the answer (Codex on #1096); on other focused and public screens
+  (welcome, About) it sits in a corner, with room left below the page. It is hidden during timed papers and Test mode
   questions. It opens the bug report
   sheet straight away, with the current screen filled in. Students can turn the icon off in
   Settings.

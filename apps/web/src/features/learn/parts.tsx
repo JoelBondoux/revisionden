@@ -45,6 +45,7 @@ export type Answer = number | string | { lines: string[] } | boolean;
 
 /** Turns a draft into the answer the API expects, or null if nothing has been entered. */
 export function toAnswer(item: LearnItem, draft: Draft): Answer | null {
+  if (item.type === 'balance') return null;
   if (item.type === 'multiple_choice') return typeof draft === 'number' ? draft : null;
   const text = typeof draft === 'string' ? draft : '';
   if (item.type === 'worked_maths') {
@@ -328,6 +329,8 @@ export function ItemInput({
           )}
         </div>
       );
+    case 'balance':
+      return null; // Played before the marked queue.
     case 'area_model':
       return (
         <>

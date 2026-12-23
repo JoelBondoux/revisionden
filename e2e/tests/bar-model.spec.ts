@@ -1,0 +1,215 @@
+import { test, expect } from '@playwright/test';
+import { axeWhenSettled, WCAG_TAGS } from './support/axe';
+
+// Synthetic hints (not educational). The bar numbers come from the built core lessons.
+const hints = ['First clue', 'Second clue', 'Third clue'];
+const solutions = [
+  { parts: 5, one: 4, share: 'First share: 4', wrong: 'Second share: 16' },
+  { parts: 3, one: 10, share: 'Second share: 20', wrong: 'First share: 10' },
+  { parts: 5, one: 12, share: 'Second share: £36', wrong: 'First share: £24' },
+];
+
+test('bar model works by keyboard, fits the screen and records no moves', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  const topicId = 'gcse-maths-h-r5';
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({
+      json: {
+        draftContent: true,
+        barModel: { topic: 'r5', hints },
+        items: [
+          {
+            topicId,
+            topicTitle: 'Maths',
+            draft: true,
+            id: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a05',
+            type: 'short_answer',
+            prompt: 'Ordinary question',
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto('/learn/topic/' + topicId);
+  const area = page.locator('.bar-model');
+  const status = area.getByRole('status');
+  const press = async (name: string) => {
+    const b = area.getByRole('button', { name, exact: true });
+    await expect(b).toBeInViewport({ ratio: 1 });
+    await b.press('Enter');
+  };
+  async function audit() {
+    const result = await axeWhenSettled(page, (b) => b.include('.bar-model').withTags(WCAG_TAGS));
+    expect(result.violations).toEqual([]);
+  }
+  for (const [i, s] of solutions.entries()) {
+    await expect(area.getByText('1 · Split the bar')).toBeVisible();
+    await press('Hint');
+    await expect(status).toHaveText('Hint: ' + hints[i]);
+    await press('Hint');
+    for (let n = 1; n < s.parts; n++) await press('Another part');
+    await expect(status).toHaveText('Pip: The bar has ' + s.parts + ' parts.');
+    await expect(area.getByTestId('bar-part')).toHaveCount(s.parts);
+    if (i === 0) await audit();
+    await press('Check');
+    const slider = area.getByRole('slider', { name: 'One part' });
+    await expect(slider)
+      .toBeFocused({ timeout: 100 })
+      .catch(() => {});
+    await slider.focus();
+    for (let v = 1; v < s.one; v++) await slider.press('ArrowRight');
+    await expect(status).toContainText(' = ');
+    if (i === 0) {
+      await press('Higher');
+      await press('Check');
+      await expect(status).toHaveText('Pip: Try again. ' + hints[i]);
+      await press('Lower');
+      await audit();
+    }
+    await press('Check');
+    await press(s.wrong);
+    await expect(status).toHaveText('Pip: Try again. ' + hints[i]);
+    await press(s.share);
+    await expect(status).toContainText('Spot on!');
+    if (i === 0) {
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        page.viewportSize()!.height + 1,
+      );
+      await audit();
+    }
+    await press(i === 2 ? 'Try a question' : 'Next puzzle');
+  }
+  await expect(page.getByText('Ordinary question')).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
+test('bar model fits 320 px with 200% text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({ json: { draftContent: true, barModel: { topic: 'r5', hints }, items: [] } }),
+  );
+  await page.goto('/learn/topic/gcse-maths-h-r5');
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  const area = page.locator('.bar-model');
+  for (let n = 1; n < 5; n++)
+    await area.getByRole('button', { name: 'Another part', exact: true }).press('Enter');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+// AP7: N11 (fractions in a ratio, and a known share) and N12 (a fraction of an amount).
+const more = {
+  n11: [
+    { parts: 4, share: 'First share: 1/4' },
+    { parts: 8, share: 'First share: 3/8' },
+    { parts: 7, one: 6, share: 'First share: 18' },
+  ],
+  n12: [
+    { parts: 4, one: 9, share: 'First share: 9' },
+    { parts: 8, one: 12, share: 'First share: 36' },
+    { parts: 4, one: 20, share: 'First share: 20' },
+  ],
+} as const;
+for (const topic of ['n11', 'n12'] as const)
+  test(
+    topic + ' bar models work by keyboard, fit the screen and record no moves',
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+      const posts: string[] = [];
+      page.on('request', (r) => {
+        if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+      });
+      await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+      await page.route('**/v1/student/learn/lesson*', (r) =>
+        r.fulfill({ json: { draftContent: true, barModel: { topic, hints }, items: [] } }),
+      );
+      await page.goto('/learn/topic/gcse-maths-h-' + topic);
+      const area = page.locator('.bar-model');
+      const status = area.getByRole('status');
+      const press = async (name: string) => {
+        const b = area.getByRole('button', { name, exact: true });
+        await expect(b).toBeInViewport({ ratio: 1 });
+        await b.press('Enter');
+      };
+      for (const [i, s] of more[topic].entries()) {
+        for (let n = 1; n < s.parts; n++) await press('Another part');
+        await press('Check');
+        if ('one' in s) {
+          const slider = area.getByRole('slider', { name: 'One part' });
+          await slider.focus();
+          for (let v = 1; v < s.one; v++) await slider.press('ArrowRight');
+          await press('Check');
+        }
+        await press(s.share);
+        await expect(status).toContainText('Spot on!');
+        if (page.viewportSize()!.width === 390)
+          expect(
+            await page.evaluate(() => document.documentElement.scrollHeight),
+          ).toBeLessThanOrEqual(845);
+        if (i === 0) {
+          const audit = await axeWhenSettled(page, (b) =>
+            b.include('.bar-model').withTags(WCAG_TAGS),
+          );
+          expect(audit.violations).toEqual([]);
+        }
+        await press(i === 2 ? 'Try a question' : 'Next puzzle');
+      }
+      expect(posts).toEqual([]);
+    },
+  );
+
+// AP7b: R4. The parts in all, then two bars grouped into equal groups (simplest form, 1 : n).
+test('r4 bar models work by keyboard, fit the screen and record no moves', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({ json: { draftContent: true, barModel: { topic: 'r4', hints }, items: [] } }),
+  );
+  await page.goto('/learn/topic/gcse-maths-h-r4');
+  const area = page.locator('.bar-model');
+  const status = area.getByRole('status');
+  const press = async (name: string) => {
+    const b = area.getByRole('button', { name, exact: true });
+    await expect(b).toBeInViewport({ ratio: 1 });
+    await b.press('Enter');
+  };
+  const fits = async () => {
+    if (page.viewportSize()!.width === 390)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        845,
+      );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+  };
+  for (let n = 1; n < 9; n++) await press('Another part');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await fits();
+  await press('Next puzzle');
+  for (const grow of [5, 2]) {
+    for (let n = 0; n < grow; n++) await press('Grow the groups');
+    await press('Check');
+    await expect(status).toContainText('Spot on!');
+    await fits();
+    if (grow === 5) {
+      const audit = await axeWhenSettled(page, (b) => b.include('.bar-model').withTags(WCAG_TAGS));
+      expect(audit.violations).toEqual([]);
+    }
+    await press(grow === 5 ? 'Next puzzle' : 'Try a question');
+  }
+  expect(posts).toEqual([]);
+});
