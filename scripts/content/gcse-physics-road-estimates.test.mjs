@@ -123,3 +123,40 @@ test('every physics road estimates question keeps its marks and its right answer
   );
   assert.deepEqual(found, ROAD_ESTIMATES_KEYS);
 });
+
+// The prompt's own figures must give the answer, so a slip in either one fails here. Left out:
+// questions with no figures to work from (counting forces, a typical value to recall).
+// The option nearest the worked value, each size of number compared as a ratio.
+const closest = (value, options, sizes = {}) => {
+  const gaps = options.map((option) => {
+    const [, number, unit] = /(\d[\d ]*(?:\.\d+)?) (\S+?),?(?: |$)/.exec(option);
+    return Math.abs(Math.log((Number(number.replaceAll(' ', '')) * (sizes[unit] ?? 1)) / value));
+  });
+  return gaps.indexOf(Math.min(...gaps));
+};
+const ROAD_ESTIMATES_SUMS = {
+  'gcse-physics-3-4-5-0102': ([v, t, a]) => v * t + v ** 2 / (2 * a),
+  'gcse-physics-3-4-5-0103': ([v1, d, v2]) => v2 * (d / v1),
+  'gcse-physics-3-4-6-0101': ([w, earth, mars]) => (w / earth) * mars,
+  'gcse-physics-3-4-6-0103': ([w1, g, w2]) => w2 / (w1 / g),
+  'gcse-physics-3-4-7-0102': ([m1, t, v, m2]) => v / ((m1 * v) / t / m2),
+  'gcse-physics-3-4-7-0103': ([t1, f, t2]) => (f * t1) / t2,
+  'gcse-physics-3-4-8-0101': ([v, t], options) => closest(v / t, options),
+  'gcse-physics-3-4-8-0102': ([v, d, m]) => (m * v ** 2) / (2 * d),
+  'gcse-physics-3-4-8-0103': ([m, f, t]) => (f / m) * t,
+};
+
+test('the figures in each physics road estimates question give its answer', () => {
+  const numbers = (text) =>
+    [...text.matchAll(/\d+(?: \d{3}(?!\d))*(?:\.\d+)?/g)].map((m) =>
+      Number(m[0].replaceAll(' ', '')),
+    );
+  const items = setItems();
+  for (const [id, work] of Object.entries(ROAD_ESTIMATES_SUMS)) {
+    const item = items.find((i) => i.id === id);
+    const result = work(numbers(item.prompt), item.options);
+    if (item.type === 'multiple_choice') assert.equal(result, item.answer.option, id);
+    else if (item.type === 'short_answer') assert.equal(result, item.answer.accepted[0], id);
+    else assert.ok(Math.abs(result - Number(item.answer.value)) < 1e-6, `${id}: ${result}`);
+  }
+});

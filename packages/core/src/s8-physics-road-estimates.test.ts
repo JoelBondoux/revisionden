@@ -53,3 +53,18 @@ describe('GCSE physics road estimates questions, more forms a student may type',
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
   });
 });
+
+describe('GCSE physics road estimates questions, units in words and short sentences', () => {
+  it.each([
+    ['gcse-physics-3-4-5-0102', '84 metres'],
+    ['gcse-physics-3-4-5-0103', '15 metres'],
+    ['gcse-physics-3-4-6-0101', '22.2 newtons'],
+    ['gcse-physics-3-4-6-0103', '12 newtons per kilogram'],
+    ['gcse-physics-3-4-7-0102', '12 seconds'],
+    ['gcse-physics-3-4-7-0103', '9000 newtons'],
+    ['gcse-physics-3-4-8-0102', '9000 newtons'],
+    ['gcse-physics-3-4-8-0103', '6 metres per second'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(true);
+  });
+});
