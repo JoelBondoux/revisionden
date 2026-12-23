@@ -75,7 +75,11 @@
     "answer": { "value": "3", "unit": "m" },
     "verify": { "expression": "3600/(120*10)" },
     "marks": 3,
-    "mark_scheme": ["B1 for 3600 J", "M1 for 3600 ÷ (120 × 10)", "A1 for 3"],
+    "mark_scheme": [
+      "B1 for 3600 J (or a weight of 1200 N)",
+      "M1 for 3600 ÷ (120 × 10)",
+      "A1 for 3"
+    ],
     "hint": "First write the work done in joules. That is the energy the crate gains.",
     "explanation": "Work done = force × distance, so a work done of 1 N m is 1 J, and 3600 N m is 3600 J. Then 3600 = 120 × height × 10, so the height is 3600 ÷ 1200 = 3 m.",
     "relies_on": [

@@ -10,7 +10,12 @@
     "answer": { "value": "12", "unit": "m/s" },
     "verify": { "expression": "sqrt(0.5*7.2*10/(0.5*0.5))" },
     "marks": 4,
-    "mark_scheme": ["M1 for 0.5 × 7.2 × 10", "A1 for 36", "M1 for 36 ÷ (0.5 × 0.5)", "A1 for 12"],
+    "mark_scheme": [
+      "M1 for 0.5 × 7.2 × 10 (or 2 × 10 × 7.2)",
+      "A1 for 36 (or 144)",
+      "M1 for 36 ÷ (0.5 × 0.5) (or √144)",
+      "A1 for 12"
+    ],
     "hint": "Which energy store does the falling ball lose from, and which does it gain in? The two amounts are equal.",
     "explanation": "The ball loses gravitational potential energy of 0.5 × 7.2 × 10 = 36 J. None is dissipated, so it gains 36 J of kinetic energy. Then 36 = 0.5 × 0.5 × speed², so speed² = 36 ÷ 0.25 = 144 and the speed is 12 m/s.",
     "relies_on": [
@@ -212,7 +217,12 @@
     "answer": { "value": "0.6" },
     "verify": { "expression": "(16*1.8*10)/(12*4*10)" },
     "marks": 4,
-    "mark_scheme": ["M1 for 12 × 4 × 10", "M1 for 16 × 1.8 × 10", "M1 for 288 ÷ 480", "A1 for 0.6"],
+    "mark_scheme": [
+      "M1 for 12 × 4 × 10 (or 12 × 4 for the input power)",
+      "M1 for 16 × 1.8 × 10 (or 288 ÷ 10 for the useful output power)",
+      "M1 for 288 ÷ 480 (or 28.8 ÷ 48)",
+      "A1 for 0.6"
+    ],
     "hint": "You need two energies: the electrical energy supplied in 10 s, and the energy the load gains.",
     "explanation": "The input power is 12 × 4 = 48 W, so the motor is supplied with 48 × 10 = 480 J. The load gains 16 × 1.8 × 10 = 288 J. The efficiency is 288 ÷ 480 = 0.6.",
     "relies_on": [

@@ -376,3 +376,21 @@ test('the energy resources questions keep to what their sources say', () => {
       assert.match(i.prompt, /gravitational field strength is 10 N\/kg/, i.id);
   }
 });
+
+// A student may use another correct method, so the mark scheme names it.
+const PHYSICS_RESOURCE_METHODS = [
+  ['gcse-physics-1-3-1-0101', 'M1 for 0.5 × 7.2 × 10 (or 2 × 10 × 7.2)'],
+  ['gcse-physics-1-3-1-0101', 'A1 for 36 (or 144)'],
+  ['gcse-physics-1-3-1-0101', 'M1 for 36 ÷ (0.5 × 0.5) (or √144)'],
+  ['gcse-physics-1-3-1-0103', 'M1 for 12 × 4 × 10 (or 12 × 4 for the input power)'],
+  ['gcse-physics-1-3-1-0103', 'M1 for 16 × 1.8 × 10 (or 288 ÷ 10 for the useful output power)'],
+  ['gcse-physics-1-3-1-0103', 'M1 for 288 ÷ 480 (or 28.8 ÷ 48)'],
+  ['gcse-physics-2-5-2-0102', 'B1 for 3600 J (or a weight of 1200 N)'],
+];
+
+test('the physics energy resources mark schemes allow the other valid method', () => {
+  for (const [id, line] of PHYSICS_RESOURCE_METHODS) {
+    const { mark_scheme: scheme } = physicsResourceItems().find((i) => i.id === id);
+    assert.ok(scheme.includes(line), `${id}: ${line}`);
+  }
+});
