@@ -52,7 +52,7 @@ test('multiple choice in the physics describing motion set does not give the ans
 const OTHER_METHODS = [
   ['gcse-physics-3-1-4-0101', 'M1 for (2.8 + 3.1 + 3.1) ÷ 3 (or 3 × 1.5)'],
   ['gcse-physics-3-1-4-0101', 'M1 for 1.5 ÷ 3 (or 4.5 ÷ 9)'],
-  ['gcse-physics-3-4-1-0101', 'M1 for 108000 ÷ 3600 (or 108 × 5 ÷ 3600)'],
+  ['gcse-physics-3-4-1-0101', 'M1 for 108000 ÷ 3600 (or 108 × 5.00 ÷ 3600)'],
   ['gcse-physics-3-4-1-0101', 'A1 for 30 (or 0.15 km)'],
   ['gcse-physics-3-4-1-0102', 'M1 for 3600 ÷ 30 (or 45 ÷ 30)'],
   ['gcse-physics-3-4-1-0102', 'M1 for 45 × 120 (or 1.5 × 3600)'],
@@ -62,5 +62,30 @@ test('the mark schemes allow the other valid method', () => {
   for (const [id, line] of OTHER_METHODS) {
     const { mark_scheme: scheme } = setItems().find((i) => i.id === id);
     assert.ok(scheme.includes(line), `${id}: ${line}`);
+  }
+});
+
+// Owner, 2026-12-23: the values in one question are given to the same number of significant figures.
+// "20" can be 1 or 2, so a value has a range, and the ranges must overlap. Counts, times of day and
+// "1 hour" or "1 minute" (exact) are left out.
+const UNIT = String.raw`(?:m\/s²|m\/s|km\/h|N\/kg|N\/m|N m|TWh|kg|km|cm|mm|m|s|seconds|N|J|V|A)(?![A-Za-z/])`;
+const figures = (number) => {
+  const digits = number.replaceAll(' ', '').replace(/^0?\./, '').replace(/^0+/, '');
+  const most = digits.replace('.', '').length;
+  return [number.includes('.') ? most : digits.replace(/0+$/, '').length, most];
+};
+test('physics describing motion: the values in a question match in significant figures', () => {
+  const official = new Set([]);
+  for (const i of setItems().filter((q) => !official.has(q.id))) {
+    const words = [i.prompt, ...(i.options?.[0]?.match(/^About/) ? [] : (i.options ?? []))].join(
+      ' ',
+    );
+    const ranges = [...words.matchAll(new RegExp(String.raw`(\d[\d ]*(?:\.\d+)?) ${UNIT}`, 'g'))]
+      .filter((m) => Number(m[1].replaceAll(' ', '')) !== 0)
+      .map((m) => figures(m[1]));
+    if (!ranges.length) continue;
+    const least = Math.max(...ranges.map((r) => r[0]));
+    const most = Math.min(...ranges.map((r) => r[1]));
+    assert.ok(least <= most, `${i.id}: ${words}`);
   }
 });

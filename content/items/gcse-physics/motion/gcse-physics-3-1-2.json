@@ -8,7 +8,9 @@
     "expected_seconds": 75,
     "prompt": "A family car takes about 10 seconds to go from rest to 27 m/s. Which is the best estimate of its average acceleration?",
     "options": ["About 0.3 m/s²", "About 3 m/s²", "About 30 m/s²", "About 300 m/s²"],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "hint": "By how much does the velocity change in each second?",
     "explanation": "Acceleration = change in velocity ÷ time = 27 ÷ 10 = 2.7 m/s², which is about 3 m/s². In each second the car gets about 3 m/s faster.",
@@ -75,13 +77,15 @@
     "options": [
       "A train that reaches 30 m/s in 60 s",
       "A bus that reaches 12 m/s in 10 s",
-      "A car that reaches 24 m/s in 8 s",
-      "A sprinter who reaches 8 m/s in 2 s"
+      "A car that reaches 24 m/s in 8.0 s",
+      "A sprinter who reaches 8.0 m/s in 2.0 s"
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "The highest final speed does not always win. How long does each one take to get there?",
-    "explanation": "Acceleration = change in velocity ÷ time. Train: 30 ÷ 60 = 0.5 m/s². Bus: 12 ÷ 10 = 1.2 m/s². Car: 24 ÷ 8 = 3 m/s². Sprinter: 8 ÷ 2 = 4 m/s². The sprinter has the greatest acceleration but the lowest final speed.",
+    "explanation": "Acceleration = change in velocity ÷ time. Train: 30 ÷ 60 = 0.5 m/s². Bus: 12 ÷ 10 = 1.2 m/s². Car: 24 ÷ 8.0 = 3 m/s². Sprinter: 8.0 ÷ 2.0 = 4 m/s². The sprinter has the greatest acceleration but the lowest final speed.",
     "relies_on": ["gcse-physics-result-acceleration"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.1.2",
     "checked_by": ["author"],
@@ -142,8 +146,14 @@
     "learning_point": "gcse-physics-3-1-2-lp-everyday-accelerations",
     "expected_seconds": 45,
     "prompt": "A stone is dropped near the Earth's surface. Air resistance is so small that it can be ignored. What is the approximate acceleration of the stone as it falls? Give your answer in metres per second squared (m/s²).",
-    "answer": { "value": "9.8", "tolerance": 0.2, "unit": "m/s²" },
-    "verify": { "expression": "9.81" },
+    "answer": {
+      "value": "9.8",
+      "tolerance": 0.2,
+      "unit": "m/s²"
+    },
+    "verify": {
+      "expression": "9.81"
+    },
     "marks": 1,
     "mark_scheme": ["B1 for a value from 9.6 to 10"],
     "hint": "This is the acceleration in free fall. It is one of the values you need to remember.",
@@ -216,7 +226,9 @@
     "expected_seconds": 100,
     "prompt": "A student walks to school at a typical walking speed. The walk takes 20 minutes. Which is the best estimate of the distance?",
     "options": ["About 1.6 km", "About 160 m", "About 26 m", "About 16 km"],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "What is a typical walking speed in metres per second? How many seconds are there in 20 minutes?",
     "explanation": "A typical walking speed is about 1.3 m/s, and 20 minutes is 20 × 60 = 1200 s. The distance is about 1.3 × 1200 = 1560 m, which is about 1.6 km.",
@@ -292,8 +304,14 @@
     "learning_point": "gcse-physics-3-1-2-lp-typical-speeds",
     "expected_seconds": 45,
     "prompt": "Give a typical speed for a person cycling through a town on a level road. Give your answer in metres per second (m/s).",
-    "answer": { "value": "5.6", "tolerance": 1.15, "unit": "m/s" },
-    "verify": { "expression": "12.5*1609.344/3600" },
+    "answer": {
+      "value": "5.6",
+      "tolerance": 1.15,
+      "unit": "m/s"
+    },
+    "verify": {
+      "expression": "12.5*1609.344/3600"
+    },
     "marks": 1,
     "mark_scheme": ["B1 for a value from 4.5 to 6.7"],
     "hint": "A cyclist is several times faster than a person walking, but slower than most cars.",
@@ -377,7 +395,9 @@
     "learning_point": "gcse-physics-3-1-2-lp-typical-speeds",
     "expected_seconds": 90,
     "prompt": "Three people travel along the same level road. In 10 seconds, P covers 13 m, Q covers 55 m and R covers 250 m. One is walking, one is cycling and one is in a car. Which one is most likely to be cycling? Answer P, Q or R.",
-    "answer": { "accepted": ["Q", "person Q"] },
+    "answer": {
+      "accepted": ["Q", "person Q"]
+    },
     "marks": 1,
     "hint": "Work out each speed, then compare it with the typical speeds you know.",
     "explanation": "P travels at 13 ÷ 10 = 1.3 m/s, a typical walking speed. Q travels at 55 ÷ 10 = 5.5 m/s, a typical cycling speed. R travels at 250 ÷ 10 = 25 m/s, much faster than either. Q is most likely to be cycling.",

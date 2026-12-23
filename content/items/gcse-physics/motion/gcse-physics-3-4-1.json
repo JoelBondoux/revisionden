@@ -6,17 +6,22 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-3-4-1-lp-converting-units-and-rates",
     "expected_seconds": 120,
-    "prompt": "A train travels at a steady speed of 108 km/h. How far does it travel in 5 seconds? Give your answer in metres (m).",
-    "answer": { "value": "150", "unit": "m" },
-    "verify": { "expression": "108*1000/3600*5" },
+    "prompt": "A train travels at a steady speed of 108 km/h. How far does it travel in 5.00 seconds? Give your answer in metres (m).",
+    "answer": {
+      "value": "150",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "108*1000/3600*5"
+    },
     "marks": 3,
     "mark_scheme": [
-      "M1 for 108000 ÷ 3600 (or 108 × 5 ÷ 3600)",
+      "M1 for 108000 ÷ 3600 (or 108 × 5.00 ÷ 3600)",
       "A1 for 30 (or 0.15 km)",
       "A1 for 150"
     ],
     "hint": "Change the speed into metres per second before you use the time.",
-    "explanation": "108 km is 108000 m and 1 hour is 3600 s, so the speed is 108000 ÷ 3600 = 30 m/s. In 5 s the train travels 30 × 5 = 150 m.",
+    "explanation": "108 km is 108000 m and 1 hour is 3600 s, so the speed is 108000 ÷ 3600 = 30 m/s. In 5.00 s the train travels 30 × 5.00 = 150 m.",
     "relies_on": ["gcse-physics-result-distance-speed-time"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.1",
     "checked_by": ["maths-engine", "author"],
@@ -63,7 +68,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T02:41:27Z",
+          "at": "2026-12-23T05:30:18Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -85,8 +90,13 @@
     "learning_point": "gcse-physics-3-4-1-lp-converting-units-and-rates",
     "expected_seconds": 120,
     "prompt": "A snail moves 45 mm in 30 s. At this rate, how far would it move in 1 hour? Give your answer in metres (m).",
-    "answer": { "value": "5.4", "unit": "m" },
-    "verify": { "expression": "45*(3600/30)/1000" },
+    "answer": {
+      "value": "5.4",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "45*(3600/30)/1000"
+    },
     "marks": 3,
     "mark_scheme": [
       "M1 for 3600 ÷ 30 (or 45 ÷ 30)",
@@ -154,12 +164,14 @@
       "One that travels at 72 km/h",
       "One that travels at 22 m/s",
       "One that travels 1.5 km in 1 minute",
-      "One that travels 45 m in 3 seconds"
+      "One that travels 45 m in 3.0 seconds"
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "Change all four into the same unit, such as metres per second.",
-    "explanation": "In metres per second: 72 km/h is 72000 ÷ 3600 = 20 m/s; the second is 22 m/s; 1.5 km in 1 minute is 1500 ÷ 60 = 25 m/s; and 45 m in 3 s is 15 m/s. The third vehicle is the fastest, even though 72 is the biggest number.",
+    "explanation": "In metres per second: 72 km/h is 72000 ÷ 3600 = 20 m/s; the second is 22 m/s; 1.5 km in 1 minute is 1500 ÷ 60 = 25 m/s; and 45 m in 3.0 s is 15 m/s. The third vehicle is the fastest, even though 72 is the biggest number.",
     "relies_on": ["gcse-physics-result-distance-speed-time"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.1",
     "checked_by": ["author"],
