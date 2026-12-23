@@ -204,6 +204,54 @@
     outline: 3px solid var(--bar-ink);
     outline-offset: 1px;
   }
+  /* AP8 percentage bar: a fixed scale with room past the start. Parts taken away are dashed and
+     empty, parts put on past the start take the second share's colour with a heavy edge, and
+     "Where it started" marks 100%: never colour alone. */
+  & .percent-total {
+    width: calc(var(--span, 1) * 100%);
+  }
+  & .percent-strip {
+    display: flex;
+    height: 56px;
+  }
+  & .percent-part {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid var(--bar-edge);
+    border-left-width: 0;
+    background: var(--bar-first);
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .percent-part:first-child {
+    border-left-width: 2px;
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+  }
+  & .percent-part[data-change='removed'] {
+    border-style: dashed;
+    background: none;
+  }
+  & .percent-part[data-change='added'] {
+    background: var(--bar-second);
+    border-width: 3px 3px 3px 0;
+  }
+  & .percent-part[data-change='empty'] {
+    background: none;
+    border-color: transparent;
+  }
+  & .percent-part[data-start='true'] {
+    box-shadow: inset -4px 0 var(--bar-ink);
+  }
+  & .percent-start {
+    width: calc(var(--span, 1) * 100%);
+    text-align: right;
+    font-weight: 700;
+    border-right: 4px solid var(--bar-ink);
+    padding-right: 6px;
+  }
   & .bar-key {
     display: flex;
     gap: 8px;

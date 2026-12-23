@@ -2621,6 +2621,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP7b adds R4 (ratio notation) to the bar model, draft serving only: 0110 (how many parts in
   2 : 7, answered by the split), then a two-bar grouping view for 0101 (12 : 18 in simplest form)
   and 0111 (3 : 12 as 1 : n). Only the grouping the question asks for is accepted.
+- AP8 adds R9 (percentage change) as a percentage bar, draft serving only: 0102 (£45 less 20%),
+  0106 (20 cm to 27 cm) and 0108 (£68 after 15% off, original unknown). Shown only where a maths
+  engine is connected, because 0108 is typed working.
 - Bar-model shares are solid colours from each look, not stripes or dots (owner, 23 Dec): a strong
   and a light tint of the look's primary (in dark looks, a deeper shade of the surface for the
   second share). Left-over blocks are empty with a dashed outline. Labels and rows keep meaning off

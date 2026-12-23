@@ -717,6 +717,19 @@ both, and the pupil chooses a group size. The live line works out what the group
 the group counts share no factor, 1 : n when the first bar is one group, so the solved text is the
 item's explanation. Left-over blocks are empty with a dashed outline, and groups are outlined,
 never colour alone.
+
+AP8 adds R9 (percentage change) as a percentage bar in the bar-model family, same rules: the bar
+is 100% of the original, split into parts of a whole percentage (`percent-bar.ts`). 0102 (£45 less
+20%) and 0106 (20 cm to 27 cm) value one part, then grow or shrink the bar; 0108 (£68 after 15%
+off) has the original as "?", so the pupil marks the 85% first, then values a part from £68.
+Any fair split is accepted. A fair split that cannot show the change as whole parts (20 cm in ten
+parts for a 7 cm rise) is not a miss: Pip says so and the pupil splits again. While the original
+is "?", a split is judged only on 85% being whole parts and £68 sharing evenly, and the slider
+stops at £68, so nothing gives away £80. In 0106 the live line shows amounts only ("27 parts = 27
+cm"), never a percentage. A solved bar shows the pupil's own working, then the item's explanation
+after "Another way:". Parts taken away are empty with a dashed outline, parts past the start take the second
+share's colour with a heavy edge, and "Where it started" marks 100%. 0108 is typed working, so R9's puzzles appear only
+where a maths engine is connected.
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true

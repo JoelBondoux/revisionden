@@ -19,7 +19,7 @@ const LOOKS = [
 ] as const;
 const hints = ['First clue', 'Second clue', 'Third clue'];
 
-async function open(page: Page, topic: 'r5' | 'r4') {
+async function open(page: Page, topic: 'r5' | 'r4' | 'r9') {
   await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
   await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
   await page.route('**/v1/student/learn/lesson*', (r) =>
@@ -37,6 +37,13 @@ async function open(page: Page, topic: 'r5' | 'r4') {
     await press('Check');
     await press('Higher', 3);
     await press('Check');
+  } else if (topic === 'r9') {
+    // AP8 0102: £45 in five parts of £9, shrunk by one part (kept parts and one taken away).
+    await press('Another part', 4);
+    await press('Check');
+    await press('Higher', 8);
+    await press('Check');
+    await press('Shrink the bar');
   } else {
     // 12 : 18 in groups of 4: groups, unit lines and two left-over blocks on the second bar.
     await press('Another part', 8);
@@ -76,9 +83,9 @@ function measure() {
   const fill = (el: Element) => rgb(style(el).backgroundColor, card);
   const out: Record<string, number> = {};
   const patterned: string[] = [];
-  const filled = [
-    ...all('.bar-part, .bar-block, .bar-label, .bar-key span, .bar-controls [data-share]'),
-  ];
+  const filled = all(
+    '.bar-part, .bar-block, .percent-part, .bar-label, .bar-key span, .bar-controls [data-share]',
+  );
   for (const el of filled)
     if (style(el).backgroundImage !== 'none') patterned.push(el.className || el.tagName);
   const min = (key: string, value: number) => (out[key] = Math.min(out[key] ?? 99, value));
@@ -86,8 +93,10 @@ function measure() {
   for (const el of all('.bar-label, .bar-key span, .bar-controls [data-share]'))
     min('text', ratio(rgb(style(el).color, card), fill(el)));
   // Edges of parts and blocks against their own fill, and outlines against the card.
-  for (const el of all('.bar-part[data-share], .bar-block')) {
+  for (const el of all('.bar-part[data-share], .bar-block, .percent-part[data-change="kept"]')) {
     if (el.closest('.bar-over')) continue;
+    // Text on a part (a value such as £9) reads 4.5:1 too.
+    if (el.textContent) min('text', ratio(rgb(style(el).color, card), fill(el)));
     min('edge', ratio(rgb(style(el).borderTopColor, card), fill(el)));
   }
   for (const el of all('.bar-block + .bar-block'))
@@ -102,12 +111,12 @@ function measure() {
   const [a, b] = first && second ? [first, second] : [firstBlock, secondBlock];
   if (a && b) out.shares = ratio(fill(a), fill(b));
   // Left-over blocks are unfilled: the card shows through.
-  for (const el of all('.bar-over .bar-block'))
+  for (const el of all('.bar-over .bar-block, .percent-part[data-change="removed"]'))
     if (style(el).backgroundColor !== 'rgba(0, 0, 0, 0)') patterned.push('filled left-over');
   return { out, patterned };
 }
 
-for (const topic of ['r5', 'r4'] as const)
+for (const topic of ['r5', 'r4', 'r9'] as const)
   test(`${topic} bar-model fills are solid and readable in every look`, async ({ page }) => {
     test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
     const low: string[] = [];

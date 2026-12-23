@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { axeWhenSettled, WCAG_TAGS } from './support/axe';
 
 // Synthetic hints (not educational). The bar numbers come from the built core lessons.
@@ -212,4 +212,97 @@ test('r4 bar models work by keyboard, fit the screen and record no moves', async
     await press(grow === 5 ? 'Next puzzle' : 'Try a question');
   }
   expect(posts).toEqual([]);
+});
+
+// AP8: R9 percentage bars. 0102 (£45 less 20%), 0106 (20 cm to 27 cm), 0108 (£68 after 15% off).
+async function percentPage(page: Page, width?: number) {
+  if (width) await page.setViewportSize({ width, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({ json: { draftContent: true, barModel: { topic: 'r9', hints }, items: [] } }),
+  );
+  await page.goto('/learn/topic/gcse-maths-h-r9');
+  const area = page.locator('.bar-model');
+  const press = async (name: string, times = 1) => {
+    for (let n = 0; n < times; n++) {
+      const b = area.getByRole('button', { name, exact: true });
+      // At 200% text the page scrolls: the button must still come fully into view.
+      await b.scrollIntoViewIfNeeded();
+      await expect(b).toBeInViewport({ ratio: 1 });
+      await b.press('Enter');
+    }
+  };
+  return { area, press, status: area.getByRole('status') };
+}
+
+test('r9 percentage bars work by keyboard, fit the screen and record no moves', async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  const { press, status } = await percentPage(page);
+  const fits = async () => {
+    if (page.viewportSize()!.width === 390)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        845,
+      );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+  };
+  await press('Another part', 4);
+  await press('Check');
+  await press('Higher', 8);
+  await press('Check');
+  await press('Shrink the bar');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await fits();
+  const audit = await axeWhenSettled(page, (b) => b.include('.bar-model').withTags(WCAG_TAGS));
+  expect(audit.violations).toEqual([]);
+  await press('Next puzzle');
+  await press('Another part', 19);
+  await press('Check');
+  await press('Check');
+  await press('Grow the bar', 7);
+  await expect(status).toContainText('27 parts = 27 cm');
+  await fits();
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await press('Next puzzle');
+  await press('Another part', 19);
+  await press('Check');
+  await press('Shrink the bar', 3);
+  await press('Check');
+  await press('Higher', 3);
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await fits();
+  await press('Try a question');
+  expect(posts).toEqual([]);
+});
+
+test('r9 percentage bar grown past its start fits 320 px with 200% text', async ({ page }) => {
+  const { area, press } = await percentPage(page, 320);
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  await press('Another part', 4);
+  await press('Check');
+  await press('Higher', 8);
+  await press('Check');
+  await press('Shrink the bar');
+  await press('Check');
+  await press('Next puzzle');
+  await press('Another part', 19);
+  await press('Check');
+  await press('Check');
+  await press('Grow the bar', 7);
+  await expect(area.getByText('Where it started')).toBeVisible();
+  await expect(
+    area.getByTestId('percent-part').and(area.locator('[data-change="added"]')),
+  ).toHaveCount(7);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
