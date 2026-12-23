@@ -34,7 +34,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "explain methods of measuring human reaction times and recall typical results",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -48,7 +48,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:57:37Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The question gives the equation and every value the answer needs."
         },
         {
           "name": "maths-engine",
@@ -100,7 +100,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "explain methods of measuring human reaction times and recall typical results",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -114,7 +114,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:57:37Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The question gives every value the answer needs and says which one to leave out."
         },
         {
           "name": "maths-engine",
@@ -175,7 +175,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "explain methods of measuring human reaction times and recall typical results",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -189,7 +189,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:57:37Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The answer follows from the distances in the question, because a ruler dropped from rest takes longer to fall further."
         },
         {
           "name": "quote-check",

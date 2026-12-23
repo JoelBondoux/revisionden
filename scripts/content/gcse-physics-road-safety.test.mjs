@@ -159,3 +159,30 @@ test('the figures in each physics road safety question give its answer', () => {
     else assert.ok(Math.abs(result - Number(item.answer.value)) < 1e-6, `${id}: ${result}`);
   }
 });
+
+const DEFINITIONS = new Set(
+  content.standardResults
+    .flatMap((f) => f.data.results)
+    .filter((r) => r.route === 'definition')
+    .map((r) => r.id),
+);
+
+test('a question that rests on a definition result says so, and claims no more for its quote', () => {
+  const items = setItems().filter((i) => i.relies_on?.some((r) => DEFINITIONS.has(r)));
+  for (const i of items) {
+    const { notes } = i.verification.checks.find((c) => c.name === 'grounded-writing');
+    assert.doesNotMatch(notes, /Every fact/, i.id);
+    assert.match(notes, /definition result in relies_on \(decision 0008\)/, i.id);
+  }
+});
+
+test('a DfE line that only names the topic is cited for the question, not the answer', () => {
+  for (const id of [
+    'gcse-physics-3-3-1-0101',
+    'gcse-physics-3-3-1-0102',
+    'gcse-physics-3-3-1-0103',
+  ]) {
+    const { citations } = setItems().find((i) => i.id === id);
+    for (const c of citations) assert.deepEqual(c.supports, ['question'], id);
+  }
+});
