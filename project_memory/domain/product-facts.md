@@ -566,6 +566,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   100% efficient; a gas question always says that no gas escapes and the temperature stays the
   same. A number of turns has the unit "turns", which may be left off. With these, all 28 DfE
   physics equations have questions, on 23 of the 123 physics leaves.
+- GCSE Physics understanding questions (S8, from 2026-12-23) are written by hand, not from templates,
+  one small set per tree section. Every learning point needs at least 3 of them, because the bank
+  must have a similar question to follow a missed one. Each rests on an exact official quote; a
+  topic without a source is left out and logged in `docs/sourcing/gcse-sciences-aqa.md`. At most
+  half of a set is multiple choice.
+  - Set 1a, energy stores: 9 draft items in `content/items/gcse-physics/energy/`, three each on
+    leaves `gcse-physics-1-1-2`, `-1-1-4` and `-1-1-5`, awaiting the owner's approval. With these,
+    26 of the 123 physics leaves have questions.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
