@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { EndButton } from './EndButton';
 import { barModel, percentBar } from '@revisionden/core';
 import { Footer, Header, useTalk, type Props } from './bar-parts';
 
@@ -131,23 +132,19 @@ export function PercentPuzzle({ lesson, index, next, task }: Props & { task: per
         </figure>
         {!done && stage === 'split' && (
           <div className="bar-controls bar-wrap">
-            <button type="button" onClick={() => split(parts - 1)} disabled={parts === 1}>
+            <EndButton end={parts === 1} onPress={() => split(parts - 1)}>
               {ui.fewer}
-            </button>
-            <button
-              type="button"
-              onClick={() => split(parts + 1)}
-              disabled={parts === percentBar.MAX_PARTS}
-            >
+            </EndButton>
+            <EndButton end={parts === percentBar.MAX_PARTS} onPress={() => split(parts + 1)}>
               {ui.moreParts}
-            </button>
+            </EndButton>
           </div>
         )}
         {!done && stage === 'value' && (
           <div className="bar-controls">
-            <button type="button" onClick={() => worth(value - 1)} disabled={value === 1}>
+            <EndButton end={value === 1} onPress={() => worth(value - 1)}>
               {ui.lower}
-            </button>
+            </EndButton>
             <input
               type="range"
               aria-label={ui.value}
@@ -157,23 +154,19 @@ export function PercentPuzzle({ lesson, index, next, task }: Props & { task: per
               value={value}
               onChange={(event) => worth(Number(event.target.value))}
             />
-            <button
-              type="button"
-              onClick={() => worth(value + 1)}
-              disabled={value === percentBar.valueMax(task)}
-            >
+            <EndButton end={value === percentBar.valueMax(task)} onPress={() => worth(value + 1)}>
               {ui.higher}
-            </button>
+            </EndButton>
           </div>
         )}
         {!done && stage === 'change' && (
           <div className="bar-controls bar-wrap">
-            <button type="button" onClick={() => resize(moved - 1)} disabled={moved === 1}>
+            <EndButton end={moved === 1} onPress={() => resize(moved - 1)}>
               {percentBar.ui.shrink}
-            </button>
-            <button type="button" onClick={() => resize(moved + 1)} disabled={moved === most}>
+            </EndButton>
+            <EndButton end={moved === most} onPress={() => resize(moved + 1)}>
               {percentBar.ui.grow}
-            </button>
+            </EndButton>
           </div>
         )}
       </div>

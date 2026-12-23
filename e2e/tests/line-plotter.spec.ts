@@ -730,13 +730,19 @@ test.describe('angle turner with real touch', () => {
       { ...held, id: 1 },
       { ...other, id: 2 },
     ]);
-    await touch('touchMove', [
-      { ...held, id: 1 },
-      { x: other.x + 6, y: other.y, id: 2 },
-    ]);
-    await touch('touchEnd', [{ ...held, id: 1 }]);
-    await touch('touchEnd', []);
+    const moved = { x: other.x + 6, y: other.y, id: 2 };
+    await touch('touchMove', [{ ...held, id: 1 }, moved]);
+    // In CDP, the points listed in touchEnd are the ones lifted: the second finger lifts first.
+    await touch('touchEnd', [moved]);
+    await page.evaluate(
+      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+    );
     await expect(status).toContainText('x = 140°.');
+    // The first finger still holds the arm, and still turns it.
+    const turned = await at(240);
+    await touch('touchMove', [{ ...turned, id: 1 }]);
+    await expect(status).not.toContainText('x = 140°.');
+    await touch('touchEnd', [{ ...turned, id: 1 }]);
   });
 
   // On a small screen scrolled to the bottom, Pip's shrinking message must not move the drawing

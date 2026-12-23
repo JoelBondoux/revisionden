@@ -955,13 +955,18 @@ export function createScene(
       }
       return null;
     };
+    // One pointer at a time: only the main button (or a touch or pen) picks up, and only the
+    // pointer that picked something up moves or drops it; a second finger is ignored.
+    let holder: number | null = null;
     svg.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || held) return;
       const el = e.target instanceof Element ? e.target.closest<SVGGElement>('.item') : null;
       const p = pt(e);
       if (el && S.drag && !S.busy) {
         const it = items.find((i) => i.id === Number(el.dataset.id));
         if (!it || it.fl || it.home.side === 'T' || mode[it.home.side]) return;
         held = Object.assign(it, { p, from: it.home.side });
+        holder = e.pointerId;
         it.el.classList.add('held');
         layer.appendChild(it.el);
         svg.setPointerCapture(e.pointerId);
@@ -974,10 +979,10 @@ export function createScene(
       }
     });
     svg.addEventListener('pointermove', (e) => {
-      if (held) held.p = pt(e);
+      if (held && e.pointerId === holder) held.p = pt(e);
     });
     const drop = (e: PointerEvent) => {
-      if (!held) return;
+      if (!held || e.pointerId !== holder) return;
       const it = held,
         p = pt(e),
         to = panAt(p);

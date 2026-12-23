@@ -64,6 +64,14 @@
     cursor: default;
     opacity: 0.55;
   }
+  /* A step button at an end (EndButton) keeps focus, so its focus ring must keep full strength:
+     the colours fade and the border is dashed (not by colour alone), never the whole button. */
+  & > :not(header) button[aria-disabled='true'] {
+    cursor: default;
+    border-style: dashed;
+    color: color-mix(in srgb, var(--plot-edge) 80%, var(--plot-fill));
+    border-color: color-mix(in srgb, var(--plot-edge) 55%, var(--plot-fill));
+  }
   & > :not(header) button[aria-pressed='true'] {
     background: var(--color-primary-soft);
     box-shadow: inset 0 -5px var(--plot-edge);
@@ -296,12 +304,6 @@
     touch-action: none;
   }
   /* Two rows of two (back and on, a lot then a little); one column at large text sizes. */
-  /* At an end, a button stays focusable (so focus never drops to the page) but looks and is
-     announced as unavailable, and pressing it does nothing (turn() clamps). */
-  & .turn-moves > button[aria-disabled='true'] {
-    cursor: default;
-    opacity: 0.55;
-  }
   & .turn-moves {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));

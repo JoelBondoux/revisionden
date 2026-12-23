@@ -25,7 +25,7 @@ describe('sliding the digits (AP12, N2)', () => {
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(point.prompt);
     expect(screen.getByText(point.calc)).toBeInTheDocument();
     expect(status()).toHaveTextContent('Your number: 6');
-    expect(screen.getByRole('button', { name: 'Left' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Left' })).toHaveAttribute('aria-disabled', 'true');
     await press(user, 'Right');
     expect(status()).toHaveTextContent('Your number: 0.6');
     await press(user, 'Check');
@@ -52,7 +52,7 @@ describe('sliding the digits (AP12, N2)', () => {
     expect(screen.getByText(told.calc)).toBeInTheDocument();
     await press(user, 'Right', 3);
     expect(status()).toHaveTextContent('Your number: 2.368');
-    expect(screen.getByRole('button', { name: 'Right' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Right' })).toHaveAttribute('aria-disabled', 'true');
     await press(user, 'Check');
     expect(status()).toHaveTextContent(placeValue.solvedText(told));
     await press(user, 'Next puzzle');
