@@ -1,0 +1,182 @@
+[
+  {
+    "id": "gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-pressure-01",
+    "topic": "gcse-physics-8-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-3-2-lp-gas-pressure-volume-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A tap joins a flask of gas to an evacuated flask. When the tap is opened, the gas spreads out from a volume of 450 cm³ to a volume of 900 cm³, and its pressure becomes 60 kPa. No gas gets in or out, and the temperature of the gas stays the same. Calculate the pressure of the gas before the tap was opened. Give your answer in kilopascals (kPa).",
+    "look_alike": "gas-pressure-volume-four-ways",
+    "answer": { "value": "120", "unit": "kPa" },
+    "verify": { "expression": "60 * 900 / 450" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 60 × 900 ÷ 450", "A1 for 120"],
+    "hint": "For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make initial pressure the subject.",
+    "explanation": "Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so initial pressure = final pressure × final volume ÷ initial volume = 60 × 900 ÷ 450 = 120 kPa.",
+    "exact": { "quantity": "pressure" },
+    "relies_on": ["gcse-physics-result-gas-pressure-volume"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "for gases: pressure x volume = constant (for a given mass of gas and at a constant temperature)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-8-3-2-gas-pressure-volume-find-initial-pressure",
+      "version": 2,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-3-2-gas-pressure-volume-find-initial-pressure v2",
+          "at": "2026-12-23T01:28:44Z",
+          "notes": "Generated from template gcse-physics-8-3-2-gas-pressure-volume-find-initial-pressure (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T01:28:44Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T01:29:20Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T01:29:20Z",
+          "notes": "kPa is a unit of pressure"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-3-2-t-gas-pressure-volume-find-initial-pressure-02",
+    "topic": "gcse-physics-8-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-3-2-lp-gas-pressure-volume-rearrange",
+    "expected_seconds": 120,
+    "prompt": "A tap joins a flask of gas to an evacuated flask. When the tap is opened, the gas spreads out from a volume of 150 cm³ to a volume of 1050 cm³, and its pressure becomes 65 kPa. No gas gets in or out, and the temperature of the gas stays the same. Calculate the pressure of the gas before the tap was opened. Give your answer in kilopascals (kPa).",
+    "look_alike": "gas-pressure-volume-four-ways",
+    "answer": { "value": "455", "unit": "kPa" },
+    "verify": { "expression": "65 * 1050 / 150" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 65 × 1050 ÷ 150", "A1 for 455"],
+    "hint": "For a fixed mass of gas at a constant temperature, pressure × volume is constant. Write initial pressure × initial volume = final pressure × final volume, then rearrange it to make initial pressure the subject.",
+    "explanation": "Pressure × volume is constant, so initial pressure × initial volume = final pressure × final volume, so initial pressure = final pressure × final volume ÷ initial volume = 65 × 1050 ÷ 150 = 455 kPa.",
+    "exact": { "quantity": "pressure" },
+    "relies_on": ["gcse-physics-result-gas-pressure-volume"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "for gases: pressure x volume = constant (for a given mass of gas and at a constant temperature)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-8-3-2-gas-pressure-volume-find-initial-pressure",
+      "version": 2,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-3-2-gas-pressure-volume-find-initial-pressure v2",
+          "at": "2026-12-23T01:28:44Z",
+          "notes": "Generated from template gcse-physics-8-3-2-gas-pressure-volume-find-initial-pressure (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T01:28:44Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T01:29:21Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T01:29:22Z",
+          "notes": "kPa is a unit of pressure"
+        }
+      ]
+    }
+  }
+]
