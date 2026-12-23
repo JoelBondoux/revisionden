@@ -531,7 +531,7 @@ with a check constraint). It appears in the family data download. Existing enrol
 - **Numeric answers** also read the unicode minus and dashes (`−1`, `–1`) as a minus, a mixed
   number (`1 1/3` is 4/3, never 11/3; `withoutUnit`, `withMinus` in
   `packages/core/src/answer-format.ts`), and an answer typed with the item's own `answer.unit`:
-  the unit as written (with `^2` or `²`), its words and symbols (`m` or `metres`, `£9600` or
+  the unit as written (with `^2`, `²` or, F58, a plain `2`: `68 cm3` for cm³), its words and symbols (`m` or `metres`, `£9600` or
   `9600 pounds` for pounds, `100p` for pence, `4 h` for hours; F25 adds `°` as degrees or deg,
   ml (mL, millilitres), mg, `%` (percent, per cent), days, N/m² (N/m^2, newtons per square
   metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words;
@@ -703,6 +703,16 @@ form, worked out by cross-multiplying (`equalFractions`, `judgeFraction`; 9/24 =
 puzzle shows the item's explanation when the pupil built the item's own bar; after a finer split it
 shows the pupil's own bar worked out ("There are 10 parts, so one part is 20 ÷ 10 = 2. …"), then
 the item's explanation unchanged after "Another way:" (`solvedText`; Codex on #1097).
+
+AP7b adds R4 (ratio notation), same rules. 0110 (2 : 7) asks how many parts there are, so the
+split is the answer and only the item's own count is right. 0101 (12 : 18, simplest form) and
+0111 (3 : 12 as 1 : n) use a two-bar view: one bar of blocks per share, the same block size on
+both, and the pupil chooses a group size. The live line works out what the groups make ("Groups of
+6: 12 is 2 groups and 18 is 3 groups, so 12 : 18 = 2 : 3.", or which bar leaves blocks over;
+`groupText`). Only the grouping the question asks for is right (`judgeGroups`): simplest form when
+the group counts share no factor, 1 : n when the first bar is one group, so the solved text is the
+item's explanation. Left-over blocks are dashed and hatched, groups are outlined, never colour
+alone.
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true
@@ -1203,7 +1213,9 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   Pip; the row wraps at 320px with text at 200%), or in the layout's Pip row when a lesson screen
   has no header of its own, so it never floats over a question, answer box or puzzle (lead's
   request, 22 Dec; `e2e/tests/lesson-bug-button.spec.ts`); the lesson's header sits outside its answer form, so sending a
-  bug report never submits or re-sends the answer (Codex on #1096); on other focused and public screens
+  bug report never submits or re-sends the answer (Codex on #1096); a puzzle's own button styles
+  apply only below its header, so Pip and the bug button look the same in every puzzle as in an
+  ordinary lesson (`e2e/tests/puzzle-header-buttons.spec.ts`); on other focused and public screens
   (welcome, About) it sits in a corner, with room left below the page. It is hidden during timed papers and Test mode
   questions. It opens the bug report
   sheet straight away, with the current screen filled in. Students can turn the icon off in

@@ -3,8 +3,9 @@ import * as bar from './bar-model';
 import r5 from '../../../../content/items/gcse-maths-higher/ratio/r5.json';
 import n11 from '../../../../content/items/gcse-maths-higher/number/n11.json';
 import n12 from '../../../../content/items/gcse-maths-higher/number/n12.json';
+import r4 from '../../../../content/items/gcse-maths-higher/ratio/r4.json';
 
-const items = [...r5, ...n11, ...n12];
+const items = [...r5, ...n11, ...n12, ...r4];
 const plain = (s: string) => s.replaceAll('−', '-');
 const RELATION = /[<>≤≥=]/;
 /** Words that would state a mathematical fact in interface text. */
@@ -12,21 +13,29 @@ const MATHS_WORDS =
   /\b(equal\w*|total|altogether|add|sum|multiply\w*|divide\w*|times|ratio|fraction|larger|smaller|bigger|more|less|greater|half|each)\b/i;
 
 const count = (task: bar.Share) => task.parts[0] + task.parts[1];
+/** The share-bar puzzles of a topic (the two-bar grouping puzzles are tested on their own). */
+const tasks = (topic: bar.Topic): readonly bar.Task[] => bar.lessons[topic];
+const shares = (topic: bar.Topic) => tasks(topic).filter(bar.isShare);
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
 for (const topic of bar.topics) {
   it('matches every ' + topic + ' source and its answer', () => {
-    for (const task of bar.lessons[topic]) {
-      const item = items.find((i) => i.id === task.source)!;
+    for (const any of bar.lessons[topic]) {
+      const item = items.find((i) => i.id === any.source)!;
       expect(item.topic).toBe('gcse-maths-h-' + topic);
       expect(item.verification.checks.every((c) => c.result === 'pass')).toBe(true);
       // The prompt and the solved explanation are the item's own words.
-      expect(plain(task.prompt)).toBe(item.prompt ?? item.front);
-      expect(plain(task.explanation)).toBe(item.explanation);
+      expect(plain(any.prompt)).toBe(item.prompt ?? item.front);
+      expect(plain(any.explanation)).toBe(item.explanation);
+      if (!bar.isShare(any)) continue;
+      const task = any;
       const answer = item.back ?? item.answer?.value;
       const got =
         task.answer === 'fraction'
           ? bar.fractionOf(task, task.ask, count(task))
-          : String(bar.shareValue(task, task.ask));
+          : task.answer === 'total'
+            ? String(count(task))
+            : String(bar.shareValue(task, task.ask));
       expect(got).toBe(answer);
       // The numbers the bar starts from are the item's: its whole (or known share), its parts
       // in all, and the parts it asks about.
@@ -43,19 +52,22 @@ for (const topic of bar.topics) {
 
 it('accepts any split into whole parts the question can use, and only those', () => {
   for (const topic of bar.topics)
-    for (const task of bar.lessons[topic]) {
+    for (const task of shares(topic)) {
       for (let n = 1; n <= bar.MAX_PARTS; n++) {
         const k = n / count(task);
         // Worked out here, apart from the code: a whole multiple of the parts, each part whole.
+        // A question about how many parts there are (R4 0110) has one answer: the item's.
         const whole = Number.isInteger(k)
-          ? task.answer === 'fraction'
-            ? true
-            : task.known
-              ? Number.isInteger(task.known.amount / (task.parts[task.known.share] * k))
-              : Number.isInteger(task.total! / n)
+          ? task.answer === 'total'
+            ? k === 1
+            : task.answer === 'fraction'
+              ? true
+              : task.known
+                ? Number.isInteger(task.known.amount / (task.parts[task.known.share] * k))
+                : Number.isInteger(task.total! / n)
           : false;
         expect(bar.judgeSplit(task, n)).toBe(whole);
-        if (!whole || task.answer === 'fraction') continue;
+        if (!whole || task.answer) continue;
         // At that split, exactly one part value is right, and the asked share is the item's.
         const right = [];
         for (let v = 1; v <= 200; v++) if (bar.judgeUnit(task, n, v)) right.push(v);
@@ -150,7 +162,7 @@ it('accepts every equal form of a fraction answer, worked out (9/24 = 3/8)', () 
 
 it('says what the pupil built when their split differs from the item’s (Codex P2)', () => {
   for (const topic of bar.topics)
-    for (const task of bar.lessons[topic]) {
+    for (const task of shares(topic)) {
       const c = count(task);
       for (let n = 1; n <= bar.MAX_PARTS; n++) {
         if (!bar.judgeSplit(task, n)) continue;
@@ -197,4 +209,68 @@ it('says what the pupil built when their split differs from the item’s (Codex 
   // At least one finer split is checked in each kind of puzzle.
   expect(bar.solvedText(bar.lessons.r5[0], 10, 2)).toContain('There are 10 parts');
   expect(bar.solvedText(bar.lessons.n11[0], 8)).toContain('2/8');
+});
+
+it('lists the R4 puzzles: the parts in all, then two-bar grouping', () => {
+  expect(bar.shownSources('gcse-maths-h-r4')).toEqual([
+    'gcse-maths-h-r4-0110',
+    'gcse-maths-h-r4-0101',
+    'gcse-maths-h-r4-0111',
+  ]);
+  const [parts, simplest, unit] = bar.lessons.r4;
+  expect(bar.isShare(parts)).toBe(true);
+  expect(bar.isGroups(simplest)).toBe(true);
+  expect(bar.isGroups(unit)).toBe(true);
+});
+
+const groupTasks = bar.topics.flatMap(tasks).filter(bar.isGroups);
+
+it('accepts the one grouping the question asks for, and gives the item’s answer', () => {
+  expect(groupTasks).toHaveLength(2);
+  for (const task of groupTasks) {
+    const item = items.find((i) => i.id === task.source)!;
+    const [a, b] = task.parts;
+    // The bars start from the item's own numbers.
+    expect(plain(item.prompt ?? item.front)).toContain(a + ' : ' + b);
+    expect(bar.groupMax(task)).toBe(a);
+    const right: number[] = [];
+    for (let g = 1; g <= bar.groupMax(task); g++) {
+      const fits = a % g === 0 && b % g === 0;
+      expect(bar.groupsFit(task, g)).toBe(fits);
+      // Worked out here, apart from the code: simplest form when the group counts share no
+      // factor, 1 : n when the first bar is one group.
+      const wanted = fits && (task.goal === 'simplest' ? gcd(a / g, b / g) === 1 : a / g === 1);
+      expect(bar.judgeGroups(task, g)).toBe(wanted);
+      if (wanted) right.push(g);
+    }
+    expect(right).toHaveLength(1);
+    const g = right[0]!;
+    const answer = item.back ?? (item.answer as { accepted?: string[] } | undefined)?.accepted?.[0];
+    expect(task.goal === 'simplest' ? a / g + ':' + b / g : String(b / g)).toBe(answer);
+    // Only one grouping is right, so the solved text is always the item's own.
+    expect(bar.groupSolvedText(task)).toBe(task.explanation);
+  }
+});
+
+it('says what the pupil’s groups make, worked out live', () => {
+  const [, simplest, unit] = bar.lessons.r4;
+  expect(bar.groupText(simplest, 6)).toBe(
+    'Groups of 6: 12 is 2 groups and 18 is 3 groups, so 12 : 18 = 2 : 3.',
+  );
+  expect(bar.groupText(simplest, 3)).toBe(
+    'Groups of 3: 12 is 4 groups and 18 is 6 groups, so 12 : 18 = 4 : 6.',
+  );
+  expect(bar.groupText(simplest, 1)).toBe(
+    'Groups of 1: 12 is 12 groups and 18 is 18 groups, so 12 : 18 = 12 : 18.',
+  );
+  expect(bar.groupText(simplest, 5)).toBe('Groups of 5: 12 leaves 2 over and 18 leaves 3 over.');
+  expect(bar.groupText(simplest, 4)).toBe('Groups of 4: 18 leaves 2 over.');
+  expect(bar.groupText(unit, 3)).toBe(
+    'Groups of 3: 3 is 1 group and 12 is 4 groups, so 3 : 12 = 1 : 4.',
+  );
+  expect(bar.groupText(unit, 2)).toBe('Groups of 2: 3 leaves 1 over.');
+  // Each block's group and whether it is left over, for drawing.
+  expect([0, 5, 6, 11].map((i) => bar.groupOfBlock(simplest, 0, 6, i))).toEqual([0, 0, 1, 1]);
+  expect([0, 7, 8, 11].map((i) => bar.groupOfBlock(simplest, 0, 4, i))).toEqual([0, 1, 2, 2]);
+  expect([15, 16, 17].map((i) => bar.groupOfBlock(simplest, 1, 4, i))).toEqual([3, 'over', 'over']);
 });

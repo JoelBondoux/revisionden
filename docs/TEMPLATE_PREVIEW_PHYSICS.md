@@ -4202,6 +4202,48 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Marks (3):** M1 for 23² − 2 × 1 × 120; M1 for √289; A1 for 17
 - Seed 6, difficulty 4, `gcse-physics-3-4-4-t-slowing-down-find-final-velocity-06`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass, human-approval pass.
 
+## gcse-physics-3-4-4-uniform-acceleration-find-initial-velocity (gcse-physics-3-4-4, 5 questions)
+
+### 1. A car travelling along a straight road speeds up with a uniform acceleration of 1 m/s² over a distance of 20 m and reaches 7 m/s. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 3 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so initial velocity² = final velocity² − 2 × acceleration × distance = 7² − 2 × 1 × 20 = 9, so initial velocity = √9 = 3 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find initial velocity², then take the square root.
+- **Marks (3):** M1 for 7² − 2 × 1 × 20; M1 for √9; A1 for 3
+- Seed 1, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-initial-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 2. A car travelling along a straight road speeds up with a uniform acceleration of 4 m/s² over a distance of 5 m and reaches 11 m/s. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 9 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so initial velocity² = final velocity² − 2 × acceleration × distance = 11² − 2 × 4 × 5 = 81, so initial velocity = √81 = 9 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find initial velocity², then take the square root.
+- **Marks (3):** M1 for 11² − 2 × 4 × 5; M1 for √81; A1 for 9
+- Seed 2, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-initial-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 3. A car travelling along a straight road speeds up with a uniform acceleration of 2 m/s² over a distance of 75 m and reaches 20 m/s. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 10 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so initial velocity² = final velocity² − 2 × acceleration × distance = 20² − 2 × 2 × 75 = 100, so initial velocity = √100 = 10 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find initial velocity², then take the square root.
+- **Marks (3):** M1 for 20² − 2 × 2 × 75; M1 for √100; A1 for 10
+- Seed 3, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-initial-velocity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 4. A car travelling along a straight road speeds up with a uniform acceleration of 1 m/s² over a distance of 60 m and reaches 13 m/s. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 7 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so initial velocity² = final velocity² − 2 × acceleration × distance = 13² − 2 × 1 × 60 = 49, so initial velocity = √49 = 7 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find initial velocity², then take the square root.
+- **Marks (3):** M1 for 13² − 2 × 1 × 60; M1 for √49; A1 for 7
+- Seed 4, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-initial-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+### 5. A car travelling along a straight road speeds up with a uniform acceleration of 4 m/s² over a distance of 10 m and reaches 12 m/s. Calculate the initial velocity of the car. Give your answer in metres per second (m/s).
+
+- **Answer:** 8 m/s
+- **Explanation:** Final velocity² − initial velocity² = 2 × acceleration × distance, so initial velocity² = final velocity² − 2 × acceleration × distance = 12² − 2 × 4 × 10 = 64, so initial velocity = √64 = 8 m/s.
+- **Hint:** Use the equation final velocity² − initial velocity² = 2 × acceleration × distance, rearrange it to find initial velocity², then take the square root.
+- **Marks (3):** M1 for 12² − 2 × 4 × 10; M1 for √64; A1 for 8
+- Seed 9, difficulty 4, `gcse-physics-3-4-4-t-uniform-acceleration-find-initial-velocity-09`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
 ## gcse-physics-6-4-3-transformer-power-find-secondary-current (gcse-physics-6-4-3, 2 questions)
 
 ### 1. A transformer supplies a set of garden lights. The potential difference across its primary coil is 210 V and the current in its primary coil is 0.6 A. The potential difference across its secondary coil is 10 V. The transformer is 100% efficient. Calculate the current in the secondary coil. Give your answer in amperes (A).

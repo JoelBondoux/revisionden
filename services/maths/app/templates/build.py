@@ -48,6 +48,7 @@ COURSES = {
                            + tuple(gcse_physics_squares.WHOLE_TEMPLATES)
                            + tuple(gcse_physics_braking.TEMPLATES)
                            + tuple(gcse_physics_slowing.TEMPLATES)
+                           + tuple(gcse_physics_motion.INITIAL_TEMPLATES)
                            + tuple(gcse_physics_balances.TEMPLATES),
                            Path("content/items/gcse-physics/templated"), 5,
                            "GCSE Physics"),

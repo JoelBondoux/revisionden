@@ -169,7 +169,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 524 draft template items from 112 templates (21 two-factor relations, each asked three ways). Batch 1:
+- 529 draft template items from 113 templates (21 two-factor relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential

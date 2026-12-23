@@ -54,7 +54,8 @@
     text-align: center;
     text-wrap: balance;
   }
-  & button {
+  /* Not the header: Pip and the bug button keep their own look. */
+  & > :not(header) button {
     font: inherit;
     font-weight: 700;
     min-width: 44px;
@@ -66,11 +67,11 @@
     padding: 6px 10px;
     cursor: pointer;
   }
-  & button:disabled {
+  & > :not(header) button:disabled {
     cursor: default;
     opacity: 0.55;
   }
-  & button[aria-pressed='true'] {
+  & > :not(header) button[aria-pressed='true'] {
     opacity: 1;
     background: var(--color-primary-soft);
     box-shadow: inset 0 -5px var(--bar-edge);
@@ -145,9 +146,70 @@
       0 0 3px var(--bar-fill),
       0 0 3px var(--bar-fill);
   }
-  & .bar-part.picked {
+  & .bar-part[data-picked='true'] {
     outline: 4px solid var(--bar-ink);
     outline-offset: -6px;
+  }
+  /* AP7b two bars: groups are outlined and spaced; left-over blocks are dashed and hatched. */
+  & .bar-pair {
+    gap: 10px;
+  }
+  & .bar-row {
+    display: grid;
+    gap: 4px;
+    background: none !important;
+  }
+  & .bar-label {
+    justify-self: start;
+    font-weight: 700;
+    border: 2px solid var(--bar-edge);
+    border-radius: var(--radius-md);
+    padding: 0 8px;
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .bar-row[data-share='first'] .bar-label,
+  & .bar-row[data-share='first'] .bar-block {
+    background: var(--bar-first);
+  }
+  & .bar-row[data-share='second'] .bar-label,
+  & .bar-row[data-share='second'] .bar-block {
+    background: var(--bar-second);
+  }
+  & .bar-blocks {
+    display: flex;
+    gap: 4px;
+    height: 40px;
+    width: calc(var(--span, 1) * 100%);
+  }
+  & .bar-group,
+  & .bar-over {
+    display: flex;
+    flex: var(--blocks, 1) 1 0;
+    border: 3px solid var(--bar-edge);
+    border-radius: var(--radius-sm, 6px);
+    overflow: hidden;
+  }
+  & .bar-over {
+    border-style: dashed;
+    opacity: 0.6;
+  }
+  & .bar-block {
+    flex: 1 1 0;
+    border-left: 1px solid color-mix(in srgb, var(--bar-edge) 45%, transparent);
+  }
+  & .bar-block:first-child {
+    border-left: 0;
+  }
+  & .bar-over .bar-block {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--bar-fill) 0 4px,
+      color-mix(in srgb, var(--bar-edge) 35%, var(--bar-fill)) 4px 6px
+    ) !important;
+  }
+  & .bar-blocks.picked .bar-group {
+    outline: 3px solid var(--bar-ink);
+    outline-offset: 1px;
   }
   & .bar-key {
     display: flex;
@@ -169,6 +231,14 @@
   }
   & .bar-controls > button {
     flex: 1;
+  }
+  /* Whole words on each button: at large text sizes the buttons stack instead. */
+  & .bar-wrap {
+    flex-wrap: wrap;
+  }
+  & .bar-wrap > button {
+    flex: 1 1 max-content;
+    overflow-wrap: normal;
   }
   & .bar-controls input[type='range'] {
     flex: 2;

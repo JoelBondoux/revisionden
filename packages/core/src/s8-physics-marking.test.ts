@@ -166,9 +166,12 @@ describe('GCSE physics transformer and gas items, as a student types the answer'
     expect(right(pressure, `${pressure.answer.value}${unit}`)).toBe(true);
   });
 
-  it.each([' cm³', 'cm³', ' cm^3', ''])('marks a volume right when it ends with "%s"', (unit) => {
-    expect(right(volume, `${volume.answer.value}${unit}`)).toBe(true);
-  });
+  it.each([' cm³', 'cm³', ' cm3', ' cm^3', ''])(
+    'marks a volume right when it ends with "%s"',
+    (unit) => {
+      expect(right(volume, `${volume.answer.value}${unit}`)).toBe(true);
+    },
+  );
 
   it('still marks another number, or another unit, wrong', () => {
     expect(right(turns, '74')).toBe(false);
