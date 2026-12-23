@@ -81,6 +81,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:16:27Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T05:24:54Z",
+          "notes": "The product owner read all fifteen questions in full and approved them on 2026-12-23, with small wording changes agreed the same day; this is the agreed wording."
         }
       ]
     }
@@ -151,6 +159,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:16:29Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T05:24:54Z",
+          "notes": "The product owner read all fifteen questions in full and approved them on 2026-12-23, with small wording changes agreed the same day; this is the agreed wording."
         }
       ]
     }
@@ -242,6 +258,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:16:32Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T05:24:54Z",
+          "notes": "The product owner read all fifteen questions in full and approved them on 2026-12-23, with small wording changes agreed the same day; this is the agreed wording."
         }
       ]
     }
