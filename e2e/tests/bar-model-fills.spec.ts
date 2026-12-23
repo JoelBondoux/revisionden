@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { settle } from './support/painted';
 
 // Owner, 23 Dec: the bar-model shares are solid colours from each look, not stripes or dots.
 // Meaning never rests on colour alone (labels, rows, outlines, dashed left-overs stay), the two
@@ -119,9 +120,8 @@ for (const topic of ['r5', 'r4'] as const)
         await page.evaluate((effectStyle) => {
           document.documentElement.dataset.effectStyle = effectStyle;
         }, look);
-        await page.evaluate(
-          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
-        );
+        // Colours ease from one look to the next: measure only once every transition has ended.
+        await settle(page);
         expect(await page.evaluate(() => ({ ...document.documentElement.dataset }))).toMatchObject({
           effectStyle: look,
           theme,
