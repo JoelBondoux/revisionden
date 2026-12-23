@@ -2648,7 +2648,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   one pointer at a time: the main mouse button, a touch or a pen, and a second finger is ignored.
   While a press on a drawing or on any slider in the grid, number-line, bar-model or balance
   puzzles lasts, Pip's box keeps its height and the page does not scroll to follow it; it lets go
-  when the press ends, on a resize and at the next puzzle. Step buttons at an end stay focusable
+  when that press ends (not when a second finger lifts), on a resize, at the next puzzle and when
+  the puzzle closes. Step buttons at an end stay focusable
   (aria-disabled), marked by a dashed border, not faded. Checked with real touch at 360 × 740 and
   320 × 640 (AP-touch, after AP13).
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)

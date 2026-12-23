@@ -166,6 +166,45 @@ test.describe('drag puzzles with real touch', () => {
       });
     }
 
+  // A second finger that taps and lifts mid-drag must not let go of Pip's box: scrolled to the
+  // bottom with the hint open, the drawing moved 22 to 43 px when the first finger moved on.
+  for (const d of [drags[0], drags[2], drags[3]])
+    for (const [width, height] of [
+      [360, 740],
+      [320, 640],
+    ] as const)
+      test(`${d.name}: a second finger's tap mid-drag leaves it still at ${width} x ${height}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height });
+        const { touch, press } = await open(page, d.topic, d.field);
+        await press('Check').catch(() => undefined);
+        await scrollNearBottom(page, 0);
+        const area = '.plot-grid, .curve-graph, .pv-row';
+        const top = () =>
+          page.evaluate((s) => document.querySelector(s)!.getBoundingClientRect().top, area);
+        const before = await top();
+        const p = { ...(await centre(page, d.target)), id: 1 };
+        const on = { ...p, x: p.x + 12 };
+        await touch('touchStart', [p]);
+        await touch('touchMove', [on]);
+        await frames(page);
+        const box = (await page.locator(area).first().boundingBox())!;
+        const tap = { x: box.x + box.width - 10, y: box.y + 10, id: 2 };
+        await touch('touchStart', [on, tap]);
+        await touch('touchEnd', [tap]);
+        await frames(page);
+        const later = { ...p, x: p.x + 30 };
+        await touch('touchMove', [later]);
+        let moved = 0;
+        for (let i = 0; i < 5; i++) {
+          await frames(page);
+          moved = Math.max(moved, Math.abs((await top()) - before));
+        }
+        await touch('touchEnd', [later]);
+        expect(moved).toBeLessThanOrEqual(1);
+      });
+
   for (const d of drags.slice(0, 4))
     test(`${d.name}: a second finger never moves, releases or takes over what is held`, async ({
       page,

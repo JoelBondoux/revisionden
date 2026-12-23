@@ -755,8 +755,8 @@ something up, and a second finger never moves, drops or takes over what is held.
 a drawing (the grid, the curve reader, the angle turner, the place-value row, the balance scene) or
 on any slider in the grid, number-line, bar-model or balance puzzles lasts, Pip's box keeps the
 height it had when the press began and the browser does not scroll to follow a message that grows,
-so nothing moves under the finger; the box lets go when the press ends, on a resize or rotation,
-and at the next puzzle, so no gap is left. A step button at an end (fewest parts, the leftmost
+so nothing moves under the finger; the box lets go when that press ends (a second finger's tap does not end it), on a resize or rotation,
+at the next puzzle and when the puzzle closes, so no gap is left. A step button at an end (fewest parts, the leftmost
 column and so on) is aria-disabled rather than disabled, so keyboard focus stays on it and pressing
 it does nothing; it is marked by a dashed border and softer (still 4.5:1) text, never by fading the
 whole button, so its focus ring keeps 3:1 in every look. The grid takes every touch itself; the
