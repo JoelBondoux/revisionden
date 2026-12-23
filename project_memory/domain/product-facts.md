@@ -572,7 +572,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   topic without a source is left out and logged in `docs/sourcing/gcse-sciences-aqa.md`. At most
   half of a set is multiple choice.
   - Set 1a, energy stores: 9 draft items in `content/items/gcse-physics/energy/`, three each on
-    leaves `gcse-physics-1-1-2`, `-1-1-4` and `-1-1-5`.
+    leaves `gcse-physics-1-1-2`, `-1-1-4` and `-1-1-5` (the owner approved all 9 on 2026-12-23, a
+    `human-approval` check on each; they stay draft until the rest of the verification pipeline
+    runs). A purely multiple-choice question is worth 1 mark (owner, 2026-12-23).
   - Set 1b, energy transfers: 15 draft items in the same folder on leaves `gcse-physics-1-2-1` (3),
     `-1-2-2` (3), `-1-2-3` (6) and `-1-2-4` (3, Higher), awaiting the owner's approval. With these,
     29 of the 123 physics leaves have questions.
@@ -2632,6 +2634,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP10 adds a curve reader for A12, draft serving only: 0109 (y = x³ at x = −2), 0104 (which of
   four graphs passes through (0, 1)) and 0106 (y = sin x at 270°). The y value is never printed
   before a correct Check; a screen reader hears the gridline count instead.
+- AP12 adds a place-value slider for N2, draft serving only: 0013 (0.3 × 0.2), 0009 (3.7 × 0.64)
+  and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
+  through seven columns. A18 and N2 0008 are not in it.
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
   and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
   any split into whole parts the question can use (e.g. 2/8 for 1 : 3).
