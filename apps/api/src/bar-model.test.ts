@@ -5,6 +5,8 @@ import { createTestContext, jsonRequest } from './test/helpers';
 import { testTopicTree } from './test/learning-fixtures';
 import { syncContent } from './learning/content-sync';
 import bank from '../../../content/items/gcse-maths-higher/ratio/r5.json';
+import fractionsInRatio from '../../../content/items/gcse-maths-higher/number/n11.json';
+import operators from '../../../content/items/gcse-maths-higher/number/n12.json';
 import ratios from '../../../content/items/gcse-maths-higher/ratio/r4.json';
 
 const topic = 'gcse-maths-h-r5';
@@ -132,6 +134,36 @@ it('never offers a bar-model source as a confidence question after a miss in ano
     const help = await attempt('gcse-maths-h-r4-0101', 'wrong');
     expect(help.correct).toBe(false);
     expect(help.confidence?.id).not.toBe(ids['gcse-maths-h-r5-0101']);
+  } finally {
+    await t.close();
+  }
+});
+
+it.each([
+  ['n11', fractionsInRatio],
+  ['n12', operators],
+] as const)('previews the %s bar model from its own sources', async (short, list) => {
+  const id = 'gcse-maths-h-' + short;
+  const t = await createTestContext({ serveDraftContent: true });
+  try {
+    await syncContent(t.db, {
+      topicTrees: [{ ...testTopicTree, topics: [{ id, title: short, spec_ref: [short] }] }],
+      items: verified([...list]),
+    });
+    const { headers, studentId } = await t.familyStudent('bar_' + short);
+    await t.db.insert(mastery).values({ studentId, topicId: id, value: 0.3 });
+    const r = await t.app.request('/v1/student/learn/lesson?topicId=' + id + '&count=3', {
+      headers,
+    });
+    const result = LessonResponseSchema.parse(await r.json());
+    const steps = barModel.lessons[short];
+    expect(result.barModel).toEqual({
+      topic: short,
+      hints: steps.map((s) => list.find((i) => i.id === s.source)!.hint),
+    });
+    for (const step of steps)
+      expect(result.items.map((i) => i.contentId)).not.toContain(step.source);
+    expect(result.items.length).toBeGreaterThan(0);
   } finally {
     await t.close();
   }

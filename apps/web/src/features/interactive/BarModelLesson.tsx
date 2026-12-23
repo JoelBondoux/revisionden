@@ -17,6 +17,7 @@ const said = (parts: number) => 'The bar has ' + parts + (parts === 1 ? ' part.'
 function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next: () => void }) {
   const task = barModel.lessons[lesson.topic][index]!;
   const hint = lesson.hints[index]!;
+  const isFraction = task.answer === 'fraction';
   const [stage, setStage] = useState<Stage>('split');
   const [parts, setParts] = useState(1);
   const [value, setValue] = useState(1);
@@ -37,30 +38,35 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
     say(said(count));
   }
   function worth(v: number) {
-    const amount = Math.min(task.total, Math.max(1, v));
+    const amount = Math.min(barModel.valueMax(task), Math.max(1, v));
     setValue(amount);
     say(barModel.unitCheck(task, parts, amount));
   }
   function check() {
     const right =
-      stage === 'split' ? barModel.judgeSplit(task, parts) : barModel.judgeUnit(task, value);
+      stage === 'split' ? barModel.judgeSplit(task, parts) : barModel.judgeUnit(task, parts, value);
     if (!right) return say(ui.retry + ' ' + hint);
-    const after = stage === 'split' ? 'value' : 'pick';
+    // A fraction question needs no value: after the split, the pupil picks the share.
+    const after: Stage = isFraction || stage !== 'split' ? 'pick' : 'value';
     setStage(after);
     say(stages[after][1]);
   }
   function pick(share: 0 | 1) {
-    if (!barModel.judgeShare(task, share)) return say(ui.retry + ' ' + hint);
+    // A fraction answer is right in any equal form (2/8 for 1/4), worked out in core.
+    const right = isFraction
+      ? barModel.judgeFraction(task, share, parts)
+      : barModel.judgeShare(task, share);
+    if (!right) return say(ui.retry + ' ' + hint);
     setDone(true);
-    say(task.explanation);
+    // The pupil's own bar when their split differs from the item's (Codex on #1097).
+    say(barModel.solvedText(task, parts, value));
   }
   // Until the split is right the bar just has `parts` slices; then they belong to the shares.
-  const shareOf = (i: number) =>
-    stage === 'split' && parts !== task.parts[0] + task.parts[1]
-      ? 'none'
-      : i < task.parts[0]
-        ? 'first'
-        : 'second';
+  const shareOf = (i: number) => barModel.shareOfCell(task, parts, i);
+  // The known share (N11 0005) shows its amount by its label from the start.
+  const keyOf = (share: 0 | 1) =>
+    (share ? ui.second : ui.first) +
+    (task.known?.share === share ? ': ' + barModel.money(task, task.known.amount) : '');
   return (
     <>
       <header>
@@ -79,14 +85,19 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
         <LessonBugButton />
       </header>
       <div className="bar-card">
-        <p className="bar-stage">{stages[stage][0]}</p>
+        <p className="bar-stage">
+          {isFraction && stage === 'pick' ? '2 · ' + ui.pick : stages[stage][0]}
+        </p>
         <h2 ref={heading} tabIndex={-1}>
           {task.prompt}
         </h2>
         <figure className="bar-figure" aria-label={ui.bar}>
-          <div className="bar-total" aria-hidden="true">
-            {barModel.money(task, task.total)}
-          </div>
+          {/* A fraction question asks about parts of the whole, not its size. */}
+          {!isFraction && (
+            <div className="bar-total" aria-hidden="true">
+              {barModel.wholeLabel(task)}
+            </div>
+          )}
           <div className="bar-strip" aria-hidden="true">
             {Array.from({ length: parts }, (_, i) => (
               <div
@@ -98,14 +109,14 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
                   (done && shareOf(i) === (task.ask === 0 ? 'first' : 'second') ? ' picked' : '')
                 }
               >
-                {stage !== 'split' && barModel.money(task, value)}
+                {stage !== 'split' && !isFraction && barModel.money(task, value)}
               </div>
             ))}
           </div>
           {shareOf(0) !== 'none' && (
             <figcaption className="bar-key">
-              <span data-share="first">{ui.first}</span>
-              <span data-share="second">{ui.second}</span>
+              <span data-share="first">{keyOf(0)}</span>
+              <span data-share="second">{keyOf(1)}</span>
             </figcaption>
           )}
         </figure>
@@ -133,11 +144,15 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
               aria-label={ui.value}
               aria-valuetext={barModel.money(task, value)}
               min={1}
-              max={task.total}
+              max={barModel.valueMax(task)}
               value={value}
               onChange={(event) => worth(Number(event.target.value))}
             />
-            <button type="button" onClick={() => worth(value + 1)} disabled={value === task.total}>
+            <button
+              type="button"
+              onClick={() => worth(value + 1)}
+              disabled={value === barModel.valueMax(task)}
+            >
               {ui.higher}
             </button>
           </div>
@@ -155,7 +170,9 @@ function Puzzle({ lesson, index, next }: { lesson: Preview; index: number; next:
               >
                 {(share ? ui.second : ui.first) +
                   ': ' +
-                  barModel.money(task, barModel.shareValue(task, share))}
+                  (isFraction
+                    ? barModel.fractionOf(task, share, parts)
+                    : barModel.money(task, barModel.shareValue(task, share)))}
               </button>
             ))}
           </div>

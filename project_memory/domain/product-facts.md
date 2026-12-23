@@ -2589,6 +2589,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
   interface text that states no maths, enforced by tests. The sources never appear as marked
   questions, warm-ups or help after a miss in any topic while drafts are served.
+- AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
+  and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
+  any split into whole parts the question can use (e.g. 2/8 for 1 : 3).
 - AP4 adds a reusable bar-model puzzle, first for GCSE Maths Higher R5 (dividing in a ratio),
   draft serving only (its sources 0111, 0112 and 0101 are drafts), same one-topic weak-spot
   rule. Split the bar, value one part, pick the share. Text comes from the items (prompt, hint,
