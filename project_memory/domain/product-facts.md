@@ -447,6 +447,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics stopping distance (S8, 2026-12-23): `gcse-physics-result-thinking-distance`,
+  `-braking-distance` and `-stopping-distance` are draft definition results (decision 0008) in the
+  owner's exact words. Thinking distance covers the whole reaction time, from seeing the hazard. Do
+  not reword them without the owner.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
   definition-route standard result: "When an object slows down, its acceleration in the direction
   it is moving is negative. Its deceleration is the size of that acceleration, written as a

@@ -280,6 +280,14 @@ an allowed host, and its gov.uk release page has the usual Open Government Licen
 manual's own introduction says it may not be copied or shared with unauthorised people and allows
 downloads for personal use only. Do not clear it on the strength of the footer.
 
+## Physics: stopping distance definitions
+
+Three definition results (decision 0008), created 2026-12-23 and left draft until the lead records the
+sign-off: `gcse-physics-result-thinking-distance`, `-braking-distance` and `-stopping-distance`. The DfE
+names the distance a vehicle needs to come to rest (page 37) but not these terms. The owner approved the
+exact words on 2026-12-23. The driving standard on gov.uk starts thinking distance where the driver
+decides to brake; GCSE physics counts the whole reaction time, so that wording is not used.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

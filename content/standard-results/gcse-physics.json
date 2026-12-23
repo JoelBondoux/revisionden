@@ -1675,6 +1675,135 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-physics-result-thinking-distance",
+      "statement": "Thinking distance is the distance a vehicle travels during the driver's reaction time, from when the driver sees a hazard until the brakes are applied.",
+      "ask": "What is thinking distance?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces and motion (page 37)",
+          "quote": "explain the factors which affect the distance required for road transport vehicles to come to rest in emergencies and the implications for safety",
+          "retrieved_at": "2026-12-23",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-23",
+            "at": "2026-12-23T05:35:56Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the distance a vehicle needs to come to rest (page 37) but does not define this term, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-23T05:35:57Z",
+            "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-braking-distance",
+      "statement": "Braking distance is the distance a vehicle travels from when the brakes are applied until it stops.",
+      "ask": "What is braking distance?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces and motion (page 37)",
+          "quote": "explain the factors which affect the distance required for road transport vehicles to come to rest in emergencies and the implications for safety",
+          "retrieved_at": "2026-12-23",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-23",
+            "at": "2026-12-23T05:35:56Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the distance a vehicle needs to come to rest (page 37) but does not define this term, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-23T05:35:58Z",
+            "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-stopping-distance",
+      "statement": "Stopping distance = thinking distance + braking distance.",
+      "ask": "How is stopping distance worked out?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces and motion (page 37)",
+          "quote": "explain the factors which affect the distance required for road transport vehicles to come to rest in emergencies and the implications for safety",
+          "retrieved_at": "2026-12-23",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-23",
+            "at": "2026-12-23T05:35:56Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the distance a vehicle needs to come to rest (page 37) but does not define this term, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-23T05:36:00Z",
+            "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
     }
   ]
 }
