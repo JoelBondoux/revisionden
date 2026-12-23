@@ -81,7 +81,7 @@ describe('the bar model lesson (AP4)', () => {
     expect(onFinish).toHaveBeenCalledOnce();
   });
 
-  it.each(['n11', 'n12'] as const)('runs every %s puzzle, then hands over', async (topic) => {
+  it.each(['n11', 'n12', 'p2'] as const)('runs every %s puzzle, then hands over', async (topic) => {
     const user = userEvent.setup();
     const onFinish = vi.fn();
     render(<BarModelLesson lesson={{ ...lesson, topic }} onFinish={onFinish} />, {
@@ -94,6 +94,21 @@ describe('the bar model lesson (AP4)', () => {
       );
     }
     expect(onFinish).toHaveBeenCalledOnce();
+  });
+
+  it('names P2 puzzles by what the items ask, and accepts a finer split of the trials (AP15)', async () => {
+    const user = userEvent.setup();
+    render(<BarModelLesson lesson={{ ...lesson, topic: 'p2' }} onFinish={() => {}} />, {
+      wrapper: MemoryRouter,
+    });
+    expect(screen.getByText('What to expect')).toBeInTheDocument();
+    // 0103: 90 flips in 1 : 1. Ten parts of 9 is as right as two parts of 45.
+    await solve(user, 0, { slips: false, topic: 'p2' });
+    await user.click(screen.getByRole('button', { name: 'Next puzzle' }));
+    for (let n = 1; n < 10; n++)
+      await user.click(screen.getByRole('button', { name: 'Another part' }));
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(status()).not.toHaveTextContent('Try again');
   });
 
   it('accepts a finer split and its equivalent fraction (correct maths is always right)', async () => {

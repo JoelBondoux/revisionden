@@ -5,9 +5,10 @@ import n11 from '../../../../content/items/gcse-maths-higher/number/n11.json';
 import n12 from '../../../../content/items/gcse-maths-higher/number/n12.json';
 import r4 from '../../../../content/items/gcse-maths-higher/ratio/r4.json';
 import r9 from '../../../../content/items/gcse-maths-higher/ratio/r9.json';
+import p2 from '../../../../content/items/gcse-maths-higher/probability/p2.json';
 import * as percent from './percent-bar';
 
-const items = [...r5, ...n11, ...n12, ...r4, ...r9];
+const items = [...r5, ...n11, ...n12, ...r4, ...r9, ...p2];
 const plain = (s: string) => s.replaceAll('−', '-');
 const RELATION = /[<>≤≥=]/;
 /** Words that would state a mathematical fact in interface text. */
@@ -287,4 +288,21 @@ it('serves the R9 percentage bars as a bar-model topic (AP8)', () => {
     expect(bar.isGroups(task)).toBe(false);
   }
   expect(bar.ui.r9).toBe(percent.ui.r9);
+});
+
+it('serves P2 expected outcomes as share bars, leaving ordinary questions (AP15)', () => {
+  expect(bar.lessons.p2.map((t) => t.source)).toEqual([
+    'gcse-maths-h-p2-0101',
+    'gcse-maths-h-p2-0103',
+    'gcse-maths-h-p2-0104',
+  ]);
+  expect(bar.barTopicOf('gcse-maths-h-p2')).toBe('p2');
+  for (const task of bar.lessons.p2) {
+    expect(bar.isShare(task)).toBe(true);
+    // Each asks how many times to expect something: the item's own word, nothing more.
+    expect(task.prompt).toMatch(/\bexpect\b/);
+  }
+  expect(bar.ui.p2).toMatch(/expect/i);
+  const shown = new Set(bar.shownSources('gcse-maths-h-p2'));
+  expect(p2.filter((i) => i.type !== 'flashcard' && !shown.has(i.id)).length).toBeGreaterThan(0);
 });

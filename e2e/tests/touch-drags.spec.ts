@@ -133,6 +133,13 @@ const drags = [
     // Solved and its numbers tested (as number-line.spec does), then drawn.
     reach: ['÷ 2', 'Test numbers', '6', '10', 'Check numbers', 'Draw it'],
   },
+  {
+    name: 'expected outcomes value slider (P2)',
+    topic: 'p2',
+    field: 'barModel',
+    target: 'input[type=range]',
+    reach: [...Array<string>(5).fill('Another part'), 'Check'],
+  },
   // AP14: the point starts on the start mark, which must never take its touches.
   { name: 'transformation point (G7)', topic: 'g7', field: 'linePlotter', target: '.plot-point' },
 ] as const;
@@ -154,6 +161,7 @@ test.describe('drag puzzles with real touch', () => {
     r9: ['360x740@0', '360x740@60', '320x640@0'],
     a22: ['320x640@0'],
     g7: ['360x740@0', '320x640@0'],
+    p2: ['360x740@0', '360x740@60', '320x640@0'],
   };
   for (const d of drags)
     for (const at of jumps[d.topic] ?? []) {

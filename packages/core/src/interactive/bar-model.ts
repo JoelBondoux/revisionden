@@ -5,7 +5,7 @@
  */
 import * as percent from './percent-bar';
 
-export const topics = ['r5', 'n11', 'n12', 'r4', 'r9'] as const;
+export const topics = ['r5', 'n11', 'n12', 'r4', 'r9', 'p2'] as const;
 export type Topic = (typeof topics)[number];
 export const MAX_PARTS = 10;
 
@@ -60,6 +60,7 @@ export const ui = {
   r5: 'Share it out',
   n11: 'Parts of a whole',
   n12: 'Part of an amount',
+  p2: 'What to expect',
   r4: 'Group it up',
   r9: percent.ui.r9,
   group: 'Group the bars',
@@ -148,6 +149,38 @@ const shareLessons: Record<ShareTopic, readonly [Share, Share, Share]> = {
       unit: '',
       explanation:
         'If 3/7 are mints, then 4/7 are toffees. 4/7 is 24 sweets, so 1/7 is 24 ÷ 4 = 6. Mints are 3/7, so 3 × 6 = 18 mints.',
+    },
+  ],
+  // AP15: P2 expected outcomes. The bar is the number of trials, split into the item's equally
+  // likely parts; the asked share is the outcome the item expects.
+  p2: [
+    {
+      source: 'gcse-maths-h-p2-0101',
+      prompt: 'A fair dice is rolled 120 times. How many times would you expect it to land on 6?',
+      total: 120,
+      parts: [1, 5],
+      ask: 0,
+      unit: '',
+      explanation: 'Each number has probability 1/6. Expected number of 6s = 1/6 × 120 = 20.',
+    },
+    {
+      source: 'gcse-maths-h-p2-0103',
+      prompt: 'A fair coin is flipped 90 times. How many heads would you expect?',
+      total: 90,
+      parts: [1, 1],
+      ask: 0,
+      unit: '',
+      explanation: 'P(heads) = 1/2, so the expected number of heads is 1/2 × 90 = 45.',
+    },
+    {
+      source: 'gcse-maths-h-p2-0104',
+      prompt:
+        'A bag has 3 red and 7 blue counters. A counter is taken at random and put back, 50 times. How many times would you expect a red counter?',
+      total: 50,
+      parts: [3, 7],
+      ask: 0,
+      unit: '',
+      explanation: 'P(red) = 3/10. Expected number = 3/10 × 50 = 15.',
     },
   ],
   n12: [

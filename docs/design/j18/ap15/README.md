@@ -1,4 +1,25 @@
-# AP15 gallery: two proposed puzzle types, for the owner to see first
+# AP15 · Expected outcomes on the bar model (P2)
+
+AP15 serves GCSE Maths Higher P2 on the existing bar model, draft serving only. The built web
+app ran in headless Chromium against a stubbed lesson response (the three items' own hints, no
+student data), with reduced motion and Doodle Diary. Captures are 1× at 390 × 844 unless
+stated, indexed to 128 colours.
+
+- The bar is the item's number of trials, split into the item's equally likely parts; the pupil
+  splits it, sets one part and picks the outcome the question expects. The title, "What to
+  expect", goes no further than the items' own "would you expect".
+- **0101** (a fair dice, 120 rolls, how many 6s), **0103** (a fair coin, 90 flips, how many
+  heads) and **0104** (3 red and 7 blue counters, 50 draws with replacement, how many reds).
+- Any split the question can use is right: 0103 in ten parts of 9 is as right as two of 45.
+
+| Puzzle                    | Light                                                                                                                            | Dark                                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| 0101                      | [Start](p2-light-1-start.png) · [One part](p2-light-1-value.png) · [Pick](p2-light-1-pick.png) · [Solved](p2-light-1-solved.png) |                                      |
+| 0103 in ten parts         |                                                                                                                                  | [Solved](p2-dark-2-finer-solved.png) |
+| 0104                      |                                                                                                                                  | [Solved](p2-dark-3-solved.png)       |
+| 0104 at 320 px, 200% text | [Light, one part](p2-light-320-200.png)                                                                                          |                                      |
+
+## Two proposed puzzle types, for the owner to see first
 
 Still pictures only: nothing here is built. Each is the real app at 390 × 844 (Doodle Diary,
 light) with the puzzle card replaced by a static mock-up in the app's own styles, using a real

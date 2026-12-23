@@ -1068,7 +1068,9 @@ test.describe('transformations on the grid (AP14)', () => {
     });
   }
 
-  test('Start, Centre and the dashed mirror line stand out 3:1 in every look', async ({ page }) => {
+  test('Start, Centre and the dashed mirror line stand out 3:1, and their labels read 4.5:1, in every look', async ({
+    page,
+  }) => {
     test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
     test.setTimeout(120_000);
     const low: string[] = [];
@@ -1133,8 +1135,10 @@ test.describe('transformations on the grid (AP14)', () => {
                 : 0,
           };
         });
+        // Text (the labels) must read 4.5:1; drawn shapes and lines 3:1.
         for (const [name, v] of Object.entries(r))
-          if (v < 3) low.push(`${theme} ${look} ${name} ${v.toFixed(2)}`);
+          if (v < (name.endsWith('label') ? 4.5 : 3))
+            low.push(`${theme} ${look} ${name} ${v.toFixed(2)}`);
       }
     }
     expect(low).toEqual([]);

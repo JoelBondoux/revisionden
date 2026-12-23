@@ -765,6 +765,13 @@ Centre at (0, 0). Dashed line y = x."). Exactly one mark is drawn, at the start.
 buttons are EndButtons: at the grid's edge a button is marked ended and keeps focus. The "y = x"
 label and the axis names stay clear of the line, the grid's numbers and the edge in both fonts.
 A13, G11 and G24 are left out: only one item each has an answer inside the grid.
+AP15 serves P2 (expected outcomes) on the bar model, under the same one-topic weak-spot rule and
+only while drafts are served: 0101 (a fair dice rolled 120 times, how many 6s), 0103 (a fair coin
+flipped 90 times, how many heads) and 0104 (3 red and 7 blue counters, 50 draws with replacement,
+how many reds). The bar is the item's number of trials, split into the item's equally likely
+parts (1 : 5, 1 : 1, 3 : 7); the pupil splits it, sets one part and picks the share the question
+expects. The title, "What to expect", says no more than the items' own "would you expect". Any
+split the question can use is right, as on every bar model.
 Every drag puzzle follows the same touch rules (the AP-touch follow-up, checked with real touch,
 not a mouse, at 360 × 740 and 320 × 640, at the bottom of the page and 60 px above it). The grid's
 points, the curve reader's marker, the place-value digits, the angle turner's arm and the balance's

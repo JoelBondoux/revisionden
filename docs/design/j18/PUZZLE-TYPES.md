@@ -68,6 +68,7 @@ Equal-sized parts of a bar, which the pupil splits, shades or shares.
 - n11 Fractions in ratio problems
 - n12 Fractions and percentages as operators
 - r9 Percentages and percentage change
+- p2 Expected outcomes and fairness (AP15: the trials shared in the item's equally likely parts)
 
 ## 5. Line plotter
 

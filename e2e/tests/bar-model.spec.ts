@@ -116,8 +116,14 @@ const more = {
     { parts: 8, one: 12, share: 'First share: 36' },
     { parts: 4, one: 20, share: 'First share: 20' },
   ],
+  // AP15: P2 expected outcomes (0101 dice, 0103 coin, 0104 counters).
+  p2: [
+    { parts: 6, one: 20, share: 'First share: 20' },
+    { parts: 2, one: 45, share: 'First share: 45' },
+    { parts: 10, one: 5, share: 'First share: 15' },
+  ],
 } as const;
-for (const topic of ['n11', 'n12'] as const)
+for (const topic of ['n11', 'n12', 'p2'] as const)
   test(
     topic + ' bar models work by keyboard, fit the screen and record no moves',
     async ({ page }) => {
