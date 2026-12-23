@@ -54,10 +54,10 @@ const OTHER_METHODS = [
   ['gcse-physics-3-4-5-0102', 'M1 for 30² ÷ (2 × 7.5) (or 0.5 × 30 × 4)'],
   ['gcse-physics-3-4-6-0101', 'M1 for 60 ÷ 10 (or 3.7 ÷ 10)'],
   ['gcse-physics-3-4-6-0101', 'M1 for 6 × 3.7 (or 60 × 0.37)'],
-  ['gcse-physics-3-4-6-0103', 'M1 for 24 ÷ 8 (or 36 ÷ 24)'],
-  ['gcse-physics-3-4-6-0103', 'M1 for 36 ÷ 3 (or 8 × 1.5)'],
-  ['gcse-physics-3-4-7-0102', 'M1 for 1500 × 12 ÷ 8 (or 2250 ÷ 1500)'],
-  ['gcse-physics-3-4-7-0102', 'M1 for 2250 ÷ 2250 (or 8 × 1.5)'],
+  ['gcse-physics-3-4-6-0103', 'M1 for 24 ÷ 8.0 (or 36 ÷ 24)'],
+  ['gcse-physics-3-4-6-0103', 'M1 for 36 ÷ 3 (or 8.0 × 1.5)'],
+  ['gcse-physics-3-4-7-0102', 'M1 for 1200 × 12 ÷ 8.0 (or 1800 ÷ 1200)'],
+  ['gcse-physics-3-4-7-0102', 'M1 for 1800 ÷ 1800 (or 8.0 × 1.5)'],
   ['gcse-physics-3-4-7-0103', 'M1 for 6 ÷ 2 = 3 times as great (or 3000 × 6)'],
   ['gcse-physics-3-4-8-0102', 'M1 for 15² ÷ (2 × 0.75) (or 0.5 × 60 × 15²)'],
   ['gcse-physics-3-4-8-0102', 'A1 for 150 (or 6750)'],
@@ -70,5 +70,30 @@ test('the mark schemes allow the other valid method', () => {
   for (const [id, line] of OTHER_METHODS) {
     const { mark_scheme: scheme } = setItems().find((i) => i.id === id);
     assert.ok(scheme.includes(line), `${id}: ${line}`);
+  }
+});
+
+// Owner, 2026-12-23: the values in one question are given to the same number of significant figures.
+// "20" can be 1 or 2, so a value has a range, and the ranges must overlap. Counts, times of day and
+// "1 hour" or "1 minute" (exact) are left out.
+const UNIT = String.raw`(?:m\/s²|m\/s|km\/h|N\/kg|N\/m|N m|TWh|kg|km|cm|mm|m|s|seconds|N|J|V|A)(?![A-Za-z/])`;
+const figures = (number) => {
+  const digits = number.replaceAll(' ', '').replace(/^0?\./, '').replace(/^0+/, '');
+  const most = digits.replace('.', '').length;
+  return [number.includes('.') ? most : digits.replace(/0+$/, '').length, most];
+};
+test('physics road estimates: the values in a question match in significant figures', () => {
+  const official = new Set([]);
+  for (const i of setItems().filter((q) => !official.has(q.id))) {
+    const words = [i.prompt, ...(i.options?.[0]?.match(/^About/) ? [] : (i.options ?? []))].join(
+      ' ',
+    );
+    const ranges = [...words.matchAll(new RegExp(String.raw`(\d[\d ]*(?:\.\d+)?) ${UNIT}`, 'g'))]
+      .filter((m) => Number(m[1].replaceAll(' ', '')) !== 0)
+      .map((m) => figures(m[1]));
+    if (!ranges.length) continue;
+    const least = Math.max(...ranges.map((r) => r[0]));
+    const most = Math.min(...ranges.map((r) => r[1]));
+    assert.ok(least <= most, `${i.id}: ${words}`);
   }
 });

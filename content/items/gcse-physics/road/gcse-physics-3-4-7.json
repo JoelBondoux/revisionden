@@ -13,7 +13,9 @@
       "It becomes a third as great.",
       "It stays the same as before."
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "Acceleration = force ÷ mass. Both numbers change.",
     "explanation": "Acceleration = force ÷ mass. Making both the force and the mass three times as great leaves the fraction unchanged, so the acceleration stays the same.",
@@ -76,17 +78,22 @@
     "difficulty": 4,
     "learning_point": "gcse-physics-3-4-7-lp-force-mass-and-acceleration-linked",
     "expected_seconds": 180,
-    "prompt": "An empty van of mass 1500 kg takes 8 s to reach 12 m/s from rest. It is then loaded so that its total mass is 2250 kg. The resultant force on the van is the same as before. How long does the loaded van take to reach 12 m/s from rest? Give your answer in seconds (s).",
-    "answer": { "value": "12", "unit": "s" },
-    "verify": { "expression": "12/((1500*12/8)/2250)" },
+    "prompt": "An empty van of mass 1200 kg takes 8.0 s to reach 12 m/s from rest. It is then loaded so that its total mass is 1800 kg. The resultant force on the van is the same as before. How long does the loaded van take to reach 12 m/s from rest? Give your answer in seconds (s).",
+    "answer": {
+      "value": "12",
+      "unit": "s"
+    },
+    "verify": {
+      "expression": "12/((1200*12/8)/1800)"
+    },
     "marks": 3,
     "mark_scheme": [
-      "M1 for 1500 × 12 ÷ 8 (or 2250 ÷ 1500)",
-      "M1 for 2250 ÷ 2250 (or 8 × 1.5)",
+      "M1 for 1200 × 12 ÷ 8.0 (or 1800 ÷ 1200)",
+      "M1 for 1800 ÷ 1800 (or 8.0 × 1.5)",
       "A1 for 12"
     ],
     "hint": "The mass is 1.5 times as great. What does that do to the acceleration, and then to the time?",
-    "explanation": "The empty van's acceleration is 12 ÷ 8 = 1.5 m/s², so the force is 1500 × 1.5 = 2250 N. The loaded van's acceleration is 2250 ÷ 2250 = 1 m/s², so it takes 12 ÷ 1 = 12 s. The mass is 1.5 times as great, and so is the time.",
+    "explanation": "The empty van's acceleration is 12 ÷ 8.0 = 1.5 m/s², so the force is 1200 × 1.5 = 1800 N. The loaded van's acceleration is 1800 ÷ 1800 = 1 m/s², so it takes 12 ÷ 1 = 12 s. The mass is 1.5 times as great, and so is the time.",
     "relies_on": [
       "gcse-physics-result-force-mass-acceleration",
       "gcse-physics-result-acceleration"
@@ -148,7 +155,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-23T05:33:53Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -170,8 +177,13 @@
     "learning_point": "gcse-physics-3-4-7-lp-force-mass-and-acceleration-linked",
     "expected_seconds": 120,
     "prompt": "A car is brought to rest from a certain speed in 6 s by an average resultant force of size 3000 N. What size of average resultant force would bring the same car to rest from the same speed in 2 s? Give your answer in newtons (N).",
-    "answer": { "value": "9000", "unit": "N" },
-    "verify": { "expression": "3000*6/2" },
+    "answer": {
+      "value": "9000",
+      "unit": "N"
+    },
+    "verify": {
+      "expression": "3000*6/2"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 6 ÷ 2 = 3 times as great (or 3000 × 6)", "A1 for 9000"],
     "hint": "The change in velocity and the mass are the same. What happens to the deceleration if the time is shorter?",

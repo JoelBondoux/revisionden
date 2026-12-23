@@ -13,7 +13,9 @@
       "It becomes 4 times as great.",
       "It becomes 8 times as great."
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "In the equation that links velocity, acceleration and distance, what happens to the velocity?",
     "explanation": "The final velocity is 0, so the distance depends on the square of the initial velocity. If the speed is 2 times as great, the distance is 2 × 2 = 4 times as great.",
@@ -76,9 +78,14 @@
     "difficulty": 4,
     "learning_point": "gcse-physics-3-4-5-lp-stopping-distance-and-speed",
     "expected_seconds": 180,
-    "prompt": "A car travels at 30 m/s on a motorway. In an emergency, the driver takes 0.8 s to react and the car then slows with a uniform deceleration of 7.5 m/s² until it stops. Estimate the total distance the car travels from the moment the driver sees the emergency. Give your answer in metres (m).",
-    "answer": { "value": "84", "unit": "m" },
-    "verify": { "expression": "30*0.8 + 30**2/(2*7.5)" },
+    "prompt": "A car travels at 30 m/s on a motorway. In an emergency, the driver takes 0.80 s to react and the car then slows with a uniform deceleration of 7.5 m/s² until it stops. Estimate the total distance the car travels from the moment the driver sees the emergency. Give your answer in metres (m).",
+    "answer": {
+      "value": "84",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "30*0.8 + 30**2/(2*7.5)"
+    },
     "marks": 4,
     "mark_scheme": [
       "B1 for 24",
@@ -87,7 +94,7 @@
       "A1 for 84"
     ],
     "hint": "Split the motion into two parts: before the brakes go on, and while the car is braking.",
-    "explanation": "While the driver reacts, the car travels 30 × 0.8 = 24 m. While braking, 30² = 2 × 7.5 × distance, so the distance is 900 ÷ 15 = 60 m. The total is 24 + 60 = 84 m.",
+    "explanation": "While the driver reacts, the car travels 30 × 0.80 = 24 m. While braking, 30² = 2 × 7.5 × distance, so the distance is 900 ÷ 15 = 60 m. The total is 24 + 60 = 84 m.",
     "relies_on": [
       "gcse-physics-result-distance-speed-time",
       "gcse-physics-result-uniform-acceleration",
@@ -150,7 +157,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-23T05:33:53Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -171,13 +178,18 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-3-4-5-lp-stopping-distance-and-speed",
     "expected_seconds": 120,
-    "prompt": "At 15 m/s, a car travels 9 m in the time it takes the driver to react. The driver's reaction time does not change. How far does the car travel in that time at 25 m/s? Give your answer in metres (m).",
-    "answer": { "value": "15", "unit": "m" },
-    "verify": { "expression": "25*9/15" },
+    "prompt": "At 15 m/s, a car travels 9.0 m in the time it takes the driver to react. The driver's reaction time does not change. How far does the car travel in that time at 25 m/s? Give your answer in metres (m).",
+    "answer": {
+      "value": "15",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "25*9/15"
+    },
     "marks": 2,
-    "mark_scheme": ["M1 for 9 ÷ 15 or 25 ÷ 15", "A1 for 15"],
+    "mark_scheme": ["M1 for 9.0 ÷ 15 or 25 ÷ 15", "A1 for 15"],
     "hint": "If the time stays the same, how is the distance linked to the speed?",
-    "explanation": "The reaction time is 9 ÷ 15 = 0.6 s. At 25 m/s the car travels 25 × 0.6 = 15 m. For a fixed time, the distance goes up in proportion to the speed.",
+    "explanation": "The reaction time is 9.0 ÷ 15 = 0.6 s. At 25 m/s the car travels 25 × 0.6 = 15 m. For a fixed time, the distance goes up in proportion to the speed.",
     "relies_on": ["gcse-physics-result-distance-speed-time"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.5",
     "checked_by": ["maths-engine", "author"],
@@ -224,7 +236,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T04:58:39Z",
+          "at": "2026-12-23T05:33:53Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
