@@ -117,7 +117,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "make calculations using ratios and proportional reasoning to convert units and to compute rates (1c, 3c)",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -131,7 +131,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T02:41:27Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the skill. The figures come from the question, and the conversions (3600 s in an hour, 1000 mm in a metre) are standard."
         },
         {
           "name": "maths-engine",

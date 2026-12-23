@@ -204,7 +204,7 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-23T02:41:27Z",
-          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+          "notes": "The engine confirms only that the stored number is in the accepted range. The value itself rests on the quoted source."
         },
         {
           "name": "quote-check",
@@ -374,7 +374,7 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-23T02:41:27Z",
-          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+          "notes": "The engine confirms only the conversion from miles per hour to metres per second. The typical speed rests on the quoted source."
         },
         {
           "name": "quote-check",
