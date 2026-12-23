@@ -707,6 +707,19 @@ answer; where the curve leaves the grid, Pip says so to everyone. A solved 0104 
 x = 0. Solved: the pupil's reading, then the item's explanation
 after "Another way:" when it has one (0106 has none). Powers show as superscripts (2ˣ, x³).
 Curve, gridlines and guides reach 3:1 and the numbers 4.5:1 against the card in every look.
+
+AP12 adds a place-value slider to the number-line family for N2 (0013 0.3 × 0.2, 0009 3.7 × 0.64,
+0010 0.23 × 4.5), same rules (`packages/core/src/interactive/place-value.ts`). Seven fixed
+columns, thousands to thousandths, with short labels on screen and full names for screen readers;
+the point never moves, always between the ones and the tenths. The item's whole-number
+calculation shows above ("37 × 64 = 2368"), and its product's digits start whole and slide right
+through the columns by drag, buttons or arrow keys; they stop at the last column, so no digit is
+ever dropped. Empty columns up to the point, and an empty ones column, show a placed zero that is
+dashed and lighter than the product's own digits. The live line shows only the number made ("Your
+number: 23.68"). Solved: "You moved the digits 3 places right: 2.368." then the item's explanation
+after "Another way:". Digits and placed zeros read 4.5:1 in every look. A18 is left out (its
+factorising items have no explanation and need the maths engine; its flashcards are already
+factorised), and so is N2 0008, whose sign step this puzzle does not show.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,

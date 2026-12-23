@@ -2622,6 +2622,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP10 adds a curve reader for A12, draft serving only: 0109 (y = x³ at x = −2), 0104 (which of
   four graphs passes through (0, 1)) and 0106 (y = sin x at 270°). The y value is never printed
   before a correct Check; a screen reader hears the gridline count instead.
+- AP12 adds a place-value slider for N2, draft serving only: 0013 (0.3 × 0.2), 0009 (3.7 × 0.64)
+  and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
+  through seven columns. A18 and N2 0008 are not in it.
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
   and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
   any split into whole parts the question can use (e.g. 2/8 for 1 : 3).

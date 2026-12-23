@@ -1,5 +1,6 @@
 import { axeWhenSettled, WCAG_TAGS } from './support/axe';
 import { test, expect } from '@playwright/test';
+import { settle } from './support/painted';
 const targets = { n1: [-3, 1, 10], p3: [0, 10, 5], a22: [5, 7, 3], n16: [75, 335, 255] } as const;
 for (const topic of ['n1', 'p3', 'a22', 'n16'] as const) {
   test(
@@ -297,4 +298,160 @@ test('error-interval sliders keep a usable track at 320 px with 200% text (Codex
     expect(box.width).toBeGreaterThanOrEqual(160);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+// AP12: the N2 place-value slider, by keyboard, drag and buttons.
+async function openPlaceValue(page: import('@playwright/test').Page) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({
+      json: {
+        draftContent: true,
+        numberLine: { topic: 'n2', hints: ['First clue', 'Second clue', 'Third clue'] },
+        items: [
+          {
+            topicId: 'gcse-maths-h-n2',
+            topicTitle: 'Maths',
+            draft: true,
+            id: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a05',
+            type: 'short_answer',
+            prompt: 'Ordinary question',
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto('/learn/topic/gcse-maths-h-n2');
+  return page.locator('.number-line');
+}
+
+test('n2 place-value slider works by keyboard and drag, fits the screen and records no moves', async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  const area = await openPlaceValue(page);
+  const status = area.getByRole('status');
+  const press = async (name: string) => {
+    const b = area.getByRole('button', { name, exact: true });
+    await expect(b).toBeInViewport({ ratio: 1 });
+    await b.press('Enter');
+  };
+  // 0013 by the arrow keys on the columns.
+  await area.getByRole('group', { name: 'Columns' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(status).toContainText('Your number: 0.06');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  const audit = await axeWhenSettled(page, (b) => b.include('.number-line').withTags(WCAG_TAGS));
+  expect(audit.violations).toEqual([]);
+  if (page.viewportSize()!.width === 390)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      845,
+    );
+  await press('Next puzzle');
+  // 0009 by dragging the last digit to the thousandths column.
+  const row = area.locator('.pv-row');
+  const box = (await row.boundingBox())!;
+  const column = (i: number) => box.x + ((i + 0.5) / 7) * box.width;
+  await page.mouse.move(column(3), box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(column(6), box.y + box.height / 2, { steps: 6 });
+  await page.mouse.up();
+  await expect(status).toContainText('Your number: 2.368');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await press('Next puzzle');
+  // 0010 by the buttons.
+  for (let i = 0; i < 3; i++) await press('Right');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await press('Try a question');
+  await expect(page.getByText('Ordinary question')).toBeVisible();
+  expect(posts).toEqual([]);
+});
+
+test('n2 place-value slider fits 320 px with 200% text, with full-size targets', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  const area = await openPlaceValue(page);
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  for (const name of ['Right', 'Right', 'Check']) {
+    const b = area.getByRole('button', { name, exact: true });
+    await b.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(b).toBeInViewport({ ratio: 1 });
+    const size = (await b.boundingBox())!;
+    expect(size.height).toBeGreaterThanOrEqual(44);
+    expect(size.width).toBeGreaterThanOrEqual(44);
+    await b.press('Enter');
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('place-value digits and placed zeros read 4.5:1 in every look (AP12)', async ({ page }) => {
+  test.skip(page.viewportSize()!.width !== 390, 'colours do not depend on the device');
+  const looks = [
+    'doodle-diary',
+    'sticker-book',
+    'pop-burst',
+    'starlight',
+    'comic-pop',
+    'garden-grow',
+    'pixel-arcade',
+    'petal-glow',
+    'turbo-drive',
+    'rainbow-parade',
+  ];
+  const low: string[] = [];
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    const area = await openPlaceValue(page);
+    await area.getByRole('button', { name: 'Right', exact: true }).press('Enter');
+    await area.getByRole('button', { name: 'Right', exact: true }).press('Enter');
+    await page.waitForLoadState('networkidle');
+    for (const look of looks) {
+      await page.evaluate((effectStyle) => {
+        document.documentElement.dataset.effectStyle = effectStyle;
+      }, look);
+      await settle(page);
+      const ratios = await page.evaluate(() => {
+        const ctx = document.createElement('canvas').getContext('2d')!;
+        const rgb = (css: string, under = 'white') => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = under;
+          ctx.fillRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+        };
+        const lum = (c: number[]) => {
+          const [r, g, b] = c.map((v) => {
+            const s = v / 255;
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const ratio = (a: number[], b: number[]) => {
+          const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+          return (x! + 0.05) / (y! + 0.05);
+        };
+        const card = getComputedStyle(document.querySelector('.line-card')!).backgroundColor;
+        const read = (kind: string) => {
+          const el = document.querySelector(`.pv-cell[data-kind='${kind}']`)!;
+          const cs = getComputedStyle(el);
+          return ratio(rgb(cs.color, card), rgb(cs.backgroundColor, card));
+        };
+        return { digit: read('digit'), zero: read('zero') };
+      });
+      for (const [part, value] of Object.entries(ratios))
+        if (value < 4.5) low.push(`${look} ${theme} ${part} ${value.toFixed(2)}:1`);
+    }
+  }
+  expect(low).toEqual([]);
 });
