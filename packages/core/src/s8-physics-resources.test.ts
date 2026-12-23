@@ -49,3 +49,26 @@ describe('GCSE physics energy resources questions, as a student types the answer
     expect(number(id, typed)).toBe(expected);
   });
 });
+
+describe('GCSE physics energy resources questions, more forms a student may type', () => {
+  it.each([
+    ['gcse-physics-1-2-5-0103', 'the nuclear one'],
+    ['gcse-physics-1-2-5-0103', 'the nuclear plant'],
+    ['gcse-physics-1-2-5-0103', 'nuclear power stations'],
+    ['gcse-physics-1-2-5-0103', 'it is the nuclear power station'],
+    ['gcse-physics-1-2-5-0103', 'the nuclear power station can'],
+    ['gcse-physics-1-2-5-0103', 'the nuclear power station can supply it continuously'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-1-2-6-0101', '108'],
+    ['gcse-physics-1-3-1-0101', '144'],
+    ['gcse-physics-1-3-1-0102', '60'],
+    ['gcse-physics-1-3-1-0103', '1.67'],
+    ['gcse-physics-2-5-2-0102', '30'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
+  });
+});

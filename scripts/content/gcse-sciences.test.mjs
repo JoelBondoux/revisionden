@@ -419,3 +419,39 @@ test('physics energy resources: the values in a question match in significant fi
     assert.ok(least <= most, `${i.id}: ${words}`);
   }
 });
+
+// Marks for every question, with the right option or the number. A changed key must fail here.
+const ENERGY_RESOURCES_KEYS = {
+  'gcse-physics-1-2-5-0101': [1, 'The wind, the tides and the Sun'],
+  'gcse-physics-1-2-5-0102': [
+    1,
+    'Another way to supply electricity, or a way to reduce the demand',
+  ],
+  'gcse-physics-1-2-5-0103': [1],
+  'gcse-physics-1-2-6-0101': [1, '87.4'],
+  'gcse-physics-1-2-6-0102': [2, '34.3'],
+  'gcse-physics-1-2-6-0103': [
+    1,
+    'Wind and solar generated less than gas in 2010, but more than gas in 2024.',
+  ],
+  'gcse-physics-1-2-6-0104': [
+    1,
+    'There was less wind, sunshine and rainfall in 2016 than in 2015.',
+  ],
+  'gcse-physics-1-3-1-0101': [4, '12'],
+  'gcse-physics-1-3-1-0102': [4, '6'],
+  'gcse-physics-1-3-1-0103': [4, '0.6'],
+  'gcse-physics-2-5-2-0101': [1, '60 J'],
+  'gcse-physics-2-5-2-0102': [3, '3'],
+  'gcse-physics-2-5-2-0103': [2, '24'],
+};
+
+test('every physics energy resources question keeps its marks and its right answer', () => {
+  const found = Object.fromEntries(
+    physicsResourceItems().map((i) => {
+      const key = i.type === 'multiple_choice' ? i.options[i.answer.option] : i.answer.value;
+      return [i.id, key === undefined ? [i.marks] : [i.marks, key]];
+    }),
+  );
+  assert.deepEqual(found, ENERGY_RESOURCES_KEYS);
+});
