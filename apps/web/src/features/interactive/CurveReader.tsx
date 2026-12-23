@@ -255,6 +255,7 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
     act();
   }
   const reading = stage === 'read' ? ys[level] : undefined;
+  const guideId = 'curve-guide-' + index;
   return (
     <>
       <PlotHeader lesson={lesson} index={index} done={done} />
@@ -282,7 +283,7 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
           className="plot-frame"
           role="group"
           aria-label={ui.grid}
-          aria-describedby={'plot-status-' + index}
+          aria-describedby={'plot-status-' + index + ' ' + guideId}
           tabIndex={0}
           onKeyDown={onKey}
         >
@@ -320,6 +321,7 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
             <input
               type="range"
               aria-label={ui.reading}
+              aria-describedby={guideId}
               aria-valuetext={curveReader.yText(ys[level]!)}
               min={0}
               max={ys.length - 1}
@@ -336,6 +338,11 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
         <b>{done ? '★ Spot on! ' : showHint ? 'Hint: ' : 'Pip: '}</b>
         {showHint ? hint : message}
         {!showHint && !done && quiet && <span className="visually-hidden"> {quiet}</span>}
+      </p>
+      {/* The gridline description for the marker, kept apart from the changing status line, so
+          it stays with the graph and the slider all through the reading (Codex on #1108). */}
+      <p id={guideId} className="visually-hidden">
+        {fn ? curveReader.guideText(task, fn, x) : ''}
       </p>
       <div className="plot-actions">
         {!done && (

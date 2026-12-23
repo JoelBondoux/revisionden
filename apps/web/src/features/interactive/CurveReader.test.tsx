@@ -42,8 +42,21 @@ describe('reading a curve (AP10, A12)', () => {
     // Set the reading: the slider starts at the bottom of the axis.
     const slider = screen.getByRole('slider', { name: 'Your reading' });
     expect(slider).toHaveAttribute('aria-valuetext', 'y = −10');
+    // The gridline description stays with the slider and the graph all through the reading
+    // (Codex on #1108), apart from the changing status line.
+    const guide = () => {
+      const id = screen
+        .getByRole('slider', { name: 'Your reading' })
+        .getAttribute('aria-describedby')!;
+      return document.getElementById(id)!;
+    };
+    expect(guide()).toHaveTextContent('8 lines below the x-axis');
+    expect(screen.getByRole('group', { name: 'Grid' }).getAttribute('aria-describedby')).toContain(
+      guide().id,
+    );
     await press(user, 'Higher');
     expect(status()).toHaveTextContent('y = −9');
+    expect(guide()).toHaveTextContent('8 lines below the x-axis');
     await press(user, 'Check');
     expect(status()).toHaveTextContent('Try again. First hint');
     await press(user, 'Higher');
