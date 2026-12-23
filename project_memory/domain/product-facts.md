@@ -491,7 +491,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   they stay draft until the rest of the verification pipeline runs.
 - GCSE Physics speeding up, find the initial velocity (S8, 2026-12-16): a fourth way of asking
   in the family `speeding-up-three-ways` (the name is historical and kept so the fifteen
-  approved items are untouched): 1 template, 5 draft items, exact square root, difficulty 4,
+  approved items are untouched): 1 template, 5 draft items (the owner approved all 5 on
+  2026-12-23, a `human-approval` check on each; they stay draft until the rest of the
+  verification pipeline runs), exact square root, difficulty 4,
   three marks, relying on `gcse-physics-result-uniform-acceleration`
   (`INITIAL_TEMPLATES` in `gcse_physics_motion.py`). The newer rules apply to this template
   only, and it never repeats the numbers of an earlier item of the family or mirrors a
@@ -534,8 +536,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   10 m/s rising to at most 20 m/s). Each asks for the acceleration (1 to 5 m/s²), the distance
   (a whole number of metres, 4 to 200) or the final velocity (an exact square root, three
   marks). Whole numbers only, nothing rounded, and no answer is 2 (every hint shows the 2 of
-  the equation). Braking and finding the initial velocity are not built (lead ruling: braking
-  needs a sign ruling first).
+  the equation). Braking and finding the initial velocity were added later, as their own
+  templates (see the entries above).
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
