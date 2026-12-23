@@ -577,8 +577,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     runs). A purely multiple-choice question is worth 1 mark (owner, 2026-12-23).
   - Set 1b, energy transfers: 15 draft items in the same folder on leaves `gcse-physics-1-2-1` (3),
     `-1-2-2` (3), `-1-2-3` (6) and `-1-2-4` (3 Higher
-    questions; calculating efficiency itself is for both tiers), awaiting the owner's approval. With these,
-    29 of the 123 physics leaves have questions.
+    questions; calculating efficiency itself is for both tiers). The owner approved all 15 on
+    2026-12-23, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs. With these, 29 of the 123 physics leaves have questions.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
