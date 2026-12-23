@@ -13,7 +13,9 @@
       "Displacement and velocity",
       "Displacement and speed"
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "A vector has a direction as well as a size.",
     "explanation": "Displacement and velocity both have magnitude and direction, so they are vectors. Distance and speed have magnitude only, so they are scalars.",
@@ -30,7 +32,7 @@
         "location": "Physics: Forces and motion (page 36)",
         "quote": "explain the vector-scalar distinction as it applies to displacement, distance, velocity and speed",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -44,7 +46,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:09:46Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the scalar and vector distinction but does not state it. What scalars and vectors are comes from the definition result in relies_on (decision 0008)."
         },
         {
           "name": "quote-check",
@@ -71,7 +73,9 @@
       "Their speeds are the same and their velocities are the same.",
       "Their speeds are different and their velocities are different."
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "One of these quantities includes the direction of travel. Which one?",
     "explanation": "Speed is a scalar: it has magnitude only, and both cars travel at 15 m/s. Velocity is a vector: it has a direction too. The cars travel in opposite directions, so their velocities are different.",
@@ -88,7 +92,7 @@
         "location": "Physics: Forces and motion (page 36)",
         "quote": "explain the vector-scalar distinction as it applies to displacement, distance, velocity and speed",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -102,7 +106,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:09:46Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the scalar and vector distinction but does not state it. What scalars and vectors are comes from the definition result in relies_on (decision 0008)."
         },
         {
           "name": "quote-check",
@@ -123,8 +127,13 @@
     "learning_point": "gcse-physics-3-1-1-lp-scalars-and-vectors",
     "expected_seconds": 90,
     "prompt": "A dog runs 120 m due east along a straight beach. It then turns round and runs 50 m due west. How much greater is the total distance the dog runs than the size of its displacement from its starting point? Give your answer in metres (m).",
-    "answer": { "value": "100", "unit": "m" },
-    "verify": { "expression": "(120 + 50) - (120 - 50)" },
+    "answer": {
+      "value": "100",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "(120 + 50) - (120 - 50)"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 120 + 50 or 120 − 50 (or 2 × 50)", "A1 for 100"],
     "hint": "Distance takes no notice of direction. For the displacement, ask how far from its starting point the dog ends up.",
@@ -142,7 +151,7 @@
         "location": "Physics: Forces and motion (page 36)",
         "quote": "explain the vector-scalar distinction as it applies to displacement, distance, velocity and speed",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -156,7 +165,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:09:46Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the scalar and vector distinction but does not state it. What scalars and vectors are comes from the definition result in relies_on (decision 0008)."
         },
         {
           "name": "maths-engine",

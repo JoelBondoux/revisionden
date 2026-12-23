@@ -46,7 +46,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:09:46Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text states that motion in a circular orbit has constant speed but changing velocity. What a vector is comes from the definition result in relies_on (decision 0008)."
         },
         {
           "name": "quote-check",
@@ -124,7 +124,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:09:46Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text states that motion in a circular orbit has constant speed but changing velocity. What a vector is comes from the definition result in relies_on (decision 0008)."
         },
         {
           "name": "quote-check",
