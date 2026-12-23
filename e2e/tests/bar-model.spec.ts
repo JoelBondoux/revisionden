@@ -116,8 +116,15 @@ const more = {
     { parts: 8, one: 12, share: 'First share: 36' },
     { parts: 4, one: 20, share: 'First share: 20' },
   ],
+  // AP15: P2 expected outcomes (0101 dice, 0103 coin, 0104 counters).
+  // P2's picks are named by the bar itself, not as first or second shares.
+  p2: [
+    { parts: 6, one: 20, share: '1 part: 20' },
+    { parts: 2, one: 45, share: '1 part: 45' },
+    { parts: 10, one: 5, share: '3 parts: 15' },
+  ],
 } as const;
-for (const topic of ['n11', 'n12'] as const)
+for (const topic of ['n11', 'n12', 'p2'] as const)
   test(
     topic + ' bar models work by keyboard, fit the screen and record no moves',
     async ({ page }) => {
@@ -135,7 +142,8 @@ for (const topic of ['n11', 'n12'] as const)
       const area = page.locator('.bar-model');
       const status = area.getByRole('status');
       const press = async (name: string) => {
-        const b = area.getByRole('button', { name, exact: true });
+        // P2's coin has two right picks with the same name ("1 part: 45"): either will do.
+        const b = area.getByRole('button', { name, exact: true }).first();
         await expect(b).toBeInViewport({ ratio: 1 });
         await b.press('Enter');
       };
@@ -306,3 +314,72 @@ test('r9 percentage bar grown past its start fits 320 px with 200% text', async 
   ).toHaveCount(7);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+// AP15 review: at 200% text, two- and three-digit part values must stay whole on one line in
+// every share bar, at 390 and 320 px, once the larger size has applied.
+for (const width of [390, 320])
+  for (const [topic, parts, one] of [
+    ['p2', 6, 120],
+    ['n12', 8, 12],
+  ] as const)
+    test(`${topic}: part values and button words stay whole at ${width} px with 200% text`, async ({
+      page,
+    }) => {
+      test.skip(page.viewportSize()!.width !== 390, 'one device is enough');
+      await page.setViewportSize({ width, height: 844 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+      await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+      await page.route('**/v1/student/learn/lesson*', (r) =>
+        r.fulfill({ json: { draftContent: true, barModel: { topic, hints }, items: [] } }),
+      );
+      await page.goto('/learn/topic/gcse-maths-h-' + topic);
+      const area = page.locator('.bar-model');
+      const press = (name: string) =>
+        area.getByRole('button', { name, exact: true }).first().press('Enter');
+      // N12's second puzzle is 3/8 of 96.
+      if (topic === 'n12') {
+        for (let n = 1; n < 4; n++) await press('Another part');
+        await press('Check');
+        const s = area.getByRole('slider', { name: 'One part' });
+        await s.focus();
+        for (let v = 1; v < 9; v++) await s.press('ArrowRight');
+        await press('Check');
+        await press('First share: 9');
+        await press('Next puzzle');
+      }
+      for (let n = 1; n < parts; n++) await press('Another part');
+      await press('Check');
+      const slider = area.getByRole('slider', { name: 'One part' });
+      await slider.focus();
+      await slider.press('End');
+      if (topic === 'n12') for (let v = 96; v > one; v--) await slider.press('ArrowLeft');
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      await expect
+        .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).fontSize))
+        .toBe('32px');
+      const bad = await page.evaluate(() =>
+        Array.from(document.querySelectorAll<HTMLElement>('[data-testid="bar-part"]'))
+          .filter((p) => {
+            const range = document.createRange();
+            range.selectNodeContents(p);
+            const lines = new Set(Array.from(range.getClientRects()).map((r) => Math.round(r.top)));
+            return p.scrollWidth > p.clientWidth + 1 || lines.size > 1 || p.textContent === '';
+          })
+          .map((p) => p.textContent),
+      );
+      expect(bad).toEqual([]);
+      // Lower and Higher keep their whole word on one line beside the slider.
+      const broken = await page.evaluate(() =>
+        Array.from(document.querySelectorAll<HTMLElement>('.bar-controls > button'))
+          .filter((b) => {
+            const range = document.createRange();
+            range.selectNodeContents(b);
+            return (
+              new Set(Array.from(range.getClientRects()).map((r) => Math.round(r.top))).size > 1
+            );
+          })
+          .map((b) => b.textContent),
+      );
+      expect(broken).toEqual([]);
+    });

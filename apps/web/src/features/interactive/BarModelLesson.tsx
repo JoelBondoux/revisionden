@@ -24,6 +24,8 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
   const [stage, setStage] = useState<Stage>('split');
   const [parts, setParts] = useState(1);
   const [value, setValue] = useState(1);
+  // The share the pupil picked: either one is right when both are worth the same (P2 0103).
+  const [chosen, setChosen] = useState<0 | 1>();
   const talk = useTalk(hint, stages.split[1]);
   const { done, say } = talk;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -41,6 +43,9 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
     say(barModel.unitCheck(task, parts, amount));
   }
   function check() {
+    // A fair split whose parts are not whole (4 parts of 90) is not a miss, as on R9.
+    if (stage === 'split' && barModel.splitVerdict(task, parts) === 'unusable')
+      return say(ui.notWhole);
     const right =
       stage === 'split' ? barModel.judgeSplit(task, parts) : barModel.judgeUnit(task, parts, value);
     if (!right) return say(ui.retry + ' ' + hint);
@@ -52,7 +57,7 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
     // A fraction question needs no value: after the split, the pupil picks the share.
     const after: Stage = isFraction || stage !== 'split' ? 'pick' : 'value';
     setStage(after);
-    say(stages[after][1]);
+    say(after === 'pick' && task.trials ? ui.p2Pick : stages[after][1]);
   }
   function pick(share: 0 | 1) {
     // A fraction answer is right in any equal form (2/8 for 1/4), worked out in core.
@@ -60,14 +65,17 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
       ? barModel.judgeFraction(task, share, parts)
       : barModel.judgeShare(task, share);
     if (!right) return say(ui.retry + ' ' + hint);
+    setChosen(share);
     talk.setDone(true);
     // The pupil's own bar when their split differs from the item's (Codex on #1097).
     say(barModel.solvedText(task, parts, value));
   }
-  // Until the split is right the bar just has `parts` slices; then they belong to the shares.
-  const shareOf = (i: number) => barModel.shareOfCell(task, parts, i);
-  // A count of parts asks for no share, so none is picked.
-  const picked = task.answer === 'total' ? undefined : NAMES[task.ask];
+  // Until the split has passed Check the bar just has `parts` slices, at a right split as at a
+  // wrong one; then they belong to the shares.
+  const shareOf = (i: number) =>
+    stage === 'split' ? 'none' : barModel.shareOfCell(task, parts, i);
+  // The share the pupil picked; a count of parts asks for no share, so none is picked.
+  const picked = chosen === undefined ? undefined : NAMES[chosen];
   // The known share (N11 0005) shows its amount by its label from the start.
   const keyOf = (share: 0 | 1) =>
     (share ? ui.second : ui.first) +
@@ -88,7 +96,16 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
               {barModel.wholeLabel(task)}
             </div>
           )}
-          <div className="bar-strip" aria-hidden="true">
+          <div
+            className="bar-strip"
+            aria-hidden="true"
+            style={
+              {
+                '--parts': parts,
+                '--chars': barModel.money(task, value).length,
+              } as CSSProperties
+            }
+          >
             {Array.from({ length: parts }, (_, i) => (
               <div
                 key={i}
@@ -101,11 +118,18 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
               </div>
             ))}
           </div>
-          {shareOf(0) !== 'none' && (
+          {stage !== 'split' && !task.trials ? (
             <figcaption className="bar-key">
               <span data-share="first">{keyOf(0)}</span>
               <span data-share="second">{keyOf(1)}</span>
             </figcaption>
+          ) : (
+            // The amount the question gives (N11 0005) shows from the start, at every split.
+            task.known && (
+              <figcaption className="bar-key">
+                <span>{keyOf(task.known.share)}</span>
+              </figcaption>
+            )
           )}
         </figure>
         {stage === 'split' && !done && (
@@ -119,7 +143,7 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
           </div>
         )}
         {stage === 'value' && (
-          <div className="bar-controls">
+          <div className="bar-controls bar-value">
             <EndButton end={value === 1} onPress={() => worth(value - 1)}>
               {ui.lower}
             </EndButton>
@@ -145,14 +169,16 @@ function SharePuzzle({ lesson, index, next, task }: Props & { task: barModel.Sha
                 key={share}
                 data-share={share ? 'second' : 'first'}
                 disabled={done}
-                aria-pressed={done && share === task.ask}
+                aria-pressed={done && share === chosen}
                 onClick={() => pick(share)}
               >
-                {(share ? ui.second : ui.first) +
-                  ': ' +
-                  (isFraction
-                    ? barModel.fractionOf(task, share, parts)
-                    : barModel.money(task, barModel.shareValue(task, share)))}
+                {task.trials
+                  ? barModel.countLabel(task, share, parts)
+                  : (share ? ui.second : ui.first) +
+                    ': ' +
+                    (isFraction
+                      ? barModel.fractionOf(task, share, parts)
+                      : barModel.money(task, barModel.shareValue(task, share)))}
               </button>
             ))}
           </div>

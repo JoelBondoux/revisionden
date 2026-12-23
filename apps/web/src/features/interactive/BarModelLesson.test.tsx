@@ -35,18 +35,26 @@ async function solve(
   expect(status()).toHaveTextContent('The bar has ' + parts + ' parts.');
   await user.click(screen.getByRole('button', { name: 'Check' }));
   if (task.answer !== 'fraction') await value(user, task, parts, one);
-  // Pick the share the item asks for.
-  const shares = [0, 1].map((s) =>
-    screen.getByRole('button', {
-      name:
-        (s ? 'Second share: ' : 'First share: ') +
-        (task.answer === 'fraction'
-          ? barModel.fractionOf(task, s as 0 | 1, parts)
-          : barModel.money(task, barModel.shareValue(task, s as 0 | 1))),
-    }),
+  // Pick the share the item asks for. P2 names a share by the bar itself ("1 part: 20").
+  const shares = screen
+    .getAllByRole('button')
+    .filter((b) => b.hasAttribute('data-share') && b.closest('.bar-controls'));
+  expect(shares.map((b) => b.textContent)).toEqual(
+    ([0, 1] as const).map((s) =>
+      task.trials
+        ? barModel.countLabel(task, s, parts)
+        : (s ? 'Second share: ' : 'First share: ') +
+          (task.answer === 'fraction'
+            ? barModel.fractionOf(task, s, parts)
+            : barModel.money(task, barModel.shareValue(task, s))),
+    ),
   );
-  await user.click(shares[task.ask === 0 ? 1 : 0]!);
-  expect(status()).toHaveTextContent('Try again. ' + hintsFor(index));
+  // The other share is refused only when it is worth something else.
+  const other = task.ask === 0 ? 1 : 0;
+  if (task.parts[other] !== task.parts[task.ask]) {
+    await user.click(shares[other]!);
+    expect(status()).toHaveTextContent('Try again. ' + hintsFor(index));
+  }
   await user.click(shares[task.ask]!);
   expect(status()).toHaveTextContent(task.explanation);
 }
@@ -81,7 +89,7 @@ describe('the bar model lesson (AP4)', () => {
     expect(onFinish).toHaveBeenCalledOnce();
   });
 
-  it.each(['n11', 'n12'] as const)('runs every %s puzzle, then hands over', async (topic) => {
+  it.each(['n11', 'n12', 'p2'] as const)('runs every %s puzzle, then hands over', async (topic) => {
     const user = userEvent.setup();
     const onFinish = vi.fn();
     render(<BarModelLesson lesson={{ ...lesson, topic }} onFinish={onFinish} />, {
@@ -95,6 +103,107 @@ describe('the bar model lesson (AP4)', () => {
     }
     expect(onFinish).toHaveBeenCalledOnce();
   });
+
+  it('names P2 puzzles by what the items ask, and accepts a finer split of the trials (AP15)', async () => {
+    const user = userEvent.setup();
+    render(<BarModelLesson lesson={{ ...lesson, topic: 'p2' }} onFinish={() => {}} />, {
+      wrapper: MemoryRouter,
+    });
+    expect(screen.getByText('What to expect')).toBeInTheDocument();
+    // 0103: 90 flips in 1 : 1. Ten parts of 9 is as right as two parts of 45.
+    await solve(user, 0, { slips: false, topic: 'p2' });
+    await user.click(screen.getByRole('button', { name: 'Next puzzle' }));
+    for (let n = 1; n < 10; n++)
+      await user.click(screen.getByRole('button', { name: 'Another part' }));
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(status()).not.toHaveTextContent('Try again');
+  });
+
+  it.each([2, 6])(
+    'accepts either coin share, worth 45 each, and marks the one tapped (P2 0103 in %i parts)',
+    async (parts) => {
+      for (const tapped of [0, 1] as const) {
+        const user = userEvent.setup();
+        const view = render(
+          <BarModelLesson lesson={{ ...lesson, topic: 'p2' }} onFinish={() => {}} />,
+          {
+            wrapper: MemoryRouter,
+          },
+        );
+        await solve(user, 0, { slips: false, topic: 'p2' });
+        await user.click(screen.getByRole('button', { name: 'Next puzzle' }));
+        for (let n = 1; n < parts; n++)
+          await user.click(screen.getByRole('button', { name: 'Another part' }));
+        await user.click(screen.getByRole('button', { name: 'Check' }));
+        for (let v = 1; v < 90 / parts; v++)
+          await user.click(screen.getByRole('button', { name: 'Higher' }));
+        await user.click(screen.getByRole('button', { name: 'Check' }));
+        expect(status()).toHaveTextContent('Tap how many times you would expect.');
+        const picks = Array.from(document.querySelectorAll('.bar-controls button[data-share]'));
+        expect(picks.map((b) => b.textContent)).toEqual(
+          Array(2).fill(`${parts / 2} part${parts === 2 ? '' : 's'}: 45`),
+        );
+        // No first or second share key on a P2 bar.
+        expect(document.querySelector('.bar-key')).toBeNull();
+        await user.click(picks[tapped]!);
+        expect(status()).toHaveTextContent('★');
+        expect(picks[tapped]).toHaveAttribute('aria-pressed', 'true');
+        expect(picks[1 - tapped]).toHaveAttribute('aria-pressed', 'false');
+        const marked = screen.getAllByTestId('bar-part').filter((p) => p.dataset.picked === 'true');
+        expect(marked.map((p) => p.dataset.share)).toEqual(
+          Array(parts / 2).fill(tapped ? 'second' : 'first'),
+        );
+        view.unmount();
+      }
+    },
+  );
+
+  it('says a fair coin split whose parts are not whole is not a miss, as R9 does (P2 0103)', async () => {
+    const user = userEvent.setup();
+    render(<BarModelLesson lesson={{ ...lesson, topic: 'p2' }} onFinish={() => {}} />, {
+      wrapper: MemoryRouter,
+    });
+    await solve(user, 0, { slips: false, topic: 'p2' });
+    await user.click(screen.getByRole('button', { name: 'Next puzzle' }));
+    for (let n = 1; n < 4; n++)
+      await user.click(screen.getByRole('button', { name: 'Another part' }));
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(status()).toHaveTextContent(barModel.ui.notWhole);
+    expect(status()).not.toHaveTextContent('Try again.');
+  });
+
+  it.each([
+    ['n11', 2, 7],
+    ['n12', 0, 4],
+    ['p2', 0, 6],
+  ] as const)(
+    'shows nothing at the right split (%s puzzle %i) that a wrong split does not show, before Check',
+    async (topic, index, right) => {
+      const user = userEvent.setup();
+      render(<BarModelLesson lesson={{ ...lesson, topic }} onFinish={() => {}} />, {
+        wrapper: MemoryRouter,
+      });
+      for (let i = 0; i < index; i++) {
+        await solve(user, i, { slips: false, topic });
+        await user.click(screen.getByRole('button', { name: 'Next puzzle' }));
+      }
+      const look = () => ({
+        shares: screen.getAllByTestId('bar-part').map((p) => p.dataset.share),
+        key: document.querySelector('.bar-key')?.textContent ?? null,
+        figure: screen.getByRole('figure').textContent,
+      });
+      for (let n = 1; n < right - 1; n++)
+        await user.click(screen.getByRole('button', { name: 'Another part' }));
+      const wrong = look();
+      await user.click(screen.getByRole('button', { name: 'Another part' }));
+      const atRight = look();
+      expect(atRight.shares.every((s) => s === wrong.shares[0])).toBe(true);
+      expect(atRight.key).toBe(wrong.key);
+      expect(atRight.figure).toBe(wrong.figure);
+      // N11 0005 gives one share's amount: its value shows from the start.
+      if (topic === 'n11') expect(atRight.key).toContain('24');
+    },
+  );
 
   it('accepts a finer split and its equivalent fraction (correct maths is always right)', async () => {
     const user = userEvent.setup();
@@ -151,6 +260,8 @@ describe('the bar model lesson (AP4)', () => {
     render(<BarModelLesson lesson={lesson} onFinish={() => {}} />, { wrapper: MemoryRouter });
     for (let n = 1; n < 5; n++)
       await user.click(screen.getByRole('button', { name: 'Another part' }));
+    // The shares show once the split has passed Check (AP15), never before.
+    await user.click(screen.getByRole('button', { name: 'Check' }));
     const parts = screen.getAllByTestId('bar-part');
     expect(parts.map((p) => p.dataset.share)).toEqual([
       'first',
