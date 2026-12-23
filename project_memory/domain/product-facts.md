@@ -2592,6 +2592,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
   and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
   any split into whole parts the question can use (e.g. 2/8 for 1 : 3).
+- AP7b adds R4 (ratio notation) to the bar model, draft serving only: 0110 (how many parts in
+  2 : 7, answered by the split), then a two-bar grouping view for 0101 (12 : 18 in simplest form)
+  and 0111 (3 : 12 as 1 : n). Only the grouping the question asks for is accepted.
 - AP4 adds a reusable bar-model puzzle, first for GCSE Maths Higher R5 (dividing in a ratio),
   draft serving only (its sources 0111, 0112 and 0101 are drafts), same one-topic weak-spot
   rule. Split the bar, value one part, pick the share. Text comes from the items (prompt, hint,

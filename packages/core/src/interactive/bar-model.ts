@@ -3,7 +3,7 @@
  * ratio. Every number comes from the source item's prompt; the pupil's checks are worked out
  * here, so the web component only draws and calls these pure functions.
  */
-export const topics = ['r5', 'n11', 'n12'] as const;
+export const topics = ['r5', 'n11', 'n12', 'r4'] as const;
 export type Topic = (typeof topics)[number];
 export const MAX_PARTS = 10;
 
@@ -15,8 +15,11 @@ export interface Share {
   total?: number;
   /** When the item gives one share's amount instead of the whole (N11 0005). */
   known?: { share: 0 | 1; amount: number };
-  /** 'fraction': the item asks what fraction of the whole a share is, so no value stage. */
-  answer?: 'fraction';
+  /**
+   * 'fraction': the item asks what fraction of the whole a share is, so no value stage.
+   * 'total': the item asks how many parts there are (R4 0110), so the split is the answer.
+   */
+  answer?: 'fraction' | 'total';
   /** The ratio, first share then second. */
   parts: readonly [number, number];
   /** Which share the item asks for. */
@@ -27,6 +30,24 @@ export interface Share {
 }
 
 /**
+ * AP7b two-bar grouping (R4): one bar per share, made of blocks, grouped into equal groups.
+ * The groups on each bar make an equal ratio; the question asks for one of them.
+ */
+export interface Groups {
+  kind: 'groups';
+  source: string;
+  prompt: string;
+  /** The ratio, first bar then second, in blocks. */
+  parts: readonly [number, number];
+  /** 'simplest': group as far as both bars go. 'unit': make the first bar one group (1 : n). */
+  goal: 'simplest' | 'unit';
+  explanation: string;
+}
+export type Task = Share | Groups;
+export const isGroups = (task: Task): task is Groups => 'kind' in task;
+export const isShare = (task: Task): task is Share => !isGroups(task);
+
+/**
  * Interface text. It says what to do or what happened, never a mathematical fact: a test
  * rejects any digit, relation symbol or maths word here.
  */
@@ -34,6 +55,12 @@ export const ui = {
   r5: 'Share it out',
   n11: 'Parts of a whole',
   n12: 'Part of an amount',
+  r4: 'Group it up',
+  group: 'Group the bars',
+  groupHow: 'Choose a group size that fits both bars.',
+  shrink: 'Shrink the groups',
+  grow: 'Grow the groups',
+  bars: 'The two bars',
   split: 'Split the bar',
   splitHow: 'Choose how many parts the bar needs.',
   value: 'One part',
@@ -50,8 +77,8 @@ export const ui = {
   bar: 'The bar',
 } as const;
 
-type Sequence = readonly [Share, Share, Share];
-export const lessons: Record<Topic, Sequence> = {
+type ShareTopic = Exclude<Topic, 'r4'>;
+const shareLessons: Record<ShareTopic, readonly [Share, Share, Share]> = {
   r5: [
     {
       source: 'gcse-maths-h-r5-0111',
@@ -147,6 +174,36 @@ export const lessons: Record<Topic, Sequence> = {
     },
   ],
 };
+const r4: readonly [Share, Groups, Groups] = [
+  {
+    source: 'gcse-maths-h-r4-0110',
+    prompt: 'How many parts are there in total in the ratio 2 : 7?',
+    parts: [2, 7],
+    ask: 0,
+    unit: '',
+    answer: 'total',
+    explanation: 'Add the parts: 2 + 7 = 9.',
+  },
+  {
+    kind: 'groups',
+    source: 'gcse-maths-h-r4-0101',
+    prompt: 'Write the ratio 12 : 18 in its simplest form.',
+    parts: [12, 18],
+    goal: 'simplest',
+    explanation:
+      'The highest common factor of 12 and 18 is 6. 12 ÷ 6 = 2 and 18 ÷ 6 = 3, so 12 : 18 = 2 : 3.',
+  },
+  {
+    kind: 'groups',
+    source: 'gcse-maths-h-r4-0111',
+    prompt: 'The ratio 3 : 12 written as 1 : n. What is n?',
+    parts: [3, 12],
+    goal: 'unit',
+    explanation: 'Divide both parts by 3: 3 : 12 = 1 : 4.',
+  },
+];
+/** Three puzzles a topic: the share-bar topics, then R4 (parts in all, then two-bar grouping). */
+export const lessons = { ...shareLessons, r4 };
 
 /** The bar-model topic behind a GCSE Maths Higher topic id, if it has one. */
 export const barTopicOf = (topicId: string): Topic | undefined =>
@@ -178,6 +235,8 @@ export const wholeLabel = (task: Share) =>
 export function judgeSplit(task: Share, parts: number) {
   const k = scale(task, parts);
   if (!Number.isInteger(k) || k < 1) return false;
+  // How many parts there are has one answer: the item's own count.
+  if (task.answer === 'total') return k === 1;
   if (task.answer === 'fraction') return true;
   if (task.known) return Number.isInteger(task.known.amount / (task.parts[task.known.share] * k));
   return Number.isInteger(task.total! / parts);
@@ -244,3 +303,40 @@ export function solvedText(task: Share, parts: number, value?: number) {
   }
   return own + ' Another way: ' + task.explanation;
 }
+
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+/** The largest group the pupil can choose: the first bar's length. */
+export const groupMax = (task: Groups) => task.parts[0];
+/** A group size fits when it uses up both bars with nothing left over. */
+export const groupsFit = (task: Groups, size: number) =>
+  task.parts[0] % size === 0 && task.parts[1] % size === 0;
+/** Right when it fits and gives the form asked for: simplest, or the first bar one group. */
+export function judgeGroups(task: Groups, size: number) {
+  if (!groupsFit(task, size)) return false;
+  const [a, b] = [task.parts[0] / size, task.parts[1] / size];
+  return task.goal === 'simplest' ? gcd(a, b) === 1 : a === 1;
+}
+const groupsWord = (n: number) => n + (n === 1 ? ' group' : ' groups');
+/** What the pupil's groups make, worked out live: "12 is 2 groups and 18 is 3 groups, so ...". */
+export function groupText(task: Groups, size: number) {
+  const [a, b] = task.parts;
+  const head = 'Groups of ' + size + ': ';
+  if (!groupsFit(task, size))
+    return (
+      head +
+      task.parts
+        .filter((n) => n % size)
+        .map((n) => n + ' leaves ' + (n % size) + ' over')
+        .join(' and ') +
+      '.'
+    );
+  const [x, y] = [a / size, b / size];
+  return `${head}${a} is ${groupsWord(x)} and ${b} is ${groupsWord(y)}, so ${a} : ${b} = ${x} : ${y}.`;
+}
+/** Which group a block of a bar is in at this size, or "over" when it is left over. */
+export function groupOfBlock(task: Groups, bar: 0 | 1, size: number, block: number) {
+  const whole = task.parts[bar] - (task.parts[bar] % size);
+  return block < whole ? Math.floor(block / size) : 'over';
+}
+/** Only one grouping is right, so a solved grouping puzzle shows the item's own explanation. */
+export const groupSolvedText = (task: Groups) => task.explanation;

@@ -142,6 +142,7 @@ it('never offers a bar-model source as a confidence question after a miss in ano
 it.each([
   ['n11', fractionsInRatio],
   ['n12', operators],
+  ['r4', ratios],
 ] as const)('previews the %s bar model from its own sources', async (short, list) => {
   const id = 'gcse-maths-h-' + short;
   const t = await createTestContext({ serveDraftContent: true });

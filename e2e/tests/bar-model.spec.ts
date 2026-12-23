@@ -165,3 +165,51 @@ for (const topic of ['n11', 'n12'] as const)
       expect(posts).toEqual([]);
     },
   );
+
+// AP7b: R4. The parts in all, then two bars grouped into equal groups (simplest form, 1 : n).
+test('r4 bar models work by keyboard, fit the screen and record no moves', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
+  const posts: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().includes('/learn/')) posts.push(r.url());
+  });
+  await page.route('**/v1/student/recall*', (r) => r.fulfill({ status: 404, json: {} }));
+  await page.route('**/v1/student/learn/lesson*', (r) =>
+    r.fulfill({ json: { draftContent: true, barModel: { topic: 'r4', hints }, items: [] } }),
+  );
+  await page.goto('/learn/topic/gcse-maths-h-r4');
+  const area = page.locator('.bar-model');
+  const status = area.getByRole('status');
+  const press = async (name: string) => {
+    const b = area.getByRole('button', { name, exact: true });
+    await expect(b).toBeInViewport({ ratio: 1 });
+    await b.press('Enter');
+  };
+  const fits = async () => {
+    if (page.viewportSize()!.width === 390)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        845,
+      );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      page.viewportSize()!.width,
+    );
+  };
+  for (let n = 1; n < 9; n++) await press('Another part');
+  await press('Check');
+  await expect(status).toContainText('Spot on!');
+  await fits();
+  await press('Next puzzle');
+  for (const grow of [5, 2]) {
+    for (let n = 0; n < grow; n++) await press('Grow the groups');
+    await press('Check');
+    await expect(status).toContainText('Spot on!');
+    await fits();
+    if (grow === 5) {
+      const audit = await axeWhenSettled(page, (b) => b.include('.bar-model').withTags(WCAG_TAGS));
+      expect(audit.violations).toEqual([]);
+    }
+    await press(grow === 5 ? 'Next puzzle' : 'Try a question');
+  }
+  expect(posts).toEqual([]);
+});
