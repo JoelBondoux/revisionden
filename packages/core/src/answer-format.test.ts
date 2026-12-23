@@ -338,6 +338,31 @@ describe('GCSE physics units (F46)', () => {
   });
 });
 
+describe('a power typed as a plain digit (F58)', () => {
+  // Phone keyboards have no easy ² or ³, so pupils type "cm3" for cm³.
+  it.each([
+    ['cm³', '68 cm3'],
+    ['cm^3', '68cm3'],
+    ['cm²', '68 cm2'],
+    ['m^2', '68 m2'],
+    ['m/s²', '68 m/s2'],
+    ['m/s^2', '68 m/s2'],
+    ['N/m²', '68 N/m2'],
+    ['kg/m³', '68 kg/m3'],
+    ['g/cm³', '68 g/cm3'],
+  ])('accepts %s typed as "%s"', (unit, answer) => {
+    expect(withoutUnit(answer, unit)).toBe('68');
+  });
+
+  it('keeps a different power, or a power the unit does not have, wrong', () => {
+    expect(withoutUnit('68 cm2', 'cm³')).toBe('68 cm2');
+    expect(withoutUnit('68 cm3', 'cm²')).toBe('68 cm3');
+    expect(withoutUnit('68 cm3', 'cm')).toBe('68 cm3');
+    expect(withoutUnit('68 cm', 'cm³')).toBe('68 cm');
+    expect(withoutUnit('68 m3', 'cm³')).toBe('68 m3');
+  });
+});
+
 describe('magnetic flux density (F49)', () => {
   // S8's force on a conductor (#907): tesla, symbol T, case-sensitive.
   it('accepts T, tesla and teslas', () => {

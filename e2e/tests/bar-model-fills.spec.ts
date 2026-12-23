@@ -78,34 +78,30 @@ function measure() {
   };
   const card = getComputedStyle(document.querySelector('.bar-card')!).backgroundColor;
   const style = (el: Element) => getComputedStyle(el);
+  // The e2e build has no DOM iterables: turn each list into an array.
+  const all = (selector: string) => Array.from(document.querySelectorAll(selector));
   const fill = (el: Element) => rgb(style(el).backgroundColor, card);
   const out: Record<string, number> = {};
   const patterned: string[] = [];
-  const filled = [
-    ...document.querySelectorAll(
-      '.bar-part, .bar-block, .percent-part, .bar-label, .bar-key span, .bar-controls [data-share]',
-    ),
-  ];
+  const filled = all(
+    '.bar-part, .bar-block, .percent-part, .bar-label, .bar-key span, .bar-controls [data-share]',
+  );
   for (const el of filled)
     if (style(el).backgroundImage !== 'none') patterned.push(el.className || el.tagName);
   const min = (key: string, value: number) => (out[key] = Math.min(out[key] ?? 99, value));
   // Text on every filled label, key and button.
-  for (const el of document.querySelectorAll(
-    '.bar-label, .bar-key span, .bar-controls [data-share]',
-  ))
+  for (const el of all('.bar-label, .bar-key span, .bar-controls [data-share]'))
     min('text', ratio(rgb(style(el).color, card), fill(el)));
   // Edges of parts and blocks against their own fill, and outlines against the card.
-  for (const el of document.querySelectorAll(
-    '.bar-part[data-share], .bar-block, .percent-part[data-change="kept"]',
-  )) {
+  for (const el of all('.bar-part[data-share], .bar-block, .percent-part[data-change="kept"]')) {
     if (el.closest('.bar-over')) continue;
     // Text on a part (a value such as £9) reads 4.5:1 too.
     if (el.textContent) min('text', ratio(rgb(style(el).color, card), fill(el)));
     min('edge', ratio(rgb(style(el).borderTopColor, card), fill(el)));
   }
-  for (const el of document.querySelectorAll('.bar-block + .bar-block'))
+  for (const el of all('.bar-block + .bar-block'))
     min('unit line', ratio(rgb(style(el).borderLeftColor, card), fill(el)));
-  for (const el of document.querySelectorAll('.bar-group, .bar-over, .bar-strip'))
+  for (const el of all('.bar-group, .bar-over, .bar-strip'))
     min('outline', ratio(rgb(style(el).borderTopColor, card), rgb(card)));
   // The two shares differ in lightness.
   const first = document.querySelector('[data-share="first"]:is(.bar-part, .bar-row .bar-block)');
@@ -115,9 +111,7 @@ function measure() {
   const [a, b] = first && second ? [first, second] : [firstBlock, secondBlock];
   if (a && b) out.shares = ratio(fill(a), fill(b));
   // Left-over blocks are unfilled: the card shows through.
-  for (const el of document.querySelectorAll(
-    '.bar-over .bar-block, .percent-part[data-change="removed"]',
-  ))
+  for (const el of all('.bar-over .bar-block, .percent-part[data-change="removed"]'))
     if (style(el).backgroundColor !== 'rgba(0, 0, 0, 0)') patterned.push('filled left-over');
   return { out, patterned };
 }
