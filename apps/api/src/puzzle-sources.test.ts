@@ -145,10 +145,11 @@ async function world(serveDraftContent: boolean) {
   );
   // An item with no content id (made outside the bank): the filter must keep it.
   const [model] = await t.db.select().from(items).where(eq(items.contentId, 'ps-other-1'));
-  const { id: _id, ...copy } = model!;
+  const copy: Partial<typeof model> = { ...model! };
+  delete copy.id;
   const [orphan] = await t.db
     .insert(items)
-    .values({ ...copy, contentId: null })
+    .values({ ...(copy as typeof items.$inferInsert), contentId: null })
     .returning({ id: items.id });
   const idOf = new Map<string, string>();
   for (const r of await t.db.select().from(items)) if (r.contentId) idOf.set(r.contentId, r.id);
