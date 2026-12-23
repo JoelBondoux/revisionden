@@ -98,6 +98,10 @@ it('works out the live lines from the pupil’s own bar', () => {
   expect(pct.changeText(grow, 20, 27, 1)).toBe('27 parts = 27 cm');
   expect(pct.changeText(back, 20, 17)).toBe('17 parts: 85%');
   expect(pct.valueText(back, 17, 4)).toBe('17 × £4 = £68');
+  // One part is "1 part", in every form of the line (lead, on #1105).
+  expect(pct.changeText(cut, 5, 1, 9)).toBe('1 part: 20% = £9');
+  expect(pct.changeText(grow, 20, 1, 1)).toBe('1 part = 1 cm');
+  expect(pct.changeText(back, 20, 1)).toBe('1 part: 5%');
 });
 
 it('never gives away the answer before the pupil builds it', () => {

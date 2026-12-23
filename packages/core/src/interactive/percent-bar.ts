@@ -136,9 +136,10 @@ export const valueText = (task: Change, counted: number, value: number) =>
  * asks for the percentage change (0106), the line shows amounts only, so it never states a
  * percentage the pupil is looking for: "27 parts = 27 cm".
  */
+const partsWord = (n: number) => n + (n === 1 ? ' part' : ' parts');
 export function changeText(task: Change, parts: number, moved: number, value?: number) {
-  if (task.ask === 'change') return `${moved} parts = ${money(task, moved * value!)}`;
-  const said = `${moved} parts: ${moved * partPercent(parts)}%`;
+  if (task.ask === 'change') return `${partsWord(moved)} = ${money(task, moved * value!)}`;
+  const said = `${partsWord(moved)}: ${moved * partPercent(parts)}%`;
   return value === undefined ? said : said + ' = ' + money(task, moved * value);
 }
 
