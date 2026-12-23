@@ -21,13 +21,18 @@ describe('reading a curve (AP10, A12)', () => {
     render(<LinePlotterLesson lesson={{ topic: 'a12', hints }} onFinish={onFinish} />, {
       wrapper: MemoryRouter,
     });
-    // 0109: the marker starts at the left end of the curve.
+    // 0109: the marker starts on the grid, away from the answer.
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(cube.prompt);
-    expect(status()).toHaveTextContent('x = −3');
+    expect(status()).toHaveTextContent('x = 1');
+    expect(screen.getByTestId('marker')).toHaveAttribute('data-x', '1');
     // Stopping at the wrong x says so, and is not a miss (no "Try again", no hint).
     await press(user, 'Check');
     expect(status()).toHaveTextContent('That is not where the question asks.');
     expect(status()).not.toHaveTextContent('Try again');
+    // Off the grid, everyone is told, not only a screen reader.
+    await press(user, 'Left', 4);
+    expect(status()).toHaveTextContent('Pip: x = −3. The curve is below the grid here.');
+    expect(screen.queryByTestId('marker')).toBeNull();
     await press(user, 'Right');
     expect(status()).toHaveTextContent('x = −2');
     // A screen reader hears the gridline count, never the y value.
@@ -49,7 +54,7 @@ describe('reading a curve (AP10, A12)', () => {
     // 0104: visit the graphs in any order; 1/x has no point at 0.
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(pick.prompt);
     await press(user, 'y = 1/x');
-    await press(user, 'Right', 3);
+    await press(user, 'Right');
     expect(status()).toHaveTextContent('Pip: y = 1/x has no point at x = 0.');
     // Picking before visiting every graph is allowed, and a wrong pick is a miss.
     await press(user, 'Pick this graph');
@@ -57,8 +62,11 @@ describe('reading a curve (AP10, A12)', () => {
     await press(user, 'y = 2ˣ');
     expect(screen.getByRole('button', { name: 'y = 2ˣ' })).toHaveAttribute('aria-pressed', 'true');
     expect(status()).toHaveTextContent('1 line above the x-axis');
+    // Picked from another x, the marker moves to x = 0 so the picture matches the text.
+    await press(user, 'Left');
     await press(user, 'Pick this graph');
     expect(status()).toHaveTextContent(curveReader.solvedText(pick));
+    expect(screen.getByTestId('marker')).toHaveAttribute('data-x', '0');
     await press(user, 'Next puzzle');
 
     // 0106: sine, in degrees; solved text is the pupil's reading alone.
@@ -83,9 +91,9 @@ describe('reading a curve (AP10, A12)', () => {
     const graph = screen.getByRole('group', { name: 'Grid' });
     fireEvent.keyDown(graph, { key: 'ArrowRight' });
     fireEvent.keyDown(graph, { key: 'ArrowRight' });
-    expect(status()).toHaveTextContent('x = −1');
+    expect(status()).toHaveTextContent('x = 3');
     fireEvent.keyDown(graph, { key: 'ArrowLeft' });
-    expect(status()).toHaveTextContent('x = −2');
+    expect(status()).toHaveTextContent('x = 2');
   });
 
   it('adds no wording that states maths', () => {

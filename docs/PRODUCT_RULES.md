@@ -696,12 +696,15 @@ AP10 adds a curve reader to the line plotter for A12 (0109, 0104, 0106), same ru
 and y from −1.5 to 1.5, with the ° sign on x. Gridlines fall on every whole number (every 0.5 for
 sine) and every second one is numbered; numbers sit outside the plotting area, so they never cover a
 curve, the marker or a guide. In 0109 and 0106 the pupil slides a marker along the curve to the x
-the item names (stopping in the wrong place says so, with no hint, and is not a miss), then sets the
+the item names, by buttons, arrow keys or dragging along the graph (stopping in the wrong place says
+so, with no hint, and is not a miss), then sets the
 reading on the y-axis with a slider or Lower and Higher. In 0104 the pupil shows the item's four
 graphs in any order, as often as they like, slides to x = 0, and picks one; at x = 0, y = 1/x says
 plainly that it has no point there. The curve's y value is never printed before a correct Check: a
 screen reader instead hears how many gridlines from the x-axis the guide meets ("8 lines below the
-x-axis"), as a sighted pupil counts them. Solved: the pupil's reading, then the item's explanation
+x-axis"), as a sighted pupil counts them. Each puzzle opens with its marker on the grid, away from the
+answer; where the curve leaves the grid, Pip says so to everyone. A solved 0104 moves the marker to
+x = 0. Solved: the pupil's reading, then the item's explanation
 after "Another way:" when it has one (0106 has none). Powers show as superscripts (2ˣ, x³).
 Curve, gridlines and guides reach 3:1 and the numbers 4.5:1 against the card in every look.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { curveReader, linePlotter } from '@revisionden/core';
 import { PlotHeader, type Props } from './plot-parts';
 
@@ -28,20 +28,45 @@ function Graph({
   fn,
   x,
   reading,
+  drag,
 }: {
   task: Task;
   fn?: curveReader.Fn;
   x: number;
   reading?: number;
+  /** Dragging along the graph: the x under the pointer, in the graph's own units. */
+  drag?: (x: number) => void;
 }) {
   const { sx, sy } = scale(task);
+  const svg = useRef<SVGSVGElement>(null);
+  const dragging = useRef(false);
+  function at(event: PointerEvent<SVGSVGElement>) {
+    const box = svg.current?.getBoundingClientRect();
+    if (!box || !box.width || !drag) return;
+    const across = ((event.clientX - box.left) / box.width) * W;
+    drag(task.x.min + ((across - LEFT) / (W - LEFT - RIGHT)) * (task.x.max - task.x.min));
+  }
   // The axes sit at zero where zero is on them, otherwise at the edge.
   const axisX = Math.min(Math.max(0, task.x.min), task.x.max);
   const axisY = Math.min(Math.max(0, task.y.min), task.y.max);
   const y = fn ? curveReader.valueAt(fn, x) : undefined;
   const shown = y !== undefined && y >= task.y.min && y <= task.y.max;
   return (
-    <svg className="curve-graph" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+    <svg
+      ref={svg}
+      className={'curve-graph' + (drag ? ' draggable' : '')}
+      viewBox={`0 0 ${W} ${H}`}
+      aria-hidden="true"
+      onPointerDown={(event) => {
+        if (!drag) return;
+        dragging.current = true;
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+        at(event);
+      }}
+      onPointerMove={(event) => dragging.current && at(event)}
+      onPointerUp={() => (dragging.current = false)}
+      onPointerCancel={() => (dragging.current = false)}
+    >
       {steps(task.x.min, task.x.max, task.x.grid).map((n) => (
         <line
           key={'x' + n}
@@ -114,7 +139,16 @@ function Graph({
           transform={`rotate(45 ${sx(axisX)} ${sy(reading)})`}
         />
       )}
-      {shown && <circle className="curve-marker" cx={sx(x)} cy={sy(y)} r={7} />}
+      {shown && (
+        <circle
+          data-testid="marker"
+          data-x={x}
+          className="curve-marker"
+          cx={sx(x)}
+          cy={sy(y)}
+          r={7}
+        />
+      )}
     </svg>
   );
 }
@@ -128,7 +162,7 @@ function Graph({
  */
 export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task }) {
   const hint = lesson.hints[index]!;
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useState(() => task.xs.indexOf(task.start));
   const [stage, setStage] = useState<Stage>('slide');
   const ys = curveReader.yChoices(task);
   const [level, setLevel] = useState(0);
@@ -137,7 +171,7 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
   const [showHint, setShowHint] = useState(false);
   const fn = task.kind === 'read' ? task.curve : task.curves[shownCurve ?? -1]?.fn;
   const x = task.xs[at]!;
-  const start = where(fn, task.xs[0]!);
+  const start = where(fn, task.start);
   const first =
     task.kind === 'read'
       ? { visible: ui.slideHow + ' ' + start.visible, heard: start.heard }
@@ -160,9 +194,14 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
     const none = f && curveReader.valueAt(f, px) === undefined;
     const guide = f ? curveReader.guideText(task, f, px) : '';
     return {
-      // Where the curve has no point, Pip says just that, plainly.
-      visible: none ? guide : name + curveReader.xText(task, px) + '.',
-      heard: none ? '' : guide,
+      // Where the curve has no point, Pip says just that, plainly; off the grid, everyone is told.
+      visible: none
+        ? guide
+        : name +
+          curveReader.xText(task, px) +
+          '.' +
+          (f && curveReader.offGrid(task, f, px) ? ' ' + guide : ''),
+      heard: none || (f && curveReader.offGrid(task, f, px)) ? '' : guide,
     };
   }
   function say(text: string, heard = '') {
@@ -191,6 +230,8 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
       if (shownCurve === undefined || !curveReader.judgePick(task, shownCurve))
         return say(ui.retry + ' ' + hint);
       setDone(true);
+      // The marker moves to x = 0, so the picture matches what Pip says.
+      setAt(task.xs.indexOf(0));
       return say(curveReader.solvedText(task));
     }
     if (stage === 'slide') {
@@ -245,7 +286,17 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
           tabIndex={0}
           onKeyDown={onKey}
         >
-          <Graph task={task} fn={fn} x={x} reading={reading} />
+          <Graph
+            task={task}
+            fn={fn}
+            x={x}
+            reading={reading}
+            drag={
+              !done && stage === 'slide'
+                ? (dx) => slide(task.xs.indexOf(curveReader.nearestStop(task, dx)))
+                : undefined
+            }
+          />
         </div>
         {!done && stage === 'slide' && (
           <div className="plot-moves" role="group" aria-label={ui.slide}>

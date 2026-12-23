@@ -338,7 +338,7 @@ test('a12 curve readers work by keyboard, fit the screen and record no moves', a
         845,
       );
   };
-  await press('Right');
+  await press('Left', 3);
   await press('Check');
   // The reading is set with the slider's own keys.
   const slider = area.getByRole('slider', { name: 'Your reading' });
@@ -353,7 +353,7 @@ test('a12 curve readers work by keyboard, fit the screen and record no moves', a
   expect(audit.violations).toEqual([]);
   await press('Next puzzle');
   await press('y = 2ˣ');
-  await press('Right', 3);
+  await press('Right');
   await press('Pick this graph');
   await expect(status).toContainText('Spot on!');
   await fits();
@@ -373,7 +373,7 @@ test('a12 curve reader fits 320 px with 200% text, with full-size targets', asyn
   await page.setViewportSize({ width: 320, height: 844 });
   const area = await open(page, 'a12');
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
-  for (const name of ['Right', 'Check', 'Higher']) {
+  for (const name of ['Left', 'Left', 'Left', 'Check', 'Higher']) {
     const b = area.getByRole('button', { name, exact: true });
     await b.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await expect(b).toBeInViewport({ ratio: 1 });
@@ -439,4 +439,26 @@ test('curve, gridlines, guides and numbers stand out from the card in every look
     }
   }
   expect(low).toEqual([]);
+});
+
+test('a12 marker can be dragged along the curve, snapping to the nearest stop', async ({
+  page,
+}) => {
+  const area = await open(page, 'a12');
+  const status = area.getByRole('status');
+  const graph = area.locator('.curve-graph');
+  await expect(area.getByTestId('marker')).toBeVisible();
+  const box = (await graph.boundingBox())!;
+  // The plotting area runs from 44 to 288 of 300 across; x = −2 is a sixth of the way along.
+  const across = (x: number) => box.x + ((44 + ((x + 3) / 6) * 244) / 300) * box.width;
+  const mid = box.y + box.height / 2;
+  await page.mouse.move(across(1), mid);
+  await page.mouse.down();
+  await page.mouse.move(across(-1.8), mid, { steps: 6 });
+  await page.mouse.up();
+  await expect(status).toContainText('x = −2.');
+  await expect(area.getByTestId('marker')).toHaveAttribute('data-x', '-2');
+  // The buttons still work after a drag.
+  await area.getByRole('button', { name: 'Right', exact: true }).press('Enter');
+  await expect(status).toContainText('x = −1.');
 });

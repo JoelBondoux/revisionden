@@ -24,6 +24,8 @@ interface Base {
   y: Axis;
   /** Where the marker can stop along the curve. */
   xs: readonly number[];
+  /** Where the marker starts: on the grid for every curve, never at the answer. */
+  start: number;
   /** The item's own explanation, if it has one. */
   explanation?: string;
 }
@@ -52,6 +54,7 @@ export const lessons: readonly [CurveTask, CurveTask, CurveTask] = [
     prompt: 'The value of y on the graph of y = x³ when x = −2',
     curve: 'cube',
     target: -2,
+    start: 1,
     x: { min: -3, max: 3, grid: 1, label: 1 },
     y: { min: -10, max: 10, grid: 1, label: 2 },
     xs: range(-3, 3, 1),
@@ -68,6 +71,7 @@ export const lessons: readonly [CurveTask, CurveTask, CurveTask] = [
       { fn: 'recip', label: 'y = 1/x' },
     ],
     answer: 0,
+    start: -1,
     x: { min: -3, max: 3, grid: 1, label: 1 },
     y: { min: -4, max: 4, grid: 1, label: 2 },
     xs: range(-3, 3, 1),
@@ -80,6 +84,7 @@ export const lessons: readonly [CurveTask, CurveTask, CurveTask] = [
       'The graph of y = sin x is drawn for 0° ≤ x ≤ 360°. What is the value of y when x = 270°?',
     curve: 'sin',
     target: 270,
+    start: 0,
     x: { min: 0, max: 360, grid: 90, label: 90, unit: '°' },
     y: { min: -1.5, max: 1.5, grid: 0.5, label: 0.5 },
     xs: range(0, 360, 30),
@@ -133,6 +138,15 @@ export function guideText(task: CurveTask, fn: Fn, x: number) {
   const low = Math.floor(count);
   return `The guide across meets the y-axis between gridlines, between ${low} and ${low + 1} lines ${side} the x-axis.`;
 }
+
+/** True where the curve has a value at x but it lies above or below the grid. */
+export function offGrid(task: CurveTask, fn: Fn, x: number) {
+  const y = valueAt(fn, x);
+  return y !== undefined && (y < task.y.min || y > task.y.max);
+}
+/** The stop along the curve nearest a dragged x (the first, on a tie). */
+export const nearestStop = (task: CurveTask, x: number) =>
+  task.xs.reduce((best, stop) => (Math.abs(stop - x) < Math.abs(best - x) ? stop : best));
 
 /** What a solved puzzle says: the pupil's own reading, then the item's way if it has one. */
 export function solvedText(task: CurveTask) {

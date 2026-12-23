@@ -116,3 +116,30 @@ it('lists the y values the pupil can set: every gridline on the axis', () => {
   expect(curve.yChoices(cube)[0]).toBe(cube.y.min);
   expect(curve.yText(-0.5)).toBe('y = −0.5');
 });
+
+it('opens every puzzle with its marker on the grid, on every curve, away from the answer', () => {
+  for (const task of curve.lessons) {
+    expect(task.xs).toContain(task.start);
+    expect(task.start).not.toBe(task.kind === 'read' ? task.target : 0);
+    const fns = task.kind === 'read' ? [task.curve] : task.curves.map((c) => c.fn);
+    for (const fn of fns) {
+      const y = curve.valueAt(fn, task.start);
+      expect(y).toBeDefined();
+      expect(y!).toBeGreaterThanOrEqual(task.y.min);
+      expect(y!).toBeLessThanOrEqual(task.y.max);
+    }
+  }
+});
+
+it('says to everyone when the curve is off the grid at the marker', () => {
+  expect(curve.offGrid(cube, 'cube', -3)).toBe(true);
+  expect(curve.offGrid(cube, 'cube', -2)).toBe(false);
+  expect(curve.offGrid(pick, 'recip', 0)).toBe(false);
+});
+
+it('snaps a dragged position to the nearest stop along the curve', () => {
+  expect(curve.nearestStop(cube, -2.4)).toBe(-2);
+  expect(curve.nearestStop(cube, -9)).toBe(-3);
+  expect(curve.nearestStop(sine, 250)).toBe(240);
+  expect(curve.nearestStop(sine, 260)).toBe(270);
+});
