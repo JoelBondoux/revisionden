@@ -345,6 +345,7 @@ P3.2.1 (3), P3.2.3 (3, Higher) and P3.2.4 (3). Eight are multiple choice. No pai
   draft until the lead records that approval.
 - **Non-contact forces:** the key stage 3 programme of study (page 11) lists gravity, magnets and
   static electricity. The DfE bullet names friction and the normal contact force as contact forces.
+- **Friction and air resistance:** the key stage 3 programme of study, page 10 (not page 11).
 - **Inertial mass:** the DfE bullet runs over two pages, so it is cited as two exact quotes (pages
   36 and 37). It gives inertial mass as force over acceleration.
 

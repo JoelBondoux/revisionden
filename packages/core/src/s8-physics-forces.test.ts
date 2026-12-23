@@ -120,3 +120,79 @@ describe('GCSE physics forces questions, units in words and short sentences', ()
     expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(false);
   });
 });
+
+describe('GCSE physics forces questions, the wider list of fair answers', () => {
+  it.each([
+    'the electric force',
+    'it is the electric force',
+    "it's the electric force",
+    'it’s the electric force',
+    'its the electric force',
+    'it is an electric force',
+    "it's an electric force",
+    'it’s an electric force',
+    'its an electric force',
+    'the electrical force',
+    'it is the electrical force',
+    "it's the electrical force",
+    'it’s the electrical force',
+    'its the electrical force',
+    'it is an electrical force',
+    "it's an electrical force",
+    'it’s an electrical force',
+    'its an electrical force',
+    'it is electric',
+    "it's electric",
+    'it’s electric',
+    'its electric',
+    'it is static',
+    "it's static",
+    'it’s static',
+    'its static',
+    'it is electrostatic attraction',
+    "it's electrostatic attraction",
+    'it’s electrostatic attraction',
+    'its electrostatic attraction',
+    'it is electrostatic force',
+    'a static force',
+    'the static force',
+    'an electrostatic force of attraction',
+    'the electrostatic force of attraction',
+    'static electricity force',
+    'static electric force',
+    'force of static electricity',
+    'a force due to static electricity',
+    'electro-static',
+    'electro static',
+    'electric attraction',
+    'electrical attraction',
+    'static attraction',
+    'the force is electrostatic',
+    'the force is an electrostatic force',
+  ])('the force that lifts the paper: marks "%s" right', (typed) => {
+    expect(
+      markShortAnswer(answerOf('gcse-physics-2-1-1-0103') as ShortAnswerKey, typed).correct,
+    ).toBe(true);
+  });
+
+  it.each(['friction', 'static friction', 'magnetic', 'gravity', 'attraction', 'electricity'])(
+    'the force that lifts the paper: marks "%s" wrong',
+    (typed) => {
+      expect(
+        markShortAnswer(answerOf('gcse-physics-2-1-1-0103') as ShortAnswerKey, typed).correct,
+      ).toBe(false);
+    },
+  );
+
+  it.each([
+    ['gcse-physics-2-1-1-0101', '2 contact forces', true],
+    ['gcse-physics-2-1-1-0101', '2 non-contact forces', false],
+    ['gcse-physics-2-1-1-0101', '2 force', true],
+    ['gcse-physics-2-1-4-0102', '3 vertical forces', true],
+    ['gcse-physics-3-2-1-0101', '900 m/sec', true],
+    ['gcse-physics-3-2-1-0101', '900 metre per second', true],
+    ['gcse-physics-3-2-1-0101', '900 metres per second squared', false],
+  ])('%s: "%s" is right: %s', (id, typed, expected) => {
+    expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(expected);
+  });
+});

@@ -13,7 +13,9 @@
       "The pull of the basket down on the chain",
       "The pull of the basket's gravity up on the Earth"
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "Swap the two objects over: the chain pulls the basket, so what does the basket do?",
     "explanation": "The two forces in a pair act between the same two objects and are of the same type. The chain pulls the basket up, so the basket pulls the chain down. The weight of the basket is the same size as the chain's pull, but it is a gravitational force that acts on the basket too, so it is not the paired force.",
@@ -30,7 +32,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "recall Newton’s Third Law and apply it to examples of equilibrium situations",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -44,7 +46,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T02:20:00Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the law but does not state it. The law comes from the definition result in relies_on (decision 0008)."
         },
         {
           "name": "quote-check",
@@ -65,8 +67,13 @@
     "learning_point": "gcse-physics-3-2-4-lp-newton-third-law",
     "expected_seconds": 120,
     "prompt": "A person of weight 650 N stands still on level ground, holding a bag of weight 50 N. Calculate the size of the force that the person's feet exert on the ground. Give your answer in newtons (N).",
-    "answer": { "value": "700", "unit": "N" },
-    "verify": { "expression": "650 + 50" },
+    "answer": {
+      "value": "700",
+      "unit": "N"
+    },
+    "verify": {
+      "expression": "650 + 50"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 650 + 50", "A1 for 700"],
     "hint": "First find the upward push the ground must give. Then use Newton's third law.",
@@ -84,7 +91,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "recall Newton’s Third Law and apply it to examples of equilibrium situations",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -98,7 +105,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T02:20:00Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the law but does not state it. Both laws come from the definition result in relies_on (decision 0008) for each one."
         },
         {
           "name": "maths-engine",
@@ -127,8 +134,13 @@
     "learning_point": "gcse-physics-3-2-4-lp-newton-third-law",
     "expected_seconds": 60,
     "prompt": "Two students, P and Q, press the palms of their hands together and push. Neither of them moves. P is much heavier than Q. P pushes Q with a force of 40 N. What is the size of the force with which Q pushes P? Give your answer in newtons (N).",
-    "answer": { "value": "40", "unit": "N" },
-    "verify": { "expression": "40" },
+    "answer": {
+      "value": "40",
+      "unit": "N"
+    },
+    "verify": {
+      "expression": "40"
+    },
     "marks": 1,
     "mark_scheme": ["B1 for 40"],
     "hint": "Does Newton's third law say anything about how heavy the two objects are?",
@@ -146,7 +158,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "recall Newton’s Third Law and apply it to examples of equilibrium situations",
         "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -160,7 +172,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T02:20:00Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the law but does not state it. The law comes from the definition result in relies_on (decision 0008)."
         },
         {
           "name": "maths-engine",

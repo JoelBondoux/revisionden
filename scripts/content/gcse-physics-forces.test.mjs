@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -153,4 +154,67 @@ test('the figures in each physics forces question give its answer', () => {
     else if (item.type === 'short_answer') assert.equal(result, item.answer.accepted[0], id);
     else assert.ok(Math.abs(result - Number(item.answer.value)) < 1e-6, `${id}: ${result}`);
   }
+});
+
+// The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
+const FORCES_WORDING = {
+  'gcse-physics-2-1-1-0101': 'a1731ec95fa0',
+  'gcse-physics-2-1-1-0102': '236b12b747b4',
+  'gcse-physics-2-1-1-0103': '9bddce97c9d8',
+  'gcse-physics-2-1-4-0101': '5346049bde39',
+  'gcse-physics-2-1-4-0102': '893211c1f8ce',
+  'gcse-physics-2-1-4-0103': '06197363d1e4',
+  'gcse-physics-3-2-1-0101': '91f1d73bf1db',
+  'gcse-physics-3-2-1-0102': '7ed5826eadd9',
+  'gcse-physics-3-2-1-0103': '57ecd12abd1e',
+  'gcse-physics-3-2-3-0101': 'd8bedba6315b',
+  'gcse-physics-3-2-3-0102': '59691f7bb6dd',
+  'gcse-physics-3-2-3-0103': 'ef9bc25c1126',
+  'gcse-physics-3-2-4-0101': 'd6f9e7c3d6b0',
+  'gcse-physics-3-2-4-0102': 'fda51c978dec',
+  'gcse-physics-3-2-4-0103': '1d61301213f8',
+};
+
+test('every physics forces question keeps its agreed wording and mark scheme', () => {
+  const found = Object.fromEntries(physicsForceItems().map((i) => [i.id, wordingOf(i)]));
+  assert.deepEqual(found, FORCES_WORDING);
+});
+
+test('the physics forces mark schemes add up, and every sum written out is right', () => {
+  let sums = 0;
+  for (const i of physicsForceItems()) {
+    if (i.mark_scheme) assert.equal(schemeMarks(i.mark_scheme), i.marks, i.id);
+    for (const { sum, right } of [i.explanation, ...(i.mark_scheme ?? [])].flatMap(writtenSums)) {
+      assert.ok(right, `${i.id}: ${sum}`);
+      sums += 1;
+    }
+  }
+  assert.ok(sums > 0);
+});
+
+test('the Newton questions say the law comes from the approved definition, not from the quote', () => {
+  const laws = physicsForceItems().filter((i) => /-3-2-[14]$/.test(i.topic));
+  assert.equal(laws.length, 6);
+  for (const i of laws) {
+    for (const c of i.citations.filter((x) => /Newton’s (First|Third) Law/.test(x.quote)))
+      assert.deepEqual(c.supports, ['question'], i.id);
+    const { notes } = i.verification.checks.find((c) => c.name === 'grounded-writing');
+    assert.doesNotMatch(notes, /Every fact/, i.id);
+    assert.match(notes, /definition result in relies_on \(decision 0008\)/, i.id);
+  }
+});
+
+test('the counting questions say the engine checks the sum, not the count', () => {
+  for (const id of ['gcse-physics-2-1-1-0101', 'gcse-physics-2-1-4-0102']) {
+    const { verification } = physicsForceItems().find((i) => i.id === id);
+    const { notes } = verification.checks.find((c) => c.name === 'maths-engine');
+    assert.match(notes, /confirms the arithmetic only, not the count/, id);
+  }
+});
+
+test('the ice hockey question cites friction and the resistance of air', () => {
+  const { citations } = physicsForceItems().find((i) => i.id === 'gcse-physics-3-2-1-0102');
+  const quotes = citations.map((c) => c.quote).join('\n');
+  assert.match(quotes, /friction between surfaces/);
+  assert.match(quotes, /resistance to motion of air/);
 });

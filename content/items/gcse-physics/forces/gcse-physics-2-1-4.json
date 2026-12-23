@@ -111,7 +111,7 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-23T07:27:31Z",
-          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+          "notes": "The engine confirms the arithmetic only, not the count of forces, which rests on the explanation."
         },
         {
           "name": "quote-check",
