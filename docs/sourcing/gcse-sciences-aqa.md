@@ -256,6 +256,19 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   as many times as the balanced equation shows, like each reactant (2H2O counts for 36 in the
   methane equation). This is the standard meaning of atom economy and what the approved
   definition's wording covers; it is why a one-product equation gives 100%.
+- Sixth batch (2026-12-16): concentration by mass with the volume given in cm³ (DfE-C7.3.5,
+  Higher): 2 templates, 10 draft items, look-alike family `concentration-volume-in-cm3`
+  (`services/maths/app/templates/gcse_chemistry_volumes.py`). Two steps: change the volume to
+  dm³, then use concentration = mass of solute ÷ volume of solution; asked for the
+  concentration and for the mass of solute (difficulty 3, two marks). They rely on two
+  owner-approved definitions, `gcse-chemistry-result-concentration-mass` and
+  `gcse-chemistry-result-dm3-cm3`, and name no substance. The concentration is a whole even
+  number of g/dm³ (2 to 80) and the volume a multiple of 50 cm³ (100 to 500), so a mass ends
+  within one decimal place (more than 1 g, at most 40 g); nothing is rounded. No answer is a
+  number the question, the hint or the working shows; answers within a template differ;
+  neither template reuses the other's numbers; a given number appears in at most two items.
+  A third template (2026-12-16) asks for the volume in cm³ (5 more draft items; 15 in the
+  family): the volume is worked out in dm³ and then changed to cm³.
 
 ## Open
 
