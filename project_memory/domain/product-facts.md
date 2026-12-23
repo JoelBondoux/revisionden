@@ -2646,6 +2646,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP12 adds a place-value slider for N2, draft serving only: 0013 (0.3 × 0.2), 0009 (3.7 × 0.64)
   and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
   through seven columns. A18 and N2 0008 are not in it.
+- AP14 adds transformations for G7 (0101, 0104, 0108) and G8 (0101, 0103, 0105) to the line
+  plotter's point puzzle, draft serving only: the pupil moves the point from a labelled Start mark
+  to its image; the centre and a named mirror line (y = x) are drawn. Only the final position is
+  judged; a middle position the item's explanation names is told only where it is.
 - AP13 adds an angle turner for G3, draft serving only: 0101 (on a straight line), 0103
   (vertically opposite) and 0102 (around a point), drawn to scale; the pupil turns an arm in whole
   degrees with no snapping. G15 and G3's parallel-line items are not in it.

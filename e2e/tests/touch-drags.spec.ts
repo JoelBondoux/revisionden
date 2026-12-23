@@ -133,7 +133,11 @@ const drags = [
     // Solved and its numbers tested (as number-line.spec does), then drawn.
     reach: ['÷ 2', 'Test numbers', '6', '10', 'Check numbers', 'Draw it'],
   },
+  // AP14: the point starts on the start mark, which must never take its touches.
+  { name: 'transformation point (G7)', topic: 'g7', field: 'linePlotter', target: '.plot-point' },
 ] as const;
+/** Every drag that is not a native slider. */
+const drawn = drags.filter((d) => d.target !== 'input[type=range]');
 
 test.describe('drag puzzles with real touch', () => {
   test.skip(({ isMobile }) => !isMobile, 'touch is a phone matter');
@@ -149,6 +153,7 @@ test.describe('drag puzzles with real touch', () => {
     r5: ['360x740@0', '360x740@60', '320x640@0'],
     r9: ['360x740@0', '360x740@60', '320x640@0'],
     a22: ['320x640@0'],
+    g7: ['360x740@0', '320x640@0'],
   };
   for (const d of drags)
     for (const at of jumps[d.topic] ?? []) {
@@ -205,7 +210,7 @@ test.describe('drag puzzles with real touch', () => {
         expect(moved).toBeLessThanOrEqual(1);
       });
 
-  for (const d of drags.slice(0, 4))
+  for (const d of drawn)
     test(`${d.name}: a second finger never moves, releases or takes over what is held`, async ({
       page,
     }) => {
@@ -281,7 +286,7 @@ test.describe('drag puzzles with real touch', () => {
   });
 });
 
-for (const d of drags.slice(0, 4))
+for (const d of drawn)
   test(`${d.name}: a right-button drag moves nothing`, async ({ page }) => {
     const { status } = await open(page, d.topic, d.field);
     const before = await status.innerText();

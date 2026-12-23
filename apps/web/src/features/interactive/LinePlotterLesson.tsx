@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useHeldStatus, useOnePointer } from './drag';
 import { lineDraw, linePlotter } from '@revisionden/core';
-import { PlotHeader, type Preview, type Props } from './plot-parts';
+import { PlotHeader, unbroken, type Preview, type Props } from './plot-parts';
+import { EndButton } from './EndButton';
 import { CurvePuzzle } from './CurveReader';
 import { TurnPuzzle } from './AngleTurner';
 import './line-plotter.css';
@@ -28,7 +29,7 @@ function Stretch({ line, id }: { line: lineDraw.Linear; id: string }) {
   return (
     <line
       data-testid={id}
-      className={id === 'given-line' ? 'plot-given' : 'plot-drawn'}
+      className={id === 'drawn-line' ? 'plot-drawn' : 'plot-given'}
       x1={a[0]}
       y1={-a[1]}
       x2={b[0]}
@@ -47,6 +48,8 @@ function Grid({
   given,
   drawn,
   beside = false,
+  centre = false,
+  mirror,
 }: {
   marks: linePlotter.PlotTask['marks'];
   points: readonly Point[];
@@ -58,6 +61,9 @@ function Grid({
   drawn?: lineDraw.Linear;
   /** Labels go beside their points rather than above or below them. */
   beside?: boolean;
+  /** AP14: the centre a turn or enlargement is about, and a mirror line the question names. */
+  centre?: boolean;
+  mirror?: { line: lineDraw.Linear; label: string };
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const one = useOnePointer();
@@ -100,13 +106,37 @@ function Grid({
             </text>
           </g>
         ))}
-      <text className="plot-name" x={RANGE + 0.45} y={0.2}>
+      <text className="plot-name" x={RANGE + 0.2} y={0.2}>
         x
       </text>
       <text className="plot-name" x={0.25} y={-RANGE - 0.3}>
         y
       </text>
       {given && <Stretch line={given} id="given-line" />}
+      {mirror && (
+        <>
+          <Stretch line={mirror.line} id="mirror-line" />
+          <text
+            data-testid="mirror-label"
+            className="plot-name plot-mirror"
+            x={RANGE - 1.8}
+            y={-RANGE + 1.1}
+            textAnchor="end"
+          >
+            {mirror.label}
+          </text>
+        </>
+      )}
+      {centre && (
+        // The centre: a ring with a cross, labelled, so it never reads as a point to place.
+        <g data-testid="centre" className="plot-centre">
+          <circle r={0.3} />
+          <path d="M -0.3 0 H 0.3 M 0 -0.3 V 0.3" />
+          <text x={-0.35} y={-0.4} textAnchor="end">
+            {ui.centre}
+          </text>
+        </g>
+      )}
       {drawn && <Stretch line={drawn} id="drawn-line" />}
       {marks.map(({ at: [x, y], label }) => (
         <g key={x + ',' + y} className="plot-mark" transform={`translate(${x} ${-y})`}>
@@ -118,7 +148,7 @@ function Grid({
             </text>
           ) : (
             <text
-              y={y < 0 || y >= RANGE - 1 ? 0.95 : -0.55}
+              y={y < 0 || y >= RANGE - 1 ? 1.05 : -0.62}
               textAnchor={ANCHORS[edge(x)]}
               dx={edge(x) * 0.35}
             >
@@ -143,12 +173,33 @@ function Grid({
   );
 }
 
+/** The four move buttons; at the grid's edge a button is ended (EndButton), never disabled. */
+function Moves({ at, step }: { at: Point; step: (d: linePlotter.Direction) => void }) {
+  return (
+    <>
+      {(['left', 'up', 'down', 'right'] as const).map((direction) => {
+        const [x, y] = linePlotter.move(at, direction);
+        return (
+          <EndButton
+            key={direction}
+            end={x === at[0] && y === at[1]}
+            onPress={() => step(direction)}
+          >
+            {ui[direction]}
+          </EndButton>
+        );
+      })}
+    </>
+  );
+}
+
 function PointPuzzle({ lesson, index, next, task }: Props & { task: linePlotter.PlotTask }) {
   const hint = lesson.hints[index]!;
   const [point, setPoint] = useState<Point>(task.start);
   const [message, setMessage] = useState(ui.how + ' ' + where(task.start));
   const [showHint, setShowHint] = useState(false);
   const [done, setDone] = useState(false);
+  const drawn = linePlotter.drawnText(task);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -168,7 +219,10 @@ function PointPuzzle({ lesson, index, next, task }: Props & { task: linePlotter.
   }
   function check() {
     setShowHint(false);
-    if (!linePlotter.judge(task, point)) return setMessage(ui.retry + ' ' + hint);
+    const verdict = linePlotter.verdict(task, point);
+    // AP14: at a middle position the item names, say only where the point is, then the hint.
+    if (verdict === 'middle') return setMessage(linePlotter.middleText(point) + ' ' + hint);
+    if (verdict === 'wrong') return setMessage(ui.retry + ' ' + hint);
     setDone(true);
     setMessage(task.explanation);
   }
@@ -177,28 +231,37 @@ function PointPuzzle({ lesson, index, next, task }: Props & { task: linePlotter.
       <PlotHeader lesson={lesson} index={index} done={done} />
       <div className="plot-card">
         <h2 ref={heading} tabIndex={-1}>
-          {task.prompt}
+          {unbroken(task.prompt)}
         </h2>
         <div
           className="plot-frame"
           role="group"
           aria-label={ui.grid}
-          aria-describedby={'plot-status-' + index}
+          aria-describedby={'plot-status-' + index + (drawn ? ' plot-words-' + index : '')}
           tabIndex={0}
           onKeyDown={onKey}
         >
-          <Grid marks={task.marks} points={[point]} done={done} place={place} />
+          <Grid
+            marks={task.marks}
+            points={[point]}
+            done={done}
+            place={place}
+            centre={task.centre}
+            mirror={task.mirror && { line: task.mirror, label: task.mirrorLabel ?? '' }}
+          />
         </div>
         {!done && (
           <div className="plot-moves" role="group" aria-label={ui.point}>
-            {(['left', 'up', 'down', 'right'] as const).map((direction) => (
-              <button type="button" key={direction} disabled={done} onClick={() => step(direction)}>
-                {ui[direction]}
-              </button>
-            ))}
+            <Moves at={point} step={step} />
           </div>
         )}
       </div>
+      {drawn && (
+        // What the grid draws besides the point, for a screen reader: outside the live region.
+        <p id={'plot-words-' + index} className="visually-hidden">
+          {drawn}
+        </p>
+      )}
       <p role="status" id={'plot-status-' + index} className="plot-bubble">
         <b>{done ? '★ Spot on! ' : showHint ? 'Hint: ' : 'Pip: '}</b>
         {showHint ? hint : message}
@@ -268,7 +331,7 @@ function LinePuzzle({ lesson, index, next, task }: Props & { task: lineDraw.Line
       <PlotHeader lesson={lesson} index={index} done={done} />
       <div className="plot-card">
         <h2 ref={heading} tabIndex={-1}>
-          {task.prompt}
+          {unbroken(task.prompt)}
         </h2>
         <div
           className="plot-frame"
@@ -300,11 +363,7 @@ function LinePuzzle({ lesson, index, next, task }: Props & { task: lineDraw.Line
         )}
         {!done && (
           <div className="plot-moves" role="group" aria-label={ui.point}>
-            {(['left', 'up', 'down', 'right'] as const).map((direction) => (
-              <button type="button" key={direction} onClick={() => step(direction)}>
-                {ui[direction]}
-              </button>
-            ))}
+            <Moves at={points[active]!} step={step} />
           </div>
         )}
       </div>
