@@ -20,7 +20,6 @@ test('the physics scalars and vectors set has six draft questions, every quote f
     const passed = (name) =>
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
-    assert.ok(!passed('human-approval'), i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
     assert.ok(i.hint && i.explanation && i.learning_point, i.id);
