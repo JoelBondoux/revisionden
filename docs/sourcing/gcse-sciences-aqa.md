@@ -280,6 +280,12 @@ an allowed host, and its gov.uk release page has the usual Open Government Licen
 manual's own introduction says it may not be copied or shared with unauthorised people and allows
 downloads for personal use only. Do not clear it on the strength of the footer.
 
+## Physics set 5b: road estimates
+
+**12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/road/`: DfE-P3.4.5,
+3.4.6, 3.4.7 and 3.4.8 (3 each, all separate science only). Every item rests on the DfE GCSE text and
+equations; no other source is used. Reaction times, decelerations and masses are given in the question.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

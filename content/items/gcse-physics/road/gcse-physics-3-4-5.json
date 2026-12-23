@@ -1,0 +1,236 @@
+[
+  {
+    "id": "gcse-physics-3-4-5-0101",
+    "topic": "gcse-physics-3-4-5",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-5-lp-stopping-distance-and-speed",
+    "expected_seconds": 90,
+    "prompt": "A car brakes to rest with the same deceleration each time. Its speed just before braking is doubled. What happens to the distance it travels while braking?",
+    "options": [
+      "It stays the same.",
+      "It becomes 2 times as great.",
+      "It becomes 4 times as great.",
+      "It becomes 8 times as great."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "In the equation that links velocity, acceleration and distance, what happens to the velocity?",
+    "explanation": "The final velocity is 0, so the distance depends on the square of the initial velocity. If the speed is 2 times as great, the distance is 2 × 2 = 4 times as great.",
+    "relies_on": ["gcse-physics-result-uniform-acceleration", "gcse-physics-result-deceleration"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "estimate how the distances required for road vehicles to stop in an emergency, varies over a range of typical speeds (1c, 1d, 2c, 2h, 3b, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:58:41Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-5-0102",
+    "topic": "gcse-physics-3-4-5",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-5-lp-stopping-distance-and-speed",
+    "expected_seconds": 180,
+    "prompt": "A car travels at 30 m/s on a motorway. In an emergency, the driver takes 0.8 s to react and the car then slows with a uniform deceleration of 7.5 m/s² until it stops. Estimate the total distance the car travels from the moment the driver sees the emergency. Give your answer in metres (m).",
+    "answer": { "value": "84", "unit": "m" },
+    "verify": { "expression": "30*0.8 + 30**2/(2*7.5)" },
+    "marks": 4,
+    "mark_scheme": ["B1 for 24", "M1 for 30² ÷ (2 × 7.5)", "A1 for 60", "A1 for 84"],
+    "hint": "Split the motion into two parts: before the brakes go on, and while the car is braking.",
+    "explanation": "While the driver reacts, the car travels 30 × 0.8 = 24 m. While braking, 30² = 2 × 7.5 × distance, so the distance is 900 ÷ 15 = 60 m. The total is 24 + 60 = 84 m.",
+    "relies_on": [
+      "gcse-physics-result-distance-speed-time",
+      "gcse-physics-result-uniform-acceleration",
+      "gcse-physics-result-deceleration"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "estimate how the distances required for road vehicles to stop in an emergency, varies over a range of typical speeds (1c, 1d, 2c, 2h, 3b, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:58:43Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-5-0103",
+    "topic": "gcse-physics-3-4-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-5-lp-stopping-distance-and-speed",
+    "expected_seconds": 120,
+    "prompt": "At 15 m/s, a car travels 9 m in the time it takes the driver to react. The driver's reaction time does not change. How far does the car travel in that time at 25 m/s? Give your answer in metres (m).",
+    "answer": { "value": "15", "unit": "m" },
+    "verify": { "expression": "25*9/15" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 9 ÷ 15 or 25 ÷ 15", "A1 for 15"],
+    "hint": "If the time stays the same, how is the distance linked to the speed?",
+    "explanation": "The reaction time is 9 ÷ 15 = 0.6 s. At 25 m/s the car travels 25 × 0.6 = 15 m. For a fixed time, the distance goes up in proportion to the speed.",
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "estimate how the distances required for road vehicles to stop in an emergency, varies over a range of typical speeds (1c, 1d, 2c, 2h, 3b, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:58:45Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

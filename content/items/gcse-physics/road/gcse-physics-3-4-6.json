@@ -1,0 +1,220 @@
+[
+  {
+    "id": "gcse-physics-3-4-6-0101",
+    "topic": "gcse-physics-3-4-6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-6-lp-weight-mass-and-field-strength",
+    "expected_seconds": 120,
+    "prompt": "A toolbox weighs 60 N on Earth, where the gravitational field strength is 10 N/kg. It is taken to Mars, where the gravitational field strength is 3.7 N/kg. What does the toolbox weigh on Mars? Give your answer in newtons (N).",
+    "answer": { "value": "22.2", "unit": "N" },
+    "verify": { "expression": "60/10*3.7" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 60 ÷ 10", "M1 for 6 × 3.7", "A1 for 22.2"],
+    "hint": "What stays the same when the toolbox is taken to Mars?",
+    "explanation": "The mass does not change. It is 60 ÷ 10 = 6 kg. On Mars the weight is 6 × 3.7 = 22.2 N.",
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating force, mass and relevant physical constants, including gravitational field strength, to explore how changes in these are inter-related (1c, 3b, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:58:59Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-6-0102",
+    "topic": "gcse-physics-3-4-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-6-lp-weight-mass-and-field-strength",
+    "expected_seconds": 90,
+    "prompt": "Object X has twice the mass of object Y. X is on a planet where the gravitational field strength is half that on the planet where Y is. How does the weight of X compare with the weight of Y?",
+    "options": [
+      "X has the same weight as Y",
+      "X has twice the weight of Y",
+      "X has half the weight of Y",
+      "X has four times the weight of Y"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Weight = mass × gravitational field strength. What does each change do to the weight?",
+    "explanation": "Twice the mass makes the weight twice as great, and half the field strength makes it half as great. 2 × 0.5 = 1, so the two weights are the same.",
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating force, mass and relevant physical constants, including gravitational field strength, to explore how changes in these are inter-related (1c, 3b, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:59:01Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-6-0103",
+    "topic": "gcse-physics-3-4-6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-6-lp-weight-mass-and-field-strength",
+    "expected_seconds": 120,
+    "prompt": "A rock weighs 24 N on planet P, where the gravitational field strength is 8 N/kg. The same rock weighs 36 N on planet Q. Calculate the gravitational field strength on planet Q. Give your answer in newtons per kilogram (N/kg).",
+    "answer": { "value": "12", "unit": "N/kg" },
+    "verify": { "expression": "36/(24/8)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 24 ÷ 8", "M1 for 36 ÷ 3", "A1 for 12"],
+    "hint": "Use planet P to find the mass of the rock.",
+    "explanation": "The mass of the rock is 24 ÷ 8 = 3 kg, and it is the same on both planets. On planet Q the field strength is 36 ÷ 3 = 12 N/kg.",
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating force, mass and relevant physical constants, including gravitational field strength, to explore how changes in these are inter-related (1c, 3b, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:59:03Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

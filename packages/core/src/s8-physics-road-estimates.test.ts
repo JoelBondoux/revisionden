@@ -1,0 +1,45 @@
+// S8: the typed (word) answers in the physics understanding sets, as a student writes them.
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { markNumeric, type NumericKey } from './learning';
+
+const ROAD = join(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../../content/items/gcse-physics/road',
+);
+const answerOf = (id: string): unknown => {
+  const file = `${id.replace(/-\d{4}$/, '')}.json`;
+  const items = JSON.parse(readFileSync(join(ROAD, file), 'utf8')) as {
+    id: string;
+    answer: unknown;
+  }[];
+  return items.find((i) => i.id === id)!.answer;
+};
+const number = (id: string, typed: string) =>
+  markNumeric(answerOf(id) as NumericKey, typed).correct;
+
+describe('GCSE physics road estimates questions, as a student types the answer', () => {
+  it.each([
+    ['gcse-physics-3-4-5-0102', '84 m'],
+    ['gcse-physics-3-4-5-0103', '15'],
+    ['gcse-physics-3-4-6-0101', '22.2 N'],
+    ['gcse-physics-3-4-6-0103', '12 N/kg'],
+    ['gcse-physics-3-4-7-0102', '12 s'],
+    ['gcse-physics-3-4-8-0102', '9,000'],
+    ['gcse-physics-3-4-8-0103', '6 m/s'],
+  ])('%s: marks "%s" right', (id, typed) => {
+    expect(number(id, typed)).toBe(true);
+  });
+
+  it.each([
+    ['gcse-physics-3-4-5-0102', '60'],
+    ['gcse-physics-3-4-5-0103', '9'],
+    ['gcse-physics-3-4-6-0101', '6'],
+    ['gcse-physics-3-4-7-0102', '8'],
+    ['gcse-physics-3-4-7-0103', '1000'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
+    expect(number(id, typed)).toBe(false);
+  });
+});
