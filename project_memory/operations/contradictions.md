@@ -5,6 +5,13 @@
 
 ## Open
 
+- [ ] **Puzzle sources served as marked questions (AP15 review).** `project_memory/domain/product-facts.md`
+      says puzzle sources never appear as marked questions, warm-ups or help after a miss in any
+      topic. In `apps/api/src/routes/learn.ts`, only `helpable()` leaves them out: a probe test
+      with drafts served got R5 0111 and another bar-model source back from a subject lesson
+      (`subjectLesson` filters only pilot steps), and `withWarmUps` draws from `selectable`, which
+      does not leave them out either. Not settled here: it covers every puzzle topic, and the lead
+      may want it as its own PR.
 - [ ] **NHS website quotes and how they are credited (for the owner's solicitor).** The NHS
       website's terms (clause 3.6, read 2026-12-08) ask for the credit "Information from the NHS
       website" on unchanged, dated copies, but say adapted content must not name the NHS as its

@@ -968,9 +968,11 @@ test.describe('transformations on the grid (AP14)', () => {
             ];
       for (const [i, [tx, ty]] of targets.entries()) {
         const [sx, sy] = starts[i]!;
+        await settle(page);
         for (const c of await labelClashes(page)) bad.push(`puzzle ${i + 1} at start: ${c}`);
         for (let n = 0; n < Math.abs(tx! - sx!); n++) await press(tx! < sx! ? 'Left' : 'Right');
         for (let n = 0; n < Math.abs(ty! - sy!); n++) await press(ty! < sy! ? 'Down' : 'Up');
+        await settle(page);
         for (const c of await labelClashes(page)) bad.push(`puzzle ${i + 1} at answer: ${c}`);
         await press('Check');
         await expect(area.getByRole('status')).toContainText('Spot on!');

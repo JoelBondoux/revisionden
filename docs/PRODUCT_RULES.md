@@ -770,8 +770,18 @@ only while drafts are served: 0101 (a fair dice rolled 120 times, how many 6s), 
 flipped 90 times, how many heads) and 0104 (3 red and 7 blue counters, 50 draws with replacement,
 how many reds). The bar is the item's number of trials, split into the item's equally likely
 parts (1 : 5, 1 : 1, 3 : 7); the pupil splits it, sets one part and picks the share the question
-expects. The title, "What to expect", says no more than the items' own "would you expect". Any
-split the question can use is right, as on every bar model.
+expects. The title, "What to expect", says no more than the items' own "would you expect". The
+last step's buttons are facts about the bar, following the pupil's split ("1 part: 20", "5 parts:
+100"), with no first or second share key, and Pip says "Tap how many times you would expect." (the
+items' own words). Any split the question can use is right, as on every bar model; a fair split
+whose parts would not be whole (four parts of 90) is not a miss: Pip says "The amount does not fit
+these parts exactly. Try another split.", as R9 does. On every share bar (R5, N11, N12, P2): a
+share is right when it is worth what the asked share is, so either coin share is right, and the
+share the pupil tapped is the one marked; the bar shows which parts belong to which share only
+after the split has passed Check, so a right split looks and reads the same as a wrong one before
+Check (N11 0005's given amount shows from the start, at every split); part values shrink to fit
+their part, so a three-digit value at 200% text stays whole on one line; and the value row keeps
+"Lower" and "Higher" whole, the slider dropping to its own line.
 Every drag puzzle follows the same touch rules (the AP-touch follow-up, checked with real touch,
 not a mouse, at 360 × 740 and 320 × 640, at the bottom of the page and 60 px above it). The grid's
 points, the curve reader's marker, the place-value digits, the angle turner's arm and the balance's

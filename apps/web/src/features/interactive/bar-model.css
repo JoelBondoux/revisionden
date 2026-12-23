@@ -120,6 +120,10 @@
   }
   & .bar-strip {
     display: flex;
+    /* Part values size to their own part (--parts and the value's --chars set by the bar), so a
+       three-digit value at 200% text stays whole on one line instead of wrapping and being cut
+       off, while a short value keeps its full size. */
+    container-type: inline-size;
     height: 64px;
     border: 3px solid var(--bar-edge);
     border-radius: var(--radius-md);
@@ -127,8 +131,11 @@
   }
   & .bar-part {
     flex: 1 1 0;
+    min-width: 0;
     display: grid;
     place-items: center;
+    white-space: nowrap;
+    font-size: min(1em, calc(100cqi / var(--parts, 1) / (0.65 * var(--chars, 3) + 0.6)));
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     background: var(--bar-fill);
@@ -280,6 +287,18 @@
   }
   & .bar-controls > button {
     flex: 1;
+  }
+  /* A share bar's value row keeps whole words: at large text sizes the slider drops to its own
+     line. */
+  & .bar-value {
+    flex-wrap: wrap;
+  }
+  & .bar-value > button {
+    flex: 1 1 max-content;
+    overflow-wrap: normal;
+  }
+  & .bar-value input[type='range'] {
+    flex: 2 1 8em;
   }
   /* Whole words on each button: at large text sizes the buttons stack instead. */
   & .bar-wrap {

@@ -10,14 +10,19 @@ stated, indexed to 128 colours.
   expect", goes no further than the items' own "would you expect".
 - **0101** (a fair dice, 120 rolls, how many 6s), **0103** (a fair coin, 90 flips, how many
   heads) and **0104** (3 red and 7 blue counters, 50 draws with replacement, how many reds).
-- Any split the question can use is right: 0103 in ten parts of 9 is as right as two of 45.
+- Any split the question can use is right: 0103 in ten parts of 9 is as right as two of 45. A fair
+  split whose parts would not be whole (four parts of 90) is not a miss: Pip says the amount does
+  not fit those parts and to try another split.
+- The bar shows which parts belong to which share only after the split has passed Check. The last
+  step's buttons are facts about the bar ("1 part: 20", "5 parts: 100"); Pip says "Tap how many
+  times you would expect." Either coin share is right (both 45), and the one tapped is marked.
 
-| Puzzle                    | Light                                                                                                                            | Dark                                 |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| 0101                      | [Start](p2-light-1-start.png) · [One part](p2-light-1-value.png) · [Pick](p2-light-1-pick.png) · [Solved](p2-light-1-solved.png) |                                      |
-| 0103 in ten parts         |                                                                                                                                  | [Solved](p2-dark-2-finer-solved.png) |
-| 0104                      |                                                                                                                                  | [Solved](p2-dark-3-solved.png)       |
-| 0104 at 320 px, 200% text | [Light, one part](p2-light-320-200.png)                                                                                          |                                      |
+| Puzzle                    | Light                                                                                                                            | Dark                                                  |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 0101                      | [Start](p2-light-1-start.png) · [One part](p2-light-1-value.png) · [Pick](p2-light-1-pick.png) · [Solved](p2-light-1-solved.png) |                                                       |
+| 0103 in ten parts         |                                                                                                                                  | [The second share tapped](p2-dark-2-finer-solved.png) |
+| 0104                      |                                                                                                                                  | [Solved](p2-dark-3-solved.png)                        |
+| 0104 at 320 px, 200% text | [Light, one part](p2-light-320-200.png)                                                                                          |                                                       |
 
 ## Two proposed puzzle types, for the owner to see first
 

@@ -2647,7 +2647,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
   through seven columns. A18 and N2 0008 are not in it.
 - AP15 serves P2 expected outcomes (0101, 0103, 0104) on the bar model, draft serving only: the
-  trials split into the item's equally likely parts, titled "What to expect".
+  trials split into the item's equally likely parts, titled "What to expect"; its picks read "1
+  part: 20" and so on. On every share bar a share worth the asked share's value is right (either
+  coin share), the tapped share is the one marked, and which parts belong to which share shows only
+  after the split passes Check. A fair split with parts that are not whole is not a miss.
 - AP14 adds transformations for G7 (0101, 0104, 0108) and G8 (0101, 0103, 0105) to the line
   plotter's point puzzle, draft serving only: the pupil moves the point from a labelled Start mark
   to its image; the centre and a named mirror line (y = x) are drawn. Only the final position is

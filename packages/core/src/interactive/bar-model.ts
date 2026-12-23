@@ -29,6 +29,11 @@ export interface Share {
   unit: '' | '£';
   /** The item's own explanation, shown once the puzzle is solved. */
   explanation: string;
+  /**
+   * AP15 (P2): the bar is a number of trials, so a share is named by the bar itself ("1 part:
+   * 20"), not as a first or second share, which means nothing for a dice, a coin or a bag.
+   */
+  trials?: true;
 }
 
 /**
@@ -81,6 +86,8 @@ export const ui = {
   lower: 'Lower',
   higher: 'Higher',
   retry: 'Try again.',
+  p2Pick: 'Tap how many times you would expect.',
+  notWhole: 'The amount does not fit these parts exactly. Try another split.',
   bar: 'The bar',
 } as const;
 
@@ -156,6 +163,7 @@ const shareLessons: Record<ShareTopic, readonly [Share, Share, Share]> = {
   p2: [
     {
       source: 'gcse-maths-h-p2-0101',
+      trials: true,
       prompt: 'A fair dice is rolled 120 times. How many times would you expect it to land on 6?',
       total: 120,
       parts: [1, 5],
@@ -165,6 +173,7 @@ const shareLessons: Record<ShareTopic, readonly [Share, Share, Share]> = {
     },
     {
       source: 'gcse-maths-h-p2-0103',
+      trials: true,
       prompt: 'A fair coin is flipped 90 times. How many heads would you expect?',
       total: 90,
       parts: [1, 1],
@@ -174,6 +183,7 @@ const shareLessons: Record<ShareTopic, readonly [Share, Share, Share]> = {
     },
     {
       source: 'gcse-maths-h-p2-0104',
+      trials: true,
       prompt:
         'A bag has 3 red and 7 blue counters. A counter is taken at random and put back, 50 times. How many times would you expect a red counter?',
       total: 50,
@@ -271,14 +281,27 @@ export const wholeLabel = (task: Share) =>
  * Any split the question can use is right: a whole number of the item's parts each, with every
  * part a whole number (so 1 : 3 may be split into 4 or 8, and 20 in 1 : 4 into 5 or 10).
  */
-export function judgeSplit(task: Share, parts: number) {
+/**
+ * 'ok': a split the question can use. 'unusable': a fair split (a whole number of each share's
+ * parts) whose parts would not be whole amounts, like 4 parts of 90: not a miss, the pupil is told
+ * so and splits again, as R9 does. 'unfair': anything else.
+ */
+export function splitVerdict(task: Share, parts: number): 'ok' | 'unusable' | 'unfair' {
   const k = scale(task, parts);
-  if (!Number.isInteger(k) || k < 1) return false;
+  if (!Number.isInteger(k) || k < 1) return 'unfair';
   // How many parts there are has one answer: the item's own count.
-  if (task.answer === 'total') return k === 1;
-  if (task.answer === 'fraction') return true;
-  if (task.known) return Number.isInteger(task.known.amount / (task.parts[task.known.share] * k));
-  return Number.isInteger(task.total! / parts);
+  if (task.answer === 'total') return k === 1 ? 'ok' : 'unfair';
+  if (task.answer === 'fraction') return 'ok';
+  const whole = task.known
+    ? Number.isInteger(task.known.amount / (task.parts[task.known.share] * k))
+    : Number.isInteger(task.total! / parts);
+  return whole ? 'ok' : 'unusable';
+}
+export const judgeSplit = (task: Share, parts: number) => splitVerdict(task, parts) === 'ok';
+/** A share named by the bar itself: how many of the pupil's parts it is, and what they come to. */
+export function countLabel(task: Share, share: 0 | 1, parts: number) {
+  const n = task.parts[share] * scale(task, parts);
+  return n + (n === 1 ? ' part: ' : ' parts: ') + money(task, shareValue(task, share));
 }
 /** The parts of the share the check counts: the whole bar, or the known share. */
 const counted = (task: Share, parts: number) =>
@@ -286,7 +309,11 @@ const counted = (task: Share, parts: number) =>
 const target = (task: Share) => (task.known ? task.known.amount : task.total!);
 export const judgeUnit = (task: Share, parts: number, value: number) =>
   value * counted(task, parts) === target(task);
-export const judgeShare = (task: Share, share: 0 | 1) => share === task.ask;
+/**
+ * Right when the picked share is worth what the asked share is: either one when the ratio's two
+ * parts are equal (P2 0103's coin, 45 and 45). Equal parts are equal values, at any split.
+ */
+export const judgeShare = (task: Share, share: 0 | 1) => task.parts[share] === task.parts[task.ask];
 export function shareValue(task: Share, share: 0 | 1) {
   if (task.known) return (task.parts[share] * task.known.amount) / task.parts[task.known.share];
   return (task.parts[share] * task.total!) / count(task);
