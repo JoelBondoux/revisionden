@@ -111,6 +111,10 @@ it('turns by how far the pointer goes round from where the handle was picked up'
   expect(turn.dragTurn(5, [0, 270, 180])).toBe(turn.MIN);
   // Whole degrees, with no pull towards any arm.
   expect(turn.dragTurn(50, [180, 181.6])).toBe(52);
+  // Past either end and back to the pick-up point, x is where it started: the arm stays under
+  // the finger, since only the result is kept between the ends.
+  expect(turn.dragTurn(140, [0, 90, 180, 270, 180, 90, 0])).toBe(140);
+  expect(turn.dragTurn(140, [0, -90, -180, -270, -180, -90, 0])).toBe(140);
 });
 
 it('states no relation, number or maths word in interface text', () => {
@@ -118,5 +122,34 @@ it('states no relation, number or maths word in interface text', () => {
     expect(text).not.toMatch(RELATION);
     expect(text).not.toMatch(/\d/);
     expect(text).not.toMatch(MATHS_WORDS);
+  }
+});
+
+it('finds the x label a clear spot at every x, in all three puzzles', () => {
+  const nowhere: string[] = [];
+  for (const task of turn.lessons)
+    for (let x = turn.MIN; x <= turn.MAX; x++) {
+      const spot = turn.xLabelSpot(task, x);
+      if (!spot) {
+        nowhere.push(task.source.slice(-4) + ' x = ' + x);
+        continue;
+      }
+      // Clear of every line, arm, arc, the handle and the given labels, worked out by sampling.
+      expect(turn.clashes(task, x, spot)).toEqual([]);
+      // Inside x's own angle, or out past the ends of the arms for a small one.
+      const dx = spot.x - turn.CENTRE;
+      const dy = turn.CENTRE - spot.y;
+      const at = ((((Math.atan2(dy, dx) * 180) / Math.PI - turn.xFrom(task)) % 360) + 360) % 360;
+      expect(at <= x || Math.hypot(dx, dy) > turn.ARM).toBe(true);
+    }
+  expect(nowhere).toEqual([]);
+});
+
+it('keeps the given labels clear of each other, the lines and their arcs', () => {
+  for (const task of turn.lessons) {
+    const labels = turn.givenLabels(task);
+    expect(labels.map((l) => l.text)).toEqual(task.given.map((g) => g + '°'));
+    for (const l of labels)
+      expect(turn.clashes(task, task.start, l).filter((c) => !c.startsWith('your'))).toEqual([]);
   }
 });

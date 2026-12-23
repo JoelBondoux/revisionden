@@ -2,14 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { angleTurner } from '@revisionden/core';
 import { PlotHeader, type Props } from './plot-parts';
 
-const { ui, ARM, MIN, MAX } = angleTurner;
+const { ui, ARM, MIN, MAX, SIZE, PAD, X_ARC } = angleTurner;
 type Turn = angleTurner.Turn;
-const SIZE = 300;
-const ARC = 30;
-/** The labels' font size, in the drawing's units (as in the stylesheet). */
-const FONT = 17;
-/** Room round the drawing for labels pushed out past the arms. */
-const PAD = 22;
 
 /** A point at a direction (degrees anticlockwise from the right) and distance from the centre. */
 const at = (cx: number, cy: number, direction: number, r: number) => {
@@ -31,7 +25,7 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
   const svg = useRef<SVGSVGElement>(null);
   // A drag turns x by how far the pointer goes round from where the handle was picked up:
   // the x then, and each pointer direction since. A tap with no movement changes nothing.
-  const grab = useRef<{ x: number; directions: number[] } | null>(null);
+  const grab = useRef<{ x: number; directions: number[]; pointer: number } | null>(null);
   function directionOf(event: PointerEvent<SVGElement>) {
     const box = svg.current?.getBoundingClientRect();
     if (!box || !box.width) return undefined;
@@ -39,26 +33,25 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
     const py = ((event.clientY - box.top) / box.height) * (SIZE + 2 * PAD) - PAD;
     return (Math.atan2(cy - py, px - cx) * 180) / Math.PI;
   }
+  function release(pointer: number) {
+    if (grab.current?.pointer === pointer) grab.current = null;
+  }
   function point(event: PointerEvent<SVGSVGElement>) {
+    // Only the finger or pointer that picked the handle up turns it; any other is ignored.
+    if (!grab.current || event.pointerId !== grab.current.pointer) return;
     const direction = directionOf(event);
-    if (!grab.current || direction === undefined || !turn) return;
+    if (direction === undefined || !turn) return;
     grab.current.directions.push(direction);
     turn(angleTurner.dragTurn(grab.current.x, grab.current.directions));
   }
   const arms = angleTurner.arms(task);
-  // Each given angle sits between consecutive arms, starting from the one on the right.
-  const angles =
-    task.shape === 'cross'
-      ? [{ from: 0, size: task.given[0]! }]
-      : task.given.map((size, i) => ({ from: arms[task.shape === 'line' ? 0 : i]!, size }));
   const from = angleTurner.xFrom(task);
   const pupil = angleTurner.pupilArm(task, x);
   const [hx, hy] = at(cx, cy, pupil, ARM);
-  // A label's box reaches about half its diagonal from its centre: its width from its letters.
-  const halfOf = (text: string) => Math.hypot((text.length * FONT * 0.62) / 2, FONT / 2);
-  const label = (direction: number, size: number, text: string, r: number) =>
-    at(cx, cy, direction + size / 2, angleTurner.labelDistance(size, halfOf(text), r));
-  const [xx, xy] = label(from, x, 'x', ARC - 8);
+  // Labels are placed in core: each given one clear of its arc and arms, and x's at the nearest
+  // spot clear of every line, arm, arc, the handle and the other labels.
+  const labels = angleTurner.givenLabels(task);
+  const xSpot = angleTurner.xLabelSpot(task, x) ?? { x: cx, y: cy };
   return (
     <svg
       ref={svg}
@@ -66,31 +59,33 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
       viewBox={`${-PAD} ${-PAD} ${SIZE + 2 * PAD} ${SIZE + 2 * PAD}`}
       aria-hidden="true"
       onPointerMove={point}
-      onPointerUp={() => (grab.current = null)}
-      onPointerCancel={() => (grab.current = null)}
+      onPointerUp={(event) => release(event.pointerId)}
+      onPointerCancel={(event) => release(event.pointerId)}
     >
       {arms.map((direction) => {
         const [ex, ey] = at(cx, cy, direction, ARM);
         return <line key={direction} className="turn-line" x1={cx} y1={cy} x2={ex} y2={ey} />;
       })}
-      {angles.map(({ from: f, size }, i) => {
-        const r = ARC + 6 * (i % 2);
-        const [lx, ly] = label(f, size, size + '°', r);
-        return (
-          <g key={i}>
-            <path className="turn-arc" d={arc(cx, cy, f, size, r)} />
-            <text className="turn-label" data-arc={r} x={lx} y={ly + 6} textAnchor="middle">
-              {size + '°'}
-            </text>
-          </g>
-        );
-      })}
-      <path className="turn-arc turn-x" d={arc(cx, cy, from, x, ARC - 8)} />
+      {angleTurner.givenArcs(task).map(({ from: f, size, r }, i) => (
+        <g key={i}>
+          <path className="turn-arc" d={arc(cx, cy, f, size, r)} />
+          <text
+            className="turn-label"
+            data-arc={r}
+            x={labels[i]!.x}
+            y={labels[i]!.y + 5}
+            textAnchor="middle"
+          >
+            {labels[i]!.text}
+          </text>
+        </g>
+      ))}
+      <path className="turn-arc turn-x" d={arc(cx, cy, from, x, X_ARC)} />
       <text
         className="turn-label turn-x-label"
-        data-arc={ARC - 8}
-        x={xx}
-        y={xy + 6}
+        data-arc={X_ARC}
+        x={xSpot.x}
+        y={xSpot.y + 5}
         textAnchor="middle"
       >
         x
@@ -105,8 +100,9 @@ function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) 
         r={34}
         onPointerDown={(event) => {
           const direction = directionOf(event);
-          if (!turn || direction === undefined) return;
-          grab.current = { x, directions: [direction] };
+          // A second finger never takes over a handle that is already held.
+          if (!turn || direction === undefined || grab.current) return;
+          grab.current = { x, directions: [direction], pointer: event.pointerId };
           svg.current?.setPointerCapture?.(event.pointerId);
         }}
       />
@@ -181,16 +177,16 @@ export function TurnPuzzle({ lesson, index, next, task }: Props & { task: Turn }
         </p>
         {!done && (
           <div className="plot-moves turn-moves" role="group" aria-label={ui.turning}>
-            <button type="button" onClick={() => turn(x - 10)} disabled={x === MIN}>
+            <button type="button" onClick={() => turn(x - 10)} aria-disabled={x === MIN}>
               {ui.backLot}
             </button>
-            <button type="button" onClick={() => turn(x + 10)} disabled={x === MAX}>
+            <button type="button" onClick={() => turn(x + 10)} aria-disabled={x === MAX}>
               {ui.onLot}
             </button>
-            <button type="button" onClick={() => turn(x - 1)} disabled={x === MIN}>
+            <button type="button" onClick={() => turn(x - 1)} aria-disabled={x === MIN}>
               {ui.back}
             </button>
-            <button type="button" onClick={() => turn(x + 1)} disabled={x === MAX}>
+            <button type="button" onClick={() => turn(x + 1)} aria-disabled={x === MAX}>
               {ui.on}
             </button>
           </div>

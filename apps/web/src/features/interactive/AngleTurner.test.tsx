@@ -72,12 +72,40 @@ describe('turning an angle (AP13, G3)', () => {
     expect(status()).toHaveTextContent('x = 131°.');
     for (let i = 0; i < 30; i++) fireEvent.keyDown(drawing, { key: 'PageUp' });
     expect(status()).toHaveTextContent('x = 359°.');
-    expect(screen.getByRole('button', { name: 'On a little' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'On a lot' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'On a little' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'On a lot' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     for (let i = 0; i < 40; i++) fireEvent.keyDown(drawing, { key: 'PageDown' });
     expect(status()).toHaveTextContent('x = 1°.');
-    expect(screen.getByRole('button', { name: 'Back a little' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Back a little' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
     expect(description()).toHaveTextContent(angleTurner.describe(line));
+  });
+
+  it('keeps keyboard focus on a button that reaches an end, and does nothing when it is pressed', async () => {
+    const user = userEvent.setup();
+    render(<LinePlotterLesson lesson={{ topic: 'g3', hints }} onFinish={() => {}} />, {
+      wrapper: MemoryRouter,
+    });
+    const onLot = screen.getByRole('button', { name: 'On a lot' });
+    onLot.focus();
+    for (let i = 0; i < 25; i++) await user.keyboard('{Enter}');
+    expect(status()).toHaveTextContent('x = 359°.');
+    expect(onLot).toHaveFocus();
+    expect(onLot).toHaveAttribute('aria-disabled', 'true');
+    expect(onLot).not.toBeDisabled();
+    await user.keyboard('{Enter}');
+    expect(status()).toHaveTextContent('x = 359°.');
+    // Turning back from the end lifts it again.
+    await user.click(screen.getByRole('button', { name: 'Back a little' }));
+    expect(onLot).toHaveAttribute('aria-disabled', 'false');
   });
 
   it('adds no wording that states maths', () => {

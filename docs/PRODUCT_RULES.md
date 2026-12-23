@@ -733,8 +733,13 @@ stopping cleanly at each end; only the exact whole number is right, and a near m
 normal "Try again" with the item's hint. The live line shows the pupil's x and, where the item adds
 angles, the total of what is on screen ("128° + 52° = 180°"), never a target and never "too big"
 or "too small". A screen reader has the drawing described in words throughout: which angles are
-given and where x is, never its size. Labels sit off the arms and arcs, further out for small
-angles. Solved: "Your arm makes x = 52°." then the item's explanation after "Another way:". G15
+given and where x is, never its size. Each label's whole text box sits clear of the lines, arms,
+arcs, the handle and the other labels; x's label moves within its own angle to the nearest clear
+spot (checked at every x in all three puzzles). The drawing takes touch itself (touch-action none),
+so a vertical drag turns the arm rather than scrolling the page; only the finger that picked the
+handle up turns it, the turn adds up unclamped and only the result is kept between the ends, and the
+handle has a target at least 44 px across. Buttons at an end are aria-disabled, so focus stays on
+them. Solved: "Your arm makes x = 52°." then the item's explanation after "Another way:". G15
 (bearings) is left out: only two of its items fit a turner and pass every check. So are G3's
 parallel-line items, which need a second line.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
