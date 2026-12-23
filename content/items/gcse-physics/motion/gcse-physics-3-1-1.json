@@ -126,7 +126,7 @@
     "answer": { "value": "100", "unit": "m" },
     "verify": { "expression": "(120 + 50) - (120 - 50)" },
     "marks": 2,
-    "mark_scheme": ["M1 for 120 + 50 or 120 − 50", "A1 for 100"],
+    "mark_scheme": ["M1 for 120 + 50 or 120 − 50 (or 2 × 50)", "A1 for 100"],
     "hint": "Distance takes no notice of direction. For the displacement, ask how far from its starting point the dog ends up.",
     "explanation": "The distance is 120 + 50 = 170 m, because distance has no direction. Displacement has a direction: 120 m east and then 50 m west leaves the dog 120 − 50 = 70 m east of its starting point. The difference is 170 − 70 = 100 m.",
     "relies_on": ["gcse-physics-result-scalars-and-vectors"],

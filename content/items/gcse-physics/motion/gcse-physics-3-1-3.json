@@ -120,7 +120,7 @@
     "answer": { "value": "150000", "unit": "km" },
     "verify": { "expression": "600000/12*3" },
     "marks": 2,
-    "mark_scheme": ["M1 for 600 000 ÷ 12 × 3", "A1 for 150 000"],
+    "mark_scheme": ["M1 for 600 000 ÷ 12 × 3 (or 600 000 ÷ 4)", "A1 for 150 000"],
     "hint": "What do you know about the speed of an object in a circular orbit?",
     "explanation": "The speed is constant in a circular orbit, so the moon travels equal distances in equal times. 3 days is a quarter of 12 days, so it travels 600 000 ÷ 4 = 150 000 km. Its velocity still changes, because its direction changes.",
     "source_ref": "DfE GCSE physics subject content DfE-P3.1.3",

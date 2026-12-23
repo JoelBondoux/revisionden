@@ -67,3 +67,16 @@ test('every question on scalars and vectors relies on that definition', () => {
   assert.equal(items.length, 3);
   for (const i of items) assert.ok(i.relies_on?.includes(DEFINITION), i.id);
 });
+
+// A student may use another correct method, so the mark scheme names it.
+const OTHER_METHODS = [
+  ['gcse-physics-3-1-1-0103', 'M1 for 120 + 50 or 120 − 50 (or 2 × 50)'],
+  ['gcse-physics-3-1-3-0103', 'M1 for 600 000 ÷ 12 × 3 (or 600 000 ÷ 4)'],
+];
+
+test('the mark schemes allow the other valid method', () => {
+  for (const [id, line] of OTHER_METHODS) {
+    const { mark_scheme: scheme } = setItems().find((i) => i.id === id);
+    assert.ok(scheme.includes(line), `${id}: ${line}`);
+  }
+});
