@@ -703,6 +703,16 @@ form, worked out by cross-multiplying (`equalFractions`, `judgeFraction`; 9/24 =
 puzzle shows the item's explanation when the pupil built the item's own bar; after a finer split it
 shows the pupil's own bar worked out ("There are 10 parts, so one part is 20 ÷ 10 = 2. …"), then
 the item's explanation unchanged after "Another way:" (`solvedText`; Codex on #1097).
+
+AP7b adds R4 (ratio notation), same rules. 0110 (2 : 7) asks how many parts there are, so the
+split is the answer and only the item's own count is right. 0101 (12 : 18, simplest form) and
+0111 (3 : 12 as 1 : n) use a two-bar view: one bar of blocks per share, the same block size on
+both, and the pupil chooses a group size. The live line works out what the groups make ("Groups of
+6: 12 is 2 groups and 18 is 3 groups, so 12 : 18 = 2 : 3.", or which bar leaves blocks over;
+`groupText`). Only the grouping the question asks for is right (`judgeGroups`): simplest form when
+the group counts share no factor, 1 : n when the first bar is one group, so the solved text is the
+item's explanation. Left-over blocks are dashed and hatched, groups are outlined, never colour
+alone.
 Check learner-facing instructions, diagrams, hints, retries and explanations against
 the current task and the learner's actual progress at every step. Include partial moves,
 alternative operations, undo and transitions in the checks. A mathematically true
