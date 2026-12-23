@@ -30,7 +30,12 @@ describe('GCSE physics energy stores questions, as a student types the answer', 
     expect(word(id, typed)).toBe(true);
   });
 
-  it.each([['gcse-physics-1-1-4-0103', 'kinetic']])('%s: marks "%s" wrong', (id, typed) => {
+  it.each([
+    ['gcse-physics-1-1-4-0103', 'kinetic'],
+    ['gcse-physics-1-1-4-0103', 'potential'],
+    ['gcse-physics-1-1-4-0103', 'potential energy'],
+    ['gcse-physics-1-1-4-0103', 'elastic potential energy'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
     expect(word(id, typed)).toBe(false);
   });
 

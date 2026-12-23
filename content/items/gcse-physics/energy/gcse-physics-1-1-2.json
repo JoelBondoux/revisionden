@@ -197,13 +197,8 @@
     "prompt": "A blunt drill bit rubs against a metal block of mass 0.5 kg. The drill does 1800 J of work against friction, and all of this energy heats the block. The specific heat capacity of the metal is 450 J/kg °C. Calculate the rise in temperature of the block. Give your answer in degrees Celsius (°C).",
     "answer": { "value": "8", "unit": "°C" },
     "verify": { "expression": "1800/(0.5*450)" },
-    "marks": 4,
-    "mark_scheme": [
-      "B1 for 1800 J of energy heating the block",
-      "M1 for 0.5 × 450",
-      "M1 for 1800 ÷ 225",
-      "A1 for 8"
-    ],
+    "marks": 3,
+    "mark_scheme": ["M1 for 0.5 × 450", "M1 for 1800 ÷ 225", "A1 for 8"],
     "hint": "The work done and the energy that heats the block are the same amount.",
     "explanation": "The block gains 1800 J, so 1800 = 0.5 × 450 × change in temperature. The change in temperature is 1800 ÷ 225 = 8 °C.",
     "relies_on": ["gcse-physics-result-specific-heat-capacity"],
