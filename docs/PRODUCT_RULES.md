@@ -677,6 +677,18 @@ any topic (a confidence question can come from anywhere in the subject; `helpabl
 ordinary question, the normal lesson runs. Only ordinary answers count; nothing is stored per
 move. Puzzle text follows the lead's ruling of 22 Dec: the item's own prompt, hint and
 explanation, or interface text that tests prove states no maths.
+
+AP9 adds straight lines to the line plotter for A9 (0104, 0109, 0111) and A10 (0101, 0103,
+0110), same rules (`packages/core/src/interactive/line-draw.ts`). The pupil places one point beside
+a point the item gives (A9 0104, 0109), or two points, and the line through them is drawn right
+across the grid; A9 0109 also draws the item's line y = 5x + 2, dashed. Any two different grid
+points on the item's line are right, in any order and spacing (`judgeLine`). The live line says
+where the moved point is and the step between the points ("Across 2, down 6."; flat, straight up
+and "both in the same place" too), never right or wrong in A9; in A10 it also puts the moved point
+into the item's own equation ("(0, 4): 2 × 4 = 8 and 6 × 0 + 8 = 8, so it fits."). A solved line
+says the pupil's two points and step, then the item's explanation after "Another way:". The
+pupil's line is solid, a given line dashed, and both reach 3:1 against the card in every look.
+Point and move buttons wrap onto whole words at large text sizes.
 AP4 adds a reusable bar-model puzzle (`packages/core/src/interactive/bar-model.ts`), first for
 GCSE Maths Higher R5 (dividing in a ratio), under the same one-topic weak-spot rule and only
 while drafts are served, because its source items are drafts. Its three puzzles use R5 0111,

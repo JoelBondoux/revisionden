@@ -1,4 +1,5 @@
-/* AP5 line plotter. The point is a ringed dot; given points are diamonds with labels. */
+/* AP5 line plotter. The point is a ringed dot; given points are diamonds with labels. AP9 adds
+   lines: the pupil's solid, a given one dashed. */
 .line-plotter {
   --plot-edge: var(--color-text);
   --plot-fill: var(--color-surface);
@@ -144,10 +145,35 @@
   & .plot-point.done .plot-ring {
     stroke-width: 0.18;
   }
+  /* AP9: the pupil's line is solid and thick, a given line is dashed; the point being moved has a
+     heavier ring than the other one, so none of this rests on colour alone. */
+  & .plot-drawn {
+    stroke: var(--plot-ink);
+    stroke-width: 0.1;
+    stroke-linecap: round;
+  }
+  & .plot-given {
+    stroke: var(--plot-edge);
+    stroke-width: 0.08;
+    stroke-dasharray: 0.3 0.2;
+  }
+  & .plot-point[data-active='true'] .plot-ring {
+    stroke-width: 0.2;
+  }
+  & .plot-point[data-active='false'] .plot-ring {
+    fill: var(--plot-fill);
+  }
+  /* Whole words on every button: at large text sizes the rows wrap instead of breaking words. */
+  & .plot-which,
   & .plot-moves {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 6px;
+  }
+  & .plot-which > button,
+  & .plot-moves > button {
+    flex: 1 1 max-content;
+    overflow-wrap: normal;
   }
   & .plot-actions {
     display: flex;
