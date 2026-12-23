@@ -160,3 +160,19 @@ test('the figures in each physics road estimates question give its answer', () =
     else assert.ok(Math.abs(result - Number(item.answer.value)) < 1e-6, `${id}: ${result}`);
   }
 });
+
+const DEFINITIONS = new Set(
+  content.standardResults
+    .flatMap((f) => f.data.results)
+    .filter((r) => r.route === 'definition')
+    .map((r) => r.id),
+);
+
+test('a question that rests on a definition result says so, and claims no more for its quote', () => {
+  const items = setItems().filter((i) => i.relies_on?.some((r) => DEFINITIONS.has(r)));
+  for (const i of items) {
+    const { notes } = i.verification.checks.find((c) => c.name === 'grounded-writing');
+    assert.doesNotMatch(notes, /Every fact/, i.id);
+    assert.match(notes, /definition result in relies_on \(decision 0008\)/, i.id);
+  }
+});

@@ -58,7 +58,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:58:39Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
         },
         {
           "name": "quote-check",
@@ -150,7 +150,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T04:58:39Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
         },
         {
           "name": "maths-engine",
