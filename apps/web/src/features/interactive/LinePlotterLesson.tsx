@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { lineDraw, linePlotter } from '@revisionden/core';
 import { PlotHeader, type Preview, type Props } from './plot-parts';
 import { CurvePuzzle } from './CurveReader';
+import { TurnPuzzle } from './AngleTurner';
 import './line-plotter.css';
 
 type Point = linePlotter.Point;
@@ -329,6 +330,7 @@ function LinePuzzle({ lesson, index, next, task }: Props & { task: lineDraw.Line
 function Puzzle(props: Props) {
   const task = linePlotter.lessons[props.lesson.topic][props.index]!;
   if (linePlotter.isCurve(task)) return <CurvePuzzle {...props} task={task} />;
+  if (linePlotter.isTurn(task)) return <TurnPuzzle {...props} task={task} />;
   return linePlotter.isLine(task) ? (
     <LinePuzzle {...props} task={task} />
   ) : (
