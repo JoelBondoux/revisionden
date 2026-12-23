@@ -8,12 +8,12 @@
     "expected_seconds": 60,
     "prompt": "A cyclist puts oil on a stiff bicycle chain. How does this help?",
     "options": [
-      "It reduces the unwanted energy transfer as the chain moves.",
+      "It increases the friction, so that the chain grips better.",
       "It supplies extra energy to the chain as the chain moves.",
       "It stops any energy at all being dissipated by the bicycle.",
-      "It increases the friction, so that the chain grips better."
+      "It reduces the unwanted energy transfer as the chain moves."
     ],
-    "answer": { "option": 0 },
+    "answer": { "option": 3 },
     "marks": 1,
     "hint": "The oil is a lubricant. What does lubrication reduce?",
     "explanation": "Oiling the chain is lubrication, which is a way of reducing unwanted energy transfer. It does not supply any energy, and it cannot stop energy being dissipated altogether.",
@@ -62,7 +62,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T01:02:58Z",
+          "at": "2026-12-23T01:07:47Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -70,72 +70,6 @@
   },
   {
     "id": "gcse-physics-1-2-3-0102",
-    "topic": "gcse-physics-1-2-3",
-    "type": "short_answer",
-    "difficulty": 1,
-    "learning_point": "gcse-physics-1-2-3-lp-reducing-unwanted-transfers",
-    "expected_seconds": 45,
-    "prompt": "A hot-water tank is wrapped in a thick jacket to reduce unwanted energy transfer to the cold room around it. What is the general name for material used in this way?",
-    "answer": {
-      "accepted": [
-        "insulation",
-        "thermal insulation",
-        "insulator",
-        "thermal insulator",
-        "an insulator",
-        "a thermal insulator",
-        "insulating material",
-        "thermal insulating material",
-        "insulating",
-        "heat insulation",
-        "heat insulator",
-        "lagging"
-      ]
-    },
-    "marks": 1,
-    "hint": "The same word is used for the material laid in lofts to keep houses warm.",
-    "explanation": "The jacket is thermal insulation. Thermal insulation is one way of reducing unwanted energy transfer.",
-    "source_ref": "DfE GCSE physics subject content DfE-P1.2.3",
-    "checked_by": ["author"],
-    "citations": [
-      {
-        "source_type": "dfe_subject_content",
-        "publisher": "Department for Education",
-        "title": "Biology, Chemistry and Physics: GCSE subject content",
-        "document_ref": "June 2015 (file updated May 2019)",
-        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Physics: Energy (page 34)",
-        "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation",
-        "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
-        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
-      }
-    ],
-    "verification": {
-      "status": "draft",
-      "version": 1,
-      "checks": [
-        {
-          "name": "grounded-writing",
-          "tool": "anthropic:content-session",
-          "tool_version": "S8 writer 2026-12-23",
-          "result": "pass",
-          "at": "2026-12-23T01:00:00Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-23T01:02:59Z",
-          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
-        }
-      ]
-    }
-  },
-  {
-    "id": "gcse-physics-1-2-3-0103",
     "topic": "gcse-physics-1-2-3",
     "type": "multiple_choice",
     "difficulty": 2,
@@ -209,14 +143,14 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T01:03:02Z",
+          "at": "2026-12-23T01:07:48Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7); citation 3: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7)"
         }
       ]
     }
   },
   {
-    "id": "gcse-physics-1-2-3-0104",
+    "id": "gcse-physics-1-2-3-0103",
     "topic": "gcse-physics-1-2-3",
     "type": "short_answer",
     "difficulty": 2,
@@ -284,7 +218,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T01:03:04Z",
+          "at": "2026-12-23T01:07:50Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7); citation 3: found on page 3 (sha256 539dce7204f4cee75e243744ddb1a5b06a42a14cefeefcd7a9b6de4b09065ed7)"
         }
       ]

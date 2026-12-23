@@ -259,7 +259,7 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
 
 ## Physics understanding questions
 
-**Set 1, energy stores and transfers (2026-12-23):** 24 draft items, written by hand, in
+**Set 1, energy stores and transfers (2026-12-23):** 14 draft items, written by hand, in
 `content/items/gcse-physics/energy/` (DfE-P1.1.2, 1.1.4, 1.1.5 and 1.2.1 to 1.2.4). Most rest on the
 DfE GCSE text itself. The lead cleared two more sources the same day, both on gov.uk under the Open
 Government Licence v3.0:

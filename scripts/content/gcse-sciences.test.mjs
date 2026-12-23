@@ -340,13 +340,13 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
 
 // Physics set 1 (S8): energy stores and transfers. Understanding questions, written by hand.
 const PHYSICS_ENERGY = {
-  'gcse-physics-1-1-2': 3,
-  'gcse-physics-1-1-4': 6,
-  'gcse-physics-1-1-5': 3,
-  'gcse-physics-1-2-1': 2,
-  'gcse-physics-1-2-2': 3,
-  'gcse-physics-1-2-3': 4,
-  'gcse-physics-1-2-4': 3,
+  'gcse-physics-1-1-2': 2,
+  'gcse-physics-1-1-4': 3,
+  'gcse-physics-1-1-5': 2,
+  'gcse-physics-1-2-1': 1,
+  'gcse-physics-1-2-2': 2,
+  'gcse-physics-1-2-3': 3,
+  'gcse-physics-1-2-4': 1,
 };
 const physicsEnergyItems = () =>
   content.items
@@ -388,7 +388,10 @@ test('multiple choice in the physics energy set does not give the answer away', 
     assert.ok(right <= Math.max(...wrong) + 8, `${i.id}: the right option stands out as longest`);
     assert.ok(right >= Math.min(...wrong) - 8, `${i.id}: the right option stands out as shortest`);
   }
-  assert.ok(Math.min(...positions) >= 2, `answer positions ${positions}`);
+  assert.ok(
+    Math.min(...positions) >= 1 && Math.max(...positions) <= 2,
+    `answer positions ${positions}`,
+  );
 });
 
 test('the insulation questions keep to what the source says: insulation and heat loss', () => {

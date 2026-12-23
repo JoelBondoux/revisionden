@@ -62,7 +62,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T01:02:52Z",
+          "at": "2026-12-23T01:07:44Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -122,77 +122,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T01:02:54Z",
+          "at": "2026-12-23T01:07:45Z",
           "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
-        }
-      ]
-    }
-  },
-  {
-    "id": "gcse-physics-1-2-2-0103",
-    "topic": "gcse-physics-1-2-2",
-    "type": "multiple_choice",
-    "difficulty": 2,
-    "learning_point": "gcse-physics-1-2-2-lp-energy-dissipated",
-    "expected_seconds": 75,
-    "prompt": "An inventor says: \"My new machine is so well made that none of its energy is ever dissipated.\" What is wrong with this claim?",
-    "options": [
-      "Nothing: a machine with enough oil does not dissipate any energy.",
-      "Nothing: energy is conserved, so none can ever be dissipated.",
-      "Some energy is dissipated whenever a system changes, in any machine.",
-      "All machines slowly destroy the energy that is supplied to them."
-    ],
-    "answer": { "option": 2 },
-    "marks": 1,
-    "hint": "Does good design stop energy being dissipated, or only reduce it?",
-    "explanation": "Energy is dissipated in all system changes, so no working machine can avoid it completely. Good design can reduce the amount. The energy is not destroyed: it is stored in less useful ways.",
-    "source_ref": "DfE GCSE physics subject content DfE-P1.2.2",
-    "checked_by": ["author"],
-    "citations": [
-      {
-        "source_type": "dfe_subject_content",
-        "publisher": "Department for Education",
-        "title": "Biology, Chemistry and Physics: GCSE subject content",
-        "document_ref": "June 2015 (file updated May 2019)",
-        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Physics: Energy (page 34)",
-        "quote": "describe, with examples, how in all system changes, energy is dissipated, so that it is stored in less useful ways",
-        "retrieved_at": "2026-12-08",
-        "supports": ["question", "answer"],
-        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
-      },
-      {
-        "source_type": "dfe_subject_content",
-        "publisher": "Department for Education",
-        "title": "Biology, Chemistry and Physics: GCSE subject content",
-        "document_ref": "June 2015 (file updated May 2019)",
-        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-        "location": "Physics: Energy (page 34)",
-        "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation",
-        "retrieved_at": "2026-12-08",
-        "supports": ["answer"],
-        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
-      }
-    ],
-    "verification": {
-      "status": "draft",
-      "version": 1,
-      "checks": [
-        {
-          "name": "grounded-writing",
-          "tool": "anthropic:content-session",
-          "tool_version": "S8 writer 2026-12-23",
-          "result": "pass",
-          "at": "2026-12-23T01:00:00Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-23T01:02:56Z",
-          "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
