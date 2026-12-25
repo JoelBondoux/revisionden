@@ -232,7 +232,7 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
   const results = file.data.results.filter((r) => r.route === 'quote');
   assert.equal(results.length, 28);
   assert.equal(new Set(results.map((r) => r.id)).size, 28);
-  assert.equal(file.data.results.length, 29, '28 equations and one definition');
+  assert.equal(file.data.results.length, 31, '28 equations and three definitions');
   const lists = { a: 0, b: 0 };
   for (const r of results) {
     assert.match(r.id, /^gcse-physics-result-[a-z0-9-]+$/);
@@ -265,12 +265,7 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
 // The owner approved it as worded on 2026-12-15 and the lead recorded that approval.
 test('the physics deceleration result is an owner-approved definition resting on the DfE line that names it', () => {
   const file = content.standardResults.find((r) => r.data.subject === 'gcse-physics');
-  const others = file.data.results.filter((r) => r.route !== 'quote');
-  assert.deepEqual(
-    others.map((r) => r.id),
-    ['gcse-physics-result-deceleration'],
-  );
-  const [r] = others;
+  const r = file.data.results.find((x) => x.id === 'gcse-physics-result-deceleration');
   assert.equal(r.route, 'definition');
   assert.equal(r.needs_human_approval, true);
   assert.equal(r.verification.status, 'verified');

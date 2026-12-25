@@ -375,6 +375,41 @@ describe('magnetic flux density (F49)', () => {
   });
 });
 
+describe('a counted number of forces, and speed in words', () => {
+  // S8's forces questions: "How many of these four are contact forces?"
+  it('accepts force, contact forces and vertical forces after the number', () => {
+    for (const answer of ['2 forces', '2 force', '2 contact forces', '2 vertical forces'])
+      expect(withoutUnit(answer, 'forces'), answer).toBe('2');
+  });
+
+  it('does not accept another kind of force', () => {
+    for (const answer of ['2 non-contact forces', '2 magnetic forces'])
+      expect(withoutUnit(answer, 'forces'), answer).toBe(answer);
+  });
+
+  it('accepts metres per second in the singular, the American spelling and as m/sec', () => {
+    for (const answer of [
+      '9 metre per second',
+      '9 metres per second',
+      '9 meter per second',
+      '9 meters per second',
+      '9 m/sec',
+    ])
+      expect(withoutUnit(answer, 'm/s'), answer).toBe('9');
+  });
+
+  it('does not take an acceleration for a speed', () => {
+    for (const answer of [
+      '9 m/s²',
+      '9 m/s^2',
+      '9 m/sec²',
+      '9 metres per second squared',
+      '9 meters per second per second',
+    ])
+      expect(withoutUnit(answer, 'm/s'), answer).toBe(answer);
+  });
+});
+
 describe('terawatt-hours', () => {
   // S8's UK electricity questions: the prompt itself says "terawatt-hours (TWh)".
   it('accepts TWh and the unit in words, with or without the hyphen', () => {
