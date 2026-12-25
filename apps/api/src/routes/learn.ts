@@ -240,7 +240,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     if (query.topicId) {
       // A unit's id gives its challenge: items from every topic in the unit.
       const topicIds = await topicAndDescendants(db, query.topicId);
-      // F42: look-alikes (one template or learning point) spread out, never back to back.
+      // F42: look-alikes (one template or learning point) spread out (see `spreadLookAlikes`).
       // Every item, puzzles' own included: puzzle branches look their sources up here.
       const loaded = await loadItems(
         studentId,
