@@ -95,8 +95,8 @@
     kinds just served after the others; within that, as few pairs of one kind side by side as
     possible, first among the first ten (a lesson serves ten), then in the whole list, a pair
     that is left coming as late as it can; and within that, the given order (easier first) as far
-    as it can be kept. No item is dropped. This is proven against every possible order on small
-    random lists. The
+    as it can be kept. No item is dropped. This is checked against the best possible order on random
+    lists of up to 13, for first-ten counts of every length. The
     3-in-a-row topic rule always wins over keeping kinds apart, and is never made worse than the
     order before. To keep two look-alike cards apart, a question can go between them; otherwise
     due cards still come first.
