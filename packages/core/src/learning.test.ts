@@ -526,3 +526,20 @@ describe('a unit typed with a plain digit for its power (F58)', () => {
     expect(markNumeric(key, '683').correct).toBe(false);
   });
 });
+
+describe('the ends of a tolerance', () => {
+  // In floating point 9.8 - 9.6 is very slightly more than 0.2, so the end itself was marked wrong.
+  it.each([
+    ['9.8', 0.2, '9.6', '10'],
+    ['0.3', 0.1, '0.2', '0.4'],
+    ['5.6', 1.1, '4.5', '6.7'],
+  ])('%s ± %s accepts both ends', (value, tolerance, low, high) => {
+    for (const typed of [low, high])
+      expect(markNumeric({ value, tolerance }, typed).correct, typed).toBe(true);
+  });
+
+  it('still marks a value just past either end wrong', () => {
+    for (const typed of ['9.59', '9.599', '10.001', '10.01'])
+      expect(markNumeric({ value: '9.8', tolerance: 0.2 }, typed).correct, typed).toBe(false);
+  });
+});
