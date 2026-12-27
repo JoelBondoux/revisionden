@@ -1,0 +1,209 @@
+[
+  {
+    "id": "gcse-biology-1-1-3-0101",
+    "topic": "gcse-biology-1-1-3",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-1-1-3-lp-aseptic-techniques",
+    "expected_seconds": 45,
+    "prompt": "A student passes an inoculating loop through a flame before using it to pick up bacteria from a culture. Why?",
+    "options": [
+      "To kill unwanted microorganisms on it",
+      "To give the bacteria energy to grow",
+      "To help the bacteria stick to the loop",
+      "To warm the culture to 25 °C"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "What might already be on the loop?",
+    "explanation": "Passing the loop through a flame sterilises it. This kills unwanted microorganisms that could contaminate the culture.",
+    "relies_on_facts": ["gcse-biology-fact-1-1-3-001", "gcse-biology-fact-1-1-3-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain the aseptic techniques used in culturing organisms.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-1-3-001": "97e82bd9074d41929b7d2d88b88bd87ad83aece9793705ee7d7276642014f5cc",
+        "gcse-biology-fact-1-1-3-003": "d9094b4deddf1b4785feb9b4ddd33597b813d447df7590cb742b12ed0476bf2a"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:13Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-1-3-0102",
+    "topic": "gcse-biology-1-1-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-1-3-lp-aseptic-techniques",
+    "expected_seconds": 45,
+    "prompt": "Unwanted microorganisms from the air have got into a Petri dish and are growing beside the bacteria a student wanted. What has happened to the culture?",
+    "answer": {
+      "accepted": [
+        "contamination",
+        "the contamination",
+        "it is contamination",
+        "it's contamination",
+        "it’s contamination",
+        "its contamination",
+        "contaminated",
+        "the contaminated",
+        "it is contaminated",
+        "it's contaminated",
+        "it’s contaminated",
+        "its contaminated",
+        "it has been contaminated",
+        "it was contaminated",
+        "it is now contaminated",
+        "it got contaminated",
+        "it has become contaminated",
+        "the culture is contaminated",
+        "the culture has been contaminated",
+        "it is a contaminated culture",
+        "cross-contamination",
+        "cross contamination"
+      ]
+    },
+    "marks": 1,
+    "hint": "Aseptic techniques are used to prevent this. The word begins with c.",
+    "explanation": "The culture has been contaminated. Aseptic techniques are used to stop unwanted microorganisms getting into a culture.",
+    "relies_on_facts": ["gcse-biology-fact-1-1-3-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain the aseptic techniques used in culturing organisms.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-1-3-001": "97e82bd9074d41929b7d2d88b88bd87ad83aece9793705ee7d7276642014f5cc"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:15Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-1-3-0103",
+    "topic": "gcse-biology-1-1-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-1-3-lp-aseptic-techniques",
+    "expected_seconds": 75,
+    "prompt": "An incubator is set to 37 °C. By how many °C must it be turned down to reach the highest temperature used for incubating cultures in school laboratories?",
+    "answer": { "value": "12", "unit": "°C" },
+    "verify": { "expression": "37-25" },
+    "marks": 2,
+    "mark_scheme": ["M1 for using 25 °C as the highest temperature", "A1 for 12"],
+    "hint": "The highest temperature used in schools is well below body temperature. Recall it, then subtract.",
+    "explanation": "Cultures in school laboratories are incubated at no higher than 25 °C. The setting must come down by 37 − 25 = 12 °C.",
+    "relies_on_facts": ["gcse-biology-fact-1-1-3-005"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.1.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain the aseptic techniques used in culturing organisms.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-1-3-005": "ff8f13a14482f039678dfae8797cab15021ba7cc872698d6ccb9b46859c7f9ec"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:17Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

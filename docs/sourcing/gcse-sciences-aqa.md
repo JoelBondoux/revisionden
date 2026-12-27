@@ -414,6 +414,12 @@ and have not had the two-model check: mucus is moved to the throat and swallowed
 (3-2-3-0102); antitoxins are antibodies that bind to and neutralise toxins (3-2-4-0102). Each needs a
 verified row before its item can be verified.
 
+## Biology set 6: cell processes
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cell-processes/`:
+DfE-B1.1.3, 1.2.2, 1.2.5, 1.3.2 and 1.3.4, three each. Sourced as set 1. The incubator setting, the
+seed flasks and the number of lipid molecules are made up for the questions.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

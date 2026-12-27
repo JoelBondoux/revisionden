@@ -1,0 +1,222 @@
+[
+  {
+    "id": "gcse-biology-1-2-5-0101",
+    "topic": "gcse-biology-1-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-5-lp-stem-cells-in-medicine",
+    "expected_seconds": 60,
+    "prompt": "Scientists are studying how stem cells could be used to treat diabetes and paralysis. How could stem cells help?",
+    "options": [
+      "They could replace damaged cells.",
+      "They could kill harmful bacteria.",
+      "They could stop cells dividing.",
+      "They could digest damaged tissue."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "What can stem cells turn into?",
+    "explanation": "Stem cells can differentiate into other types of cell, so they could be used to replace damaged cells. Some of these treatments are still being developed.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-5-001", "gcse-biology-fact-1-2-4-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "discuss potential benefits and risks associated with the use of stem cells in medicine",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-5-001": "b04e83cb0e31a007aac233a98b8338f8835c30d2ce808a5d48d854727cbf1f1e",
+        "gcse-biology-fact-1-2-4-001": "17a44a82a1707dbdb580f8d7164c49f3d58dc05f1c1b75c0258adbf68a2c8a41"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:13Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-5-0102",
+    "topic": "gcse-biology-1-2-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-5-lp-stem-cells-in-medicine",
+    "expected_seconds": 60,
+    "prompt": "A patient is given stem cells from another person. The patient’s immune system attacks the new cells. What is this called?",
+    "answer": {
+      "accepted": [
+        "rejection",
+        "the rejection",
+        "it is rejection",
+        "it's rejection",
+        "it’s rejection",
+        "its rejection",
+        "immune rejection",
+        "the immune rejection",
+        "it is immune rejection",
+        "it's immune rejection",
+        "it’s immune rejection",
+        "its immune rejection",
+        "rejected",
+        "the rejected",
+        "it is rejected",
+        "it's rejected",
+        "it’s rejected",
+        "its rejected",
+        "transplant rejection",
+        "the transplant rejection",
+        "it is transplant rejection",
+        "it's transplant rejection",
+        "it’s transplant rejection",
+        "its transplant rejection",
+        "tissue rejection",
+        "the tissue rejection",
+        "it is tissue rejection",
+        "it's tissue rejection",
+        "it’s tissue rejection",
+        "its tissue rejection",
+        "they are rejected",
+        "the cells are rejected",
+        "the stem cells are rejected",
+        "the body rejects them",
+        "the cells have been rejected",
+        "rejection by the immune system",
+        "rejection of the cells",
+        "rejection of the stem cells",
+        "stem cell rejection"
+      ]
+    },
+    "marks": 1,
+    "hint": "The body does not accept the new cells. The word begins with r.",
+    "explanation": "One risk of using stem cells is rejection, when the patient’s immune system attacks the new cells. The risk depends on where the stem cells come from.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-5-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "discuss potential benefits and risks associated with the use of stem cells in medicine",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-5-002": "bc0d7558d4a94d1503a2b10c259ed867f87501737e3ef5ed63aa85a041e2557b"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:16Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-5-0103",
+    "topic": "gcse-biology-1-2-5",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-1-2-5-lp-stem-cells-in-medicine",
+    "expected_seconds": 45,
+    "prompt": "Why do some people object to the use of embryonic stem cells in medicine?",
+    "options": [
+      "The cells cannot divide to make more cells.",
+      "The cells can only turn into blood cells.",
+      "The cells are taken from adult bone marrow.",
+      "They have ethical or religious beliefs against it."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Think about people’s views, not only about how well the cells work.",
+    "explanation": "Some people object to the use of embryonic stem cells on ethical or religious grounds.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-5-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "discuss potential benefits and risks associated with the use of stem cells in medicine",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-5-003": "efd6ef712d0ea186377ad1fe6b7078dd4a816727c20e57a2c59723800921b26c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:17Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
