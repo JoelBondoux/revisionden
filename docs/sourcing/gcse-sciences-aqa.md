@@ -341,8 +341,8 @@ P3.2.1 (3), P3.2.3 (3, Higher) and P3.2.4 (3). Eight are multiple choice. No pai
   neither. No official source we may use states them well enough: the key stage 3 programme of
   study does not say "resultant". So each is a definition result (decision 0008),
   `gcse-physics-result-newton-first-law` and `gcse-physics-result-newton-third-law`, resting on
-  the DfE bullet that names it. The owner approved both wordings on 2026-12-23. The records stay
-  draft until the lead records that approval.
+  the DfE bullet that names it. The owner approved both wordings on 2026-12-23; that
+  approval is recorded on each, so both are verified.
 - **Non-contact forces:** the key stage 3 programme of study (page 11) lists gravity, magnets and
   static electricity. The DfE bullet names friction and the normal contact force as contact forces.
 - **Friction and air resistance:** the key stage 3 programme of study, page 10 (not page 11).

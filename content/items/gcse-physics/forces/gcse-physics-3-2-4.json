@@ -55,6 +55,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:09:38Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T06:18:07Z",
+          "notes": "The product owner read all fifteen questions in full and approved them on 2026-12-27, this one with the words \"which is fixed to a hook\" added to its first sentence."
         }
       ]
     }
@@ -122,6 +130,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:09:39Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T06:18:07Z",
+          "notes": "The product owner read all fifteen questions in full and approved them on 2026-12-27."
         }
       ]
     }
@@ -189,6 +205,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:09:41Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T06:18:07Z",
+          "notes": "The product owner read all fifteen questions in full and approved them on 2026-12-27."
         }
       ]
     }

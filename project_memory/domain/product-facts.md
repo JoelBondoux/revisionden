@@ -450,7 +450,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - GCSE Physics Newton's laws (S8, 2026-12-23): the first and third laws are definition results
   (decision 0008), `gcse-physics-result-newton-first-law` and `-newton-third-law`, in the words the
   owner approved on 2026-12-23; the DfE document names the laws but does not state them. Every
-  question on DfE-P3.2.1 or P3.2.4 relies on them. Do not reword them without the owner.
+  question on DfE-P3.2.1 or P3.2.4 relies on them. That approval is recorded as a `human-approval`
+  check on each, so both are verified. Do not reword them without the owner.
 - GCSE Physics scalars and vectors (S8, 2026-12-23): `gcse-physics-result-scalars-and-vectors` is a
   definition result (decision 0008) in the owner's exact words of 2026-12-23; the DfE document names
   the distinction but does not define it. Do not reword it without the owner.
@@ -592,8 +593,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `-1-3-1` (3) and `-2-5-2` (3). The owner approved all 13 on 2026-12-23, a `human-approval`
     check on each; they stay draft until the rest of the verification pipeline runs.
   - Set 3, forces and Newton's laws: 15 draft items in `content/items/gcse-physics/forces/` on
-    leaves `gcse-physics-2-1-1`, `-2-1-4`, `-3-2-1`, `-3-2-3` (Higher) and `-3-2-4`, three each,
-    awaiting the owner's approval. With these, 38 of the 123 physics leaves have questions.
+    leaves `gcse-physics-2-1-1`, `-2-1-4`, `-3-2-1`, `-3-2-3` (Higher) and `-3-2-4`, three each.
+    The owner approved all 15 on 2026-12-27, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these, 38 of the 123 physics leaves have
+    questions.
   - Set 4a, scalars, vectors and circular orbits: 6 draft items in
     `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher),
     awaiting the owner's approval. With these, 40 of the 123 physics leaves have questions.
