@@ -1,0 +1,223 @@
+[
+  {
+    "id": "gcse-biology-2-4-1-0101",
+    "topic": "gcse-biology-2-4-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-4-1-lp-xylem-and-phloem",
+    "expected_seconds": 60,
+    "prompt": "How is the structure of xylem vessels suited to carrying water up a plant?",
+    "options": [
+      "They are made of living cells full of sugar.",
+      "They are made of dead cells that form hollow tubes.",
+      "They are made of cells joined by sieve plates.",
+      "They are made of stem cells that keep dividing."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Think about what would let water flow through without anything in its way.",
+    "explanation": "Xylem vessels are formed from dead cells joined end to end, with their end walls removed. This creates hollow tubes through which water can flow.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-1-001", "gcse-biology-fact-2-4-1-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how the structure of xylem and phloem are adapted to their functions in the plant",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-1-001": "ed4ae380d86360f12048676f710b31acb372ce891d3dcaa0578b5e9848c72823",
+        "gcse-biology-fact-2-4-1-003": "5ab52431ac0abb2f13cc9fe27b1fc3830931806a45bdc69f5f1d52fde3c90776"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:13Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-4-1-0102",
+    "topic": "gcse-biology-2-4-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-4-1-lp-xylem-and-phloem",
+    "expected_seconds": 60,
+    "prompt": "A disease blocks the phloem in the stem of a plant. Which food substance made in the leaves can no longer reach the roots?",
+    "answer": {
+      "accepted": [
+        "sugar",
+        "the sugar",
+        "it is sugar",
+        "it's sugar",
+        "it’s sugar",
+        "its sugar",
+        "sugars",
+        "the sugars",
+        "it is sugars",
+        "it's sugars",
+        "it’s sugars",
+        "its sugars",
+        "dissolved sugar",
+        "the dissolved sugar",
+        "it is dissolved sugar",
+        "it's dissolved sugar",
+        "it’s dissolved sugar",
+        "its dissolved sugar",
+        "dissolved sugars",
+        "the dissolved sugars",
+        "it is dissolved sugars",
+        "it's dissolved sugars",
+        "it’s dissolved sugars",
+        "its dissolved sugars",
+        "sucrose",
+        "the sucrose",
+        "it is sucrose",
+        "it's sucrose",
+        "it’s sucrose",
+        "its sucrose",
+        "they are sugars",
+        "the sugar made in the leaves",
+        "sugar from the leaves"
+      ]
+    },
+    "marks": 1,
+    "hint": "Think about the dissolved food substance that the phloem transports from the leaves.",
+    "explanation": "Plants convert glucose produced during photosynthesis into sucrose for transport. Phloem carries dissolved sugars, mainly sucrose, to other parts of the plant. A blockage prevents these sugars from reaching the roots.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-1-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how the structure of xylem and phloem are adapted to their functions in the plant",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-1-002": "49beef86806c9e238cccba8ac52d6d9bf24a39fdff0037db702652049e8e721c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:15Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-4-1-0103",
+    "topic": "gcse-biology-2-4-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-4-1-lp-xylem-and-phloem",
+    "expected_seconds": 45,
+    "prompt": "Which substance strengthens the walls of the hollow tubes in xylem?",
+    "answer": {
+      "accepted": [
+        "lignin",
+        "the lignin",
+        "it is lignin",
+        "it's lignin",
+        "it’s lignin",
+        "its lignin",
+        "lignin does",
+        "lignin strengthens them"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is a tough material found in wood. The word begins with l.",
+    "explanation": "Xylem forms hollow tubes that are strengthened by lignin.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-1-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how the structure of xylem and phloem are adapted to their functions in the plant",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-1-003": "5ab52431ac0abb2f13cc9fe27b1fc3830931806a45bdc69f5f1d52fde3c90776"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:16Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

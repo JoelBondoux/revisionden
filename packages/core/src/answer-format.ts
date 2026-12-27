@@ -151,6 +151,20 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
       'to 1',
     ],
   ),
+  // GCSE biology: a rate of water uptake.
+  ...same(
+    ['cm³ per hour', 'cm^3 per hour', 'cm³/h', 'cm^3/h'],
+    [
+      'cm³ per hour',
+      'cm³/hour',
+      'cm³/hr',
+      'cm³/h',
+      'cm³ h⁻¹',
+      'cm³ h^-1',
+      'cubic centimetres per hour',
+      'cubic centimeters per hour',
+    ],
+  ),
   // A magnification of 600 is usually written ×600.
   times: { before: ['×', 'x', 'X'], after: ['times', '×', 'x', 'X'] },
   ...same(['chromosomes'], ['chromosomes', 'chromosome']),

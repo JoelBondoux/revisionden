@@ -389,6 +389,19 @@ and a student's enzyme timings, which are made up for the question).
 DfE-B2.1.1, 2.2.1, 2.3.1 and 2.3.2, three each. The owner approved all 12 on 2026-12-27, with changes. Sourced as set 1: the DfE line is cited for the
 question only, and the facts come from verified rows of the biology fact table.
 
+## Biology set 4: plants, and substances moved into and out of organisms
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/plants/`:
+DfE-B2.2.2 and 2.4.1 to 2.4.4, three each. Sourced as set 1. The figures in the potometer question are
+made up for the question. Why heat and moving air speed up transpiration is left out: those fact rows
+are still drafts.
+
+Three points come from the product owner's review of the set (2026-12-27), not from a verified fact
+row, and have not had the two-model check: glucose is converted to sucrose for transport, and sucrose
+is the main sugar in phloem (2-4-1-0102); stomata open wider in brighter light (2-4-4-0102); humidity
+affects water uptake (2-4-4-0103; row 2-4-4-005 is owner-approved but still a draft). Each needs a
+verified row before its item can be verified.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
