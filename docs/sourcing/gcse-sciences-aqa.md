@@ -418,7 +418,14 @@ verified row before its item can be verified.
 
 **15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cell-processes/`:
 DfE-B1.1.3, 1.2.2, 1.2.5, 1.3.2 and 1.3.4, three each. Sourced as set 1. The incubator setting, the
-seed flasks and the number of lipid molecules are made up for the questions.
+seed flasks and the number of fat molecules are made up for the questions.
+
+Three points come from the product owner's review of the set (2026-12-27), not from a verified fact row,
+and have not had the two-model check: obtaining embryonic stem cells can involve destroying an embryo
+(1-2-5-0103); starch is made from glucose molecules (1-3-4-0101); one glycerol with three fatty acids
+describes a fat (triglyceride), not every lipid (1-3-4-0103). Fact rows 1-3-4-001 and 1-3-4-003 are
+worded more broadly and should be tightened. Each point needs a verified row before its item can be
+verified.
 
 ## Open
 

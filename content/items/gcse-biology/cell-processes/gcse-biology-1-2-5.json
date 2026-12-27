@@ -13,7 +13,9 @@
       "They could stop cells dividing.",
       "They could digest damaged tissue."
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "What can stem cells turn into?",
     "explanation": "Stem cells can differentiate into other types of cell, so they could be used to replace damaged cells. Some of these treatments are still being developed.",
@@ -172,10 +174,12 @@
       "The cells are taken from adult bone marrow.",
       "They have ethical or religious beliefs against it."
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "Think about people’s views, not only about how well the cells work.",
-    "explanation": "Some people object to the use of embryonic stem cells on ethical or religious grounds.",
+    "explanation": "Some people object to using embryonic stem cells because obtaining them can involve destroying an embryo. They may have ethical or religious objections to this.",
     "relies_on_facts": ["gcse-biology-fact-1-2-5-003"],
     "source_ref": "DfE GCSE biology subject content DfE-B1.2.5",
     "checked_by": ["author"],
