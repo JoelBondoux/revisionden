@@ -53,7 +53,7 @@ test('multiple choice in the physics describing motion set does not give the ans
 const OTHER_METHODS = [
   ['gcse-physics-3-1-4-0101', 'M1 for (2.8 + 3.1 + 3.1) ÷ 3 (or 3 × 1.5)'],
   ['gcse-physics-3-1-4-0101', 'M1 for 1.5 ÷ 3 (or 4.5 ÷ 9)'],
-  ['gcse-physics-3-1-2-0102', 'M1 for 40 ÷ 2.0 (or 10 × 2.0)'],
+  ['gcse-physics-3-1-2-0102', 'M1 for 40 ÷ 2.0 (or 2.0 × a free fall value from 9.6 to 10)'],
   ['gcse-physics-3-4-1-0101', 'M1 for 54000 ÷ 3600 (or 0.3 ÷ 54)'],
   ['gcse-physics-3-4-1-0101', 'M1 for 300 ÷ 15 (or 0.3 ÷ 54 × 3600)'],
   ['gcse-physics-3-4-1-0102', 'M1 for 3600 ÷ 30 (or 45 ÷ 30)'],
@@ -104,6 +104,22 @@ test('no two physics motion questions feel the same', () => {
   assert.deepEqual(rank, ['gcse-physics-3-4-1-0103']);
 });
 
+// Pupils must recall the acceleration in free fall, so no question may give it away.
+test('no typical value question states the acceleration in free fall before it is answered', () => {
+  const items = setItems().filter((i) => i.topic === 'gcse-physics-3-1-2');
+  assert.equal(items.length, 6);
+  for (const i of items)
+    for (const text of [i.prompt, i.hint, ...(i.options ?? [])])
+      assert.doesNotMatch(text, /(?<![\d.])(9\.[6-9]\d*|10(\.0+)?) ?(m\/s²|m\/s\^2|N\/kg)/, i.id);
+});
+
+test('any accepted value of free fall gives the same roller coaster answer', () => {
+  const item = setItems().find((i) => i.id === 'gcse-physics-3-1-2-0102');
+  for (const freeFall of [9.6, 9.8, 9.81, 10])
+    assert.equal(String(Math.round(40 / 2 / freeFall)), item.answer.value);
+  assert.match(item.prompt, /to the nearest whole number/);
+});
+
 // Marks for every question, with the right option or the number. A changed key must fail here.
 const DESCRIBING_MOTION_KEYS = {
   'gcse-physics-3-1-2-0101': [1, 'About 3 m/s²'],
@@ -143,7 +159,7 @@ const closest = (value, options, sizes = {}) => {
 };
 const DESCRIBING_MOTION_SUMS = {
   'gcse-physics-3-1-2-0101': ([t, v], options) => closest(v / t, options),
-  'gcse-physics-3-1-2-0102': ([v, t, freeFall]) => v / t / freeFall,
+  'gcse-physics-3-1-2-0102': ([v, t]) => Math.round(v / t / 9.8),
   'gcse-physics-3-1-2-0104': ([minutes], options) =>
     closest((1.3 * minutes * 60) / 1000, options, { km: 1, m: 0.001 }),
   'gcse-physics-3-1-2-0106': ([t, p, q, r]) =>
@@ -207,7 +223,7 @@ test('the typical value questions say what the engine did not check', () => {
 // The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
 const DESCRIBING_MOTION_WORDING = {
   'gcse-physics-3-1-2-0101': 'aacb7674c41b',
-  'gcse-physics-3-1-2-0102': 'c63e13c292e8',
+  'gcse-physics-3-1-2-0102': 'a014e1138a4b',
   'gcse-physics-3-1-2-0103': '55f5d2551ac3',
   'gcse-physics-3-1-2-0104': 'b46af31d89e9',
   'gcse-physics-3-1-2-0105': '1b3d04613a75',

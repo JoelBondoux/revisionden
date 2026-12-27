@@ -41,7 +41,9 @@ describe('GCSE physics describing motion questions, as a student types the answe
     ['gcse-physics-3-1-4-0101', '0.5 m/s', true],
     ['gcse-physics-3-1-4-0103', '0.5', true],
     ['gcse-physics-3-1-2-0102', '2', true],
-    ['gcse-physics-3-1-2-0102', '2.0', true],
+    // Asked to the nearest whole number, so a decimal answer is not rounded as asked.
+    ['gcse-physics-3-1-2-0102', '2.0', false],
+    ['gcse-physics-3-1-2-0102', '2.04', false],
     ['gcse-physics-3-1-2-0102', '20', false],
     ['gcse-physics-3-4-1-0101', '20 s', true],
     ['gcse-physics-3-4-1-0101', '15', false],
