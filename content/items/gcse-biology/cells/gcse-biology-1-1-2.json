@@ -1,0 +1,198 @@
+[
+  {
+    "id": "gcse-biology-1-1-2-0101",
+    "topic": "gcse-biology-1-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-1-2-lp-electron-microscopy",
+    "expected_seconds": 60,
+    "prompt": "A scientist wants to study the detail inside a mitochondrion. How does an electron microscope compare with a light microscope for this job?",
+    "options": [
+      "It has a higher resolution but a lower magnification.",
+      "It has a lower resolution but a higher magnification.",
+      "It has a higher resolution and a higher magnification.",
+      "It has a lower resolution and a lower magnification."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Resolution is how well a microscope shows two close points as separate. Is that better or worse in an electron microscope?",
+    "explanation": "An electron microscope has a higher resolution and a higher magnification than a light microscope, so it shows sub-cellular structures in much more detail.",
+    "relies_on_facts": ["gcse-biology-fact-1-1-2-001", "gcse-biology-fact-1-1-2-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain how electron microscopy has increased our understanding of sub-cellular structures",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-1-2-001": "0c740b08ba72536a839485fe8c11c4685edb7ed0d806a64cef9156f19959a729",
+        "gcse-biology-fact-1-1-2-002": "6ecf277e528228d6f807835b1ec7deb3af8a806e01beffa43ea4830390aad680"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:39Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-1-2-0102",
+    "topic": "gcse-biology-1-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-1-2-lp-electron-microscopy",
+    "expected_seconds": 90,
+    "prompt": "In a photograph taken through a microscope, a cell is 30 mm long. The real length of the cell is 0.05 mm. Calculate the magnification.",
+    "answer": { "value": "600", "unit": "times" },
+    "verify": { "expression": "30/0.05" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 30 ÷ 0.05", "A1 for 600"],
+    "hint": "Compare the size of the image with the real size. How many times bigger is the image?",
+    "explanation": "Magnification = size of image ÷ real size = 30 ÷ 0.05 = 600. The image is 600 times as long as the real cell.",
+    "relies_on_facts": ["gcse-biology-fact-1-1-2-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain how electron microscopy has increased our understanding of sub-cellular structures",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-1-2-003": "73f9b3a71deb7af1b333828faa4e1585787947a119cebd8775077222496c49ff"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:40Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-1-2-0103",
+    "topic": "gcse-biology-1-1-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-1-1-2-lp-electron-microscopy",
+    "expected_seconds": 150,
+    "prompt": "In an electron microscope image, a mitochondrion is 40 mm long. The magnification of the image is ×20 000. Calculate the real length of the mitochondrion in micrometres (µm). 1 mm = 1000 µm.",
+    "answer": { "value": "2", "unit": "µm" },
+    "verify": { "expression": "40/20000*1000" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 40 ÷ 20 000 (or 40 × 1000)",
+      "M1 for 0.002 × 1000 (or 40 000 ÷ 20 000)",
+      "A1 for 2"
+    ],
+    "hint": "Rearrange the magnification equation to find the real size, then change the unit.",
+    "explanation": "Real size = size of image ÷ magnification = 40 ÷ 20 000 = 0.002 mm. There are 1000 µm in 1 mm, so the real length is 0.002 × 1000 = 2 µm.",
+    "relies_on_facts": ["gcse-biology-fact-1-1-2-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain how electron microscopy has increased our understanding of sub-cellular structures",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-1-2-003": "73f9b3a71deb7af1b333828faa4e1585787947a119cebd8775077222496c49ff"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:41Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

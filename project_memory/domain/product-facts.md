@@ -602,6 +602,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher).
     The owner approved all 6 on 2026-12-27, a `human-approval` check on each; they stay draft until
     the rest of the verification pipeline runs. With these, 40 of the 123 physics leaves have questions.
+- GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
+  drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on
+  2026-12-27 to fix its science and French questions and leave out its other five subjects). They
+  rest on owner-approved rows of the biology fact table, named in `relies_on_facts` and pinned; the
+  DfE line is cited for the question only. A leaf that needs a held row waits. The physics rules
+  apply: at least 3 questions for each learning point, at most half multiple choice, 1 mark each for
+  those, and a mark scheme for any calculation worth more than 1 mark.
+  - Set 1, cells and cell division: 12 draft items in `content/items/gcse-biology/cells/` on leaves
+    `gcse-biology-1-1-1`, `-1-1-2`, `-1-2-1` and `-1-2-4`, three each, waiting for the owner's
+    approval. All four leaves are in Combined Science too, so a Combined pupil gets the same items;
+    no copies are kept under `gcse-combined-science`.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
@@ -2005,7 +2016,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); TWh is also terawatt-hours or terawatt hours; m/s is also m/sec and metre(s) or meter(s) per second; km/s is also km/sec, km per second and kilometre(s) or kilometer(s) per second; a count of `forces` may end in force, contact forces or vertical forces; F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule); F53 (owner ruling 2026-12-15): a numeric item may set `answer.also_accept` (up to 3 entries of value and note; the validator allows only the exact negative of the stored value, not 0), and a typed answer matching one scores as right in Learn and Test mode, with the note shown and read aloud in Learn mode only (a braking item may accept −4 for a deceleration of 4 this way);
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); TWh is also terawatt-hours or terawatt hours; m/s is also m/sec and metre(s) or meter(s) per second; km/s is also km/sec, km per second and kilometre(s) or kilometer(s) per second; a count of `forces` may end in force, contact forces or vertical forces; µm is also μm, um, micrometre(s) and micron(s); a magnification (unit `times`) may be typed `×600`, `x600`, `600x` or `600 times`; `chromosomes` may end a count of them; F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule); F53 (owner ruling 2026-12-15): a numeric item may set `answer.also_accept` (up to 3 entries of value and note; the validator allows only the exact negative of the stored value, not 0), and a typed answer matching one scores as right in Learn and Test mode, with the note shown and read aloud in Learn mode only (a braking item may accept −4 for a deceleration of 4 this way);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,

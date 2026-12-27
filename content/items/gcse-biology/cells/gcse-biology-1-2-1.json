@@ -1,0 +1,199 @@
+[
+  {
+    "id": "gcse-biology-1-2-1-0101",
+    "topic": "gcse-biology-1-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-1-2-1-lp-mitosis",
+    "expected_seconds": 45,
+    "prompt": "Which of these happens by mitosis?",
+    "options": [
+      "Replacing damaged skin cells",
+      "Making sperm cells in the testes",
+      "Making egg cells in the ovaries",
+      "Joining of an egg and a sperm"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Mitosis makes genetically identical cells. When does the body need those?",
+    "explanation": "Mitosis is used for growth and to repair or replace cells, such as damaged skin cells. Egg and sperm cells are gametes, which are formed by meiosis. An egg and a sperm join at fertilisation.",
+    "relies_on_facts": [
+      "gcse-biology-fact-1-2-1-004",
+      "gcse-biology-fact-1-2-6-001",
+      "gcse-biology-fact-1-2-6-004"
+    ],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe the process of mitosis in growth, including the cell cycle",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-1-004": "de87885003170e44f108ee3614676ac34a6279e2c19e48901a02105e93834eda",
+        "gcse-biology-fact-1-2-6-001": "ada2900c57dc08e61ebb1ba12c35d007d40ace55c1d6042e3dca22b7c9c9e882",
+        "gcse-biology-fact-1-2-6-004": "388f6ce0a5ce5989afbb7485fc9c1d975e8df79bc4454529987e200a12e88722"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:42Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-1-0102",
+    "topic": "gcse-biology-1-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-1-lp-mitosis",
+    "expected_seconds": 60,
+    "prompt": "A human skin cell has 46 chromosomes. It divides by mitosis to produce two new cells. How many chromosomes does each new cell have?",
+    "answer": { "value": "46", "unit": "chromosomes" },
+    "verify": { "expression": "46" },
+    "marks": 1,
+    "hint": "The DNA is copied before the cell divides. How do the new cells compare genetically with each other and with the original cell?",
+    "explanation": "The DNA is copied before the cell divides, and one full copy goes to each new cell. The two new cells are genetically identical, with the same number of chromosomes as the original cell: 46.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-1-001", "gcse-biology-fact-1-2-1-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe the process of mitosis in growth, including the cell cycle",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-1-001": "6956b17549b76888984c22d970d0a5f0b36b7ace4e9cf67be26096801347e416",
+        "gcse-biology-fact-1-2-1-002": "b2e86b50b8b6656b077d86f800e09ed083d36152278d282bce75a7b5b67c2d7d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:43Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-1-0103",
+    "topic": "gcse-biology-1-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-1-lp-mitosis",
+    "expected_seconds": 90,
+    "prompt": "One cell divides by mitosis. Every new cell then divides by mitosis in the same way. How many cells are there after 4 rounds of division?",
+    "answer": { "value": "16", "unit": "cells" },
+    "verify": { "expression": "2**4" },
+    "marks": 2,
+    "mark_scheme": ["M1 for doubling each round (2, 4, 8, ...) or 2 × 2 × 2 × 2", "A1 for 16"],
+    "hint": "Each round doubles the number of cells. Write down the number after each round.",
+    "explanation": "Each cell divides to make two cells, so the number doubles every round: 2, 4, 8, 16. After 4 rounds there are 16 cells.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-1-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe the process of mitosis in growth, including the cell cycle",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-1-001": "6956b17549b76888984c22d970d0a5f0b36b7ace4e9cf67be26096801347e416"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:44Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

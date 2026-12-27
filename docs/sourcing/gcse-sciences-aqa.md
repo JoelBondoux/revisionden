@@ -364,6 +364,16 @@ verified. DfE-P3.1.1 rests on it, and so do the questions about changing velocit
 circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
 velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
 
+## Biology set 1: cells and cell division
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,
+1.1.2, 1.2.1 and 1.2.4, three each. Some started as drafts made with another AI tool (pull request 1131) and were reworked.
+
+Each cites its DfE line for the question only, because the line names the topic without stating the
+facts. The facts come from verified rows of `content/fact-tables/gcse-biology.json`, named and pinned
+on each item. Figures the rows do not state are given in the question (46 chromosomes in a human skin
+cell, the sizes and magnifications of the images, 1 mm = 1000 µm).
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

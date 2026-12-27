@@ -548,7 +548,8 @@ with a check constraint). It appears in the family data download. Existing enrol
   (joules, newtons per kilogram, watts, amps, ohms…); m/s may also be `m/sec` or metre(s) or
   meter(s) per second, km/s may also be `km/sec`, `km per second` or kilometre(s) or kilometer(s)
   per second, and a counted number of forces `2 force`, `2 contact forces` or
-  `2 vertical forces`;
+  `2 vertical forces`; GCSE biology adds µm (μm, um, micrometres, microns), a magnification (unit
+  `times`: `×600`, `x600`, `600x`, `600 times`) and a count of chromosomes;
   one list, `unitSpellings`, serves numeric and short answers). Symbols stay case-sensitive
   (`j` is not J), and a bare `C` is coulombs, never °C. A different unit (`15 cm` when the
   unit is m) or a unit on an item without one stays wrong, with one exception (F51, lead
