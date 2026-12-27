@@ -383,6 +383,12 @@ question only, and the facts come from verified rows of the biology fact table. 
 not state are given in the question (38 chromosomes in the nucleus of a cat's body cell, 4 in a fruit fly's gamete,
 and a student's enzyme timings, which are made up for the question).
 
+## Biology set 3: transport, exchange surfaces, the heart and blood
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/transport/`:
+DfE-B2.1.1, 2.2.1, 2.3.1 and 2.3.2, three each. Sourced as set 1: the DfE line is cited for the
+question only, and the facts come from verified rows of the biology fact table.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

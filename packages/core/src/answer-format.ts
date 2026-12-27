@@ -133,6 +133,24 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
       'micron',
     ],
   ),
+  // GCSE biology: surface area to volume ratio. The same number may be typed per cm (cm⁻¹), as the
+  // area for each 1 cm³ (cm²), or as a ratio to 1 (3 : 1).
+  ...same(
+    ['cm²/cm³', 'cm^2/cm^3'],
+    [
+      'cm²/cm³',
+      'cm² per cm³',
+      'cm²',
+      'cm⁻¹',
+      'cm^-1',
+      'cm-1',
+      'per cm',
+      '/cm',
+      ': 1',
+      ':1',
+      'to 1',
+    ],
+  ),
   // A magnification of 600 is usually written ×600.
   times: { before: ['×', 'x', 'X'], after: ['times', '×', 'x', 'X'] },
   ...same(['chromosomes'], ['chromosomes', 'chromosome']),

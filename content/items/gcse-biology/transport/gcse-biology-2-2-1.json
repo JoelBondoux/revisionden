@@ -1,0 +1,215 @@
+[
+  {
+    "id": "gcse-biology-2-2-1-0101",
+    "topic": "gcse-biology-2-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-2-1-lp-exchange-surfaces",
+    "expected_seconds": 90,
+    "prompt": "A cube has a surface area of 24 cm² and a volume of 8 cm³. How many cm² of surface area does it have for each 1 cm³ of its volume?",
+    "answer": { "value": "3", "unit": "cm²/cm³" },
+    "verify": { "expression": "24/8" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 24 ÷ 8", "A1 for 3"],
+    "hint": "The question is asking for the surface area to volume ratio. Which number do you divide by the other?",
+    "explanation": "Divide the surface area by the volume: 24 ÷ 8 = 3 cm² of surface area for each 1 cm³ of volume. The surface area to volume ratio is 3 : 1.",
+    "relies_on_facts": ["gcse-biology-fact-2-2-1-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain the need for exchange surfaces and a transport system in multicellular organisms in terms of surface area:volume ratio",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-2-1-002": "06a29a4d8b651f8c1c98157ce13b299afc9947ee17bd8fb27d439db36d5d5dcd"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T18:41:07Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-2-1-0102",
+    "topic": "gcse-biology-2-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-2-1-lp-exchange-surfaces",
+    "expected_seconds": 60,
+    "prompt": "An amoeba is a single-celled organism. It has no lungs and no blood. Why can it get enough oxygen by diffusion across its surface?",
+    "options": [
+      "It has a large surface area compared with its volume.",
+      "It has a small surface area compared with its volume.",
+      "It has a large volume compared with its surface area.",
+      "It has the same surface area as a larger organism."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Compare the amoeba with a much larger organism. What happens to the surface area to volume ratio as organisms get larger?",
+    "explanation": "A single-celled organism has a large surface area compared with its volume, so enough substances can diffuse across its surface to meet its needs.",
+    "relies_on_facts": ["gcse-biology-fact-2-2-1-001", "gcse-biology-fact-2-2-1-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain the need for exchange surfaces and a transport system in multicellular organisms in terms of surface area:volume ratio",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-2-1-001": "ab97ee5c0e8dd180816ec09a678fabf5ee5a11cddfa252333f41cb0942aa6c23",
+        "gcse-biology-fact-2-2-1-002": "06a29a4d8b651f8c1c98157ce13b299afc9947ee17bd8fb27d439db36d5d5dcd"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T18:41:08Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-2-1-0103",
+    "topic": "gcse-biology-2-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-2-2-1-lp-exchange-surfaces",
+    "expected_seconds": 45,
+    "prompt": "In the lungs, oxygen passes into the blood and carbon dioxide passes out of it. What are the structures where this gas exchange takes place called?",
+    "answer": {
+      "accepted": [
+        "alveoli",
+        "they are alveoli",
+        "they're alveoli",
+        "they’re alveoli",
+        "they are called alveoli",
+        "alveolus",
+        "they are alveolus",
+        "they're alveolus",
+        "they’re alveolus",
+        "they are called alveolus",
+        "air sacs",
+        "they are air sacs",
+        "they're air sacs",
+        "they’re air sacs",
+        "they are called air sacs",
+        "alveoli sacs",
+        "they are alveoli sacs",
+        "they're alveoli sacs",
+        "they’re alveoli sacs",
+        "they are called alveoli sacs",
+        "the alveoli",
+        "the alveolus",
+        "in the alveoli",
+        "at the alveoli",
+        "the air sacs",
+        "air sac",
+        "alveolar sacs"
+      ]
+    },
+    "marks": 1,
+    "hint": "There are millions of them in the lungs, and they are tiny. The word begins with a.",
+    "explanation": "In the lungs, gas exchange takes place at the alveoli.",
+    "relies_on_facts": ["gcse-biology-fact-2-2-1-005", "gcse-biology-fact-2-3-1-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain the need for exchange surfaces and a transport system in multicellular organisms in terms of surface area:volume ratio",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-2-1-005": "5d1ba7f341c7a16194084ca4fd1dd4aa0f97189cc1fa0c87715f866147ba3620",
+        "gcse-biology-fact-2-3-1-003": "8534686b4dd98ac99ec1e13e75616c502bfe8cca9c1cab57af6edc276fd0b3e2"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T18:41:09Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
