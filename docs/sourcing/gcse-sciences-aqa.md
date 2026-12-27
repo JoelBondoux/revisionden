@@ -352,6 +352,18 @@ P3.2.1 (3), P3.2.3 (3, Higher) and P3.2.4 (3). Eight are multiple choice. No pai
 **Gap, no source yet, so no question:** that a force arrow shows size and direction. The DfE
 bullet only says "represent such forces as vectors".
 
+## Physics set 4a: scalars, vectors and circular orbits
+
+**6 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.1
+(3) and 3.1.3 (3, Higher).
+
+**Scalars and vectors** are a definition result (decision 0008),
+`gcse-physics-result-scalars-and-vectors`, because the DfE names the distinction (page 36) but does not
+define it. The owner settled the exact words on 2026-12-23. The record stays draft until the lead
+records the sign-off. DfE-P3.1.1 rests on it, and so do the questions about changing velocity in a
+circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
+velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

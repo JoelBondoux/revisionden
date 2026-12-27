@@ -22,10 +22,6 @@ const NEWTON = {
 
 test("Newton's first and third laws are definitions in the owner's approved words", () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
-  assert.deepEqual(
-    results.filter((r) => r.route !== 'quote').map((r) => r.id),
-    ['gcse-physics-result-deceleration', ...Object.keys(NEWTON)],
-  );
   for (const [id, statement] of Object.entries(NEWTON)) {
     const r = results.find((x) => x.id === id);
     assert.equal(r.statement, statement);

@@ -52,6 +52,17 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
       'meter per second',
     ],
   },
+  'km/s': {
+    after: [
+      'km/s',
+      'km/sec',
+      'km per second',
+      'kilometres per second',
+      'kilometre per second',
+      'kilometers per second',
+      'kilometer per second',
+    ],
+  },
   // F25: more units content uses, as pupils spell them. Symbols are case-sensitive (mL listed).
   ...same(['°', 'degrees'], ['°', 'degrees', 'degree', 'deg']),
   ...same(['ml'], ['ml', 'mL', 'millilitres', 'millilitre', 'milliliters', 'milliliter']),

@@ -398,6 +398,25 @@ describe('a counted number of forces, and speed in words', () => {
       expect(withoutUnit(answer, 'm/s'), answer).toBe('9');
   });
 
+  it('accepts kilometres per second as km/s, km/sec and in words', () => {
+    for (const answer of [
+      '3 km/s',
+      '3km/s',
+      '3 km/sec',
+      '3 km per second',
+      '3 kilometres per second',
+      '3 kilometre per second',
+      '3 kilometers per second',
+      '3 kilometer per second',
+    ])
+      expect(withoutUnit(answer, 'km/s'), answer).toBe('3');
+  });
+
+  it('does not take another speed or an acceleration for kilometres per second', () => {
+    for (const answer of ['3 m/s', '3000 m/s', '3 km/h', '3 km', '3 km/s²', '3 Km/S'])
+      expect(withoutUnit(answer, 'km/s'), answer).toBe(answer);
+  });
+
   it('does not take an acceleration for a speed', () => {
     for (const answer of [
       '9 m/s²',
