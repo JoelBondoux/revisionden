@@ -1,0 +1,203 @@
+[
+  {
+    "id": "gcse-biology-3-2-9-0101",
+    "topic": "gcse-biology-3-2-9",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-2-9-lp-detecting-plant-disease",
+    "expected_seconds": 45,
+    "prompt": "Which set of observations most strongly suggests that a plant is diseased?",
+    "options": [
+      "Steady growth, green leaves and open flowers",
+      "Stunted growth, spotted leaves and areas of decay",
+      "Steady growth, green leaves and ripe fruit",
+      "Slow winter growth, bare branches and closed buds"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Compare each set with what you would expect to see in a healthy plant.",
+    "explanation": "Signs of disease in a plant include stunted growth, spots on leaves, areas of decay and discolouration.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-9-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.9",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe different ways plant diseases can be detected and identified, in the lab and in the field.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-9-001": "f1338f09a6b26123fe09ba21007ca1f161b28e26aaab7c9417de1386b387207c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:11Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-9-0102",
+    "topic": "gcse-biology-3-2-9",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-9-lp-detecting-plant-disease",
+    "expected_seconds": 60,
+    "prompt": "A gardener sees black spots on the leaves of a rose. What could they do in the garden to identify the disease?",
+    "options": [
+      "Measure the height of the rose every day for a week.",
+      "Water the rose more often and wait for new leaves.",
+      "Count the number of flowers on the rose each day.",
+      "Compare the spots with pictures in a gardening manual."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "The gardener needs something that shows what different plant diseases look like.",
+    "explanation": "In the field, a plant disease can be identified by comparing its signs with a gardening manual or website.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-9-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.9",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe different ways plant diseases can be detected and identified, in the lab and in the field.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-9-002": "2a50b605bc362999b7b14b2f4ab7a6fb18186741ec4585992fa3a85e035341da"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:14Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-9-0103",
+    "topic": "gcse-biology-3-2-9",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-9-lp-detecting-plant-disease",
+    "expected_seconds": 60,
+    "prompt": "A laboratory testing kit can identify the pathogen in a diseased plant. The kit contains identical antibodies, all made by a single clone of cells. What are these antibodies called?",
+    "answer": {
+      "accepted": [
+        "monoclonal antibodies",
+        "they are monoclonal antibodies",
+        "they're monoclonal antibodies",
+        "they’re monoclonal antibodies",
+        "they are called monoclonal antibodies",
+        "monoclonal antibody",
+        "they are monoclonal antibody",
+        "they're monoclonal antibody",
+        "they’re monoclonal antibody",
+        "they are called monoclonal antibody",
+        "monoclonal",
+        "they are monoclonal",
+        "they're monoclonal",
+        "they’re monoclonal",
+        "they are called monoclonal",
+        "the monoclonal antibodies",
+        "a monoclonal antibody",
+        "mono-clonal antibodies",
+        "mono clonal antibodies",
+        "monoclonals"
+      ]
+    },
+    "marks": 1,
+    "hint": "The first part of the name means “one”.",
+    "explanation": "Some laboratory testing kits contain monoclonal antibodies. These are identical antibodies made by a single clone of cells.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-9-002", "gcse-biology-fact-3-2-5-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.9",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe different ways plant diseases can be detected and identified, in the lab and in the field.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-9-002": "2a50b605bc362999b7b14b2f4ab7a6fb18186741ec4585992fa3a85e035341da",
+        "gcse-biology-fact-3-2-5-001": "a9024c0be7fc35fe8958117a53214587dd1cd6502061293a2a319fca3f9d7a85"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:16Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

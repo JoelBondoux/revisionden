@@ -67,6 +67,7 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   ...same(['°', 'degrees'], ['°', 'degrees', 'degree', 'deg']),
   ...same(['ml'], ['ml', 'mL', 'millilitres', 'millilitre', 'milliliters', 'milliliter']),
   ...same(['mg'], ['mg', 'milligrams', 'milligram']),
+  ...same(['ng'], ['ng', 'nanograms', 'nanogram']),
   ...same(['%'], ['%', 'percent', 'per cent']),
   ...same(['days'], ['days', 'day']),
   ...same(['n/m²', 'n/m^2'], ['N/m²', 'newtons per square metre', 'newtons per square meter']),

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "gcse-biology-3-2-5-0101",
+    "topic": "gcse-biology-3-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-5-lp-making-monoclonal-antibodies",
+    "expected_seconds": 60,
+    "prompt": "To make monoclonal antibodies, a mouse lymphocyte is fused with a tumour cell. Why is the new cell useful?",
+    "options": [
+      "The new cell can make many different antibodies.",
+      "The new cell can engulf and digest pathogens.",
+      "The new cell can divide and make the antibody.",
+      "The new cell can turn into any type of cell."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "What can each of the two original cells do well?",
+    "explanation": "The lymphocyte makes a particular antibody and the tumour cell divides well. The fused cell can do both.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-5-002", "gcse-biology-fact-3-2-5-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe how monoclonal antibodies are produced",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-5-002": "6871ad0329bc0abe76f453592803512c493414c5d050f9e88696dd2e3ac37fc7",
+        "gcse-biology-fact-3-2-5-003": "165b836b0dcc02da1c8e8fafa455985263e0b0dfb7357bbb0877d774c3552a6c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:11Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-5-0102",
+    "topic": "gcse-biology-3-2-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-5-lp-making-monoclonal-antibodies",
+    "expected_seconds": 45,
+    "prompt": "What name is given to the cell made by fusing a mouse lymphocyte with a tumour cell?",
+    "answer": {
+      "accepted": [
+        "hybridoma",
+        "the hybridoma",
+        "it is hybridoma",
+        "it's hybridoma",
+        "it’s hybridoma",
+        "its hybridoma",
+        "hybridoma cell",
+        "the hybridoma cell",
+        "it is hybridoma cell",
+        "it's hybridoma cell",
+        "it’s hybridoma cell",
+        "its hybridoma cell",
+        "a hybridoma",
+        "a hybridoma cell",
+        "it is a hybridoma",
+        "it is a hybridoma cell",
+        "hybridomas",
+        "hybridoma cells"
+      ]
+    },
+    "marks": 1,
+    "hint": "The start of the name is like the word for a mixture of two different things.",
+    "explanation": "A mouse lymphocyte and a tumour cell are fused to form a hybridoma cell.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-5-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe how monoclonal antibodies are produced",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-5-002": "6871ad0329bc0abe76f453592803512c493414c5d050f9e88696dd2e3ac37fc7"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:13Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-5-0103",
+    "topic": "gcse-biology-3-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-5-lp-making-monoclonal-antibodies",
+    "expected_seconds": 60,
+    "prompt": "One hybridoma cell divides many times, and the new cells are kept together. Why do all the new cells make identical antibodies?",
+    "options": [
+      "All the cells are clones of one cell.",
+      "All the cells come from different mice.",
+      "All the cells have stopped dividing.",
+      "All the cells have met the same pathogen."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "“Mono” means one. Where did all the cells come from?",
+    "explanation": "All the new cells come from one hybridoma cell, so they are clones and make the same antibody. That is why the antibodies are called monoclonal.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-5-001", "gcse-biology-fact-3-2-5-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe how monoclonal antibodies are produced",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-5-001": "a9024c0be7fc35fe8958117a53214587dd1cd6502061293a2a319fca3f9d7a85",
+        "gcse-biology-fact-3-2-5-003": "165b836b0dcc02da1c8e8fafa455985263e0b0dfb7357bbb0877d774c3552a6c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:16Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
