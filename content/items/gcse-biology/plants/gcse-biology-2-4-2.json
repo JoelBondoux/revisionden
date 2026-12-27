@@ -13,10 +13,12 @@
       "The mitochondria give the cell a larger surface area.",
       "The mitochondria store mineral ions for the plant."
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "What happens in mitochondria, and which way of moving substances needs it?",
-    "explanation": "Mitochondria release the energy needed for active transport. Root hair cells take in mineral ions by active transport.",
+    "explanation": "Aerobic respiration in the mitochondria releases the energy needed for active transport. Root hair cells take in mineral ions by active transport.",
     "relies_on_facts": ["gcse-biology-fact-2-4-2-002", "gcse-biology-fact-2-4-2-004"],
     "source_ref": "DfE GCSE biology subject content DfE-B2.4.2",
     "checked_by": ["author"],
@@ -169,7 +171,9 @@
       "Diffusion of carbon dioxide",
       "Active transport of mineral ions"
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "Which of these processes moves a substance against its concentration gradient?",
     "explanation": "Active transport needs energy from respiration, so it stops. Osmosis and diffusion do not need energy from respiration.",

@@ -625,7 +625,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   - Set 4, plant transport, and substances moved into and out of organisms: 15 draft items in
     `content/items/gcse-biology/plants/` on leaves `gcse-biology-2-2-2` and `-2-4-1` to `-2-4-4`, three
     each, waiting for the owner's approval. All five leaves are in Combined Science too. The four draft
-    transpiration rows (2-4-3-001, 2-4-4-003 to -005) are not used.
+    transpiration rows (2-4-3-001, 2-4-4-003 to -005) are not used. Three points from the owner's review
+    (sucrose, wider stomata, humidity) still need verified rows: see `docs/sourcing/gcse-sciences-aqa.md`.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come

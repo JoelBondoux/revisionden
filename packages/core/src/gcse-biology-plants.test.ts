@@ -35,8 +35,8 @@ const RIGHT: Record<string, string[]> = {
     'sugar',
     'Sugars',
     'dissolved sugars',
+    'dissolved sugar',
     'sucrose',
-    'glucose',
     'the sugars',
   ],
   'gcse-biology-2-4-1-0103': ['lignin', 'Lignin.', 'it is lignin'],
@@ -69,7 +69,7 @@ const RIGHT: Record<string, string[]> = {
 const WRONG: Record<string, string[]> = {
   'gcse-biology-2-2-2-0102': ['carbon dioxide', 'glucose'],
   'gcse-biology-2-2-2-0103': ['oxygen', 'water vapour'],
-  'gcse-biology-2-4-1-0102': ['water', 'mineral ions', 'starch'],
+  'gcse-biology-2-4-1-0102': ['water', 'mineral ions', 'starch', 'glucose', 'dissolved glucose'],
   'gcse-biology-2-4-1-0103': ['cellulose', 'sieve plates'],
   'gcse-biology-2-4-2-0102': ['volume', 'mitochondria'],
   'gcse-biology-2-4-3-0101': ['transpiration', 'osmosis'],

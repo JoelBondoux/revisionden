@@ -7,8 +7,13 @@
     "learning_point": "gcse-biology-2-4-4-lp-factors-affecting-water-uptake",
     "expected_seconds": 90,
     "prompt": "A student uses a potometer to estimate how much water a leafy shoot takes up. The shoot takes up 4.5 cm³ of water in 3 hours. Calculate the mean rate of water uptake in cm³ per hour.",
-    "answer": { "value": "1.5", "unit": "cm³ per hour" },
-    "verify": { "expression": "4.5/3" },
+    "answer": {
+      "value": "1.5",
+      "unit": "cm³ per hour"
+    },
+    "verify": {
+      "expression": "4.5/3"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 4.5 ÷ 3", "A1 for 1.5"],
     "hint": "A rate per hour is the amount taken up in one hour.",
@@ -71,17 +76,19 @@
     "difficulty": 2,
     "learning_point": "gcse-biology-2-4-4-lp-factors-affecting-water-uptake",
     "expected_seconds": 60,
-    "prompt": "A plant is moved from dim light into bright light. The temperature and air movement stay the same. What happens to its rate of transpiration?",
+    "prompt": "A well-watered plant is moved from dim light into bright light. Temperature, humidity and air movement stay the same. What usually happens to its rate of transpiration?",
     "options": [
-      "It increases because more stomata are open.",
-      "It increases because fewer stomata are open.",
-      "It decreases because more stomata are open.",
-      "It decreases because fewer stomata are open."
+      "It increases because the stomata open wider.",
+      "It increases because the stomata become narrower.",
+      "It decreases because the stomata open wider.",
+      "It decreases because the stomata become narrower."
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "What do stomata do in bright light, and what can then pass through them more easily?",
-    "explanation": "Transpiration is faster in brighter light, because more stomata are open.",
+    "explanation": "Transpiration is usually faster in brighter light, because the stomata open wider.",
     "relies_on_facts": ["gcse-biology-fact-2-4-4-002"],
     "source_ref": "DfE GCSE biology subject content DfE-B2.4.4",
     "checked_by": ["author"],
@@ -134,15 +141,17 @@
     "expected_seconds": 75,
     "prompt": "A student investigates how air movement affects the rate at which a plant takes up water. Which conditions should the student keep the same?",
     "options": [
-      "Air movement and temperature",
-      "Air movement and light intensity",
+      "Air movement, temperature and humidity",
+      "Air movement, light intensity and humidity",
       "Air movement only",
-      "Light intensity and temperature"
+      "Light intensity, temperature and humidity"
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "Only the factor being investigated should change. Which other factors affect how fast a plant takes up water?",
-    "explanation": "Light intensity and temperature also affect the rate of water uptake, so they must stay the same. Air movement is the factor the student changes.",
+    "explanation": "Light intensity, temperature and humidity also affect the rate of water uptake, so they must stay the same. Air movement is the factor the student changes.",
     "relies_on_facts": ["gcse-biology-fact-2-4-4-001"],
     "source_ref": "DfE GCSE biology subject content DfE-B2.4.4",
     "checked_by": ["author"],
