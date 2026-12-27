@@ -450,7 +450,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - GCSE Physics Newton's laws (S8, 2026-12-23): the first and third laws are definition results
   (decision 0008), `gcse-physics-result-newton-first-law` and `-newton-third-law`, in the words the
   owner approved on 2026-12-23; the DfE document names the laws but does not state them. Every
-  question on DfE-P3.2.1 or P3.2.4 relies on them. Do not reword them without the owner.
+  question on DfE-P3.2.1 or P3.2.4 relies on them. That approval is recorded as a `human-approval`
+  check on each, so both are verified. Do not reword them without the owner.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
   definition-route standard result: "When an object slows down, its acceleration in the direction
   it is moving is negative. Its deceleration is the size of that acceleration, written as a
@@ -589,8 +590,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `-1-3-1` (3) and `-2-5-2` (3). The owner approved all 13 on 2026-12-23, a `human-approval`
     check on each; they stay draft until the rest of the verification pipeline runs.
   - Set 3, forces and Newton's laws: 15 draft items in `content/items/gcse-physics/forces/` on
-    leaves `gcse-physics-2-1-1`, `-2-1-4`, `-3-2-1`, `-3-2-3` (Higher) and `-3-2-4`, three each,
-    awaiting the owner's approval. With these, 38 of the 123 physics leaves have questions.
+    leaves `gcse-physics-2-1-1`, `-2-1-4`, `-3-2-1`, `-3-2-3` (Higher) and `-3-2-4`, three each.
+    The owner approved all 15 on 2026-12-27, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these, 38 of the 123 physics leaves have
+    questions.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:

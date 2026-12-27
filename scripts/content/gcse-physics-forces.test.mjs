@@ -32,6 +32,10 @@ test("Newton's first and third laws are definitions in the owner's approved word
     assert.equal(r.route, 'definition', id);
     assert.equal(r.needs_human_approval, true, id);
     assert.ok(r.verification.checks.some((c) => c.name === 'quote-check' && c.result === 'pass'));
+    assert.equal(r.verification.status, 'verified', id);
+    const approval = r.verification.checks.find((c) => c.name === 'human-approval');
+    assert.equal(approval?.result, 'pass', id);
+    assert.equal(approval?.tool, 'human:owner', id);
     assert.equal(r.citations[0].url, DFE_SINGLE, id);
     assert.match(r.citations[0].quote, /Newton’s (First|Third) Law/, id);
   }
@@ -58,6 +62,7 @@ test('the physics forces set has 15 draft questions, every quote found and every
     assert.equal(i.verification.status, 'draft', i.id);
     if (i.type === 'multiple_choice') assert.equal(i.marks, 1, i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
   }
   assert.deepEqual(counts, PHYSICS_FORCES);
