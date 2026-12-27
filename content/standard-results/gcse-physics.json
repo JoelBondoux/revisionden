@@ -1675,6 +1675,92 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-physics-result-newton-first-law",
+      "statement": "An object stays at rest, or keeps moving at a steady speed in a straight line, unless a resultant force acts on it.",
+      "ask": "What does Newton's first law say?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces and motion (page 36)",
+          "quote": "apply Newton’s First Law to explain the motion of objects moving with uniform velocity and also objects where the speed and/or direction change",
+          "retrieved_at": "2026-12-23",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-23",
+            "at": "2026-12-23T02:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the law (page 36) but does not state it, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-23T02:02:38Z",
+            "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-newton-third-law",
+      "statement": "When two objects interact, the forces they exert on each other are equal in size, opposite in direction and of the same type.",
+      "ask": "What does Newton's third law say?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces and motion (page 37)",
+          "quote": "recall Newton’s Third Law and apply it to examples of equilibrium situations",
+          "retrieved_at": "2026-12-23",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-23",
+            "at": "2026-12-23T02:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the law (page 37) but does not state it, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-23T02:02:40Z",
+            "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,204 @@
+[
+  {
+    "id": "gcse-physics-3-2-1-0101",
+    "topic": "gcse-physics-3-2-1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-2-1-lp-newton-first-law",
+    "expected_seconds": 60,
+    "prompt": "A spacecraft is far from any star or planet and is moving in a straight line at 900 m/s. Its engines are switched off, and no resultant force acts on it. What is its speed one hour later? Give your answer in metres per second (m/s).",
+    "answer": { "value": "900", "unit": "m/s" },
+    "verify": { "expression": "900" },
+    "marks": 1,
+    "mark_scheme": ["B1 for 900"],
+    "hint": "What does Newton's first law say about a moving object when there is no resultant force?",
+    "explanation": "With no resultant force, a moving object keeps moving at a steady speed in a straight line. It does not need a force to keep it going, so the speed is still 900 m/s.",
+    "relies_on": ["gcse-physics-result-newton-first-law"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "apply Newton’s First Law to explain the motion of objects moving with uniform velocity and also objects where the speed and/or direction change",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:20:00Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the law but does not state it. The law comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T02:20:00Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T08:06:12Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-2-1-0102",
+    "topic": "gcse-physics-3-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-2-1-lp-newton-first-law",
+    "expected_seconds": 75,
+    "prompt": "An ice hockey puck slides in a straight line across a rink. It slows down and stops. Which is the correct explanation?",
+    "options": [
+      "The force that the stick gave the puck was gradually used up.",
+      "A resultant force acted in the opposite direction to its motion.",
+      "No forces acted on it, and objects with no forces on them stop.",
+      "Its weight became bigger than the force that was moving it forwards."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "What would the puck do if there were no resultant force on it?",
+    "explanation": "With no resultant force the puck would keep moving at a steady speed. It slowed down, so there was a resultant force on it. Friction and air resistance act against its motion, and this slows it down. The push from the stick stopped acting as soon as the puck left the stick.",
+    "relies_on": ["gcse-physics-result-newton-first-law"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "apply Newton’s First Law to explain the motion of objects moving with uniform velocity and also objects where the speed and/or direction change",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "National curriculum in England: science programmes of study",
+        "document_ref": "Key stage 3, September 2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7d563de5274a2af0ae2ffa/SECONDARY_national_curriculum_-_Science_220714.pdf",
+        "location": "Physics: Forces (page 10)",
+        "quote": "rubbing and friction between surfaces",
+        "retrieved_at": "2026-12-23",
+        "supports": ["explanation"],
+        "sha256": "8ec1ebae9fb00a6fff85a81e489117f036228106186aa8ab59486994ca0f6b42"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "National curriculum in England: science programmes of study",
+        "document_ref": "Key stage 3, September 2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7d563de5274a2af0ae2ffa/SECONDARY_national_curriculum_-_Science_220714.pdf",
+        "location": "Physics: Forces (page 10)",
+        "quote": "resistance to motion of air and water",
+        "retrieved_at": "2026-12-23",
+        "supports": ["explanation"],
+        "sha256": "8ec1ebae9fb00a6fff85a81e489117f036228106186aa8ab59486994ca0f6b42"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:20:00Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the law but does not state it. The law comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T08:06:14Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 10 (sha256 8ec1ebae9fb00a6fff85a81e489117f036228106186aa8ab59486994ca0f6b42); citation 3: found on page 10 (sha256 8ec1ebae9fb00a6fff85a81e489117f036228106186aa8ab59486994ca0f6b42)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-2-1-0103",
+    "topic": "gcse-physics-3-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-2-1-lp-newton-first-law",
+    "expected_seconds": 75,
+    "prompt": "A car goes around a roundabout at a steady speed of 6 m/s. Is there a resultant force on the car?",
+    "options": [
+      "No, because its speed is not changing",
+      "No, because its driving force balances the friction",
+      "Yes, because a moving object always needs a resultant force",
+      "Yes, because its direction of motion is changing"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Newton's first law is about steady speed and one other thing. Does the car have both?",
+    "explanation": "With no resultant force, the car would keep going at a steady speed in a straight line. Its speed is steady but it is not moving in a straight line, so there must be a resultant force on it.",
+    "relies_on": ["gcse-physics-result-newton-first-law"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 36)",
+        "quote": "apply Newton’s First Law to explain the motion of objects moving with uniform velocity and also objects where the speed and/or direction change",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T02:20:00Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The quoted DfE text names the law but does not state it. The law comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T02:09:46Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

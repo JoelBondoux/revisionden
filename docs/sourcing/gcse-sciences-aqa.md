@@ -332,6 +332,26 @@ these gov.uk documents the same day, all under the Open Government Licence v3.0:
 - That the tides are predictable. EN-1 page 38 says only "relatively predictable", so no question
   uses it.
 
+## Physics understanding, set 3: forces and Newton's laws (2026-12-23)
+
+15 draft questions, written by hand, in `content/items/gcse-physics/forces/`: DfE-P2.1.1 (3), P2.1.4 (3),
+P3.2.1 (3), P3.2.3 (3, Higher) and P3.2.4 (3). Eight are multiple choice. No paid model check was run.
+
+- **Newton's first and third laws.** The DfE document names both (pages 36 and 37) but states
+  neither. No official source we may use states them well enough: the key stage 3 programme of
+  study does not say "resultant". So each is a definition result (decision 0008),
+  `gcse-physics-result-newton-first-law` and `gcse-physics-result-newton-third-law`, resting on
+  the DfE bullet that names it. The owner approved both wordings on 2026-12-23. The records stay
+  draft until the lead records that approval.
+- **Non-contact forces:** the key stage 3 programme of study (page 11) lists gravity, magnets and
+  static electricity. The DfE bullet names friction and the normal contact force as contact forces.
+- **Friction and air resistance:** the key stage 3 programme of study, page 10 (not page 11).
+- **Inertial mass:** the DfE bullet runs over two pages, so it is cited as two exact quotes (pages
+  36 and 37). It gives inertial mass as force over acceleration.
+
+**Gap, no source yet, so no question:** that a force arrow shows size and direction. The DfE
+bullet only says "represent such forces as vectors".
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

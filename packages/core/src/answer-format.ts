@@ -42,7 +42,16 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   minutes: { after: ['minutes', 'minute', 'mins', 'min'] },
   hours: { after: ['hours', 'hour', 'hrs', 'hr', 'h'] },
   'km/h': { after: ['km/h', 'kph', 'km per hour'] },
-  'm/s': { after: ['m/s', 'metres per second'] },
+  'm/s': {
+    after: [
+      'm/s',
+      'm/sec',
+      'metres per second',
+      'metre per second',
+      'meters per second',
+      'meter per second',
+    ],
+  },
   // F25: more units content uses, as pupils spell them. Symbols are case-sensitive (mL listed).
   ...same(['°', 'degrees'], ['°', 'degrees', 'degree', 'deg']),
   ...same(['ml'], ['ml', 'mL', 'millilitres', 'millilitre', 'milliliters', 'milliliter']),
@@ -96,6 +105,8 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   ...same(['kg m/s'], ['kg m/s', 'kgm/s', 'kg·m/s']),
   // F49: magnetic flux density (S8 #907). T is case-sensitive: a lower-case t is not a tesla.
   ...same(['t'], ['T', 'teslas', 'tesla']),
+  // S8's counting questions ("How many of these are contact forces?"): the number, then the noun.
+  ...same(['forces'], ['forces', 'force', 'contact forces', 'vertical forces']),
   // S8's UK electricity questions, whose prompts say "terawatt-hours (TWh)".
   ...same(['twh'], ['TWh', 'terawatt-hours', 'terawatt-hour', 'terawatt hours', 'terawatt hour']),
 };
