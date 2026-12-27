@@ -600,6 +600,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   - Set 4a, scalars, vectors and circular orbits: 6 draft items in
     `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher),
     awaiting the owner's approval. With these, 40 of the 123 physics leaves have questions.
+  - Set 4b, describing motion: 12 draft items in `content/items/gcse-physics/motion/` on leaves
+    `gcse-physics-3-1-2` (6), `-3-1-4` (3) and `-3-4-1` (3), awaiting the owner's approval. With
+    these, 43 of the 123 physics leaves have questions. Typical values used: free fall about
+    9.8 m/s² (9.6 to 10 is marked right), walking about 1.3 m/s, cycling 4.5 to 6.7 m/s.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:

@@ -258,9 +258,9 @@ and third laws, and scalars and vectors, whose wording the owner approved on 202
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. `content/items/gcse-physics/energy/`, `energy-resources/`,
-`forces/` and `motion/` hold the understanding questions written by hand (58 draft items: 24 on energy
+`forces/` and `motion/` hold the understanding questions written by hand (70 draft items: 24 on energy
 stores and transfers, 13 on energy resources and choosing equations, 15 on forces and Newton's laws, 6
-on scalars, vectors and circular orbits). Record:
+on scalars, vectors and circular orbits, 12 on describing motion). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula

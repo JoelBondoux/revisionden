@@ -53,8 +53,9 @@ test('multiple choice in the physics describing motion set does not give the ans
 const OTHER_METHODS = [
   ['gcse-physics-3-1-4-0101', 'M1 for (2.8 + 3.1 + 3.1) ÷ 3 (or 3 × 1.5)'],
   ['gcse-physics-3-1-4-0101', 'M1 for 1.5 ÷ 3 (or 4.5 ÷ 9)'],
-  ['gcse-physics-3-4-1-0101', 'M1 for 108000 ÷ 3600 (or 108 × 5.00 ÷ 3600)'],
-  ['gcse-physics-3-4-1-0101', 'A1 for 30 (or 0.15 km)'],
+  ['gcse-physics-3-1-2-0102', 'M1 for 40 ÷ 2.0 (or 10 × 2.0)'],
+  ['gcse-physics-3-4-1-0101', 'M1 for 54000 ÷ 3600 (or 0.3 ÷ 54)'],
+  ['gcse-physics-3-4-1-0101', 'M1 for 300 ÷ 15 (or 0.3 ÷ 54 × 3600)'],
   ['gcse-physics-3-4-1-0102', 'M1 for 3600 ÷ 30 (or 45 ÷ 30)'],
   ['gcse-physics-3-4-1-0102', 'M1 for 45 × 120 (or 1.5 × 3600)'],
 ];
@@ -91,10 +92,22 @@ test('physics describing motion: the values in a question match in significant f
   }
 });
 
+// The owner's rule: no two questions may feel the same. Only one question asks which of four things
+// is fastest, and no two open with the same four words.
+test('no two physics motion questions feel the same', () => {
+  const motion = content.items
+    .map(({ data }) => data)
+    .filter((i) => /^gcse-physics-3-(1-[1-4]|4-1)$/.test(i.topic) && !i.template);
+  const openings = motion.map((i) => i.prompt.split(' ').slice(0, 4).join(' '));
+  assert.equal(new Set(openings).size, motion.length, openings.join('\n'));
+  const rank = motion.filter((i) => /fastest|has the greatest/.test(i.prompt)).map((i) => i.id);
+  assert.deepEqual(rank, ['gcse-physics-3-4-1-0103']);
+});
+
 // Marks for every question, with the right option or the number. A changed key must fail here.
 const DESCRIBING_MOTION_KEYS = {
   'gcse-physics-3-1-2-0101': [1, 'About 3 m/s²'],
-  'gcse-physics-3-1-2-0102': [1, 'A sprinter who reaches 8.0 m/s in 2.0 s'],
+  'gcse-physics-3-1-2-0102': [2, '2'],
   'gcse-physics-3-1-2-0103': [1, '9.8'],
   'gcse-physics-3-1-2-0104': [1, 'About 1.6 km'],
   'gcse-physics-3-1-2-0105': [1, '5.6'],
@@ -102,7 +115,7 @@ const DESCRIBING_MOTION_KEYS = {
   'gcse-physics-3-1-4-0101': [3, '0.5'],
   'gcse-physics-3-1-4-0102': [1, 'From 10 s to 20 s'],
   'gcse-physics-3-1-4-0103': [4, '0.5'],
-  'gcse-physics-3-4-1-0101': [3, '150'],
+  'gcse-physics-3-4-1-0101': [3, '20'],
   'gcse-physics-3-4-1-0102': [3, '5.4'],
   'gcse-physics-3-4-1-0103': [1, 'One that travels 1.5 km in 1 minute'],
 };
@@ -130,6 +143,7 @@ const closest = (value, options, sizes = {}) => {
 };
 const DESCRIBING_MOTION_SUMS = {
   'gcse-physics-3-1-2-0101': ([t, v], options) => closest(v / t, options),
+  'gcse-physics-3-1-2-0102': ([v, t, freeFall]) => v / t / freeFall,
   'gcse-physics-3-1-2-0104': ([minutes], options) =>
     closest((1.3 * minutes * 60) / 1000, options, { km: 1, m: 0.001 }),
   'gcse-physics-3-1-2-0106': ([t, p, q, r]) =>
@@ -137,7 +151,7 @@ const DESCRIBING_MOTION_SUMS = {
   'gcse-physics-3-1-4-0101': ([d, a, b, c]) => d / ((a + b + c) / 3),
   'gcse-physics-3-1-4-0102': (n) => largest([n[4] - n[2], n[6] - n[4], n[8] - n[6], n[10] - n[8]]),
   'gcse-physics-3-1-4-0103': ([card, t1, gap, t2]) => (card / t2 - card / t1) / gap,
-  'gcse-physics-3-4-1-0101': ([v, t]) => ((v * 1000) / 3600) * t,
+  'gcse-physics-3-4-1-0101': ([v, d]) => d / ((v * 1000) / 3600),
   'gcse-physics-3-4-1-0102': ([mm, s, hours]) => (mm * ((hours * 3600) / s)) / 1000,
 };
 
@@ -192,8 +206,8 @@ test('the typical value questions say what the engine did not check', () => {
 
 // The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
 const DESCRIBING_MOTION_WORDING = {
-  'gcse-physics-3-1-2-0101': 'a8d859dc31e1',
-  'gcse-physics-3-1-2-0102': 'c326e6ecf6d8',
+  'gcse-physics-3-1-2-0101': 'aacb7674c41b',
+  'gcse-physics-3-1-2-0102': 'c63e13c292e8',
   'gcse-physics-3-1-2-0103': '55f5d2551ac3',
   'gcse-physics-3-1-2-0104': 'b46af31d89e9',
   'gcse-physics-3-1-2-0105': '1b3d04613a75',
@@ -201,9 +215,9 @@ const DESCRIBING_MOTION_WORDING = {
   'gcse-physics-3-1-4-0101': 'ae8a471125d7',
   'gcse-physics-3-1-4-0102': '7255d0c26eec',
   'gcse-physics-3-1-4-0103': 'ff82e61bff18',
-  'gcse-physics-3-4-1-0101': '878b4e50b859',
+  'gcse-physics-3-4-1-0101': '1a4504fd8ced',
   'gcse-physics-3-4-1-0102': '8dd9fbddb0fa',
-  'gcse-physics-3-4-1-0103': '34fdcace096e',
+  'gcse-physics-3-4-1-0103': '48ca7089071a',
 };
 
 test('every physics describing motion question keeps its agreed wording and mark scheme', () => {

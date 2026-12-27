@@ -40,8 +40,11 @@ describe('GCSE physics describing motion questions, as a student types the answe
     ['gcse-physics-3-1-2-0105', '30', false],
     ['gcse-physics-3-1-4-0101', '0.5 m/s', true],
     ['gcse-physics-3-1-4-0103', '0.5', true],
-    ['gcse-physics-3-4-1-0101', '150 m', true],
-    ['gcse-physics-3-4-1-0101', '540', false],
+    ['gcse-physics-3-1-2-0102', '2', true],
+    ['gcse-physics-3-1-2-0102', '2.0', true],
+    ['gcse-physics-3-1-2-0102', '20', false],
+    ['gcse-physics-3-4-1-0101', '20 s', true],
+    ['gcse-physics-3-4-1-0101', '15', false],
     ['gcse-physics-3-4-1-0102', '5.4 m', true],
   ])('%s: "%s" is marked right: %s', (id, typed, expected) => {
     expect(number(id, typed)).toBe(expected);
@@ -72,7 +75,8 @@ describe('GCSE physics describing motion questions, more forms a student may typ
     ['gcse-physics-3-1-2-0105', '20'],
     ['gcse-physics-3-1-4-0101', '4.5'],
     ['gcse-physics-3-1-4-0103', '1.5'],
-    ['gcse-physics-3-4-1-0101', '540'],
+    ['gcse-physics-3-1-2-0102', '80'],
+    ['gcse-physics-3-4-1-0101', '5.6'],
     ['gcse-physics-3-4-1-0102', '5400'],
   ])('%s: marks "%s" wrong', (id, typed) => {
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
@@ -85,7 +89,9 @@ describe('GCSE physics describing motion questions, units in words and short sen
     ['gcse-physics-3-1-2-0105', '5.6 metres per second'],
     ['gcse-physics-3-1-4-0101', '0.5 metres per second'],
     ['gcse-physics-3-1-4-0103', '0.5 metres per second squared'],
-    ['gcse-physics-3-4-1-0101', '150 metres'],
+    ['gcse-physics-3-1-2-0105', '5 m/sec'],
+    ['gcse-physics-3-1-2-0105', '5 metre per second'],
+    ['gcse-physics-3-4-1-0101', '20 seconds'],
     ['gcse-physics-3-4-1-0102', '5.4 metres'],
   ])('%s: marks "%s" right', (id, typed) => {
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(true);

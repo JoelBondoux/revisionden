@@ -7,9 +7,9 @@
     "learning_point": "gcse-physics-3-1-2-lp-everyday-accelerations",
     "expected_seconds": 75,
     "prompt": "A family car takes about 10 seconds to go from rest to 27 m/s. Which is the best estimate of its average acceleration?",
-    "options": ["About 0.3 m/s²", "About 3 m/s²", "About 30 m/s²", "About 300 m/s²"],
+    "options": ["About 300 m/s²", "About 30 m/s²", "About 3 m/s²", "About 0.3 m/s²"],
     "answer": {
-      "option": 1
+      "option": 2
     },
     "marks": 1,
     "hint": "By how much does the velocity change in each second?",
@@ -69,26 +69,24 @@
   {
     "id": "gcse-physics-3-1-2-0102",
     "topic": "gcse-physics-3-1-2",
-    "type": "multiple_choice",
+    "type": "numeric",
     "difficulty": 2,
     "learning_point": "gcse-physics-3-1-2-lp-everyday-accelerations",
-    "expected_seconds": 120,
-    "prompt": "Which of these has the greatest average acceleration as it starts to move from rest?",
-    "options": [
-      "A train that reaches 30 m/s in 60 s",
-      "A bus that reaches 12 m/s in 10 s",
-      "A car that reaches 24 m/s in 8.0 s",
-      "A sprinter who reaches 8.0 m/s in 2.0 s"
-    ],
+    "expected_seconds": 100,
+    "prompt": "A roller coaster train is launched from rest along a straight, level track. It reaches 40 m/s in 2.0 s. How many times as big as the acceleration in free fall is its average acceleration? Use 10 m/s² for the acceleration in free fall. Give your answer as a number.",
     "answer": {
-      "option": 3
+      "value": "2"
     },
-    "marks": 1,
-    "hint": "The highest final speed does not always win. How long does each one take to get there?",
-    "explanation": "Acceleration = change in velocity ÷ time. Train: 30 ÷ 60 = 0.5 m/s². Bus: 12 ÷ 10 = 1.2 m/s². Car: 24 ÷ 8.0 = 3 m/s². Sprinter: 8.0 ÷ 2.0 = 4 m/s². The sprinter has the greatest acceleration but the lowest final speed.",
+    "verify": {
+      "expression": "40/2/10"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 40 ÷ 2.0 (or 10 × 2.0)", "A1 for 2"],
+    "hint": "Work out the average acceleration of the train first.",
+    "explanation": "Average acceleration = change in velocity ÷ time = 40 ÷ 2.0 = 20 m/s². The acceleration in free fall is about 10 m/s², and 20 ÷ 10 = 2, so the train's average acceleration is 2 times as big.",
     "relies_on": ["gcse-physics-result-acceleration"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.1.2",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -124,15 +122,23 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
-          "at": "2026-12-23T02:41:27Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "at": "2026-12-27T07:46:16Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equation is the quoted DfE text. The figures, including the rounded value for free fall, are given in the question."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T07:46:16Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T02:41:37Z",
+          "at": "2026-12-27T07:46:17Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

@@ -6,22 +6,17 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-3-4-1-lp-converting-units-and-rates",
     "expected_seconds": 120,
-    "prompt": "A train travels at a steady speed of 108 km/h. How far does it travel in 5.00 seconds? Give your answer in metres (m).",
-    "answer": {
-      "value": "150",
-      "unit": "m"
-    },
-    "verify": {
-      "expression": "108*1000/3600*5"
-    },
+    "prompt": "A drone flies in a straight line at a steady 54 km/h. How many seconds does it take to fly 300 m? Give your answer in seconds (s).",
+    "answer": { "value": "20", "unit": "s" },
+    "verify": { "expression": "300/(54*1000/3600)" },
     "marks": 3,
     "mark_scheme": [
-      "M1 for 108000 ÷ 3600 (or 108 × 5.00 ÷ 3600)",
-      "A1 for 30 (or 0.15 km)",
-      "A1 for 150"
+      "M1 for 54000 ÷ 3600 (or 0.3 ÷ 54)",
+      "M1 for 300 ÷ 15 (or 0.3 ÷ 54 × 3600)",
+      "A1 for 20"
     ],
-    "hint": "Change the speed into metres per second before you use the time.",
-    "explanation": "108 km is 108000 m and 1 hour is 3600 s, so the speed is 108000 ÷ 3600 = 30 m/s. In 5.00 s the train travels 30 × 5.00 = 150 m.",
+    "hint": "The speed uses kilometres and hours, but the distance is in metres. Change the speed into metres per second first.",
+    "explanation": "54 km is 54000 m and 1 hour is 3600 s, so the speed is 54000 ÷ 3600 = 15 m/s. Time = distance ÷ speed = 300 ÷ 15 = 20 s.",
     "relies_on": ["gcse-physics-result-distance-speed-time"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.1",
     "checked_by": ["maths-engine", "author"],
@@ -60,7 +55,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
-          "at": "2026-12-23T02:41:27Z",
+          "at": "2026-12-27T07:46:16Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
         },
         {
@@ -68,7 +63,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T05:30:18Z",
+          "at": "2026-12-27T07:46:16Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -76,7 +71,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T02:41:51Z",
+          "at": "2026-12-27T07:46:18Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -90,13 +85,8 @@
     "learning_point": "gcse-physics-3-4-1-lp-converting-units-and-rates",
     "expected_seconds": 120,
     "prompt": "A snail moves 45 mm in 30 s. At this rate, how far would it move in 1 hour? Give your answer in metres (m).",
-    "answer": {
-      "value": "5.4",
-      "unit": "m"
-    },
-    "verify": {
-      "expression": "45*(3600/30)/1000"
-    },
+    "answer": { "value": "5.4", "unit": "m" },
+    "verify": { "expression": "45*(3600/30)/1000" },
     "marks": 3,
     "mark_scheme": [
       "M1 for 3600 ÷ 30 (or 45 ÷ 30)",
@@ -163,15 +153,13 @@
     "options": [
       "One that travels at 72 km/h",
       "One that travels at 22 m/s",
-      "One that travels 1.5 km in 1 minute",
-      "One that travels 45 m in 3.0 seconds"
+      "One that travels 45 m in 3.0 seconds",
+      "One that travels 1.5 km in 1 minute"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "hint": "Change all four into the same unit, such as metres per second.",
-    "explanation": "In metres per second: 72 km/h is 72000 ÷ 3600 = 20 m/s; the second is 22 m/s; 1.5 km in 1 minute is 1500 ÷ 60 = 25 m/s; and 45 m in 3.0 s is 15 m/s. The third vehicle is the fastest, even though 72 is the biggest number.",
+    "explanation": "In metres per second: 72 km/h is 72000 ÷ 3600 = 20 m/s; the second is 22 m/s; 45 m in 3.0 s is 45 ÷ 3.0 = 15 m/s; and 1.5 km in 1 minute is 1500 ÷ 60 = 25 m/s. The fourth vehicle is the fastest, even though 72 is the biggest number.",
     "relies_on": ["gcse-physics-result-distance-speed-time"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.1",
     "checked_by": ["author"],
@@ -218,7 +206,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T02:41:54Z",
+          "at": "2026-12-27T07:46:18Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
