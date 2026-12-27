@@ -1,0 +1,200 @@
+[
+  {
+    "id": "gcse-biology-2-1-1-0101",
+    "topic": "gcse-biology-2-1-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-1-1-lp-transport-into-cells",
+    "expected_seconds": 60,
+    "prompt": "The concentration of nitrate ions is higher inside a root hair cell than in the soil water around it. The cell still takes in more nitrate ions, using energy from respiration. Which process moves the ions into the cell?",
+    "answer": {
+      "accepted": [
+        "active transport",
+        "the active transport",
+        "it is active transport",
+        "it's active transport",
+        "it’s active transport",
+        "its active transport",
+        "by active transport",
+        "active transportation",
+        "through active transport",
+        "active transport moves them",
+        "active transport moves the ions"
+      ]
+    },
+    "marks": 1,
+    "hint": "The ions are moving against the concentration gradient. Can diffusion do that?",
+    "explanation": "Active transport moves substances from a more dilute solution to a more concentrated solution, against the concentration gradient. It needs energy from respiration.",
+    "relies_on_facts": ["gcse-biology-fact-2-1-1-005", "gcse-biology-fact-2-1-1-006"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how substances are transported into and out of cells through diffusion, osmosis and active transport.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-1-1-005": "f07070cfb7db5ca2c35d12774ae25cb840b23961d72d129211aad2922daf87bb",
+        "gcse-biology-fact-2-1-1-006": "9d7958e4c2307027cd2f04a159c5f56c718485ba16b08dd08db0a7732312ffe4"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T17:41:52Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T17:41:53Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-1-1-0102",
+    "topic": "gcse-biology-2-1-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-1-1-lp-transport-into-cells",
+    "expected_seconds": 45,
+    "prompt": "Water moves through a partially permeable membrane from a dilute solution to a more concentrated solution. What is the name of this process?",
+    "answer": {
+      "accepted": [
+        "osmosis",
+        "the osmosis",
+        "it is osmosis",
+        "it's osmosis",
+        "it’s osmosis",
+        "its osmosis",
+        "by osmosis",
+        "osmosis of water",
+        "water osmosis"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is a special kind of diffusion that has its own name.",
+    "explanation": "Osmosis is the diffusion of water from a dilute solution to a more concentrated solution through a partially permeable membrane.",
+    "relies_on_facts": ["gcse-biology-fact-2-1-1-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how substances are transported into and out of cells through diffusion, osmosis and active transport.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-1-1-004": "62cf611dd6f2a9aae73d8cdc6e02916d50dea386cb3f376e226b8320a79468d9"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T17:41:52Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T17:41:54Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-1-1-0103",
+    "topic": "gcse-biology-2-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-1-1-lp-transport-into-cells",
+    "expected_seconds": 60,
+    "prompt": "Oxygen diffuses into a cell through its membrane. Which one of these changes, on its own, would make the oxygen diffuse more slowly?",
+    "options": [
+      "A larger surface area of the membrane",
+      "A higher temperature",
+      "A smaller difference in oxygen concentration",
+      "A greater difference in oxygen concentration"
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Think about what makes diffusion faster, then look for the opposite.",
+    "explanation": "Diffusion is faster when the difference in concentration is greater, when the temperature is higher or when the surface area of the membrane is larger. A smaller difference in concentration makes it slower.",
+    "relies_on_facts": ["gcse-biology-fact-2-1-1-007"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how substances are transported into and out of cells through diffusion, osmosis and active transport.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-1-1-007": "616c9c960982ab16d375c740cf7d0a338215d2de5b4acbf032a481236489d3cc"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T17:41:52Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T17:41:55Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
