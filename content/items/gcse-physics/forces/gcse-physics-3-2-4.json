@@ -6,7 +6,7 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-3-2-4-lp-newton-third-law",
     "expected_seconds": 90,
-    "prompt": "A basket of flowers hangs at rest from a chain. The chain pulls up on the basket. By Newton's third law, which force pairs with this one?",
+    "prompt": "A basket of flowers hangs at rest from a chain, which is fixed to a hook. The chain pulls up on the basket. By Newton's third law, which force pairs with this one?",
     "options": [
       "The weight of the basket",
       "The pull of the hook up on the chain",

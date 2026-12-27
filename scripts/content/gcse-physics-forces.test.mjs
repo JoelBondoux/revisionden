@@ -170,7 +170,7 @@ const FORCES_WORDING = {
   'gcse-physics-3-2-3-0101': 'd8bedba6315b',
   'gcse-physics-3-2-3-0102': '59691f7bb6dd',
   'gcse-physics-3-2-3-0103': 'ef9bc25c1126',
-  'gcse-physics-3-2-4-0101': 'd6f9e7c3d6b0',
+  'gcse-physics-3-2-4-0101': '56691d7c6c63',
   'gcse-physics-3-2-4-0102': 'fda51c978dec',
   'gcse-physics-3-2-4-0103': '1d61301213f8',
 };
