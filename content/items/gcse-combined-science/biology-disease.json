@@ -1,0 +1,686 @@
+[
+  {
+    "id": "gcse-comb-bio-health-01",
+    "topic": "gcse-biology-3-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-comb-bio-health-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which four groups of microorganisms can cause communicable diseases in animals and plants?",
+    "options": [
+      "Viruses, bacteria, protists and fungi",
+      "Only bacteria and viruses",
+      "Red blood cells, platelets, enzymes and hormones",
+      "Minerals, vitamins, carbohydrates and lipids"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "All four pathogen types are listed together in the DfE Biology content.",
+    "explanation": "Communicable diseases are caused by pathogens: viruses, bacteria, protists, and fungi.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12; PDF page 12)",
+        "quote": "explain how communicable diseases (caused by viruses, bacteria, protists and fungi) are spread in animals and plants",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-health)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:28:23Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:28:51Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "citation 1: found on page 12 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-health-02",
+    "topic": "gcse-biology-3-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-bio-health-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In medicine discovery and development, how does preclinical testing relate to clinical testing?",
+    "options": [
+      "Preclinical testing takes place before clinical testing in humans",
+      "Preclinical testing takes place after the medicine is sold in pharmacies",
+      "Clinical testing is always completed before preclinical testing",
+      "Preclinical testing only involves interviewing patients"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Preclinical means before clinical trials on people.",
+    "explanation": "In the discovery and development of potential new medicines, preclinical testing comes before clinical testing in humans.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12; PDF page 12)",
+        "quote": "describe the process of discovery and development of potential new medicines, including preclinical and clinical testing",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-health)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:49:51Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:50:08Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "citation 1: found on page 12 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-health-03",
+    "topic": "gcse-biology-3-4-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-bio-health-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which set of conditions are examples of non-communicable human diseases named in the DfE content?",
+    "options": [
+      "Cardiovascular diseases, many forms of cancer, and type 2 diabetes",
+      "HIV/AIDS, measles, and malaria",
+      "Influenza, salmonella, and cholera",
+      "Tobacco mosaic virus and rose black spot"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Non-communicable diseases cannot be spread from person to person.",
+    "explanation": "Cardiovascular diseases, many cancers, and type 2 diabetes are non-communicable diseases influenced by multiple factors.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 13; PDF page 13)",
+        "quote": "recall that many non-communicable human diseases are caused by the interaction of a number of factors. To include cardiovascular diseases, many forms of cancer, some lung and liver diseases and diseases influenced by nutrition, including type 2 diabetes",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-health)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:28:25Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:28:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "citation 1: found on page 13 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-health-04",
+    "topic": "gcse-biology-1-4-5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-comb-bio-health-lp-1",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "A circular clear zone around an antibiotic disc on an agar plate has a radius of 5 mm. Using π = 3.14, calculate the cross-sectional area of the clear zone, in mm².",
+    "answer": {
+      "value": "78.5",
+      "unit": "mm^2"
+    },
+    "verify": {
+      "expression": "314/100 * 5^2"
+    },
+    "exact": {
+      "quantity": "area"
+    },
+    "marks": 1,
+    "hint": "Use area of a circle = π × r².",
+    "explanation": "Area = 3.14 × 5² = 3.14 × 25 = 78.5 mm².",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 13; PDF page 13)",
+        "quote": "calculate cross-sectional areas of bacterial cultures and clear agar jelly using πr 2 (5c)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-health)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:29:27Z",
+          "notes": "model answered \"78.5 mm²\"; expected \"78.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:29:59Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "mm^2 is a unit of area"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "citation 1: found on page 13 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-homeostasis-01",
+    "topic": "gcse-biology-4-1-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-comb-bio-homeostasis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why is a reflex action automatic and rapid compared with a conscious response?",
+    "options": [
+      "The reflex arc bypasses the brain, passing impulses from sensory to motor neurones via a relay neurone in the spinal cord",
+      "The reflex arc routes impulses through the brain so you can decide consciously how to respond",
+      "The reflex arc uses only motor neurones and does not involve sensory receptors or sensory neurones",
+      "The reflex arc sends impulses from the effector back to the receptor before a response happens"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the shortest pathway from receptor to effector.",
+    "explanation": "A spinal reflex arc routes impulses through a relay neurone in the spinal cord, bypassing the brain for a rapid automatic response.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 13; PDF page 13)",
+        "quote": "explain how the structure of a reflex arc is related to its function",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-homeostasis)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "citation 1: found on page 13 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-sonnet-5",
+          "at": "2026-12-27T07:19:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:20:20Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-homeostasis-02",
+    "topic": "gcse-biology-4-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-bio-homeostasis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which hormone controls metabolic rate in the body as part of a negative feedback system?",
+    "options": ["Thyroxine", "Insulin", "Oestrogen", "Testosterone"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Produced by the thyroid gland; regulated by TSH via negative feedback.",
+    "explanation": "Thyroxine regulates metabolic rate and is controlled by negative feedback.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 13; PDF page 13)",
+        "quote": "explain the roles of thyroxine and adrenaline in the body, including thyroxine as an example of a negative feedback system",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-homeostasis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:29:48Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:30:23Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:19:14Z",
+          "notes": "citation 1: found on page 13 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:19:14Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-homeostasis-03",
+    "topic": "gcse-biology-4-2-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-bio-homeostasis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which four hormones interact to control the human menstrual cycle?",
+    "options": [
+      "FSH, LH, oestrogen and progesterone",
+      "Adrenaline, thyroxine, insulin and glucagon",
+      "Auxin, gibberellin, ethene and amylase",
+      "Pepsin, lipase, trypsin and bile"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Two come from the pituitary gland and two from the ovaries.",
+    "explanation": "FSH, LH, oestrogen, and progesterone coordinate egg maturation, ovulation, and the uterus lining.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14; PDF page 14)",
+        "quote": "explain the interactions of FSH, LH, oestrogen and progesterone in the control of the menstrual cycle",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-homeostasis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:30:31Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:30:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:19:14Z",
+          "notes": "citation 1: found on page 14 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:19:14Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-homeostasis-04",
+    "topic": "gcse-biology-4-4-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-comb-bio-homeostasis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why is maintaining a constant internal environment (homeostasis) important for human cells?",
+    "options": [
+      "It keeps internal conditions within narrow limits so enzymes and cell processes function properly despite external changes",
+      "It stops all chemical reactions in the cytoplasm",
+      "It prevents red blood cells from carrying oxygen",
+      "It makes body temperature equal to the outside air temperature"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Enzymes denature if temperature or pH moves outside their optimum range.",
+    "explanation": "Homeostasis keeps internal conditions optimal for enzyme activity and cell function despite internal and external changes.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14; PDF page 14)",
+        "quote": "explain the importance of maintaining a constant internal environment in response to internal and external change",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-homeostasis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:30:43Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:31:08Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:19:14Z",
+          "notes": "citation 1: found on page 14 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:19:14Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

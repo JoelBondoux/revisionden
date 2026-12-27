@@ -1,0 +1,664 @@
+[
+  {
+    "id": "gcse-comb-bio-cells-01",
+    "topic": "gcse-biology-1-1-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-comb-bio-cells-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which sub-cellular structure found in bacteria is a small ring of DNA separate from the main chromosomal loop?",
+    "options": ["Plasmid", "Chloroplast", "Mitochondrion", "Nucleus"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Prokaryotic cells lack a membrane-bound nucleus and carry extra DNA in small rings.",
+    "explanation": "Bacteria have plasmids—small rings of genetic material—and no true nucleus.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10; PDF page 10)",
+        "quote": "explain how the main sub-cellular structures of eukaryotic cells (plants and animals) and prokaryotic cells are related to their functions, including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-cells)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "citation 1: found on page 10 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:49:33Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-cells-02",
+    "topic": "gcse-biology-1-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-bio-cells-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why has electron microscopy increased our understanding of sub-cellular structures compared with light microscopy?",
+    "options": [
+      "Electron microscopes have much higher magnification and resolving power, revealing finer internal structures",
+      "Electron microscopes only view living cells in colour",
+      "Electron microscopes use sound waves to image tissues",
+      "Electron microscopes enlarge cells without increasing resolution"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about resolving power—being able to distinguish two close points clearly.",
+    "explanation": "Electron microscopes offer much higher resolution and magnification, allowing structures such as ribosomes and internal mitochondrial membranes to be seen.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10; PDF page 10)",
+        "quote": "explain how electron microscopy has increased our understanding of sub-cellular structures.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-cells)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:10Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:39Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "citation 1: found on page 10 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-cells-03",
+    "topic": "gcse-biology-1-2-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-bio-cells-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is the role of meiotic cell division in organisms that reproduce sexually?",
+    "options": [
+      "Halving the chromosome number to form gametes",
+      "Producing genetically identical diploid body cells for growth",
+      "Copying plasmids during binary fission",
+      "Turning cancerous cells back into stem cells"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Gametes (sperm and egg cells) must have half the normal chromosome number.",
+    "explanation": "Meiosis halves the chromosome number to form haploid gametes.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10; PDF page 10)",
+        "quote": "explain the role of meiotic cell division in halving the chromosome number to form gametes",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-cells)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:10Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:38Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "citation 1: found on page 10 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-cells-04",
+    "topic": "gcse-biology-1-3-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-comb-bio-cells-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How is cellular respiration described in terms of energy transfer in all living cells?",
+    "options": [
+      "An exothermic reaction which is continuously occurring in all living cells",
+      "An endothermic reaction that happens only in muscle cells during exercise",
+      "The mechanical breathing of air into and out of the lungs",
+      "A reaction that occurs only in plant chloroplasts in daylight"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Respiration transfers energy to the surroundings/cell processes rather than absorbing net heat.",
+    "explanation": "Cellular respiration is a continuous exothermic chemical reaction in all living cells.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10; PDF page 10)",
+        "quote": "describe cellular respiration as an exothermic reaction which is continuously occurring in all living cells",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-cells)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:35Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "citation 1: found on page 10 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-transport-01",
+    "topic": "gcse-biology-2-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-comb-bio-transport-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why do large multicellular organisms need specialised exchange surfaces and a transport system, unlike single-celled organisms?",
+    "options": [
+      "Their surface area to volume ratio is too small for diffusion alone to meet cellular needs",
+      "Their cell membranes are impermeable to oxygen",
+      "Single-celled organisms do not respire",
+      "Multicellular organisms have no concentration gradients"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Compare how surface area grows compared with volume as an organism gets larger.",
+    "explanation": "As size increases, surface area:volume ratio decreases, so diffusion across the outer surface is too slow to supply all cells.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11; PDF page 11)",
+        "quote": "explain the need for exchange surfaces and a transport system in multicellular organisms in terms of surface area:volume ratio",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-transport)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:06Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "citation 1: found on page 11 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-transport-02",
+    "topic": "gcse-biology-2-4-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-bio-transport-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which pair of plant transport tissues is correctly matched to its main function?",
+    "options": [
+      "Xylem transports water and mineral ions; phloem transports dissolved sugars (translocation)",
+      "Xylem transports dissolved sugars; phloem transports water only",
+      "Both xylem and phloem transport only carbon dioxide",
+      "Phloem is made of dead hollow tubes with lignin rings for water flow"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of transpiration stream in xylem vs translocation in phloem.",
+    "explanation": "Xylem carries water and mineral ions up from the roots, while phloem translocates dissolved sugars throughout the plant.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11; PDF page 11)",
+        "quote": "explain how the structure of xylem and phloem are adapted to their functions in the plant",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-transport)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "citation 1: found on page 11 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:49:12Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-transport-03",
+    "topic": "gcse-biology-2-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-bio-transport-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which blood component is adapted to carry oxygen from the lungs to body tissues?",
+    "options": ["Red blood cells", "White blood cells", "Platelets", "Plasma proteins"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "These biconcave cells contain haemoglobin and have no nucleus.",
+    "explanation": "Red blood cells contain haemoglobin to bind and transport oxygen.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11; PDF page 11)",
+        "quote": "explain how red blood cells, white blood cells, platelets and plasma are adapted to their functions in the blood",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-transport)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:27:11Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:27:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:49:13Z",
+          "notes": "citation 1: found on page 11 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:49:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-bio-transport-04",
+    "topic": "gcse-biology-2-4-4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-comb-bio-transport-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How do higher temperature and increased air movement affect the rate of water uptake (transpiration) by a plant?",
+    "options": [
+      "Both increase the rate of water uptake by increasing evaporation and maintaining a steep diffusion gradient",
+      "Both decrease the rate of water uptake by closing all stomata",
+      "Higher temperature increases uptake, but air movement decreases it",
+      "Neither factor affects transpiration rate"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Warmth increases kinetic energy of water molecules, and wind blows humid air away from the leaf.",
+    "explanation": "Higher temperature increases evaporation and diffusion, while air movement removes water vapour from around the stomata, keeping the concentration gradient steep.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 12; PDF page 12)",
+        "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-bio-transport)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:27:10Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:27:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:49:13Z",
+          "notes": "citation 1: found on page 12 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:49:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

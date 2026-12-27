@@ -1,0 +1,994 @@
+[
+  {
+    "id": "gcse-phys-circuits-iv-01",
+    "type": "numeric",
+    "topic": "gcse-physics-6-1-2",
+    "difficulty": 1,
+    "learning_point": "gcse-phys-circuits-iv-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A steady current of 3 A flows in a circuit for 20 s. Calculate the total charge that flows, in C.",
+    "answer": {
+      "value": "60",
+      "unit": "C"
+    },
+    "verify": {
+      "expression": "3 * 20"
+    },
+    "marks": 1,
+    "hint": "Use Q = I × t (charge = current × time).",
+    "explanation": "Charge Q = current × time = 3 × 20 = 60 C.",
+    "exact": {
+      "quantity": "charge"
+    },
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 40; PDF page 40)",
+        "quote": "recall and use the relationship between quantity of charge, current and time",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:46Z",
+          "notes": "model answered \"60 C\"; expected \"60\""
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "C is a unit of charge"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:46:22Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-circuits-iv-02",
+    "type": "numeric",
+    "topic": "gcse-physics-6-1-2",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-circuits-iv-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A potential difference of 12 V is applied across a 4 Ω resistor. Calculate the current through the resistor, in A.",
+    "answer": {
+      "value": "3",
+      "unit": "A"
+    },
+    "verify": {
+      "expression": "12 / 4"
+    },
+    "marks": 1,
+    "hint": "Use V = I × R and rearrange for current I.",
+    "explanation": "Current I = V ÷ R = 12 ÷ 4 = 3 A.",
+    "exact": {
+      "quantity": "current"
+    },
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 40; PDF page 40)",
+        "quote": "recall that current (I) depends on both resistance (R) and potential difference (V) and the units in which these are measured; recall and apply the relationship between I, R and V",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:47Z",
+          "notes": "model answered \"3 A\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:27:22Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "A is a unit of current"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-circuits-iv-03",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-6-1-1",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-circuits-iv-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Which statement correctly describes the current in a d.c. series circuit with a source of potential difference?",
+    "options": [
+      "The current has the same value at any point in a single closed loop",
+      "The current decreases after passing through each resistor in the loop",
+      "The current is zero unless the circuit has an open switch",
+      "The current flows in opposite directions at different points in the same single loop"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "In a single closed loop, there is only one path for charge to flow.",
+    "explanation": "In a d.c. series circuit, current is a rate of flow of charge and has the same value at any point in a single closed loop.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 40; PDF page 40)",
+        "quote": "recall that current is a rate of flow of charge, that for a charge to flow, a source of potential difference and a closed circuit are needed and that a current has the same value at any point in a single closed loop",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:56:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:56:33Z",
+          "notes": "no problems found"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-circuits-iv-04",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-6-2-1",
+    "difficulty": 3,
+    "learning_point": "gcse-phys-circuits-iv-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "What happens to the total (net) resistance when two resistors are connected in parallel compared with each individual resistor?",
+    "options": [
+      "The total resistance is less than the resistance of the smallest individual resistor",
+      "The total resistance equals the sum of the two resistances",
+      "The total resistance is always greater than either resistor alone",
+      "The total resistance is unchanged"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Adding a parallel branch provides an extra path for current to flow.",
+    "explanation": "Connecting resistors in parallel provides additional paths for charge, so the total current increases for the same potential difference and net resistance decreases.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 40; PDF page 40)",
+        "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:27:57Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:28:48Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-mains-grid-01",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-6-3-1",
+    "difficulty": 1,
+    "learning_point": "gcse-phys-mains-grid-lp",
+    "expected_seconds": 30,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "What are the frequency and potential difference of the UK domestic mains electricity supply?",
+    "options": [
+      "50 Hz and about 230 V (a.c.)",
+      "60 Hz and 110 V (d.c.)",
+      "50 Hz and 12 V (d.c.)",
+      "230 Hz and 50 V (a.c.)"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Recall the standard UK mains values for frequency and voltage.",
+    "explanation": "The UK domestic mains supply is alternating current (a.c.) at a frequency of 50 Hz and a potential difference of about 230 V.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 40; PDF page 40)",
+        "quote": "recall that the domestic supply in the UK is a.c., at 50Hz and about 230 volts, explain the difference between direct and alternating voltage",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:28:04Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:28:48Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:50Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-mains-grid-02",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-6-3-2",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-mains-grid-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Why can a live wire in a UK mains circuit still be dangerous even when the appliance switch is open?",
+    "options": [
+      "The live wire remains at about 230 V relative to earth, so touching it can complete a circuit to earth",
+      "The earth wire supplies 230 V when the switch is open",
+      "The neutral wire rises to 230 V whenever the switch is open",
+      "Alternating current stops only after 10 minutes"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the potential difference between the live wire and earth.",
+    "explanation": "Even with an open switch, the live wire up to the switch is still at ~230 V relative to earth; providing a path to earth allows a dangerous current to flow.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 40; PDF page 40)",
+        "quote": "recall the differences in function between the live, neutral and earth mains wires, and the potential differences between these wires; hence explain that a live wire may be dangerous even when a switch in a mains circuit is open",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:28:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:28:48Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-mains-grid-03",
+    "type": "numeric",
+    "topic": "gcse-physics-6-4-1",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-mains-grid-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A heater operates at a potential difference of 230 V and draws a current of 10 A. Calculate its electrical power, in W.",
+    "answer": {
+      "value": "2300",
+      "unit": "W"
+    },
+    "verify": {
+      "expression": "230 * 10"
+    },
+    "marks": 1,
+    "hint": "Use P = V × I (power = potential difference × current).",
+    "explanation": "Power P = V × I = 230 × 10 = 2300 W.",
+    "exact": {
+      "quantity": "power"
+    },
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 40; PDF page 40)",
+        "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:29:24Z",
+          "notes": "model answered \"2300 W\"; expected \"2300\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:29:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "W is a unit of power"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "citation 1: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-magnetism-motor-01",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-7-1-1",
+    "difficulty": 1,
+    "learning_point": "gcse-phys-magnetism-motor-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "What happens when two north poles of permanent magnets are brought close together?",
+    "options": [
+      "They repel each other",
+      "They attract each other",
+      "They cancel out their magnetic fields permanently",
+      "Nothing happens unless they are wired to a battery"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Recall the rule for like poles vs unlike poles.",
+    "explanation": "Like poles (north-north or south-south) repel each other, whereas unlike poles (north-south) attract.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 41; PDF page 41)",
+        "quote": "describe the attraction and repulsion between unlike and like poles for permanent magnets and describe the difference between permanent and induced magnets",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:29:24Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:29:56Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "citation 1: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-magnetism-motor-02",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-7-2-3",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-magnetism-motor-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "In Fleming’s left-hand rule, what do the thumb, first finger, and second finger represent?",
+    "options": [
+      "Thumb: force (motion); First finger: magnetic field; Second finger: current",
+      "Thumb: current; First finger: force; Second finger: magnetic field",
+      "Thumb: magnetic field; First finger: current; Second finger: force",
+      "Thumb: voltage; First finger: resistance; Second finger: charge"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Remember: thuMb = Motion (force), First = Field, seCond = Current.",
+    "explanation": "In Fleming’s left-hand rule, the thumb shows the direction of the force (motion), the first finger shows the magnetic field (N to S), and the second finger shows conventional current (+ to −).",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 41; PDF page 41)",
+        "quote": "describe how a magnet and a current-carrying conductor exert a force on one another and show that Fleming’s left-hand rule represents the relative orientations of the force, the conductor and the magnetic field",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:30:29Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:30:56Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "citation 1: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-magnetism-motor-03",
+    "type": "numeric",
+    "topic": "gcse-physics-7-2-4",
+    "difficulty": 3,
+    "learning_point": "gcse-phys-magnetism-motor-lp",
+    "expected_seconds": 45,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A wire of length 0.5 m carrying a current of 4 A is placed at right angles to a magnetic field of flux density 0.2 T. Calculate the force on the wire, in N.",
+    "answer": {
+      "value": "0.4",
+      "unit": "N"
+    },
+    "verify": {
+      "expression": "(2/10) * 4 * (5/10)"
+    },
+    "marks": 1,
+    "hint": "Use F = B × I × l.",
+    "explanation": "Force F = B × I × l = 0.2 × 4 × 0.5 = 0.4 N.",
+    "exact": {
+      "quantity": "force"
+    },
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 41; PDF page 41)",
+        "quote": "apply the equation that links the force on a conductor to the magnetic flux density, the current and the length of conductor to calculate the forces involved",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:30:29Z",
+          "notes": "model answered \"0.4 N\"; expected \"0.4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:30:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "N is a unit of force"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "citation 1: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-magnetism-motor-04",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-7-3-2",
+    "difficulty": 3,
+    "learning_point": "gcse-phys-magnetism-motor-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Why does a transformer only work with an alternating current (a.c.) in the primary coil?",
+    "options": [
+      "A changing magnetic field is needed to induce an alternating potential difference in the secondary coil",
+      "Direct current cannot flow through copper wire",
+      "Alternating current melts the iron core so electrons can cross",
+      "Direct current has zero potential difference"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Electromagnetic induction requires a continuously changing magnetic field.",
+    "explanation": "An alternating current produces a continuously changing magnetic field in the iron core, which induces an alternating potential difference across the secondary coil.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 42; PDF page 42)",
+        "quote": "explain how the effect of an alternating current in one circuit in inducing a current in another is used in transformers and how the ratio of the p.d.’s across the two depends on the ratio of the numbers of turns in each.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:30:30Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:31:05Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "citation 1: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:55:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  }
+]

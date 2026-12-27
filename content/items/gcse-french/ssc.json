@@ -1,0 +1,659 @@
+[
+  {
+    "id": "gcse-fr-vowels-nasals-01",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-vowels-nasals-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which three French letter combinations represent the closed o sound?",
+    "options": ["au, eau, ô", "ou, où, oi", "eu, œu, e", "en, an, em"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the three vowel spellings that sound like the o in beau.",
+    "explanation": "In the DfE French sound-symbol correspondences, the closed o sound is represented by au, eau and ô.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "au/eau/closed o/ô",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-vowels-nasals)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:02:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:03:07Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-02",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which set of French spellings represents the same open \"è\" vowel sound as in \"père\", \"fête\", and \"j’aime\"?",
+    "options": ["è / ê / ai", "é / -er / -ez", "en / an / em / am", "ou / u"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Compare the open sound in \"mère\" with the closed sound in \"café\".",
+    "explanation": "In French SSCs, è, ê, and ai share the open \"e\" sound, distinct from é (-er, -ez).",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "è/ê/ai",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-vowels-nasals)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:04:25Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:05:03Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:20Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:14:20Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-03",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vowels-nasals-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which set of French letter combinations represents a nasal vowel sound in the DfE sound-symbol correspondences?",
+    "options": ["en, an, em, am", "au, eau, ô", "ch, qu, gu", "th, ph, gn"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look for vowel letters followed by n or m.",
+    "explanation": "In French sound-symbol correspondences, en, an, em and am represent nasal vowel sounds.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "en/an/em/am",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-vowels-nasals)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:34:20Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:34:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:14:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vowels-nasals-04",
+    "topic": "gcse-fr-vowels-nasals",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-vowels-nasals-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In French sound-symbol correspondences, what does \"silent final e\" mean for an unaccented -e at the end of a word?",
+    "options": [
+      "The final -e is not pronounced",
+      "The final -e is pronounced like é",
+      "The final -e is pronounced like a nasal vowel",
+      "The final -e is always doubled when spoken"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how unaccented -e behaves at the end of most French words.",
+    "explanation": "In the DfE sound-symbol correspondences, \"silent final e\" means an unaccented final -e is not pronounced.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "silent final e",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-vowels-nasals)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:02:34Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:03:04Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-01",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-consonants-liaison-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In French phonics, what happens to the normally silent -s at the end of \"les\" in the phrase \"les amis\" because of s-liaison?",
+    "options": [
+      "It is pronounced as a /z/ sound linking into the following vowel",
+      "It is pronounced as a /t/ sound linking into the following vowel",
+      "It stays silent so \"les\" and \"amis\" are pronounced separately",
+      "It changes the preceding vowel into a nasal vowel"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about which consonant sound a linked final -s makes before a vowel in French.",
+    "explanation": "Under s-liaison (listed in the DfE French sound-symbol correspondences), the normally silent final -s of \"les\" is pronounced as /z/ when linked to the following vowel at the start of \"amis\".",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "s-liaison",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-consonants-liaison)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:12:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:14:42Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-02",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How is \"ç\" (c-cedilla, as in \"français\" or \"garçon\") pronounced in French?",
+    "options": [
+      "As a soft \"s\" sound before a, o, or u",
+      "As a hard \"k\" sound",
+      "As \"ch\" in \"chat\"",
+      "It is always silent"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Without the cedilla, \"c\" before a, o, u sounds like /k/.",
+    "explanation": "The cedilla makes \"c\" soft (/s/) before a, o, or u (listed as \"ç (and soft 'c')\" in the DfE SSC table).",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "ç (and soft 'c')",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-consonants-liaison)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:06:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:07:14Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-03",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In French, how is the letter \"qu\" (as in \"qui\" or \"quand\") pronounced?",
+    "options": [
+      "As a hard /k/ sound (the \"u\" is silent)",
+      "As /kw/ like English \"queen\"",
+      "As /sh/",
+      "As a nasal vowel"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Unlike English \"quick\", the \"u\" after \"q\" is not sounded as /w/.",
+    "explanation": "In standard French SSCs, \"qu\" represents the /k/ sound.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "qu",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-consonants-liaison)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:07:17Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:35:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:24Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:14:24Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-04",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-consonants-liaison-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In French sound-symbol correspondences, what does \"silent final consonant\" indicate?",
+    "options": [
+      "A consonant at the end of a word is normally not pronounced",
+      "Every consonant at the end of a word is pronounced loudly",
+      "Final vowels are silent before any consonant",
+      "Only the first consonant of a word is silent"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about what happens to most final consonants (such as -t, -d, -s) at the end of French words.",
+    "explanation": "In the DfE sound-symbol correspondences, \"silent final consonant\" means a final consonant is normally not pronounced.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "silent final consonant",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-consonants-liaison)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:35:34Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:36:01Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

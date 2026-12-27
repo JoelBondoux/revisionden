@@ -1,0 +1,985 @@
+[
+  {
+    "id": "gcse-fr-nouns-articles-01",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-nouns-articles-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What happens to the singular definite article \"le\" or \"la\" before a noun starting with a vowel or \"h muet\" (such as \"école\" or \"hôtel\")?",
+    "options": [
+      "It contracts to l’ (l’école, l’hôtel)",
+      "It changes to \"les\"",
+      "It stays \"le\" or \"la\" without change",
+      "It is omitted completely"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Check the contraction rule for definite articles.",
+    "explanation": "Both le and la contract to l’ before singular nouns beginning with a vowel or h muet.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 10; PDF page 10)",
+        "quote": "Contraction of definite article (le/la ➜ l’) before singular nouns that start with a vowel or h muet",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-nouns-articles)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:08:55Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:09:27Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:10Z",
+          "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:10Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-02",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How do masculine nouns ending in \"-(e)au\" or \"-eu\" (such as \"cadeau\" or \"jeu\") regularly form their plural in French?",
+    "options": ["Add -x (cadeaux, jeux)", "Add -s (cadeaus)", "Change to -aux", "No change"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of \"un gâteau -> des gâteaux\".",
+    "explanation": "Regular plural formation adds -x to masculine nouns ending in -(e)au and -eu.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Formation of plural nouns (page 10; PDF page 10)",
+        "quote": "Add   -x   to masculine nouns ending in",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-nouns-articles)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:08:54Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:09:26Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:08Z",
+          "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-03",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "After a negative verb (such as \"Je n’ai pas...\") or an expression of quantity (such as \"beaucoup...\"), how do indefinite/partitive articles change before a noun?",
+    "options": [
+      "They become \"de\" (or \"d’\" before a vowel)",
+      "They become \"des\"",
+      "They become \"le / la\"",
+      "They become \"au / aux\""
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "For example: \"Je n’ai pas de frère\" or \"beaucoup de temps\".",
+    "explanation": "After negation and expressions of quantity, de (or d’ before a vowel) is used instead of un/une/des/du/de la.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 11; PDF page 11)",
+        "quote": "Use of de (and omission of article) before nouns following a verb in negative and after expressions of quantity",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-nouns-articles)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:08:55Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:09:28Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:09Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-04",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-nouns-articles-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which type of article is used after jouer with musical instruments and after faire with sports?",
+    "options": [
+      "Partitive articles",
+      "Indefinite articles only",
+      "Demonstrative adjectives only",
+      "Possessive adjectives only"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of du, de la, de l’, des.",
+    "explanation": "The DfE French grammar annex specifies partitive articles after jouer with musical instruments and after faire with sports.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 11; PDF page 11)",
+        "quote": "Partitive articles when distinguishing between parts and wholes; after jouer with musical instruments; after faire with sports",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-nouns-articles)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:36:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:36:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-01",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Where are most French adjectives placed in relation to the noun they describe?",
+    "options": [
+      "Mostly after the noun (with only a defined set placed before the noun)",
+      "Always before the noun, just like in English",
+      "Always at the very end of the sentence after every verb",
+      "Only after plural nouns"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of \"un chat noir\" vs \"une grande maison\".",
+    "explanation": "Most French adjectives follow the noun; only a defined set (such as petit, grand, bon, beau, nouveau) comes before the noun.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 14–15; PDF page 14–15)",
+        "quote": "Position of adjectives in relation to the nouns they refer to: mostly after nouns; before nouns only for the defined set in the Vocabulary List.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-adjectives-agreement)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:10:01Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:10:41Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:12Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:12Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-02",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How do regular French adjectives ending in \"-f\" (such as \"actif\" or \"sportif\") form their feminine singular?",
+    "options": [
+      "Change -f to -ve (active, sportive)",
+      "Add -e without changing -f (actife)",
+      "Change -f to -se",
+      "No change"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of \"sportif -> sportive\".",
+    "explanation": "Regular adjectives ending in -f change -f to -ve in the feminine form.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "-f   ➜   - ve",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-adjectives-agreement)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:10:03Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:10:42Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-03",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which irregular adjective is the French comparative for \"better\" (instead of \"plus bon\")?",
+    "options": ["meilleur(e)(s)", "mieux", "pire", "plus pire"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Distinguish the adjective (\"better\" for a noun) from the adverb \"mieux\".",
+    "explanation": "The DfE adjectival phrases section lists meilleur(e)(s) and pire(s) as irregular comparative adjectival forms.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "Use of regular (plus…que/de, moins…que/de, aussi…que) and irregular comparative structures, with the irregular adjectival forms (meilleur(e)(s) and pire(s)) listed in the Vocabulary List.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-adjectives-agreement)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:11:18Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:36:26Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:14Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:14Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-adjectives-agreement-04",
+    "topic": "gcse-fr-adjectives-agreement",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-adjectives-agreement-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How do masculine adjectives ending in \"-al\" (such as \"normal\" or \"génial\") regularly form their masculine plural?",
+    "options": [
+      "Change -al to -aux (normaux, géniaux)",
+      "Add -s (normals)",
+      "Add -x (normalx)",
+      "No change"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of \"un problème national -> des problèmes nationaux\".",
+    "explanation": "Masculine adjectives ending in -al change to -aux in the masculine plural.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 15; PDF page 15)",
+        "quote": "-al ➜ -aux for masculine",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-adjectives-agreement)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:11:20Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:11:54Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "citation 1: found on page 15 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-01",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-pronouns-negation-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Where are singular direct object pronouns (me, te, vous, le, la) placed when not juxtaposed with indirect object pronouns?",
+    "options": [
+      "Before the verb (preverbal position)",
+      "After the verb, as in English",
+      "Always at the very end of the sentence",
+      "Only after prepositions"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "For example: \"Je le vois\" (\"I see it/him\").",
+    "explanation": "The DfE French grammar annex specifies the preverbal position of singular direct object pronouns (me, te, vous, le, la) when not juxtaposed with indirect object pronouns.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Pronouns (page 11; PDF page 11)",
+        "quote": "Preverbal position of singular direct object pronouns (me, te, vous, le, la) (not juxtaposed with indirect object pronouns)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-pronouns-negation)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:01:36Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:02:06Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-02",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which French negative structure means \"never\" when wrapped around a verb?",
+    "options": ["ne…jamais", "ne…pas", "ne…rien", "ne…personne"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Compare \"not\" (pas), \"never\" (jamais), \"nothing\" (rien), \"nobody\" (personne).",
+    "explanation": "ne…jamais expresses \"never\", whereas ne…pas means \"not\", ne…rien means \"nothing\", and ne…personne means \"nobody\".",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Negation (page 12; PDF page 12)",
+        "quote": "Syntax of verbal negation with ne…pas, ne…jamais, ne…rien (as equivalent of ‘not verb anything’ and ‘verb nothing’), and ne…personne (as equivalent of ‘not verb anyone/body’ and ‘verb nobody’)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-pronouns-negation)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:12:35Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:13:10Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "citation 1: found on page 12 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-03",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "At Higher tier, which two pronouns are placed preverbally to replace phrases introduced by \"à / en / dans\" (location/thing) and \"de\" (quantity/of it)?",
+    "options": ["y and en", "qui and que", "moi and toi", "lui and leur"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of \"J’y vais\" (\"I’m going there\") and \"Il y en a\" (\"There are some\").",
+    "explanation": "y and en are Higher-tier preverbal pronouns (e.g., il y en a).",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Pronouns (page 17; PDF page 17)",
+        "quote": "Preverbal use of pronouns   y   and   en",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-pronouns-negation)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:12:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:13:10Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-04",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-pronouns-negation-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE French grammar, which relative pronoun is used in subject relative clauses?",
+    "options": ["qui", "ce", "leur", "moi"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "It introduces a relative clause when the relative pronoun is the subject of the verb.",
+    "explanation": "The DfE French grammar annex specifies the use of the relative pronoun qui in subject relative clauses.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Pronouns (page 11; PDF page 11)",
+        "quote": "Use of relative pronoun qui in subject relative clauses",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-pronouns-negation)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:36:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:37:16Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:16Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:01:16Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

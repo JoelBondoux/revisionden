@@ -1,0 +1,984 @@
+[
+  {
+    "id": "gcse-bio-nervous-01",
+    "topic": "gcse-biology-4-1-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-bio-nervous-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which two organs make up the central nervous system (CNS) in humans?",
+    "options": [
+      "Brain and spinal cord",
+      "Heart and lungs",
+      "Sensory receptors and muscles",
+      "Kidneys and liver"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The CNS coordinates responses across the body.",
+    "explanation": "The brain and spinal cord form the central nervous system (CNS).",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Nervous coordination and control in humans (page 13; PDF page 13)",
+        "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-nervous)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:11:58Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-nervous-02",
+    "topic": "gcse-biology-4-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-nervous-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is the main advantage of a reflex action (via a reflex arc)?",
+    "options": [
+      "It is automatic and rapid, helping protect the body from harm without waiting for conscious thought",
+      "It uses hormones carried slowly in blood plasma",
+      "It always requires conscious decision-making in the cerebral cortex",
+      "It only operates during sleep"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about pulling your hand away from a hot object.",
+    "explanation": "Reflex arcs bypass conscious brain processing so responses are fast and automatic.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Nervous coordination and control in humans (page 13; PDF page 13)",
+        "quote": "explain how the structure of a reflex arc is related to its function",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-nervous)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:11:58Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-nervous-03",
+    "topic": "gcse-biology-4-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-nervous-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which type of neurone carries electrical impulses from sensory receptors to the CNS?",
+    "options": ["Sensory neurone", "Motor neurone", "Effector cell", "Red blood cell"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "It receives input from sense organs/receptors.",
+    "explanation": "Sensory neurones transmit impulses from receptors to the central nervous system.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Nervous coordination and control in humans (page 13; PDF page 13)",
+        "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-nervous)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:11:59Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-nervous-04",
+    "topic": "gcse-biology-4-1-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-bio-nervous-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which sequence correctly shows the pathway of electrical impulses in a nervous response to a stimulus?",
+    "options": [
+      "Sensory receptors → sensory neurones → central nervous system (CNS) → motor neurones → effectors",
+      "Motor neurones → sensory receptors → central nervous system (CNS) → sensory neurones → effectors",
+      "Central nervous system (CNS) → sensory receptors → motor neurones → sensory neurones → effectors",
+      "Sensory neurones → effectors → central nervous system (CNS) → motor neurones → sensory receptors"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Signals start at a sensory receptor, travel to the CNS, and then go out to an effector.",
+    "explanation": "In the nervous system, sensory receptors detect stimuli and send impulses along sensory neurones to the CNS, which coordinates a response sent along motor neurones to effectors.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Nervous coordination and control in humans (page 13; PDF page 13)",
+        "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-nervous)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:24:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:24:53Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-hormones-01",
+    "topic": "gcse-biology-4-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-bio-hormones-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How are hormones transported from endocrine glands to their target organs?",
+    "options": [
+      "Dissolved in the bloodstream",
+      "Along sensory neurones",
+      "Through xylem vessels",
+      "Through stomata"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Hormones are chemical messengers, not electrical impulses.",
+    "explanation": "Endocrine glands secrete hormones directly into the blood to reach target organs.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Hormonal coordination and control in humans (page 14; PDF page 14)",
+        "quote": "describe the principles of hormonal coordination and control by the human endocrine system",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-hormones)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:13:40Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:14:21Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-hormones-02",
+    "topic": "gcse-biology-4-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-hormones-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does thyroxine regulation demonstrate negative feedback in the human body?",
+    "options": [
+      "When thyroxine levels rise too high, the pituitary secretes less TSH so thyroxine production falls back to normal",
+      "Higher thyroxine causes even more TSH to be released",
+      "Thyroxine is only produced during exercise",
+      "Thyroxine is controlled by reflex arcs without glands"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Negative feedback counteracts a change to return levels to normal.",
+    "explanation": "Negative feedback keeps thyroxine levels steady by reducing TSH release when thyroxine is high.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Hormonal coordination and control in humans (page 14; PDF page 14)",
+        "quote": "explain the roles of thyroxine and adrenaline in the body, including thyroxine as an example of a negative feedback system",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-hormones)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:13:39Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:14:22Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-hormones-03",
+    "topic": "gcse-biology-4-2-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-hormones-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which hormone triggers ovulation (the release of an egg) in the menstrual cycle?",
+    "options": ["LH (luteinising hormone)", "Insulin", "Adrenaline", "Auxin"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A surge in this pituitary hormone around day 14 causes egg release.",
+    "explanation": "LH stimulates the release of an egg (ovulation) during the menstrual cycle.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Hormonal coordination and control in humans (page 14; PDF page 14)",
+        "quote": "explain the interactions of FSH, LH, oestrogen and progesterone in the control of the menstrual cycle",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-hormones)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:13:41Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:14:22Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-hormones-04",
+    "topic": "gcse-biology-4-3-1",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-bio-hormones-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Name the plant hormone group that controls phototropism and gravitropism.",
+    "answer": {
+      "accepted": ["Auxins", "Auxin"]
+    },
+    "marks": 1,
+    "hint": "Starts with A; causes unequal cell elongation in shoots and roots.",
+    "explanation": "Auxins control plant growth responses to light (phototropism) and gravity (gravitropism).",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Plant hormones (page 14; PDF page 14)",
+        "quote": "explain how plant hormones are important in the control and coordination of plant growth and development, with reference to the role of auxins in phototropisms and gravitropisms",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-hormones)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:13:42Z",
+          "notes": "model answered \"Auxins\"; expected \"Auxins | Auxin\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:14:22Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-homeostasis-01",
+    "topic": "gcse-biology-4-4-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-bio-homeostasis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why is homeostasis (maintaining a constant internal environment) important for human cells?",
+    "options": [
+      "It keeps conditions such as temperature and blood glucose optimal for enzyme action and cell function",
+      "It stops all enzymes from working",
+      "It makes body temperature match the outdoor air",
+      "It prevents red blood cells from carrying oxygen"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Enzymes denature if temperature or pH drifts too far.",
+    "explanation": "Homeostasis maintains optimal internal conditions for enzymes and all cell functions.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Homeostasis in humans (page 14; PDF page 14)",
+        "quote": "explain the importance of maintaining a constant internal environment in response to internal and external change",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-homeostasis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:15:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:16:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-homeostasis-02",
+    "topic": "gcse-biology-4-4-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-homeostasis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which hormone is released by the pancreas when blood glucose concentration is too high, causing cells to take up glucose?",
+    "options": ["Insulin", "Glucagon", "Adrenaline", "Oestrogen"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "In Type 1 diabetes, the pancreas fails to produce enough of this hormone.",
+    "explanation": "Insulin lowers blood glucose by causing liver and muscle cells to absorb glucose and store it as glycogen.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Homeostasis in humans (page 14; PDF page 14)",
+        "quote": "explain how insulin controls blood sugar levels in the body",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-homeostasis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:15:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:16:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-homeostasis-03",
+    "topic": "gcse-biology-4-4-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-homeostasis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which hormone interacts with insulin to raise blood glucose when levels fall too low?",
+    "options": ["Glucagon", "Thyroxine", "ADH", "Progesterone"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "It converts stored glycogen back into glucose.",
+    "explanation": "Glucagon causes glycogen in the liver to be converted back into glucose when blood sugar is low.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Homeostasis in humans (page 15; PDF page 15)",
+        "quote": "explain how glucagon interacts with insulin to control blood sugar levels in the body",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-homeostasis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:15:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:16:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-homeostasis-04",
+    "topic": "gcse-biology-4-4-8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-bio-homeostasis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does the hormone ADH affect kidney tubules when the body needs to conserve water?",
+    "options": [
+      "It increases the permeability of the kidney tubules so more water is reabsorbed into the blood",
+      "It blocks all water reabsorption so urine becomes very dilute",
+      "It stops blood reaching the kidneys",
+      "It converts urea into glucose"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "More water reabsorbed = smaller volume of concentrated urine.",
+    "explanation": "ADH makes kidney tubules more permeable to water, increasing water reabsorption.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Homeostasis in humans (page 15; PDF page 15)",
+        "quote": "describe the effect of ADH on the permeability of the kidney tubules",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-homeostasis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:15:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:16:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:10Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

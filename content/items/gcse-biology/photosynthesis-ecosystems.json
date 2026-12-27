@@ -1,0 +1,679 @@
+[
+  {
+    "id": "gcse-bio-photosynthesis-01",
+    "topic": "gcse-biology-5-1-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-bio-photosynthesis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How is photosynthesis classified in terms of energy transfer?",
+    "options": [
+      "An endothermic reaction that takes in light energy",
+      "An exothermic reaction that releases heat",
+      "A reaction that only occurs in animals",
+      "A reaction that destroys biomass"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Light energy is absorbed from the surroundings.",
+    "explanation": "Photosynthesis is an endothermic reaction in which light energy is absorbed to convert carbon dioxide and water into glucose and oxygen.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15; PDF page 15)",
+        "quote": "describe the process of photosynthesis and describe photosynthesis as an endothermic reaction",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-photosynthesis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:18:50Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:19:30Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-photosynthesis-02",
+    "topic": "gcse-biology-5-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-photosynthesis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why are photosynthetic organisms described as the main producers of biomass for life on Earth?",
+    "options": [
+      "They use light energy to make glucose and biomass, forming the base of food chains",
+      "They consume other organisms for energy",
+      "They release carbon dioxide as their only product",
+      "They only grow in the dark"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Food chains start with producers.",
+    "explanation": "Photosynthetic organisms synthesise organic molecules from inorganic raw materials, forming biomass for ecosystems.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15; PDF page 15)",
+        "quote": "describe photosynthetic organisms as the main producers of food and therefore biomass for life on Earth",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-photosynthesis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:18:38Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:19:27Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-photosynthesis-03",
+    "topic": "gcse-biology-5-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-photosynthesis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which three environmental factors commonly act as limiting factors on the rate of photosynthesis?",
+    "options": [
+      "Temperature, light intensity and carbon dioxide concentration",
+      "Wind speed, soil pH and oxygen concentration",
+      "Nitrogen concentration, gravity and humidity",
+      "Rainfall, soil colour and sound waves"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the inputs (light, CO2) and enzyme temperature.",
+    "explanation": "Temperature, light intensity, and carbon dioxide concentration can each limit the rate of photosynthesis.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15; PDF page 15)",
+        "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-photosynthesis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:19:19Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:01Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-photosynthesis-04",
+    "topic": "gcse-biology-5-2-5",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-bio-photosynthesis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In a photosynthesis investigation using pondweed, if the distance from a lamp to the plant is doubled, what happens to the light intensity reaching the pondweed according to the inverse square law?",
+    "options": [
+      "It decreases to one-quarter (1/4) of its original value",
+      "It halves (1/2)",
+      "It doubles (2x)",
+      "It stays the same"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Light intensity affecting photosynthesis is proportional to 1 / d^2.",
+    "explanation": "In photosynthesis experiments, light intensity follows the inverse square law (1 / d^2), so doubling lamp distance d divides light intensity by 2^2 = 4.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Use of mathematics (page 16; PDF page 16)",
+        "quote": "understand and use inverse proportion – the inverse square law and light intensity in the context of factors affecting photosynthesis.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-photosynthesis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-sonnet-5",
+          "at": "2026-12-27T06:18:48Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:45:58Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-ecosystems-01",
+    "topic": "gcse-biology-6-1-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-bio-ecosystems-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In an ecosystem, what is an abiotic factor?",
+    "options": [
+      "A non-living physical or chemical factor such as temperature or light intensity",
+      "A living factor such as a predator or pathogen",
+      "Competition between two species of plants",
+      "A food chain of three trophic levels"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "\"Biotic\" = living; \"a-biotic\" = non-living.",
+    "explanation": "Abiotic factors are non-living environmental conditions such as temperature, light, moisture, and soil pH.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Ecosystems (page 16; PDF page 16)",
+        "quote": "explain how some abiotic and biotic factors affect communities",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-ecosystems)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:07Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:35Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-ecosystems-02",
+    "topic": "gcse-biology-6-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-ecosystems-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why is the carbon cycle essential to living organisms?",
+    "options": [
+      "It recycles carbon between the atmosphere, living organisms, and the Earth so carbon remains available for life",
+      "It creates new carbon atoms every day",
+      "It prevents photosynthesis from occurring",
+      "It removes all water from ecosystems"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Elements on Earth are finite and must be recycled.",
+    "explanation": "The carbon cycle continually returns carbon to the atmosphere and organisms via respiration, photosynthesis, and decomposition.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Ecosystems (page 16; PDF page 16)",
+        "quote": "explain the importance of the carbon cycle and the water cycle to living organisms",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-ecosystems)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:38Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-ecosystems-03",
+    "topic": "gcse-biology-6-3-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-ecosystems-lp-1",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Producers in a grassland contain 2000 kg of biomass, and primary consumers contain 200 kg. Calculate the percentage efficiency of biomass transfer.",
+    "answer": {
+      "value": "10"
+    },
+    "verify": {
+      "expression": "(200 / 2000) * 100"
+    },
+    "marks": 1,
+    "hint": "Efficiency = (biomass transferred to next level / biomass at previous level) * 100.",
+    "explanation": "(200 / 2000) * 100 = 10%.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Ecosystems (page 16; PDF page 16)",
+        "quote": "calculate the efficiency of biomass transfers between trophic levels and explain how this affects the number of organisms at each trophic level.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-ecosystems)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:34Z",
+          "notes": "model answered \"10%\"; expected \"10\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:21:00Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:39Z",
+          "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:45:39Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:39Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-ecosystems-04",
+    "topic": "gcse-biology-6-2-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-bio-ecosystems-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is the role of microorganisms in the cycling of materials through an ecosystem?",
+    "options": [
+      "They decompose dead organic matter, returning mineral ions to the soil and carbon dioxide to the atmosphere",
+      "They carry out photosynthesis in animal cells",
+      "They prevent water from evaporating",
+      "They eliminate all biodiversity"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Bacteria and fungi act as decomposers.",
+    "explanation": "Microorganisms break down dead organisms and waste, releasing mineral ions and carbon dioxide.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Ecosystems (page 16; PDF page 16)",
+        "quote": "explain the role of microorganisms in the cycling of materials through an ecosystem",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-ecosystems)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:21:01Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:39Z",
+          "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:39Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

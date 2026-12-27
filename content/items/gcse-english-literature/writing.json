@@ -1,0 +1,669 @@
+[
+  {
+    "id": "gcse-englit-analytical-style-01",
+    "topic": "gcse-englit-analytical-style",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englit-analytical-style-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature (DFE-00231-2013), which list of purposes is explicitly named for writing effectively about literature?",
+    "options": [
+      "To describe, explain, summarise, argue, analyse and evaluate",
+      "To translate, transcribe and recite foreign-language dialogues",
+      "To copy unseen examination passages without commentary",
+      "To draft commercial advertisements and news feeds"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the six academic writing purposes listed in the DfE Writing scope of study.",
+    "explanation": "The DfE English Literature subject content (DFE-00231-2013, page 5) specifies writing effectively about literature for a range of purposes such as: to describe, explain, summarise, argue, analyse and evaluate.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "English literature subject content (DFE-00231-2013), page 5; PDF page 5",
+        "quote": "writing effectively about literature for a range of purposes such as: to describe, explain, summarise, argue, analyse and evaluate",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-analytical-style)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:49:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:03:58Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-analytical-style-02",
+    "topic": "gcse-englit-analytical-style",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-analytical-style-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature (AO1), what must students use to support and illustrate their interpretations?",
+    "options": [
+      "Textual references, including quotations",
+      "Only personal opinions without any reference to the text",
+      "Unverified rumours about the author’s private life",
+      "Summaries of unrelated 21st-century news feeds"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO1 pairs general references to the text with direct extracts.",
+    "explanation": "AO1 requires students to use textual references, including quotations, to support and illustrate interpretations.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives: AO1 (page 6; PDF page 6)",
+        "quote": "use textual references, including quotations, to support and illustrate interpretations.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-analytical-style)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:34:34Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:35:04Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-analytical-style-03",
+    "topic": "gcse-englit-analytical-style",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-analytical-style-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature (AO1), what two things must students do when responding to texts?",
+    "options": [
+      "Maintain a critical style and develop an informed personal response",
+      "Memorise plot summaries without forming a personal response",
+      "Focus only on spelling and punctuation without analysing meaning",
+      "Ignore the text and write creative fiction instead"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO1 combines an analytical manner of writing with your own well-supported view.",
+    "explanation": "AO1 requires students to maintain a critical style and develop an informed personal response.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives: AO1 (page 6; PDF page 6)",
+        "quote": "maintain a critical style and develop an informed personal response.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-analytical-style)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:34:34Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:35:07Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-analytical-style-04",
+    "topic": "gcse-englit-analytical-style",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englit-analytical-style-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which pair of purposes for writing about literature moves beyond simple description into higher-level critical response?",
+    "options": [
+      "Analysing and evaluating",
+      "Listing and copying",
+      "Guessing and repeating",
+      "Naming and underlining"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about examining *how* a text works and *how effectively* it achieves its impact.",
+    "explanation": "Analysing how methods create meaning and evaluating their impact are central to critical writing about literature.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "writing effectively about literature for a range of purposes such as: to describe, explain, summarise, argue, analyse and evaluate; discussing and maintaining a point of view",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-analytical-style)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:12:54Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:13:26Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-accuracy-01",
+    "topic": "gcse-englit-accuracy",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englit-accuracy-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What does AO4 assess in GCSE English Literature?",
+    "options": [
+      "Range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation (5%)",
+      "Knowledge of historical dates only",
+      "Memorisation of 300 lines of poetry",
+      "Oral presentation skills"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "In English Literature, AO4 is the SPaG and expression objective (unlike AO6 in Language).",
+    "explanation": "AO4 in GCSE English Literature carries 5% of marks for vocabulary, sentence structures, spelling, and punctuation.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives (page 6; PDF page 6)",
+        "quote": "Use a range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation 5%",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-accuracy)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:13:03Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:13:32Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-accuracy-02",
+    "topic": "gcse-englit-accuracy",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-accuracy-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature (DFE-00231-2013), what three technical areas are specified under accurate Standard English?",
+    "options": [
+      "Accurate spelling, punctuation and grammar",
+      "Handwriting speed, margin width and page numbering",
+      "Spoken pronunciation, accent and vocal projection",
+      "Rhyme, meter and stanza structure"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the three standard SPaG components.",
+    "explanation": "The DfE English Literature subject content (DFE-00231-2013, page 5) specifies accurate Standard English: accurate spelling, punctuation and grammar.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "English literature subject content (DFE-00231-2013), page 5; PDF page 5",
+        "quote": "accurate Standard English: accurate spelling, punctuation and grammar.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-accuracy)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:49:04Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:03:56Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-accuracy-03",
+    "topic": "gcse-englit-accuracy",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-accuracy-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature (AO4), for what three purposes should students use a range of vocabulary and sentence structures?",
+    "options": [
+      "For clarity, purpose and effect",
+      "To lengthen essays without adding meaning",
+      "To avoid using any quotations or textual references",
+      "To replace Standard English with informal slang"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO4 names three goals for varying vocabulary and sentence structures.",
+    "explanation": "AO4 requires students to use a range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives: AO4 (page 6; PDF page 6)",
+        "quote": "Use a range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation 5%",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-accuracy)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:35:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:35:59Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-accuracy-04",
+    "topic": "gcse-englit-accuracy",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englit-accuracy-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature (DFE-00231-2013), what percentage of the total marks is allocated to AO4 (vocabulary, sentence structures, accurate spelling and punctuation)?",
+    "options": ["5%", "20%", "35%", "50%"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO4 carries a small single-digit percentage weighting in English Literature.",
+    "explanation": "AO4 (Use a range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation) carries 5% of the marks in GCSE English Literature.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives: AO4 (page 6; PDF page 6)",
+        "quote": "Use a range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation 5%",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-accuracy)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:35:42Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:36:06Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:31Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

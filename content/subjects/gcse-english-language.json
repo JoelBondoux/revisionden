@@ -1,0 +1,11 @@
+{
+  "id": "gcse-english-language",
+  "name": "English Language",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "dfe",
+      "spec_code": "DFE-00232-2013"
+    }
+  ]
+}

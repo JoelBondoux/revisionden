@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "gcse-englit-comprehension-01",
+    "topic": "gcse-englit-comprehension",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englit-comprehension-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature reading comprehension, which four aspects of a text are students expected to explore?",
+    "options": [
+      "Plot, characterisation, events and settings",
+      "Only the author’s biography and publication sales",
+      "Page numbering, font choice, margin width and cover art",
+      "Spoken presentation delivery and audience Q&A"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the four core narrative elements listed in the DfE scope of study.",
+    "explanation": "The DfE scope of study for literal and inferential comprehension specifies exploring aspects of plot, characterisation, events and settings.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "exploring aspects of plot, characterisation, events and settings; distinguishing between what is stated explicitly and what is implied",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-comprehension)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:26:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:26:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-comprehension-02",
+    "topic": "gcse-englit-comprehension",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-comprehension-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How do you demonstrate an \"informed personal response\" under AO1?",
+    "options": [
+      "Maintain a critical style and support your interpretation with textual references, including quotations",
+      "Write \"I liked the ending\" without mentioning the text",
+      "Summarise the plot without offering any interpretation",
+      "Copy a critic’s opinion word-for-word"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Personal response in literature must be grounded in textual evidence.",
+    "explanation": "AO1 requires developing an informed personal response in a critical style, supported by textual references and quotations.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives (page 6; PDF page 6)",
+        "quote": "maintain a critical style and develop an informed personal response.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-comprehension)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:58:51Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:59:20Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-comprehension-03",
+    "topic": "gcse-englit-comprehension",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-comprehension-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Under literal and inferential comprehension in GCSE English Literature, what distinction must students make when reading a text?",
+    "options": [
+      "Distinguishing between what is stated explicitly and what is implied",
+      "Distinguishing between printed books and online journalism only",
+      "Distinguishing between British and non-British authors by birth date",
+      "Distinguishing between spoken Standard English and regional accent"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about literal meaning versus deeper, suggested meaning.",
+    "explanation": "The DfE scope of study explicitly requires distinguishing between what is stated explicitly and what is implied.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "distinguishing between what is stated explicitly and what is implied",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-comprehension)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:26:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:26:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-comprehension-04",
+    "topic": "gcse-englit-comprehension",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englit-comprehension-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Under literal and inferential comprehension in GCSE English Literature, what three things must students be able to explain?",
+    "options": [
+      "Motivation, sequence of events, and the relationship between actions or events",
+      "Rhyme scheme, stanza length, and syllable count only",
+      "The publisher’s marketing plan, book price, and cover design",
+      "Spelling rules, dictionary etymology, and handwriting neatness"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at the three narrative connections listed at the end of the literal and inferential comprehension bullet.",
+    "explanation": "The DfE scope of study specifies explaining motivation, sequence of events, and the relationship between actions or events.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "explaining motivation, sequence of events, and the relationship between actions or events",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-comprehension)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:26:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:26:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-themes-context-01",
+    "topic": "gcse-englit-themes-context",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englit-themes-context-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature (DFE-00231-2013), what does AO3 assess and what percentage of the total marks does it carry?",
+    "options": [
+      "Understanding of the relationships between texts and the contexts in which they were written (15–20%)",
+      "Accurate spelling and punctuation using a range of vocabulary (5%)",
+      "Analysing language, form and structure using terminology (40–45%)",
+      "Maintaining a critical style with textual references (35–40%)"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO3 focuses on texts and their contexts.",
+    "explanation": "AO3 assesses understanding of the relationships between texts and the contexts in which they were written, carrying 15–20% of the marks.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives: AO3 (page 6; PDF page 6)",
+        "quote": "Show understanding of the relationships between texts and the contexts in which they were written 15-20%",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-themes-context)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:27:24Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:28:21Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-themes-context-02",
+    "topic": "gcse-englit-themes-context",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-themes-context-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How should social, historical, and cultural context (AO3) be used in a literature essay?",
+    "options": [
+      "Integrated to illuminate the text’s themes, characters, and writer’s ideas rather than bolted on as separate history facts",
+      "Written as a separate biography paragraph at the end with no link to the text",
+      "Used instead of quoting from the text",
+      "Ignored unless the question is about poetry"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Context should explain *why* ideas in the text mattered when it was written.",
+    "explanation": "Context is most effective when used to inform evaluation of the text’s themes, characters, and ideas.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "using understanding of writers’ social, historical and cultural contexts to inform evaluation",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-themes-context)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:59:56Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:00:24Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-themes-context-03",
+    "topic": "gcse-englit-themes-context",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-themes-context-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature critical reading, how should understanding of writers’ social, historical and cultural contexts be used?",
+    "options": [
+      "To inform evaluation of the text",
+      "To replace any reference to the text itself",
+      "To count how many pages the text has",
+      "To avoid discussing themes or characterisation"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how context supports your critical judgement of a literary work.",
+    "explanation": "The DfE critical reading scope of study specifies using understanding of writers’ social, historical and cultural contexts to inform evaluation.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "using understanding of writers’ social, historical and cultural contexts to inform evaluation",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-themes-context)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:27:23Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:27:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-themes-context-04",
+    "topic": "gcse-englit-themes-context",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englit-themes-context-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Why is \"recognising the possibility of different responses to a text\" valuable in critical reading?",
+    "options": [
+      "Exploring alternative interpretations—while weighing textual evidence—makes an argument more nuanced and evaluative",
+      "Because every interpretation is equally valid even without evidence",
+      "Because examiners expect you to contradict yourself",
+      "Because themes cannot be supported by quotations"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Considering a counter-interpretation lets you evaluate why your reading is strongest.",
+    "explanation": "Evaluating different possible responses to a text shows critical maturity when rooted in evidence.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "recognising the possibility of and evaluating different responses to a text",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-themes-context)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:00:50Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:01:17Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-comparison-01",
+    "topic": "gcse-englit-comparison",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englit-comparison-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature, which assessment objectives are combined in tasks requiring candidates to make comparisons across texts?",
+    "options": [
+      "AO1, AO2 and AO3",
+      "AO4 only",
+      "Spoken language presentation and listening skills only",
+      "Arithmetic and statistical calculation skills"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The comparison requirement combines the first three assessment objectives, not AO4.",
+    "explanation": "The DfE assessment objectives state that in each specification as a whole, 20–25% of the marks should require candidates to show the abilities described in AO1, AO2 and AO3 through tasks which require them to make comparisons across texts.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives (page 6; PDF page 6)",
+        "quote": "In each specification as a whole, 20-25% of the marks should require candidates to show the abilities described in AO1, AO2 and AO3 through tasks which require them to make comparisons across texts.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-comparison)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:09:48Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:11:59Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-comparison-02",
+    "topic": "gcse-englit-comparison",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-comparison-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which aspects are relevant when comparing and contrasting two poems or extracts?",
+    "options": [
+      "Theme, characterisation, context (where known), style, and literary quality",
+      "Only the number of stanzas in each poem",
+      "Only the year of the poet’s birth",
+      "Only whether the titles rhyme"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Compare both *what* the texts explore and *how* they are crafted.",
+    "explanation": "Comparative reading refers to theme, characterisation, context (where known), style, and literary quality.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "comparing and contrasting texts studied, referring where relevant to theme, characterisation, context (where known), style and literary quality",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-comparison)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:01:59Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:02:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-comparison-03",
+    "topic": "gcse-englit-comparison",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-comparison-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "When comparing two poems on power, what is the strongest way to structure a paragraph?",
+    "options": [
+      "Compare a shared or contrasting idea and analyse how each poet’s language or form conveys it differently",
+      "Write a full essay on Poem A and add one sentence on Poem B at the end",
+      "Only list similarities and never note differences",
+      "Avoid quoting from either poem"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Integrated comparison pairs ideas and methods side by side.",
+    "explanation": "Strong comparative analysis links themes and methods directly across both texts.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "comparing and contrasting texts studied, referring where relevant to theme, characterisation, context (where known), style and literary quality",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-comparison)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:02:28Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:02:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-comparison-04",
+    "topic": "gcse-englit-comparison",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englit-comparison-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "When comparing and contrasting texts studied in GCSE English Literature, what five aspects does the DfE scope of study state students should refer to where relevant?",
+    "options": [
+      "Theme, characterisation, context (where known), style and literary quality",
+      "Font size, paper weight, chapter count, price and cover illustration",
+      "Only the author’s birthplace and date of death",
+      "Spoken presentation volume, pace and eye contact"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about ideas, characters, background, writing manner, and overall craft.",
+    "explanation": "The DfE scope of study for comparing texts specifies referring where relevant to theme, characterisation, context (where known), style and literary quality.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "comparing and contrasting texts studied, referring where relevant to theme, characterisation, context (where known), style and literary quality",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-comparison)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:28:06Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:28:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:11:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

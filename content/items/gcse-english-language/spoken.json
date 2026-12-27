@@ -1,0 +1,674 @@
+[
+  {
+    "id": "gcse-englang-presentations-01",
+    "topic": "gcse-englang-presentations",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englang-presentations-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How is Spoken Language reported in GCSE English Language?",
+    "options": [
+      "It is reported on as part of the qualification, but does not form part of the final mark and grade",
+      "It counts for 50% of the final GCSE grade",
+      "It replaces all reading examinations",
+      "It is never assessed or reported"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at the weighting note for Spoken Language in the DfE content.",
+    "explanation": "Spoken language is reported separately on the certificate and is unweighted (does not contribute to the 9–1 grade).",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Subject aims and learning outcomes (page 3; PDF page 3)",
+        "quote": "Spoken language will be reported on as part of the qualification, but it will not form part of the final mark and grade.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-presentations)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:00:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:00:54Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "citation 1: found on page 3 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-presentations-02",
+    "topic": "gcse-englang-presentations",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-presentations-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What does AO8 assess during a spoken presentation?",
+    "options": [
+      "Listening and responding appropriately to spoken language, including questions and feedback",
+      "Reading silently from a textbook",
+      "Memorising 19th-century spelling lists",
+      "Writing an essay after the presentation"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO8 focuses on interaction after or during the speech.",
+    "explanation": "AO8 tests listening carefully and responding appropriately to questions and feedback.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives (page 6; PDF page 6)",
+        "quote": "Listen and respond appropriately to spoken language, including to questions and feedback to presentations",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-presentations)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:00:28Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:01:00Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-presentations-03",
+    "topic": "gcse-englang-presentations",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-presentations-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language (AO7), what must a student demonstrate in the unweighted spoken language component?",
+    "options": [
+      "Presentation skills in a formal setting",
+      "Silent reading of unseen 19th-century novels",
+      "Written spelling and punctuation accuracy for 20% of the GCSE grade",
+      "Translating spoken French into written English"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO7 is the first of the three Spoken Language assessment objectives.",
+    "explanation": "Under Spoken Language (Unweighted), AO7 requires students to demonstrate presentation skills in a formal setting.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives: AO7 (page 6; PDF page 6)",
+        "quote": "Demonstrate presentation skills in a formal setting",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-presentations)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:31:48Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:32:19Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-presentations-04",
+    "topic": "gcse-englang-presentations",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englang-presentations-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language (AO8), what spoken language skill is assessed?",
+    "options": [
+      "Listen and respond appropriately to spoken language, including to questions and feedback to presentations",
+      "Write a formal essay comparing two 19th-century texts",
+      "Deliver a monologue without answering any audience questions",
+      "Memorise grammatical terminology without speaking"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO8 focuses on active listening and handling audience responses after a presentation.",
+    "explanation": "Under Spoken Language (Unweighted), AO8 requires students to listen and respond appropriately to spoken language, including to questions and feedback to presentations.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives: AO8 (page 6; PDF page 6)",
+        "quote": "Listen and respond appropriately to spoken language, including to questions and feedback to presentations",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-presentations)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:31:48Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:32:22Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-standard-english-01",
+    "topic": "gcse-englang-standard-english",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englang-standard-english-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language, what does Spoken Language AO9 specifically assess?",
+    "options": [
+      "Using spoken Standard English effectively in speeches and presentations",
+      "Demonstrating presentation skills in a formal setting",
+      "Evaluating 19th-century unseen non-fiction texts",
+      "Using accurate spelling and punctuation across 20% of the marks"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the spoken language objective that specifically assesses using Standard English when appropriate.",
+    "explanation": "Under Spoken Language (Unweighted), AO9 requires students to use spoken Standard English effectively in speeches and presentations.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives: AO9 (page 6; PDF page 6)",
+        "quote": "Use spoken Standard English effectively in speeches and presentations.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-standard-english)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:06:25Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:09:15Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-standard-english-02",
+    "topic": "gcse-englang-standard-english",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-standard-english-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which sentence uses Standard English appropriately for a formal presentation?",
+    "options": [
+      "\"We were surprised by how quickly the data changed.\"",
+      "\"We was surprised by how quick the data changed.\"",
+      "\"Them results was really shocking.\"",
+      "\"We ain’t got no reason to doubt it.\""
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Check subject–verb agreement (\"we were\") and standard pronoun/adverb forms.",
+    "explanation": "\"We were surprised by how quickly...\" uses correct subject–verb agreement and standard adverb form.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Spoken language (page 5; PDF page 5)",
+        "quote": "expressing ideas using Standard English whenever and wherever appropriate.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-standard-english)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:01:59Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:02:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "citation 1: found on page 5 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-standard-english-03",
+    "topic": "gcse-englang-standard-english",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-standard-english-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Under the DfE spoken language scope of study, when should students express ideas using Standard English?",
+    "options": [
+      "Whenever and wherever appropriate",
+      "Only during silent written exams, never in speech",
+      "Only when reciting 19th-century poetry",
+      "Never, because spoken language is unweighted"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at how the DfE scope of study phrases the context for using Standard English.",
+    "explanation": "The DfE spoken language scope of study specifies expressing ideas using Standard English whenever and wherever appropriate.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Spoken language (page 5; PDF page 5)",
+        "quote": "expressing ideas using Standard English whenever and wherever appropriate.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-standard-english)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:32:46Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:33:16Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "citation 1: found on page 5 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-standard-english-04",
+    "topic": "gcse-englang-standard-english",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englang-standard-english-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How is the Spoken Language component reported in GCSE English Language according to the DfE subject aims?",
+    "options": [
+      "It is reported on as part of the qualification, but does not form part of the final mark and grade",
+      "It counts for 50% of the final GCSE mark and grade",
+      "It is completely omitted from the qualification and not reported",
+      "It counts for 20% of the final GCSE grade alongside AO6"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about why Spoken Language is described as \"Unweighted\" in the assessment objectives.",
+    "explanation": "The DfE subject aims state that spoken language will be reported on as part of the qualification, but it will not form part of the final mark and grade.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Subject aims and learning outcomes (page 3; PDF page 3)",
+        "quote": "Spoken language will be reported on as part of the qualification, but it will not form part of the final mark and grade.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-standard-english)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:32:49Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:33:19Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "citation 1: found on page 3 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:08:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

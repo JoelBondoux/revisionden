@@ -1,0 +1,921 @@
+[
+  {
+    "id": "gcse-chem-ionic-01",
+    "topic": "gcse-chemistry-2-2-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-ionic-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How do ionic bonds form between metal and non-metal atoms?",
+    "options": [
+      "Electrons are transferred from metal atoms to non-metal atoms, forming oppositely charged ions held by electrostatic forces",
+      "Electrons are shared equally between two non-metal atoms",
+      "Protons move from non-metal nuclei to metal nuclei",
+      "Delocalised electrons move through a metal lattice"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Metals form positive ions and non-metals form negative ions.",
+    "explanation": "Ionic bonding involves electron transfer from metal to non-metal atoms and strong electrostatic attraction between oppositely charged ions.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Different kinds of chemical bonds: ionic, covalent and metallic bonding (page 22; PDF page 22)",
+        "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-ionic)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:18:18Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:19:47Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:33Z",
+          "notes": "citation 1: found on page 22 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:33Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-ionic-02",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-ionic-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why do ionic compounds have high melting and boiling points?",
+    "options": [
+      "Strong electrostatic forces act in all directions between oppositely charged ions in a giant lattice, requiring lots of energy to break",
+      "They consist of small molecules with weak intermolecular forces",
+      "Their atoms share pairs of electrons in flat layers",
+      "They contain delocalised protons"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the giant 3D ionic lattice.",
+    "explanation": "Breaking the many strong electrostatic attractions in a giant ionic lattice requires a large amount of energy.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Different kinds of chemical bonds: ionic, covalent and metallic bonding (page 22; PDF page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-ionic)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:18:18Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:19:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:33Z",
+          "notes": "citation 1: found on page 22 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:33Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-ionic-03",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-ionic-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why does a bulk sample of sodium chloride have a high melting point while individual Na+ or Cl- ions do not have a melting point?",
+    "options": [
+      "Bulk properties such as melting point depend on the arrangement and strong electrostatic attraction between ions in the lattice, whereas individual atoms or ions do not have bulk properties",
+      "Individual atoms and ions have higher melting points than giant lattices",
+      "Sodium chloride contains weak intermolecular forces between small molecules",
+      "Melting point depends only on the mass of a single electron"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how bulk properties arise from the bonding and arrangement of many particles together.",
+    "explanation": "Bulk properties of materials depend on their bonding and arrangement; individual atoms or ions do not have bulk properties such as melting point.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Different kinds of chemical bonds: ionic, covalent and metallic bonding (page 22; PDF page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-ionic)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:47:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:48:06Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:34Z",
+          "notes": "citation 1: found on page 22 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:34Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-covalent-01",
+    "topic": "gcse-chemistry-2-2-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-covalent-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is a covalent bond?",
+    "options": [
+      "A shared pair of electrons between two non-metal atoms",
+      "A transfer of electrons from a metal to a non-metal",
+      "An attraction between positive metal ions and delocalised electrons",
+      "Weak forces between separate molecules"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Non-metals share electrons to achieve full outer shells.",
+    "explanation": "A covalent bond consists of one or more shared pairs of electrons between atoms.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Different kinds of chemical bonds: ionic, covalent and metallic bonding (page 22; PDF page 22)",
+        "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-covalent)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:21:17Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:23:07Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:34Z",
+          "notes": "citation 1: found on page 22 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:34Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-covalent-02",
+    "topic": "gcse-chemistry-2-2-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-covalent-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why do simple molecular substances such as water and methane have low boiling points?",
+    "options": [
+      "Only weak intermolecular forces between molecules need to be overcome, not the strong covalent bonds inside molecules",
+      "The covalent bonds inside each molecule are weak",
+      "They form giant ionic lattices",
+      "They have delocalised electrons"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Boiling separates molecules from each other; it does not break the atoms apart.",
+    "explanation": "Simple molecules have weak intermolecular forces between them, which require little energy to overcome.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Different kinds of chemical bonds: ionic, covalent and metallic bonding (page 22; PDF page 22)",
+        "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-covalent)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:21:31Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:23:14Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:34Z",
+          "notes": "citation 1: found on page 22 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:34Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-covalent-03",
+    "topic": "gcse-chemistry-2-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-covalent-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How many covalent bonds can each carbon atom form?",
+    "options": ["Four", "Two", "Six", "One"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Carbon is in Group 4 and needs 4 more electrons to complete its outer shell.",
+    "explanation": "Carbon can form four covalent bonds.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure and bonding of carbon (page 22; PDF page 22)",
+        "quote": "recall that carbon can form four covalent bonds",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-covalent)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:21:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:23:14Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "citation 1: found on page 22 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-covalent-04",
+    "topic": "gcse-chemistry-2-3-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-covalent-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why can graphite conduct electricity whereas diamond cannot?",
+    "options": [
+      "In graphite, each carbon forms three covalent bonds leaving one delocalised electron per atom free to move",
+      "Graphite is an ionic compound",
+      "Diamond has weak intermolecular forces",
+      "Graphite has no covalent bonds"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "In diamond, all 4 outer electrons per carbon are locked in covalent bonds.",
+    "explanation": "In graphite, each carbon forms three covalent bonds, leaving one delocalised electron per atom free to move within the hexagonal carbon layers and carry charge.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure and bonding of carbon (page 23; PDF page 23)",
+        "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-covalent)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:21:34Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:08:16Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "citation 1: found on page 23 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-metallic-states-01",
+    "topic": "gcse-chemistry-2-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-metallic-states-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why are metals good conductors of electricity?",
+    "options": [
+      "They have delocalised electrons that are free to move through the structure",
+      "Their positive metal ions flow freely in solid metal",
+      "They consist of simple covalent molecules",
+      "They have no outer shell electrons"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Outer-shell electrons in metals are not tied to one atom.",
+    "explanation": "Delocalised electrons in a metallic lattice move freely and carry electrical charge.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Different kinds of chemical bonds: ionic, covalent and metallic bonding (page 22; PDF page 22)",
+        "quote": "describe and compare the nature and arrangement of chemical bonds in ionic compounds, simple molecules, giant covalent structures, polymers and metals",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-metallic-states)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:24:37Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:26:18Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:34Z",
+          "notes": "citation 1: found on page 22 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:34Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-metallic-states-02",
+    "topic": "gcse-chemistry-2-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-metallic-states-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What happens to particles during a physical change of state such as melting?",
+    "options": [
+      "Energy is transferred to overcome forces between particles, while the particles themselves remain unchanged",
+      "New chemical substances with different molecules are formed",
+      "Covalent bonds inside water molecules break to form hydrogen and oxygen",
+      "Atoms gain or lose protons"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A physical change does not make a new chemical substance.",
+    "explanation": "Changes of state are physical changes involving energy transfers and forces between particles.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: States of matter and change of state (page 22; PDF page 22)",
+        "quote": "recall and explain the main features of the particle model in terms of the states of matter and change of state, distinguishing between physical and chemical changes",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-metallic-states)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:24:44Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:26:30Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "citation 1: found on page 22 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-metallic-states-03",
+    "topic": "gcse-chemistry-2-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-metallic-states-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In the simple particle model used to introduce changes of state, how are particles represented?",
+    "options": [
+      "As solid, inelastic spheres",
+      "As charged ions surrounded by delocalised electrons",
+      "As hollow rings of protons and neutrons",
+      "As compressible clouds with no fixed boundary"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the basic geometric shape used in the simple particle model.",
+    "explanation": "The simple particle model represents particles as inelastic spheres, which gives it limitations when explaining changes of state.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: States of matter and change of state (page 22; PDF page 22)",
+        "quote": "explain the limitations of the particle model in relation to changes of state when particles are represented by inelastic spheres",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-metallic-states)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "citation 1: found on page 22 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:17:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:17:48Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-metallic-states-04",
+    "topic": "gcse-chemistry-2-4-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-metallic-states-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why can nanoparticles have very different properties (such as faster catalytic action) compared with bulk pieces of the same material?",
+    "options": [
+      "They have a much higher surface area to volume ratio",
+      "They have a much smaller surface area to volume ratio",
+      "They contain larger atoms",
+      "They have lower melting points because they lack bonds"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Shrinking cube side length by 10x increases SA:V by 10x.",
+    "explanation": "Nanoparticles have a very large surface area to volume ratio, exposing far more surface atoms.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Bulk and surface properties of matter including nanoparticles (page 23; PDF page 23)",
+        "quote": "describe the surface area to volume relationship for different-sized particles and describe how this affects properties",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-metallic-states)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:24:56Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:26:49Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "citation 1: found on page 23 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:16:35Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

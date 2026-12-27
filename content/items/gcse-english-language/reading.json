@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "gcse-englang-explicit-implicit-01",
+    "topic": "gcse-englang-explicit-implicit",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englang-explicit-implicit-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language (AO1), what core reading skill is assessed regarding explicit and implicit meaning?",
+    "options": [
+      "Identifying and interpreting explicit and implicit information and ideas",
+      "Evaluating texts critically and comparing writers’ perspectives only",
+      "Using accurate spelling, punctuation, and grammar in creative writing",
+      "Delivering prepared spoken presentations in a formal setting"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO1 covers reading comprehension of both stated and implied meaning.",
+    "explanation": "According to the DfE assessment objectives, AO1 requires students to identify and interpret explicit and implicit information and ideas.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives: AO1 (page 6; PDF page 6)",
+        "quote": "Identify and interpret explicit and implicit information and ideas",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-explicit-implicit)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:41:19Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:41:39Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-explicit-implicit-02",
+    "topic": "gcse-englang-explicit-implicit",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-explicit-implicit-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "When drawing an inference about a character or viewpoint, what must a strong analytical response always do?",
+    "options": [
+      "Justify the inference by referring to specific evidence within the text",
+      "Invent a biographical detail about the author",
+      "Repeat the question stem without quoting",
+      "List every adjective in the passage"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "An inference without textual backing is an unsupported guess.",
+    "explanation": "Critical reading requires drawing inferences and justifying them with evidence from the text.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+        "quote": "drawing inferences and justifying these with evidence; supporting a point of view by referring to evidence within the text",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-explicit-implicit)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:50:46Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:51:07Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-explicit-implicit-03",
+    "topic": "gcse-englang-explicit-implicit",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-explicit-implicit-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language examinations, what does it mean that all texts are \"unseen\"?",
+    "options": [
+      "Students will not have studied the examination texts during the course",
+      "Students are not allowed to read the texts before answering",
+      "The texts are written in code without standard punctuation",
+      "The texts come only from spoken transcripts"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about whether students have seen the exam texts in class beforehand.",
+    "explanation": "The DfE subject content states that all texts in the examination will be \"unseen\", meaning students will not have studied them during the course.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Subject content (page 4; PDF page 4)",
+        "quote": "All texts in the examination will be ‘unseen’, that is, students will not have studied the examination texts during the course.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-explicit-implicit)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:25:17Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-explicit-implicit-04",
+    "topic": "gcse-englang-explicit-implicit",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englang-explicit-implicit-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which category of text is explicitly excluded from GCSE English Language study because it is \"essentially transient\"?",
+    "options": [
+      "Instant news feeds",
+      "Extended literary non-fiction",
+      "Printed and online essays",
+      "Printed and online journalism and reviews"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look for the category of short-lived, rapidly updated digital text.",
+    "explanation": "The DfE subject content states that texts that are essentially transient, such as instant news feeds, must not be included.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Subject content (page 4; PDF page 4)",
+        "quote": "Texts that are essentially transient, such as instant news feeds, must not be included.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-explicit-implicit)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:24:57Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:25:19Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-summary-synthesis-01",
+    "topic": "gcse-englang-summary-synthesis",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englang-summary-synthesis-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What does it mean to synthesise information from two texts?",
+    "options": [
+      "Combining relevant ideas and evidence from both texts into a connected summary",
+      "Copying one paragraph word-for-word from the first text only",
+      "Counting how many commas appear in each text",
+      "Ignoring one of the texts completely"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Synthesis brings together points from more than one source.",
+    "explanation": "Synthesising means selecting and combining ideas and evidence from more than one text.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+        "quote": "identifying the main theme or themes; summarising ideas and information from a single text; synthesising from more than one text",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-summary-synthesis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:51:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:51:49Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-summary-synthesis-02",
+    "topic": "gcse-englang-summary-synthesis",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-summary-synthesis-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "When reading critically to identify bias and misuse of evidence, what should a reader distinguish between?",
+    "options": [
+      "Statements that are supported by evidence and those that are not",
+      "Long sentences and short sentences",
+      "First-person pronouns and third-person pronouns",
+      "19th-century spelling and modern spelling"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Check whether claims have actual evidence behind them.",
+    "explanation": "Identifying bias and misuse of evidence includes distinguishing between statements supported by evidence and unsupported claims.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+        "quote": "identifying bias and misuse of evidence, including distinguishing between statements that are supported by evidence and those that are not",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-summary-synthesis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:51:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:51:56Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-summary-synthesis-03",
+    "topic": "gcse-englang-summary-synthesis",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-summary-synthesis-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language Critical reading and comprehension, which three skills are specified together for themes, summarising, and synthesising?",
+    "options": [
+      "Identifying the main theme or themes; summarising ideas and information from a single text; synthesising from more than one text",
+      "Writing persuasively using rhetorical questions, antithesis, and parenthesis",
+      "Listening and responding to audience questions in spoken presentations",
+      "Editing punctuation and spelling errors in a draft essay"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about themes, summarising one text, and bringing together ideas from multiple texts.",
+    "explanation": "The DfE Critical reading and comprehension scope of study specifies identifying the main theme or themes, summarising ideas and information from a single text, and synthesising from more than one text.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+        "quote": "identifying the main theme or themes; summarising ideas and information from a single text; synthesising from more than one text",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-summary-synthesis)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:05:37Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:06:02Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-summary-synthesis-04",
+    "topic": "gcse-englang-summary-synthesis",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englang-summary-synthesis-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language critical reading and comprehension, what must students recognise about how readers respond to a text?",
+    "options": [
+      "The possibility of different responses to a text",
+      "That every text has only one single valid interpretation",
+      "That readers should ignore evidence within the text when forming views",
+      "That transient instant news feeds are the best texts for critical reading"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider whether different readers can interpret a text in different ways.",
+    "explanation": "The DfE critical reading and comprehension scope of study explicitly includes recognising the possibility of different responses to a text.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+        "quote": "recognising the possibility of different responses to a text",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-summary-synthesis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:25:41Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:26:06Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-critical-eval-01",
+    "topic": "gcse-englang-critical-eval",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englang-critical-eval-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language (DFE-00232-2013), what does AO4 require students to do?",
+    "options": [
+      "Evaluate texts critically and support this with appropriate textual references",
+      "Identify and interpret explicit and implicit information and ideas only",
+      "Use spoken Standard English effectively in presentations",
+      "Use accurate spelling and punctuation across 20% of the marks"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO4 is the fourth reading assessment objective in English Language.",
+    "explanation": "In GCSE English Language, AO4 requires students to evaluate texts critically and support this with appropriate textual references.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives: AO4 (page 6; PDF page 6)",
+        "quote": "Evaluate texts critically and support this with appropriate textual references",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-critical-eval)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:25:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:26:29Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-critical-eval-02",
+    "topic": "gcse-englang-critical-eval",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-critical-eval-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "When evaluating how successfully a writer creates tension in an extract, which approach best meets AO4?",
+    "options": [
+      "Forming a clear critical judgement about how well the writer’s choices work, backed by specific textual references",
+      "Writing \"the writer is good\" without referring to the extract",
+      "Retelling the plot events in chronological order only",
+      "Listing three rhetorical questions without explaining their impact"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Combine an evaluative judgement with close textual support.",
+    "explanation": "Strong critical evaluation judges the effectiveness of the writer’s methods and supports every point with textual references.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives (page 6; PDF page 6)",
+        "quote": "Evaluate texts critically and support this with appropriate textual references",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-critical-eval)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:53:07Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:53:28Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-critical-eval-03",
+    "topic": "gcse-englang-critical-eval",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-critical-eval-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In critical reading, what does evaluating the \"usefulness, relevance and presentation of content\" depend on?",
+    "options": [
+      "The reader’s specific purpose for reading the text",
+      "The font size used on the exam paper",
+      "Whether the text was written before 1900",
+      "The number of paragraphs in the extract"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about why you are reading a text (e.g. to be informed, persuaded, or entertained).",
+    "explanation": "Readers read in different ways for different purposes, evaluating how useful, relevant, and well-presented content is for that purpose.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+        "quote": "reading in different ways for different purposes, and comparing and evaluating the usefulness, relevance and presentation of content for these purposes",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-critical-eval)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:53:12Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:53:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-critical-eval-04",
+    "topic": "gcse-englang-critical-eval",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englang-critical-eval-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language critical reading and comprehension, what two sources of understanding are students expected to draw on when reflecting critically and evaluatively on a text?",
+    "options": [
+      "The context of the text, and knowledge and skills gained from wider reading",
+      "Only personal opinion without reference to the text",
+      "Memorised mark schemes from previous examinations",
+      "Instant news feeds and transient social media posts"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "One relates to the text itself, and the other comes from reading broadly.",
+    "explanation": "The DfE scope of study specifies reflecting critically and evaluatively on text, using the context of the text and drawing on knowledge and skills gained from wider reading.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+        "quote": "reflecting critically and evaluatively on text, using the context of the text and drawing on knowledge and skills gained from wider reading",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-critical-eval)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:26:39Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:27:04Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:05:09Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

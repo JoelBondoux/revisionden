@@ -1,0 +1,669 @@
+[
+  {
+    "id": "gcse-comb-chem-acids-redox-01",
+    "topic": "gcse-chemistry-3-3-5",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-comb-chem-acids-redox-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which ionic equation represents aqueous neutralisation between an acid and an alkali?",
+    "options": [
+      "H+(aq) + OH-(aq) -> H2O(l)",
+      "Na+(aq) + Cl-(aq) -> NaCl(s)",
+      "2H2(g) + O2(g) -> 2H2O(l)",
+      "CO2(g) + H2O(l) -> H2CO3(aq)"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Acids supply H+ ions and alkalis supply OH- ions.",
+    "explanation": "Neutralisation occurs when hydrogen ions from an acid react with hydroxide ions from an alkali to form water.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 22; PDF page 22)",
+        "quote": "recognise that aqueous neutralisation reactions can be generalised to hydrogen ions reacting with hydroxide ions to form water",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-acids-redox)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:34:32Z",
+          "notes": "citation 1: found on page 22 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:34:32Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:35:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:35:55Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-acids-redox-02",
+    "topic": "gcse-chemistry-3-3-7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-chem-acids-redox-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "If the concentration of hydrogen ions in an acid increases by a factor of 10, how does the pH change?",
+    "options": [
+      "The pH decreases by 1",
+      "The pH increases by 1",
+      "The pH decreases by 10",
+      "The pH stays the same"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Lower pH means more acidic (higher H+ concentration).",
+    "explanation": "Each 10-fold increase in hydrogen ion concentration lowers the pH value by 1.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 22; PDF page 22)",
+        "quote": "recall that as hydrogen ion concentration increases by a factor of ten the pH value of a solution decreases by a factor of one",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-acids-redox)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:34:32Z",
+          "notes": "citation 1: found on page 22 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:34:32Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:35:10Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:35:54Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-acids-redox-03",
+    "topic": "gcse-chemistry-3-5-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-chem-acids-redox-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "During electrolysis of a molten binary ionic compound using inert electrodes, what forms at the cathode (negative electrode)?",
+    "options": ["The metal", "The non-metal", "Oxygen gas only", "Carbon dioxide"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Positive metal ions are attracted to the negative cathode and gain electrons.",
+    "explanation": "Positive metal ions migrate to the negative cathode where they are reduced to form the metal.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 22; PDF page 22)",
+        "quote": "recall that metals (or hydrogen) are formed at the cathode and non-metals are formed at the anode in electrolysis using inert electrodes",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-acids-redox)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:34:32Z",
+          "notes": "citation 1: found on page 22 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:34:32Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:35:10Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:35:57Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-acids-redox-04",
+    "topic": "gcse-chemistry-3-6-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-comb-chem-acids-redox-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In terms of electrons (OIL RIG), what happens during oxidation and reduction?",
+    "options": [
+      "Oxidation is loss of electrons; reduction is gain of electrons",
+      "Oxidation is gain of electrons; reduction is loss of electrons",
+      "Both oxidation and reduction involve gaining protons",
+      "Neither process involves electron transfer"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons).",
+    "explanation": "In redox reactions, oxidation is the loss of electrons and reduction is the gain of electrons.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 22; PDF page 22)",
+        "quote": "explain reduction and oxidation in terms of gain or loss of electrons, identifying which species are oxidised and which are reduced",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-acids-redox)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:35:54Z",
+          "notes": "citation 1: found on page 22 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:35:54Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:36:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:37:07Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-energy-rates-01",
+    "topic": "gcse-chemistry-4-1-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-comb-chem-energy-rates-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What happens to the temperature of the surroundings during an exothermic reaction?",
+    "options": [
+      "The temperature of the surroundings increases",
+      "The temperature of the surroundings decreases",
+      "The temperature stays completely unchanged",
+      "The reactants freeze immediately"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Exothermic reactions transfer energy out to the surroundings.",
+    "explanation": "Exothermic reactions release energy to the surroundings, causing the temperature of the surroundings to rise.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 23; PDF page 23)",
+        "quote": "distinguish between endothermic and exothermic reactions on the basis of the temperature change of the surroundings",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-energy-rates)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:35:56Z",
+          "notes": "citation 1: found on page 23 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:35:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:36:36Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:37:10Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-energy-rates-02",
+    "topic": "gcse-chemistry-5-1-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-chem-energy-rates-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does increasing the temperature of reacting particles increase the rate of reaction?",
+    "options": [
+      "Particles move faster, so collisions are more frequent and more collisions have at least the activation energy",
+      "The activation energy barrier increases",
+      "Catalysts are created from the reactants",
+      "The concentration of products drops to zero"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about both collision frequency and collision energy.",
+    "explanation": "Higher temperature gives particles more kinetic energy, increasing collision frequency and the proportion of collisions with energy >= activation energy.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 23; PDF page 23)",
+        "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-energy-rates)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:35:57Z",
+          "notes": "citation 1: found on page 23 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:35:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:36:35Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:37:08Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-energy-rates-03",
+    "topic": "gcse-chemistry-5-1-8",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-chem-energy-rates-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does a catalyst speed up a chemical reaction?",
+    "options": [
+      "It lowers the activation energy needed for the reaction to occur without being used up",
+      "It increases the temperature of the mixture permanently",
+      "It increases the mass of reactants present",
+      "It prevents reverse reactions from happening"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A catalyst provides an alternative pathway with a lower energy barrier.",
+    "explanation": "Catalysts provide an alternative reaction pathway with lower activation energy, increasing reaction rate.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 24; PDF page 24)",
+        "quote": "explain catalytic action in terms of activation energy",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-energy-rates)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:37:07Z",
+          "notes": "citation 1: found on page 24 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:37:07Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:37:40Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:38:15Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-energy-rates-04",
+    "topic": "gcse-chemistry-5-2-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-comb-chem-energy-rates-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "When is a reversible reaction in a closed system said to be at dynamic equilibrium?",
+    "options": [
+      "When the rates of the forward and reverse reactions are equal",
+      "When both the forward and reverse reactions have completely stopped",
+      "When all reactants have turned into products",
+      "When temperature rises continuously"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Dynamic means both processes are still happening, at matching speeds.",
+    "explanation": "At dynamic equilibrium, the forward and reverse reactions continue at equal rates so concentrations stay constant.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 24; PDF page 24)",
+        "quote": "recall that dynamic equilibrium occurs when the rates of forward and reverse",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-energy-rates)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:37:08Z",
+          "notes": "citation 1: found on page 24 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:37:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:37:42Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:38:16Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

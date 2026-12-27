@@ -1,0 +1,1286 @@
+[
+  {
+    "id": "gcse-chem-equations-mass-02",
+    "topic": "gcse-chemistry-3-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-equations-mass-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which gas turns limewater cloudy (milky)?",
+    "options": ["Carbon dioxide", "Hydrogen", "Oxygen", "Chlorine"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "It reacts with calcium hydroxide solution to form insoluble calcium carbonate.",
+    "explanation": "Carbon dioxide turns limewater milky/cloudy.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Identification of common gases (page 24; PDF page 24)",
+        "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-equations-mass)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:28:14Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:29:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "citation 1: found on page 24 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-equations-mass-03",
+    "topic": "gcse-chemistry-3-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-equations-mass-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is the positive test result for hydrogen gas?",
+    "options": [
+      "A lit splint produces a squeaky pop",
+      "A glowing splint relights",
+      "Damp blue litmus paper turns white",
+      "Limewater turns cloudy"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Hydrogen burns rapidly in air with a distinctive sound.",
+    "explanation": "Hydrogen burns with a squeaky pop when a lit splint is held to it.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Identification of common gases (page 24; PDF page 24)",
+        "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-equations-mass)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:28:18Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:29:36Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "citation 1: found on page 24 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-equations-mass-04",
+    "topic": "gcse-chemistry-3-1-5",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-equations-mass-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In a chemical equation, what does the state symbol (aq) mean?",
+    "options": ["Dissolved in water (aqueous solution)", "Liquid", "Gas", "Solid"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the word \"aqua\" (water).",
+    "explanation": "(aq) denotes an aqueous solution, meaning dissolved in water.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical symbols, formulae and equations (page 24; PDF page 24)",
+        "quote": "describe the physical states of products and reactants using state symbols (s, l, g and aq).",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-equations-mass)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:28:14Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:29:28Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "citation 1: found on page 24 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-acids-reactivity-01",
+    "topic": "gcse-chemistry-3-3-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-acids-reactivity-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which ions make an aqueous solution acidic, and which ions are found in alkalis?",
+    "options": [
+      "Acids form H+ ions and alkalis contain OH- ions",
+      "Acids form OH- ions and alkalis contain H+ ions",
+      "Both form Na+ ions",
+      "Acids form Cl- ions and alkalis contain O2- ions"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Neutralisation combines these two ions to make water (H2O).",
+    "explanation": "Acids release hydrogen ions (H+) in water and alkalis contain hydroxide ions (OH-).",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemistry of acids (page 24; PDF page 24)",
+        "quote": "recall that acids form hydrogen ions when they dissolve in water and solutions of alkalis contain hydroxide ions",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-acids-reactivity)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:30:46Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:32:25Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "citation 1: found on page 24 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-acids-reactivity-02",
+    "topic": "gcse-chemistry-3-3-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-acids-reactivity-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In an aqueous neutralisation reaction, hydrogen ions (H+) react with hydroxide ions (OH-) to form which molecule?",
+    "answer": {
+      "accepted": ["Water", "H2O", "Water (H2O)"]
+    },
+    "marks": 1,
+    "hint": "Combine the hydrogen ion and hydroxide ion to form a common neutral liquid.",
+    "explanation": "Hydrogen ions and hydroxide ions react to form water (H2O).",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemistry of acids (page 24; PDF page 24)",
+        "quote": "recognise that aqueous neutralisation reactions can be generalised to hydrogen ions reacting with hydroxide ions to form water",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-acids-reactivity)."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:10:33Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:55:18Z",
+          "notes": "model answered \"Water (H2O)\"; expected \"Water | H2O | Water (H2O)\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "citation 1: found on page 24 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-acids-reactivity-03",
+    "topic": "gcse-chemistry-3-3-7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-acids-reactivity-lp-1",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "If the hydrogen ion concentration of an acidic solution increases by a factor of 10, a pH of 4 changes to what pH value?",
+    "answer": {
+      "value": "3"
+    },
+    "verify": {
+      "expression": "4 - 1"
+    },
+    "marks": 1,
+    "hint": "Each 10x increase in H+ concentration decreases pH by 1.",
+    "explanation": "4 - 1 = pH 3.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemistry of acids (page 24; PDF page 24)",
+        "quote": "recall that as hydrogen ion concentration increases by a factor of ten the pH value of a solution decreases by a factor of one",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-acids-reactivity)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:30:58Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:32:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "citation 1: found on page 24 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-acids-reactivity-04",
+    "topic": "gcse-chemistry-3-4-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-acids-reactivity-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What determines the reactivity of a metal with water or dilute acids?",
+    "options": [
+      "The tendency of the metal atom to lose electrons and form a positive ion",
+      "The tendency of the metal atom to gain electrons and form a negative ion",
+      "The density of the solid metal",
+      "The colour of the metal's oxide"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Reactive metals like potassium form positive ions very easily.",
+    "explanation": "A metal's reactivity reflects how readily its atoms form positive ions.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: A reactivity series of metals (page 24; PDF page 24)",
+        "quote": "explain how the reactivity of metals with water or dilute acids is related to the tendency of the metal to form its positive ion",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-acids-reactivity)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:31:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:32:42Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "citation 1: found on page 24 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-electrolysis-01",
+    "topic": "gcse-chemistry-3-5-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-electrolysis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "During electrolysis of molten lead(II) bromide using inert electrodes, what forms at the cathode (negative electrode)?",
+    "options": ["Lead (metal)", "Bromine (non-metal)", "Hydrogen", "Oxygen"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Positive metal ions (Pb2+) are attracted to the negative cathode.",
+    "explanation": "Metals (or hydrogen in aqueous solutions) form at the cathode, and non-metals form at the anode.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Electrolysis of various molten ionic liquids and aqueous ionic solutions (page 24; PDF page 24)",
+        "quote": "recall that metals (or hydrogen) are formed at the cathode and non-metals are formed at the anode in electrolysis using inert electrodes",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-electrolysis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:33:55Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:35:15Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "citation 1: found on page 24 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:55Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-electrolysis-02",
+    "topic": "gcse-chemistry-3-6-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-electrolysis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In terms of electrons, what are oxidation and reduction?",
+    "options": [
+      "Oxidation is loss of electrons and reduction is gain of electrons",
+      "Oxidation is gain of electrons and reduction is loss of electrons",
+      "Both are gain of electrons",
+      "Both are loss of protons"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain.",
+    "explanation": "In redox reactions, oxidation is electron loss and reduction is electron gain.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Redox reactions (page 25; PDF page 25)",
+        "quote": "explain reduction and oxidation in terms of gain or loss of electrons, identifying which species are oxidised and which are reduced.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-electrolysis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:34:11Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:35:29Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "citation 1: found on page 25 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-electrolysis-03",
+    "topic": "gcse-chemistry-3-6-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-electrolysis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In the reaction CuO + H2 -> Cu + H2O, which species is reduced in terms of oxygen?",
+    "options": [
+      "Copper oxide (CuO), because it loses oxygen",
+      "Hydrogen (H2), because it gains oxygen",
+      "Water (H2O), because it is formed as a product",
+      "Neither species changes"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Reduction in terms of oxygen means loss of oxygen.",
+    "explanation": "CuO loses oxygen to form Cu, so CuO is reduced.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Redox reactions (page 25; PDF page 25)",
+        "quote": "explain reduction and oxidation in terms of loss or gain of oxygen, identifying which species are oxidised and which are reduced",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-electrolysis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:34:11Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:35:33Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "citation 1: found on page 25 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-electrolysis-04",
+    "topic": "gcse-chemistry-3-5-4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-electrolysis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "During electrolysis of aqueous sodium chloride solution, why is hydrogen gas produced at the cathode instead of sodium metal?",
+    "options": [
+      "Sodium is more reactive than hydrogen, so H+ ions from water are discharged in preference to Na+ ions",
+      "Sodium ions are negatively charged",
+      "Chloride ions block the cathode",
+      "Sodium is a non-metal"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "In aqueous solution, hydrogen is produced if the metal is more reactive than hydrogen.",
+    "explanation": "Because sodium is more reactive than hydrogen, hydrogen gas forms at the cathode.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Electrolysis of various molten ionic liquids and aqueous ionic solutions (page 25; PDF page 25)",
+        "quote": "describe competing reactions in the electrolysis of aqueous solutions of ionic compounds in terms of the different species present.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-electrolysis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:34:17Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:35:42Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "citation 1: found on page 25 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-moles-conc-01",
+    "topic": "gcse-chemistry-7-3-2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-moles-conc-lp-1",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Calculate the number of moles in 8.8 g of carbon dioxide (CO2), given Mr of CO2 = 44.",
+    "answer": {
+      "value": "0.2",
+      "unit": "mol",
+      "tolerance": 0.001
+    },
+    "verify": {
+      "expression": "88/10 / 44"
+    },
+    "exact": {
+      "quantity": "amount"
+    },
+    "marks": 1,
+    "hint": "Use moles = mass / Mr.",
+    "explanation": "8.8 / 44 = 0.2 mol.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Conservation of mass and the quantitative interpretation of balanced equations (page 28; PDF page 28)",
+        "quote": "explain how the mass of a given substance is related to the amount of that substance in moles and vice versa",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-moles-conc)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:36:49Z",
+          "notes": "model answered \"0.2 mol\"; expected \"0.2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:38:45Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "mol is a unit of amount"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-moles-conc-02",
+    "topic": "gcse-chemistry-7-5-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-moles-conc-lp-1",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "A 0.5 dm³ aqueous solution of NaOH has a concentration of 1 mol/dm³. Given Mr(NaOH) = 40, calculate the mass of NaOH dissolved in grams.",
+    "answer": {
+      "value": "20",
+      "unit": "g"
+    },
+    "verify": {
+      "expression": "1/2 * 1 * 40"
+    },
+    "exact": {
+      "quantity": "mass"
+    },
+    "marks": 1,
+    "hint": "First find moles = concentration × volume, then multiply moles by Mr.",
+    "explanation": "Moles = 1 × 0.5 = 0.5 mol; mass = 0.5 × 40 = 20 g.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Principles for determining the concentrations of solutions (page 29; PDF page 29)",
+        "quote": "is related to the mass of the solute and the volume of the solution",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-moles-conc)."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "g is a unit of mass"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:48:43Z",
+          "notes": "model answered \"20 g\"; expected \"20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:49:04Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-moles-conc-03",
+    "topic": "gcse-chemistry-7-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-moles-conc-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "When calcium carbonate is heated in an open crucible, the mass appears to decrease. Why does this happen without breaking the law of conservation of mass?",
+    "options": [
+      "Carbon dioxide gas escapes into the air from the non-enclosed system",
+      "Mass is destroyed by heat",
+      "Calcium atoms evaporate",
+      "New atoms are created"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "An open crucible is a non-enclosed system.",
+    "explanation": "CO2 gas escapes into the surroundings, so the remaining solid has less mass.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Conservation of mass and the quantitative interpretation of balanced equations (page 28; PDF page 28)",
+        "quote": "explain any observed changes in mass in non-enclosed systems during a chemical reaction and explain them using the particle model",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-moles-conc)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:37:01Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:38:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-moles-conc-04",
+    "topic": "gcse-chemistry-7-2-3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-moles-conc-lp-1",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Calculate the relative formula mass (Mr) of water (H2O), given Ar(H) = 1 and Ar(O) = 16.",
+    "answer": {
+      "value": "18"
+    },
+    "verify": {
+      "expression": "2 * 1 + 16"
+    },
+    "marks": 1,
+    "hint": "Add 2 * Ar(H) + Ar(O).",
+    "explanation": "2(1) + 16 = 18.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Conservation of mass and the quantitative interpretation of balanced equations (page 28; PDF page 28)",
+        "quote": "calculate relative formula masses of species separately and in a balanced chemical equation.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-moles-conc)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:37:00Z",
+          "notes": "model answered \"18\"; expected \"18\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:48:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:24:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

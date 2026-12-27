@@ -1,0 +1,686 @@
+[
+  {
+    "id": "gcse-chem-energy-profiles-01",
+    "topic": "gcse-chemistry-4-1-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-energy-profiles-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "If a reaction transfers energy to the surroundings so the temperature of the surroundings increases, what type of reaction is it?",
+    "options": ["Exothermic", "Endothermic", "Thermal decomposition", "Electrolysis"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "\"Exo-\" means energy exits into the surroundings.",
+    "explanation": "Exothermic reactions release energy to the surroundings, causing a temperature rise.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25; PDF page 25)",
+        "quote": "distinguish between endothermic and exothermic reactions on the basis of the temperature change of the surroundings",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-energy-profiles)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:10:46Z",
+          "notes": "citation 1: found on page 25 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:10:46Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-energy-profiles-02",
+    "topic": "gcse-chemistry-4-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-energy-profiles-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is activation energy?",
+    "options": [
+      "The minimum energy needed for colliding particles to react",
+      "The total energy released at the end of a reaction",
+      "The temperature of the surroundings",
+      "The energy stored only in products"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "It is the \"energy hill\" reactants must climb to start reacting.",
+    "explanation": "Activation energy is the minimum energy required for a reaction to occur.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25; PDF page 25)",
+        "quote": "explain activation energy as the energy needed for a reaction to occur",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-energy-profiles)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:10:47Z",
+          "notes": "citation 1: found on page 25 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:10:47Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-energy-profiles-03",
+    "topic": "gcse-chemistry-4-1-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-energy-profiles-lp-1",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "In a reaction, breaking reactant bonds absorbs 436 kJ and making product bonds releases 572 kJ. Calculate the overall energy released in kJ.",
+    "answer": {
+      "value": "136",
+      "unit": "kJ"
+    },
+    "verify": {
+      "expression": "572 - 436"
+    },
+    "exact": {
+      "quantity": "energy"
+    },
+    "marks": 1,
+    "hint": "Compare energy released (572 kJ) with energy absorbed (436 kJ).",
+    "explanation": "572 - 436 = 136 kJ released.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25; PDF page 25)",
+        "quote": "calculate energy changes in a chemical reaction by considering bond making and bond breaking energies.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-energy-profiles)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:10:47Z",
+          "notes": "citation 1: found on page 25 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:10:47Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:10:47Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:08Z",
+          "notes": "model answered \"136 kJ\"; expected \"136\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "kJ is a unit of energy"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-energy-profiles-04",
+    "topic": "gcse-chemistry-4-3-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-energy-profiles-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "When does a simple non-rechargeable chemical cell stop producing a potential difference?",
+    "options": [
+      "When one of the reactants is used up",
+      "When the external wire gets warm",
+      "As soon as it is connected to a voltmeter",
+      "When water freezes"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Cells rely on chemical reactants.",
+    "explanation": "A chemical cell produces a potential difference until the reactants are used up.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical cells and fuel cells (page 25; PDF page 25)",
+        "quote": "recall that a chemical cell produces a potential difference until the reactants are used up",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-energy-profiles)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:10:47Z",
+          "notes": "citation 1: found on page 25 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:10:47Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-rates-equilibrium-01",
+    "topic": "gcse-chemistry-5-1-4",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-rates-equilibrium-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why does increasing the temperature increase the rate of a chemical reaction?",
+    "options": [
+      "Particles move faster so they collide more frequently and with more energy (more collisions exceed activation energy)",
+      "Particles expand in size",
+      "Activation energy increases",
+      "The catalyst is used up faster"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Higher temperature affects both collision frequency and particle energy.",
+    "explanation": "At higher temperature, particles move faster and collide more often with energy >= activation energy.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Factors that influence the rate of reaction, including catalysts (page 26; PDF page 26)",
+        "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-rates-equilibrium)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "citation 1: found on page 26 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:13:39Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:14:21Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-rates-equilibrium-02",
+    "topic": "gcse-chemistry-5-1-8",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-rates-equilibrium-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does a catalyst speed up a chemical reaction?",
+    "options": [
+      "It provides an alternative reaction pathway with a lower activation energy without being used up",
+      "It increases the temperature of the reactants",
+      "It increases the mass of products formed",
+      "It raises the activation energy"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A catalyst lowers the energy barrier.",
+    "explanation": "Catalysts lower activation energy by offering an alternative pathway.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Factors that influence the rate of reaction, including catalysts (page 26; PDF page 26)",
+        "quote": "explain catalytic action in terms of activation energy",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-rates-equilibrium)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "citation 1: found on page 26 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:13:39Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:14:21Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-rates-equilibrium-03",
+    "topic": "gcse-chemistry-5-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-rates-equilibrium-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is true at dynamic equilibrium in a reversible reaction?",
+    "options": [
+      "The rates of the forward and reverse reactions are equal",
+      "Both forward and reverse reactions have completely stopped",
+      "All reactants have turned into products",
+      "The temperature must be 100 °C"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "\"Dynamic\" means both reactions are still happening.",
+    "explanation": "Dynamic equilibrium occurs when the forward and reverse reaction rates are equal.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Reversible reactions and the concept of dynamic equilibrium (page 26; PDF page 26)",
+        "quote": "recall that dynamic equilibrium occurs when the rates of forward and reverse reactions are equal",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-rates-equilibrium)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "citation 1: found on page 26 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:12:56Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:13:39Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:14:21Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-rates-equilibrium-04",
+    "topic": "gcse-chemistry-5-1-5",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-rates-equilibrium-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why does grinding a solid reactant into a fine powder increase the rate of reaction?",
+    "options": [
+      "It increases the surface area to volume ratio, increasing collision frequency",
+      "It decreases the surface area to volume ratio",
+      "It increases the activation energy",
+      "It turns a solid into a gas"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "More surface particles are exposed to collide.",
+    "explanation": "Smaller pieces have a larger surface area to volume ratio, leading to more frequent collisions.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Factors that influence the rate of reaction, including catalysts (page 26; PDF page 26)",
+        "quote": "explain the effects on rates of reaction of changes in the size of the pieces of a reacting solid in terms of surface area to volume ratio",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-rates-equilibrium)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:12:57Z",
+          "notes": "citation 1: found on page 26 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:12:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:13:39Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:14:24Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

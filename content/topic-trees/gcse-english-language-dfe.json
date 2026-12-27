@@ -1,0 +1,230 @@
+{
+  "id": "gcse-english-language-dfe",
+  "subject": "gcse-english-language",
+  "board": "dfe",
+  "specification": {
+    "code": "DFE-00232-2013",
+    "title": "English language GCSE subject content and assessment objectives",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+    "version": "November 2013 (OGL v3.0)"
+  },
+  "topics": [
+    {
+      "id": "gcse-englang-u1-reading",
+      "title": "Critical reading and comprehension",
+      "children": [
+        {
+          "id": "gcse-englang-explicit-implicit",
+          "title": "Explicit information, inference and evidence",
+          "spec_ref": ["AO1", "EngLang-Read-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English language GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00232-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+              "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+              "quote": "drawing inferences and justifying these with evidence; supporting a point of view by referring to evidence within the text",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englang-summary-synthesis",
+          "title": "Summary, synthesis and evaluating evidence",
+          "spec_ref": ["AO1", "EngLang-Read-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English language GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00232-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+              "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+              "quote": "identifying the main theme or themes; summarising ideas and information from a single text; synthesising from more than one text",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englang-critical-eval",
+          "title": "Critical evaluation of texts (AO4)",
+          "spec_ref": ["AO4", "EngLang-Read-3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English language GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00232-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+              "location": "Assessment objectives (page 6; PDF page 6)",
+              "quote": "Evaluate texts critically and support this with appropriate textual references",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-englang-u2-language-structure",
+      "title": "Language, structure and comparison",
+      "children": [
+        {
+          "id": "gcse-englang-vocab-grammar",
+          "title": "Vocabulary, grammar and figurative effects (AO2)",
+          "spec_ref": ["AO2", "EngLang-Lang-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English language GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00232-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+              "location": "Scope of study: Critical reading and comprehension (page 4; PDF page 4)",
+              "quote": "explaining and illustrating how vocabulary and grammar contribute to effectiveness and impact",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englang-form-comparison",
+          "title": "Form, structure and comparing texts (AO2 & AO3)",
+          "spec_ref": ["AO2", "AO3", "EngLang-Lang-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English language GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00232-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+              "location": "Assessment objectives (page 6; PDF page 6)",
+              "quote": "Compare writers’ ideas and perspectives, as well as how these are conveyed, across two or more texts",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-englang-u3-writing",
+      "title": "Writing for purpose, audience and impact",
+      "children": [
+        {
+          "id": "gcse-englang-coherent-writing",
+          "title": "Tone, style, register and coherence (AO5)",
+          "spec_ref": ["AO5", "EngLang-Write-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English language GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00232-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+              "location": "Scope of study: Writing (page 5; PDF page 5)",
+              "quote": "writing effectively for different purposes and audiences: to describe, narrate, explain, instruct, give and respond to information, and argue",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englang-rhetoric-spag",
+          "title": "Rhetorical devices, punctuation and SPaG (AO5 & AO6)",
+          "spec_ref": ["AO5", "AO6", "EngLang-Write-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English language GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00232-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+              "location": "Scope of study: Writing (page 5; PDF page 5)",
+              "quote": "using language creatively, imaginatively and persuasively, including rhetorical devices (such as rhetorical questions, antithesis, parenthesis).",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-englang-u4-spoken",
+      "title": "Spoken language and Standard English",
+      "children": [
+        {
+          "id": "gcse-englang-presentations",
+          "title": "Presentations and responding to feedback (AO7 & AO8)",
+          "spec_ref": ["AO7", "AO8", "EngLang-Spoken-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English language GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00232-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+              "location": "Scope of study: Spoken language (page 5; PDF page 5)",
+              "quote": "selecting and organising information and ideas effectively and persuasively for prepared spoken presentations; planning effectively for different purposes and audiences; making presentations and speeches",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englang-standard-english",
+          "title": "Spoken Standard English (AO9)",
+          "spec_ref": ["AO9", "EngLang-Spoken-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English language GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00232-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+              "location": "Scope of study: Spoken language (page 5; PDF page 5)",
+              "quote": "expressing ideas using Standard English whenever and wherever appropriate.",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "grounded-writing",
+        "result": "pass",
+        "tool": "gemini:content-session",
+        "tool_version": "Wave D progression 2026-12-27",
+        "at": "2026-12-27T05:25:00Z",
+        "notes": "Nested progression topic tree (4 units, 9 leaves) grounded in DfE English Language."
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-27T05:23:41Z",
+        "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc); citation 2: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc); citation 3: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc); citation 4: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc); citation 5: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc); citation 6: found on page 5 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc); citation 7: found on page 5 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc); citation 8: found on page 5 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc); citation 9: found on page 5 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+      }
+    ]
+  }
+}

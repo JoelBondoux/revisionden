@@ -1,0 +1,674 @@
+[
+  {
+    "id": "gcse-fr-vocab-tiers-01",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-vocab-tiers-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How many lexical items are students expected to know in total for Foundation tier vs Higher tier in GCSE French?",
+    "options": [
+      "1,200 for Foundation tier, and 1,700 (a further 500) for Higher tier",
+      "500 for Foundation tier, and 1,000 for Higher tier",
+      "3,000 for Foundation tier, and 5,000 for Higher tier",
+      "200 for Foundation tier, and 400 for Higher tier"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "1,200 + 500 = 1,700.",
+    "explanation": "Students are expected to know 1,200 lexical items at Foundation tier and a further 500 (1,700 total) at Higher tier.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Composition of vocabulary content (page 6; PDF page 6)",
+        "quote": "Students will be expected to know 1,200 lexical items for foundation tier, and a further 500 lexical items for higher tier.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-vocab-tiers)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:19:58Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:20:26Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:42Z",
+          "notes": "citation 1: found on page 6 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:15:42Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vocab-tiers-02",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vocab-tiers-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE French content, how can regular \"-ment\" adverbs be derived from feminine adjectives for reading (e.g. \"première -> premièrement\")?",
+    "options": [
+      "Adding -ment to the feminine form of adjectives (e.g., première → premièrement)",
+      "Adding -tion to the masculine singular noun",
+      "Adding -aux to any plural verb stem",
+      "Adding -ième to irregular past participles"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Compare English \"-ly\" with French \"-ment\".",
+    "explanation": "The DfE derivational morphology annex states that adverbs ending in -ment are created by adding -ment to the feminine form of adjectives (e.g., première → premièrement).",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - DERIVATIONAL MORPHOLOGY (page 16; PDF page 16)",
+        "quote": "adding -ment to the feminine form of adjectives e.g., première ➜ premièrement",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-vocab-tiers)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:39:35Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:40:05Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:43Z",
+          "notes": "citation 1: found on page 16 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:15:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vocab-tiers-03",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vocab-tiers-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What is a \"cognate\" in GCSE Modern Foreign Languages?",
+    "options": [
+      "A word that shares similar spelling and meaning between English and the assessed language",
+      "A word that has completely opposite meanings in English and the assessed language",
+      "A verb that only exists in the imperative mood",
+      "A proper noun naming a city or country"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "For example: \"important\" / \"important\" or \"animal\" / \"animal\".",
+    "explanation": "The DfE subject content defines a cognate as a word that shares letters and meaning between English and the assessed language.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Composition of vocabulary content (page 6; PDF page 6)",
+        "quote": "Cognates are words in which the substantial majority of letters are the same in English and the assessed language; they have the same meaning in both languages",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-vocab-tiers)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:39:35Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:40:07Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:42Z",
+          "notes": "citation 1: found on page 6 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:15:42Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vocab-tiers-04",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-vocab-tiers-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "If Foundation tier GCSE French requires 1,200 lexical items and Higher tier adds a further 500 lexical items, how many lexical items are Higher tier students expected to know in total?",
+    "options": [
+      "1,700 lexical items",
+      "1,200 lexical items",
+      "500 lexical items",
+      "2,400 lexical items"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Add the Foundation tier requirement to the additional Higher tier requirement.",
+    "explanation": "Students are expected to know 1,200 lexical items for Foundation tier and a further 500 lexical items for Higher tier, making 1,700 lexical items in total.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Composition of vocabulary content (page 6; PDF page 6)",
+        "quote": "Students will be expected to know 1,200 lexical items for foundation tier, and a further 500 lexical items for higher tier.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-vocab-tiers)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:43Z",
+          "notes": "citation 1: found on page 6 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:15:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:15:58Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:16:17Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-translation-inference-01",
+    "topic": "gcse-fr-translation-inference",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-translation-inference-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE French, what does \"translation\" mean according to the DfE subject content?",
+    "options": [
+      "An appropriate and sufficient rendering of the meaning of the original language",
+      "Translating every word in strict French word order even if it sounds unnatural in English",
+      "Writing a creative story loosely inspired by the text",
+      "Summarising only the first word of each sentence"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Good translation preserves the full meaning naturally in the target language.",
+    "explanation": "Translation means an appropriate and sufficient rendering of the meaning of the original language.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Subject content (page 4; PDF page 4)",
+        "quote": "In this context, translation means an appropriate and sufficient rendering of the meaning of the original language",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-translation-inference)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:20:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:21:12Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:44Z",
+          "notes": "citation 1: found on page 4 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:15:44Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-translation-inference-02",
+    "topic": "gcse-fr-translation-inference",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-translation-inference-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What must students do in the dictation task required by the DfE subject content?",
+    "options": [
+      "Write down short spoken extracts with credit for accurate spelling",
+      "Translate a long novel from French to English without audio",
+      "Memorise 500 unglossed words outside the list",
+      "Speak spontaneously for 10 minutes"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Dictation tests listening + sound-symbol spelling accuracy.",
+    "explanation": "Students must undertake dictation of short spoken extracts with credit for accurate spelling.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Subject content (page 4; PDF page 4)",
+        "quote": "undertake dictation of short, spoken extracts (including some vocabulary from outside the vocabulary list) with credit for accurate spelling",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-translation-inference)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:20:56Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:21:35Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:44Z",
+          "notes": "citation 1: found on page 4 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:15:44Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-translation-inference-03",
+    "topic": "gcse-fr-translation-inference",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-translation-inference-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Under the DfE GCSE French subject content, which language are comprehension questions written in when they test understanding of written and spoken French texts?",
+    "options": [
+      "In English",
+      "Always in French",
+      "Half in French and half in English",
+      "In French at Higher tier and in English at Foundation tier"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about which language is used so that understanding of the French text is tested clearly.",
+    "explanation": "Where questions are designed to test comprehension of written and spoken texts in the assessed language, those comprehension questions are in English.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Subject content (page 5; PDF page 5)",
+        "quote": "Where questions are designed to test comprehension of written and spoken texts in the assessed language, these comprehension questions will be in English.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-translation-inference)."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:13:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:15:03Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:45Z",
+          "notes": "citation 1: found on page 5 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:15:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-translation-inference-04",
+    "topic": "gcse-fr-translation-inference",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-translation-inference-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "When encountering an unfamiliar single word from outside the Vocabulary List embedded in a written French sentence, what skill are students expected to use?",
+    "options": [
+      "Inferring plausible meanings using their knowledge of the specified vocabulary, grammar, and sentence context",
+      "Leaving the question blank automatically",
+      "Translating the word purely by guessing random letters",
+      "Using a bilingual dictionary during the exam"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Use surrounding grammar (part of speech, affixes, context) to deduce meaning.",
+    "explanation": "Students must be able to infer plausible meanings of unfamiliar single words embedded in written sentences using their vocabulary and grammar knowledge.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Subject content (page 4; PDF page 4)",
+        "quote": "infer, by using knowledge of the vocabulary and grammar specified for each tier, plausible meanings of single words from outside the Vocabulary List when they are embedded in the context of written sentences",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-translation-inference)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:21:54Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:22:16Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:45Z",
+          "notes": "citation 1: found on page 4 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:15:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]
