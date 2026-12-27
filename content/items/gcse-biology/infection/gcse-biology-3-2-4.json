@@ -1,0 +1,234 @@
+[
+  {
+    "id": "gcse-biology-3-2-4-0101",
+    "topic": "gcse-biology-3-2-4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-3-2-4-lp-immune-system",
+    "expected_seconds": 75,
+    "prompt": "A person’s white blood cells have made antibodies against one kind of virus. Why do these antibodies usually not work against a different kind of virus?",
+    "options": [
+      "Antibodies only work against bacteria.",
+      "The two viruses have different antigens.",
+      "Antibodies stop working after one day.",
+      "The first virus used up all the antibodies."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "What does an antibody have to match?",
+    "explanation": "An antibody is specific: it works against one antigen and not against others. A different kind of virus usually has different antigens.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-4-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "explain the role of the immune system of the human body in defence against disease",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-4-002": "77841ef99faa9db291bc48b27aeaaa43c374eeecac57963f7a3dce2e31782357"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:03:56Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:03:58Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-4-0102",
+    "topic": "gcse-biology-3-2-4",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-4-lp-immune-system",
+    "expected_seconds": 45,
+    "prompt": "Some bacteria release toxins that make a person feel ill. What do white blood cells make to work against the toxins?",
+    "answer": {
+      "accepted": [
+        "antitoxins",
+        "they are antitoxins",
+        "they're antitoxins",
+        "they’re antitoxins",
+        "they are called antitoxins",
+        "antitoxin",
+        "they are antitoxin",
+        "they're antitoxin",
+        "they’re antitoxin",
+        "they are called antitoxin",
+        "anti-toxins",
+        "they are anti-toxins",
+        "they're anti-toxins",
+        "they’re anti-toxins",
+        "they are called anti-toxins",
+        "anti-toxin",
+        "they are anti-toxin",
+        "they're anti-toxin",
+        "they’re anti-toxin",
+        "they are called anti-toxin",
+        "anti toxins",
+        "they are anti toxins",
+        "they're anti toxins",
+        "they’re anti toxins",
+        "they are called anti toxins",
+        "anti toxin",
+        "they are anti toxin",
+        "they're anti toxin",
+        "they’re anti toxin",
+        "they are called anti toxin",
+        "they make antitoxins",
+        "the antitoxins",
+        "it is antitoxins",
+        "it's antitoxins",
+        "it is an antitoxin",
+        "an antitoxin"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is not antibodies. The name tells you what it works against.",
+    "explanation": "White blood cells defend the body by engulfing pathogens, by making antibodies and by making antitoxins. Antitoxins work against toxins.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-4-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "explain the role of the immune system of the human body in defence against disease",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-4-001": "35c92139b93bcaeafdb03dcc8eb77445ac8ba05c7769a5afd769cb2801e5b1a5"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:03:56Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:04:00Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-4-0103",
+    "topic": "gcse-biology-3-2-4",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-4-lp-immune-system",
+    "expected_seconds": 60,
+    "prompt": "A person recovers from an infection. Later, the same pathogen enters their body again. They make the right antibodies so quickly that they do not become ill. What is this protection called?",
+    "answer": {
+      "accepted": [
+        "immunity",
+        "the immunity",
+        "it is immunity",
+        "it's immunity",
+        "it’s immunity",
+        "its immunity",
+        "immune",
+        "the immune",
+        "it is immune",
+        "it's immune",
+        "it’s immune",
+        "its immune",
+        "they are immune",
+        "they have immunity",
+        "the person is immune",
+        "the person has immunity",
+        "being immune",
+        "immunity to the pathogen",
+        "immunity to the disease"
+      ]
+    },
+    "marks": 1,
+    "hint": "Think of the name of the body system that makes antibodies.",
+    "explanation": "After an infection, the body can make the right antibodies quickly if the same pathogen enters again. This gives immunity.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-4-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "explain the role of the immune system of the human body in defence against disease",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-4-003": "a581415eaa0e6ef778a19d7c678c2fa4f77be192b78cce8e45ac9e3ea43580de"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:03:56Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:04:02Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

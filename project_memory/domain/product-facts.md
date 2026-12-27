@@ -628,6 +628,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     stay draft until the rest of the verification pipeline runs. All five leaves are in Combined Science too. The four draft
     transpiration rows (2-4-3-001, 2-4-4-003 to -005) are not used. Three points from the owner's review
     (sucrose, wider stomata, humidity) still need verified rows: see `docs/sourcing/gcse-sciences-aqa.md`.
+  - Set 5, health, infection and the body's defences: 15 draft items in
+    `content/items/gcse-biology/infection/` on leaves `gcse-biology-3-1-1`, `-3-1-2`, `-3-2-1`, `-3-2-3`
+    and `-3-2-4`, three each, waiting for the owner's approval. All five leaves are in Combined Science
+    too. Vaccines, medicines and named human infections wait: those rows are held (NHS terms).
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come

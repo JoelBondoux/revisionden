@@ -1,0 +1,271 @@
+[
+  {
+    "id": "gcse-biology-3-1-2-0101",
+    "topic": "gcse-biology-3-1-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-1-2-lp-types-of-disease",
+    "expected_seconds": 45,
+    "prompt": "A disease is not caused by a pathogen and cannot spread from one person to another. What type of disease is it?",
+    "answer": {
+      "accepted": [
+        "non-communicable",
+        "the non-communicable",
+        "it is non-communicable",
+        "it's non-communicable",
+        "it’s non-communicable",
+        "its non-communicable",
+        "non communicable",
+        "the non communicable",
+        "it is non communicable",
+        "it's non communicable",
+        "it’s non communicable",
+        "its non communicable",
+        "noncommunicable",
+        "the noncommunicable",
+        "it is noncommunicable",
+        "it's noncommunicable",
+        "it’s noncommunicable",
+        "its noncommunicable",
+        "non-communicable disease",
+        "the non-communicable disease",
+        "it is non-communicable disease",
+        "it's non-communicable disease",
+        "it’s non-communicable disease",
+        "its non-communicable disease",
+        "non communicable disease",
+        "the non communicable disease",
+        "it is non communicable disease",
+        "it's non communicable disease",
+        "it’s non communicable disease",
+        "its non communicable disease",
+        "noncommunicable disease",
+        "the noncommunicable disease",
+        "it is noncommunicable disease",
+        "it's noncommunicable disease",
+        "it’s noncommunicable disease",
+        "its noncommunicable disease",
+        "non-infectious",
+        "the non-infectious",
+        "it is non-infectious",
+        "it's non-infectious",
+        "it’s non-infectious",
+        "its non-infectious",
+        "non infectious",
+        "the non infectious",
+        "it is non infectious",
+        "it's non infectious",
+        "it’s non infectious",
+        "its non infectious",
+        "noninfectious",
+        "the noninfectious",
+        "it is noninfectious",
+        "it's noninfectious",
+        "it’s noninfectious",
+        "its noninfectious",
+        "non-infectious disease",
+        "the non-infectious disease",
+        "it is non-infectious disease",
+        "it's non-infectious disease",
+        "it’s non-infectious disease",
+        "its non-infectious disease",
+        "non infectious disease",
+        "the non infectious disease",
+        "it is non infectious disease",
+        "it's non infectious disease",
+        "it’s non infectious disease",
+        "its non infectious disease",
+        "a non-communicable disease",
+        "a non communicable disease",
+        "a noncommunicable disease",
+        "a non-infectious disease",
+        "it is a non-communicable disease",
+        "it's a non-communicable disease"
+      ]
+    },
+    "marks": 1,
+    "hint": "Diseases are put into two groups. One group can be passed on and the other cannot.",
+    "explanation": "A non-communicable disease cannot be passed from one person to another.",
+    "relies_on_facts": ["gcse-biology-fact-3-1-2-001", "gcse-biology-fact-3-1-2-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe different types of diseases (including communicable and non-communicable diseases)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-1-2-001": "00d1622a1d7df7b7021e60d7afe3b56e8fe96f822f5818a2b55b078b730fa7dc",
+        "gcse-biology-fact-3-1-2-002": "1a92fb7835d6b0e9684c2d3c4b194ad38402f6d8c1b1d6824de0e2c80e03e664"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:03:56Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:03:58Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-1-2-0102",
+    "topic": "gcse-biology-3-1-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-1-2-lp-types-of-disease",
+    "expected_seconds": 45,
+    "prompt": "What name is given to any microorganism that causes disease?",
+    "answer": {
+      "accepted": [
+        "pathogen",
+        "the pathogen",
+        "it is pathogen",
+        "it's pathogen",
+        "it’s pathogen",
+        "its pathogen",
+        "pathogens",
+        "the pathogens",
+        "it is pathogens",
+        "it's pathogens",
+        "it’s pathogens",
+        "its pathogens",
+        "a pathogen",
+        "it is a pathogen",
+        "it's a pathogen",
+        "it’s a pathogen",
+        "they are pathogens"
+      ]
+    },
+    "marks": 1,
+    "hint": "Some viruses, bacteria, protists and fungi are in this group. The word begins with p.",
+    "explanation": "Pathogens are microorganisms that cause disease. They can be viruses, bacteria, protists or fungi.",
+    "relies_on_facts": ["gcse-biology-fact-3-1-2-003", "gcse-biology-fact-3-1-2-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe different types of diseases (including communicable and non-communicable diseases)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-1-2-003": "aad60a0fc0bfcb877e929379ed8863ecbf536170e923f2f5bb0dc78ddb8e194f",
+        "gcse-biology-fact-3-1-2-004": "650464da8cf3eca177ecef713f92364ce763754f95d65d8856192137c20e4f42"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:03:56Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:04:00Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-1-2-0103",
+    "topic": "gcse-biology-3-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-1-2-lp-types-of-disease",
+    "expected_seconds": 60,
+    "prompt": "Rose black spot is a plant disease caused by a fungus. Why is it called a communicable disease?",
+    "options": [
+      "It is caused by a pathogen and can spread.",
+      "It damages the leaves of the plant.",
+      "It affects plants but not people.",
+      "It can be seen without a microscope."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "What must be true of a disease for it to be communicable?",
+    "explanation": "A communicable disease is caused by a pathogen and can be passed from one organism to another. The pathogen here is a fungus.",
+    "relies_on_facts": ["gcse-biology-fact-3-1-2-001", "gcse-biology-fact-3-2-2-010"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe different types of diseases (including communicable and non-communicable diseases)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-1-2-001": "00d1622a1d7df7b7021e60d7afe3b56e8fe96f822f5818a2b55b078b730fa7dc",
+        "gcse-biology-fact-3-2-2-010": "fd4ad8ac5e4f151f727ec3ff79f2cf5235514deb87b403b22587816921bedfd2"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:03:56Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:04:02Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
