@@ -26,6 +26,7 @@ test('the biology cells set has twelve draft questions, every quote found and ev
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
     assert.ok(i.hint && i.explanation && i.learning_point, i.id);
   }

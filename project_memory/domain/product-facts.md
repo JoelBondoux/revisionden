@@ -610,8 +610,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   apply: at least 3 questions for each learning point, at most half multiple choice, 1 mark each for
   those, and a mark scheme for any calculation worth more than 1 mark.
   - Set 1, cells and cell division: 12 draft items in `content/items/gcse-biology/cells/` on leaves
-    `gcse-biology-1-1-1`, `-1-1-2`, `-1-2-1` and `-1-2-4`, three each, waiting for the owner's
-    approval. All four leaves are in Combined Science too, so a Combined pupil gets the same items;
+    `gcse-biology-1-1-1`, `-1-1-2`, `-1-2-1` and `-1-2-4`, three each. The owner
+    approved all 12 on 2026-12-27, a `human-approval` check on each; they stay draft until the rest
+    of the verification pipeline runs. All four leaves are in Combined Science too, so a Combined pupil gets the same items;
     no copies are kept under `gcse-combined-science`.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
