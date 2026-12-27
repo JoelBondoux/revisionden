@@ -402,6 +402,18 @@ is the main sugar in phloem (2-4-1-0102); stomata open wider in brighter light (
 affects water uptake (2-4-4-0103; row 2-4-4-005 is owner-approved but still a draft). Each needs a
 verified row before its item can be verified.
 
+## Biology set 5: health, infection and the body's defences
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/infection/`:
+DfE-B3.1.1, 3.1.2, 3.2.1, 3.2.3 and 3.2.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The survey, river and
+greenhouse in the questions are made up. Vaccines, medicines and named human infections are left out:
+those fact rows are held until the NHS terms have been checked.
+
+Two points come from the product owner's review of the set (2026-12-27), not from a verified fact row,
+and have not had the two-model check: mucus is moved to the throat and swallowed or coughed out
+(3-2-3-0102); antitoxins are antibodies that bind to and neutralise toxins (3-2-4-0102). Each needs a
+verified row before its item can be verified.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
