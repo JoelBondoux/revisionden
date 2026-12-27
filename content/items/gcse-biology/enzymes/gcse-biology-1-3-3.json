@@ -47,7 +47,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "lead writer 2026-12-27",
           "result": "pass",
-          "at": "2026-12-27T16:04:58Z",
+          "at": "2026-12-27T17:32:42Z",
           "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
         },
         {
@@ -55,8 +55,16 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-27T16:05:08Z",
+          "at": "2026-12-27T17:32:55Z",
           "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T17:32:21Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27, with changes to four of them given in the owner's own words, which this text includes."
         }
       ]
     }
@@ -129,7 +137,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "lead writer 2026-12-27",
           "result": "pass",
-          "at": "2026-12-27T16:04:58Z",
+          "at": "2026-12-27T17:32:42Z",
           "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
         },
         {
@@ -137,8 +145,16 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-27T16:05:09Z",
+          "at": "2026-12-27T17:32:56Z",
           "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T17:32:21Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27, with changes to four of them given in the owner's own words, which this text includes."
         }
       ]
     }
@@ -155,7 +171,7 @@
       "It transfers more energy from each glucose molecule.",
       "It makes more lactic acid from each glucose molecule.",
       "It can carry on without any oxygen from the lungs.",
-      "It can carry on without any glucose from the blood."
+      "It transfers the same amount of energy from each glucose molecule as anaerobic respiration."
     ],
     "answer": { "option": 0 },
     "marks": 1,
@@ -190,7 +206,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "lead writer 2026-12-27",
           "result": "pass",
-          "at": "2026-12-27T16:04:58Z",
+          "at": "2026-12-27T17:32:42Z",
           "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
         },
         {
@@ -198,8 +214,16 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-27T16:05:10Z",
+          "at": "2026-12-27T17:32:57Z",
           "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T17:32:21Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27, with changes to four of them given in the owner's own words, which this text includes."
         }
       ]
     }

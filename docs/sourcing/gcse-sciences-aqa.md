@@ -377,9 +377,10 @@ cell, the sizes and magnifications of the images, 1 mm = 1000 µm).
 ## Biology set 2: cancer, meiosis, enzymes and respiration
 
 **12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/enzymes/`:
-DfE-B1.2.3, 1.2.6, 1.3.1 and 1.3.3, three each. Sourced as set 1: the DfE line is cited for the
+DfE-B1.2.3, 1.2.6, 1.3.1 and 1.3.3, three each. The owner approved all 12
+on 2026-12-27, with wording changes. Sourced as set 1: the DfE line is cited for the
 question only, and the facts come from verified rows of the biology fact table. Figures the rows do
-not state are given in the question (38 chromosomes in a cat's body cell, 4 in a fruit fly's gamete,
+not state are given in the question (38 chromosomes in the nucleus of a cat's body cell, 4 in a fruit fly's gamete,
 and a student's enzyme timings, which are made up for the question).
 
 ## Open
