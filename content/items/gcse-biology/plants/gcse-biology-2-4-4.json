@@ -1,0 +1,189 @@
+[
+  {
+    "id": "gcse-biology-2-4-4-0101",
+    "topic": "gcse-biology-2-4-4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-4-4-lp-factors-affecting-water-uptake",
+    "expected_seconds": 90,
+    "prompt": "A student uses a potometer to estimate how much water a leafy shoot takes up. The shoot takes up 4.5 cm³ of water in 3 hours. Calculate the mean rate of water uptake in cm³ per hour.",
+    "answer": { "value": "1.5", "unit": "cm³ per hour" },
+    "verify": { "expression": "4.5/3" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 4.5 ÷ 3", "A1 for 1.5"],
+    "hint": "A rate per hour is the amount taken up in one hour.",
+    "explanation": "Divide the volume of water by the time: 4.5 ÷ 3 = 1.5 cm³ per hour.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-4-006"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 12)",
+        "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-4-006": "6118c2dce286d1af350a1bbea0546e364e4ac5a8a9d61b2f197177212ca7543d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:23Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-4-4-0102",
+    "topic": "gcse-biology-2-4-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-4-4-lp-factors-affecting-water-uptake",
+    "expected_seconds": 60,
+    "prompt": "A plant is moved from dim light into bright light. The temperature and air movement stay the same. What happens to its rate of transpiration?",
+    "options": [
+      "It increases because more stomata are open.",
+      "It increases because fewer stomata are open.",
+      "It decreases because more stomata are open.",
+      "It decreases because fewer stomata are open."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "What do stomata do in bright light, and what can then pass through them more easily?",
+    "explanation": "Transpiration is faster in brighter light, because more stomata are open.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-4-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 12)",
+        "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-4-002": "57a3c7b0db359e7804f3d2c9b31828984cd7bda0ec749af170b247b037a75750"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:24Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-4-4-0103",
+    "topic": "gcse-biology-2-4-4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-2-4-4-lp-factors-affecting-water-uptake",
+    "expected_seconds": 75,
+    "prompt": "A student investigates how air movement affects the rate at which a plant takes up water. Which conditions should the student keep the same?",
+    "options": [
+      "Air movement and temperature",
+      "Air movement and light intensity",
+      "Air movement only",
+      "Light intensity and temperature"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Only the factor being investigated should change. Which other factors affect how fast a plant takes up water?",
+    "explanation": "Light intensity and temperature also affect the rate of water uptake, so they must stay the same. Air movement is the factor the student changes.",
+    "relies_on_facts": ["gcse-biology-fact-2-4-4-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.4.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 12)",
+        "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-4-4-001": "96a76c4fa05dbd6c3c8c185ac8ed57873447b907667286f2ba63bc567d032e3a"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T19:03:04Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T19:03:26Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
