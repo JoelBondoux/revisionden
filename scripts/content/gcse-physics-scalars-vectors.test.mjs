@@ -22,6 +22,7 @@ test('the physics scalars and vectors set has six draft questions, every quote f
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
     assert.ok(i.hint && i.explanation && i.learning_point, i.id);
   }
@@ -61,6 +62,10 @@ test("scalars and vectors are defined in the owner's exact words", () => {
   assert.equal(r.needs_human_approval, true);
   assert.ok(r.verification.checks.some((c) => c.name === 'quote-check' && c.result === 'pass'));
   assert.match(r.citations[0].quote, /vector-scalar distinction/);
+  assert.equal(r.verification.status, 'verified');
+  const approval = r.verification.checks.find((c) => c.name === 'human-approval');
+  assert.equal(approval?.result, 'pass');
+  assert.equal(approval?.tool, 'human:owner');
 });
 
 test('every question on scalars and vectors relies on that definition', () => {

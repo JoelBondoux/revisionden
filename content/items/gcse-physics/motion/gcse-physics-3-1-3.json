@@ -53,6 +53,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T04:09:49Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T07:43:56Z",
+          "notes": "The product owner read all six questions in full and approved them on 2026-12-27."
         }
       ]
     }
@@ -131,6 +139,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T04:09:52Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T07:43:56Z",
+          "notes": "The product owner read all six questions in full and approved them on 2026-12-27."
         }
       ]
     }
@@ -193,6 +209,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T07:23:39Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T07:43:56Z",
+          "notes": "The product owner read all six questions in full and approved them on 2026-12-27."
         }
       ]
     }
