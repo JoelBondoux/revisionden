@@ -52,7 +52,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "lead writer 2026-12-27",
           "result": "pass",
-          "at": "2026-12-27T17:41:52Z",
+          "at": "2026-12-27T18:41:01Z",
           "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
         },
         {
@@ -60,7 +60,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-27T17:42:02Z",
+          "at": "2026-12-27T18:41:13Z",
           "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -73,7 +73,7 @@
     "difficulty": 2,
     "learning_point": "gcse-biology-2-3-2-lp-blood",
     "expected_seconds": 60,
-    "prompt": "A patient has far fewer platelets in their blood than normal. Which process at a wound is likely to be slower than normal?",
+    "prompt": "A patient has far fewer platelets in their blood than normal. Which process that helps stop bleeding at a wound is likely to be slower than normal?",
     "answer": {
       "accepted": [
         "clotting",
@@ -137,9 +137,10 @@
         "coagulation",
         "blood coagulation",
         "clots forming",
-        "scab formation",
-        "forming a scab",
-        "scabbing"
+        "the formation of a blood clot",
+        "formation of a blood clot",
+        "coagulation of the blood",
+        "coagulation of blood"
       ]
     },
     "marks": 1,
@@ -174,7 +175,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "lead writer 2026-12-27",
           "result": "pass",
-          "at": "2026-12-27T17:41:52Z",
+          "at": "2026-12-27T18:41:01Z",
           "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
         },
         {
@@ -182,7 +183,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-27T17:42:03Z",
+          "at": "2026-12-27T18:41:14Z",
           "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -246,7 +247,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "lead writer 2026-12-27",
           "result": "pass",
-          "at": "2026-12-27T17:41:52Z",
+          "at": "2026-12-27T18:41:01Z",
           "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
         },
         {
@@ -254,7 +255,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-27T17:42:05Z",
+          "at": "2026-12-27T18:41:15Z",
           "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

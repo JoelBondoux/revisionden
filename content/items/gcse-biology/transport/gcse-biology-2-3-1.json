@@ -8,15 +8,15 @@
     "expected_seconds": 60,
     "prompt": "In a human heart, the wall of the left ventricle is thicker than the wall of the right ventricle. What is the reason for this?",
     "options": [
-      "The left ventricle receives blood from the body.",
-      "The left ventricle pumps blood to the lungs.",
-      "The left ventricle pumps blood to the right ventricle.",
-      "The left ventricle pumps blood around the whole body."
+      "The left ventricle receives blood from the body at higher pressure.",
+      "The left ventricle pumps blood to the lungs at higher pressure.",
+      "The left ventricle pumps blood to the right ventricle at higher pressure.",
+      "The left ventricle pumps blood around the rest of the body at higher pressure."
     ],
     "answer": { "option": 3 },
     "marks": 1,
     "hint": "Where does each ventricle pump blood to?",
-    "explanation": "The left ventricle pumps blood around the whole body, so it has a thicker wall. The right ventricle pumps blood only to the lungs.",
+    "explanation": "The left ventricle has a thicker muscular wall because it must generate higher pressure to pump blood around the rest of the body. The right ventricle pumps blood to the lungs at lower pressure.",
     "relies_on_facts": ["gcse-biology-fact-2-3-1-002", "gcse-biology-fact-2-3-1-005"],
     "source_ref": "DfE GCSE biology subject content DfE-B2.3.1",
     "checked_by": ["author"],
@@ -47,7 +47,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "lead writer 2026-12-27",
           "result": "pass",
-          "at": "2026-12-27T17:41:52Z",
+          "at": "2026-12-27T18:41:01Z",
           "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
         },
         {
@@ -55,7 +55,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-27T17:41:59Z",
+          "at": "2026-12-27T18:41:10Z",
           "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -125,7 +125,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "lead writer 2026-12-27",
           "result": "pass",
-          "at": "2026-12-27T17:41:52Z",
+          "at": "2026-12-27T18:41:01Z",
           "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
         },
         {
@@ -133,7 +133,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-27T17:42:00Z",
+          "at": "2026-12-27T18:41:11Z",
           "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -200,7 +200,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "lead writer 2026-12-27",
           "result": "pass",
-          "at": "2026-12-27T17:41:52Z",
+          "at": "2026-12-27T18:41:01Z",
           "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
         },
         {
@@ -208,7 +208,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-27T17:42:01Z",
+          "at": "2026-12-27T18:41:12Z",
           "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
