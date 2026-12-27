@@ -386,7 +386,7 @@ and a student's enzyme timings, which are made up for the question).
 ## Biology set 3: transport, exchange surfaces, the heart and blood
 
 **12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/transport/`:
-DfE-B2.1.1, 2.2.1, 2.3.1 and 2.3.2, three each. Sourced as set 1: the DfE line is cited for the
+DfE-B2.1.1, 2.2.1, 2.3.1 and 2.3.2, three each. The owner approved all 12 on 2026-12-27, with changes. Sourced as set 1: the DfE line is cited for the
 question only, and the facts come from verified rows of the biology fact table.
 
 ## Open

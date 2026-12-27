@@ -620,7 +620,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. All four leaves are in Combined Science too.
   - Set 3, transport, exchange surfaces, the heart and blood: 12 draft items in
     `content/items/gcse-biology/transport/` on leaves `gcse-biology-2-1-1`, `-2-2-1`, `-2-3-1` and
-    `-2-3-2`, three each, waiting for the owner's approval. All four leaves are in Combined Science too.
+    `-2-3-2`, three each. The owner approved all 12 on 2026-12-27 with changes, a `human-approval`
+    check on each; they stay draft until the rest of the verification pipeline runs. All four leaves are in Combined Science too.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
