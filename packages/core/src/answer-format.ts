@@ -118,6 +118,24 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   ...same(['t'], ['T', 'teslas', 'tesla']),
   // S8's counting questions ("How many of these are contact forces?"): the number, then the noun.
   ...same(['forces'], ['forces', 'force', 'contact forces', 'vertical forces']),
+  // GCSE biology: a length in micrometres, typed with either Greek letter ("µ" or "μ") or a u.
+  ...same(
+    ['µm', 'μm'],
+    [
+      'µm',
+      'μm',
+      'um',
+      'micrometres',
+      'micrometre',
+      'micrometers',
+      'micrometer',
+      'microns',
+      'micron',
+    ],
+  ),
+  // A magnification of 600 is usually written ×600.
+  times: { before: ['×', 'x', 'X'], after: ['times', '×', 'x', 'X'] },
+  ...same(['chromosomes'], ['chromosomes', 'chromosome']),
   // S8's UK electricity questions, whose prompts say "terawatt-hours (TWh)".
   ...same(['twh'], ['TWh', 'terawatt-hours', 'terawatt-hour', 'terawatt hours', 'terawatt hour']),
 };
