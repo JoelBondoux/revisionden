@@ -2,7 +2,7 @@ import { testBiologySet } from './gcse-biology-set.mjs';
 
 testBiologySet({
   name: 'plants',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-biology-2-2-2': 3,
     'gcse-biology-2-4-1': 3,

@@ -392,7 +392,7 @@ question only, and the facts come from verified rows of the biology fact table.
 ## Biology set 4: plants, and substances moved into and out of organisms
 
 **15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/plants/`:
-DfE-B2.2.2 and 2.4.1 to 2.4.4, three each. Sourced as set 1. The figures in the potometer question are
+DfE-B2.2.2 and 2.4.1 to 2.4.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The figures in the potometer question are
 made up for the question. Why heat and moving air speed up transpiration is left out: those fact rows
 are still drafts.
 
