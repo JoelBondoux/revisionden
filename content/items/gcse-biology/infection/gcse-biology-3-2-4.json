@@ -13,7 +13,9 @@
       "Antibodies stop working after one day.",
       "The first virus used up all the antibodies."
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "hint": "What does an antibody have to match?",
     "explanation": "An antibody is specific: it works against one antigen and not against others. A different kind of virus usually has different antigens.",
@@ -56,6 +58,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T21:03:58Z",
           "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T21:26:04Z",
+          "notes": "The product owner read all fifteen questions in full, gave exact wording for the changes, and approved the set with them on 2026-12-27. The changes are applied word for word."
         }
       ]
     }
@@ -67,7 +77,7 @@
     "difficulty": 2,
     "learning_point": "gcse-biology-3-2-4-lp-immune-system",
     "expected_seconds": 45,
-    "prompt": "Some bacteria release toxins that make a person feel ill. What do white blood cells make to work against the toxins?",
+    "prompt": "Some bacteria release toxins that make a person feel ill. What is the specific name for the antibodies that neutralise these toxins?",
     "answer": {
       "accepted": [
         "antitoxins",
@@ -109,8 +119,8 @@
       ]
     },
     "marks": 1,
-    "hint": "It is not antibodies. The name tells you what it works against.",
-    "explanation": "White blood cells defend the body by engulfing pathogens, by making antibodies and by making antitoxins. Antitoxins work against toxins.",
+    "hint": "The name tells you what these antibodies work against.",
+    "explanation": "Some white blood cells produce antitoxins. These are antibodies that bind to and neutralise toxins released by bacteria.",
     "relies_on_facts": ["gcse-biology-fact-3-2-4-001"],
     "source_ref": "DfE GCSE biology subject content DfE-B3.2.4",
     "checked_by": ["author"],
@@ -150,6 +160,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T21:04:00Z",
           "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T21:26:04Z",
+          "notes": "The product owner read all fifteen questions in full, gave exact wording for the changes, and approved the set with them on 2026-12-27. The changes are applied word for word."
         }
       ]
     }
@@ -182,7 +200,43 @@
         "the person has immunity",
         "being immune",
         "immunity to the pathogen",
-        "immunity to the disease"
+        "immunity to the disease",
+        "active immunity",
+        "the active immunity",
+        "it is active immunity",
+        "it's active immunity",
+        "it’s active immunity",
+        "its active immunity",
+        "acquired immunity",
+        "the acquired immunity",
+        "it is acquired immunity",
+        "it's acquired immunity",
+        "it’s acquired immunity",
+        "its acquired immunity",
+        "naturally acquired immunity",
+        "the naturally acquired immunity",
+        "it is naturally acquired immunity",
+        "it's naturally acquired immunity",
+        "it’s naturally acquired immunity",
+        "its naturally acquired immunity",
+        "naturally acquired active immunity",
+        "the naturally acquired active immunity",
+        "it is naturally acquired active immunity",
+        "it's naturally acquired active immunity",
+        "it’s naturally acquired active immunity",
+        "its naturally acquired active immunity",
+        "natural immunity",
+        "the natural immunity",
+        "it is natural immunity",
+        "it's natural immunity",
+        "it’s natural immunity",
+        "its natural immunity",
+        "natural active immunity",
+        "the natural active immunity",
+        "it is natural active immunity",
+        "it's natural active immunity",
+        "it’s natural active immunity",
+        "its natural active immunity"
       ]
     },
     "marks": 1,
@@ -227,6 +281,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T21:04:02Z",
           "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T21:26:04Z",
+          "notes": "The product owner read all fifteen questions in full, gave exact wording for the changes, and approved the set with them on 2026-12-27. The changes are applied word for word."
         }
       ]
     }

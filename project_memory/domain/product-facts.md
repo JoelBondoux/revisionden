@@ -630,7 +630,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     (sucrose, wider stomata, humidity) still need verified rows: see `docs/sourcing/gcse-sciences-aqa.md`.
   - Set 5, health, infection and the body's defences: 15 draft items in
     `content/items/gcse-biology/infection/` on leaves `gcse-biology-3-1-1`, `-3-1-2`, `-3-2-1`, `-3-2-3`
-    and `-3-2-4`, three each, waiting for the owner's approval. All five leaves are in Combined Science
+    and `-3-2-4`, three each. The owner approved all 15 on 2026-12-27 with changes, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. All five leaves are in Combined Science
     too. Vaccines, medicines and named human infections wait: those rows are held (NHS terms).
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.

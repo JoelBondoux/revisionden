@@ -39,11 +39,35 @@ const RIGHT: Record<string, string[]> = {
     'airborne',
     'in droplets in the air',
     'droplet infection',
+    'airborne transmission',
+    'Droplets',
+    'respiratory droplets',
+    'droplet transmission',
+    'aerosols',
+    'inhalation of droplets',
+    'by inhaling droplets',
   ],
   'gcse-biology-3-2-3-0101': ['skin', 'the skin', 'Skin.', "it's the skin"],
-  'gcse-biology-3-2-3-0103': ['acid', 'stomach acid', 'hydrochloric acid', 'HCl', 'an acid'],
+  'gcse-biology-3-2-3-0103': [
+    'acid',
+    'stomach acid',
+    'hydrochloric acid',
+    'HCl',
+    'gastric acid',
+    'an acid',
+  ],
   'gcse-biology-3-2-4-0102': ['antitoxins', 'antitoxin', 'anti-toxins', 'they make antitoxins'],
-  'gcse-biology-3-2-4-0103': ['immunity', 'Immunity', 'immune', 'they are immune'],
+  'gcse-biology-3-2-4-0103': [
+    'immunity',
+    'Immunity',
+    'immune',
+    'they are immune',
+    'active immunity',
+    'acquired immunity',
+    'naturally acquired immunity',
+    'naturally acquired active immunity',
+    'natural active immunity',
+  ],
 };
 const WRONG: Record<string, string[]> = {
   'gcse-biology-3-1-1-0103': ['0.35', '65', '65%', '2.86'],
@@ -53,7 +77,7 @@ const WRONG: Record<string, string[]> = {
   'gcse-biology-3-2-3-0101': ['mucus', 'stomach'],
   'gcse-biology-3-2-3-0103': ['mucus', 'antibodies', 'alkali'],
   'gcse-biology-3-2-4-0102': ['antibodies', 'toxins', 'antigens'],
-  'gcse-biology-3-2-4-0103': ['antibodies', 'infection'],
+  'gcse-biology-3-2-4-0103': ['antibodies', 'infection', 'passive immunity'],
 };
 const pairs = (table: Record<string, string[]>) =>
   Object.entries(table).flatMap(([id, typed]) => typed.map((t): [string, string] => [id, t]));

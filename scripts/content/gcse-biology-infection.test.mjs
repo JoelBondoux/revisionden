@@ -2,7 +2,7 @@ import { testBiologySet } from './gcse-biology-set.mjs';
 
 testBiologySet({
   name: 'infection',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-biology-3-1-1': 3,
     'gcse-biology-3-1-2': 3,
@@ -39,10 +39,10 @@ testBiologySet({
     'gcse-biology-3-2-1-0102': '96d97ecb5238',
     'gcse-biology-3-2-1-0103': '937e8df9afbe',
     'gcse-biology-3-2-3-0101': '702e3a9d2a79',
-    'gcse-biology-3-2-3-0102': '3a4ddacbff5d',
+    'gcse-biology-3-2-3-0102': '96152fce17e8',
     'gcse-biology-3-2-3-0103': '842cc3ca4a6e',
     'gcse-biology-3-2-4-0101': '3550579a6395',
-    'gcse-biology-3-2-4-0102': '4ee6f885d20d',
+    'gcse-biology-3-2-4-0102': '3b620aebc24f',
     'gcse-biology-3-2-4-0103': 'eef45e07ce5a',
   },
 });
