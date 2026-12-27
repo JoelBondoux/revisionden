@@ -32,6 +32,13 @@ const RIGHT: Record<string, string[]> = {
     'cells dividing',
     'they divide',
     'cell growth.',
+    'uncontrolled cell division',
+    'Uncontrolled growth',
+    'uncontrolled growth and division',
+    'uncontrolled mitosis',
+    'cells dividing uncontrollably',
+    'the division of cells',
+    'it is cell division',
   ],
   'gcse-biology-1-2-3-0103': [
     'malignant',
@@ -62,7 +69,7 @@ const RIGHT: Record<string, string[]> = {
   ],
 };
 const WRONG: Record<string, string[]> = {
-  'gcse-biology-1-2-3-0102': ['respiration', 'meiosis', 'digestion'],
+  'gcse-biology-1-2-3-0102': ['respiration', 'meiosis', 'digestion', 'uncontrolled respiration'],
   'gcse-biology-1-2-3-0103': ['benign', 'not malignant'],
   'gcse-biology-1-2-6-0101': ['38', '76'],
   'gcse-biology-1-2-6-0102': ['4', '2'],
