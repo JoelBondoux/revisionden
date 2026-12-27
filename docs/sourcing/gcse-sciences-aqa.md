@@ -374,6 +374,15 @@ facts. The facts come from verified rows of `content/fact-tables/gcse-biology.js
 on each item. Figures the rows do not state are given in the question (46 chromosomes in a human skin
 cell, the sizes and magnifications of the images, 1 mm = 1000 µm).
 
+## Biology set 2: cancer, meiosis, enzymes and respiration
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/enzymes/`:
+DfE-B1.2.3, 1.2.6, 1.3.1 and 1.3.3, three each. The owner approved all 12
+on 2026-12-27, with wording changes. Sourced as set 1: the DfE line is cited for the
+question only, and the facts come from verified rows of the biology fact table. Figures the rows do
+not state are given in the question (38 chromosomes in the nucleus of a cat's body cell, 4 in a fruit fly's gamete,
+and a student's enzyme timings, which are made up for the question).
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

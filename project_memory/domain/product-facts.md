@@ -614,6 +614,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     approved all 12 on 2026-12-27, a `human-approval` check on each; they stay draft until the rest
     of the verification pipeline runs. All four leaves are in Combined Science too, so a Combined pupil gets the same items;
     no copies are kept under `gcse-combined-science`.
+  - Set 2, cancer, meiosis, enzymes and respiration: 12 draft items in
+    `content/items/gcse-biology/enzymes/` on leaves `gcse-biology-1-2-3`, `-1-2-6`, `-1-3-1` and
+    `-1-3-3`, three each. The owner approved all 12 on 2026-12-27 with wording changes, a
+    `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. All four leaves are in Combined Science too.
+  - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
+    file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
