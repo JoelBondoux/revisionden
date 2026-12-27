@@ -414,6 +414,19 @@ and have not had the two-model check: mucus is moved to the throat and swallowed
 (3-2-3-0102); antitoxins are antibodies that bind to and neutralise toxins (3-2-4-0102). Each needs a
 verified row before its item can be verified.
 
+## Biology set 6: cell processes
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cell-processes/`:
+DfE-B1.1.3, 1.2.2, 1.2.5, 1.3.2 and 1.3.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The incubator setting, the
+seed flasks and the number of fat molecules are made up for the questions.
+
+Three points come from the product owner's review of the set (2026-12-27), not from a verified fact row,
+and have not had the two-model check: obtaining embryonic stem cells can involve destroying an embryo
+(1-2-5-0103); starch is made from glucose molecules (1-3-4-0101); one glycerol with three fatty acids
+describes a fat (triglyceride), not every lipid (1-3-4-0103). Fact rows 1-3-4-001 and 1-3-4-003 are
+worded more broadly and should be tightened. Each point needs a verified row before its item can be
+verified.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

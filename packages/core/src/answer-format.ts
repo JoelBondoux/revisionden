@@ -168,6 +168,10 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   // A magnification of 600 is usually written ×600.
   times: { before: ['×', 'x', 'X'], after: ['times', '×', 'x', 'X'] },
   ...same(['chromosomes'], ['chromosomes', 'chromosome']),
+  ...same(
+    ['fatty acid molecules'],
+    ['fatty acid molecules', 'fatty acid molecule', 'fatty acids', 'fatty acid', 'molecules'],
+  ),
   // S8's UK electricity questions, whose prompts say "terawatt-hours (TWh)".
   ...same(['twh'], ['TWh', 'terawatt-hours', 'terawatt-hour', 'terawatt hours', 'terawatt hour']),
 };
