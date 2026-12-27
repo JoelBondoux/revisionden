@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { EndButton } from './EndButton';
 import { angleTurner } from '@revisionden/core';
 import { PlotHeader, type Props } from './plot-parts';
 
@@ -18,18 +19,7 @@ function arc(cx: number, cy: number, from: number, sweep: number, r: number) {
 }
 
 /** The item's diagram to scale, with the pupil's arm. Nothing marks the arm meeting a line. */
-function Drawing({
-  task,
-  x,
-  turn,
-  onGrab,
-}: {
-  task: Turn;
-  x: number;
-  turn?: (x: number) => void;
-  /** Called as the handle is picked up, before anything moves. */
-  onGrab?: () => void;
-}) {
+function Drawing({ task, x, turn }: { task: Turn; x: number; turn?: (x: number) => void }) {
   const cx = SIZE / 2;
   // Centred, so the arm's handle stays inside the drawing whichever way it points.
   const cy = SIZE / 2;
@@ -95,7 +85,6 @@ function Drawing({
           const direction = directionOf(event);
           // A second finger never takes over a handle that is already held.
           if (!turn || direction === undefined || grab.current) return;
-          onGrab?.();
           grab.current = { x, directions: [direction], pointer: event.pointerId };
           svg.current?.setPointerCapture?.(event.pointerId);
         }}
@@ -143,12 +132,6 @@ export function TurnPuzzle({ lesson, index, next, task }: Props & { task: Turn }
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, []);
-  // Once the handle is picked up, Pip's box keeps the height it had, for the rest of the
-  // puzzle: a message that shrinks mid-drag would otherwise shorten the page and, with it
-  // scrolled down, move the drawing under the finger.
-  const bubble = useRef<HTMLParagraphElement>(null);
-  const [held, setHeld] = useState(0);
-  const hold = () => setHeld((h) => Math.max(h, bubble.current?.offsetHeight ?? 0));
   function turn(to: number) {
     if (done) return;
     const next = angleTurner.clamp(to);
@@ -192,35 +175,29 @@ export function TurnPuzzle({ lesson, index, next, task }: Props & { task: Turn }
           tabIndex={0}
           onKeyDown={onKey}
         >
-          <Drawing task={task} x={x} turn={done ? undefined : turn} onGrab={hold} />
+          <Drawing task={task} x={x} turn={done ? undefined : turn} />
         </div>
         <p id={'turn-words-' + index} className="visually-hidden">
           {angleTurner.describe(task)}
         </p>
         {!done && (
           <div className="plot-moves turn-moves" role="group" aria-label={ui.turning}>
-            <button type="button" onClick={() => turn(x - 10)} aria-disabled={x === MIN}>
+            <EndButton end={x === MIN} onPress={() => turn(x - 10)}>
               {ui.backLot}
-            </button>
-            <button type="button" onClick={() => turn(x + 10)} aria-disabled={x === MAX}>
+            </EndButton>
+            <EndButton end={x === MAX} onPress={() => turn(x + 10)}>
               {ui.onLot}
-            </button>
-            <button type="button" onClick={() => turn(x - 1)} aria-disabled={x === MIN}>
+            </EndButton>
+            <EndButton end={x === MIN} onPress={() => turn(x - 1)}>
               {ui.back}
-            </button>
-            <button type="button" onClick={() => turn(x + 1)} aria-disabled={x === MAX}>
+            </EndButton>
+            <EndButton end={x === MAX} onPress={() => turn(x + 1)}>
               {ui.on}
-            </button>
+            </EndButton>
           </div>
         )}
       </div>
-      <p
-        ref={bubble}
-        role="status"
-        id={'plot-status-' + index}
-        className="plot-bubble turn-bubble"
-        style={held ? { minHeight: held } : undefined}
-      >
+      <p role="status" id={'plot-status-' + index} className="plot-bubble turn-bubble">
         <b>{done ? '★ Spot on! ' : showHint ? 'Hint: ' : 'Pip: '}</b>
         {showHint ? hint : message}
       </p>

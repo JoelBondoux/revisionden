@@ -698,9 +698,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
 - Look-alikes (F42): items sharing a learning point (every template's seeds share one) are
-  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives one
-  of each kind before a repeat and never two back to back while another kind is left; repeats
-  only when nothing else is (`packages/core/src/look-alikes.ts`). The key is the learning point
+  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives
+  every kind once before any repeat (kinds just served last), then as few pairs side by side as
+  that allows, first in the first ten and then overall, easier first where it can
+  (`packages/core/src/look-alikes.ts`, proven against brute force). Some pairs cannot be avoided:
+  N12 has 8 percentage-operator questions to 3 others, so its first ten hold 4 pairs. The key is the learning point
   because the template id is not stored in the database (content sync drops it).
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
@@ -2640,8 +2642,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP5 adds a reusable line-plotter puzzle (a point on a −5 to 5 grid; drag, tap, buttons or
   arrow keys), first for GCSE Maths Higher A8 (coordinates), draft serving only (sources 0101,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
-  interface text that states no maths, enforced by tests. The sources never appear as marked
-  questions, warm-ups or help after a miss in any topic while drafts are served.
+  interface text that states no maths, enforced by tests. While drafts are served, no
+  puzzle's item (the sources of every puzzle, balance steps and area-model pilot steps) is picked
+  as a marked question anywhere: see "Puzzle items are never marked questions" below.
 - AP9 adds straight lines to the line plotter, draft serving only: A9 0104, 0109 and 0111 and
   A10 0101, 0103 and 0110. The pupil places one or two points and the line through them is drawn;
   any two different points on the item's line are right. A10 checks each point in the item's own
@@ -2652,9 +2655,43 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP12 adds a place-value slider for N2, draft serving only: 0013 (0.3 × 0.2), 0009 (3.7 × 0.64)
   and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
   through seven columns. A18 and N2 0008 are not in it.
+- Puzzle items are never marked questions (AP-sources, after AP15): while drafts are served, one
+  shared list (core `puzzleSources()`, built from every puzzle's data) plus balance steps and
+  area-model pilot steps is left out of every path that picks a marked question: topic, unit and
+  subject lessons, the starting test, command words, warm-ups, help after a miss, recall, new
+  5-a-day sets and What's new; the map counts the same way, so a topic with only puzzle items is
+  locked. Exceptions: flashcards keep theirs (a pupil may already be learning the card); a 5-a-day
+  set already made keeps what it was given; an answer to a question already given is still
+  accepted. Drafts off (production) is unchanged. A lesson left short serves what is left, and
+  look-alikes are spread after the puzzle items are taken out. 23 of the 69 puzzle sources are
+  flashcards: they stay in the deck but no longer appear in lessons or new 5-a-day sets while
+  drafts are on. With drafts on, these puzzle topics' lessons drop below 10 questions when their
+  puzzle is not shown (more questions wanted): with a maths engine, A5, A8, A10, N1, N11, N15,
+  N16, P2, P3, R4 (6 to 9 left); without one, also A21, A22, N2 and R5, and N11 drops to 5.
+  Separately and older: A17 and A4 are short without a maths engine (2 and 7 questions), because
+  most of their questions are typed working. All three questions on
+  `gcse-maths-h-g3-lp-angle-facts` (G3 0101, 0102, 0103) are puzzle sources, so a point already due
+  there gets no warm-up while drafts are on (a new question for it is on the content list).
+- AP15 serves P2 expected outcomes (0101, 0103, 0104) on the bar model, draft serving only: the
+  trials split into the item's equally likely parts, titled "What to expect"; its picks read "1
+  part: 20" and so on. On every share bar a share worth the asked share's value is right (either
+  coin share), the tapped share is the one marked, and which parts belong to which share shows only
+  after the split passes Check. A fair split with parts that are not whole is not a miss.
+- AP14 adds transformations for G7 (0101, 0104, 0108) and G8 (0101, 0103, 0105) to the line
+  plotter's point puzzle, draft serving only: the pupil moves the point from a labelled Start mark
+  to its image; the centre and a named mirror line (y = x) are drawn. Only the final position is
+  judged; a middle position the item's explanation names is told only where it is.
 - AP13 adds an angle turner for G3, draft serving only: 0101 (on a straight line), 0103
   (vertically opposite) and 0102 (around a point), drawn to scale; the pupil turns an arm in whole
   degrees with no snapping. G15 and G3's parallel-line items are not in it.
+- Every drag puzzle (grid points, curve reader, place value, angle turner, balance scales) takes
+  one pointer at a time: the main mouse button, a touch or a pen, and a second finger is ignored.
+  While a press on a drawing or on any slider in the grid, number-line, bar-model or balance
+  puzzles lasts, Pip's box keeps its height and the page does not scroll to follow it; it lets go
+  when that press ends (not when a second finger lifts), on a resize, at the next puzzle and when
+  the puzzle closes. Step buttons at an end stay focusable
+  (aria-disabled), marked by a dashed border, not faded. Checked with real touch at 360 × 740 and
+  320 × 640 (AP-touch, after AP13).
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
   and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
   any split into whole parts the question can use (e.g. 2/8 for 1 : 3).

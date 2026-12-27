@@ -9,6 +9,8 @@ import lines from '../../../content/items/gcse-maths-higher/algebra/a9.json';
 import equations from '../../../content/items/gcse-maths-higher/algebra/a10.json';
 import graphs from '../../../content/items/gcse-maths-higher/algebra/a12.json';
 import angles from '../../../content/items/gcse-maths-higher/geometry/g3.json';
+import transforms from '../../../content/items/gcse-maths-higher/geometry/g7.json';
+import combined from '../../../content/items/gcse-maths-higher/geometry/g8.json';
 
 const topic = 'gcse-maths-h-a8';
 const tree = {
@@ -145,8 +147,10 @@ it.each([
   ['a10', equations],
   ['a12', graphs],
   ['g3', angles],
+  ['g7', transforms],
+  ['g8', combined],
 ] as const)(
-  'previews the %s line drawing, curve reader or angle turner from its own sources (AP9, AP10, AP13)',
+  'previews the %s line drawing, curve reader, angle turner or transformation from its own sources (AP9, AP10, AP13, AP14)',
   async (short, list) => {
     const id = 'gcse-maths-h-' + short;
     const t = await createTestContext({ serveDraftContent: true });

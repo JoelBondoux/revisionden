@@ -1,0 +1,3 @@
+### Fixed
+
+- Look-alike questions (F42) are spread with the fewest pairs side by side that the rules allow: every kind once before any repeat (kinds just served last), then the fewest pairs in the first ten and in the whole list, easier first where it can. Proven against brute force on small random lists. With the real GCSE Maths Higher bank and drafts on, first-ten pairs across all topics go from 15 to 12 with a maths engine (N12 from 5 to 4) and from 19 to 20 without one: the one more comes from R4 and N2, whose old orders broke the one-of-each-kind rule, which is now kept everywhere. The starting test and 5-a-day are no worse, and no topic loses a kind from its first ten.
