@@ -1,0 +1,235 @@
+[
+  {
+    "id": "gcse-biology-1-2-3-0101",
+    "topic": "gcse-biology-1-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-3-lp-cancer",
+    "expected_seconds": 45,
+    "prompt": "A doctor tells a patient that a lump is a benign tumour. What does this mean?",
+    "options": [
+      "Its cells have spread around the body.",
+      "It stays in one place in the body.",
+      "It is a group of gametes.",
+      "It formed without any cell division."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "There are two kinds of tumour, benign and malignant. What can the cells of a malignant tumour do?",
+    "explanation": "A benign tumour stays in one place. Cells from a malignant tumour can spread to other parts of the body.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-3-002", "gcse-biology-fact-1-2-3-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe cancer as the result of changes in cells that lead to uncontrolled growth and division",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-3-002": "5f006844352c4e6875871a08ace3384dcce23e752cdd34f2eff4c0c288d8385c",
+        "gcse-biology-fact-1-2-3-003": "4dc4b8eeb226352d98afae36e1370035a1b63d20483d5fb8773478b030cc65e2"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T16:04:59Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-3-0102",
+    "topic": "gcse-biology-1-2-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-3-lp-cancer",
+    "expected_seconds": 45,
+    "prompt": "Cancer is the result of changes in cells. Name one process that becomes uncontrolled in these cells.",
+    "answer": {
+      "accepted": [
+        "division",
+        "cell division",
+        "the cell division",
+        "cells dividing",
+        "dividing",
+        "cells divide",
+        "they divide",
+        "growth",
+        "cell growth",
+        "the growth of cells",
+        "growth of cells",
+        "cells growing",
+        "growing",
+        "growth and division",
+        "growth and cell division",
+        "cell growth and division",
+        "cell growth and cell division",
+        "cell division and growth",
+        "division and growth",
+        "mitosis",
+        "the process of mitosis",
+        "mitosis and growth",
+        "growth and mitosis",
+        "the cell cycle",
+        "cell cycle",
+        "cell replication",
+        "how they divide",
+        "how the cells divide",
+        "how cells divide"
+      ]
+    },
+    "marks": 1,
+    "hint": "What do cells do to make more cells?",
+    "explanation": "Cancer is the result of changes in cells that lead to uncontrolled growth and division. Either growth or division is a correct answer.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-3-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe cancer as the result of changes in cells that lead to uncontrolled growth and division",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-3-001": "357a851614f1f11a938193850c202272d7fc1d70a32e2632fe49570a97476acc"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T16:05:00Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-3-0103",
+    "topic": "gcse-biology-1-2-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-3-lp-cancer",
+    "expected_seconds": 45,
+    "prompt": "Cells from one type of tumour can spread to other parts of the body. What is this type of tumour called?",
+    "answer": {
+      "accepted": [
+        "malignant",
+        "the malignant",
+        "it is malignant",
+        "it's malignant",
+        "it’s malignant",
+        "its malignant",
+        "malignant tumour",
+        "the malignant tumour",
+        "it is malignant tumour",
+        "it's malignant tumour",
+        "it’s malignant tumour",
+        "its malignant tumour",
+        "malignant tumor",
+        "the malignant tumor",
+        "it is malignant tumor",
+        "it's malignant tumor",
+        "it’s malignant tumor",
+        "its malignant tumor",
+        "a malignant tumour",
+        "a malignant tumor",
+        "malignant tumours",
+        "malignant tumors",
+        "it is a malignant tumour",
+        "it's a malignant tumour",
+        "it’s a malignant tumour",
+        "malignant type"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is not benign: a benign tumour stays in one place.",
+    "explanation": "Cells from a malignant tumour can spread to other parts of the body. A benign tumour stays in one place.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-3-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe cancer as the result of changes in cells that lead to uncontrolled growth and division",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-3-003": "4dc4b8eeb226352d98afae36e1370035a1b63d20483d5fb8773478b030cc65e2"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T16:05:01Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

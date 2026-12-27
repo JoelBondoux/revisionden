@@ -1,0 +1,193 @@
+[
+  {
+    "id": "gcse-biology-1-2-6-0101",
+    "topic": "gcse-biology-1-2-6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-6-lp-meiosis",
+    "expected_seconds": 60,
+    "prompt": "Each body cell of a cat has 38 chromosomes. How many chromosomes does each of its gametes have?",
+    "answer": { "value": "19", "unit": "chromosomes" },
+    "verify": { "expression": "38/2" },
+    "marks": 1,
+    "hint": "Gametes are formed by meiosis. What does meiosis do to the chromosome number?",
+    "explanation": "Gametes are formed by meiosis, which halves the chromosome number. Each gamete has 38 ÷ 2 = 19 chromosomes.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-6-001", "gcse-biology-fact-1-2-6-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain the role of meiotic cell division in halving the chromosome number to form gametes.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-6-001": "ada2900c57dc08e61ebb1ba12c35d007d40ace55c1d6042e3dca22b7c9c9e882",
+        "gcse-biology-fact-1-2-6-002": "0ae1a244e6a058440684e37322ed7e923c4779d108d8aece2c40583b0da47a07"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T16:05:02Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-6-0102",
+    "topic": "gcse-biology-1-2-6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-6-lp-meiosis",
+    "expected_seconds": 60,
+    "prompt": "Each gamete of a fruit fly has 4 chromosomes. How many chromosomes does a fertilised fruit fly egg have?",
+    "answer": { "value": "8", "unit": "chromosomes" },
+    "verify": { "expression": "4+4" },
+    "marks": 1,
+    "hint": "How many gametes join together at fertilisation?",
+    "explanation": "At fertilisation two gametes join, which restores the full chromosome number. The fertilised egg has 4 + 4 = 8 chromosomes.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-6-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain the role of meiotic cell division in halving the chromosome number to form gametes.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-6-004": "388f6ce0a5ce5989afbb7485fc9c1d975e8df79bc4454529987e200a12e88722"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T16:05:03Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-2-6-0103",
+    "topic": "gcse-biology-1-2-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-2-6-lp-meiosis",
+    "expected_seconds": 60,
+    "prompt": "One cell divides by meiosis and another cell divides by mitosis. What is true only of the cells made by meiosis?",
+    "options": [
+      "They contain no chromosomes.",
+      "They are made by a cell dividing.",
+      "They are identical to each other.",
+      "They are different from each other."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Compare the new cells genetically with each other.",
+    "explanation": "Meiosis produces four cells, each genetically different from the others. Mitosis produces two genetically identical cells.",
+    "relies_on_facts": ["gcse-biology-fact-1-2-6-003", "gcse-biology-fact-1-2-1-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain the role of meiotic cell division in halving the chromosome number to form gametes.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-2-6-003": "42ab1b689ea6095a37d022f75ad11d8ffd32e3ddc45a57d97a42e116cba22f71",
+        "gcse-biology-fact-1-2-1-001": "6956b17549b76888984c22d970d0a5f0b36b7ace4e9cf67be26096801347e416"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T16:05:04Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

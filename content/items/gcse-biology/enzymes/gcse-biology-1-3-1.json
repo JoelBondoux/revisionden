@@ -1,0 +1,212 @@
+[
+  {
+    "id": "gcse-biology-1-3-1-0101",
+    "topic": "gcse-biology-1-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-3-1-lp-enzymes",
+    "expected_seconds": 60,
+    "prompt": "An enzyme breaks down protein but does not break down starch. What is the best explanation?",
+    "options": [
+      "Starch does not fit into its active site.",
+      "Starch changes the shape of its active site.",
+      "Starch is a catalyst for this enzyme.",
+      "Starch makes the enzyme too hot to work."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "What has to fit into an enzyme before it can act?",
+    "explanation": "The substrate of an enzyme fits into its active site, which has a specific shape. Protein fits this active site but starch does not, so the enzyme does not work on starch.",
+    "relies_on_facts": ["gcse-biology-fact-1-3-1-002", "gcse-biology-fact-1-3-1-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 26)",
+        "quote": "recall that enzymes act as catalysts in biological systems.",
+        "retrieved_at": "2026-12-09",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-3-1-002": "c44663a8a75f46c8cb2103a38005b5be03b66c4f51d3c758634f9f3188bc4685",
+        "gcse-biology-fact-1-3-1-003": "e9dc6064b4671f0e199b17f3c0c46dd3cb6abc34fd33e319cf87384511c635e7"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T16:05:05Z",
+          "notes": "citation 1: found on page 26 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-3-1-0102",
+    "topic": "gcse-biology-1-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-3-1-lp-enzymes",
+    "expected_seconds": 45,
+    "prompt": "An enzyme is heated until the shape of its active site changes, and it stops working. Which word describes the enzyme now?",
+    "answer": {
+      "accepted": [
+        "denatured",
+        "the denatured",
+        "it is denatured",
+        "it's denatured",
+        "it’s denatured",
+        "its denatured",
+        "denature",
+        "the denature",
+        "it is denature",
+        "it's denature",
+        "it’s denature",
+        "its denature",
+        "it has denatured",
+        "it has been denatured",
+        "it was denatured",
+        "it became denatured",
+        "it denatured",
+        "the enzyme is denatured",
+        "the enzyme has denatured",
+        "the enzyme has been denatured",
+        "a denatured enzyme",
+        "denatured enzyme",
+        "has denatured",
+        "has been denatured",
+        "is denatured"
+      ]
+    },
+    "marks": 1,
+    "hint": "The enzyme has not been killed, because enzymes are not living things. The word begins with d.",
+    "explanation": "At too high a temperature the shape of the active site changes and the enzyme is denatured. The substrate no longer fits.",
+    "relies_on_facts": ["gcse-biology-fact-1-3-1-005", "gcse-biology-fact-1-3-1-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 26)",
+        "quote": "recall that enzymes act as catalysts in biological systems.",
+        "retrieved_at": "2026-12-09",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-3-1-005": "2f439afbf0660d685875077869c3060d3146fb3e06292133787f41f37bdf2488",
+        "gcse-biology-fact-1-3-1-002": "c44663a8a75f46c8cb2103a38005b5be03b66c4f51d3c758634f9f3188bc4685"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T16:05:06Z",
+          "notes": "citation 1: found on page 26 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-3-1-0103",
+    "topic": "gcse-biology-1-3-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-1-3-1-lp-enzymes",
+    "expected_seconds": 75,
+    "prompt": "A student times how long an enzyme takes to break down the same amount of starch at three temperatures. At 20 °C it takes 120 s, at 40 °C it takes 30 s and at 60 °C it takes 90 s. At which of these temperatures does the enzyme work fastest? Give your answer in °C.",
+    "answer": { "value": "40", "unit": "°C" },
+    "verify": { "expression": "40" },
+    "marks": 1,
+    "hint": "Does a faster reaction take more time or less time?",
+    "explanation": "The faster the enzyme works, the less time it takes. The shortest time is 30 s, so the enzyme works fastest at 40 °C.",
+    "relies_on_facts": ["gcse-biology-fact-1-3-1-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.3.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 26)",
+        "quote": "recall that enzymes act as catalysts in biological systems.",
+        "retrieved_at": "2026-12-09",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-3-1-004": "996ebf6c9957886ba17b5b6713b7f5b18897a3c723b22210106afd1ffaf7dbe7"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T16:04:58Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T16:05:07Z",
+          "notes": "citation 1: found on page 26 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
