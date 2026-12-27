@@ -447,6 +447,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics Newton's laws (S8, 2026-12-23): the first and third laws are definition results
+  (decision 0008), `gcse-physics-result-newton-first-law` and `-newton-third-law`, in the words the
+  owner approved on 2026-12-23; the DfE document names the laws but does not state them. Every
+  question on DfE-P3.2.1 or P3.2.4 relies on them. Do not reword them without the owner.
 - GCSE Physics scalars and vectors (S8, 2026-12-23): `gcse-physics-result-scalars-and-vectors` is a
   definition result (decision 0008) in the owner's exact words of 2026-12-23; the DfE document names
   the distinction but does not define it. Do not reword it without the owner.
@@ -569,6 +573,30 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   100% efficient; a gas question always says that no gas escapes and the temperature stays the
   same. A number of turns has the unit "turns", which may be left off. With these, all 28 DfE
   physics equations have questions, on 23 of the 123 physics leaves.
+- GCSE Physics understanding questions (S8, from 2026-12-23) are written by hand, not from templates,
+  one small set per tree section. Every learning point needs at least 3 of them, because the bank
+  must have a similar question to follow a missed one. Each rests on an exact official quote; a
+  topic without a source is left out and logged in `docs/sourcing/gcse-sciences-aqa.md`. At most
+  half of a set is multiple choice.
+  - Set 1a, energy stores: 9 draft items in `content/items/gcse-physics/energy/`, three each on
+    leaves `gcse-physics-1-1-2`, `-1-1-4` and `-1-1-5` (the owner approved all 9 on 2026-12-23, a
+    `human-approval` check on each; they stay draft until the rest of the verification pipeline
+    runs). A purely multiple-choice question is worth 1 mark (owner, 2026-12-23).
+  - Set 1b, energy transfers: 15 draft items in the same folder on leaves `gcse-physics-1-2-1` (3),
+    `-1-2-2` (3), `-1-2-3` (6) and `-1-2-4` (3 Higher
+    questions; calculating efficiency itself is for both tiers). The owner approved all 15 on
+    2026-12-23, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs.
+  - Set 2, energy resources and choosing equations: 13 draft items in
+    `content/items/gcse-physics/energy-resources/` on leaves `gcse-physics-1-2-5` (3), `-1-2-6` (4),
+    `-1-3-1` (3) and `-2-5-2` (3). The owner approved all 13 on 2026-12-23, a `human-approval`
+    check on each; they stay draft until the rest of the verification pipeline runs.
+  - Set 3, forces and Newton's laws: 15 draft items in `content/items/gcse-physics/forces/` on
+    leaves `gcse-physics-2-1-1`, `-2-1-4`, `-3-2-1`, `-3-2-3` (Higher) and `-3-2-4`, three each,
+    awaiting the owner's approval. With these, 38 of the 123 physics leaves have questions.
+  - Set 4a, scalars, vectors and circular orbits: 6 draft items in
+    `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher),
+    awaiting the owner's approval. With these, 40 of the 123 physics leaves have questions.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
@@ -676,9 +704,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
 - Look-alikes (F42): items sharing a learning point (every template's seeds share one) are
-  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives one
-  of each kind before a repeat and never two back to back while another kind is left; repeats
-  only when nothing else is (`packages/core/src/look-alikes.ts`). The key is the learning point
+  look-alikes. Every picker (topic/unit/subject lessons, starting test, 5-a-day, recall) gives
+  every kind once before any repeat (kinds just served last), then as few pairs side by side as
+  that allows, first in the first ten and then overall, easier first where it can
+  (`packages/core/src/look-alikes.ts`, proven against brute force). Some pairs cannot be avoided:
+  N12 has 8 percentage-operator questions to 3 others, so its first ten hold 4 pairs. The key is the learning point
   because the template id is not stored in the database (content sync drops it).
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
@@ -1960,6 +1990,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Numeric answers read standard form (`6.4 × 10^8`, `6.4x10⁸`, `6.4e8`) by value; a standard form
   answer key needs proper standard form back (1 ≤ a < 10), and the validator sends the engine the
   plain value (S2, rule in PRODUCT_RULES "Learning loop").
+- One full stop at the end of a typed short or numeric answer is ignored when marking (F59,
+  `packages/core/src/learning.ts`).
 - Typed short answers (F6, `packages/core/src/answer-normalise.ts`; rules in PRODUCT_RULES
   "Learning loop"): spaces, case, minus signs, multiply and divide signs, superscripts, ≤/≥ and √
   are normalised, so content lists one written form. `answer.any_order: true` also accepts
@@ -1968,7 +2000,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule); F53 (owner ruling 2026-12-15): a numeric item may set `answer.also_accept` (up to 3 entries of value and note; the validator allows only the exact negative of the stored value, not 0), and a typed answer matching one scores as right in Learn and Test mode, with the note shown and read aloud in Learn mode only (a braking item may accept −4 for a deceleration of 4 this way);
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); TWh is also terawatt-hours or terawatt hours; m/s is also m/sec and metre(s) or meter(s) per second; a count of `forces` may end in force, contact forces or vertical forces; F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule); F53 (owner ruling 2026-12-15): a numeric item may set `answer.also_accept` (up to 3 entries of value and note; the validator allows only the exact negative of the stored value, not 0), and a typed answer matching one scores as right in Learn and Test mode, with the note shown and read aloud in Learn mode only (a braking item may accept −4 for a deceleration of 4 this way);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
@@ -2616,8 +2648,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP5 adds a reusable line-plotter puzzle (a point on a −5 to 5 grid; drag, tap, buttons or
   arrow keys), first for GCSE Maths Higher A8 (coordinates), draft serving only (sources 0101,
   0106 and 0103 are drafts), same one-topic weak-spot rule. Text comes from the items or is
-  interface text that states no maths, enforced by tests. The sources never appear as marked
-  questions, warm-ups or help after a miss in any topic while drafts are served.
+  interface text that states no maths, enforced by tests. While drafts are served, no
+  puzzle's item (the sources of every puzzle, balance steps and area-model pilot steps) is picked
+  as a marked question anywhere: see "Puzzle items are never marked questions" below.
 - AP9 adds straight lines to the line plotter, draft serving only: A9 0104, 0109 and 0111 and
   A10 0101, 0103 and 0110. The pupil places one or two points and the line through them is drawn;
   any two different points on the item's line are right. A10 checks each point in the item's own
@@ -2625,6 +2658,46 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP10 adds a curve reader for A12, draft serving only: 0109 (y = x³ at x = −2), 0104 (which of
   four graphs passes through (0, 1)) and 0106 (y = sin x at 270°). The y value is never printed
   before a correct Check; a screen reader hears the gridline count instead.
+- AP12 adds a place-value slider for N2, draft serving only: 0013 (0.3 × 0.2), 0009 (3.7 × 0.64)
+  and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
+  through seven columns. A18 and N2 0008 are not in it.
+- Puzzle items are never marked questions (AP-sources, after AP15): while drafts are served, one
+  shared list (core `puzzleSources()`, built from every puzzle's data) plus balance steps and
+  area-model pilot steps is left out of every path that picks a marked question: topic, unit and
+  subject lessons, the starting test, command words, warm-ups, help after a miss, recall, new
+  5-a-day sets and What's new; the map counts the same way, so a topic with only puzzle items is
+  locked. Exceptions: flashcards keep theirs (a pupil may already be learning the card); a 5-a-day
+  set already made keeps what it was given; an answer to a question already given is still
+  accepted. Drafts off (production) is unchanged. A lesson left short serves what is left, and
+  look-alikes are spread after the puzzle items are taken out. 23 of the 69 puzzle sources are
+  flashcards: they stay in the deck but no longer appear in lessons or new 5-a-day sets while
+  drafts are on. With drafts on, these puzzle topics' lessons drop below 10 questions when their
+  puzzle is not shown (more questions wanted): with a maths engine, A5, A8, A10, N1, N11, N15,
+  N16, P2, P3, R4 (6 to 9 left); without one, also A21, A22, N2 and R5, and N11 drops to 5.
+  Separately and older: A17 and A4 are short without a maths engine (2 and 7 questions), because
+  most of their questions are typed working. All three questions on
+  `gcse-maths-h-g3-lp-angle-facts` (G3 0101, 0102, 0103) are puzzle sources, so a point already due
+  there gets no warm-up while drafts are on (a new question for it is on the content list).
+- AP15 serves P2 expected outcomes (0101, 0103, 0104) on the bar model, draft serving only: the
+  trials split into the item's equally likely parts, titled "What to expect"; its picks read "1
+  part: 20" and so on. On every share bar a share worth the asked share's value is right (either
+  coin share), the tapped share is the one marked, and which parts belong to which share shows only
+  after the split passes Check. A fair split with parts that are not whole is not a miss.
+- AP14 adds transformations for G7 (0101, 0104, 0108) and G8 (0101, 0103, 0105) to the line
+  plotter's point puzzle, draft serving only: the pupil moves the point from a labelled Start mark
+  to its image; the centre and a named mirror line (y = x) are drawn. Only the final position is
+  judged; a middle position the item's explanation names is told only where it is.
+- AP13 adds an angle turner for G3, draft serving only: 0101 (on a straight line), 0103
+  (vertically opposite) and 0102 (around a point), drawn to scale; the pupil turns an arm in whole
+  degrees with no snapping. G15 and G3's parallel-line items are not in it.
+- Every drag puzzle (grid points, curve reader, place value, angle turner, balance scales) takes
+  one pointer at a time: the main mouse button, a touch or a pen, and a second finger is ignored.
+  While a press on a drawing or on any slider in the grid, number-line, bar-model or balance
+  puzzles lasts, Pip's box keeps its height and the page does not scroll to follow it; it lets go
+  when that press ends (not when a second finger lifts), on a resize, at the next puzzle and when
+  the puzzle closes. Step buttons at an end stay focusable
+  (aria-disabled), marked by a dashed border, not faded. Checked with real touch at 360 × 740 and
+  320 × 640 (AP-touch, after AP13).
 - AP7 reuses the bar model for N11 (0007, 0001: what fraction a share is; 0005: a known share)
   and N12 (0008, 0001, 0007: a fraction of an amount), draft serving only. Every bar model accepts
   any split into whole parts the question can use (e.g. 2/8 for 1 : 3).

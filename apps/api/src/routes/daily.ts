@@ -22,7 +22,7 @@ import {
 } from '@revisionden/core';
 import { attempts, dailySets, flashcards, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
-import { selectableItem, toLearnItem } from '../learning/items';
+import { markableItem, selectableItem, toLearnItem } from '../learning/items';
 import { dueLearningPoints, warmUps } from '../learning/mistakes';
 import type { LearnDeps } from './learn';
 import { pickableFor } from '../learning/tier-filter';
@@ -32,6 +32,8 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
   const app = new Hono<AppEnv>();
   // Picked for students: without the maths engine, no typed working (F12).
   const servable = selectableItem(config.serveDraftContent, mathsEngine !== undefined);
+  // A new set leaves puzzles' items out; a set already made keeps what it was given.
+  const markable = markableItem(config.serveDraftContent, mathsEngine !== undefined);
 
   /** Picks today's item ids from the student's practised topics in their enrolled subjects. */
   async function pickSet(studentId: string, day: string, now: Date): Promise<string[]> {
@@ -42,7 +44,7 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
     const interest = new Set(subjectIds.filter((s) => course.kindOf(s) === 'interest'));
     if (subjectIds.length === 0) return [];
     // Tier filter first (F30): a Foundation pupil's set never holds a Higher-only item.
-    const pickable = await pickableFor(db, studentId, servable);
+    const pickable = await pickableFor(db, studentId, markable);
 
     const practised = await db
       .select({

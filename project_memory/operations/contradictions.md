@@ -233,6 +233,16 @@
 
 ## Resolved
 
+- [x] **Puzzle sources served as marked questions (AP15 review).** `project_memory/domain/product-facts.md`
+      says puzzle sources never appear as marked questions, warm-ups or help after a miss in any
+      topic. In `apps/api/src/routes/learn.ts`, only `helpable()` leaves them out: a probe test
+      with drafts served got R5 0111 and another bar-model source back from a subject lesson
+      (`subjectLesson` filters only pilot steps), and `withWarmUps` draws from `selectable`, which
+      does not leave them out either. Not settled here: it covers every puzzle topic, and the lead
+      may want it as its own PR.
+      Settled by the AP-sources PR: one shared filter on every marked-question path; flashcards
+      excepted on purpose.
+
 - [x] **Topic map and cards due have no API yet.** The web app's map (`/map`) and Cards badge call
       `GET /v1/student/map` and `GET /v1/student/cards/due` (`apps/web/src/api/client.ts`), agreed
       with F2, but `apps/api` has neither, so on staging the map shows "Something went wrong" (with

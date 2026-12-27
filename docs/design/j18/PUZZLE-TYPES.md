@@ -27,8 +27,10 @@ sides, the lesson moves from the scale to move cards, as in puzzle 3 of `lesson.
 
 - a17 Linear equations
 - a21 Forming and solving equations from situations
-- n3 Inverse operations and order of operations
 - a5 Using and rearranging formulae (move cards only)
+
+N3 was listed here but left out (AP14 plan): its items are order of operations, reciprocals and
+cancelling, not inverse operations, so none fits a scale.
 
 ## 2. Number line slider
 
@@ -66,6 +68,7 @@ Equal-sized parts of a bar, which the pupil splits, shades or shares.
 - n11 Fractions in ratio problems
 - n12 Fractions and percentages as operators
 - r9 Percentages and percentage change
+- p2 Expected outcomes and fairness (AP15: the trials shared in the item's equally likely parts)
 
 ## 5. Line plotter
 
@@ -78,6 +81,8 @@ sliders. The equation updates as the pupil moves.
 - a9 Straight-line graphs and y = mx + c
 - a10 Gradients and intercepts of linear functions
 - a12 Recognising and sketching standard graphs
+- g7 Transformations and enlargement (AP14: the point moved to its image)
+- g8 Combining transformations (AP14)
 
 ## 6. Angle turner
 
@@ -85,9 +90,11 @@ A ray turned about a point, with the angle read out in words and drawn as an arc
 
 **Fits:**
 
-- g1 Geometric terms and notation
 - g3 Angle facts and angles in polygons
 - g15 Measuring, scale drawings and bearings
+
+G1 was listed here but left out (AP14 plan): its items are symmetry and naming choices, not
+angles to turn. G15 was left out in AP13: only two of its items fit a turner.
 
 ## What a builder needs from content
 
