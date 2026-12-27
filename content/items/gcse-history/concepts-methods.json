@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "gcse-history-first-second-order-01",
+    "topic": "gcse-history-first-second-order",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-first-second-order-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which examples of \"first order historical concepts\" are explicitly given in GCSE History?",
+    "options": [
+      "\"Constitution\", \"nation\", \"revolution\" and \"society\"",
+      "\"Cause\", \"consequence\", \"continuity\" and \"change\"",
+      "\"Primary\", \"secondary\", \"bias\" and \"provenance\"",
+      "\"Medieval\", \"Early Modern\" and \"Modern\""
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of political and social nouns used to describe historical institutions and events.",
+    "explanation": "The DfE GCSE History subject content gives \"constitution\", \"nation\", \"revolution\" and \"society\" as examples of first order historical concepts.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "first order historical concepts such as ‘constitution’, ‘nation’, ‘revolution’, ‘society’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-first-second-order)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:12:55Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:22:14Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-first-second-order-02",
+    "topic": "gcse-history-first-second-order",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-first-second-order-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which set lists the \"second order historical concepts\" named in the DfE GCSE History subject content?",
+    "options": [
+      "Continuity, change, cause, consequence, significance, and similarity and difference",
+      "Constitution, nation, revolution and society",
+      "Chronology, periodisation, provenance and bias",
+      "Monarchy, parliament, empire and trade"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the six concepts historians use to analyse change, causation, importance, and comparison.",
+    "explanation": "The DfE GCSE History subject content specifies the second order historical concepts of continuity, change, cause, consequence, significance and similarity and difference within situations.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "second order historical concepts of continuity, change, cause, consequence, significance and similarity and difference within situations",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-first-second-order)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:12:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:22:04Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-first-second-order-03",
+    "topic": "gcse-history-first-second-order",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-first-second-order-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What is the difference between first-order and second-order historical concepts in GCSE History?",
+    "options": [
+      "First-order concepts include terms such as constitution, nation, revolution and society; second-order concepts are continuity, change, cause, consequence, significance and similarity and difference",
+      "First-order concepts apply only to Modern history; second-order concepts apply only to Medieval history",
+      "First-order concepts are dates; second-order concepts are maps",
+      "There is no difference; both terms mean primary sources"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Contrast the substantive historical terms with the six analytical second-order concepts.",
+    "explanation": "The DfE GCSE History subject content gives constitution, nation, revolution and society as examples of first order historical concepts, and continuity, change, cause, consequence, significance and similarity and difference as second order historical concepts.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "first order historical concepts such as ‘constitution’, ‘nation’, ‘revolution’, ‘society’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "second order historical concepts of continuity, change, cause, consequence, significance and similarity and difference within situations",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-first-second-order)."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100); citation 2: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:21:57Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:22:30Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-first-second-order-04",
+    "topic": "gcse-history-first-second-order",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-first-second-order-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which aspect of \"historical significance\" is highlighted in the GCSE History aims?",
+    "options": [
+      "Why people, events and developments have been accorded historical significance and how different interpretations have been constructed",
+      "Only counting how many pages a textbook gives an event",
+      "Deciding which historical events should be removed from textbooks",
+      "Memorising significance rankings without evidence"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Significance is about why people and events are judged important, not a fixed number.",
+    "explanation": "The DfE GCSE History subject content highlights developing awareness of why people, events and developments have been accorded historical significance and how and why different interpretations have been constructed about them.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "develop an awareness of why people, events and developments have been accorded historical significance and how and why different interpretations have been constructed about them",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-first-second-order)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 3 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:13:37Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:01Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-connections-accounts-01",
+    "topic": "gcse-history-connections-accounts",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-connections-accounts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What must students be able to create when communicating their historical knowledge in the DfE GCSE History subject content?",
+    "options": [
+      "Structured accounts, selecting, organising and communicating knowledge in written narratives, descriptions and analyses, reaching substantiated conclusions",
+      "Only unlabelled timelines with no written explanation",
+      "Fictional short stories unrelated to historical evidence",
+      "Lists of random dates without structure"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about clear historical writing backed by evidence.",
+    "explanation": "The DfE GCSE History subject content requires students to create their own structured accounts, selecting, organising and communicating knowledge in written narratives, descriptions and analyses, reaching substantiated conclusions when appropriate.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "create their own structured accounts, selecting organising and communicating their knowledge and understanding in written narratives, descriptions and analyses, reaching substantiated conclusions when appropriate",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-connections-accounts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:13:39Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:04Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-connections-accounts-02",
+    "topic": "gcse-history-connections-accounts",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-connections-accounts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which geographical levels of history are named in the DfE GCSE History subject content for making connections and drawing contrasts?",
+    "options": [
+      "Between local, regional, national and international history",
+      "Only between two neighbouring villages",
+      "Only between the North and South Poles",
+      "Only between ancient myths and modern novels"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how events at a local level connect to wider national and international trends.",
+    "explanation": "The DfE GCSE History subject content includes connections between local, regional, national and international history.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "between local, regional, national and international history; between cultural, economic, social, political, religious and military history; and between short and long term timescales",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-connections-accounts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:13:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:22:26Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-connections-accounts-03",
+    "topic": "gcse-history-connections-accounts",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-connections-accounts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Alongside geographical and thematic connections, what timescale relationship is explicitly named in the DfE GCSE History subject content?",
+    "options": [
+      "Between short and long term timescales",
+      "Only between single seconds and minutes",
+      "Only between future predictions and fiction",
+      "Only between 24-hour periods"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how brief events and extended developments relate to one another.",
+    "explanation": "The DfE GCSE History subject content explicitly includes relationships between short and long term timescales.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "between local, regional, national and international history; between cultural, economic, social, political, religious and military history; and between short and long term timescales",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-connections-accounts)."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:22:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:22:55Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-connections-accounts-04",
+    "topic": "gcse-history-connections-accounts",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-connections-accounts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What features of the periods studied must students know and understand according to the DfE GCSE History subject content?",
+    "options": [
+      "The chronology, individuals, events, developments and issues in the specified content",
+      "Only the names of modern historians",
+      "Only royal genealogies and coronation dates",
+      "Only military battle maps and weapon inventories"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the five core factual building blocks of a historical period.",
+    "explanation": "The DfE GCSE History subject content requires knowledge and understanding of the key features and characteristics of the periods studied: the chronology, individuals, events, developments and issues in the specified content.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "knowledge and understanding of the key features and characteristics of the periods studied: the chronology, individuals, events, developments and issues in the specified content",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-connections-accounts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:23Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:44Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-sources-interpretations-01",
+    "topic": "gcse-history-sources-interpretations",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-sources-interpretations-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What kind of source material are students required to use to frame their own valid historical questions and make valid historical claims in GCSE History?",
+    "options": [
+      "Contemporary source material appropriate to the period (including written historical sources whose precise provenance is given)",
+      "Only unattributed internet rumours",
+      "Only modern fictional films with no provenance",
+      "Sources whose origin and date are deliberately hidden"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about whether historical sources should belong to the period studied or be unverified modern commentary.",
+    "explanation": "The DfE GCSE History subject content specifies contemporary source material appropriate to the period (including written historical sources whose precise provenance is given) to frame their own valid historical questions and make their own valid historical claims.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "contemporary source material appropriate to the period (including written historical sources whose precise provenance is given) to frame their own valid historical questions and make their own valid historical claims",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-sources-interpretations)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:25:09Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-sources-interpretations-02",
+    "topic": "gcse-history-sources-interpretations",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-sources-interpretations-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "For what two purposes do students use contemporary source material in the DfE GCSE History subject content?",
+    "options": [
+      "To frame their own valid historical questions and make their own valid historical claims",
+      "To rewrite history to fit a fictional plot",
+      "To copy the source text word-for-word without analysis",
+      "To avoid looking at provenance or context"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider both the enquiry questions historians ask and the conclusions they build from evidence.",
+    "explanation": "The DfE GCSE History subject content states that students use contemporary source material to frame their own valid historical questions and make their own valid historical claims.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "to frame their own valid historical questions and make their own valid historical claims",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-sources-interpretations)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:15:01Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:22:56Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-sources-interpretations-03",
+    "topic": "gcse-history-sources-interpretations",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-sources-interpretations-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What must students understand about historical interpretations in the DfE GCSE History subject content?",
+    "options": [
+      "How evidence is used rigorously to make historical claims, and how and why different interpretations of the past have been constructed",
+      "That there is only ever one possible interpretation of any past event",
+      "That interpretations do not need to be based on evidence",
+      "That contemporary sources and later interpretations are the exact same thing"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how historians build arguments from evidence and why they may disagree.",
+    "explanation": "The DfE GCSE History subject content requires understanding how evidence is used rigorously to make historical claims, discerning how and why different interpretations of the past have been constructed.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "understanding of how evidence is used rigorously to make historical claims, discerning how and why different interpretations of the past have been constructed",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-sources-interpretations)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "citation 1: found on page 6 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:43Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:15:25Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:15:46Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-sources-interpretations-04",
+    "topic": "gcse-history-sources-interpretations",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-sources-interpretations-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What critical thinking skills does studying GCSE History aim to develop according to the DfE GCSE History subject content?",
+    "options": [
+      "To think critically, weigh evidence, sift arguments, make informed decisions and develop perspective and judgement",
+      "To accept every source at face value without checking provenance",
+      "To avoid reaching substantiated conclusions",
+      "To focus solely on memorising names without reasoning"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "History trains students to evaluate evidence and arguments carefully.",
+    "explanation": "The DfE GCSE History subject content states that GCSE History should enable students to think critically, weigh evidence, sift arguments, make informed decisions and develop perspective and judgement.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "enable them to think critically, weigh evidence, sift arguments, make informed decisions and develop perspective and judgement.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-sources-interpretations)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:24:44Z",
+          "notes": "citation 1: found on page 3 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:24:44Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:15:43Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:16:01Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

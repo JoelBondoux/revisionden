@@ -1,0 +1,1348 @@
+[
+  {
+    "id": "gcse-film-cinematography-01",
+    "topic": "gcse-film-cinematography",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-cinematography-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which set of camera movements is listed under cinematography in the GCSE Film Studies subject content?",
+    "options": [
+      "Pan, tracking, dolly and steadicam",
+      "Cut, dissolve, fade and wipe",
+      "Diegetic, ambient and sound bridge",
+      "Ellipsis, inciting incident and climax"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how the camera itself physically moves during a shot.",
+    "explanation": "The DfE GCSE Film Studies subject content lists camera movement including pan, tracking, dolly and the use of steadicam technology.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "camera movement including pan, tracking, dolly and the use of steadicam technology",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-cinematography)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:10Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:10Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:50:19Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:50:48Z",
+          "notes": "no problems found; not counted: unsupported_claim (explanation) backed by quoted_source 1 (\"camera movement including pan, tracking, dolly and the use of steadicam technology\"): The explanation states that the camera movement list appears in 'Paragraph 10' of the subject content document. The quoted source only identifies page 5 of the PDF; no paragraph numbering is given or quoted, so this specific claim is not supported by the quoted source.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-cinematography-02",
+    "topic": "gcse-film-cinematography",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-cinematography-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE GCSE Film Studies subject content, which two aspects of lighting are specifically named under cinematography?",
+    "options": [
+      "Position and intensity",
+      "Frame rate and aspect ratio",
+      "Pitch and tempo",
+      "Three-act structure and ellipsis"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider where a light source is placed and how bright it is.",
+    "explanation": "The DfE GCSE Film Studies subject content specifies lighting including position and intensity.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "lighting including position and intensity",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-cinematography)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:10Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:10Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:11:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:12:12Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-cinematography-03",
+    "topic": "gcse-film-cinematography",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-cinematography-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Through which four factors is framing created in cinematography in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Distance, angle, level and mobility",
+      "Costume, props, make-up and setting",
+      "Cut, dissolve, fade and cross-cutting",
+      "Plot, story, character and theme"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how close the camera is, its height/tilt, and whether it moves.",
+    "explanation": "The DfE GCSE Film Studies subject content states that framing is created through distance, angle, level and mobility and directs spectator attention.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "framing created through distance, angle, level and mobility and how it directs spectator attention",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-cinematography)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:11:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:12:10Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-cinematography-04",
+    "topic": "gcse-film-cinematography",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-cinematography-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE GCSE Film Studies subject content, which group lists camera shots named under cinematography?",
+    "options": [
+      "Extreme close-ups, close-ups, medium shots, long shots, extreme long shots, high, low and 60° angle shots, tilt and aerial shots",
+      "Shot-reverse-shot, cross-cutting and dissolve",
+      "Sound bridges and ambient sound",
+      "Props, costume and make-up"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at the full range from very tight facial shots to overhead views.",
+    "explanation": "The DfE GCSE Film Studies subject content lists extreme close-ups, close-ups, medium shots, long shots, extreme long shots, high, low and 60° angle shots, tilt and aerial shots.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "camera shots including extreme close-ups, close-ups, medium shots, long shots, extreme long shots, high, low and 60° angle shots, tilt and aerial shots",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-cinematography)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:11:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:12:11Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-mise-en-scene-01",
+    "topic": "gcse-film-mise-en-scene",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-mise-en-scene-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which four core elements make up mise-en-scène in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Settings, props, costume and make-up",
+      "Camera shots, camera movement, lighting and framing",
+      "Cuts, dissolves, fades and visual effects",
+      "Plot, story, ellipsis and climax"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the four visual elements grouped under mise-en-scène.",
+    "explanation": "The DfE GCSE Film Studies subject content lists settings, props, costume and make-up as the core elements of mise-en-scène.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "settings, props, costume and make-up",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-mise-en-scene)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:12:28Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:25:28Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-mise-en-scene-02",
+    "topic": "gcse-film-mise-en-scene",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-mise-en-scene-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE GCSE Film Studies subject content, what are costume and make-up studied to understand how they convey?",
+    "options": ["Character", "Camera framing", "Editing pace", "Non-diegetic sound"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider what clothing and appearance tell the audience about a person.",
+    "explanation": "The DfE GCSE Film Studies subject content specifically requires understanding how costume and make-up convey character.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "how costume and make-up convey character",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-mise-en-scene)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:31:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:31:44Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-mise-en-scene-03",
+    "topic": "gcse-film-mise-en-scene",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-mise-en-scene-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Film Studies, what do props contribute to in the films studied?",
+    "options": [
+      "Character and/or narrative development",
+      "Only the closing credits layout",
+      "Audio mixing levels in post-production",
+      "The number of cinemas showing the film"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how significant objects reveal traits or drive events forward.",
+    "explanation": "The DfE GCSE Film Studies subject content highlights how props contribute to character and/or narrative development in the films studied.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "how props contribute to character and/or narrative development in the films studied",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-mise-en-scene)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:12:28Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:25:06Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-mise-en-scene-04",
+    "topic": "gcse-film-mise-en-scene",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-mise-en-scene-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How does mise-en-scène contribute to the overall look and believability of a film in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "It conventionally conveys realism and settings contribute to themes and issues",
+      "It removes all visual cues from the frame",
+      "It replaces cinematography and lighting completely",
+      "It restricts films to animated sequences only"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how authentic environments support a film’s ideas.",
+    "explanation": "The DfE GCSE Film Studies subject content requires understanding how mise-en-scène conventionally conveys realism and how settings contribute to the themes and issues a film raises.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "how mise-en-scène conventionally conveys realism • how settings contribute to the themes and issues a film raises",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-mise-en-scene)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:13:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:17Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-editing-01",
+    "topic": "gcse-film-editing",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-editing-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which three types of edit transition are explicitly named in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Cut, dissolve and fade",
+      "Pan, tilt and dolly",
+      "Costume, props and make-up",
+      "Ambient, diegetic and non-diegetic"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the three basic ways one shot joins to the next.",
+    "explanation": "The DfE GCSE Film Studies subject content explicitly lists types of edit as cut, dissolve, fade.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "types of edit (cut, dissolve, fade)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-editing)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:52:28Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:52:56Z",
+          "notes": "no problems found; not counted: unsupported_claim (question) backed by quoted_source 1 (\"types of edit (cut, dissolve, fade)\"): The question asserts the three edit transitions are named specifically in 'paragraph 12' of the specification, but the quoted source only gives a page reference (Page 5), not a paragraph number. No quoted source confirms this content is in paragraph 12.; not counted: unsupported_claim (explanation) backed by quoted_source 1 (\"types of edit (cut, dissolve, fade)\"): The explanation repeats the unverified claim that this content is explicitly in 'paragraph 12' of the specification, which is not supported by the quoted source (only a page number is given).; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-editing-02",
+    "topic": "gcse-film-editing",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-editing-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which principle of continuity editing is explicitly named in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Shot-reverse shot",
+      "Aerial tracking shot",
+      "Non-diegetic music motif",
+      "Three-act inciting incident"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the named principle of continuity editing.",
+    "explanation": "The DfE GCSE Film Studies subject content specifies the principles of continuity editing (shot-reverse shot).",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "the principles of continuity editing (shot-reverse shot)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-editing)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:13:37Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:25:28Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-editing-03",
+    "topic": "gcse-film-editing",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-editing-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "in the DfE GCSE Film Studies subject content, what does continuity editing help establish in a film?",
+    "options": [
+      "Relationships between characters",
+      "The budget of an independent film",
+      "The date a film was released",
+      "The camera lens focal length"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how shot-reverse shot links two people in conversation or conflict.",
+    "explanation": "The DfE GCSE Film Studies subject content requires understanding how continuity editing establishes relationships between characters.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "how continuity editing establishes relationships between characters",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-editing)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:13:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:27Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-editing-04",
+    "topic": "gcse-film-editing",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-editing-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which technique is listed under editing in the DfE GCSE Film Studies subject content as contributing to the portrayal of character?",
+    "options": ["Cross-cutting", "Lighting intensity", "Props and settings", "Sound bridges"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the editing technique listed alongside types of edit and continuity editing.",
+    "explanation": "The DfE GCSE Film Studies subject content lists cross-cutting under editing and requires understanding how cross-cutting contributes to the portrayal of character.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "demonstrate knowledge and understanding of the following aspects of editing in the films studied: • types of edit (cut, dissolve, fade) • the principles of continuity editing (shot-reverse shot) • cross-cutting",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "how cross-cutting contributes to the portrayal of character",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-editing)."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b); citation 2: found on page 5 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:31:56Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-sound-01",
+    "topic": "gcse-film-sound",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-sound-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which two broad categories of sound are contrasted in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Diegetic and non-diegetic sound",
+      "Cut and dissolve sound",
+      "Close-up and long-shot sound",
+      "High-angle and low-angle sound"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the two contrasting categories of film sound listed alongside ambient sound, sound effects and sound bridges.",
+    "explanation": "The DfE GCSE Film Studies subject content covers diegetic and non-diegetic sound, including ambient sound, sound effects and sound bridges.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "diegetic and non-diegetic sound, including ambient sound, sound effects and sound bridges",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-sound)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:35Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:25:50Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-sound-02",
+    "topic": "gcse-film-sound",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-sound-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Film Studies, how does non-diegetic music often convey character?",
+    "options": [
+      "Through music motifs associated with a character",
+      "Through characters singing on screen during dialogue",
+      "Through ambient background traffic noise",
+      "Through silent intertitles only"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how non-diegetic sound is used to convey character.",
+    "explanation": "The DfE GCSE Film Studies subject content specifies understanding how music motifs convey character and how different types of music contribute to the narrative.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "the typical meanings associated with non-diegetic sound including how music motifs convey character and different types of music contribute to the narrative",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-sound)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:14:45Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:25:48Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-sound-03",
+    "topic": "gcse-film-sound",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-sound-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which three specific sound features are listed alongside diegetic and non-diegetic sound in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Ambient sound, sound effects and sound bridges",
+      "Steadicam, dolly and aerial shots",
+      "Costume, make-up and props",
+      "Ellipsis, climax and inciting incident"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of background atmosphere, added noises, and audio transitions across edits.",
+    "explanation": "The DfE GCSE Film Studies subject content lists diegetic and non-diegetic sound, including ambient sound, sound effects and sound bridges.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "diegetic and non-diegetic sound, including ambient sound, sound effects and sound bridges",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-sound)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:15:29Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:16:11Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-sound-04",
+    "topic": "gcse-film-sound",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-sound-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What does the DfE GCSE Film Studies subject content state about how sound, particularly music, affects audiences?",
+    "options": [
+      "Whether diegetic or non-diegetic, it generates spectator responses",
+      "Only diegetic sound can affect the audience",
+      "Music never contributes to themes or issues",
+      "Sound has no impact on narrative development"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider whether sound generates spectator responses only when diegetic, or in both diegetic and non-diegetic forms.",
+    "explanation": "The DfE GCSE Film Studies subject content states that sound, particularly music, whether diegetic or non-diegetic, generates spectator responses in the films studied.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "how sound, particularly music, whether diegetic or non-diegetic, generates spectator responses in the films studied",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-sound)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:31:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:15:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:31:29Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

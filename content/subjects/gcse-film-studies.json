@@ -1,0 +1,11 @@
+{
+  "id": "gcse-film-studies",
+  "name": "Film Studies",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "dfe",
+      "spec_code": "DFE-00029-2016"
+    }
+  ]
+}

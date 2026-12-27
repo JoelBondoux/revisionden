@@ -1,0 +1,1336 @@
+[
+  {
+    "id": "gcse-history-eras-scales-01",
+    "topic": "gcse-history-eras-scales",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-eras-scales-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which three historical eras and date ranges are defined in GCSE History subject content?",
+    "options": [
+      "Medieval (500–1500), Early Modern (1450–1750) and Modern (1700–present day)",
+      "Ancient (3000 BCE–500 CE), Classical (500–1000) and Post-War (1945–2000)",
+      "Prehistoric, Industrial (1750–1900) and Contemporary (2000–present)",
+      "Tudor (1485–1603), Stuart (1603–1714) and Victorian (1837–1901)"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the three broad eras spanning from 500 CE to the present day.",
+    "explanation": "The DfE GCSE History subject content defines the three eras as Medieval (500–1500), Early Modern (1450–1750) and Modern (1700–present day).",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "from three eras: Medieval (500-1500), Early Modern (1450-1750) and Modern (1700-present day)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-eras-scales)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:03:25Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:03:47Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-eras-scales-02",
+    "topic": "gcse-history-eras-scales",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-eras-scales-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How do the three study types in the DfE GCSE History subject content map to short, medium and long time scales?",
+    "options": [
+      "Short = depth study, medium = period study, long = thematic study",
+      "Short = thematic study, medium = depth study, long = period study",
+      "Short = period study, medium = thematic study, long = depth study",
+      "Short = site study, medium = thematic study, long = depth study"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Match each study type to its relative duration: short, medium, or long.",
+    "explanation": "The DfE GCSE History subject content maps the three time scales as: short (depth study), medium (period study) and long (thematic study).",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "on three time scales: short (depth study), medium (period study) and long (thematic study)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-eras-scales)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:03:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:18:57Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-eras-scales-03",
+    "topic": "gcse-history-eras-scales",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-eras-scales-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which three geographical contexts must GCSE History cover according to the DfE GCSE History subject content?",
+    "options": [
+      "A locality (the historic environment), British, and European and/or wider world settings",
+      "Only British counties and parishes",
+      "Only European capital cities",
+      "Only North American and Asian empires"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of local, national, and international scales.",
+    "explanation": "The DfE GCSE History subject content requires history on three geographical contexts: a locality (the historic environment), British, and European and/or wider world settings.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "on three geographical contexts: a locality (the historic environment); British; and European and / or wider world settings",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-eras-scales)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:03:25Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:03:47Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-eras-scales-04",
+    "topic": "gcse-history-eras-scales",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-eras-scales-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How does GCSE History build on earlier school history according to the DfE GCSE History subject content?",
+    "options": [
+      "It builds on the national curriculum programmes of study for history at key stage 3",
+      "It assumes students have never studied history before",
+      "It repeats only key stage 1 local stories",
+      "It replaces historical enquiry with memorising dates"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider which key stage of the national curriculum GCSE History builds upon.",
+    "explanation": "The DfE GCSE History subject content states that GCSE specifications in history should build on the national curriculum programmes of study for history at key stage 3.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "GCSE specifications in history should build on the national curriculum programmes of study for history at key stage 3.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-eras-scales)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:04:06Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:18:59Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-british-balance-01",
+    "topic": "gcse-history-british-balance",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-british-balance-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What minimum percentage of the assessed content over the full GCSE History course must be British history?",
+    "options": ["A minimum of 40%", "A minimum of 10%", "A minimum of 80%", "Exactly 25%"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "It is just under half of the full course.",
+    "explanation": "The DfE GCSE History subject content states that British history must form a minimum of 40% of the assessed content over the full course.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "British history 1 must form a minimum of 40% of the assessed content over the full course .",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-british-balance)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:04:06Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:04:28Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-british-balance-02",
+    "topic": "gcse-history-british-balance",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-british-balance-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How does footnote 1 define \"British history\" in the DfE GCSE History subject content?",
+    "options": [
+      "British history and/or the history of England, Scotland, Wales and Ireland as appropriate to the historical context",
+      "Only the history of London since 1800",
+      "Only British overseas colonies in the 20th century",
+      "Only English monarchs between 1066 and 1485"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the four nations included where relevant to the topic.",
+    "explanation": "The DfE GCSE History subject content explains that British history means British history and/or the history of England, Scotland, Wales and Ireland as appropriate to the context.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "means British history and/ or the history of England, Scotland, Wales and Ireland as appropriate to the historical context and focus of the study.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-british-balance)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:04:13Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:04:37Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-british-balance-03",
+    "topic": "gcse-history-british-balance",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-british-balance-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What rule in the DfE GCSE History subject content prevents British and wider-world depth studies from overlapping too closely?",
+    "options": [
+      "They may not be taken from the same era of history or from the same overlapping fifty-year period",
+      "They must both cover the exact same decade",
+      "They must both focus on the same monarch",
+      "One must be a thematic study instead of a depth study"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Check the restriction on eras and 50-year overlaps between the two depth studies.",
+    "explanation": "The DfE GCSE History subject content states that British and wider world depth studies may not be taken from the same era of history or from the same overlapping fifty-year period.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "British and wider world depth studies may not be taken from the same era of history or from the same overlapping fifty-year period.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-british-balance)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:04:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:05:23Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-british-balance-04",
+    "topic": "gcse-history-british-balance",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-british-balance-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How must the thematic study relate to the depth and period studies in the DfE GCSE History subject content?",
+    "options": [
+      "It must differ significantly in focus from the people, issues and events covered in the depth and period studies",
+      "It must repeat the exact same events and people as the British depth study",
+      "It can only cover events from the same 50-year period as the wider-world depth study",
+      "It must exclude any mention of earlier historical eras"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how the thematic study avoids repeating the exact content of the depth and period studies.",
+    "explanation": "The DfE GCSE History subject content requires that while some overlap is likely, the thematic study must differ significantly in focus from the people, issues and events covered in the depth and period studies.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "While some overlap is likely, the thematic study must differ significantly in focus from the people, issues and events covered in the depth and period studies.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-british-balance)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:05:04Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:18:57Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-depth-study-01",
+    "topic": "gcse-history-depth-study",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-depth-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What is the main focus of a depth study in the DfE GCSE History subject content?",
+    "options": [
+      "A substantial and coherent short time span, understanding the complexity of a society or historical situation",
+      "Change across a thousand years without looking at any single society closely",
+      "Only memorising a list of monarchs and battles",
+      "A single archaeological building with no wider context"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Depth studies examine a short time span in rich detail.",
+    "explanation": "The DfE GCSE History subject content states that depth studies should focus on a substantial and coherent short time span and require students to understand the complexity of a society or historical situation.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "Depth studies should focus on a substantial and coherent short time span and require students to understand the complexity of a society or historical situation",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-depth-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:05:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:19:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-depth-study-02",
+    "topic": "gcse-history-depth-study",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-depth-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In a European or wider-world depth study , what may the complexity stem from?",
+    "options": [
+      "The number and diverse interests of the different nation states involved",
+      "A rule that only one country can be studied",
+      "Excluding all political and military factors",
+      "Studying only British domestic politics"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider what makes historical situations across multiple nation states complex.",
+    "explanation": "The DfE GCSE History subject content notes that for European or wider world depth studies the complexity may stem from the number and diverse interests of the different nation states involved.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "For European or wider world depth studies the complexity may stem from the number and diverse interests of the different nation states involved.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-depth-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:06:38Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:19:23Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-depth-study-03",
+    "topic": "gcse-history-depth-study",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-depth-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What content restriction applies to the European or wider-world depth study in the DfE GCSE History subject content?",
+    "options": [
+      "It must focus on a nation, group of peoples, or international relations, and must not merely study British overseas involvements",
+      "It must focus exclusively on British naval ports",
+      "It may only cover events inside England and Wales",
+      "It must avoid any mention of international relations"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the requirement that the study must not be limited to British external actions.",
+    "explanation": "The DfE GCSE History subject content states that the European or wider world depth study must not merely study British overseas involvements.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "This should focus on the history of a nation or group of peoples or on international relations between several nations. It must not merely study British overseas involvements",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-depth-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:06:44Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:19:37Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-depth-study-04",
+    "topic": "gcse-history-depth-study",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-depth-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which aspects of a society or historical situation may a depth study include in the DfE GCSE History subject content?",
+    "options": [
+      "Social, economic, political, religious, technological and military factors",
+      "Only literary criticism and theatre staging",
+      "Only architectural floor plans without social context",
+      "Only modern economic forecasts"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the range of human, economic, governing, belief, and conflict factors studied.",
+    "explanation": "The DfE GCSE History subject content notes that these aspects may include social, economic, political, religious, technological and military factors.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "these aspects may include (but are not restricted to) social, economic, political, religious, technological and military factors.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-depth-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:06:44Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:20:00Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-period-study-01",
+    "topic": "gcse-history-period-study",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-period-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What is the minimum time span required for a GCSE History period study in the DfE GCSE History subject content?",
+    "options": ["At least 50 years", "At least 5 years", "At least 500 years", "Exactly 10 years"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A period study covers a medium time span of at least half a century.",
+    "explanation": "The DfE GCSE History subject content states that period studies should focus on a substantial and coherent medium time span of at least 50 years.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "Period studies should focus on a substantial and coherent medium time span of at least 50 years",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-period-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:20Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:41Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-period-study-02",
+    "topic": "gcse-history-period-study",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-period-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What must a period study enable students to understand across its time span?",
+    "options": [
+      "The unfolding narrative of substantial developments and issues associated with the period",
+      "Only a single isolated building without change over time",
+      "Change across all three eras from 500 CE to today",
+      "Only the biography of one minor figure"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about what students must understand about developments and issues across a period study.",
+    "explanation": "The DfE GCSE History subject content states that period studies require students to understand the unfolding narrative of substantial developments and issues associated with the period.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "require students to understand the unfolding narrative of substantial developments and issues associated with the period.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-period-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:46Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:24:17Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-period-study-03",
+    "topic": "gcse-history-period-study",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-period-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "From which geographical contexts and eras may the period study be chosen according to the DfE GCSE History subject content?",
+    "options": [
+      "British, European or wider world history from any one of the historical eras",
+      "Only Medieval British history",
+      "Only Modern European history",
+      "Only local site history"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the geographical and era options for the period study.",
+    "explanation": "The DfE GCSE History subject content allows a period study into British, European or wider world history from any one of the historical eras.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "a period study into British, European or wider world history from any one of the historical eras defined above.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-period-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:48Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:19:59Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-period-study-04",
+    "topic": "gcse-history-period-study",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-period-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How may the period study’s era relate to the depth studies in the DfE GCSE History subject content?",
+    "options": [
+      "One depth study may be from the same era as the period study",
+      "Neither depth study may ever be from the same era as the period study",
+      "Both depth studies must be from the exact same 50-year span as the period study",
+      "The period study replaces the British depth study"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider whether a depth study is permitted to come from the same era as the period study.",
+    "explanation": "The DfE GCSE History subject content states that one depth study may be from the same era as the period study.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "One depth study may be from the same era as the period study",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-period-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:08:02Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:20:20Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

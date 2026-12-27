@@ -1,0 +1,1005 @@
+[
+  {
+    "id": "gcse-drama-theatre-makers-01",
+    "topic": "gcse-drama-theatre-makers",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-theatre-makers-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE GCSE Drama subject content, which three roles of theatre makers in contemporary professional practice are explicitly listed?",
+    "options": [
+      "Performer, director and designer",
+      "Agent, accountant and publicist",
+      "Screenwriter, editor and colourist",
+      "Usher, stage door keeper and archivist"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the three core creative roles that bring a stage production to life.",
+    "explanation": "names performer, director and designer as the roles of theatre makers in contemporary professional practice.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "the role of theatre makers in contemporary professional practice, including: • performer • director • designer",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-theatre-makers)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:08:48Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:09:12Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-theatre-makers-02",
+    "topic": "gcse-drama-theatre-makers",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-theatre-makers-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In addition to knowing the roles of theatre makers, what must students know and use appropriately?",
+    "options": [
+      "Drama and theatre terminology used by theatre makers",
+      "Only informal slang used outside rehearsal",
+      "Film-editing software shortcuts",
+      "Legal contract terminology"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Using accurate technical language helps explain theatrical choices clearly.",
+    "explanation": "requires students to know and use appropriately the drama and theatre terminology used by theatre makers.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "the drama and theatre terminology used by theatre makers and how to use it appropriately",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-theatre-makers)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:58:36Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:10:38Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-theatre-makers-03",
+    "topic": "gcse-drama-theatre-makers",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-theatre-makers-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE GCSE Drama subject content, besides set, costume, lighting and sound, what fifth designer specialism is listed?",
+    "options": ["Puppets", "Box-office marketing", "Script publishing", "Touring logistics"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the fifth theatrical design discipline listed alongside set, costume, lighting and sound.",
+    "explanation": "The DfE GCSE Drama subject content lists designer specialisms as: set (which can include props), costume (which can include hair, make-up and masks), lighting, sound, puppets.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "Designer: set (which can include props), costume (which can include hair, make-up and masks), lighting, sound, puppets",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-theatre-makers)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:17:42Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:24:03Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-theatre-makers-04",
+    "topic": "gcse-drama-theatre-makers",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-theatre-makers-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Why do GCSE Drama specifications develop awareness of contemporary professional theatre practice?",
+    "options": [
+      "To help students understand the roles and processes undertaken in professional theatre",
+      "To require students to direct a West End musical",
+      "To replace practical school performances with office work",
+      "To limit students to studying only pre-1900 plays"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at the aim regarding contemporary professional theatre.",
+    "explanation": "The aims state that students should develop an awareness and understanding of the roles and processes undertaken in contemporary professional theatre practice.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "develop an awareness and understanding of the roles and processes undertaken in contemporary professional theatre practice",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-theatre-makers)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "citation 1: found on page 3 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:59:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:59:53Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-creating-process-01",
+    "topic": "gcse-drama-creating-process",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-creating-process-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which sequence of practical processes is listed for creating and communicating meaning in live theatre?",
+    "options": [
+      "Research, developing ideas, interpreting texts, devising, rehearsing, refining and amending work in progress",
+      "Auditioning, ticket printing, filming and broadcasting",
+      "Memorising reviews, copying stage plans and writing essays",
+      "Designing posters, selling seats and clearing the stage"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how a theatre piece develops from initial research to final rehearsal.",
+    "explanation": "The DfE GCSE Drama subject content lists research, developing ideas, interpreting texts, devising, rehearsing, and refining and amending work in progress.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "creating and communicating meaning and realising artistic intention, in a live theatre context for an audience, through: • research • developing ideas • interpreting texts • devising • rehearsing • refining and amending work in progress",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-creating-process)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:59:37Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:09:33Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-creating-process-02",
+    "topic": "gcse-drama-creating-process",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-creating-process-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE GCSE Drama subject content, what are students required to do to work in progress during rehearsal?",
+    "options": [
+      "Refining and amending work in progress",
+      "Keeping the very first improvisation unchanged",
+      "Avoiding any peer or director feedback",
+      "Replacing live acting with pre-recorded audio"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Rehearsal is an active process of improving the work.",
+    "explanation": "explicitly includes rehearsing, and refining and amending work in progress, in the process of realising artistic intention.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "rehearsing • refining and amending work in progress • their contribution to the final performance",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-creating-process)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:09:34Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:09:59Z",
+          "notes": "no problems found; not counted: unsupported_claim (explanation) backed by quoted_source 1 (\"rehearsing • refining and amending work in progress • their contribution to the final performance\"): The explanation claims the listed bullet points (rehearsing, refining and amending work in progress, contribution to final performance) appear 'in the process of realising artistic intention'. The quoted source only gives the bare list 'rehearsing • refining and amending work in progress • their contribution to the final performance' with no mention of 'realising artistic intention' as the governing heading or process.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-creating-process-03",
+    "topic": "gcse-drama-creating-process",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-creating-process-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "After creating theatre, what must students do regarding their own creative process?",
+    "options": [
+      "Analyse and evaluate their own process of creating live theatre",
+      "Delete all rehearsal notes and ignore mistakes",
+      "Grade their peers’ written coursework",
+      "Submit only a blank script without reflection"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Reflection on how choices worked is a key skill.",
+    "explanation": "The DfE GCSE Drama subject content includes analysing and evaluating their own process of creating live theatre.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "analysing and evaluating their own process of creating live theatre",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-creating-process)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:00:19Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:17:46Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-creating-process-04",
+    "topic": "gcse-drama-creating-process",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-creating-process-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Drama, what personal qualities should students develop during process and performance?",
+    "options": [
+      "Creative, effective, independent and reflective learners able to make informed choices",
+      "Passive performers who only follow instructions without thought",
+      "Competitive soloists who avoid working with others",
+      "Critics who focus only on box-office profits"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how students make artistic decisions.",
+    "explanation": "The aims state that GCSE Drama should develop creative, effective, independent and reflective students able to make informed choices in process and performance.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "develop as creative, effective, independent and reflective students able to make informed choices in process and performance",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-creating-process)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "citation 1: found on page 3 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:00:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:00:57Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-live-evaluation-01",
+    "topic": "gcse-drama-live-evaluation",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-live-evaluation-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What does require for students’ experience of live performance in GCSE Drama?",
+    "options": [
+      "Being a member of the audience in the same performance space as the performers",
+      "Only reading printed play scripts in a library",
+      "Watching a feature film in a cinema",
+      "Listening to an audio book on headphones"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Live performance requires sharing the physical space with the performers.",
+    "explanation": "states that students must experience live performance where they are a member of the audience in the same performance space as the performers.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "Specifications must require students to experience live performance, where they are a member of the audience in the same performance space as the performers.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-live-evaluation)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:00:34Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:01:04Z",
+          "notes": "no problems found; not counted: unsupported_claim (question) backed by quoted_source 1 (\"Specifications must require students to experience live performance, where they are a member of the audience in the same performance space as the performers.\"): The question asserts that this requirement is found specifically in \"paragraph 7\" of the specification, but the quoted source text contains no paragraph numbering at all, so there is nothing to verify that this content is in paragraph 7 rather than some other paragraph.; not counted: unsupported_claim (explanation) backed by quoted_source 1 (\"Specifications must require students to experience live performance, where they are a member of the audience in the same performance space as the performers.\"): The explanation repeats the unverified claim that this is 'Paragraph 7' of the document; the quoted source gives no paragraph number, so this specific attribution is unsupported.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-live-evaluation-02",
+    "topic": "gcse-drama-live-evaluation",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-live-evaluation-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE GCSE Drama subject content, which types of live performance count toward the requirement to experience live performance as an audience member?",
+    "options": [
+      "A professional or amateur performance, but not a peer performance",
+      "Only peer performances in class",
+      "Only international touring musicals",
+      "Only radio plays recorded in a studio"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider whether classwork by classmates qualifies, or only performances by external groups.",
+    "explanation": "states that the live performance experienced may be a professional or amateur, but not a peer, performance.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "This may be a professional or amateur, but not a peer, performance.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-live-evaluation)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:46Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:46Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:10:17Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:17:52Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-live-evaluation-03",
+    "topic": "gcse-drama-live-evaluation",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-live-evaluation-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "For the analysis and evaluation of live performance in the assessment (The DfE GCSE Drama subject content), what can live performance include?",
+    "options": [
+      "Recordings or streams of live performance",
+      "Animated cartoons never staged live",
+      "Silent storyboards drawn on paper",
+      "Novels read aloud without staging"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Check The DfE GCSE Drama subject content on assessment of live theatre evaluation.",
+    "explanation": "The DfE GCSE Drama subject content clarifies that for analysis and evaluation of live performance in the assessment, live performance can include recordings or streams of live performance.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "live performance can include recordings or streams of live performance.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-live-evaluation)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:46Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:46Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:01:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:01:53Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-live-evaluation-04",
+    "topic": "gcse-drama-live-evaluation",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-live-evaluation-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE GCSE Drama subject content, whose live theatre work can students analyse and evaluate?",
+    "options": [
+      "Their peers, amateur or professional work",
+      "Only their own solo work",
+      "Only West End professional productions",
+      "Only pre-1900 silent recordings"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider all three groups whose live theatre work students may evaluate.",
+    "explanation": "The DfE GCSE Drama subject content states that live theatre work by others includes their peers, amateur or professional work.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "Their peers, amateur or professional work",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-live-evaluation)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:46Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:46Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:10:30Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:11:07Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

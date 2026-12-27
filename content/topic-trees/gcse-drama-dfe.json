@@ -1,0 +1,269 @@
+{
+  "id": "gcse-drama-dfe",
+  "subject": "gcse-drama",
+  "board": "dfe",
+  "specification": {
+    "code": "DFE-00039-2015",
+    "title": "Drama: GCSE subject content",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+    "version": "February 2017"
+  },
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "schema",
+        "result": "pass",
+        "tool": "revisionden-content-validate",
+        "tool_version": "00.01.002",
+        "at": "2026-12-27T13:50:00Z",
+        "notes": "pnpm content:validate: schema, ids and links valid"
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-27T14:33:55Z",
+        "notes": "citation 9: pass (page 4); citation 9: pass (page 4); citation 9: pass (page 4); citation 9: pass (page 4); citation 9: pass (page 4); citation 9: pass (page 5); citation 9: pass (page 5); citation 9: pass (page 5); citation 9: pass (page 4)"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "gcse-drama-texts-contexts",
+      "title": "Performance texts and contexts",
+      "children": [
+        {
+          "id": "gcse-drama-texts",
+          "title": "Studying performance texts",
+          "spec_ref": ["DfE-Drama-5"],
+          "learning_points": [
+            {
+              "id": "gcse-drama-texts-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Drama: GCSE subject content",
+              "document_ref": "DFE-00039-2015",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "GCSE specifications in drama must require students to study a minimum of one complete and substantial performance text and a minimum of two key extracts",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+            }
+          ]
+        },
+        {
+          "id": "gcse-drama-characteristics",
+          "title": "Characteristics of dramatic works",
+          "spec_ref": ["DfE-Drama-8a"],
+          "learning_points": [
+            {
+              "id": "gcse-drama-characteristics-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Drama: GCSE subject content",
+              "document_ref": "DFE-00039-2015",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "characteristics of performance text(s) and dramatic work(s), including:",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+            }
+          ]
+        },
+        {
+          "id": "gcse-drama-contexts",
+          "title": "Social, historical and cultural contexts",
+          "spec_ref": ["DfE-Drama-8b"],
+          "learning_points": [
+            {
+              "id": "gcse-drama-contexts-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Drama: GCSE subject content",
+              "document_ref": "DFE-00039-2015",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "social, historical and cultural contexts including the theatrical conventions of the period in which the performance texts were created",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-drama-making-performing",
+      "title": "Making, performing and theatre craft",
+      "children": [
+        {
+          "id": "gcse-drama-performances",
+          "title": "Devised and scripted performances",
+          "spec_ref": ["DfE-Drama-6"],
+          "learning_points": [
+            {
+              "id": "gcse-drama-performances-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Drama: GCSE subject content",
+              "document_ref": "DFE-00039-2015",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "GCSE specifications in drama must require students to participate in a minimum of two performances, one devised and one from a performance text",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+            }
+          ]
+        },
+        {
+          "id": "gcse-drama-space-conventions",
+          "title": "Space, conventions and audience relationships",
+          "spec_ref": ["DfE-Drama-8c"],
+          "learning_points": [
+            {
+              "id": "gcse-drama-space-conventions-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Drama: GCSE subject content",
+              "document_ref": "DFE-00039-2015",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "how meaning is interpreted and communicated through:",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+            }
+          ]
+        },
+        {
+          "id": "gcse-drama-design-acting",
+          "title": "Design elements and actor interpretation",
+          "spec_ref": ["DfE-Drama-8d"],
+          "learning_points": [
+            {
+              "id": "gcse-drama-design-acting-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Drama: GCSE subject content",
+              "document_ref": "DFE-00039-2015",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+              "location": "Page 5 (PDF page 5)",
+              "quote": "the design of: set (including props), costume, lighting and sound",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-drama-roles-evaluation",
+      "title": "Theatre roles, process and evaluation",
+      "children": [
+        {
+          "id": "gcse-drama-theatre-makers",
+          "title": "Roles of theatre makers",
+          "spec_ref": ["DfE-Drama-8e"],
+          "learning_points": [
+            {
+              "id": "gcse-drama-theatre-makers-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Drama: GCSE subject content",
+              "document_ref": "DFE-00039-2015",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+              "location": "Page 5 (PDF page 5)",
+              "quote": "the role of theatre makers in contemporary professional practice, including:",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+            }
+          ]
+        },
+        {
+          "id": "gcse-drama-creating-process",
+          "title": "Creating and refining live theatre",
+          "spec_ref": ["DfE-Drama-9a"],
+          "learning_points": [
+            {
+              "id": "gcse-drama-creating-process-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Drama: GCSE subject content",
+              "document_ref": "DFE-00039-2015",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+              "location": "Page 5 (PDF page 5)",
+              "quote": "creating and communicating meaning and realising artistic intention, in a live theatre context for an audience, through:",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+            }
+          ]
+        },
+        {
+          "id": "gcse-drama-live-evaluation",
+          "title": "Experiencing and evaluating live theatre",
+          "spec_ref": ["DfE-Drama-7"],
+          "learning_points": [
+            {
+              "id": "gcse-drama-live-evaluation-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Drama: GCSE subject content",
+              "document_ref": "DFE-00039-2015",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "Specifications must require students to experience live performance, where they are a member of the audience in the same performance space as the performers.",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

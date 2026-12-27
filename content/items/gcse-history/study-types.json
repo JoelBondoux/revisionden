@@ -1,0 +1,686 @@
+[
+  {
+    "id": "gcse-history-thematic-study-01",
+    "topic": "gcse-history-thematic-study",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-thematic-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which eras must the thematic study draw upon in the DfE GCSE History subject content?",
+    "options": [
+      "All three defined eras (Medieval, Early Modern and Modern), and earlier times where appropriate",
+      "Only the Modern era (1700–present day)",
+      "Only the Medieval and Early Modern eras",
+      "Only a single 50-year period"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A thematic study traces a long sweep across the whole curriculum timeline.",
+    "explanation": "The DfE GCSE History subject content requires one thematic study involving people, events and developments drawn from all three eras defined above (and earlier times where appropriate).",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "one thematic study involving the study of people, events and developments drawn from all three eras defined above. Where appropriate, it may also draw on earlier times",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "from three eras: Medieval (500-1500), Early Modern (1450-1750) and Modern (1700-present day)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-thematic-study)."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:09:12Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100); citation 2: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:24:40Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-thematic-study-02",
+    "topic": "gcse-history-thematic-study",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-thematic-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What key historical understanding is at the heart of a thematic study in the DfE GCSE History subject content?",
+    "options": [
+      "Change and continuity across a long sweep of history, including the most significant characteristics of different ages",
+      "Only the exact layout of one historic building",
+      "A 10-year diplomatic crisis in isolation",
+      "Memorising dates without comparing ages"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about what changes and what stays the same over centuries.",
+    "explanation": "The DfE GCSE History subject content states that thematic studies should require students to understand change and continuity across a long sweep of history, including the most significant characteristics of different ages.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "Thematic studies should require students to understand change and continuity across a long sweep of history, including the most significant characteristics of different ages.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-thematic-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:20:37Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:20:57Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-thematic-study-03",
+    "topic": "gcse-history-thematic-study",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-thematic-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which aspects of society are listed in the DfE GCSE History subject content as possible focuses for a thematic study?",
+    "options": [
+      "Culture, economics, politics, religion, science, technology and war",
+      "Only ancient mythology and folklore",
+      "Only biographical dates of monarchs",
+      "Only archaeological excavation tools"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the broad aspects of society listed in the DfE GCSE History subject content.",
+    "explanation": "The DfE GCSE History subject content states that thematic aspects should include some or all of: culture, economics, politics, religion, science, technology and war.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "These aspects should include (but are not restricted to) some or all of the following: culture, economics, politics, religion, science, technology and war.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-thematic-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:09:12Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:26:03Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-thematic-study-04",
+    "topic": "gcse-history-thematic-study",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-thematic-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Why do thematic studies require comparing different periods of history according to the DfE GCSE History subject content?",
+    "options": [
+      "To reveal wider changes in aspects of society over the centuries and the characteristics of different ages",
+      "To avoid studying any specific people or events",
+      "To prove that every historical era was identical",
+      "To eliminate the need for chronological awareness"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Long-term comparisons highlight how society evolved.",
+    "explanation": "The DfE GCSE History subject content explains that thematic studies reveal wider changes in aspects of society over the centuries and allow comparisons between different periods of history.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "They should reveal wider changes in aspects of society over the centuries and allow comparisons to be made between different periods of history.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-thematic-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "citation 1: found on page 4 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:09:51Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:10:35Z",
+          "notes": "no problems found; not counted: unsupported_claim (option 0 (answer)) backed by quoted_source 1 (\"allow comparisons to be made between different periods of history\"): The correct option says thematic studies reveal wider changes in society 'and the characteristics of different ages', but the quoted DfE specification text says thematic studies reveal wider changes in aspects of society over the centuries and 'allow comparisons to be made between different periods of history'. The phrase 'the characteristics of different ages' is not what the source states and changes the reasoning given in the specification.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-historic-environment-01",
+    "topic": "gcse-history-historic-environment",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-historic-environment-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What is the focus of the historic environment study in GCSE History?",
+    "options": [
+      "One particular site in its historical context, examining the relationship between a place and historical events and developments",
+      "Any ten unrelated countries across three continents",
+      "Only abstract economic theories without a physical location",
+      "Modern fictional films set in imaginary places"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how a specific physical location connects to historical events and developments.",
+    "explanation": "The DfE GCSE History subject content states that the historic environment should focus on one particular site in its historical context, examining the relationship between a place and historical events and developments.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "The study of the historic environment should focus on one particular site in its historical context. The study should examine the relationship between a place and historical events and developments.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-historic-environment)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:09:54Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:21:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-historic-environment-02",
+    "topic": "gcse-history-historic-environment",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-history-historic-environment-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What range of scale can a historic environment site cover according to the DfE GCSE History subject content?",
+    "options": [
+      "From a particular building or part of a building to a city or rural landscape/setting",
+      "Only a single room inside a museum",
+      "Only an entire continent",
+      "Only an ocean trench"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "It can be as small as part of a building or as wide as a city or rural landscape.",
+    "explanation": "The DfE GCSE History subject content states that the focus of study may range in scale from a particular building or part of a building to a city or rural landscape/setting.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "The focus of study may range in scale from, for example, a particular building or part of a building to a city or rural landscape/ setting.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-historic-environment)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:10:21Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:10:46Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-historic-environment-03",
+    "topic": "gcse-history-historic-environment",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-historic-environment-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Does GCSE History require students to physically visit the historic environment site?",
+    "options": [
+      "No, there is no requirement that students visit the site",
+      "Yes, every student must travel to the site in person",
+      "Only if the site is outside the United Kingdom",
+      "Yes, and students must conduct an archaeological dig"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider whether a physical field trip is mandatory or optional.",
+    "explanation": "The DfE GCSE History subject content explicitly states: \"There is no requirement that students visit the site.\"",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "There is no requirement that students visit the site.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-historic-environment)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:10:51Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:21:27Z",
+          "notes": "no problems found; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-history-historic-environment-04",
+    "topic": "gcse-history-historic-environment",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-history-historic-environment-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How can the historic environment study be structured within a GCSE History course?",
+    "options": [
+      "It may be linked to any other part of the course or may stand alone",
+      "It must always stand completely separate from every other topic",
+      "It can only be linked to the thematic study",
+      "It can only be taught at key stage 3"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider whether the historic environment study must stand alone or may also be linked to another part of the course.",
+    "explanation": "The DfE GCSE History subject content states that the historic environment study may be linked to any other part of the course or may stand alone.",
+    "source_ref": "DfE GCSE History (DFE-00346-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "History: GCSE subject content",
+        "document_ref": "DFE-00346-2014",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "This study may be linked to any other part of the course or may stand alone.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE History (gcse-history-historic-environment)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "citation 1: found on page 5 (sha256 5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:25:37Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:10:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:24:36Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

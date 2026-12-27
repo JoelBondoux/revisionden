@@ -1,0 +1,11 @@
+{
+  "id": "gcse-drama",
+  "name": "Drama",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "dfe",
+      "spec_code": "DFE-00039-2015"
+    }
+  ]
+}

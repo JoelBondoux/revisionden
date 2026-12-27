@@ -1,0 +1,11 @@
+{
+  "id": "gcse-history",
+  "name": "History",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "dfe",
+      "spec_code": "DFE-00346-2014"
+    }
+  ]
+}
