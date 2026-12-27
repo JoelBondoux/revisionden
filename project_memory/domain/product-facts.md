@@ -634,7 +634,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     too. Vaccines, medicines and named human infections wait: those rows are held (NHS terms).
   - Set 6, cell processes: 15 draft items in `content/items/gcse-biology/cell-processes/` on leaves
     `gcse-biology-1-1-3` (separate Biology only), `-1-2-2`, `-1-2-5`, `-1-3-2` and `-1-3-4`, three each,
-    waiting for the owner's approval. The last four leaves are in Combined Science too.
+    approved by the owner on 2026-12-27 with changes, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. The last four leaves are in Combined Science too.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
