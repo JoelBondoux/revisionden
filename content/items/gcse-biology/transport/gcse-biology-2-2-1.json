@@ -60,6 +60,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T18:41:07Z",
           "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T18:52:43Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27 with changes in the owner's own words, which this text includes. The reworded wrong options on the left ventricle question were shown to the owner and approved the same day."
         }
       ]
     }
@@ -122,6 +130,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T18:41:08Z",
           "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T18:52:43Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27 with changes in the owner's own words, which this text includes. The reworded wrong options on the left ventricle question were shown to the owner and approved the same day."
         }
       ]
     }
@@ -208,6 +224,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T18:41:09Z",
           "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T18:52:43Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27 with changes in the owner's own words, which this text includes. The reworded wrong options on the left ventricle question were shown to the owner and approved the same day."
         }
       ]
     }
