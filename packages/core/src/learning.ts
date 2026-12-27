@@ -81,6 +81,15 @@ export interface ShortAnswerKey {
   kind?: 'hex';
 }
 
+/**
+ * F59: the ways to read a typed answer: as typed, then without one full stop at the end ("260 J."
+ * is "260 J"). Dots before it ("3...") mean it does not end a sentence, so they are left alone.
+ */
+function readings(typed: string): string[] {
+  const sentence = /^(.*[^.\s])\s*\.\s*$/s.exec(typed);
+  return sentence ? [typed, sentence[1]!] : [typed];
+}
+
 /** Marks a typed short answer with the fairer rules in `answer-normalise.ts`. */
 export function markShortAnswer(key: ShortAnswerKey, answer: unknown): MarkResult {
   if (typeof answer !== 'string') return wrong;
@@ -90,7 +99,9 @@ export function markShortAnswer(key: ShortAnswerKey, answer: unknown): MarkResul
     units: key.units?.flatMap(unitSpellings),
     ...(key.kind === 'hex' ? { kind: 'hex' as const } : {}),
   };
-  return mark(key.accepted.some((a) => sameAnswer(a, answer, options)));
+  return mark(
+    readings(answer).some((typed) => key.accepted.some((a) => sameAnswer(a, typed, options))),
+  );
 }
 
 /** A plain decimal or a simple fraction such as `3/4`; anything else is not a number. */
@@ -135,9 +146,12 @@ function isProportion(value: string): boolean {
 
 export function markNumeric(key: NumericKey, raw: unknown): MarkResult {
   if (typeof raw !== 'string' || raw.trim() === '') return wrong;
-  if (matchesValue(key, key.value, raw)) return right;
+  const typed = readings(raw);
+  if (typed.some((text) => matchesValue(key, key.value, text))) return right;
   // F53 (owner ruling): another value the item also accepts, with full marks and its note.
-  const also = key.also_accept?.find((entry) => matchesValue(key, entry.value, raw));
+  const also = key.also_accept?.find((entry) =>
+    typed.some((text) => matchesValue(key, entry.value, text)),
+  );
   return also ? { ...right, note: also.note } : wrong;
 }
 

@@ -252,10 +252,15 @@ Combined Science subject is not built yet; the proposal is
 [`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-It also holds one definition, deceleration, which the owner approved on 2026-12-15.
+It also holds four definitions: deceleration, which the owner approved on 2026-12-15, Newton's first
+and third laws, and scalars and vectors, whose wording the owner approved on 2026-12-23
+(scalars and vectors stay draft until the lead records it).
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
-units checker. Record:
+units checker. `content/items/gcse-physics/energy/`, `energy-resources/`,
+`forces/` and `motion/` hold the understanding questions written by hand (58 draft items: 24 on energy
+stores and transfers, 13 on energy resources and choosing equations, 15 on forces and Newton's laws, 6
+on scalars, vectors and circular orbits). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula

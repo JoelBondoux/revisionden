@@ -24,7 +24,7 @@ export function IntervalPuzzle({
   next: () => void;
   title: string;
 }) {
-  const task = numberLine.lessons[lesson.topic][index]!;
+  const task = numberLine.lineTask(lesson.topic, index);
   const hint = lesson.hints[index]!;
   const [ends, setEnds] = useState<Ends>({
     low: task.min,

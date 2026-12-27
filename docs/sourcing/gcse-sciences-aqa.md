@@ -266,6 +266,104 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   methane equation). This is the standard meaning of atom economy and what the approved
   definition's wording covers; it is why a one-product equation gives 100%.
 
+## Physics understanding questions
+
+**Set 1a, energy stores (2026-12-23):** 9 draft items, written by hand, in
+`content/items/gcse-physics/energy/`: three each for DfE-P1.1.2, 1.1.4 and 1.1.5. Most rest on the
+DfE GCSE text itself. The lead cleared one more source the same day, on gov.uk under the Open
+Government Licence v3.0: the **DfE key stage 3 science programme of study** (September 2013, page 10,
+"Changes in systems"), for which energy store goes up or down. Condition: the question states every
+visible change the answer relies on (speed, height, temperature, stretch).
+
+**Not allowed: the MOD flying manual AP3456**, including its Volume 13, "Maths and Physics". It is on
+an allowed host, and its gov.uk release page has the usual Open Government Licence footer, but the
+manual's own introduction says it may not be copied or shared with unauthorised people and allows
+downloads for personal use only. Do not clear it on the strength of the footer.
+
+## Physics understanding questions: energy transfers
+
+**Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in
+`content/items/gcse-physics/energy/`: DfE-P1.2.1 (3), 1.2.2 (3), 1.2.3 (6, three for each of its two
+learning points) and 1.2.4 (3 Higher questions; calculating efficiency itself is for both tiers). Most rest on the DfE GCSE text itself. The lead cleared one
+more source the same day, on gov.uk under the Open Government Licence v3.0: **"Retrofit Internal Wall
+Insulation: Guide to Best Practice"** (September 2021, glossary, page 3). It is for insulation only:
+insulation that is missing, thinner or a better conductor in one place means more heat loss there.
+Ask about heat loss, never the rate of cooling. Each part of the glossary entry is its own exact
+quote.
+
+**Gaps, no source yet, so no questions:**
+
+- Bare wall thickness and the rate at which a building cools (rest of DfE-P1.2.3). The source above
+  covers insulation only.
+- Named ways to make a particular machine more efficient (DfE-P1.2.4).
+- Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
+
+## Physics set 2: energy resources and choosing equations
+
+**13 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`
+(DfE-P1.2.5, 1.2.6, 1.3.1 and 2.5.2). The calculations rest on the DfE GCSE text. The lead cleared
+these gov.uk documents the same day, all under the Open Government Licence v3.0:
+
+- **National Planning Policy Framework** (August 2026, glossary, page 114): what renewable energy is.
+  Ask which source fits the definition. Biomass is not the thing being tested.
+- **National Policy Statement for Energy, EN-1** (December 2025, pages 32 and 37): wind and solar need
+  other supply alongside them, and nuclear is continuous. Facts about supply only, never which source
+  is best. Leave wave power out, because the next sentence ties it to the wind. The nuclear
+  sentence (paragraph 3.3.51, page 37) is cited as two exact quotes, because the PDF splits the
+  word "provides" between them and one longer quote only nearly matches.
+- **UK Energy in Brief 2025** (page 29): generation by fuel. Every question names the UK and the year
+  and gives the figures. The figures were checked by eye against the table in the PDF.
+- **Digest of UK Energy Statistics 2026, chapter 6** (page 9): for 2016 only, lower wind speeds, sun
+  hours and rainfall kept renewable output flat although capacity grew.
+
+- **Electricity statistics: Technical information & methodologies** (DESNZ, January 2026, section
+  1.2.1, page 5): coal, oil and gas are fossil fuels, which cannot be replenished. For nuclear it
+  says "Low carbon includes all forms of renewable generation, plus nuclear generation", which counts
+  nuclear separately from renewables but does not call it non-renewable. Cited for why the wrong
+  options in `gcse-physics-1-2-5-0101` do not fit.
+
+1 N m = 1 J follows from the approved work done equation (force in N × distance in m gives J).
+
+**Gaps, no source yet, so no questions:**
+
+- That fossil fuels or nuclear fuel will run out.
+- A source that calls nuclear fuel "non-renewable" in so many words.
+- What each source is used for besides electricity (transport, heating).
+- That the tides are predictable. EN-1 page 38 says only "relatively predictable", so no question
+  uses it.
+
+## Physics understanding, set 3: forces and Newton's laws (2026-12-23)
+
+15 draft questions, written by hand, in `content/items/gcse-physics/forces/`: DfE-P2.1.1 (3), P2.1.4 (3),
+P3.2.1 (3), P3.2.3 (3, Higher) and P3.2.4 (3). Eight are multiple choice. No paid model check was run.
+
+- **Newton's first and third laws.** The DfE document names both (pages 36 and 37) but states
+  neither. No official source we may use states them well enough: the key stage 3 programme of
+  study does not say "resultant". So each is a definition result (decision 0008),
+  `gcse-physics-result-newton-first-law` and `gcse-physics-result-newton-third-law`, resting on
+  the DfE bullet that names it. The owner approved both wordings on 2026-12-23; that
+  approval is recorded on each, so both are verified.
+- **Non-contact forces:** the key stage 3 programme of study (page 11) lists gravity, magnets and
+  static electricity. The DfE bullet names friction and the normal contact force as contact forces.
+- **Friction and air resistance:** the key stage 3 programme of study, page 10 (not page 11).
+- **Inertial mass:** the DfE bullet runs over two pages, so it is cited as two exact quotes (pages
+  36 and 37). It gives inertial mass as force over acceleration.
+
+**Gap, no source yet, so no question:** that a force arrow shows size and direction. The DfE
+bullet only says "represent such forces as vectors".
+
+## Physics set 4a: scalars, vectors and circular orbits
+
+**6 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.1
+(3) and 3.1.3 (3, Higher).
+
+**Scalars and vectors** are a definition result (decision 0008),
+`gcse-physics-result-scalars-and-vectors`, because the DfE names the distinction (page 36) but does not
+define it. The owner settled the exact words on 2026-12-23. The record stays draft until the lead
+records the sign-off. DfE-P3.1.1 rests on it, and so do the questions about changing velocity in a
+circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
+velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
+
 ## Physics set 4b: describing motion
 
 **12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.2
