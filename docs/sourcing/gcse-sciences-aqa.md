@@ -367,7 +367,7 @@ velocity (qualitative only)", so no question on it asks for a calculation (lead 
 ## Biology set 1: cells and cell division
 
 **12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,
-1.1.2, 1.2.1 and 1.2.4, three each. Some started as drafts made with another AI tool (pull request 1131) and were reworked.
+1.1.2, 1.2.1 and 1.2.4, three each. Some started as drafts made with another AI tool (pull request 1131) and were reworked. The owner approved all 12 on 2026-12-27.
 
 Each cites its DfE line for the question only, because the line names the topic without stating the
 facts. The facts come from verified rows of `content/fact-tables/gcse-biology.json`, named and pinned
