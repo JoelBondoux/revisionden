@@ -73,6 +73,10 @@ Tags: #product #rules #limits #defaults
   `apps/api/src/routes/devices.ts` (`deviceForUnlock`).
 - Rate limits per address: 30 a minute on sign-in and device routes, 20 a minute on AI routes.
   Implemented in `apps/api`.
+- Largest request the API reads: 32 KB, or 128 KB for `POST /v1/review/batches` (reviewers only;
+  batches made from drafts are not affected). Larger is 413 `body_too_large`. This is what keeps
+  zod 3's memory flaw (GHSA-mrhx-c7xc-m3w5, fixed only in zod 4.6.6) out of reach, so do not raise
+  it without upgrading zod. Implemented in `apps/api/src/body-limit.ts`.
 
 ## Subjects
 
