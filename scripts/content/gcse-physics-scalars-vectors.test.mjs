@@ -70,10 +70,7 @@ test('every question on scalars and vectors relies on that definition', () => {
 });
 
 // A student may use another correct method, so the mark scheme names it.
-const OTHER_METHODS = [
-  ['gcse-physics-3-1-1-0103', 'M1 for 120 + 50 or 120 − 50 (or 2 × 50)'],
-  ['gcse-physics-3-1-3-0103', 'M1 for 600 000 ÷ 12 × 3 (or 600 000 ÷ 4)'],
-];
+const OTHER_METHODS = [['gcse-physics-3-1-1-0103', 'M1 for 120 + 50 or 120 − 50 (or 2 × 50)']];
 
 test('the mark schemes allow the other valid method', () => {
   for (const [id, line] of OTHER_METHODS) {
@@ -85,7 +82,7 @@ test('the mark schemes allow the other valid method', () => {
 // Owner, 2026-12-23: the values in one question are given to the same number of significant figures.
 // "20" can be 1 or 2, so a value has a range, and the ranges must overlap. Counts, times of day and
 // "1 hour" or "1 minute" (exact) are left out.
-const UNIT = String.raw`(?:m\/s²|m\/s|km\/h|N\/kg|N\/m|N m|TWh|kg|km|cm|mm|m|s|seconds|N|J|V|A)(?![A-Za-z/])`;
+const UNIT = String.raw`(?:m\/s²|km\/s|m\/s|km\/h|N\/kg|N\/m|N m|TWh|kg|km|cm|mm|m|s|seconds|N|J|V|A)(?![A-Za-z/])`;
 const figures = (number) => {
   const digits = number.replaceAll(' ', '').replace(/^0?\./, '').replace(/^0+/, '');
   const most = digits.replace('.', '').length;
@@ -107,6 +104,16 @@ test('physics scalars and vectors: the values in a question match in significant
   }
 });
 
+// The DfE line on circular orbits says "(qualitative only)", so no question on it is a calculation.
+test('no circular orbit question asks for a calculation', () => {
+  const items = setItems().filter((i) => i.topic === 'gcse-physics-3-1-3');
+  assert.equal(items.length, 3);
+  for (const i of items) {
+    assert.match(i.citations[0].quote, /\(qualitative only\)/, i.id);
+    if (i.verify) assert.equal(i.verify.expression, i.answer.value, i.id);
+  }
+});
+
 // Marks for every question, with the right option or the number. A changed key must fail here.
 const SCALARS_AND_VECTORS_KEYS = {
   'gcse-physics-3-1-1-0101': [1, 'Displacement and velocity'],
@@ -114,7 +121,7 @@ const SCALARS_AND_VECTORS_KEYS = {
   'gcse-physics-3-1-1-0103': [2, '100'],
   'gcse-physics-3-1-3-0101': [1, 'It changes, because the direction of motion keeps changing.'],
   'gcse-physics-3-1-3-0102': [1],
-  'gcse-physics-3-1-3-0103': [2, '150000'],
+  'gcse-physics-3-1-3-0103': [1, '3'],
 };
 
 test('every physics scalars and vectors question keeps its marks and its right answer', () => {
@@ -131,7 +138,7 @@ test('every physics scalars and vectors question keeps its marks and its right a
 // questions with no figures to work from (counting forces, a typical value to recall).
 const SCALARS_AND_VECTORS_SUMS = {
   'gcse-physics-3-1-1-0103': ([out, back]) => out + back - (out - back),
-  'gcse-physics-3-1-3-0103': ([round, days, part]) => (round / days) * part,
+  'gcse-physics-3-1-3-0103': ([speed]) => speed,
 };
 
 test('the figures in each physics scalars and vectors question give its answer', () => {
@@ -183,7 +190,7 @@ const SCALARS_AND_VECTORS_WORDING = {
   'gcse-physics-3-1-1-0103': '07a5b7f06c97',
   'gcse-physics-3-1-3-0101': '4bc4944cf9fc',
   'gcse-physics-3-1-3-0102': '98019e7c9ac7',
-  'gcse-physics-3-1-3-0103': '63828bba24f9',
+  'gcse-physics-3-1-3-0103': 'a0b46a8b6c36',
 };
 
 test('every physics scalars and vectors question keeps its agreed wording and mark scheme', () => {

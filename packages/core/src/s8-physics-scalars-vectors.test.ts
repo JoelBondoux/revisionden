@@ -26,9 +26,10 @@ describe('GCSE physics scalars and vectors questions, as a student types the ans
   it.each([
     ['gcse-physics-3-1-1-0103', '100 m', true],
     ['gcse-physics-3-1-1-0103', '70', false],
-    ['gcse-physics-3-1-3-0103', '150000', true],
-    ['gcse-physics-3-1-3-0103', '150 000 km', true],
-    ['gcse-physics-3-1-3-0103', '150,000', true],
+    ['gcse-physics-3-1-3-0103', '3', true],
+    ['gcse-physics-3-1-3-0103', '3 km/s', true],
+    ['gcse-physics-3-1-3-0103', '3.0 km/s', true],
+    ['gcse-physics-3-1-3-0103', '0', false],
   ])('%s: "%s" is marked right: %s', (id, typed, expected) => {
     expect(number(id, typed)).toBe(expected);
   });
@@ -56,7 +57,12 @@ describe('GCSE physics scalars and vectors questions, more forms a student may t
     expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
   });
 
-  it.each([['gcse-physics-3-1-3-0103', '50000']])('%s: marks "%s" wrong', (id, typed) => {
+  // An equal value in another unit is wrong, as for every item that names its unit.
+  it.each([
+    ['gcse-physics-3-1-3-0103', '3000 m/s'],
+    ['gcse-physics-3-1-3-0103', '3 m/s'],
+    ['gcse-physics-3-1-3-0103', '0.75'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
   });
 });
@@ -64,7 +70,9 @@ describe('GCSE physics scalars and vectors questions, more forms a student may t
 describe('GCSE physics scalars and vectors questions, units in words and short sentences', () => {
   it.each([
     ['gcse-physics-3-1-1-0103', '100 metres'],
-    ['gcse-physics-3-1-3-0103', '150000 kilometres'],
+    ['gcse-physics-3-1-3-0103', '3 kilometres per second'],
+    ['gcse-physics-3-1-3-0103', '3 km per second'],
+    ['gcse-physics-3-1-3-0103', '3 km/sec'],
   ])('%s: marks "%s" right', (id, typed) => {
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(true);
   });

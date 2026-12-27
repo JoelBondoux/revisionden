@@ -362,7 +362,7 @@ bullet only says "represent such forces as vectors".
 define it. The owner settled the exact words on 2026-12-23. The record stays draft until the lead
 records the sign-off. DfE-P3.1.1 rests on it, and so do the questions about changing velocity in a
 circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
-velocity".
+velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
 
 ## Open
 
