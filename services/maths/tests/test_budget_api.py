@@ -1,5 +1,7 @@
 """The live service does all of its work within the budget (app/budget.py, app/main.py)."""
 
+import itertools
+import threading
 import time
 
 import pytest
@@ -17,10 +19,12 @@ QUARTIC = ("x^4 - sqrt(2+sqrt(3+sqrt(5+sqrt(7+sqrt(11+sqrt(13))))))x^3 + pi*x^2"
 
 @pytest.fixture
 def one_second(monkeypatch):
-    """The service as deployed (a worker made by the forkserver), with a budget of one second."""
+    """The service as deployed (a worker made by the forkserver, and up before the first
+    request), with a budget of one second."""
     monkeypatch.setenv("MATHS_BUDGET_SECONDS", "1")
     budget = budget_from_environment(main.REQUEST_SECONDS, main.REQUEST_MEGABYTES, "forkserver")
     monkeypatch.setattr(main, "_budget", budget)
+    budget.warm()
     yield budget
     budget.close()
 
@@ -61,15 +65,29 @@ def test_refusals_and_unreadable_lines_are_answered_as_before(one_second):
 def test_requests_that_arrive_together_share_the_time_and_none_waits_past_the_budget(one_second):
     """Three learners send a request SymPy does not finish at the same moment. One is worked on
     and stopped (413); the two behind it are told the engine was busy (503) as soon as their own
-    second is up. None is marked, and none waits two or three seconds."""
+    second is up. None is marked, and none waits two or three seconds.
+
+    "The same moment" is made, not hoped for. The budget reads its clock first as a request
+    arrives, so the first three readings are the three arrivals: each is held until all three
+    are in, and all are given the same time. Left to chance, one could arrive 20 ms late, and
+    was then rightly given a turn in what was left of its own second (a second 413)."""
     from concurrent.futures import ThreadPoolExecutor
 
-    client.post("/equivalent", json={"a": "x", "b": "x"})          # the worker is up
+    arrived = []
+    together = threading.Barrier(3, action=lambda: arrived.append(time.monotonic()), timeout=30)
+    readings = itertools.count()
+
+    def clock() -> float:
+        if next(readings) < 3:
+            together.wait()
+            return arrived[0]
+        return time.monotonic()
+
+    one_second._clock = clock
 
     def ask(_):
-        start = time.monotonic()
         res = client.post("/solutions", json={"expression": QUARTIC, "answers": ["1"]})
-        return res.status_code, res.json(), time.monotonic() - start
+        return res.status_code, res.json(), time.monotonic() - arrived[0]
 
     with ThreadPoolExecutor(3) as pool:
         replies = list(pool.map(ask, range(3)))
