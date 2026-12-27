@@ -253,8 +253,7 @@ Combined Science subject is not built yet; the proposal is
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
 It also holds four definitions: deceleration, which the owner approved on 2026-12-15, Newton's first
-and third laws, and scalars and vectors, whose wording the owner approved on 2026-12-23
-(scalars and vectors stay draft until the lead records it).
+and third laws, and scalars and vectors, whose wording the owner approved on 2026-12-23.
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. `content/items/gcse-physics/energy/`, `energy-resources/`,

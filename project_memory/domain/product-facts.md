@@ -454,7 +454,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   check on each, so both are verified. Do not reword them without the owner.
 - GCSE Physics scalars and vectors (S8, 2026-12-23): `gcse-physics-result-scalars-and-vectors` is a
   definition result (decision 0008) in the owner's exact words of 2026-12-23; the DfE document names
-  the distinction but does not define it. Do not reword it without the owner.
+  the distinction but does not define it. The owner's sign-off is recorded as a `human-approval`
+  check, so it is verified. Do not reword it without the owner.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
   definition-route standard result: "When an object slows down, its acceleration in the direction
   it is moving is negative. Its deceleration is the size of that acceleration, written as a
@@ -598,8 +599,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     the rest of the verification pipeline runs. With these, 38 of the 123 physics leaves have
     questions.
   - Set 4a, scalars, vectors and circular orbits: 6 draft items in
-    `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher),
-    awaiting the owner's approval. With these, 40 of the 123 physics leaves have questions.
+    `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher).
+    The owner approved all 6 on 2026-12-27, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these, 40 of the 123 physics leaves have questions.
   - Set 4b, describing motion: 12 draft items in `content/items/gcse-physics/motion/` on leaves
     `gcse-physics-3-1-2` (6), `-3-1-4` (3) and `-3-4-1` (3), awaiting the owner's approval. With
     these, 43 of the 123 physics leaves have questions. Typical values used: free fall about

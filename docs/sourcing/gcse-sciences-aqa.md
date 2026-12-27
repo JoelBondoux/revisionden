@@ -359,8 +359,8 @@ bullet only says "represent such forces as vectors".
 
 **Scalars and vectors** are a definition result (decision 0008),
 `gcse-physics-result-scalars-and-vectors`, because the DfE names the distinction (page 36) but does not
-define it. The owner settled the exact words on 2026-12-23. The record stays draft until the lead
-records the sign-off. DfE-P3.1.1 rests on it, and so do the questions about changing velocity in a
+define it. The owner settled the exact words on 2026-12-23, and that sign-off is recorded, so it is
+verified. DfE-P3.1.1 rests on it, and so do the questions about changing velocity in a
 circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
 velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
 
