@@ -624,7 +624,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     check on each; they stay draft until the rest of the verification pipeline runs. All four leaves are in Combined Science too.
   - Set 4, plant transport, and substances moved into and out of organisms: 15 draft items in
     `content/items/gcse-biology/plants/` on leaves `gcse-biology-2-2-2` and `-2-4-1` to `-2-4-4`, three
-    each, waiting for the owner's approval. All five leaves are in Combined Science too. The four draft
+    each. The owner approved all 15 on 2026-12-27 with changes, a `human-approval` check on each; they
+    stay draft until the rest of the verification pipeline runs. All five leaves are in Combined Science too. The four draft
     transpiration rows (2-4-3-001, 2-4-4-003 to -005) are not used. Three points from the owner's review
     (sucrose, wider stomata, humidity) still need verified rows: see `docs/sourcing/gcse-sciences-aqa.md`.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
