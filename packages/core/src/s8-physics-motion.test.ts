@@ -25,6 +25,11 @@ const number = (id: string, typed: string) =>
 describe('GCSE physics describing motion questions, as a student types the answer', () => {
   it.each([
     ['gcse-physics-3-1-2-0103', '9.8', true],
+    // Both ends of the range in the mark scheme, and just outside it.
+    ['gcse-physics-3-1-2-0103', '9.6', true],
+    ['gcse-physics-3-1-2-0103', '10.0', true],
+    ['gcse-physics-3-1-2-0103', '9.59', false],
+    ['gcse-physics-3-1-2-0103', '10.01', false],
     ['gcse-physics-3-1-2-0103', '9.81 m/s²', true],
     ['gcse-physics-3-1-2-0103', '10', true],
     ['gcse-physics-3-1-2-0103', '9.8 m/s^2', true],
