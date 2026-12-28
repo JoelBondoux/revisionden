@@ -561,6 +561,53 @@
       }
     },
     {
+      "id": "gcse-biology-fact-1-1-1-009",
+      "draft_row": 186,
+      "topic": "gcse-biology-1-1-1",
+      "statement": "Plant cell walls contain cellulose.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Cell biology (page 10)",
+          "quote": "explain how the main sub-cellular structures of eukaryotic cells (plants and animals) and prokaryotic cells are related to their functions, including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "e9adad93d7fe5bb379666518f080e1dba90f32641b387280cdd7e59aee6a58ba"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:32Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "99ad4ce0529c160ef5bbd4d7a0ac936e2dbcc0f62305d6ec88f2cd830beb06e5"
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-biology-fact-1-1-2-001",
       "draft_row": 10,
       "topic": "gcse-biology-1-1-2",
@@ -2475,6 +2522,53 @@
       }
     },
     {
+      "id": "gcse-biology-fact-1-2-5-004",
+      "draft_row": 182,
+      "topic": "gcse-biology-1-2-5",
+      "statement": "Obtaining embryonic stem cells can involve destroying an embryo.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Cell biology (page 10)",
+          "quote": "discuss potential benefits and risks associated with the use of stem cells in medicine",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "19a048de92bd1e16c41cfa57e1115c2c0cb1826fb7f994f12424f98b9fbe7a00"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:28Z",
+            "notes": "citation 1: found on page 10",
+            "quotes_sha256": "6ec533e9490231762bcec72aa0c2dbc7f849bcc8bea0b521d3aa48fb49cbf1cf"
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-biology-fact-1-2-6-001",
       "draft_row": 35,
       "topic": "gcse-biology-1-2-6",
@@ -3644,7 +3738,7 @@
       "id": "gcse-biology-fact-1-3-4-001",
       "draft_row": 51,
       "topic": "gcse-biology-1-3-4",
-      "statement": "Carbohydrates such as starch are made by joining simple sugars such as glucose.",
+      "statement": "Starch is a carbohydrate made from many glucose molecules joined together.",
       "tier": "foundation",
       "source_route": "curriculum",
       "citations": [
@@ -3661,64 +3755,92 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": {
-        "date": "2026-12-08",
-        "sources": [
-          "dfe",
-          "nhs.uk",
-          "genome.gov",
-          "cancer.gov",
-          "medlineplus.gov",
-          "nhlbi.nih.gov",
-          "training.seer.cancer.gov",
-          "usgs.gov",
-          "niddk.nih.gov"
-        ]
-      },
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-09T13:32:27Z",
-            "notes": "At GCSE level carbohydrates like starch are taught as larger carbohydrate molecules made by joining many simple sugar molecules such as glucose, and this is directly covered by the curriculum point about sugars in the synthesis and breakdown of carbohydrates. (chatcmpl-EtC4QQXRBX2l9rLwxXKxPN4Z63AGt)",
-            "statement_sha256": "338e6d088945c8d2a3777b46fa8aa0e4b877557a00da1e65288a9034c9359cfa",
-            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
-          },
-          {
-            "name": "model-fact-check:gemini",
-            "result": "pass",
-            "tool": "gemini:gemini-3.1-pro-preview",
-            "tool_version": "gemini-3.1-pro-preview",
-            "at": "2026-12-09T13:32:30Z",
-            "notes": "The statement directly addresses the curriculum requirement by explaining how simple sugars are used in the synthesis of complex carbohydrates. (bFgZa9nLA6af-8YPkNLq-Qg)",
-            "statement_sha256": "338e6d088945c8d2a3777b46fa8aa0e4b877557a00da1e65288a9034c9359cfa",
-            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3"
           },
           {
             "name": "quote-check",
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T17:27:02Z",
+            "at": "2026-12-28T01:42:29Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
-          },
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-08",
-            "at": "2026-12-08T14:14:00Z",
-            "notes": "Owner review in the lead session: draft row 51 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "338e6d088945c8d2a3777b46fa8aa0e4b877557a00da1e65288a9034c9359cfa"
           }
         ]
-      }
+      },
+      "superseded": [
+        {
+          "date": "2026-12-28",
+          "reason": "Reworded: starch is made from glucose, not from any simple sugar. Owner correction 2026-12-27; checked again from scratch.",
+          "statement": "Carbohydrates such as starch are made by joining simple sugars such as glucose.",
+          "citations": [
+            {
+              "role": "scope",
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Biology, Chemistry and Physics: GCSE subject content",
+              "document_ref": "June 2015 (file updated May 2019)",
+              "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+              "location": "Biology: Cell biology (page 10)",
+              "quote": "explain the importance of sugars, amino acids, fatty acids and glycerol in the synthesis and breakdown of carbohydrates, lipids and proteins.",
+              "retrieved_at": "2026-12-08",
+              "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+            }
+          ],
+          "checks": [
+            {
+              "name": "model-fact-check:openai",
+              "result": "pass",
+              "tool": "openai:gpt-5.4-2026-03-05",
+              "tool_version": "gpt-5.4-2026-03-05",
+              "at": "2026-12-09T13:32:27Z",
+              "notes": "At GCSE level carbohydrates like starch are taught as larger carbohydrate molecules made by joining many simple sugar molecules such as glucose, and this is directly covered by the curriculum point about sugars in the synthesis and breakdown of carbohydrates. (chatcmpl-EtC4QQXRBX2l9rLwxXKxPN4Z63AGt)",
+              "statement_sha256": "338e6d088945c8d2a3777b46fa8aa0e4b877557a00da1e65288a9034c9359cfa",
+              "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+            },
+            {
+              "name": "model-fact-check:gemini",
+              "result": "pass",
+              "tool": "gemini:gemini-3.1-pro-preview",
+              "tool_version": "gemini-3.1-pro-preview",
+              "at": "2026-12-09T13:32:30Z",
+              "notes": "The statement directly addresses the curriculum requirement by explaining how simple sugars are used in the synthesis of complex carbohydrates. (bFgZa9nLA6af-8YPkNLq-Qg)",
+              "statement_sha256": "338e6d088945c8d2a3777b46fa8aa0e4b877557a00da1e65288a9034c9359cfa",
+              "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+            },
+            {
+              "name": "quote-check",
+              "result": "pass",
+              "tool": "revisionden-fact-quote-check",
+              "tool_version": "1.0.0",
+              "at": "2026-12-09T17:27:02Z",
+              "notes": "citation 1: found on page 10",
+              "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
+            },
+            {
+              "name": "human-approval",
+              "result": "pass",
+              "tool": "human:owner",
+              "tool_version": "sign-off 2026-12-08",
+              "at": "2026-12-08T14:14:00Z",
+              "notes": "Owner review in the lead session: draft row 51 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+              "statement_sha256": "338e6d088945c8d2a3777b46fa8aa0e4b877557a00da1e65288a9034c9359cfa"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "gcse-biology-fact-1-3-4-002",
@@ -3781,7 +3903,7 @@
       "id": "gcse-biology-fact-1-3-4-003",
       "draft_row": 53,
       "topic": "gcse-biology-1-3-4",
-      "statement": "A lipid molecule is made from one molecule of glycerol and three fatty acid molecules.",
+      "statement": "A fat (triglyceride) molecule is made from one glycerol molecule and three fatty acid molecules.",
       "tier": "foundation",
       "source_route": "curriculum",
       "citations": [
@@ -3798,64 +3920,92 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": {
-        "date": "2026-12-08",
-        "sources": [
-          "dfe",
-          "nhs.uk",
-          "genome.gov",
-          "cancer.gov",
-          "medlineplus.gov",
-          "nhlbi.nih.gov",
-          "training.seer.cancer.gov",
-          "usgs.gov",
-          "niddk.nih.gov"
-        ]
-      },
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
       "verification": {
-        "status": "verified",
+        "status": "draft",
         "version": 1,
         "checks": [
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-09T13:32:32Z",
-            "notes": "At GCSE level lipids are commonly taught as being formed from one glycerol molecule and three fatty acid molecules, and this is directly within the curriculum point about the role of fatty acids and glycerol in the synthesis and breakdown of lipids. (chatcmpl-EtC4V9VLCvZ7luGAdWpZIS8Ys1qnT)",
-            "statement_sha256": "2f69e105628b4cbaaf989e51c074c21d936e952c076a63652f5f8b839e569974",
-            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
-          },
-          {
-            "name": "model-fact-check:gemini",
-            "result": "pass",
-            "tool": "gemini:gemini-3.1-pro-preview",
-            "tool_version": "gemini-3.1-pro-preview",
-            "at": "2026-12-09T13:32:35Z",
-            "notes": "The statement correctly identifies the components of a triglyceride, which teaches the role of fatty acids and glycerol in lipid synthesis as required by the curriculum. (cFgZa5z3MZXcjMcP79rIqAs)",
-            "statement_sha256": "2f69e105628b4cbaaf989e51c074c21d936e952c076a63652f5f8b839e569974",
-            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "db24eaf84268859454ed9ed450822dc96f3dd043484d57697cef8eb749529d4d"
           },
           {
             "name": "quote-check",
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
             "tool_version": "1.0.0",
-            "at": "2026-12-09T17:27:02Z",
+            "at": "2026-12-28T01:42:29Z",
             "notes": "citation 1: found on page 10",
             "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
-          },
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-08",
-            "at": "2026-12-08T14:14:00Z",
-            "notes": "Owner review in the lead session: draft row 53 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "2f69e105628b4cbaaf989e51c074c21d936e952c076a63652f5f8b839e569974"
           }
         ]
-      }
+      },
+      "superseded": [
+        {
+          "date": "2026-12-28",
+          "reason": "Reworded: this structure is a fat (triglyceride), not every lipid. Owner correction 2026-12-27; checked again from scratch.",
+          "statement": "A lipid molecule is made from one molecule of glycerol and three fatty acid molecules.",
+          "citations": [
+            {
+              "role": "scope",
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Biology, Chemistry and Physics: GCSE subject content",
+              "document_ref": "June 2015 (file updated May 2019)",
+              "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+              "location": "Biology: Cell biology (page 10)",
+              "quote": "explain the importance of sugars, amino acids, fatty acids and glycerol in the synthesis and breakdown of carbohydrates, lipids and proteins.",
+              "retrieved_at": "2026-12-08",
+              "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+            }
+          ],
+          "checks": [
+            {
+              "name": "model-fact-check:openai",
+              "result": "pass",
+              "tool": "openai:gpt-5.4-2026-03-05",
+              "tool_version": "gpt-5.4-2026-03-05",
+              "at": "2026-12-09T13:32:32Z",
+              "notes": "At GCSE level lipids are commonly taught as being formed from one glycerol molecule and three fatty acid molecules, and this is directly within the curriculum point about the role of fatty acids and glycerol in the synthesis and breakdown of lipids. (chatcmpl-EtC4V9VLCvZ7luGAdWpZIS8Ys1qnT)",
+              "statement_sha256": "2f69e105628b4cbaaf989e51c074c21d936e952c076a63652f5f8b839e569974",
+              "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+            },
+            {
+              "name": "model-fact-check:gemini",
+              "result": "pass",
+              "tool": "gemini:gemini-3.1-pro-preview",
+              "tool_version": "gemini-3.1-pro-preview",
+              "at": "2026-12-09T13:32:35Z",
+              "notes": "The statement correctly identifies the components of a triglyceride, which teaches the role of fatty acids and glycerol in lipid synthesis as required by the curriculum. (cFgZa5z3MZXcjMcP79rIqAs)",
+              "statement_sha256": "2f69e105628b4cbaaf989e51c074c21d936e952c076a63652f5f8b839e569974",
+              "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+            },
+            {
+              "name": "quote-check",
+              "result": "pass",
+              "tool": "revisionden-fact-quote-check",
+              "tool_version": "1.0.0",
+              "at": "2026-12-09T17:27:02Z",
+              "notes": "citation 1: found on page 10",
+              "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
+            },
+            {
+              "name": "human-approval",
+              "result": "pass",
+              "tool": "human:owner",
+              "tool_version": "sign-off 2026-12-08",
+              "at": "2026-12-08T14:14:00Z",
+              "notes": "Owner review in the lead session: draft row 53 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+              "statement_sha256": "2f69e105628b4cbaaf989e51c074c21d936e952c076a63652f5f8b839e569974"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "gcse-biology-fact-2-1-1-001",
@@ -7577,6 +7727,100 @@
       }
     },
     {
+      "id": "gcse-biology-fact-2-4-3-006",
+      "draft_row": 177,
+      "topic": "gcse-biology-2-4-3",
+      "statement": "Plants convert glucose produced during photosynthesis into sucrose for transport.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Transport systems (page 11)",
+          "quote": "describe the processes of transpiration and translocation, including the structure and function of the stomata",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "1ce9876ea6884a35f46fa4a6aa5d4fd09754b2a38f3569d7ec3f2dbbb884f6b1"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:24Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-2-4-3-007",
+      "draft_row": 178,
+      "topic": "gcse-biology-2-4-3",
+      "statement": "Phloem carries dissolved sugars, mainly sucrose, to other parts of the plant.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Transport systems (page 11)",
+          "quote": "describe the processes of transpiration and translocation, including the structure and function of the stomata",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "5651fa99c23b7e27822f5e3ecaebfb0661066d093fa9de323e4056cf62712c2f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:25Z",
+            "notes": "citation 1: found on page 11",
+            "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-biology-fact-2-4-4-001",
       "draft_row": 105,
       "topic": "gcse-biology-2-4-4",
@@ -7854,21 +8098,10 @@
       "id": "gcse-biology-fact-2-4-4-005",
       "draft_row": 109,
       "topic": "gcse-biology-2-4-4",
-      "statement": "Transpiration is slower in humid air.",
+      "statement": "Transpiration is usually slower in humid air.",
       "tier": "foundation",
-      "source_route": "official",
+      "source_route": "curriculum",
       "citations": [
-        {
-          "role": "states",
-          "source_type": "other_authoritative",
-          "publisher": "U.S. Geological Survey",
-          "title": "Evapotranspiration and the Water Cycle | U.S. Geological Survey",
-          "document_ref": "Web page, read 2026-12-09",
-          "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
-          "location": "Main text of the page",
-          "quote": "As the relative humidity of the air surrounding the plant rises the transpiration rate falls.",
-          "retrieved_at": "2026-12-09"
-        },
         {
           "role": "scope",
           "source_type": "dfe_subject_content",
@@ -7887,25 +8120,78 @@
         "version": 1,
         "checks": [
           {
-            "name": "quote-check",
-            "result": "fail",
-            "tool": "revisionden-fact-quote-check",
-            "tool_version": "1.0.0",
-            "at": "2026-12-09T17:27:11Z",
-            "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
-            "quotes_sha256": "211ebbed064b9c579418e6361d023cfe0840fce39e433f9435dbcdf95abfd34c"
-          },
-          {
             "name": "human-approval",
             "result": "pass",
             "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-08",
-            "at": "2026-12-08T14:56:00Z",
-            "notes": "Owner review in the lead session: draft row 109 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "584ffb8fa7b7a69c2a96841a0405c629fa13bc61912b1833c33fc3adea04f9eb"
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "8989ada0b46c7cd2df0fdca8809070de8410f11020473b6b35bfc11d38637b68"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:26Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
           }
         ]
-      }
+      },
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "superseded": [
+        {
+          "date": "2026-12-28",
+          "reason": "Reworded with \"usually\" and moved to the curriculum route: the USGS page refuses the quote check (HTTP 403). Owner approval 2026-12-28; checked again from scratch.",
+          "statement": "Transpiration is slower in humid air.",
+          "citations": [
+            {
+              "role": "states",
+              "source_type": "other_authoritative",
+              "publisher": "U.S. Geological Survey",
+              "title": "Evapotranspiration and the Water Cycle | U.S. Geological Survey",
+              "document_ref": "Web page, read 2026-12-09",
+              "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
+              "location": "Main text of the page",
+              "quote": "As the relative humidity of the air surrounding the plant rises the transpiration rate falls.",
+              "retrieved_at": "2026-12-09"
+            },
+            {
+              "role": "scope",
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Biology, Chemistry and Physics: GCSE subject content",
+              "document_ref": "June 2015 (file updated May 2019)",
+              "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+              "location": "Biology: Transport systems (page 12)",
+              "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature.",
+              "retrieved_at": "2026-12-08",
+              "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+            }
+          ],
+          "checks": [
+            {
+              "name": "quote-check",
+              "result": "fail",
+              "tool": "revisionden-fact-quote-check",
+              "tool_version": "1.0.0",
+              "at": "2026-12-09T17:27:11Z",
+              "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
+              "quotes_sha256": "211ebbed064b9c579418e6361d023cfe0840fce39e433f9435dbcdf95abfd34c"
+            },
+            {
+              "name": "human-approval",
+              "result": "pass",
+              "tool": "human:owner",
+              "tool_version": "sign-off 2026-12-08",
+              "at": "2026-12-08T14:56:00Z",
+              "notes": "Owner review in the lead session: draft row 109 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+              "statement_sha256": "584ffb8fa7b7a69c2a96841a0405c629fa13bc61912b1833c33fc3adea04f9eb"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "gcse-biology-fact-2-4-4-006",
@@ -7983,6 +8269,53 @@
             "at": "2026-12-08T14:56:00Z",
             "notes": "Owner review in the lead session: draft row 110, in the owner's own wording, confirmed correct at GCSE level. Recorded by the lead; the statement is word for word the one the owner gave.",
             "statement_sha256": "6118c2dce286d1af350a1bbea0546e364e4ac5a8a9d61b2f197177212ca7543d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-2-4-4-007",
+      "draft_row": 179,
+      "topic": "gcse-biology-2-4-4",
+      "statement": "Transpiration is usually faster in brighter light, because the stomata open wider.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Transport systems (page 12)",
+          "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "707fcb36886c9ccacbbf3197022a576dd3673c839f9d8ac185ac807674fca238"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:25Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
           }
         ]
       }
@@ -8701,6 +9034,53 @@
             "at": "2026-12-08T15:11:00Z",
             "notes": "Owner review in the lead session: draft row 119 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
             "statement_sha256": "dc44662531f35d4d8ddbcb11550c2662b909e4f0ace7602a1e5b48e5adf74200"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-3-1-3-004",
+      "draft_row": 183,
+      "topic": "gcse-biology-3-1-3",
+      "statement": "Severe physical ill health can contribute to depression and anxiety.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Health, disease and the development of medicines (page 12)",
+          "quote": "describe the interactions between different types of disease.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "25f76765ec97df40f0229e08e75d9660928ac057ffbb0830c60b6329df1feb7c"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:30Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "cce3cf4fe15619df81689e0da1bd9d2d127982607eabfd6a411c425ade912339"
           }
         ]
       }
@@ -9933,6 +10313,53 @@
       }
     },
     {
+      "id": "gcse-biology-fact-3-2-3-004",
+      "draft_row": 180,
+      "topic": "gcse-biology-3-2-3",
+      "statement": "Cilia in the trachea and bronchi beat to move mucus towards the throat, where it can be swallowed or coughed out.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Health, disease and the development of medicines (page 12)",
+          "quote": "describe the non-specific defence systems of the human body against pathogens",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "697e86b604e173eba9c1bccfd104be6d6afbbdcb208d58befc501448f94372b4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:27Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "1f4f298d8f64bbf5dc883febdf8432b65d4c26eb07ccfd7e5ea937e9c470d2c0"
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-biology-fact-3-2-4-001",
       "draft_row": 137,
       "topic": "gcse-biology-3-2-4",
@@ -10197,6 +10624,53 @@
             "at": "2026-12-08T15:11:00Z",
             "notes": "Owner review in the lead session: draft row 139 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
             "statement_sha256": "a581415eaa0e6ef778a19d7c678c2fa4f77be192b78cce8e45ac9e3ea43580de"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-3-2-4-004",
+      "draft_row": 181,
+      "topic": "gcse-biology-3-2-4",
+      "statement": "Antitoxins are antibodies that bind to and neutralise toxins.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Health, disease and the development of medicines (page 12)",
+          "quote": "explain the role of the immune system of the human body in defence against disease",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "d62c20175d07d598568ee54b9c86212df5d6998bfa08886e30a162ffd38b9342"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:27Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
           }
         ]
       }
@@ -10682,6 +11156,53 @@
       }
     },
     {
+      "id": "gcse-biology-fact-3-2-6-004",
+      "draft_row": 184,
+      "topic": "gcse-biology-3-2-6",
+      "statement": "Pregnancy tests detect hCG, a hormone made by the developing placenta.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Health, disease and the development of medicines (page 12)",
+          "quote": "describe some of the ways in which monoclonal antibodies can be used",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "02fe3bccf771d0e6319c23cfd83d95d4c35f8c4ee1ddcd38c1304167d2250270"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:31Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "dbbde58cc47ab5d6130f8d5123b48a3a0d15f172be128e9eb95739a1e3b0002a"
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-biology-fact-3-2-7-001",
       "draft_row": 146,
       "topic": "gcse-biology-3-2-7",
@@ -10803,6 +11324,53 @@
             "at": "2026-12-08T15:11:00Z",
             "notes": "Owner review in the lead session: draft row 147 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
             "statement_sha256": "0ed5bc866028b9cd8a5572858730e377ea7eaf2c75337409fe95d29b484ed12d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-3-2-7-003",
+      "draft_row": 185,
+      "topic": "gcse-biology-3-2-7",
+      "statement": "The waxy cuticle of a leaf is a physical defence against pathogens and reduces water loss.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Health, disease and the development of medicines (page 12)",
+          "quote": "describe physical plant defence responses (including leaf cuticle, cell wall)",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "852a55e6a4432a06d5d03fe7f9fd5490c9d337059ce375a888073243d6618cb6"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T01:42:32Z",
+            "notes": "citation 1: found on page 12",
+            "quotes_sha256": "975758ea3cfeeb9092629c01c07becc43abfc73959ede73b4f1b5503870ad77b"
           }
         ]
       }
