@@ -76,6 +76,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T23:16:11Z",
           "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
         }
       ]
     }
@@ -94,7 +102,9 @@
       "It engulfs pathogens and digests them.",
       "It is a barrier that keeps pathogens out."
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "Think about what bark covers.",
     "explanation": "Layers of dead cells around a stem, such as bark, are a physical barrier to pathogens.",
@@ -137,6 +147,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T23:16:13Z",
           "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
         }
       ]
     }
@@ -179,7 +197,7 @@
       ]
     },
     "marks": 1,
-    "hint": "Animal cells do not have this layer. It is made of cellulose.",
+    "hint": "Animal cells do not have this layer. In plants, it contains cellulose.",
     "explanation": "Each plant cell is surrounded by a cell wall. Like the leaf cuticle, it is a physical defence against pathogens.",
     "relies_on_facts": ["gcse-biology-fact-3-2-7-001"],
     "source_ref": "DfE GCSE biology subject content DfE-B3.2.7",
@@ -220,6 +238,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T23:16:16Z",
           "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
         }
       ]
     }

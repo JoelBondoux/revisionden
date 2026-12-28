@@ -2,7 +2,7 @@ import { testBiologySet } from './gcse-biology-set.mjs';
 
 testBiologySet({
   name: 'defences',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-biology-3-1-3': 3,
     'gcse-biology-3-2-5': 3,
@@ -47,7 +47,7 @@ testBiologySet({
     'gcse-biology-3-2-6-0103': '37d2567efbff',
     'gcse-biology-3-2-7-0101': '31c510256282',
     'gcse-biology-3-2-7-0102': '1f6a3a5c2633',
-    'gcse-biology-3-2-7-0103': '531bfe31b42f',
+    'gcse-biology-3-2-7-0103': '092d0892a1ff',
     'gcse-biology-3-2-8-0101': '9b6391fb5f3e',
     'gcse-biology-3-2-8-0102': '3e4ed3052cc0',
     'gcse-biology-3-2-8-0103': 'a700baaa1115',
