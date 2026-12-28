@@ -196,7 +196,7 @@
     "marks": 1,
     "hint": "Think about people’s views, not only about how well the cells work.",
     "explanation": "Some people object to using embryonic stem cells because obtaining them can involve destroying an embryo. They may have ethical or religious objections to this.",
-    "relies_on_facts": ["gcse-biology-fact-1-2-5-003"],
+    "relies_on_facts": ["gcse-biology-fact-1-2-5-003", "gcse-biology-fact-1-2-5-004"],
     "source_ref": "DfE GCSE biology subject content DfE-B1.2.5",
     "checked_by": ["author"],
     "citations": [
@@ -217,7 +217,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-1-2-5-003": "efd6ef712d0ea186377ad1fe6b7078dd4a816727c20e57a2c59723800921b26c"
+        "gcse-biology-fact-1-2-5-003": "efd6ef712d0ea186377ad1fe6b7078dd4a816727c20e57a2c59723800921b26c",
+        "gcse-biology-fact-1-2-5-004": "19a048de92bd1e16c41cfa57e1115c2c0cb1826fb7f994f12424f98b9fbe7a00"
       },
       "checks": [
         {

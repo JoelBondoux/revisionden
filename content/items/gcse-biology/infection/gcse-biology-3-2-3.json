@@ -96,7 +96,7 @@
     "marks": 1,
     "hint": "Cilia are tiny hairs that can move. Where should the trapped pathogens go?",
     "explanation": "Mucus traps pathogens. Cilia in the trachea and bronchi beat to move the mucus towards the throat, where it can be swallowed or coughed out.",
-    "relies_on_facts": ["gcse-biology-fact-3-2-3-002"],
+    "relies_on_facts": ["gcse-biology-fact-3-2-3-002", "gcse-biology-fact-3-2-3-004"],
     "source_ref": "DfE GCSE biology subject content DfE-B3.2.3",
     "checked_by": ["author"],
     "citations": [
@@ -117,7 +117,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-3-2-3-002": "81055fc344ec2a9ee549b128af1010cd1aa235eff6c257a60f0af1469026dcc0"
+        "gcse-biology-fact-3-2-3-002": "81055fc344ec2a9ee549b128af1010cd1aa235eff6c257a60f0af1469026dcc0",
+        "gcse-biology-fact-3-2-3-004": "697e86b604e173eba9c1bccfd104be6d6afbbdcb208d58befc501448f94372b4"
       },
       "checks": [
         {

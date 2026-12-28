@@ -37,7 +37,7 @@
     "marks": 1,
     "hint": "The word begins with c. This layer also helps the leaf to lose less water.",
     "explanation": "The leaf cuticle is a physical defence. It helps to stop pathogens getting into the leaf.",
-    "relies_on_facts": ["gcse-biology-fact-3-2-7-001"],
+    "relies_on_facts": ["gcse-biology-fact-3-2-7-001", "gcse-biology-fact-3-2-7-003"],
     "source_ref": "DfE GCSE biology subject content DfE-B3.2.7",
     "checked_by": ["author"],
     "citations": [
@@ -58,7 +58,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-3-2-7-001": "53e28e80379601acee5be1361b248504e2138acba198a0a35e5f8b4af7c79d95"
+        "gcse-biology-fact-3-2-7-001": "53e28e80379601acee5be1361b248504e2138acba198a0a35e5f8b4af7c79d95",
+        "gcse-biology-fact-3-2-7-003": "852a55e6a4432a06d5d03fe7f9fd5490c9d337059ce375a888073243d6618cb6"
       },
       "checks": [
         {

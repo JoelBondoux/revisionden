@@ -2495,19 +2495,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "19a048de92bd1e16c41cfa57e1115c2c0cb1826fb7f994f12424f98b9fbe7a00"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:05Z",
+            "notes": "Embryonic stem cells are commonly obtained from early embryos, a process that can destroy the embryo, and this is part of discussing the risks and ethical issues around using stem cells in medicine. (chatcmpl-Ezv2KeQ4LYm0EfRhlAF1T5aRBPah8)",
+            "statement_sha256": "19a048de92bd1e16c41cfa57e1115c2c0cb1826fb7f994f12424f98b9fbe7a00",
+            "scope_quote_sha256": "5a585018df9eff4df263af7134bff687cbee275cacc06c9c24d4c24461b4ab32"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "Harvesting embryonic stem cells typically destroys the early embryo, and GCSE courses teach this ethical issue alongside medical benefits and risks under this line. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "19a048de92bd1e16c41cfa57e1115c2c0cb1826fb7f994f12424f98b9fbe7a00",
+            "scope_quote_sha256": "5a585018df9eff4df263af7134bff687cbee275cacc06c9c24d4c24461b4ab32"
           },
           {
             "name": "quote-check",
@@ -2519,14 +2533,13 @@
             "quotes_sha256": "6ec533e9490231762bcec72aa0c2dbc7f849bcc8bea0b521d3aa48fb49cbf1cf"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:05Z",
-            "notes": "Embryonic stem cells are commonly obtained from early embryos, a process that can destroy the embryo, and this is part of discussing the risks and ethical issues around using stem cells in medicine. (chatcmpl-Ezv2KeQ4LYm0EfRhlAF1T5aRBPah8)",
-            "statement_sha256": "19a048de92bd1e16c41cfa57e1115c2c0cb1826fb7f994f12424f98b9fbe7a00",
-            "scope_quote_sha256": "5a585018df9eff4df263af7134bff687cbee275cacc06c9c24d4c24461b4ab32"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "19a048de92bd1e16c41cfa57e1115c2c0cb1826fb7f994f12424f98b9fbe7a00"
           }
         ]
       }
@@ -3718,19 +3731,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
-        "version": 1,
+        "status": "verified",
+        "version": 2,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:07Z",
+            "notes": "At GCSE level starch is taught as a carbohydrate polymer made of many glucose units, and this fits the curriculum line because it is an example of carbohydrates being built from sugars during synthesis and broken down to sugars. (chatcmpl-Ezv2MNarkqXqSrP4vxiV6pkGVK0Jy)",
+            "statement_sha256": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3",
+            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "Starch is accurately taught at GCSE as a large carbohydrate built from many joined glucose molecules when covering how simple sugars make up carbohydrates. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3",
+            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
           },
           {
             "name": "quote-check",
@@ -3742,14 +3769,13 @@
             "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:07Z",
-            "notes": "At GCSE level starch is taught as a carbohydrate polymer made of many glucose units, and this fits the curriculum line because it is an example of carbohydrates being built from sugars during synthesis and broken down to sugars. (chatcmpl-Ezv2MNarkqXqSrP4vxiV6pkGVK0Jy)",
-            "statement_sha256": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3",
-            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3"
           }
         ]
       },
@@ -3893,19 +3919,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
-        "version": 1,
+        "status": "verified",
+        "version": 2,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "db24eaf84268859454ed9ed450822dc96f3dd043484d57697cef8eb749529d4d"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:09Z",
+            "notes": "At GCSE level, triglycerides are taught as lipids formed from one glycerol molecule joined to three fatty acid molecules, and this directly fits the curriculum line about the role of fatty acids and glycerol in the synthesis and breakdown of lipids. (chatcmpl-Ezv2O80i2OWZjDwiGjI2FoMS1ybno)",
+            "statement_sha256": "db24eaf84268859454ed9ed450822dc96f3dd043484d57697cef8eb749529d4d",
+            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "This is the standard GCSE description of how a fat (lipid) molecule is built from one glycerol molecule and three fatty acid molecules. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "db24eaf84268859454ed9ed450822dc96f3dd043484d57697cef8eb749529d4d",
+            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
           },
           {
             "name": "quote-check",
@@ -3917,14 +3957,13 @@
             "quotes_sha256": "6a56b16211e4520b39e3a00a36f457a29f3d3d6c07d0cbe64bc9e540a62e07b9"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:09Z",
-            "notes": "At GCSE level, triglycerides are taught as lipids formed from one glycerol molecule joined to three fatty acid molecules, and this directly fits the curriculum line about the role of fatty acids and glycerol in the synthesis and breakdown of lipids. (chatcmpl-Ezv2O80i2OWZjDwiGjI2FoMS1ybno)",
-            "statement_sha256": "db24eaf84268859454ed9ed450822dc96f3dd043484d57697cef8eb749529d4d",
-            "scope_quote_sha256": "249511bc6a8f4b0658ee6a92bf48270ca27a60354abac556f845a2af7cfd323d"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "db24eaf84268859454ed9ed450822dc96f3dd043484d57697cef8eb749529d4d"
           }
         ]
       },
@@ -7730,19 +7769,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "1ce9876ea6884a35f46fa4a6aa5d4fd09754b2a38f3569d7ec3f2dbbb884f6b1"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:12Z",
+            "notes": "At GCSE level, plants are taught to convert glucose into sucrose for translocation in the phloem, so the statement is acceptable, and it fits the curriculum line because translocation covers the transport of dissolved sugars such as sucrose through the plant. (chatcmpl-Ezv2QEqZG0IQoOEVS07x3ViD7rToe)",
+            "statement_sha256": "1ce9876ea6884a35f46fa4a6aa5d4fd09754b2a38f3569d7ec3f2dbbb884f6b1",
+            "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "GCSE courses accurately teach under translocation that glucose made in photosynthesis is converted into soluble sucrose for transport around the plant. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "1ce9876ea6884a35f46fa4a6aa5d4fd09754b2a38f3569d7ec3f2dbbb884f6b1",
+            "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
           },
           {
             "name": "quote-check",
@@ -7754,14 +7807,13 @@
             "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:12Z",
-            "notes": "At GCSE level, plants are taught to convert glucose into sucrose for translocation in the phloem, so the statement is acceptable, and it fits the curriculum line because translocation covers the transport of dissolved sugars such as sucrose through the plant. (chatcmpl-Ezv2QEqZG0IQoOEVS07x3ViD7rToe)",
-            "statement_sha256": "1ce9876ea6884a35f46fa4a6aa5d4fd09754b2a38f3569d7ec3f2dbbb884f6b1",
-            "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "1ce9876ea6884a35f46fa4a6aa5d4fd09754b2a38f3569d7ec3f2dbbb884f6b1"
           }
         ]
       }
@@ -7787,19 +7839,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "5651fa99c23b7e27822f5e3ecaebfb0661066d093fa9de323e4056cf62712c2f"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:14Z",
+            "notes": "At GCSE level phloem is taught as transporting dissolved sugars, chiefly sucrose, by translocation to other parts of the plant, so this statement is correct and is directly covered by the curriculum line on translocation. (chatcmpl-Ezv2S2FgKr4vMgPm6HJPMKFLDuFT7)",
+            "statement_sha256": "5651fa99c23b7e27822f5e3ecaebfb0661066d093fa9de323e4056cf62712c2f",
+            "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "This accurately describes the core process of translocation, where phloem tissue carries dissolved sugars (mainly sucrose) from leaves to other parts of the plant. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "5651fa99c23b7e27822f5e3ecaebfb0661066d093fa9de323e4056cf62712c2f",
+            "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
           },
           {
             "name": "quote-check",
@@ -7811,14 +7877,13 @@
             "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:14Z",
-            "notes": "At GCSE level phloem is taught as transporting dissolved sugars, chiefly sucrose, by translocation to other parts of the plant, so this statement is correct and is directly covered by the curriculum line on translocation. (chatcmpl-Ezv2S2FgKr4vMgPm6HJPMKFLDuFT7)",
-            "statement_sha256": "5651fa99c23b7e27822f5e3ecaebfb0661066d093fa9de323e4056cf62712c2f",
-            "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "5651fa99c23b7e27822f5e3ecaebfb0661066d093fa9de323e4056cf62712c2f"
           }
         ]
       }
@@ -8101,10 +8166,21 @@
       "id": "gcse-biology-fact-2-4-4-005",
       "draft_row": 109,
       "topic": "gcse-biology-2-4-4",
-      "statement": "Transpiration is usually slower in humid air.",
+      "statement": "Transpiration is slower in humid air.",
       "tier": "foundation",
-      "source_route": "curriculum",
+      "source_route": "official",
       "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "U.S. Geological Survey",
+          "title": "Evapotranspiration and the Water Cycle | U.S. Geological Survey",
+          "document_ref": "Web page, read 2026-12-09",
+          "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
+          "location": "Main text of the page",
+          "quote": "As the relative humidity of the air surrounding the plant rises the transpiration rate falls.",
+          "retrieved_at": "2026-12-09"
+        },
         {
           "role": "scope",
           "source_type": "dfe_subject_content",
@@ -8112,8 +8188,8 @@
           "title": "Biology, Chemistry and Physics: GCSE subject content",
           "document_ref": "June 2015 (file updated May 2019)",
           "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-          "location": "Biology: Transport systems (page 11)",
-          "quote": "describe the processes of transpiration and translocation, including the structure and function of the stomata",
+          "location": "Biology: Transport systems (page 12)",
+          "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature.",
           "retrieved_at": "2026-12-08",
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
@@ -8123,127 +8199,25 @@
         "version": 1,
         "checks": [
           {
+            "name": "quote-check",
+            "result": "fail",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T17:27:11Z",
+            "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
+            "quotes_sha256": "211ebbed064b9c579418e6361d023cfe0840fce39e433f9435dbcdf95abfd34c"
+          },
+          {
             "name": "human-approval",
             "result": "pass",
             "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "8989ada0b46c7cd2df0fdca8809070de8410f11020473b6b35bfc11d38637b68"
-          },
-          {
-            "name": "quote-check",
-            "result": "pass",
-            "tool": "revisionden-fact-quote-check",
-            "tool_version": "1.0.0",
-            "at": "2026-12-28T02:46:57Z",
-            "notes": "citation 1: found on page 11",
-            "quotes_sha256": "fd8364ae248fa628305b5b2c5652dc251f7ecc924b1abfed6bc2d02edebc9ddf"
-          },
-          {
-            "name": "model-fact-check:openai",
-            "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:47:00Z",
-            "notes": "Humid air reduces the water vapour concentration gradient between the leaf and the air, so GCSE courses teach that transpiration is slower in humid conditions; this fits the curriculum line because describing transpiration commonly includes factors that affect its rate. (chatcmpl-Ezv3Cc8P3qJVsuF6fvVJDh7xNV90N)",
-            "statement_sha256": "8989ada0b46c7cd2df0fdca8809070de8410f11020473b6b35bfc11d38637b68",
-            "scope_quote_sha256": "a64c93db19f94670a0a2173cd31e6f71362032ee87b152686515d64069247735"
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T14:56:00Z",
+            "notes": "Owner review in the lead session: draft row 109 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "584ffb8fa7b7a69c2a96841a0405c629fa13bc61912b1833c33fc3adea04f9eb"
           }
         ]
-      },
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
-      "superseded": [
-        {
-          "date": "2026-12-28",
-          "reason": "Reworded with \"usually\" and moved to the curriculum route: the USGS page refuses the quote check (HTTP 403). Owner approval 2026-12-28; checked again from scratch.",
-          "statement": "Transpiration is slower in humid air.",
-          "citations": [
-            {
-              "role": "states",
-              "source_type": "other_authoritative",
-              "publisher": "U.S. Geological Survey",
-              "title": "Evapotranspiration and the Water Cycle | U.S. Geological Survey",
-              "document_ref": "Web page, read 2026-12-09",
-              "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
-              "location": "Main text of the page",
-              "quote": "As the relative humidity of the air surrounding the plant rises the transpiration rate falls.",
-              "retrieved_at": "2026-12-09"
-            },
-            {
-              "role": "scope",
-              "source_type": "dfe_subject_content",
-              "publisher": "Department for Education",
-              "title": "Biology, Chemistry and Physics: GCSE subject content",
-              "document_ref": "June 2015 (file updated May 2019)",
-              "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-              "location": "Biology: Transport systems (page 12)",
-              "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature.",
-              "retrieved_at": "2026-12-08",
-              "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
-            }
-          ],
-          "checks": [
-            {
-              "name": "quote-check",
-              "result": "fail",
-              "tool": "revisionden-fact-quote-check",
-              "tool_version": "1.0.0",
-              "at": "2026-12-09T17:27:11Z",
-              "notes": "citation 1: https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle: download failed: HTTP 403; citation 2: found on page 12",
-              "quotes_sha256": "211ebbed064b9c579418e6361d023cfe0840fce39e433f9435dbcdf95abfd34c"
-            },
-            {
-              "name": "human-approval",
-              "result": "pass",
-              "tool": "human:owner",
-              "tool_version": "sign-off 2026-12-08",
-              "at": "2026-12-08T14:56:00Z",
-              "notes": "Owner review in the lead session: draft row 109 read and confirmed correct as written at GCSE level. Recorded by the lead; the statement is word for word the one the owner read.",
-              "statement_sha256": "584ffb8fa7b7a69c2a96841a0405c629fa13bc61912b1833c33fc3adea04f9eb"
-            }
-          ]
-        },
-        {
-          "date": "2026-12-28",
-          "reason": "Re-cited after the first model check found it correct but not under this line, which names light intensity, air movement and temperature, not humidity. The DfE line on the process of transpiration covers it. Checked again from scratch.",
-          "citations": [
-            {
-              "role": "scope",
-              "source_type": "dfe_subject_content",
-              "publisher": "Department for Education",
-              "title": "Biology, Chemistry and Physics: GCSE subject content",
-              "document_ref": "June 2015 (file updated May 2019)",
-              "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-              "location": "Biology: Transport systems (page 12)",
-              "quote": "explain the effect of a variety of environmental factors on the rate of water uptake by a plant, to include light intensity, air movement and temperature.",
-              "retrieved_at": "2026-12-08",
-              "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
-            }
-          ],
-          "checks": [
-            {
-              "name": "quote-check",
-              "result": "pass",
-              "tool": "revisionden-fact-quote-check",
-              "tool_version": "1.0.0",
-              "at": "2026-12-28T01:42:26Z",
-              "notes": "citation 1: found on page 12",
-              "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
-            },
-            {
-              "name": "model-fact-check:openai",
-              "result": "fail",
-              "tool": "openai:gpt-5.4-2026-03-05",
-              "tool_version": "gpt-5.4-2026-03-05",
-              "at": "2026-12-28T02:46:15Z",
-              "notes": "not under the quoted DfE line: Humid air reduces the water vapour concentration gradient between the leaf and the air, so transpiration is usually slower; however, the quoted curriculum line names light intensity, air movement and temperature, not humidity. (chatcmpl-Ezv2UEZ7iwkXgHc1EVZBWe7a56KJJ)",
-              "statement_sha256": "8989ada0b46c7cd2df0fdca8809070de8410f11020473b6b35bfc11d38637b68",
-              "scope_quote_sha256": "d0ddbc88b5ee499edf6a93a9f72ac2a963bd37d10ce898a5f659fcab5e0d2984"
-            }
-          ]
-        }
-      ]
+      }
     },
     {
       "id": "gcse-biology-fact-2-4-4-006",
@@ -8346,19 +8320,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "707fcb36886c9ccacbbf3197022a576dd3673c839f9d8ac185ac807674fca238"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:18Z",
+            "notes": "At GCSE level pupils are taught that higher light intensity usually increases transpiration because stomata open more for gas exchange in photosynthesis, and this is directly part of explaining how light intensity affects water uptake/transpiration. (chatcmpl-Ezv2W8089pvzudpGlmvBomMy6b0eH)",
+            "statement_sha256": "707fcb36886c9ccacbbf3197022a576dd3673c839f9d8ac185ac807674fca238",
+            "scope_quote_sha256": "d0ddbc88b5ee499edf6a93a9f72ac2a963bd37d10ce898a5f659fcab5e0d2984"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "This gives the standard GCSE explanation for how light intensity affects transpiration and water uptake, as stomata open wider in brighter light. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "707fcb36886c9ccacbbf3197022a576dd3673c839f9d8ac185ac807674fca238",
+            "scope_quote_sha256": "d0ddbc88b5ee499edf6a93a9f72ac2a963bd37d10ce898a5f659fcab5e0d2984"
           },
           {
             "name": "quote-check",
@@ -8370,14 +8358,13 @@
             "quotes_sha256": "0a4dbd38b161fdb552503fce8cf92af3cf427ac6f3258ef0b5cec707b2ddf064"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:18Z",
-            "notes": "At GCSE level pupils are taught that higher light intensity usually increases transpiration because stomata open more for gas exchange in photosynthesis, and this is directly part of explaining how light intensity affects water uptake/transpiration. (chatcmpl-Ezv2W8089pvzudpGlmvBomMy6b0eH)",
-            "statement_sha256": "707fcb36886c9ccacbbf3197022a576dd3673c839f9d8ac185ac807674fca238",
-            "scope_quote_sha256": "d0ddbc88b5ee499edf6a93a9f72ac2a963bd37d10ce898a5f659fcab5e0d2984"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "707fcb36886c9ccacbbf3197022a576dd3673c839f9d8ac185ac807674fca238"
           }
         ]
       }
@@ -9121,19 +9108,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "25f76765ec97df40f0229e08e75d9660928ac057ffbb0830c60b6329df1feb7c"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:20Z",
+            "notes": "Severe physical illness can increase the risk of mental health problems such as depression and anxiety, and this is an example of interactions between different types of disease, namely physical and mental health conditions. (chatcmpl-Ezv2YsoCB5b7uY9rxd239xKFlTabZ)",
+            "statement_sha256": "25f76765ec97df40f0229e08e75d9660928ac057ffbb0830c60b6329df1feb7c",
+            "scope_quote_sha256": "e18e14aa1327f069b858fc7783458853648032145a76bf0adc1cca7654f5a49c"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "Severe physical illness contributing to mental health conditions such as depression and anxiety is a standard GCSE example of how different types of disease interact. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "25f76765ec97df40f0229e08e75d9660928ac057ffbb0830c60b6329df1feb7c",
+            "scope_quote_sha256": "e18e14aa1327f069b858fc7783458853648032145a76bf0adc1cca7654f5a49c"
           },
           {
             "name": "quote-check",
@@ -9145,14 +9146,13 @@
             "quotes_sha256": "cce3cf4fe15619df81689e0da1bd9d2d127982607eabfd6a411c425ade912339"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:20Z",
-            "notes": "Severe physical illness can increase the risk of mental health problems such as depression and anxiety, and this is an example of interactions between different types of disease, namely physical and mental health conditions. (chatcmpl-Ezv2YsoCB5b7uY9rxd239xKFlTabZ)",
-            "statement_sha256": "25f76765ec97df40f0229e08e75d9660928ac057ffbb0830c60b6329df1feb7c",
-            "scope_quote_sha256": "e18e14aa1327f069b858fc7783458853648032145a76bf0adc1cca7654f5a49c"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "25f76765ec97df40f0229e08e75d9660928ac057ffbb0830c60b6329df1feb7c"
           }
         ]
       }
@@ -10405,19 +10405,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "697e86b604e173eba9c1bccfd104be6d6afbbdcb208d58befc501448f94372b4"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:22Z",
+            "notes": "This is the standard GCSE description of cilia moving mucus in the airways as part of the body's non-specific defence against pathogens, so it is both accurate at this level and directly covered by that curriculum line. (chatcmpl-Ezv2asfRpKTzRI3wx5fVMM9mJJETu)",
+            "statement_sha256": "697e86b604e173eba9c1bccfd104be6d6afbbdcb208d58befc501448f94372b4",
+            "scope_quote_sha256": "f1a5ddcb6960ce535d3c440e1a738720e61ad36f6231b3138ea03ae88dc8273e"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "Cilia sweeping pathogen-trapping mucus up the trachea and bronchi to the throat is a standard, accurate GCSE example of the body's non-specific defences. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "697e86b604e173eba9c1bccfd104be6d6afbbdcb208d58befc501448f94372b4",
+            "scope_quote_sha256": "f1a5ddcb6960ce535d3c440e1a738720e61ad36f6231b3138ea03ae88dc8273e"
           },
           {
             "name": "quote-check",
@@ -10429,14 +10443,13 @@
             "quotes_sha256": "1f4f298d8f64bbf5dc883febdf8432b65d4c26eb07ccfd7e5ea937e9c470d2c0"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:22Z",
-            "notes": "This is the standard GCSE description of cilia moving mucus in the airways as part of the body's non-specific defence against pathogens, so it is both accurate at this level and directly covered by that curriculum line. (chatcmpl-Ezv2asfRpKTzRI3wx5fVMM9mJJETu)",
-            "statement_sha256": "697e86b604e173eba9c1bccfd104be6d6afbbdcb208d58befc501448f94372b4",
-            "scope_quote_sha256": "f1a5ddcb6960ce535d3c440e1a738720e61ad36f6231b3138ea03ae88dc8273e"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "697e86b604e173eba9c1bccfd104be6d6afbbdcb208d58befc501448f94372b4"
           }
         ]
       }
@@ -10731,19 +10744,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "d62c20175d07d598568ee54b9c86212df5d6998bfa08886e30a162ffd38b9342"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:23Z",
+            "notes": "At GCSE level antitoxins are taught as antibodies that neutralise toxins produced by pathogens, and this is part of explaining how the immune system defends the body against disease. (chatcmpl-Ezv2c7FJd0AKmdjMb53tKTn17DHnb)",
+            "statement_sha256": "d62c20175d07d598568ee54b9c86212df5d6998bfa08886e30a162ffd38b9342",
+            "scope_quote_sha256": "d07f0b2f9b1611e5b7c5ae31e831b0b74484a589b020d18430dfee6941f430fb"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "Antitoxins are indeed neutralising antibodies produced by white blood cells to bind to and neutralise bacterial toxins, which is taught as part of the immune system's defence against disease. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "d62c20175d07d598568ee54b9c86212df5d6998bfa08886e30a162ffd38b9342",
+            "scope_quote_sha256": "d07f0b2f9b1611e5b7c5ae31e831b0b74484a589b020d18430dfee6941f430fb"
           },
           {
             "name": "quote-check",
@@ -10755,14 +10782,13 @@
             "quotes_sha256": "99badfd2344086c0eca59b0de2c65394c455238937325a9daa2fe45f3487b560"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:23Z",
-            "notes": "At GCSE level antitoxins are taught as antibodies that neutralise toxins produced by pathogens, and this is part of explaining how the immune system defends the body against disease. (chatcmpl-Ezv2c7FJd0AKmdjMb53tKTn17DHnb)",
-            "statement_sha256": "d62c20175d07d598568ee54b9c86212df5d6998bfa08886e30a162ffd38b9342",
-            "scope_quote_sha256": "d07f0b2f9b1611e5b7c5ae31e831b0b74484a589b020d18430dfee6941f430fb"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "d62c20175d07d598568ee54b9c86212df5d6998bfa08886e30a162ffd38b9342"
           }
         ]
       }
@@ -11268,19 +11294,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "02fe3bccf771d0e6319c23cfd83d95d4c35f8c4ee1ddcd38c1304167d2250270"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:25Z",
+            "notes": "GCSE biology commonly teaches that pregnancy tests detect hCG in urine and that hCG is produced by the developing placenta, and this is taught as an example of monoclonal antibodies being used in diagnosis. (chatcmpl-Ezv2e0UTAIo5Kjm0QfLwuyX3AJQZY)",
+            "statement_sha256": "02fe3bccf771d0e6319c23cfd83d95d4c35f8c4ee1ddcd38c1304167d2250270",
+            "scope_quote_sha256": "1266b005c3467d236fdd3d65caa7e573404a024a032e05a151d19b85e785cf98"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "Detecting hCG produced by the developing placenta in pregnancy tests is the main Higher-tier GCSE example of how monoclonal antibodies are used. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "02fe3bccf771d0e6319c23cfd83d95d4c35f8c4ee1ddcd38c1304167d2250270",
+            "scope_quote_sha256": "1266b005c3467d236fdd3d65caa7e573404a024a032e05a151d19b85e785cf98"
           },
           {
             "name": "quote-check",
@@ -11292,14 +11332,13 @@
             "quotes_sha256": "dbbde58cc47ab5d6130f8d5123b48a3a0d15f172be128e9eb95739a1e3b0002a"
           },
           {
-            "name": "model-fact-check:openai",
+            "name": "human-approval",
             "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:25Z",
-            "notes": "GCSE biology commonly teaches that pregnancy tests detect hCG in urine and that hCG is produced by the developing placenta, and this is taught as an example of monoclonal antibodies being used in diagnosis. (chatcmpl-Ezv2e0UTAIo5Kjm0QfLwuyX3AJQZY)",
-            "statement_sha256": "02fe3bccf771d0e6319c23cfd83d95d4c35f8c4ee1ddcd38c1304167d2250270",
-            "scope_quote_sha256": "1266b005c3467d236fdd3d65caa7e573404a024a032e05a151d19b85e785cf98"
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T01:40:14Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "02fe3bccf771d0e6319c23cfd83d95d4c35f8c4ee1ddcd38c1304167d2250270"
           }
         ]
       }
@@ -11451,19 +11490,33 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
-            "name": "human-approval",
+            "name": "model-fact-check:openai",
             "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-28",
-            "at": "2026-12-28T01:40:14Z",
-            "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "852a55e6a4432a06d5d03fe7f9fd5490c9d337059ce375a888073243d6618cb6"
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T02:46:27Z",
+            "notes": "At GCSE level the leaf cuticle is taught as a waxy physical barrier that helps prevent pathogen entry and also reduces water loss, and it is explicitly included under physical plant defence responses. (chatcmpl-Ezv2gg02ALpV4o35Hns8rrc99kZcr)",
+            "statement_sha256": "852a55e6a4432a06d5d03fe7f9fd5490c9d337059ce375a888073243d6618cb6",
+            "scope_quote_sha256": "b7d642596e5453ecd5f6760dfc4b97e536142b577d18db508f8cc4d7ee5b15e0"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-28T02:52:45Z",
+            "notes": "The leaf's waxy cuticle is explicitly named as a physical defence against pathogens under this line, and courses accurately note that it also reduces water loss. (Asked by the owner in the Gemini app, in one message with twelve other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "852a55e6a4432a06d5d03fe7f9fd5490c9d337059ce375a888073243d6618cb6",
+            "scope_quote_sha256": "b7d642596e5453ecd5f6760dfc4b97e536142b577d18db508f8cc4d7ee5b15e0"
           },
           {
             "name": "quote-check",
@@ -11475,115 +11528,16 @@
             "quotes_sha256": "975758ea3cfeeb9092629c01c07becc43abfc73959ede73b4f1b5503870ad77b"
           },
           {
-            "name": "model-fact-check:openai",
-            "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:46:27Z",
-            "notes": "At GCSE level the leaf cuticle is taught as a waxy physical barrier that helps prevent pathogen entry and also reduces water loss, and it is explicitly included under physical plant defence responses. (chatcmpl-Ezv2gg02ALpV4o35Hns8rrc99kZcr)",
-            "statement_sha256": "852a55e6a4432a06d5d03fe7f9fd5490c9d337059ce375a888073243d6618cb6",
-            "scope_quote_sha256": "b7d642596e5453ecd5f6760dfc4b97e536142b577d18db508f8cc4d7ee5b15e0"
-          }
-        ]
-      }
-    },
-    {
-      "id": "gcse-biology-fact-3-2-7-004",
-      "draft_row": 186,
-      "topic": "gcse-biology-3-2-7",
-      "statement": "Plant cell walls contain cellulose.",
-      "tier": "foundation",
-      "source_route": "curriculum",
-      "citations": [
-        {
-          "role": "scope",
-          "source_type": "dfe_subject_content",
-          "publisher": "Department for Education",
-          "title": "Biology, Chemistry and Physics: GCSE subject content",
-          "document_ref": "June 2015 (file updated May 2019)",
-          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-          "location": "Biology: Health, disease and the development of medicines (page 12)",
-          "quote": "describe physical plant defence responses (including leaf cuticle, cell wall)",
-          "retrieved_at": "2026-12-08",
-          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
-        }
-      ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
-      "verification": {
-        "status": "draft",
-        "version": 1,
-        "checks": [
-          {
             "name": "human-approval",
             "result": "pass",
             "tool": "human:owner",
             "tool_version": "sign-off 2026-12-28",
             "at": "2026-12-28T01:40:14Z",
             "notes": "Owner approval in the lead session, 2026-12-28, of the exact statement shown in a numbered list of thirteen. Recorded by the lead; the statement is word for word the one the owner read.",
-            "statement_sha256": "e9adad93d7fe5bb379666518f080e1dba90f32641b387280cdd7e59aee6a58ba"
-          },
-          {
-            "name": "quote-check",
-            "result": "pass",
-            "tool": "revisionden-fact-quote-check",
-            "tool_version": "1.0.0",
-            "at": "2026-12-28T02:46:57Z",
-            "notes": "citation 1: found on page 12",
-            "quotes_sha256": "975758ea3cfeeb9092629c01c07becc43abfc73959ede73b4f1b5503870ad77b"
-          },
-          {
-            "name": "model-fact-check:openai",
-            "result": "pass",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-28T02:47:02Z",
-            "notes": "Plant cell walls are taught at GCSE as being made of cellulose, and this fits the curriculum line because describing the cell wall as a physical plant defence commonly includes its cellulose structure. (chatcmpl-Ezv3Fpc7W7v9OkNw7JOVRU87D805g)",
-            "statement_sha256": "e9adad93d7fe5bb379666518f080e1dba90f32641b387280cdd7e59aee6a58ba",
-            "scope_quote_sha256": "b7d642596e5453ecd5f6760dfc4b97e536142b577d18db508f8cc4d7ee5b15e0"
+            "statement_sha256": "852a55e6a4432a06d5d03fe7f9fd5490c9d337059ce375a888073243d6618cb6"
           }
         ]
-      },
-      "superseded": [
-        {
-          "date": "2026-12-28",
-          "reason": "Re-cited after the first model check found it correct but not under this line, which does not name the cell wall. It was gcse-biology-fact-1-1-1-009 under topic 1-1-1; the DfE names the cell wall under physical plant defences. Checked again from scratch.",
-          "citations": [
-            {
-              "role": "scope",
-              "source_type": "dfe_subject_content",
-              "publisher": "Department for Education",
-              "title": "Biology, Chemistry and Physics: GCSE subject content",
-              "document_ref": "June 2015 (file updated May 2019)",
-              "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
-              "location": "Biology: Cell biology (page 10)",
-              "quote": "explain how the main sub-cellular structures of eukaryotic cells (plants and animals) and prokaryotic cells are related to their functions, including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes",
-              "retrieved_at": "2026-12-08",
-              "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
-            }
-          ],
-          "checks": [
-            {
-              "name": "quote-check",
-              "result": "pass",
-              "tool": "revisionden-fact-quote-check",
-              "tool_version": "1.0.0",
-              "at": "2026-12-28T01:42:32Z",
-              "notes": "citation 1: found on page 10",
-              "quotes_sha256": "99ad4ce0529c160ef5bbd4d7a0ac936e2dbcc0f62305d6ec88f2cd830beb06e5"
-            },
-            {
-              "name": "model-fact-check:openai",
-              "result": "fail",
-              "tool": "openai:gpt-5.4-2026-03-05",
-              "tool_version": "gpt-5.4-2026-03-05",
-              "at": "2026-12-28T02:46:03Z",
-              "notes": "not under the quoted DfE line: At GCSE level it is correct that plant cell walls are made of cellulose, but the quoted curriculum line lists specific sub-cellular structures and does not include the cell wall. (chatcmpl-Ezv2H7vVpIBaCsnmFvPrr2s4P2LK0)",
-              "statement_sha256": "e9adad93d7fe5bb379666518f080e1dba90f32641b387280cdd7e59aee6a58ba",
-              "scope_quote_sha256": "3791333e978f1986cd791bb7be20aaa5b00d93b5a45998be4eab71e1465291d0"
-            }
-          ]
-        }
-      ]
+      }
     },
     {
       "id": "gcse-biology-fact-3-2-8-001",
