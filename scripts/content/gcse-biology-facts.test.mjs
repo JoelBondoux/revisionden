@@ -1,8 +1,8 @@
-// The real GCSE Biology fact table (S8): 180 rows. The first 171 were reviewed by the owner in three batches
+// The real GCSE Biology fact table (S8): 206 rows. The first 171 were reviewed by the owner in three batches
 // and model-checked on 2026-12-09 (docs/drafts/biology-fact-rows-model-check.md). The owner's
 // approvals were recorded by the lead on 2026-12-09, never by a build session. Nine rows were
-// added and two reworded on 2026-12-28 from the owner's reviews of the question sets: 148 rows are
-// verified; the 28 held NHS-cited rows and the four USGS rows stay draft.
+// added and two reworded on 2026-12-28 from the owner's reviews of the question sets, and 26 more
+// (the nervous system, reflexes, the eye and photosynthesis) later that day: 174 rows are verified; the 28 held NHS-cited rows and the four USGS rows stay draft.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -14,7 +14,10 @@ const USGS_ROWS = [100, 107, 108, 109];
 // Reworded after they were verified, so they are at version 2.
 const REWORDED_ROWS = [51, 53];
 // Added or reworded on 2026-12-28; Gemini was asked by hand in its own app, not through the tool.
-const ASKED_BY_HAND = [51, 53, 177, 178, 179, 180, 181, 182, 183, 184, 185];
+const ASKED_BY_HAND = [
+  51, 53, 177, 178, 179, 180, 181, 182, 183, 184, 185, 190, 191, 192, 193, 194, 195, 196, 198, 199,
+  200, 203, 204, 205, 206, 207, 208, 209, 210, 211,
+];
 
 const CONTENT = join(dirname(fileURLToPath(import.meta.url)), '../../content');
 const content = await loadContent(CONTENT);
@@ -42,15 +45,15 @@ test('the biology fact table is valid content', async () => {
   assert.deepEqual(await validateContent(content, {}), []);
 });
 
-test('it has 180 rows: 12 stated by the DfE, 41 by another official source, 127 curriculum-cited', () => {
-  assert.equal(rows.length, 180);
+test('it has 206 rows: 12 stated by the DfE, 48 by another official source, 146 curriculum-cited', () => {
+  assert.equal(rows.length, 206);
   assert.deepEqual(
     count(rows, (r) => r.source_route),
-    { official: 41, curriculum: 127, dfe: 12 },
+    { official: 48, curriculum: 146, dfe: 12 },
   );
   assert.deepEqual(
     count(rows, (r) => r.tier),
-    { foundation: 171, higher: 9 },
+    { foundation: 197, higher: 9 },
   );
 });
 
@@ -65,7 +68,7 @@ test("every row carries the owner's approval of its present wording, recorded by
   }
 });
 
-test('148 rows are verified; the 28 held NHS rows and the four USGS rows stay draft and unusable', () => {
+test('174 rows are verified; the 28 held NHS rows and the four USGS rows stay draft and unusable', () => {
   const draft = rows.filter((r) => r.verification.status === 'draft');
   assert.deepEqual(
     draft.map((r) => r.draft_row),
@@ -73,7 +76,7 @@ test('148 rows are verified; the 28 held NHS rows and the four USGS rows stay dr
   );
   assert.equal(draft.length, 32);
   const verified = rows.filter((r) => r.verification.status === 'verified');
-  assert.equal(verified.length, 148);
+  assert.equal(verified.length, 174);
   assert.deepEqual(
     // Only this table: other subjects' fact tables have their own tests.
     usableFactRows({ factTables: [table] }).map((r) => r.id),
@@ -83,9 +86,9 @@ test('148 rows are verified; the 28 held NHS rows and the four USGS rows stay dr
 
 test('each row keeps the number the owner read it under, and the five dropped rows are not here', () => {
   const numbers = rows.map((r) => r.draft_row);
-  assert.equal(new Set(numbers).size, 180);
+  assert.equal(new Set(numbers).size, 206);
   for (const dropped of [9, 64, 67, 121, 122]) assert.ok(!numbers.includes(dropped), `${dropped}`);
-  assert.ok(numbers.every((n) => n >= 1 && n <= 185));
+  assert.ok(numbers.every((n) => n >= 1 && n <= 211));
   for (const r of rows) {
     assert.ok(r.id.startsWith(`${r.topic.replace('gcse-biology-', 'gcse-biology-fact-')}-`), r.id);
   }

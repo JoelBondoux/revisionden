@@ -13710,6 +13710,1703 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-1-001",
+      "draft_row": 186,
+      "topic": "gcse-biology-4-1-1",
+      "statement": "The central nervous system (CNS) is made up of the brain and the spinal cord.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "The Central Nervous System | SEER Training",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://training.seer.cancer.gov/anatomy/nervous/organization/cns.html",
+          "location": "Main text of the page",
+          "quote": "The CNS consists of the brain and spinal cord",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:31Z",
+            "notes": "citation 1: found; citation 2: found on page 13",
+            "quotes_sha256": "5c14af36a73293ffc7714f9e632ec41cce47c1b8e14b85851b4dd938cad05d18"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 1 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "95a580f131d48406d3a0107a8d5b5207ad7c76773dc90d25447b9b0dddd0a608"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-1-002",
+      "draft_row": 187,
+      "topic": "gcse-biology-4-1-1",
+      "statement": "Receptors detect stimuli, which are changes inside or outside the body.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Introduction to the Nervous System | SEER Training",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://training.seer.cancer.gov/anatomy/nervous/",
+          "location": "Main text of the page",
+          "quote": "Millions of sensory receptors detect changes, called stimuli, which occur inside and outside the body.",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:33Z",
+            "notes": "citation 1: found; citation 2: found on page 13",
+            "quotes_sha256": "87f37518c35f6abf2d9287c22ce7ff977da61654d5616da6dee3691d50d24d76"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 2 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "1fc064c7fdab0bd8cffdb1ae60b3761d8eb60c4e8b48a2ea13b8ba25a6a9137e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-1-003",
+      "draft_row": 188,
+      "topic": "gcse-biology-4-1-1",
+      "statement": "Sensory neurones carry electrical impulses from receptors to the central nervous system.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Nerve Tissue | SEER Training",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://training.seer.cancer.gov/anatomy/nervous/tissue.html",
+          "location": "Main text of the page",
+          "quote": "Afferent, or sensory, neurons carry impulses from peripheral sense receptors to the CNS.",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Introduction to the Nervous System | SEER Training",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://training.seer.cancer.gov/anatomy/nervous/",
+          "location": "Main text of the page",
+          "quote": "Sensory input is converted into electrical signals called nerve impulses",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:59Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
+            "quotes_sha256": "022f546a77cff229b9c9bf4e366f3ee74e9e5a09b30797932b5e12f63d56e460"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 3 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "daadff0dbabb52673efe61dc0c8e1e3eeb038395020664ede8229c00a31ed7a4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-1-004",
+      "draft_row": 189,
+      "topic": "gcse-biology-4-1-1",
+      "statement": "Motor neurones carry electrical impulses from the central nervous system to effectors, which are muscles or glands.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Nerve Tissue | SEER Training",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://training.seer.cancer.gov/anatomy/nervous/tissue.html",
+          "location": "Main text of the page",
+          "quote": "Efferent, or motor, neurons transmit impulses from the CNS to effector organs such as muscles and glands.",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Introduction to the Nervous System | SEER Training",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://training.seer.cancer.gov/anatomy/nervous/",
+          "location": "Main text of the page",
+          "quote": "electrical signals called nerve impulses",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "National Cancer Institute, SEER Training Modules",
+          "title": "Introduction to the Nervous System | SEER Training",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://training.seer.cancer.gov/anatomy/nervous/",
+          "location": "Main text of the page",
+          "quote": "Muscles and glands are called effectors",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:56:00Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found; citation 4: found on page 13",
+            "quotes_sha256": "4760cb129ec9119dae3bae5a65dd348241e9e9070e51b1d375a51fbbdd97fadb"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 4 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "d490cb38deba6aeacff63cdd70af263d38c7aa9a821a9665ff1c6d72ed8c1933"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-1-005",
+      "draft_row": 190,
+      "topic": "gcse-biology-4-1-1",
+      "statement": "Many neurones have a long axon, which carries electrical impulses over long distances in the body.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:19Z",
+            "notes": "At GCSE level it is correct that many neurones, especially motor and sensory neurones, have long axons that carry electrical impulses over long distances, and this is part of how neurone structure is adapted to nervous system function. (chatcmpl-F0ErZUfFGCY0cHjRSRnPLIoosHfEY)",
+            "statement_sha256": "25e89906e5cfe056139085f0eeb9675994787268b1de15314e5fbc58aac5e27f",
+            "scope_quote_sha256": "86c65a1fefbaf9bd8ef8a93d23cadb1d6834e8b38971a464dc8b11e450956f16"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:35Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "30f985af3669a07561565ec5f751b15a17c64b34117c3385a8ea4ce6cb745584"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 5 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "25e89906e5cfe056139085f0eeb9675994787268b1de15314e5fbc58aac5e27f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-1-006",
+      "draft_row": 191,
+      "topic": "gcse-biology-4-1-1",
+      "statement": "The fatty myelin sheath around many axons insulates them and increases the speed at which electrical impulses travel.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:21Z",
+            "notes": "GCSE biology commonly teaches that many neurones have a fatty myelin sheath which acts as an insulator and speeds up nerve impulse transmission, and this is part of explaining how neurones are structurally adapted to their function. (chatcmpl-F0ErbnQAA1Hdv2eIzZpp1uRc4VyHT)",
+            "statement_sha256": "d294aedd74a55c9c316da8f75e2fb44305429f187a4a0017489f0a91293cf49e",
+            "scope_quote_sha256": "86c65a1fefbaf9bd8ef8a93d23cadb1d6834e8b38971a464dc8b11e450956f16"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:36Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "30f985af3669a07561565ec5f751b15a17c64b34117c3385a8ea4ce6cb745584"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 6 in a numbered list of twenty-six. Recorded by the lead; the wording is the owner's own amendment, word for word.",
+            "statement_sha256": "d294aedd74a55c9c316da8f75e2fb44305429f187a4a0017489f0a91293cf49e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-2-001",
+      "draft_row": 192,
+      "topic": "gcse-biology-4-1-2",
+      "statement": "Reflex actions are automatic and rapid, and many help to protect the body from harm.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of a reflex arc is related to its function",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:23Z",
+            "notes": "At GCSE level reflex actions are taught as automatic, rapid responses that often protect the body from harm, and this is part of teaching reflex arcs and how their structure enables a fast protective function. (chatcmpl-F0Erd6pihqLGbayPrsxdn0nw30Z6F)",
+            "statement_sha256": "64daee10a05b71f9c94023006abf3af3672670cfa38dabe9fddc74a524cc77b8",
+            "scope_quote_sha256": "ccd51e65e57a7d2253aee47c9c4518189c5d4d61511d0807a31cdc3992d5ea8b"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:37Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "873fc0fa14399df99ee49ad613c496ffe17368b1eefe40c0a94379a57dc14e66"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 7 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "64daee10a05b71f9c94023006abf3af3672670cfa38dabe9fddc74a524cc77b8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-2-002",
+      "draft_row": 193,
+      "topic": "gcse-biology-4-1-2",
+      "statement": "In many reflex arcs, impulses pass from a sensory neurone to a relay neurone and then to a motor neurone.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of a reflex arc is related to its function",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:25Z",
+            "notes": "GCSE biology commonly teaches that many reflex arcs involve a sensory neurone connecting via a relay neurone in the CNS to a motor neurone, and this is part of explaining the structure of a reflex arc and how it works. (chatcmpl-F0ErfntDDJRfDM4QjtNP1zMKY1okP)",
+            "statement_sha256": "491f4b224057e1e8d25b21940425ed6829a984614a8c5b2eb7fab44d02e928b9",
+            "scope_quote_sha256": "ccd51e65e57a7d2253aee47c9c4518189c5d4d61511d0807a31cdc3992d5ea8b"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:37Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "873fc0fa14399df99ee49ad613c496ffe17368b1eefe40c0a94379a57dc14e66"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 8 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "491f4b224057e1e8d25b21940425ed6829a984614a8c5b2eb7fab44d02e928b9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-2-003",
+      "draft_row": 194,
+      "topic": "gcse-biology-4-1-2",
+      "statement": "A synapse is a junction between two neurones, with a tiny gap between them.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of a reflex arc is related to its function",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:27Z",
+            "notes": "At GCSE level a synapse is taught as the junction between neurones separated by a small gap, and understanding synapses is part of explaining how a reflex arc is structured and how signals pass through it. (chatcmpl-F0ErhaSbJ5Tgs32Hl4NtsuK0NJMYF)",
+            "statement_sha256": "b4d87d0624f73cdf5da0d818c4ad982a84a9009e11306daf45fe1460756958fb",
+            "scope_quote_sha256": "ccd51e65e57a7d2253aee47c9c4518189c5d4d61511d0807a31cdc3992d5ea8b"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:38Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "873fc0fa14399df99ee49ad613c496ffe17368b1eefe40c0a94379a57dc14e66"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 9 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "b4d87d0624f73cdf5da0d818c4ad982a84a9009e11306daf45fe1460756958fb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-2-004",
+      "draft_row": 195,
+      "topic": "gcse-biology-4-1-2",
+      "statement": "At most synapses, a chemical called a neurotransmitter diffuses across the gap and can trigger an electrical impulse in the next neurone.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the structure of a reflex arc is related to its function",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:30Z",
+            "notes": "GCSE biology commonly teaches that most synapses are chemical junctions where neurotransmitters diffuse across the synaptic cleft and may trigger an impulse in the next neurone, and this is part of explaining how signals pass between neurones in a reflex arc. (chatcmpl-F0Erjn4AEv0HfbdPsz4vKWBgsztXR)",
+            "statement_sha256": "1ce4eb33fb3209226945afcfcc2472daf395671045e4297835b44fad9eb365da",
+            "scope_quote_sha256": "ccd51e65e57a7d2253aee47c9c4518189c5d4d61511d0807a31cdc3992d5ea8b"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:39Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "873fc0fa14399df99ee49ad613c496ffe17368b1eefe40c0a94379a57dc14e66"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 10 in a numbered list of twenty-six. Recorded by the lead; the wording is the owner's own amendment, word for word.",
+            "statement_sha256": "1ce4eb33fb3209226945afcfcc2472daf395671045e4297835b44fad9eb365da"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-3-001",
+      "draft_row": 196,
+      "topic": "gcse-biology-4-1-3",
+      "statement": "The retina contains receptor cells that are sensitive to light intensity and colour.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the main structures of the eye are related to their functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:32Z",
+            "notes": "At GCSE the retina is taught as containing light receptor cells—rods for light intensity and cones for colour—and this is part of explaining how eye structures relate to their functions. (chatcmpl-F0ErmwcgJ8dEleVEb19LacnW7tOxp)",
+            "statement_sha256": "77f46f50dff5828a383df1c7207797d1981fc8281c4395240a37cdbd7ffc3f74",
+            "scope_quote_sha256": "458ca5efed9ed1ceff1f7e74d55d39f7018f3c99e47c789a40231f50c87913fe"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:40Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "b7984d237ed11d6749f03fde434d856752ff51f8bfd4c69640e1a7f395b2f6a5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 11 in a numbered list of twenty-six. Recorded by the lead; the wording is the owner's own amendment, word for word.",
+            "statement_sha256": "77f46f50dff5828a383df1c7207797d1981fc8281c4395240a37cdbd7ffc3f74"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-3-002",
+      "draft_row": 197,
+      "topic": "gcse-biology-4-1-3",
+      "statement": "The cornea is transparent and refracts light as it enters the eye.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Nearsightedness: MedlinePlus Genetics",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://medlineplus.gov/genetics/condition/nearsightedness/",
+          "location": "Main text of the page",
+          "quote": "light passes through the clear cornea at the front of the eye",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Refractive Errors | Astigmatism | Myopia | MedlinePlus",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://medlineplus.gov/refractiveerrors.html",
+          "location": "Main text of the page",
+          "quote": "The cornea and lens of your eye bend (refract) light rays to focus them on the",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the main structures of the eye are related to their functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:41Z",
+            "notes": "citation 1: found; citation 2: found; citation 3: found on page 13",
+            "quotes_sha256": "541dcf3787d62e6d63f9cbd1e49c16a89f6984db8e47b185c91ea6c2163fee3b"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 12 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "1c919ac877aae90483fc10254b91d292a2a01a171cb13cb299d0799ab3138cd0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-3-003",
+      "draft_row": 198,
+      "topic": "gcse-biology-4-1-3",
+      "statement": "The iris controls the size of the pupil, and so how much light reaches the retina.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the main structures of the eye are related to their functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:34Z",
+            "notes": "At GCSE level this is taught as correct: the iris changes pupil size to regulate how much light enters the eye and reaches the retina, and this is part of explaining eye structures and their functions. (chatcmpl-F0Eroqm6n5MdgwlFn08Ptx16NJ2i7)",
+            "statement_sha256": "19b7ee100cbb698af02ce5282eb001fbe2c8b1531afdc564ecd67627681c7fcc",
+            "scope_quote_sha256": "458ca5efed9ed1ceff1f7e74d55d39f7018f3c99e47c789a40231f50c87913fe"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:41Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "b7984d237ed11d6749f03fde434d856752ff51f8bfd4c69640e1a7f395b2f6a5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 13 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "19b7ee100cbb698af02ce5282eb001fbe2c8b1531afdc564ecd67627681c7fcc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-3-004",
+      "draft_row": 199,
+      "topic": "gcse-biology-4-1-3",
+      "statement": "The optic nerve carries electrical impulses from the retina to the brain.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the main structures of the eye are related to their functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:36Z",
+            "notes": "At GCSE level this is taught as the function of the optic nerve, and describing what the optic nerve does is part of explaining how the eye’s main structures are related to their functions. (chatcmpl-F0ErqfOllPxP3EJxk50gfWMyBt6ri)",
+            "statement_sha256": "f4741dd4a5d4cc0248f81b757e4b9bd00d287dd0c7796d91dce11e1028c9bed5",
+            "scope_quote_sha256": "458ca5efed9ed1ceff1f7e74d55d39f7018f3c99e47c789a40231f50c87913fe"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:42Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "b7984d237ed11d6749f03fde434d856752ff51f8bfd4c69640e1a7f395b2f6a5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 14 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f4741dd4a5d4cc0248f81b757e4b9bd00d287dd0c7796d91dce11e1028c9bed5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-3-005",
+      "draft_row": 200,
+      "topic": "gcse-biology-4-1-3",
+      "statement": "To focus on a near object, the ciliary muscles contract, the suspensory ligaments loosen and the lens becomes thicker.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 13)",
+          "quote": "explain how the main structures of the eye are related to their functions",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:38Z",
+            "notes": "At GCSE level accommodation for near vision is taught as ciliary muscles contracting, suspensory ligaments slackening, and the lens becoming thicker to increase its focusing power; this is part of explaining how eye structures work in vision. (chatcmpl-F0ErsLmvVq5FVDtHkGW5SyuThqYkj)",
+            "statement_sha256": "4c3bcb3a58c08ed6a617e567141ce13014cf0950a12f31cab3c840aa264de90c",
+            "scope_quote_sha256": "458ca5efed9ed1ceff1f7e74d55d39f7018f3c99e47c789a40231f50c87913fe"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:43Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "b7984d237ed11d6749f03fde434d856752ff51f8bfd4c69640e1a7f395b2f6a5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 15 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "4c3bcb3a58c08ed6a617e567141ce13014cf0950a12f31cab3c840aa264de90c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-4-001",
+      "draft_row": 201,
+      "topic": "gcse-biology-4-1-4",
+      "statement": "In short sight (myopia), light from distant objects is focused in front of the retina.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Nearsightedness: MedlinePlus Genetics",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://medlineplus.gov/genetics/condition/nearsightedness/",
+          "location": "Main text of the page",
+          "quote": "light entering the eye is focused too far forward, in front of the retina instead of on its surface. It is this change that causes distant objects to appear blurry.",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 14)",
+          "quote": "describe common defects of the eye and explain how some of these problems may be overcome",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:44Z",
+            "notes": "citation 1: found; citation 2: found on page 14",
+            "quotes_sha256": "c3cc3e349b44c8fc2bb8e4a4ab36b61c02f942bb26a74de25f261a79d79e0229"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 16 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "89e655694f4a52f1683c2e3c9f82de5a398087311707a033e1a0e2c4accf1019"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-4-002",
+      "draft_row": 202,
+      "topic": "gcse-biology-4-1-4",
+      "statement": "In long sight (hyperopia), light from near objects would come to a focus behind the retina.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "MedlinePlus, National Library of Medicine",
+          "title": "Farsightedness: MedlinePlus Genetics",
+          "document_ref": "Web page, read 2026-12-28",
+          "url": "https://medlineplus.gov/genetics/condition/farsightedness/",
+          "location": "Main text of the page",
+          "quote": "light entering the eye to be focused too far back, behind the retina instead of on its surface. It is this difference that causes nearby objects to appear blurry.",
+          "retrieved_at": "2026-12-28"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 14)",
+          "quote": "describe common defects of the eye and explain how some of these problems may be overcome",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:45Z",
+            "notes": "citation 1: found; citation 2: found on page 14",
+            "quotes_sha256": "78caaeff86bae5d69460379001b788ab5049100628cefda19c15e327c5432064"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 17 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "802960d30c62f563c3213e71924eccadf0226f44fade8bd26ec7c3fa33cabfae"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-4-1-4-003",
+      "draft_row": 203,
+      "topic": "gcse-biology-4-1-4",
+      "statement": "Concave lenses can correct short sight, and convex lenses can correct long sight.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Coordination and control (page 14)",
+          "quote": "describe common defects of the eye and explain how some of these problems may be overcome",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:40Z",
+            "notes": "At GCSE level short sight (myopia) is corrected with a concave diverging lens and long sight (hyperopia) with a convex converging lens, and this is directly part of describing eye defects and how they are corrected. (chatcmpl-F0EruXMVXUFjuTM520q8wHyuTD61T)",
+            "statement_sha256": "53a974506ae89e69962c6241628f980766ced7f483c706ebec4b24b4c8dba9cc",
+            "scope_quote_sha256": "0e02ee4eed108c8e257d27a131b2d77c48bf5709e7ba9dd33920503ca8f1df5b"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:46Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "89214fa462c1809023c4e4f5c93d0ce9da94540972978a9e9818ee29e5b81c9c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 18 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "53a974506ae89e69962c6241628f980766ced7f483c706ebec4b24b4c8dba9cc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-5-1-1-001",
+      "draft_row": 204,
+      "topic": "gcse-biology-5-1-1",
+      "statement": "In photosynthesis, plants use energy from light to convert carbon dioxide and water into glucose and oxygen.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Photosynthesis (page 15)",
+          "quote": "describe the process of photosynthesis and describe photosynthesis as an endothermic reaction",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:44Z",
+            "notes": "This is the standard GCSE description of photosynthesis: light energy is used to convert carbon dioxide and water into glucose and oxygen, and teaching the process clearly falls under describing photosynthesis. (chatcmpl-F0ErxBaqWfdsMbTC8e6hGzK9jng3U)",
+            "statement_sha256": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239",
+            "scope_quote_sha256": "c73b92025e0d2a3d606dbfbbcf4f3319a800cccf80e6ec272f31156ad19b179e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:46Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "6bc5ffef6437652b71ee169291b9a98510b460b2b0cf178f6baeac5bd96978fc"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 19 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-5-1-1-002",
+      "draft_row": 205,
+      "topic": "gcse-biology-5-1-1",
+      "statement": "Photosynthesis is an endothermic reaction, because it takes in energy from light.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Photosynthesis (page 15)",
+          "quote": "describe the process of photosynthesis and describe photosynthesis as an endothermic reaction",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:45Z",
+            "notes": "At GCSE level photosynthesis is taught as an endothermic reaction because it absorbs energy from light, and this is directly covered by the curriculum line about describing photosynthesis as an endothermic reaction. (chatcmpl-F0Es09p5eZHmaCE29iY2tKzLYiol4)",
+            "statement_sha256": "f7e99a0ddc3822e7a5b3251a306312fd053af4fc70e84c34ef88f6b7b8658eac",
+            "scope_quote_sha256": "c73b92025e0d2a3d606dbfbbcf4f3319a800cccf80e6ec272f31156ad19b179e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:47Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "6bc5ffef6437652b71ee169291b9a98510b460b2b0cf178f6baeac5bd96978fc"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 20 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "f7e99a0ddc3822e7a5b3251a306312fd053af4fc70e84c34ef88f6b7b8658eac"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-5-1-1-003",
+      "draft_row": 206,
+      "topic": "gcse-biology-5-1-1",
+      "statement": "Chlorophyll in chloroplasts absorbs light for photosynthesis.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Photosynthesis (page 15)",
+          "quote": "describe the process of photosynthesis and describe photosynthesis as an endothermic reaction",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:47Z",
+            "notes": "GCSE biology teaches that chlorophyll in chloroplasts absorbs light energy used in photosynthesis, and this is part of describing the process of photosynthesis. (chatcmpl-F0Es2slWyPG1m8gAQmBKCB6g96nCJ)",
+            "statement_sha256": "749dd51bcb5caec7325432efeb08cdcbe1ee58330cafc85c695c29551538b8d4",
+            "scope_quote_sha256": "c73b92025e0d2a3d606dbfbbcf4f3319a800cccf80e6ec272f31156ad19b179e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:48Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "6bc5ffef6437652b71ee169291b9a98510b460b2b0cf178f6baeac5bd96978fc"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 21 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "749dd51bcb5caec7325432efeb08cdcbe1ee58330cafc85c695c29551538b8d4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-5-1-2-001",
+      "draft_row": 207,
+      "topic": "gcse-biology-5-1-2",
+      "statement": "Plants and algae are the main producers of food, and so of biomass, for life on Earth.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Photosynthesis (page 15)",
+          "quote": "describe photosynthetic organisms as the main producers of food and therefore biomass for life on Earth",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:49Z",
+            "notes": "At GCSE level plants and algae are taught as photosynthetic organisms and so as the main producers of food and biomass for life on Earth, which matches the quoted curriculum line directly. (chatcmpl-F0Es48yXuNfmh3zqGPbnChKvLQyq2)",
+            "statement_sha256": "2444b2ad733710f6357b20adb3a8c1ae60189509afecc34da48cfbc25d7f6e51",
+            "scope_quote_sha256": "c65f50003bed6454a357a727e7a419000aebb0187817880ffbaede3616138203"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:48Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "ae173c7b9b7a0f23741126fc3fff6848de54c6b09eba2494a4e5d5a120b529a7"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 22 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "2444b2ad733710f6357b20adb3a8c1ae60189509afecc34da48cfbc25d7f6e51"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-5-1-3-001",
+      "draft_row": 208,
+      "topic": "gcse-biology-5-1-3",
+      "statement": "Increasing the light intensity usually increases the rate of photosynthesis, until another factor limits it.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Photosynthesis (page 15)",
+          "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:51Z",
+            "notes": "At GCSE level this is the standard description of how light intensity affects photosynthesis: the rate increases as light intensity increases until another limiting factor prevents further increase, and this is directly covered by the curriculum line on explaining the effect of light intensity on the rate of photosynthesis. (chatcmpl-F0Es5ep7W2EDTV4NAOBQf94yl3Cwn)",
+            "statement_sha256": "db4093178edb23c18083f5e5ab8c8b748b2ae836b246ccf49c0f54959d1e09f3",
+            "scope_quote_sha256": "ab88f36413be48bed09f244163e5286dc33243667d3a163be0bf1bc4d863a3ec"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:49Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "4b3cd0492deeb276ddf98a3180e2d82b0b9259e82a491df6bc370500f7f9864a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 23 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "db4093178edb23c18083f5e5ab8c8b748b2ae836b246ccf49c0f54959d1e09f3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-5-1-3-002",
+      "draft_row": 209,
+      "topic": "gcse-biology-5-1-3",
+      "statement": "Increasing the carbon dioxide concentration usually increases the rate of photosynthesis, until another factor limits it.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Photosynthesis (page 15)",
+          "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:54Z",
+            "notes": "At GCSE level this is the standard description of carbon dioxide as a limiting factor in photosynthesis: increasing carbon dioxide raises the rate until another factor becomes limiting, and this is directly covered by explaining the effect of carbon dioxide concentration on photosynthesis rate. (chatcmpl-F0Es813lfXNMygTHIBPyLVPjcNhnb)",
+            "statement_sha256": "fabdfe6d8a16c1b0c325588bbc791eeaa6c6013d7b060f7fa95de7f7eeb29adc",
+            "scope_quote_sha256": "ab88f36413be48bed09f244163e5286dc33243667d3a163be0bf1bc4d863a3ec"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:50Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "4b3cd0492deeb276ddf98a3180e2d82b0b9259e82a491df6bc370500f7f9864a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 24 in a numbered list of twenty-six. Recorded by the lead; the statement is word for word the one the owner read.",
+            "statement_sha256": "fabdfe6d8a16c1b0c325588bbc791eeaa6c6013d7b060f7fa95de7f7eeb29adc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-5-1-3-003",
+      "draft_row": 210,
+      "topic": "gcse-biology-5-1-3",
+      "statement": "Warming a plant usually increases its rate of photosynthesis up to an optimum temperature. Above this temperature, the rate falls. At very high temperatures, enzymes involved in photosynthesis can become denatured.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Photosynthesis (page 15)",
+          "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:56Z",
+            "notes": "This is the standard GCSE explanation of how temperature affects photosynthesis: the rate rises to an optimum and then decreases at higher temperatures because photosynthetic enzymes are affected, so it is directly covered by explaining the effect of temperature on the rate of photosynthesis. (chatcmpl-F0EsAvDhoU2l8RC10S5dvtP9C72lK)",
+            "statement_sha256": "066e3228496f258b713a77cc17ae30967bbf0446f6f9b7bc5bca59ceb22ea1ac",
+            "scope_quote_sha256": "ab88f36413be48bed09f244163e5286dc33243667d3a163be0bf1bc4d863a3ec"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:51Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "4b3cd0492deeb276ddf98a3180e2d82b0b9259e82a491df6bc370500f7f9864a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 25 in a numbered list of twenty-six. Recorded by the lead; the wording is the owner's own amendment, word for word.",
+            "statement_sha256": "066e3228496f258b713a77cc17ae30967bbf0446f6f9b7bc5bca59ceb22ea1ac"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-5-1-3-004",
+      "draft_row": 211,
+      "topic": "gcse-biology-5-1-3",
+      "statement": "A limiting factor is a factor that restricts the rate of photosynthesis. Changing this factor can increase the rate until another factor becomes limiting.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Photosynthesis (page 15)",
+          "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": [
+          "dfe",
+          "genome.gov",
+          "cancer.gov",
+          "medlineplus.gov",
+          "training.seer.cancer.gov"
+        ]
+      },
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "model-fact-check:openai",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-28T23:56:58Z",
+            "notes": "This is the standard GCSE idea of a limiting factor in photosynthesis, and teaching how light intensity, carbon dioxide concentration and temperature affect the rate includes explaining that increasing one factor raises the rate only until another becomes limiting. (chatcmpl-F0EsCtqewBRobxPN48yU1zgqKsBXX)",
+            "statement_sha256": "88043bca629913dd2243793d99c87fe5cfe6876e34c1bbae0af73059d62c10e4",
+            "scope_quote_sha256": "ab88f36413be48bed09f244163e5286dc33243667d3a163be0bf1bc4d863a3ec"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-28T23:55:51Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "4b3cd0492deeb276ddf98a3180e2d82b0b9259e82a491df6bc370500f7f9864a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-28",
+            "at": "2026-12-28T23:53:48Z",
+            "notes": "Owner approval in the lead session, 2026-12-28, of number 26 in a numbered list of twenty-six. Recorded by the lead; the wording is the owner's own amendment, word for word.",
+            "statement_sha256": "88043bca629913dd2243793d99c87fe5cfe6876e34c1bbae0af73059d62c10e4"
+          }
+        ]
+      }
     }
   ]
 }
