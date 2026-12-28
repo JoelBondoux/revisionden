@@ -427,6 +427,18 @@ describes a fat (triglyceride), not every lipid (1-3-4-0103). Fact rows 1-3-4-00
 worded more broadly and should be tightened. Each point needs a verified row before its item can be
 verified.
 
+## Biology set 7: defences
+
+**18 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/defences/`:
+DfE-B3.1.3 and 3.2.5 to 3.2.9, three each. The owner approved all 18 on 2026-12-28, with changes. Sourced as set 1. The infection study, the hormone figures and
+the mint experiment's result are made up for the questions.
+
+The owner approved these four points on 2026-12-28 for adding to the fact table. They are not verified rows yet: anxiety is accepted beside
+depression (3-1-3-0102); a pregnancy test detects a hormone made when a placenta starts to develop
+(3-2-6-0101); the leaf cuticle is waxy and reduces water loss (3-2-7-0101); the cell wall is made of
+cellulose (3-2-7-0103). Each still needs an exact statement and the two-model
+check before its item can be verified.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

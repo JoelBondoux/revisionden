@@ -1,0 +1,270 @@
+[
+  {
+    "id": "gcse-biology-3-2-6-0101",
+    "topic": "gcse-biology-3-2-6",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-6-lp-using-monoclonal-antibodies",
+    "expected_seconds": 45,
+    "prompt": "A home test uses monoclonal antibodies to detect a hormone in urine. The hormone is made when a placenta starts to develop. What type of test is this?",
+    "answer": {
+      "accepted": [
+        "pregnancy test",
+        "the pregnancy test",
+        "it is pregnancy test",
+        "it's pregnancy test",
+        "it’s pregnancy test",
+        "its pregnancy test",
+        "pregnancy",
+        "the pregnancy",
+        "it is pregnancy",
+        "it's pregnancy",
+        "it’s pregnancy",
+        "its pregnancy",
+        "a pregnancy test",
+        "it is a pregnancy test",
+        "a home pregnancy test",
+        "home pregnancy test",
+        "a test for pregnancy",
+        "test for pregnancy",
+        "pregnancy testing",
+        "pregnancy tests"
+      ]
+    },
+    "marks": 1,
+    "hint": "When does a placenta develop?",
+    "explanation": "Monoclonal antibodies in a pregnancy test bind to a hormone that is found in urine during pregnancy.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-6-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe some of the ways in which monoclonal antibodies can be used",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-6-001": "44335060abd563a183cd654cbcd66debe5696aaa62730f829fd96d376dee1296"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:11Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-6-0102",
+    "topic": "gcse-biology-3-2-6",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-3-2-6-lp-using-monoclonal-antibodies",
+    "expected_seconds": 60,
+    "prompt": "Some monoclonal antibodies can carry a drug to cancer cells and leave most healthy cells alone. What do these antibodies bind to on the surface of the cancer cells?",
+    "answer": {
+      "accepted": [
+        "antigens",
+        "they are antigens",
+        "they're antigens",
+        "they’re antigens",
+        "they are called antigens",
+        "antigen",
+        "they are antigen",
+        "they're antigen",
+        "they’re antigen",
+        "they are called antigen",
+        "the antigens",
+        "the antigen",
+        "an antigen",
+        "specific antigens",
+        "a specific antigen",
+        "cancer antigens",
+        "tumour antigens",
+        "their antigens",
+        "it is an antigen",
+        "surface antigens",
+        "they are surface antigens",
+        "surface antigen",
+        "they are surface antigen",
+        "cell-surface antigens",
+        "they are cell-surface antigens",
+        "cell surface antigens",
+        "they are cell surface antigens",
+        "tumour-associated antigens",
+        "they are tumour-associated antigens",
+        "tumour associated antigens",
+        "they are tumour associated antigens",
+        "tumour-associated antigen",
+        "they are tumour-associated antigen",
+        "tumor-associated antigens",
+        "they are tumor-associated antigens",
+        "tumor associated antigens",
+        "they are tumor associated antigens"
+      ]
+    },
+    "marks": 1,
+    "hint": "Each antibody is specific to one of these. The word looks similar to “antibody”.",
+    "explanation": "An antibody is specific to one antigen. Monoclonal antibodies can be made that bind to antigens on cancer cells, so the drug is carried to those cells.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-6-003", "gcse-biology-fact-3-2-4-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe some of the ways in which monoclonal antibodies can be used",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-6-003": "b1babd10b31e69090fb65dd0c5516f938a35b0dee3a3cf302ffebd1a66ae4aed",
+        "gcse-biology-fact-3-2-4-002": "77841ef99faa9db291bc48b27aeaaa43c374eeecac57963f7a3dce2e31782357"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:13Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-6-0103",
+    "topic": "gcse-biology-3-2-6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-6-lp-using-monoclonal-antibodies",
+    "expected_seconds": 75,
+    "prompt": "A laboratory uses monoclonal antibodies to measure a hormone in a blood sample. The sample has a volume of 4 cm³ and contains 60 ng (nanograms) of the hormone. How many nanograms of the hormone are in each cm³ of blood?",
+    "answer": {
+      "value": "15",
+      "unit": "ng/cm³"
+    },
+    "verify": {
+      "expression": "60/4"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 60 ÷ 4", "A1 for 15"],
+    "hint": "Share the mass of the hormone equally between the cubic centimetres of blood.",
+    "explanation": "Divide the mass of the hormone by the volume of blood: 60 ÷ 4 = 15 ng in each cm³.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-6-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe some of the ways in which monoclonal antibodies can be used",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-6-002": "7cbbf677cab5ec86cf5b99b7fc3fe996b834e0c9bd028e51bed987dc33e3bb7c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:15Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  }
+]
