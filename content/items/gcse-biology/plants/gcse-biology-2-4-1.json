@@ -119,7 +119,11 @@
     "marks": 1,
     "hint": "Think about the dissolved food substance that the phloem transports from the leaves.",
     "explanation": "Plants convert glucose produced during photosynthesis into sucrose for transport. Phloem carries dissolved sugars, mainly sucrose, to other parts of the plant. A blockage prevents these sugars from reaching the roots.",
-    "relies_on_facts": ["gcse-biology-fact-2-4-1-002"],
+    "relies_on_facts": [
+      "gcse-biology-fact-2-4-1-002",
+      "gcse-biology-fact-2-4-3-006",
+      "gcse-biology-fact-2-4-3-007"
+    ],
     "source_ref": "DfE GCSE biology subject content DfE-B2.4.1",
     "checked_by": ["author"],
     "citations": [
@@ -140,7 +144,9 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-2-4-1-002": "49beef86806c9e238cccba8ac52d6d9bf24a39fdff0037db702652049e8e721c"
+        "gcse-biology-fact-2-4-1-002": "49beef86806c9e238cccba8ac52d6d9bf24a39fdff0037db702652049e8e721c",
+        "gcse-biology-fact-2-4-3-006": "1ce9876ea6884a35f46fa4a6aa5d4fd09754b2a38f3569d7ec3f2dbbb884f6b1",
+        "gcse-biology-fact-2-4-3-007": "5651fa99c23b7e27822f5e3ecaebfb0661066d093fa9de323e4056cf62712c2f"
       },
       "checks": [
         {

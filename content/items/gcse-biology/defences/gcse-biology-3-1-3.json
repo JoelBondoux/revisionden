@@ -13,7 +13,9 @@
       "It is the same, because only pathogens affect the risk.",
       "It is zero, because the illness gives immunity."
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "hint": "What does the immune system normally do when pathogens enter the body?",
     "explanation": "The immune system defends the body against pathogens. When it is weakened, a person is more likely to catch communicable diseases.",
@@ -102,7 +104,7 @@
     "marks": 1,
     "hint": "One example begins with d. It can make a person feel very low for a long time.",
     "explanation": "Severe physical ill health can lead to mental illness such as depression. This is one way that different types of disease interact.",
-    "relies_on_facts": ["gcse-biology-fact-3-1-3-003"],
+    "relies_on_facts": ["gcse-biology-fact-3-1-3-003", "gcse-biology-fact-3-1-3-004"],
     "source_ref": "DfE GCSE biology subject content DfE-B3.1.3",
     "checked_by": ["author"],
     "citations": [
@@ -123,7 +125,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-3-1-3-003": "dc44662531f35d4d8ddbcb11550c2662b909e4f0ace7602a1e5b48e5adf74200"
+        "gcse-biology-fact-3-1-3-003": "dc44662531f35d4d8ddbcb11550c2662b909e4f0ace7602a1e5b48e5adf74200",
+        "gcse-biology-fact-3-1-3-004": "25f76765ec97df40f0229e08e75d9660928ac057ffbb0830c60b6329df1feb7c"
       },
       "checks": [
         {
@@ -161,8 +164,13 @@
     "learning_point": "gcse-biology-3-1-3-lp-diseases-interact",
     "expected_seconds": 120,
     "prompt": "In a study, 10 out of 400 people with a healthy immune system caught an infection. In the same months, 9 out of 60 people with a weakened immune system caught it. How many times as likely were the people with a weakened immune system to catch it?",
-    "answer": { "value": "6", "unit": "times" },
-    "verify": { "expression": "(9/60)/(10/400)" },
+    "answer": {
+      "value": "6",
+      "unit": "times"
+    },
+    "verify": {
+      "expression": "(9/60)/(10/400)"
+    },
     "marks": 3,
     "mark_scheme": ["M1 for 10 ÷ 400 (or 0.025)", "M1 for 9 ÷ 60 (or 0.15)", "A1 for 6"],
     "hint": "The groups are different sizes, so first work out the fraction of each group that caught the infection.",

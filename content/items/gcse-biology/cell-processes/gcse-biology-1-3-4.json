@@ -35,7 +35,7 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-1-3-4-001": "338e6d088945c8d2a3777b46fa8aa0e4b877557a00da1e65288a9034c9359cfa"
+        "gcse-biology-fact-1-3-4-001": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3"
       },
       "checks": [
         {
@@ -185,7 +185,7 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-1-3-4-003": "2f69e105628b4cbaaf989e51c074c21d936e952c076a63652f5f8b839e569974"
+        "gcse-biology-fact-1-3-4-003": "db24eaf84268859454ed9ed450822dc96f3dd043484d57697cef8eb749529d4d"
       },
       "checks": [
         {

@@ -80,3 +80,21 @@ dropped. Dropped rows sit under `dropped` in the data file with their
 reasons, so a stating source found later can bring one back under the official route. A re-cited or reworded row keeps its earlier citation or wording, and its failed checks, under
 `superseded`. The data file now holds 171
 rows.
+
+## Second batch, 2026-12-28
+
+Thirteen statements from the owner's reviews of question sets 4 to 7, in the owner's approved wording:
+ten new, and three rewordings (draft rows 51, 53 and 109).
+
+- **OpenAI** (`gpt-5.4-2026-03-05`) through the tool, with `--provider openai`. All thirteen were judged
+  correct. Two were judged outside the DfE line cited, were re-cited once and then passed: "Plant cell
+  walls contain cellulose." and "Transpiration is usually slower in humid air."
+- **Gemini** by hand. The API returned HTTP 402 (payment required), so the owner pasted the tool's two
+  questions and the thirteen statements, in one message with no mention of any approval, into the
+  Gemini app. The app's model name was not stated. These checks are recorded with the tool
+  `gemini:app-by-hand`. All thirteen were judged correct; the same two were judged outside the line.
+- **Outcome.** Eleven rows passed both and are verified (draft rows 51, 53 and 177 to 185). The other two were not
+  re-cited a second time. The cell wall statement is **dropped** (also row 9's case above). Draft row
+  109 goes **back to its earlier wording** and stays an unusable draft.
+- **Spend.** The record stands at US$1.0870 of US$5.00. That counts US$0.1729 for two failed calls at
+  their worst case: one that never left the machine and the Gemini call that was refused.

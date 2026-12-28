@@ -396,11 +396,11 @@ DfE-B2.2.2 and 2.4.1 to 2.4.4, three each. The owner approved all 15 on 2026-12-
 made up for the question. Why heat and moving air speed up transpiration is left out: those fact rows
 are still drafts.
 
-Three points come from the product owner's review of the set (2026-12-27), not from a verified fact
-row, and have not had the two-model check: glucose is converted to sucrose for transport, and sucrose
-is the main sugar in phloem (2-4-1-0102); stomata open wider in brighter light (2-4-4-0102); humidity
-affects water uptake (2-4-4-0103; row 2-4-4-005 is owner-approved but still a draft). Each needs a
-verified row before its item can be verified.
+Points added in the product owner's review (2026-12-27) now rest on verified rows: glucose is converted
+to sucrose for transport, and sucrose is the main sugar in phloem (2-4-1-0102; rows 2-4-3-006 and
+2-4-3-007); stomata open wider in brighter light (2-4-4-0102; row 2-4-4-007). Still a gap: humidity
+affects water uptake (2-4-4-0103). Row 2-4-4-005 stays a draft: no DfE line names humidity, and the two
+model checks did not agree on a line that covers it. That item cannot be verified yet.
 
 ## Biology set 5: health, infection and the body's defences
 
@@ -409,10 +409,9 @@ DfE-B3.1.1, 3.1.2, 3.2.1, 3.2.3 and 3.2.4, three each. The owner approved all 15
 greenhouse in the questions are made up. Vaccines, medicines and named human infections are left out:
 those fact rows are held until the NHS terms have been checked.
 
-Two points come from the product owner's review of the set (2026-12-27), not from a verified fact row,
-and have not had the two-model check: mucus is moved to the throat and swallowed or coughed out
-(3-2-3-0102); antitoxins are antibodies that bind to and neutralise toxins (3-2-4-0102). Each needs a
-verified row before its item can be verified.
+Points added in the product owner's review (2026-12-27) now rest on verified rows: mucus is moved to
+the throat and swallowed or coughed out (3-2-3-0102; row 3-2-3-004); antitoxins are antibodies that
+bind to and neutralise toxins (3-2-4-0102; row 3-2-4-004).
 
 ## Biology set 6: cell processes
 
@@ -420,12 +419,10 @@ verified row before its item can be verified.
 DfE-B1.1.3, 1.2.2, 1.2.5, 1.3.2 and 1.3.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The incubator setting, the
 seed flasks and the number of fat molecules are made up for the questions.
 
-Three points come from the product owner's review of the set (2026-12-27), not from a verified fact row,
-and have not had the two-model check: obtaining embryonic stem cells can involve destroying an embryo
-(1-2-5-0103); starch is made from glucose molecules (1-3-4-0101); one glycerol with three fatty acids
-describes a fat (triglyceride), not every lipid (1-3-4-0103). Fact rows 1-3-4-001 and 1-3-4-003 are
-worded more broadly and should be tightened. Each point needs a verified row before its item can be
-verified.
+Points added in the product owner's review (2026-12-27) now rest on verified rows: obtaining embryonic
+stem cells can involve destroying an embryo (1-2-5-0103; row 1-2-5-004); starch is made from glucose
+molecules (1-3-4-0101; row 1-3-4-001, reworded); one glycerol with three fatty acids describes a fat
+(triglyceride), not every lipid (1-3-4-0103; row 1-3-4-003, reworded).
 
 ## Biology set 7: defences
 
@@ -433,11 +430,11 @@ verified.
 DfE-B3.1.3 and 3.2.5 to 3.2.9, three each. The owner approved all 18 on 2026-12-28, with changes. Sourced as set 1. The infection study, the hormone figures and
 the mint experiment's result are made up for the questions.
 
-The owner approved these four points on 2026-12-28 for adding to the fact table. They are not verified rows yet: anxiety is accepted beside
-depression (3-1-3-0102); a pregnancy test detects a hormone made when a placenta starts to develop
-(3-2-6-0101); the leaf cuticle is waxy and reduces water loss (3-2-7-0101); the cell wall is made of
-cellulose (3-2-7-0103). Each still needs an exact statement and the two-model
-check before its item can be verified.
+Points the owner approved on 2026-12-28 that now rest on verified rows: anxiety is accepted beside
+depression (3-1-3-0102; row 3-1-3-004); a pregnancy test detects a hormone made by the developing
+placenta (3-2-6-0101; row 3-2-6-004); the leaf cuticle is waxy and reduces water loss (3-2-7-0101; row
+3-2-7-003). Still a gap: the cell wall is made of cellulose (3-2-7-0103). The row was dropped because
+no DfE line covers it, so that item cannot be verified yet.
 
 ## Open
 

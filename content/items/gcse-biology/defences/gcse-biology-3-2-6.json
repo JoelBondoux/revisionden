@@ -34,7 +34,7 @@
     "marks": 1,
     "hint": "When does a placenta develop?",
     "explanation": "Monoclonal antibodies in a pregnancy test bind to a hormone that is found in urine during pregnancy.",
-    "relies_on_facts": ["gcse-biology-fact-3-2-6-001"],
+    "relies_on_facts": ["gcse-biology-fact-3-2-6-001", "gcse-biology-fact-3-2-6-004"],
     "source_ref": "DfE GCSE biology subject content DfE-B3.2.6",
     "checked_by": ["author"],
     "citations": [
@@ -55,7 +55,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-3-2-6-001": "44335060abd563a183cd654cbcd66debe5696aaa62730f829fd96d376dee1296"
+        "gcse-biology-fact-3-2-6-001": "44335060abd563a183cd654cbcd66debe5696aaa62730f829fd96d376dee1296",
+        "gcse-biology-fact-3-2-6-004": "02fe3bccf771d0e6319c23cfd83d95d4c35f8c4ee1ddcd38c1304167d2250270"
       },
       "checks": [
         {

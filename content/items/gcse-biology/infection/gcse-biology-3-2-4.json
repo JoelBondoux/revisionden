@@ -121,7 +121,7 @@
     "marks": 1,
     "hint": "The name tells you what these antibodies work against.",
     "explanation": "Some white blood cells produce antitoxins. These are antibodies that bind to and neutralise toxins released by bacteria.",
-    "relies_on_facts": ["gcse-biology-fact-3-2-4-001"],
+    "relies_on_facts": ["gcse-biology-fact-3-2-4-001", "gcse-biology-fact-3-2-4-004"],
     "source_ref": "DfE GCSE biology subject content DfE-B3.2.4",
     "checked_by": ["author"],
     "citations": [
@@ -142,7 +142,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-3-2-4-001": "35c92139b93bcaeafdb03dcc8eb77445ac8ba05c7769a5afd769cb2801e5b1a5"
+        "gcse-biology-fact-3-2-4-001": "35c92139b93bcaeafdb03dcc8eb77445ac8ba05c7769a5afd769cb2801e5b1a5",
+        "gcse-biology-fact-3-2-4-004": "d62c20175d07d598568ee54b9c86212df5d6998bfa08886e30a162ffd38b9342"
       },
       "checks": [
         {

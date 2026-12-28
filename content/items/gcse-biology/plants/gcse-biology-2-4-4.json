@@ -97,7 +97,7 @@
     "marks": 1,
     "hint": "What do stomata do in bright light, and what can then pass through them more easily?",
     "explanation": "Transpiration is usually faster in brighter light, because the stomata open wider.",
-    "relies_on_facts": ["gcse-biology-fact-2-4-4-002"],
+    "relies_on_facts": ["gcse-biology-fact-2-4-4-002", "gcse-biology-fact-2-4-4-007"],
     "source_ref": "DfE GCSE biology subject content DfE-B2.4.4",
     "checked_by": ["author"],
     "citations": [
@@ -118,7 +118,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-2-4-4-002": "57a3c7b0db359e7804f3d2c9b31828984cd7bda0ec749af170b247b037a75750"
+        "gcse-biology-fact-2-4-4-002": "57a3c7b0db359e7804f3d2c9b31828984cd7bda0ec749af170b247b037a75750",
+        "gcse-biology-fact-2-4-4-007": "707fcb36886c9ccacbbf3197022a576dd3673c839f9d8ac185ac807674fca238"
       },
       "checks": [
         {

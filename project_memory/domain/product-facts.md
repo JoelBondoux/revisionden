@@ -278,19 +278,21 @@ Tags: #product #rules #limits #defaults
 - Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
   in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
   in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). The first table is
-  `content/fact-tables/gcse-biology.json`: 171 rows (12 on the dfe route, 41 official,
-  118 curriculum; the 28 rows with an NHS citation in any role, 14 that rest on the NHS alone and
+  `content/fact-tables/gcse-biology.json`: 180 rows (12 on the dfe route, 41 official,
+  127 curriculum; the 28 rows with an NHS citation in any role, 14 that rest on the NHS alone and
   14 curriculum rows with a partial NHS quote, are `held: true` and can never be used until the solicitor
-  has looked at the NHS terms). The 118 curriculum rows carry both model checks, tied to the
-  row's wording. Every row has a quote-check record: 167 pass; the four rows citing a USGS page
+  has looked at the NHS terms). The 127 curriculum rows carry both model checks, tied to the
+  row's wording. Every row has a quote-check record: 176 pass; the four rows citing a USGS page
   (draft rows 100, 107, 108, 109) fail because that page refuses the tool's fetch (HTTP 403).
   The lead recorded the owner's approval on every row on 2026-12-09 (the owner read draft rows
   1 to 176 in three batches on 2026-12-08, with rows 16, 17, 24, 27, 30, 32, 33, 95, 110 and 138
   in the owner's own wording; each approval is tied to the row's present wording, which was
-  compared word for word with what the owner read). 139 rows are verified; 32 stay draft: the 28
+  compared word for word with what the owner read). Nine rows were added and two reworded (version 2) on
+  2026-12-28 from the owner's reviews of the question sets, with Gemini asked by hand in its app
+  (`gemini:app-by-hand`). 148 rows are verified; 32 stay draft: the 28
   held NHS rows and the four USGS rows. Each
   row keeps its number from the draft list as `draft_row`. The model-check spend record
-  (US$0.8874 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
+  (US$1.0870 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
   `scripts/verify/fact-rows-cli.mjs` now refuses to start without `--ledger <file>`. A
   row has an id `<subject>-fact-...`, a `topic` that is a leaf of that subject's tree, a
   `statement`, a `tier` (a Foundation row is refused on a Higher-only leaf), a `source_route` and
