@@ -75,7 +75,7 @@ test('every row is on the curriculum route, cites only the DfE line it falls und
   );
 });
 
-test('rows 31 to 70, behind the hand-written questions, are drafts that wait for the owner', () => {
+test('rows 31 to 70, behind the hand-written questions, are approved by the owner and still drafts', () => {
   assert.deepEqual(
     newRows.map((r) => r.draft_row),
     [...Array(40).keys()].map((i) => i + 31),

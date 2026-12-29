@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'bonding',
-  approved: false,
+  approved: true,
   counts: { 'gcse-chemistry-2-2-1': 3, 'gcse-chemistry-2-2-2': 6, 'gcse-chemistry-2-2-5': 9 },
   keys: {
     'gcse-chemistry-2-2-1-0101': [1, 'A metal'],
