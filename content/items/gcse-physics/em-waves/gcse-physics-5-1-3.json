@@ -1,0 +1,263 @@
+[
+  {
+    "id": "gcse-physics-5-1-3-0101",
+    "topic": "gcse-physics-5-1-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-5-1-3-lp-order-of-the-spectrum",
+    "expected_seconds": 45,
+    "prompt": "Here are the groups of the electromagnetic spectrum from longest to shortest wavelength, with one missing: radio, microwave, ?, visible, ultra-violet, X-rays, gamma-rays. Which group is missing?",
+    "answer": {
+      "accepted": [
+        "infra-red",
+        "infrared",
+        "infra red",
+        "infra-red waves",
+        "infra-red wave",
+        "infra-red radiation",
+        "infra-red light",
+        "infrared waves",
+        "infrared wave",
+        "infrared radiation",
+        "infrared light",
+        "infra red waves",
+        "infra red wave",
+        "infra red radiation",
+        "infra red light",
+        "it is infra-red",
+        "it's infra-red",
+        "it’s infra-red",
+        "it is infrared",
+        "it's infrared",
+        "it’s infrared",
+        "it is infra red",
+        "it's infra red",
+        "it’s infra red",
+        "IR",
+        "IR waves",
+        "IR radiation"
+      ]
+    },
+    "marks": 1,
+    "hint": "Its wavelengths are just longer than those of red light.",
+    "explanation": "The order from longest to shortest wavelength is radio, microwave, infra-red, visible, ultra-violet, X-rays, gamma-rays. The missing group is infra-red.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text lists the groups in order from long to short wavelengths."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-1-3-0102",
+    "topic": "gcse-physics-5-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-1-3-lp-order-of-the-spectrum",
+    "expected_seconds": 60,
+    "prompt": "Which of these electromagnetic waves has a higher frequency than visible light?",
+    "options": ["Infra-red", "Microwaves", "Radio waves", "Ultra-violet"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Put the groups in order. As the wavelength gets shorter, the frequency gets higher.",
+    "explanation": "From low to high frequency the order is radio, microwave, infra-red, visible, ultra-violet, X-rays, gamma-rays. Only ultra-violet comes after visible light in this list, so it has the higher frequency.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text lists the groups in order from low to high frequencies."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-1-3-0103",
+    "topic": "gcse-physics-5-1-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-1-3-lp-order-of-the-spectrum",
+    "expected_seconds": 60,
+    "prompt": "Which colour of visible light has wavelengths closest to those of infra-red waves?",
+    "answer": {
+      "accepted": [
+        "red",
+        "red light",
+        "the red light",
+        "the colour red",
+        "it is red",
+        "it's red",
+        "it’s red",
+        "it is red light",
+        "red is closest"
+      ]
+    },
+    "marks": 1,
+    "hint": "Infra-red waves have longer wavelengths than visible light. Which end of the visible range is next to them?",
+    "explanation": "Infra-red comes just before visible light in the order from long to short wavelength. Visible light runs from red (longest) to violet (shortest), so red is next to infra-red.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text gives the order of the groups, and of visible light from red to violet, from long to short wavelengths."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-1-3-0104",
+    "topic": "gcse-physics-5-1-3",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-5-1-3-lp-order-of-the-spectrum",
+    "expected_seconds": 90,
+    "prompt": "Three waves have these frequencies: P is 3 × 10¹⁸ Hz, Q is 1 × 10¹⁰ Hz and R is 6 × 10¹⁴ Hz. One is a microwave, one is visible light and one is an X-ray. Which wave is the visible light: P, Q or R?",
+    "answer": {
+      "accepted": [
+        "R",
+        "wave R",
+        "it is R",
+        "it's R",
+        "it’s R",
+        "it is wave R",
+        "R is visible light",
+        "R is the visible light",
+        "R is the visible light wave"
+      ]
+    },
+    "marks": 1,
+    "hint": "Put microwaves, visible light and X-rays in order of frequency first.",
+    "explanation": "In order of rising frequency, the three are microwaves, visible light and X-rays. The frequencies in order are 1 × 10¹⁰ Hz (Q), 6 × 10¹⁴ Hz (R) and 3 × 10¹⁸ Hz (P). Visible light is the middle one, so it is R.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text lists the groups in order from low to high frequencies. The three frequencies are given in the question, and only their order is needed."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]

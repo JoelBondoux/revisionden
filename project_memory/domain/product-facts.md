@@ -473,6 +473,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   definition result (decision 0008) in the owner's exact words of 2026-12-23; the DfE document names
   the distinction but does not define it. The owner's sign-off is recorded as a `human-approval`
   check, so it is verified. Do not reword it without the owner.
+- GCSE Physics waves in matter (S8, 2026-12-29): 13 draft items in `content/items/gcse-physics/waves/` on
+  leaves `gcse-physics-4-1-1` (5), `-4-1-2` (4) and `-4-1-3` (4), all in Combined Science too, reworked from
+  pull request 1131. They rest on two more definition results, `gcse-physics-result-wave-quantities` and `gcse-physics-result-transverse-and-longitudinal`.
+  The owner approved all 13 and both definitions on 2026-12-29. The definitions stay drafts until the quote
+  checker has been run on them.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
   definition-route standard result: "When an object slows down, its acceleration in the direction
   it is moving is negative. Its deceleration is the size of that acceleration, written as a
@@ -710,6 +715,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     NASA; 241, percentiles, from the Treasury's Green Book). A set lists calculations that need no fact row in `noFact`.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
+- GCSE Physics questions reworked from pull request 1131 (from 2026-12-29; the owner decided to fix its
+  science and French questions, and that pull request is not merged): small hand-written sets under the
+  same rules as the other physics understanding sets.
+  - Electromagnetic waves: 14 draft items in `content/items/gcse-physics/em-waves/` on leaves
+    `gcse-physics-5-1-2` (4), `-5-1-3` (4), `-5-2-2` (3, Higher) and `-5-2-4` (3), all in Combined
+    Science too. The owner approved all 14 on 2026-12-29. The quote checker still has to be run on them, and the
+    uses of each group still need a source.
 - GCSE French (S10, 2026-12-29): topic list `content/topic-trees/gcse-french-aqa.json` (4 units, 9
   topics) built from the DfE subject content, with AQA as a label only. Set 1, nouns and articles: 12 draft
   items in `content/items/gcse-french/nouns-articles.json`, reworked from 4 drafts in pull request 1131,

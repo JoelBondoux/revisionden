@@ -129,6 +129,22 @@ How each tree is made (the same for all three sciences):
 The Combined Science subject (how it draws on the three
 trees) is not built yet either; the proposal is `docs/design/combined-science.md`.
 
+## Physics set: waves in matter
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/waves/`: DfE-P4.1.1 (5),
+4.1.2 (4) and 4.1.3 (4). The owner approved all 13 on 2026-12-29. They replace three drafts from pull
+request 1131 (wave-properties-01, -02 and -04), which is not merged.
+
+- **Two new definition results** (decision 0008), because the DfE names these ideas (pages 37 and 38) but
+  does not define them: `gcse-physics-result-wave-quantities` (amplitude, wavelength, frequency, period)
+  and `gcse-physics-result-transverse-and-longitudinal`. The owner approved the exact
+  words of both on 2026-12-29; they stay drafts until the quote check has been run. The nine questions on 4.1.1 and 4.1.2 rest on them.
+- For 4.1.3 the DfE line itself states that ripples and sound travel while the water and air do not.
+- The distances, times and frequencies, and how rock moves in a P wave, are given in the questions.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or the two definitions: the session could not
+  reach the DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics equations (`content/standard-results/gcse-physics.json`, 2026-12-08)
 
 - The 28 equations of DfE Appendix 1, "Equations in physics", as shared standard results on the
@@ -409,6 +425,26 @@ speeds (rest of DfE-P3.1.2).
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: electromagnetic waves
+
+**14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/em-waves/`:
+DfE-P5.1.2 (4), 5.1.3 (4), 5.2.2 (3, Higher) and 5.2.4 (3). The owner approved all 14 on 2026-12-29. They replace four drafts from pull request
+1131 (em-spectrum-01 to -04), which is not merged. The DfE lines state the facts tested: the waves are
+transverse, share one velocity in space and carry energy from source to absorber; the groups in order;
+radio waves and oscillations in circuits; the three groups with hazards. No new definition is needed.
+
+- Each quote is word for word a quote already checked in the DfE document (the topic tree and the
+  equation results), and a test holds it to that. The quote checker itself has **not** been run on these
+  items: the session that wrote them could not reach the DfE document. Run `pnpm content:quote-check`
+  before any release.
+- The pulse times and distances, the three frequencies in 5-1-3-0104 and the transmitter's frequency
+  are given in the questions.
+- Too much of any group can heat the body, so each hazard question also points to its answer by
+  wavelength or frequency.
+
+**Gap, no source yet, so no question:** the practical uses of each group (first half of DfE-P5.2.4). The
+DfE line asks for examples but gives none.
 
 ## Biology set 1: cells and cell division
 
