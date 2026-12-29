@@ -1,10 +1,12 @@
 import { useId, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import type { Diagram } from '@revisionden/core';
 import { BackIcon } from '../../components/icons';
 import { LinkButton } from '../../components/links';
 import { LoadingOrError } from '../../api/LoadingOrError';
 import { useApiResource } from '../../api/useApiResource';
 import { Button } from '../../components/Button';
+import { ShownDiagram } from '../../components/DiagramFigure';
 import { MathText } from '../../components/MathText';
 import { Pill } from '../../components/Pill';
 import { ConfirmError } from './ConfirmError';
@@ -155,6 +157,7 @@ function SampledItemCard({
   const [confirming, setConfirming] = useState(false);
   const citations = (item.snapshot.citations as Citation[] | undefined) ?? [];
   const scheme = markSchemeLines(item.snapshot);
+  const diagram = item.snapshot.diagram_detail as Diagram | undefined;
   const exemplars = (item.snapshot.exemplars as Exemplar[] | undefined) ?? [];
   const checks = (item.snapshot.verification as { checks?: Check[] } | undefined)?.checks ?? [];
   return (
@@ -176,6 +179,13 @@ function SampledItemCard({
           </div>
         ))}
       </dl>
+      {diagram && (
+        <>
+          <h3>Diagram</h3>
+          <ShownDiagram of={{ diagram }} />
+          <p>Read out as: {diagram.alt}</p>
+        </>
+      )}
       {scheme.length > 0 && (
         <>
           <h3>Mark scheme</h3>

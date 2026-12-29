@@ -22,7 +22,7 @@ describe('the framed avatar', () => {
     expect(clip.querySelector('rect')).not.toBeNull(); // everything above the disc's middle
     expect(clip.querySelector('circle')).not.toBeNull(); // the disc below it
     const figure = container.querySelector('[data-frame="figure"]') as HTMLElement;
-    expect(figure.style.clipPath).toBe(`url(#${clip.id})`);
+    expect(figure.style.clipPath.replaceAll('"', '')).toBe(`url(#${clip.id})`);
   });
 
   it('is decorative, and keeps E9 motion (idle unless still is asked for)', () => {

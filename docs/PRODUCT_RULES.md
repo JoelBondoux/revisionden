@@ -571,6 +571,10 @@ with a check constraint). It appears in the family data download. Existing enrol
   right in Learn and Test mode, and in Learn mode the note is shown under the feedback and read
   aloud; Test mode shows no feedback, so no note. For now the content validator allows only the
   exact negative of the stored value (not for 0), so it cannot be used to widen marking in general.
+- **Bearings (owner ruling 2026-12-29):** a numeric item whose answer is a bearing sets
+  `answer.bearing: true`. The question asks for three figures whenever the answer is under 100°, and
+  the answer is shown as 035°. A typed `35` is still right, with a short note in Learn mode:
+  "Bearings are written with three figures, so write 035°." The content validator holds all of this.
 - **Answer form**: when the question asks for the answer in a form, the numeric item sets
   `answer.form` (`inForm` and `indexForm` in `packages/core/src/answer-format.ts`; the maths
   engine uses the same names for worked maths, T2), and the answer must be in that form as well
@@ -775,6 +779,17 @@ Centre at (0, 0). Dashed line y = x."). Exactly one mark is drawn, at the start.
 buttons are EndButtons: at the grid's edge a button is marked ended and keeps focus. The "y = x"
 label and the axis names stay clear of the line, the grid's numbers and the edge in both fonts.
 A13, G11 and G24 are left out: only one item each has an answer inside the grid.
+AP16 adds an outcome grid (`packages/core/src/interactive/outcome-grid.ts`) for P7 (0101, 0105,
+0106), under the same one-topic weak-spot rule and only while drafts are served. The grid holds every
+outcome of the item's two dice, coin and dice, or two spinners; each shows its total, its product or
+both results, worked out from its row and column. The pupil taps outcomes to mark or unmark them. It
+is right when every outcome the item asks for is marked and no other (`judge`). Before Check, Pip only
+counts the marks, the same for right and wrong ones; after a miss the marks stay and Pip gives the
+item's own hint. Solved shows the item's explanation. A marked outcome has a thick border, an
+underline and a tick, never colour alone. The grid is one tab stop, moved with the arrow keys, Home
+and End. Outcomes are at least 44 × 44 px from 390 px wide; at 320 px they stay 44 px tall but are
+narrower. The lesson response carries `outcomeGrid`; nothing is stored per move.
+
 AP15 serves P2 (expected outcomes) on the bar model, under the same one-topic weak-spot rule and
 only while drafts are served: 0101 (a fair dice rolled 120 times, how many 6s), 0103 (a fair coin
 flipped 90 times, how many heads) and 0104 (3 red and 7 blue counters, 50 draws with replacement,
@@ -2016,6 +2031,7 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   "SQL query, 3 lines") and read line
   by line in words, with each line's indentation ("Line 3, indented: …"); symbols are read as
   words (`!=` "is not equal to", `←` "becomes") and brackets, quotes and colons are not read.
+  A question's diagram is read after its prompt, as "Diagram: " and its words (DG).
   What is shown and what is read come from one place each (`ShownProgram`, `programSpeech`), used
   for every item type in the lesson, the starting test (which now has Read aloud too, options in
   the order shown) and Cards; a test runs every type on every surface.
@@ -2066,6 +2082,10 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
     11 lines, so a 30-line program still leaves the answer and Check on one 390 × 844 screen. On
     Cards the program sits under the card (not on it, which turns on a tap) and stays after the
     turn.
+  - Diagrams in questions (DG, `docs/DIAGRAMS.md`): under the prompt, as wide as the card up to
+    400 px and at most 24% of the screen's height (never under 180 px), with the prompt a little
+    smaller, so a usual question with a diagram keeps its answer and Check on one 390 × 844 screen.
+    On Cards the diagram sits under the card, like a program.
   - Contained scrollers are allowed (lead ruling, 2026-11-26): a row of chips or badges that
     scrolls sideways, or a list inside a card that scrolls up and down. The page itself never
     scrolls sideways. Sideways rows use scroll snap and an edge fade that shows there is more,

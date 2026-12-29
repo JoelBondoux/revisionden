@@ -17617,6 +17617,131 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-biology-fact-5-2-5-001",
+      "draft_row": 240,
+      "topic": "gcse-biology-5-2-5",
+      "statement": "For a small light source, light intensity is inversely proportional to the square of the distance from the source. If the distance doubles, the light intensity falls to a quarter.",
+      "tier": "higher",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "NASA Goddard Space Flight Center, Space Math",
+          "title": "Exploring Light Brightness and the Inverse-Square Law",
+          "document_ref": "IRAD activity 3, archived PDF, read 2026-12-29",
+          "url": "https://science.gsfc.nasa.gov/attic/spacemath.gsfc.nasa.gov/IRAD/IRAD-3.pdf",
+          "location": "First paragraph (page 1)",
+          "quote": "the same amount of light energy passes through 4 times the area that it did at the closer distance, so its brightness will 4 times fainter. This is called the Inverse-Square Law.",
+          "retrieved_at": "2026-12-29"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Photosynthesis (page 16)",
+          "quote": "understand and use inverse proportion – the inverse square law and light intensity in the context of factors affecting photosynthesis.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T18:18:12Z",
+            "notes": "citation 1: found on page 1; citation 2: found on page 16",
+            "quotes_sha256": "43ade15ad53c47eafaf00c8629222d9b47ae1600bb8047b298f36e1b304b8578"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T17:53:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 1 of two facts for the calculations set, in this exact wording.",
+            "statement_sha256": "2112401262429f5a396ed4bf686b878ad5180affa5ca05109c0bdd7d7daae666"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-biology-fact-2-5-5-001",
+      "draft_row": 241,
+      "topic": "gcse-biology-2-5-5",
+      "statement": "A percentile shows a value's position in a group arranged in order of size. A value at the 90th percentile is higher than about 90% of the values in the group.",
+      "tier": "foundation",
+      "source_route": "official",
+      "citations": [
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "HM Treasury",
+          "title": "The Green Book",
+          "document_ref": "2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf",
+          "location": "Chapter 6: Shortlist appraisal, paragraph 6.71 (page 43, PDF page 49)",
+          "quote": "This is the value below which 90% of the observations of a particular data point will typically fall.",
+          "retrieved_at": "2026-12-29"
+        },
+        {
+          "role": "states",
+          "source_type": "other_authoritative",
+          "publisher": "HM Treasury",
+          "title": "The Green Book",
+          "document_ref": "2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf",
+          "location": "Chapter 6: Shortlist appraisal, paragraph 6.71 (page 43, PDF page 49)",
+          "quote": "arrange them in order from lowest cost to highest cost. The practitioner would then choose the road that is at the 90th percentile of roads on that list.",
+          "retrieved_at": "2026-12-29"
+        },
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Biology: Transport systems (page 12)",
+          "quote": "use percentiles and calculate percentage gain and loss of mass (1c).",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T18:17:06Z",
+            "notes": "citation 1: found on page 49; citation 2: found on page 49; citation 3: found on page 12",
+            "quotes_sha256": "d106fc11695a33c1e851b659ae16ffdb2ceac7fe4a7218805eb76989c6b246cd"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T17:53:50Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 2 of two facts for the calculations set, in this exact wording.",
+            "statement_sha256": "e5ea03814fc1382f96a4f1ce98228335ebc7f5bac162e49160f1e6d29c393125"
+          }
+        ]
+      }
     }
   ]
 }

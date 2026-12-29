@@ -1,0 +1,276 @@
+[
+  {
+    "id": "gcse-chemistry-1-2-2-0101",
+    "topic": "gcse-chemistry-1-2-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-1-2-2-lp-mendeleev-and-isotopes",
+    "expected_seconds": 30,
+    "prompt": "Mendeleev used atomic weight to put the elements in order. What is used to put the elements in order in the modern Periodic Table?",
+    "answer": {
+      "accepted": [
+        "atomic number",
+        "the atomic number",
+        "atomic numbers",
+        "proton number",
+        "the proton number",
+        "number of protons",
+        "the number of protons"
+      ]
+    },
+    "marks": 1,
+    "hint": "It counts one type of particle in the nucleus.",
+    "explanation": "The modern Periodic Table is in order of atomic number, which is the number of protons in the nucleus of each atom.",
+    "relies_on_facts": [
+      "gcse-chemistry-fact-1-2-2-001",
+      "gcse-chemistry-fact-1-2-2-002",
+      "gcse-chemistry-fact-1-1-5-001"
+    ],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-2-001": "33a9cbeb4d25f69df5704569b5bc818614defa7c106ee800f19a6ce5b520251a",
+        "gcse-chemistry-fact-1-2-2-002": "480bd47a58d6fdbf41f944ba6c3b41d24ec59754ccbd989be308acb430f980b7",
+        "gcse-chemistry-fact-1-1-5-001": "8402d7c64ffb090b9056faf5efd588d66bb80f76813c498bec6ba12686790785"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-2-0102",
+    "topic": "gcse-chemistry-1-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-1-2-2-lp-mendeleev-and-isotopes",
+    "expected_seconds": 45,
+    "prompt": "Tellurium has a higher relative atomic mass than iodine, but it comes before iodine in the modern Periodic Table. Which statement about tellurium explains its place?",
+    "options": [
+      "It is more reactive.",
+      "Its atoms have fewer neutrons.",
+      "Its atoms have fewer protons.",
+      "Its atoms have fewer shells."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What does the atomic number of an element count?",
+    "explanation": "The modern Periodic Table is in order of atomic number. Tellurium comes first because its atoms have fewer protons than iodine atoms, even though its relative atomic mass is higher.",
+    "relies_on_facts": ["gcse-chemistry-fact-1-2-2-002", "gcse-chemistry-fact-1-1-5-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-2-002": "480bd47a58d6fdbf41f944ba6c3b41d24ec59754ccbd989be308acb430f980b7",
+        "gcse-chemistry-fact-1-1-5-001": "8402d7c64ffb090b9056faf5efd588d66bb80f76813c498bec6ba12686790785"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-2-0103",
+    "topic": "gcse-chemistry-1-2-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-1-2-2-lp-mendeleev-and-isotopes",
+    "expected_seconds": 90,
+    "prompt": "The most common argon atom has 18 protons and a mass number of 40. The most common potassium atom has 19 protons and a mass number of 39. How many more neutrons does this argon atom have than this potassium atom?",
+    "answer": {
+      "value": "2"
+    },
+    "verify": {
+      "expression": "(40 - 18) - (39 - 19)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 22 or 20", "A1 for 2"],
+    "hint": "Work out the number of neutrons in each atom first.",
+    "explanation": "The argon atom has 40 − 18 = 22 neutrons and the potassium atom has 39 − 19 = 20 neutrons, a difference of 2. These extra neutrons make most argon atoms heavier, although argon has the lower atomic number.",
+    "relies_on_facts": ["gcse-chemistry-fact-1-1-5-001", "gcse-chemistry-fact-1-1-5-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-1-5-001": "8402d7c64ffb090b9056faf5efd588d66bb80f76813c498bec6ba12686790785",
+        "gcse-chemistry-fact-1-1-5-002": "233dcb9b02b983835e6983cdf466326acfee25d009ecee0534a88af2d1155875"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-2-0104",
+    "topic": "gcse-chemistry-1-2-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-1-2-2-lp-mendeleev-and-isotopes",
+    "expected_seconds": 45,
+    "prompt": "Argon comes before potassium in the modern Periodic Table, but argon has a higher relative atomic mass. What is the reason for this?",
+    "options": [
+      "Argon atoms have more protons than potassium atoms.",
+      "Most argon atoms are of its heaviest naturally occurring isotope.",
+      "Argon atoms have more electrons than potassium atoms.",
+      "Most naturally occurring argon atoms have lost some of their electrons."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Relative atomic mass is an average. Which atoms does it depend on?",
+    "explanation": "The relative atomic mass of an element depends on the masses of its isotopes and how much of each there is. Most argon atoms are of its heaviest naturally occurring isotope, argon-40, while most potassium atoms are potassium-39. This gives argon the higher relative atomic mass. Mendeleev did not know about isotopes, so his order by atomic weight did not always fit.",
+    "relies_on_facts": [
+      "gcse-chemistry-fact-1-2-2-001",
+      "gcse-chemistry-fact-1-2-2-003",
+      "gcse-chemistry-fact-1-2-2-004"
+    ],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-2-001": "33a9cbeb4d25f69df5704569b5bc818614defa7c106ee800f19a6ce5b520251a",
+        "gcse-chemistry-fact-1-2-2-003": "d2fc5d3345829536843f54968dc21820902a5b688fb04c8c8d23f413eea6e611",
+        "gcse-chemistry-fact-1-2-2-004": "58de58ae37dea41ed8cb221c5b635d43fb2598a9bd05269f44cd4aab679c5524"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  }
+]

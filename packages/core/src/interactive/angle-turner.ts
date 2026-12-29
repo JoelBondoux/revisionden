@@ -195,54 +195,85 @@ export function givenLabels(task: Turn): (Box & { arc: number })[] {
   });
 }
 
+type Point = readonly [number, number];
+
 /** Whether a point lies inside a box grown by a margin. */
 const inside = (b: Box, [x, y]: readonly [number, number], m = 2) =>
   Math.abs(x - b.x) <= b.hw + m && Math.abs(y - b.y) <= b.hh + m;
+
+/** A line, arm or arc as the points sampled along it. */
+interface Stroke {
+  name: string;
+  points: Point[];
+}
+
+/** What is drawn at this x, worked out once so that many label spots can be tried against it. */
+function drawn(task: Turn, x: number) {
+  const centre: Point = [CENTRE, CENTRE];
+  const along = (to: Point, name: string): Stroke => {
+    const points: Point[] = [];
+    for (let t = 0; t <= 1; t += 1 / 80)
+      points.push([centre[0] + (to[0] - centre[0]) * t, centre[1] + (to[1] - centre[1]) * t]);
+    return { name, points };
+  };
+  const arcAlong = (from: number, size: number, r: number, name: string): Stroke => {
+    const points: Point[] = [];
+    for (let d = 0; d <= size; d += 1) points.push(point(from + d, r));
+    return { name, points };
+  };
+  const handle = point(pupilArm(task, x), ARM);
+  return {
+    lines: [
+      ...arms(task).map((direction) => along(point(direction, ARM), 'a line')),
+      along(handle, 'your arm'),
+    ],
+    // The handle, a circle at the end of the arm, and the dot at the centre.
+    circles: [
+      { at: handle, r: 16, name: 'your handle' },
+      { at: centre, r: 6, name: 'the centre' },
+    ],
+    arcs: [
+      ...givenArcs(task).map(({ from, size, r }) => arcAlong(from, size, r, 'an arc')),
+      arcAlong(xFrom(task), x, X_ARC, 'your arc'),
+    ],
+    labels: givenLabels(task),
+  };
+}
+
+/**
+ * The names of everything in the drawing that a label's box would touch, one at a time, so a
+ * search can give up on a spot at the first.
+ */
+function* touched({ lines, circles, arcs, labels }: ReturnType<typeof drawn>, box: Box) {
+  const touches = ({ points }: Stroke) => points.some((p) => inside(box, p));
+  for (const line of lines) if (touches(line)) yield line.name;
+  for (const { at, r, name } of circles) {
+    const nx = Math.max(box.x - box.hw, Math.min(at[0], box.x + box.hw));
+    const ny = Math.max(box.y - box.hh, Math.min(at[1], box.y + box.hh));
+    if (Math.hypot(at[0] - nx, at[1] - ny) < r + 2) yield name;
+  }
+  for (const arc of arcs) if (touches(arc)) yield arc.name;
+  for (const l of labels)
+    if (
+      l.text !== box.text &&
+      Math.abs(l.x - box.x) < l.hw + box.hw + LABEL_GAP &&
+      Math.abs(l.y - box.y) < l.hh + box.hh + LABEL_GAP
+    )
+      yield 'the ' + l.text + ' label';
+  const lo = -PAD + 1;
+  const hi = SIZE + PAD - 1;
+  if (box.x - box.hw < lo || box.x + box.hw > hi || box.y - box.hh < lo || box.y + box.hh > hi)
+    yield 'the edge';
+}
 
 /**
  * Everything a label's box would touch at this x: a line or arm, the pupil's arm, an arc, the
  * handle, a given label, or the edge of the drawing's room. Sampled finely, so it is plain and
  * testable; an empty list means the spot is clear.
  */
-export function clashes(task: Turn, x: number, box: Box): string[] {
-  const found: string[] = [];
-  const along = (from: readonly [number, number], to: readonly [number, number], name: string) => {
-    for (let t = 0; t <= 1; t += 1 / 80)
-      if (inside(box, [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t]))
-        return void found.push(name);
-  };
-  const arcAlong = (from: number, size: number, r: number, name: string) => {
-    for (let d = 0; d <= size; d += 1)
-      if (inside(box, point(from + d, r))) return void found.push(name);
-  };
-  const centre = [CENTRE, CENTRE] as const;
-  for (const direction of arms(task)) along(centre, point(direction, ARM), 'a line');
-  const pupil = pupilArm(task, x);
-  along(centre, point(pupil, ARM), 'your arm');
-  // The handle, a circle at the end of the arm, and the dot at the centre.
-  for (const [cx, cy, r, name] of [
-    [...point(pupil, ARM), 16, 'your handle'],
-    [CENTRE, CENTRE, 6, 'the centre'],
-  ] as const) {
-    const nx = Math.max(box.x - box.hw, Math.min(cx, box.x + box.hw));
-    const ny = Math.max(box.y - box.hh, Math.min(cy, box.y + box.hh));
-    if (Math.hypot(cx - nx, cy - ny) < r + 2) found.push(name);
-  }
-  for (const { from, size, r } of givenArcs(task)) arcAlong(from, size, r, 'an arc');
-  arcAlong(xFrom(task), x, X_ARC, 'your arc');
-  for (const l of givenLabels(task))
-    if (
-      l.text !== box.text &&
-      Math.abs(l.x - box.x) < l.hw + box.hw + LABEL_GAP &&
-      Math.abs(l.y - box.y) < l.hh + box.hh + LABEL_GAP
-    )
-      found.push('the ' + l.text + ' label');
-  const lo = -PAD + 1;
-  const hi = SIZE + PAD - 1;
-  if (box.x - box.hw < lo || box.x + box.hw > hi || box.y - box.hh < lo || box.y + box.hh > hi)
-    found.push('the edge');
-  return found;
-}
+export const clashes = (task: Turn, x: number, box: Box): string[] => [
+  ...touched(drawn(task, x), box),
+];
 
 /**
  * Where x's label goes: the clear spot nearest its ideal place on the middle of its angle,
@@ -251,15 +282,17 @@ export function clashes(task: Turn, x: number, box: Box): string[] {
 export function xLabelSpot(task: Turn, x: number): Box | undefined {
   const hw = halfWidth('x');
   const ideal = point(xFrom(task) + x / 2, labelDistance(x, Math.hypot(hw, HALF_HEIGHT), X_ARC));
-  const spots: Box[] = [];
+  // How far each spot is from the ideal is worked out once, not on every comparison of the sort.
+  const spots: { spot: Box; away: number }[] = [];
   for (let t = 1; t < 32; t++)
     for (let d = 20; d <= ARM + 40; d += 2) {
       const [px, py] = point(xFrom(task) + (x * t) / 32, d);
-      spots.push({ x: px, y: py, hw, hh: HALF_HEIGHT, text: 'x' });
+      spots.push({
+        spot: { x: px, y: py, hw, hh: HALF_HEIGHT, text: 'x' },
+        away: Math.hypot(px - ideal[0], py - ideal[1]),
+      });
     }
-  spots.sort(
-    (a, b) =>
-      Math.hypot(a.x - ideal[0], a.y - ideal[1]) - Math.hypot(b.x - ideal[0], b.y - ideal[1]),
-  );
-  return spots.find((spot) => clashes(task, x, spot).length === 0);
+  spots.sort((a, b) => a.away - b.away);
+  const drawing = drawn(task, x);
+  return spots.find(({ spot }) => touched(drawing, spot).next().done)?.spot;
 }

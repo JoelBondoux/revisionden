@@ -364,6 +364,34 @@ verified. DfE-P3.1.1 rests on it, and so do the questions about changing velocit
 circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
 velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
 
+## Physics set 4b: describing motion
+
+**12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.2
+(6, three for each of its two learning points), 3.1.4 (3) and 3.4.1 (3). The owner approved all 12 on
+2026-12-29. The calculations rest on the
+DfE GCSE text. The DfE names the values to recall in 3.1.2 but does not give them, so the lead
+cleared these three documents the same day:
+
+- **Free fall, about 9.8 m/s²: Rail Accident Investigation Branch, "Derailment of a freight train at
+  Carrbridge, Badenoch and Strathspey, 4 January 2010", Report 03/2011** (footnote 17, page 24).
+  © Crown copyright 2011. Its own terms, page 2: "You may re-use this document/publication (not
+  including departmental or agency logos) free of charge in any format or medium. You must re-use it
+  accurately and not in a misleading context. The material must be acknowledged as Crown copyright
+  and you must give the title of the source publication." The footnote is the report's own text, not
+  third-party material. 9.81 and 10 are also marked right, and 9.8 and 10 are never rival options.
+- **Walking, about 1.3 m/s: Department for Transport, "Journey Time Statistics: Notes and
+  Definitions"** (2019, page 5, 4.8 km/h). The figure is an assumption used in modelling, not a
+  measurement. Open Government Licence v3.0 from the gov.uk site terms; the PDF prints no licence.
+- **Cycling, about 4.5 to 6.7 m/s: Department for Transport, "Cycle Infrastructure Design", LTN 1/20**
+  (paragraph 5.1.2, PDF page 39, printed page 40, 10 to 15 mph in towns). Open Government Licence
+  v3.0. Cited as two exact quotes, because the sentence is split across a line.
+
+**Not allowed: Traffic Signs Manual chapter 6** (walking at 1.2 m/s). Its own terms allow
+non-commercial use only.
+
+**Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
+speeds (rest of DfE-P3.1.2).
+
 ## Biology set 1: cells and cell division
 
 **12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,
@@ -460,6 +488,57 @@ for cell walls (5-1-2-0101 and -0103; row 5-1-2-002).
 
 DfE-B5.1.4, factors limiting the rate together (Higher only), now has a fact row (5-1-4-001) but no
 questions yet.
+
+## Biology calculations set: areas, ratios, percentages and the inverse square law
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/calculations/`:
+DfE-B1.4.5, 2.5.1, 2.5.5 and 5.2.5 (Higher only), three each. The owner approved all 12 on 2026-12-29,
+with 1-4-5-0103 reworded to ask about colonies. They rework six drafts from pull request 1131. All
+measurements are made up for the questions. Five items need only the figures given, so they rest on no fact row; the other seven rest on verified rows.
+
+The quote check passed on all 12 (2026-12-29). `gcse-biology-2-5-1-0103` compares 1 cm and 3 cm cubes,
+because the first version used the same 2 cm cube as `gcse-biology-2-2-1-0101`.
+
+The DfE lines name the inverse square law and percentiles without stating them, so two fact rows were
+added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`, from NASA (which names the law and states the doubling case), and
+`gcse-biology-fact-2-5-5-001`, stated by the Treasury's Green Book. `gcse-biology-2-5-5-0103` and the
+three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
+percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.
+
+## Chemistry set 1: atomic structure
+
+**16 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/atomic-structure/`:
+DfE-C1.1.1 (3), 1.1.3 (4), 1.1.4 (3) and 1.1.5 (6: three on atoms and isotopes, three on ions). They
+replace eight drafts made with another AI tool (pull request 1131, not merged). The owner approved the questions and their facts on 2026-12-29.
+
+- DfE-C1.1.1 states its own facts (charge of the nucleus and electrons, size and mass of the nucleus),
+  so its questions rest on that line alone.
+- The other lines name their topic without stating the facts. The facts are 12 new draft rows (31 to 42) in `content/fact-tables/gcse-chemistry.json`, curriculum route. They still need the two model checks and the fact quote check, so no item that names one can be verified yet.
+- Every citation is copied word for word from the topic tree, whose quotes were checked on 2026-12-08,
+  and a test keeps them the same. The quote check of the items themselves has not been run: the
+  session that wrote them could not reach the DfE document.
+- The model atom (nucleus 2 mm, atom 10 000 times as wide) is made up for the question. Atomic numbers
+  and mass numbers are given in the questions.
+
+## Chemistry set 2: the Periodic Table
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/periodic-table/`:
+DfE-C1.2.2 (4) and 1.2.6 (9: three each on Groups 0, 1 and 7). They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (43 to 53), and some rows of set 1.
+- The mass numbers of argon and potassium, and the boiling points of argon and xenon, are given in the
+  questions. The boiling points, the krypton value and the comparisons of tellurium with iodine are
+  from general knowledge and have no citation yet.
+
+## Chemistry set 3: bonding
+
+**18 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/bonding/`:
+DfE-C2.2.1 (3), 2.2.2 (6: three each on ionic and covalent bonds) and 2.2.5 (9: three each on ionic
+compounds, simple molecules and metals). They replace six drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 17 new draft rows (54 to 70), and some rows of sets 1 and 2.
+- The melting points are given in the questions. They are from general knowledge and have no citation
+  yet, like the statement that diamond is a giant covalent structure (2-2-1-0103).
 
 ## Open
 

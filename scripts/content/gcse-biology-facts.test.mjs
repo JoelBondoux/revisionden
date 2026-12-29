@@ -1,9 +1,9 @@
-// The real GCSE Biology fact table (S8): 234 rows. The first 171 were reviewed by the owner in three batches
+// The real GCSE Biology fact table (S8): 236 rows. The first 171 were reviewed by the owner in three batches
 // and model-checked on 2026-12-09 (docs/drafts/biology-fact-rows-model-check.md). The owner's
 // approvals were recorded by the lead on 2026-12-09, never by a build session. Nine rows were
 // added and two reworded on 2026-12-28 from the owner's reviews of the question sets, and 26 more
 // (the nervous system, reflexes, the eye and photosynthesis) later that day. Another 28 (light
-// in the eye, photosynthesis, the brain, hormones and homeostasis) came on 2026-12-29: 202 rows are
+// in the eye, photosynthesis, the brain, hormones and homeostasis) and two (percentiles and the inverse square law) came on 2026-12-29: 204 rows are
 // verified; the 28 held NHS-cited rows and the four USGS rows stay draft.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -41,6 +41,7 @@ const PERMITTED = [
   'training.seer.cancer.gov',
   'www.usgs.gov',
   'www.niddk.nih.gov',
+  'science.gsfc.nasa.gov',
 ];
 
 test('the biology fact table is valid content', async () => {
@@ -48,15 +49,15 @@ test('the biology fact table is valid content', async () => {
   assert.deepEqual(await validateContent(content, {}), []);
 });
 
-test('it has 234 rows: 12 stated by the DfE, 56 by another official source, 166 curriculum-cited', () => {
-  assert.equal(rows.length, 234);
+test('it has 236 rows: 12 stated by the DfE, 58 by another official source, 166 curriculum-cited', () => {
+  assert.equal(rows.length, 236);
   assert.deepEqual(
     count(rows, (r) => r.source_route),
-    { official: 56, curriculum: 166, dfe: 12 },
+    { official: 58, curriculum: 166, dfe: 12 },
   );
   assert.deepEqual(
     count(rows, (r) => r.tier),
-    { foundation: 214, higher: 20 },
+    { foundation: 215, higher: 21 },
   );
 });
 
@@ -71,7 +72,7 @@ test("every row carries the owner's approval of its present wording, recorded by
   }
 });
 
-test('202 rows are verified; the 28 held NHS rows and the four USGS rows stay draft and unusable', () => {
+test('204 rows are verified; the 28 held NHS rows and the four USGS rows stay draft and unusable', () => {
   const draft = rows.filter((r) => r.verification.status === 'draft');
   assert.deepEqual(
     draft.map((r) => r.draft_row),
@@ -79,7 +80,7 @@ test('202 rows are verified; the 28 held NHS rows and the four USGS rows stay dr
   );
   assert.equal(draft.length, 32);
   const verified = rows.filter((r) => r.verification.status === 'verified');
-  assert.equal(verified.length, 202);
+  assert.equal(verified.length, 204);
   assert.deepEqual(
     // Only this table: other subjects' fact tables have their own tests.
     usableFactRows({ factTables: [table] }).map((r) => r.id),
@@ -89,9 +90,9 @@ test('202 rows are verified; the 28 held NHS rows and the four USGS rows stay dr
 
 test('each row keeps the number the owner read it under, and the five dropped rows are not here', () => {
   const numbers = rows.map((r) => r.draft_row);
-  assert.equal(new Set(numbers).size, 234);
+  assert.equal(new Set(numbers).size, 236);
   for (const dropped of [9, 64, 67, 121, 122]) assert.ok(!numbers.includes(dropped), `${dropped}`);
-  assert.ok(numbers.every((n) => n >= 1 && n <= 239));
+  assert.ok(numbers.every((n) => n >= 1 && n <= 241));
   for (const r of rows) {
     assert.ok(r.id.startsWith(`${r.topic.replace('gcse-biology-', 'gcse-biology-fact-')}-`), r.id);
   }
