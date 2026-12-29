@@ -651,6 +651,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     the verification pipeline runs.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
+- GCSE French (S10, 2026-12-29): topic list `content/topic-trees/gcse-french-aqa.json` (4 units, 9
+  topics) built from the DfE subject content, with AQA as a label only. Set 1, nouns and articles: 12 draft
+  items in `content/items/gcse-french/nouns-articles.json`, reworked from 4 drafts in pull request 1131,
+  waiting for the owner's approval. A missing accent is accepted in typed answers; a wrong article or
+  ending is not. Record: `docs/sourcing/gcse-french.md`.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
