@@ -10,6 +10,7 @@ import {
 } from '../../packages/core/src/live-expected.ts';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
+import { diagramErrors, pairErrors } from './diagrams/rules.mjs';
 import { factHash, factTableErrors } from './fact-tables.mjs';
 import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
@@ -42,7 +43,7 @@ const SCHEMA_FOR = {
 };
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
-const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
+const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model', 'balance']);
 // Items whose answer the maths engine works out: the maths types, and multiple choice that carries
 // engine claims for its options (S7, verify.mode: "matrix").
 const engineWorked = (item) =>
@@ -435,7 +436,7 @@ function linkErrors(content) {
   const topics = new Map();
   const points = new Map();
   const markSchemes = new Set();
-  const diagrams = new Set();
+  const diagrams = new Map();
 
   for (const { file, data } of content.subjects) {
     claim(data.id, file);
@@ -449,7 +450,8 @@ function linkErrors(content) {
   }
   for (const { file, data } of content.diagrams ?? []) {
     claim(data.id, file);
-    diagrams.add(data.id);
+    diagrams.set(data.id, data);
+    for (const message of diagramErrors(data)) errors.push({ file, id: data.id, message });
   }
   for (const { file, data } of content.topicTrees) {
     claim(data.id, file);
@@ -499,8 +501,10 @@ function linkErrors(content) {
         }
       }
     }
-    if (item.diagram_ref && !diagrams.has(item.diagram_ref)) {
-      fail(`diagram ${item.diagram_ref} does not exist`);
+    if (item.diagram_ref) {
+      const diagram = diagrams.get(item.diagram_ref);
+      if (diagram) pairErrors(item, diagram).forEach(fail);
+      else fail(`diagram ${item.diagram_ref} does not exist`);
     }
     if (item.type === 'multiple_choice' && item.answer.option >= item.options.length) {
       fail(`answer option ${item.answer.option} is not one of the ${item.options.length} options`);
@@ -516,11 +520,31 @@ function linkErrors(content) {
     codeErrors(item).forEach(fail);
     hintErrors(item).forEach(fail);
     if (item.type === 'numeric') {
-      [...roundingErrors(item), ...formErrors(item), ...alsoAcceptErrors(item)].forEach(fail);
+      [
+        ...roundingErrors(item),
+        ...formErrors(item),
+        ...alsoAcceptErrors(item),
+        ...bearingErrors(item),
+      ].forEach(fail);
     }
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
+    if (item.type === 'balance') {
+      const original = content.items.find((r) => r.data.id === item.source)?.data;
+      if (
+        !original ||
+        original.topic !== item.topic ||
+        item.prompt !== (original.prompt ?? original.front) ||
+        item.prompt !== 'Solve ' + item.verify.equation ||
+        item.verify.method !== 'solve' ||
+        item.verify.variable !== 'x' ||
+        item.answer.solutions?.length !== 1 ||
+        'x = ' + item.answer.solutions[0] !==
+          (original.back ?? 'x = ' + original.answer?.solutions?.[0])
+      )
+        fail('balance step must match its source equation and answer');
+    }
     if (item.type === 'area_model') areaModelErrors(item).forEach(fail);
-    if (item.type === 'worked_maths') {
+    if (item.type === 'worked_maths' || item.type === 'balance') {
       const wants = SOLUTION_METHODS.has(item.verify.method) ? 'solutions' : 'expression';
       if (!(wants in item.answer))
         fail(`verify method ${item.verify.method} needs answer.${wants}`);
@@ -577,6 +601,26 @@ export function alsoAcceptErrors(item) {
       (entry) =>
         `answer.also_accept value ${entry.value} must be the negative of answer.value ${value} (${negated(value)})`,
     );
+}
+
+// The question asks for a bearing itself, not for a length on a journey that has bearings.
+const ASKS_FOR_BEARING =
+  /\b(?:work out|find|calculate|write down|state|give|what is)\s+(?:the|its|their)\s+bearing\b/i;
+
+/** Owner ruling 2026-12-29: a bearing is asked for and shown with three figures (035°). */
+function bearingErrors(item) {
+  const { value, unit, bearing } = item.answer;
+  if (!bearing) {
+    return ASKS_FOR_BEARING.test(item.prompt)
+      ? ['the question asks for a bearing: set answer.bearing to true']
+      : [];
+  }
+  if (unit !== '°' || !/^(0|[1-9]\d*)$/.test(value) || Number(value) > 360) {
+    return ['a bearing answer is a whole number from 0 to 360 with the unit °'];
+  }
+  return Number(value) < 100 && !/three[- ]figure/i.test(item.prompt)
+    ? ['the bearing is under 100°: the question must ask for three figures']
+    : [];
 }
 
 /** A rounded numeric answer: the question says so, the answer says how, and its value is written so. */
@@ -1035,7 +1079,7 @@ export function mathsChecks(items) {
         answer: `(x + ${p})(x + ${q})`,
         form: 'factorised',
       });
-    } else if (item.type === 'worked_maths') {
+    } else if (item.type === 'worked_maths' || item.type === 'balance') {
       const { verify, answer } = item;
       let expected;
       if (roots) {

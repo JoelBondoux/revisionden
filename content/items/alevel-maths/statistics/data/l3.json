@@ -1,0 +1,878 @@
+[
+  {
+    "id": "alevel-maths-l3-0101",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-l3-lp-standard-deviation-of-a-data-set",
+    "expected_seconds": 130,
+    "prompt": "Five values are 3, 7, 8, 10 and 12. Find the variance of the five values. Use variance = Σx²/n - x̄², where x̄ is the mean.",
+    "answer": { "value": "9.2" },
+    "verify": { "expression": "(3^2 + 7^2 + 8^2 + 10^2 + 12^2)/5 - ((3 + 7 + 8 + 10 + 12)/5)^2" },
+    "marks": 3,
+    "hint": "Find the mean first. Then add up the squares of the values, divide by 5, and take away the square of the mean.",
+    "explanation": "Σx = 3 + 7 + 8 + 10 + 12 = 40, so x̄ = 40/5 = 8. Σx² = 9 + 49 + 64 + 100 + 144 = 366. Variance = 366/5 - 8² = 73.2 - 64 = 9.2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The mean of n values is their sum divided by n: x̄ = Σx/n. For a frequency table, x̄ = Σfx/Σf.",
+        "ask": "How is the mean of a set of values found?"
+      },
+      {
+        "statement": "The variance measures spread about the mean. Dividing by n, variance = Σx²/n - x̄²: the mean of the squares minus the square of the mean.",
+        "ask": "How is the variance found from Σx², n and the mean?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:03Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0102",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-l3-lp-standard-deviation-of-a-data-set",
+    "expected_seconds": 160,
+    "prompt": "Six values are 4, 9, 11, 15, 16 and 17. Find the standard deviation of the six values. Use standard deviation = √(Σx²/n - x̄²), where x̄ is the mean. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "4.55", "significant_figures": 3 },
+    "verify": {
+      "expression": "sqrt((4^2 + 9^2 + 11^2 + 15^2 + 16^2 + 17^2)/6 - ((4 + 9 + 11 + 15 + 16 + 17)/6)^2)"
+    },
+    "marks": 4,
+    "hint": "Find the mean, then the sum of the squares. The variance is Σx²/n less the square of the mean; the standard deviation is its square root.",
+    "explanation": "Σx = 72, so x̄ = 72/6 = 12. Σx² = 16 + 81 + 121 + 225 + 256 + 289 = 988. Variance = 988/6 - 12² = 164.66... - 144 = 20.66.... Standard deviation = √20.66... = 4.546..., which is 4.55 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The mean of n values is their sum divided by n: x̄ = Σx/n. For a frequency table, x̄ = Σfx/Σf.",
+        "ask": "How is the mean of a set of values found?"
+      },
+      {
+        "statement": "The variance measures spread about the mean. Dividing by n, variance = Σx²/n - x̄²: the mean of the squares minus the square of the mean.",
+        "ask": "How is the variance found from Σx², n and the mean?"
+      },
+      {
+        "statement": "The standard deviation is the square root of the variance. It is in the same units as the data, and a larger value means the data are more spread out about the mean.",
+        "ask": "What is the standard deviation, and what does a larger value show?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:04Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0103",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-l3-lp-standard-deviation-of-a-data-set",
+    "expected_seconds": 170,
+    "prompt": "The masses, in kilograms, of five parcels are 1.2, 1.5, 1.9, 2.4 and 3.0. Find the standard deviation of the five masses, in kilograms. Use standard deviation = √(Σx²/n - x̄²), where x̄ is the mean. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "0.642", "significant_figures": 3, "unit": "kg" },
+    "verify": {
+      "expression": "sqrt((1.2^2 + 1.5^2 + 1.9^2 + 2.4^2 + 3.0^2)/5 - ((1.2 + 1.5 + 1.9 + 2.4 + 3.0)/5)^2)"
+    },
+    "marks": 4,
+    "hint": "The method is the same with decimals: the mean, then the sum of the squares, then Σx²/n less the square of the mean, then the square root.",
+    "explanation": "Σx = 10, so x̄ = 2. Σx² = 1.44 + 2.25 + 3.61 + 5.76 + 9 = 22.06. Variance = 22.06/5 - 2² = 4.412 - 4 = 0.412. Standard deviation = √0.412 = 0.6418..., which is 0.642 kg to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The mean of n values is their sum divided by n: x̄ = Σx/n. For a frequency table, x̄ = Σfx/Σf.",
+        "ask": "How is the mean of a set of values found?"
+      },
+      {
+        "statement": "The variance measures spread about the mean. Dividing by n, variance = Σx²/n - x̄²: the mean of the squares minus the square of the mean.",
+        "ask": "How is the variance found from Σx², n and the mean?"
+      },
+      {
+        "statement": "The standard deviation is the square root of the variance. It is in the same units as the data, and a larger value means the data are more spread out about the mean.",
+        "ask": "What is the standard deviation, and what does a larger value show?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:06Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0104",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-l3-lp-from-summary-statistics",
+    "expected_seconds": 120,
+    "prompt": "For a set of 20 values of x, Σx = 340 and Σx² = 6100. Find the standard deviation of the values. Use standard deviation = √(Σx²/n - x̄²), where x̄ is the mean.",
+    "answer": { "value": "4" },
+    "verify": { "expression": "sqrt(6100/20 - (340/20)^2)" },
+    "marks": 3,
+    "hint": "Find the mean from Σx and n. Then divide Σx² by n, take away the square of the mean, and take the square root.",
+    "explanation": "x̄ = 340/20 = 17. Variance = 6100/20 - 17² = 305 - 289 = 16. Standard deviation = √16 = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The mean of n values is their sum divided by n: x̄ = Σx/n. For a frequency table, x̄ = Σfx/Σf.",
+        "ask": "How is the mean of a set of values found?"
+      },
+      {
+        "statement": "The variance measures spread about the mean. Dividing by n, variance = Σx²/n - x̄²: the mean of the squares minus the square of the mean.",
+        "ask": "How is the variance found from Σx², n and the mean?"
+      },
+      {
+        "statement": "The standard deviation is the square root of the variance. It is in the same units as the data, and a larger value means the data are more spread out about the mean.",
+        "ask": "What is the standard deviation, and what does a larger value show?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:08Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0105",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-l3-lp-from-summary-statistics",
+    "expected_seconds": 120,
+    "prompt": "For a set of 50 values of x, Σx = 1240 and Σx² = 31800. Find the variance of the values. Use variance = Σx²/n - x̄², where x̄ is the mean.",
+    "answer": { "value": "20.96" },
+    "verify": { "expression": "31800/50 - (1240/50)^2" },
+    "marks": 3,
+    "hint": "Find the mean from Σx and n, then use Σx²/n less the square of the mean. Do not take a square root: the variance is asked for.",
+    "explanation": "x̄ = 1240/50 = 24.8. Variance = 31800/50 - 24.8² = 636 - 615.04 = 20.96.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The mean of n values is their sum divided by n: x̄ = Σx/n. For a frequency table, x̄ = Σfx/Σf.",
+        "ask": "How is the mean of a set of values found?"
+      },
+      {
+        "statement": "The variance measures spread about the mean. Dividing by n, variance = Σx²/n - x̄²: the mean of the squares minus the square of the mean.",
+        "ask": "How is the variance found from Σx², n and the mean?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:09Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0106",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-l3-lp-from-summary-statistics",
+    "expected_seconds": 150,
+    "prompt": "A set of 25 values of x has mean 12 and standard deviation 3, where standard deviation = √(Σx²/n - x̄²) and x̄ is the mean. Find the value of Σx² for the 25 values.",
+    "answer": { "value": "3825" },
+    "verify": { "expression": "25*(3^2 + 12^2)" },
+    "marks": 3,
+    "hint": "Square the standard deviation to get the variance. The variance is Σx²/n less the square of the mean, so rearrange to find Σx²/n first.",
+    "explanation": "Variance = 3² = 9. Since variance = Σx²/n - x̄², Σx²/n = 9 + 12² = 153. So Σx² = 25 × 153 = 3825.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The variance measures spread about the mean. Dividing by n, variance = Σx²/n - x̄²: the mean of the squares minus the square of the mean.",
+        "ask": "How is the variance found from Σx², n and the mean?"
+      },
+      {
+        "statement": "The standard deviation is the square root of the variance. It is in the same units as the data, and a larger value means the data are more spread out about the mean.",
+        "ask": "What is the standard deviation, and what does a larger value show?"
+      },
+      {
+        "statement": "Summary statistics n, Σx and Σx² are enough to find the mean and the standard deviation, and they can be updated: adding or removing a value x changes n by 1, Σx by x and Σx² by x².",
+        "ask": "What happens to the summary statistics when one value is removed?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:11Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0107",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-l3-lp-from-a-frequency-table",
+    "expected_seconds": 130,
+    "prompt": "The number of goals scored in each of 30 matches is recorded: 0 goals in 5 matches, 1 goal in 12 matches, 2 goals in 9 matches, 3 goals in 3 matches and 4 goals in 1 match. Find the mean number of goals per match. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "1.43", "significant_figures": 3 },
+    "verify": { "expression": "(0*5 + 1*12 + 2*9 + 3*3 + 4*1)/(5 + 12 + 9 + 3 + 1)" },
+    "marks": 3,
+    "hint": "Multiply each number of goals by the number of matches it happened in, add these up to get the total goals, and divide by the number of matches.",
+    "explanation": "Σfx = 0 × 5 + 1 × 12 + 2 × 9 + 3 × 3 + 4 × 1 = 43 goals in Σf = 30 matches. Mean = 43/30 = 1.433..., which is 1.43 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The mean of n values is their sum divided by n: x̄ = Σx/n. For a frequency table, x̄ = Σfx/Σf.",
+        "ask": "How is the mean of a set of values found?"
+      },
+      {
+        "statement": "For a frequency table, Σf is the number of values, Σfx is their total and Σfx² is the total of their squares, so variance = Σfx²/Σf - x̄².",
+        "ask": "How is the variance found from a frequency table?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:13Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0108",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-l3-lp-from-a-frequency-table",
+    "expected_seconds": 190,
+    "prompt": "The number of people in each of 20 households is recorded: 2 people in 4 households, 3 people in 10 households, 4 people in 5 households and 5 people in 1 household. Find the standard deviation of the number of people per household. Use standard deviation = √(Σfx²/Σf - x̄²), where x̄ is the mean. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "0.792", "significant_figures": 3 },
+    "verify": {
+      "expression": "sqrt((2^2*4 + 3^2*10 + 4^2*5 + 5^2*1)/(4 + 10 + 5 + 1) - ((2*4 + 3*10 + 4*5 + 5*1)/(4 + 10 + 5 + 1))^2)"
+    },
+    "marks": 5,
+    "hint": "Find Σfx and Σfx² by multiplying each value, and each value squared, by its frequency. Then use the formula with Σf = 20.",
+    "explanation": "Σf = 20. Σfx = 8 + 30 + 20 + 5 = 63, so x̄ = 63/20 = 3.15. Σfx² = 4 × 4 + 9 × 10 + 16 × 5 + 25 × 1 = 16 + 90 + 80 + 25 = 211. Variance = 211/20 - 3.15² = 10.55 - 9.9225 = 0.6275. Standard deviation = √0.6275 = 0.7921..., which is 0.792 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a frequency table, Σf is the number of values, Σfx is their total and Σfx² is the total of their squares, so variance = Σfx²/Σf - x̄².",
+        "ask": "How is the variance found from a frequency table?"
+      },
+      {
+        "statement": "The variance measures spread about the mean. Dividing by n, variance = Σx²/n - x̄²: the mean of the squares minus the square of the mean.",
+        "ask": "How is the variance found from Σx², n and the mean?"
+      },
+      {
+        "statement": "The standard deviation is the square root of the variance. It is in the same units as the data, and a larger value means the data are more spread out about the mean.",
+        "ask": "What is the standard deviation, and what does a larger value show?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:15Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0109",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-l3-lp-from-a-frequency-table",
+    "expected_seconds": 190,
+    "prompt": "A machine fills bags in four sizes. In one hour it fills 6 bags of 10 kg, 9 bags of 20 kg, 12 bags of 30 kg and 3 bags of 40 kg. Find the standard deviation of the masses of these bags, in kilograms. Use standard deviation = √(Σfx²/Σf - x̄²), where x̄ is the mean. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "9.17", "significant_figures": 3, "unit": "kg" },
+    "verify": {
+      "expression": "sqrt((10^2*6 + 20^2*9 + 30^2*12 + 40^2*3)/(6 + 9 + 12 + 3) - ((10*6 + 20*9 + 30*12 + 40*3)/(6 + 9 + 12 + 3))^2)"
+    },
+    "marks": 5,
+    "hint": "Treat the number of bags of each size as a frequency. Find Σf, Σfx and Σfx², then use the formula.",
+    "explanation": "Σf = 30. Σfx = 60 + 180 + 360 + 120 = 720, so x̄ = 720/30 = 24. Σfx² = 100 × 6 + 400 × 9 + 900 × 12 + 1600 × 3 = 600 + 3600 + 10800 + 4800 = 19800. Variance = 19800/30 - 24² = 660 - 576 = 84. Standard deviation = √84 = 9.165..., which is 9.17 kg to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a frequency table, Σf is the number of values, Σfx is their total and Σfx² is the total of their squares, so variance = Σfx²/Σf - x̄².",
+        "ask": "How is the variance found from a frequency table?"
+      },
+      {
+        "statement": "The variance measures spread about the mean. Dividing by n, variance = Σx²/n - x̄²: the mean of the squares minus the square of the mean.",
+        "ask": "How is the variance found from Σx², n and the mean?"
+      },
+      {
+        "statement": "The standard deviation is the square root of the variance. It is in the same units as the data, and a larger value means the data are more spread out about the mean.",
+        "ask": "What is the standard deviation, and what does a larger value show?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:17Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0110",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-l3-lp-interpreting-mean-and-standard-deviation",
+    "expected_seconds": 90,
+    "prompt": "The marks in a test have mean 62 and standard deviation 8. One student scores 80. Find how many standard deviations above the mean this mark is.",
+    "answer": { "value": "2.25" },
+    "verify": { "expression": "(80 - 62)/8" },
+    "marks": 2,
+    "hint": "Find how far the mark is above the mean, then divide by the standard deviation.",
+    "explanation": "The mark is 80 - 62 = 18 above the mean. 18 ÷ 8 = 2.25. The student's mark is 2.25 standard deviations above the mean.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "How unusual a value is can be described by how many standard deviations it lies from the mean: (value - mean) ÷ standard deviation.",
+        "ask": "How is the number of standard deviations a value lies from the mean found?"
+      },
+      {
+        "statement": "The standard deviation is the square root of the variance. It is in the same units as the data, and a larger value means the data are more spread out about the mean.",
+        "ask": "What is the standard deviation, and what does a larger value show?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:18Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0111",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-l3-lp-interpreting-mean-and-standard-deviation",
+    "expected_seconds": 110,
+    "prompt": "Group A has 12 values with mean 15. Group B has 18 values with mean 20. Find the mean of all 30 values together.",
+    "answer": { "value": "18" },
+    "verify": { "expression": "(12*15 + 18*20)/(12 + 18)" },
+    "marks": 2,
+    "hint": "The mean of the two means is not the answer, because the groups are different sizes. Find the total of all the values first.",
+    "explanation": "Total for group A = 12 × 15 = 180. Total for group B = 18 × 20 = 360. Mean of all 30 values = (180 + 360)/30 = 540/30 = 18. It is closer to 20 than to 15 because group B is larger.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The mean of n values is their sum divided by n: x̄ = Σx/n. For a frequency table, x̄ = Σfx/Σf.",
+        "ask": "How is the mean of a set of values found?"
+      },
+      {
+        "statement": "The mean of two groups together is the total of all the values divided by the total number of values: (n₁x̄₁ + n₂x̄₂)/(n₁ + n₂).",
+        "ask": "How is the mean of two groups combined found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:20Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-l3-0112",
+    "topic": "alevel-maths-l3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-l3-lp-interpreting-mean-and-standard-deviation",
+    "expected_seconds": 200,
+    "prompt": "For a set of 10 values of x, Σx = 150 and Σx² = 2410. One of the values, 24, is found to be an error and is removed. Find the standard deviation of the 9 values that remain. Use standard deviation = √(Σx²/n - x̄²), where x̄ is the mean. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "2.79", "significant_figures": 3 },
+    "verify": { "expression": "sqrt((2410 - 24^2)/(10 - 1) - ((150 - 24)/(10 - 1))^2)" },
+    "marks": 5,
+    "hint": "Removing the value changes all three summary statistics: n goes down by 1, Σx by the value and Σx² by the square of the value. Then use the formula with the new figures.",
+    "explanation": "After removing 24: n = 9, Σx = 150 - 24 = 126 and Σx² = 2410 - 24² = 2410 - 576 = 1834. New mean = 126/9 = 14. Variance = 1834/9 - 14² = 203.77... - 196 = 7.77.... Standard deviation = √7.77... = 2.788..., which is 2.79 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference L3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Summary statistics n, Σx and Σx² are enough to find the mean and the standard deviation, and they can be updated: adding or removing a value x changes n by 1, Σx by x and Σx² by x².",
+        "ask": "What happens to the summary statistics when one value is removed?"
+      },
+      {
+        "statement": "The variance measures spread about the mean. Dividing by n, variance = Σx²/n - x̄²: the mean of the squares minus the square of the mean.",
+        "ask": "How is the variance found from Σx², n and the mean?"
+      },
+      {
+        "statement": "The standard deviation is the square root of the variance. It is in the same units as the data, and a larger value means the data are more spread out about the mean.",
+        "ask": "What is the standard deviation, and what does a larger value show?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+        "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference L3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:53:22Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T05:04:29Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with the end of Q10's working in the owner's own wording."
+        }
+      ]
+    }
+  }
+]

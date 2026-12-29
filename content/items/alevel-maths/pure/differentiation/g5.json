@@ -9,7 +9,8 @@
     "prompt": "A curve has equation x^2 + y^2 = 25. Find the value of dy/dx at the point (3, 4). Give your answer as a fraction.",
     "answer": {
       "value": "-3/4",
-      "form": "fraction"
+      "form": "fraction",
+      "subject": "dy/dx"
     },
     "verify": {
       "method": "implicit_derivative",
@@ -100,7 +101,8 @@
     "prompt": "A curve has equation x^2 + xy + y^2 = 7. Find the value of dy/dx at the point (1, 2). Give your answer as a fraction.",
     "answer": {
       "value": "-4/5",
-      "form": "fraction"
+      "form": "fraction",
+      "subject": "dy/dx"
     },
     "verify": {
       "method": "implicit_derivative",
@@ -191,7 +193,8 @@
     "prompt": "A curve has equation y^3 + x^2 = 12. Find the value of dy/dx at the point (2, 2). Give your answer as a fraction.",
     "answer": {
       "value": "-1/3",
-      "form": "fraction"
+      "form": "fraction",
+      "subject": "dy/dx"
     },
     "verify": {
       "method": "implicit_derivative",
@@ -282,7 +285,8 @@
     "prompt": "A curve has parametric equations x = t^2, y = 2t. Find the value of dy/dx when t = 4. Give your answer as a fraction.",
     "answer": {
       "value": "1/4",
-      "form": "fraction"
+      "form": "fraction",
+      "subject": "dy/dx"
     },
     "verify": {
       "method": "parametric_derivative",
@@ -373,7 +377,8 @@
     "expected_seconds": 110,
     "prompt": "A curve has parametric equations x = 3t, y = t^3. Find the value of dy/dx when t = 2.",
     "answer": {
-      "value": "4"
+      "value": "4",
+      "subject": "dy/dx"
     },
     "verify": {
       "method": "parametric_derivative",
@@ -464,7 +469,8 @@
     "expected_seconds": 120,
     "prompt": "A curve has parametric equations x = t^2 + 1, y = t^3. Find the value of dy/dx when t = 2.",
     "answer": {
-      "value": "3"
+      "value": "3",
+      "subject": "dy/dx"
     },
     "verify": {
       "method": "parametric_derivative",

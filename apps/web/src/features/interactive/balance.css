@@ -1,0 +1,437 @@
+/* Scene colours come from the active look's tokens (looks.css, generated from looks.ts). */
+:root .balance {
+  --s-line: var(--color-text);
+  --s-ring: var(--color-surface);
+  --s-drop: color-mix(in srgb, var(--color-text) 30%, transparent);
+  --s-fill: var(--color-surface, var(--surface));
+  --s-accent: var(--color-primary, var(--biro));
+  --s-soft: var(--color-primary-soft, var(--biro-soft));
+  --s-cube: var(--color-primary, var(--biro));
+  --s-bag: var(--color-mastery-fill, var(--hi));
+  --s-bag-shade: color-mix(in srgb, var(--s-bag) 70%, var(--s-line));
+  --s-tag: var(--color-surface, var(--surface));
+  --s-string: var(--color-text-secondary, var(--ink-soft));
+  --s-road: color-mix(in srgb, var(--color-text) 22%, var(--color-background));
+  --s-glow: color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+/* In dark looks the main colour is too dim on the dial, so the needle uses the lighter edge colour. */
+:root[data-theme='dark'] .balance {
+  --s-accent: var(--color-primary-edge);
+}
+:root[data-effect-style='starlight'][data-theme='dark'] .balance {
+  --s-glow: color-mix(in srgb, var(--color-primary-edge) 70%, transparent);
+}
+:root[data-effect-style='petal-glow'] .balance {
+  --s-glow: color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+:root[data-effect-style='turbo-drive'][data-theme='dark'] .balance {
+  --s-road: var(--color-background);
+}
+/* Press Start 2P is wide: the app sets its headings smaller, so the mockup does too. */
+:root[data-effect-style='pixel-arcade'] .balance h1 {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+:root[data-effect-style='pixel-arcade'] .balance h2,
+:root[data-effect-style='pixel-arcade'] .balance .stamp {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+:root[data-effect-style='pixel-arcade'] .balance .hand {
+  font-size: 0.6rem;
+}
+.balance {
+  .twinkle {
+    animation: ap-twinkle 2.4s ease-in-out infinite;
+  }
+  @keyframes ap-twinkle {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  .drift {
+    animation: ap-drift 6s ease-in-out infinite;
+  }
+  @keyframes ap-drift {
+    50% {
+      transform: translate(8px, 14px) rotate(30deg);
+    }
+  }
+  .card {
+    padding: 12px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .head .hand {
+    margin: 0;
+  }
+  .eq {
+    margin: 2px 0 6px;
+    min-height: 1.5em;
+  }
+  .eq .ne {
+    color: var(--red);
+  }
+  .stage {
+    position: relative;
+  }
+  .scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--edge, var(--ink));
+    border-radius: var(--radius-md, 14px);
+    background:
+      var(--texture),
+      var(--wash, none) var(--bg);
+    touch-action: none;
+    user-select: none;
+  }
+  .scene .item {
+    cursor: grab;
+  }
+  .scene .item.held {
+    cursor: grabbing;
+  }
+  .scene.static .item {
+    cursor: default;
+  }
+  /* Pip talks in a bubble under the scene. The tail points up at Pip on the shelf. */
+  .say {
+    position: relative;
+    margin: 12px 0 0;
+    padding: 8px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    background: var(--surface);
+    min-height: 3.1em;
+  }
+  .say::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 26px;
+    width: 14px;
+    height: 14px;
+    background: inherit;
+    border-left: 2px solid var(--ink);
+    border-top: 2px solid var(--ink);
+    transform: rotate(45deg);
+  }
+  .say--hint {
+    background: var(--hi-soft);
+  }
+  .say--yay {
+    background: var(--ok-soft);
+  }
+  .say--oops {
+    border-style: dashed;
+  }
+  .say.pop {
+    animation: ap-pop 260ms ease-out;
+  }
+  @keyframes ap-pop {
+    from {
+      transform: scale(0.96);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  .moves {
+    display: grid;
+    gap: 6px;
+  }
+  .moves .tip {
+    margin: 0;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .slider {
+    display: grid;
+    gap: 4px;
+  }
+  .slider input {
+    width: 100%;
+    min-height: 44px;
+    accent-color: var(--biro);
+  }
+  .slider input:disabled {
+    opacity: 0.5;
+  }
+  .btn.shake {
+    animation: ap-shake 360ms ease-in-out;
+  }
+  @keyframes ap-shake {
+    25% {
+      transform: translateX(-6px) rotate(-1deg);
+    }
+    50% {
+      transform: translateX(5px) rotate(1deg);
+    }
+    75% {
+      transform: translateX(-3px);
+    }
+  }
+  .btn .done {
+    font-weight: 400;
+  }
+  /* Puzzle 3: the equation lines, each with a little level scale. */
+  .lines {
+    display: grid;
+    gap: 2px;
+    margin: 4px 0;
+  }
+  .line {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr 34px;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .line .l {
+    text-align: right;
+  }
+  .line.new {
+    animation: ap-slidein 420ms cubic-bezier(0.2, 0.8, 0.3, 1.2);
+  }
+  .line.new .l,
+  .line.new .r {
+    background: var(--hi-soft);
+    border-radius: 6px;
+    padding: 0 4px;
+  }
+  @keyframes ap-slidein {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+  .ops {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr 34px;
+    gap: 8px;
+    font-family: var(--hand);
+    font-size: 1.1rem;
+    color: var(--biro-edge);
+    min-height: 0;
+  }
+  .ops span:first-child {
+    text-align: right;
+  }
+  .ops .ghost {
+    visibility: hidden;
+  }
+  .ops.in span {
+    animation: ap-write 380ms ease-out both;
+  }
+  .ops.in span:nth-child(3) {
+    animation-delay: 120ms;
+  }
+  @keyframes ap-write {
+    from {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .mini {
+    width: 34px;
+    height: 22px;
+  }
+  .line.new .mini .bm {
+    animation: ap-wob 900ms ease-out;
+    transform-origin: 17px 8px;
+  }
+  @keyframes ap-wob {
+    0% {
+      transform: rotate(9deg);
+    }
+    35% {
+      transform: rotate(-5deg);
+    }
+    65% {
+      transform: rotate(2deg);
+    }
+    100% {
+      transform: rotate(0);
+    }
+  }
+  /* The "it clicks" stamp sits over the scene. */
+  .stamp {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    translate: -50% 0;
+    padding: 2px 16px;
+    font-family: var(--hand);
+    font-size: 2.3rem;
+    background: var(--hi);
+    color: var(--color-primary-edge);
+    border: 3px solid var(--ink);
+    border-radius: var(--sketch);
+    box-shadow: var(--lift);
+    rotate: -6deg;
+    max-width: 95%;
+    white-space: normal;
+    text-align: center;
+    pointer-events: none;
+    animation: ap-stamp 520ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  }
+  @keyframes ap-stamp {
+    from {
+      opacity: 0;
+      scale: 2.2;
+      rotate: -20deg;
+    }
+  }
+  .reveal > * {
+    animation: ap-fadeup 420ms ease-out both;
+  }
+  .reveal > :nth-child(2) {
+    animation-delay: 300ms;
+  }
+  .reveal > :nth-child(3) {
+    animation-delay: 600ms;
+  }
+  @keyframes ap-fadeup {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-weight: 700;
+  }
+  .stars {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0;
+  }
+  .stars svg {
+    width: 46px;
+    height: 46px;
+    animation: ap-starpop 480ms cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+  }
+  .stars svg:nth-child(2) {
+    animation-delay: 220ms;
+  }
+  .stars svg:nth-child(3) {
+    animation-delay: 440ms;
+  }
+  @keyframes ap-starpop {
+    from {
+      opacity: 0;
+      transform: scale(0.2) rotate(-40deg);
+    }
+  }
+
+  --bg: var(--color-background);
+  --surface: var(--color-surface);
+  --ink: var(--color-text);
+  --ink-soft: var(--ink);
+  --biro: var(--color-primary);
+  --biro-edge: var(--ink);
+  --biro-soft: var(--color-primary-soft);
+  --hi: var(--color-mastery-fill);
+  --hi-soft: var(--biro-soft);
+  --ok-soft: var(--biro-soft);
+  --red: var(--ink);
+  --hand: var(--font-heading);
+  --texture: none;
+  --lift: var(--shadow-card);
+  --sketch: var(--radius-lg);
+  display: grid;
+  gap: 8px;
+  max-width: 410px;
+  width: 100%;
+  margin: auto;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  & h1,
+  & h2,
+  & p {
+    margin: 0;
+  }
+  & h1,
+  & h2 {
+    font: 700 1.4rem/1.2 var(--font-heading);
+  }
+  & .card {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--sketch);
+    padding: 10px;
+  }
+  & .eq {
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.35rem;
+  }
+  & button {
+    min-height: 44px;
+    min-width: 44px;
+    white-space: normal;
+    font: inherit;
+    font-weight: 700;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-md);
+    padding: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  & button:disabled {
+    border-style: dashed;
+  }
+  & .primary {
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+  }
+  & input {
+    min-width: 0;
+  }
+  & * {
+    min-width: 0;
+  }
+  & .stars svg {
+    width: 28px;
+    height: 28px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+/* The six stripe stops from Rainbow Parade's page wash, reserved for ground and sparks. */
+:root[data-effect-style='rainbow-parade'] .balance {
+  --stripe-0: #e40303;
+  --stripe-1: #ff8c00;
+  --stripe-2: #ffed00;
+  --stripe-3: #008026;
+  --stripe-4: #24408e;
+  --stripe-5: #732982;
+}
+
+.balance + .draft-note {
+  margin: 4px 0 0;
+  padding-top: 2px;
+  color: var(--color-text);
+}

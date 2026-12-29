@@ -26,7 +26,8 @@
         "worked_maths",
         "flashcard",
         "extended_answer",
-        "area_model"
+        "area_model",
+        "balance"
       ]
     },
     "topic": {
@@ -295,6 +296,23 @@
     }
   },
   "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "balance" } } },
+      "then": {
+        "allOf": [
+          { "$ref": "#/$defs/worked_maths" },
+          {
+            "required": ["source", "tags"],
+            "properties": {
+              "source": {
+                "enum": ["gcse-maths-h-a17-0110", "gcse-maths-h-a17-0101", "gcse-maths-h-a17-0103"]
+              },
+              "tags": { "contains": { "const": "interactive-pilot" } }
+            }
+          }
+        ]
+      }
+    },
     {
       "if": {
         "$ref": "#/$defs/isType/multiple_choice"
@@ -590,6 +608,10 @@
             },
             "form": {
               "$ref": "#/$defs/answer_form"
+            },
+            "bearing": {
+              "const": true,
+              "description": "The answer is a bearing in whole degrees. value has no leading zeros (35); the app shows it with three figures (035°) and marks 35 right with a note (owner ruling 2026-12-29)."
             },
             "also_accept": {
               "type": "array",

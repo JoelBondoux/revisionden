@@ -545,3 +545,8 @@
   text-align: center;
   font-size: var(--font-size-sm);
 }
+
+/* The lesson's answer form lays out as part of the lesson; the header stays outside it (#1096). */
+.lesson__form {
+  display: contents;
+}

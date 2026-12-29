@@ -5,12 +5,29 @@
  */
 import { z } from 'zod';
 import { DailyLimitTodaySchema } from './daily-limit-schemas';
+import { topics as plotTopics } from './interactive/line-plotter';
+import { topics as gridTopics } from './interactive/outcome-grid';
+import { topics as barTopics } from './interactive/bar-model';
+import { topics as lineTopics } from './interactive/number-line';
+import { topics as cardTopics } from './interactive/move-cards';
+import { BALANCE_SOURCES } from './interactive/balance';
 import { AREA_MODEL_LIMITS } from './interactive/area-model';
+import { DIAGRAM_LIMITS, diagramProblems } from './diagram';
 import { ProgramLanguageSchema, ProgramSchema } from './program';
 import { RewardCardSchema } from './rewards-schemas';
 import { IdSchema, IsoDateTimeSchema, ModeSchema } from './schemas';
 
 const text = z.string().min(1);
+
+/** A diagram shown under a question or card (docs/DIAGRAMS.md): the drawing and its words. */
+export const DiagramSchema = z.object({
+  svg: z.string().superRefine((svg, ctx) => {
+    for (const problem of diagramProblems(svg)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `The diagram: ${problem}.` });
+    }
+  }),
+  alt: z.string().trim().min(1).max(DIAGRAM_LIMITS.maxAlt),
+});
 
 const itemBase = {
   id: IdSchema,
@@ -31,6 +48,8 @@ const itemBase = {
   code: ProgramSchema.optional(),
   /** The program's language, for its caption and read aloud (W29). */
   codeLanguage: ProgramLanguageSchema.optional(),
+  /** A diagram drawn by code, shown under the prompt (docs/DIAGRAMS.md). */
+  diagram: DiagramSchema.optional(),
 };
 
 export const LearnItemSchema = z.discriminatedUnion('type', [
@@ -44,6 +63,12 @@ export const LearnItemSchema = z.discriminatedUnion('type', [
   z.object({ ...itemBase, type: z.literal('numeric'), prompt: text, unit: text.optional() }),
   z.object({ ...itemBase, type: z.literal('worked_maths'), prompt: text }),
   z.object({ ...itemBase, type: z.literal('extended_answer'), prompt: text }),
+  z.object({
+    ...itemBase,
+    type: z.literal('balance'),
+    prompt: text,
+    source: z.enum(BALANCE_SOURCES),
+  }),
   z.object({
     ...itemBase,
     type: z.literal('area_model'),
@@ -68,9 +93,26 @@ export const LearnItemSchema = z.discriminatedUnion('type', [
 export type LearnItem = z.infer<typeof LearnItemSchema>;
 
 export const LessonResponseSchema = z.object({
+  /** Draft local move-cards prelude (AP11), outside the list of markable items. */
+  moveCards: z.object({ topic: z.enum(cardTopics), hints: z.tuple([text, text, text]) }).optional(),
+  /** Draft local line-plotter prelude (AP5), outside the list of markable items. */
+  linePlotter: z
+    .object({ topic: z.enum(plotTopics), hints: z.tuple([text, text, text]) })
+    .optional(),
+  /** Draft local outcome-grid prelude (AP16), outside the list of markable items. */
+  outcomeGrid: z
+    .object({ topic: z.enum(gridTopics), hints: z.tuple([text, text, text]) })
+    .optional(),
+  /** Draft local bar-model prelude (AP4), outside the list of markable items. */
+  barModel: z.object({ topic: z.enum(barTopics), hints: z.tuple([text, text, text]) }).optional(),
+  /** Draft local prelude, outside the list of markable items. */
+  numberLine: z
+    .object({ topic: z.enum(lineTopics), hints: z.tuple([text, text, text]) })
+    .optional(),
   items: z.array(LearnItemSchema),
   /** True when any item served is a draft: the app shows a "DRAFT CONTENT" banner. */
   draftContent: z.boolean(),
+  factorGrid: z.literal(true).optional(),
 });
 export type LessonResponse = z.infer<typeof LessonResponseSchema>;
 
@@ -270,6 +312,8 @@ export const FlashcardSchema = z.object({
   /** W29: a card made from a program-tracing question carries its program, shown under the front. */
   code: ProgramSchema.optional(),
   codeLanguage: ProgramLanguageSchema.optional(),
+  /** A card made from a question with a diagram carries it, shown under the card. */
+  diagram: DiagramSchema.optional(),
 });
 export type Flashcard = z.infer<typeof FlashcardSchema>;
 

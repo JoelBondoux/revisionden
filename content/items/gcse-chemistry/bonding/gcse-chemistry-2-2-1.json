@@ -1,0 +1,193 @@
+[
+  {
+    "id": "gcse-chemistry-2-2-1-0101",
+    "topic": "gcse-chemistry-2-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-2-2-1-lp-comparing-structures",
+    "expected_seconds": 45,
+    "prompt": "A solid is made of positive ions held together by delocalised electrons. What type of substance is it?",
+    "options": ["An ionic compound", "A simple molecule", "A polymer", "A metal"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "In which type of substance are some electrons free to move through the whole structure?",
+    "explanation": "In a metal, positive ions are held in a giant structure by delocalised electrons. An ionic compound also contains ions, but they are positive and negative and there are no delocalised electrons.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-1-001", "gcse-chemistry-fact-2-2-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "describe and compare the nature and arrangement of chemical bonds in ionic compounds, simple molecules, giant covalent structures, polymers and metals",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-1-001": "40efb3864265a91c3f3332d51b3c9859671da38605346573efa167b8dfeb82da",
+        "gcse-chemistry-fact-2-2-1-002": "910a8e5cf30b9237e3cbba115485eda5be42646679f46ee9f81f57dcc3a66c05"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-1-0102",
+    "topic": "gcse-chemistry-2-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-2-2-1-lp-comparing-structures",
+    "expected_seconds": 30,
+    "prompt": "Sodium chloride is an ionic compound with a giant structure. What type of charged particle is this structure made of?",
+    "answer": {
+      "accepted": [
+        "ions",
+        "ion",
+        "the ions",
+        "they are ions",
+        "positive and negative ions",
+        "negative and positive ions",
+        "oppositely charged ions",
+        "sodium ions and chloride ions",
+        "sodium and chloride ions"
+      ]
+    },
+    "marks": 1,
+    "hint": "These particles form when atoms gain or lose electrons.",
+    "explanation": "Sodium chloride is a giant structure of positive sodium ions and negative chloride ions.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-1-002", "gcse-chemistry-fact-1-1-5-004"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "describe and compare the nature and arrangement of chemical bonds in ionic compounds, simple molecules, giant covalent structures, polymers and metals",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-1-002": "910a8e5cf30b9237e3cbba115485eda5be42646679f46ee9f81f57dcc3a66c05",
+        "gcse-chemistry-fact-1-1-5-004": "a915fc7e003dbddd225d23e30977a219f0ec3ca424ce2362614b45a6a55c87d3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-1-0103",
+    "topic": "gcse-chemistry-2-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-1-lp-comparing-structures",
+    "expected_seconds": 45,
+    "prompt": "Diamond has a giant covalent structure. Water is made of simple molecules. How is the structure of diamond different from a water molecule?",
+    "options": [
+      "Its covalent bonds join a huge number of atoms.",
+      "Its atoms are held together by ionic bonds.",
+      "Its covalent bonds form only between metal atoms.",
+      "Its atoms are joined by weak forces, not bonds."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Both contain the same type of bond. Think about what the word giant means here.",
+    "explanation": "Both have covalent bonds. A water molecule is a small group of atoms, but in diamond covalent bonds join a huge number of atoms in one giant structure.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-1-003", "gcse-chemistry-fact-2-2-1-004"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "describe and compare the nature and arrangement of chemical bonds in ionic compounds, simple molecules, giant covalent structures, polymers and metals",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-1-003": "219617d811d8bedbd6ab09dbd5ecbf0ef56b1784be3f0ec9eaae6dba7c0dbfbb",
+        "gcse-chemistry-fact-2-2-1-004": "fed2c2466343348312f10467f8f3c092b7b70b5f76a9da6421c397f13de3c965"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 3, 18 questions)."
+        }
+      ]
+    }
+  }
+]

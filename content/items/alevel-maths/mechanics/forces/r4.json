@@ -1,0 +1,931 @@
+[
+  {
+    "id": "alevel-maths-r4-0101",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r4-lp-newtons-third-law-and-contact-forces",
+    "expected_seconds": 100,
+    "prompt": "A person of mass 62 kg stands on the horizontal floor of a lift. The lift is accelerating upwards at 1.2 m/s². Take g = 9.8 m/s². Find the magnitude of the force that the floor exerts on the person. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "680", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "62*(9.8 + 1.2)" },
+    "marks": 3,
+    "hint": "Two forces act on the person: the weight downwards and the normal reaction of the floor upwards. Use F = ma with upwards as positive.",
+    "explanation": "Taking upwards as positive, for the person: R - mg = ma, so R = m(g + a) = 62 × (9.8 + 1.2) = 62 × 11 = 682 N, which is 680 N to 2 significant figures. The floor pushes up with more than the weight because the person is accelerating upwards.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The normal reaction is the force a surface exerts on a body in contact with it, at right angles to the surface.",
+        "ask": "What is the normal reaction on a body resting on a surface?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "Understand and use Newton’s third law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:14:16Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0102",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r4-lp-newtons-third-law-and-contact-forces",
+    "expected_seconds": 110,
+    "prompt": "A child of mass 28 kg stands on the horizontal floor of a lift. The lift is accelerating downwards at 0.8 m/s². Take g = 9.8 m/s². Find the magnitude of the force that the child exerts on the floor. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "250", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "28*(9.8 - 0.8)" },
+    "marks": 3,
+    "hint": "First find the force the floor exerts on the child, using F = ma for the child. Then use Newton's third law.",
+    "explanation": "Taking downwards as positive, for the child: mg - R = ma, so the floor pushes up on the child with R = m(g - a) = 28 × (9.8 - 0.8) = 28 × 9 = 252 N. By Newton's third law the child pushes down on the floor with a force of the same magnitude: 250 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Newton's third law: if body A exerts a force on body B, then B exerts a force on A that is equal in magnitude, opposite in direction and of the same kind.",
+        "ask": "What does Newton's third law say about the forces two bodies exert on each other?"
+      },
+      {
+        "statement": "The normal reaction is the force a surface exerts on a body in contact with it, at right angles to the surface.",
+        "ask": "What is the normal reaction on a body resting on a surface?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "Understand and use Newton’s third law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:14:18Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0103",
+    "topic": "alevel-maths-r4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r4-lp-newtons-third-law-and-contact-forces",
+    "expected_seconds": 80,
+    "prompt": "A book rests on a horizontal table. The weight of the book is the gravitational pull of the Earth on the book. Which force forms a Newton's third law pair with the weight of the book?",
+    "options": [
+      "The normal reaction of the table on the book.",
+      "The force of the book pressing down on the table.",
+      "The gravitational pull of the book on the Earth.",
+      "The normal reaction of the floor on the table."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "A third law pair is A on B and B on A: the same two bodies, swapped, and the same kind of force. Which two bodies are involved in the weight?",
+    "explanation": "The weight is the pull of the Earth on the book, so its pair is the pull of the book on the Earth: the same two bodies swapped, and both gravitational. The normal reaction of the table on the book balances the weight, but it acts on the same body (the book) and is a contact force, so it is not the pair. The force of the book on the table is the pair of that normal reaction, not of the weight. The reaction of the floor on the table does not act on, or come from, the book.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "Newton's third law: if body A exerts a force on body B, then B exerts a force on A that is equal in magnitude, opposite in direction and of the same kind.",
+        "ask": "What does Newton's third law say about the forces two bodies exert on each other?"
+      },
+      {
+        "statement": "The two forces of a Newton's third law pair act on different bodies, so they never balance each other on one body.",
+        "ask": "Why can the two forces of a Newton's third law pair not balance each other?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "Understand and use Newton’s third law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:14:20Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0104",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r4-lp-equilibrium-of-a-particle",
+    "expected_seconds": 120,
+    "prompt": "A particle of weight 50 N hangs at the end of a light string. It is held in equilibrium by a horizontal force, with the string at 25° to the vertical. Find the magnitude of the horizontal force. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "23.3", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "50*tan(25*pi/180)" },
+    "marks": 3,
+    "hint": "Three forces act: the weight, the horizontal force and the tension. Resolve the tension vertically and horizontally and balance the forces in each direction.",
+    "explanation": "Let the tension be T and the horizontal force be P. Vertically: T cos 25° = 50. Horizontally: T sin 25° = P. Dividing, P = 50 tan 25° = 23.31... N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A particle is in equilibrium when the resultant force on it is zero, so the forces balance in each of two perpendicular directions.",
+        "ask": "What is true of the forces on a particle in equilibrium?"
+      },
+      {
+        "statement": "A force of magnitude F at an angle θ to a direction has component F cos θ in that direction and F sin θ at right angles to it.",
+        "ask": "What are the components of a force F at an angle θ to a given direction?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:28:40Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0105",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r4-lp-equilibrium-of-a-particle",
+    "expected_seconds": 100,
+    "prompt": "A particle is in equilibrium under three forces. Two of them are (6i + 2j) N and (-i - 14j) N. Find the magnitude of the third force.",
+    "answer": { "value": "13", "unit": "N" },
+    "verify": {
+      "expression": "norm(f + h)",
+      "mode": "matrix",
+      "where": { "f": "[[6], [2]]", "h": "[[-1], [-14]]" }
+    },
+    "marks": 3,
+    "hint": "In equilibrium the three forces add to zero, so the third force is minus the sum of the other two. Its magnitude is the same as the magnitude of that sum.",
+    "explanation": "The two given forces add to (6 - 1)i + (2 - 14)j = (5i - 12j) N. The third force must be (-5i + 12j) N so that the total is zero. Its magnitude is √(5² + 12²) = √169.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A particle is in equilibrium when the resultant force on it is zero, so the forces balance in each of two perpendicular directions.",
+        "ask": "What is true of the forces on a particle in equilibrium?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:28:41Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0106",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r4-lp-equilibrium-of-a-particle",
+    "expected_seconds": 100,
+    "prompt": "A sign of mass 7.2 kg hangs in equilibrium from two vertical wires. The tension in one wire is 31 N. Take g = 9.8 m/s². Find the tension in the other wire. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "40", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "7.2*9.8 - 31" },
+    "marks": 3,
+    "hint": "The sign is in equilibrium, so the two tensions upwards balance the weight downwards. Find the weight first.",
+    "explanation": "Weight = 7.2 × 9.8 = 70.56 N. In equilibrium the two tensions add up to the weight: 31 + T = 70.56, so T = 39.56 N, which is 40 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A particle is in equilibrium when the resultant force on it is zero, so the forces balance in each of two perpendicular directions.",
+        "ask": "What is true of the forces on a particle in equilibrium?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T14:28:42Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0107",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r4-lp-connected-particles-on-a-line",
+    "expected_seconds": 110,
+    "prompt": "A car of mass 1200 kg tows a trailer of mass 400 kg along a straight horizontal road, using a light horizontal tow-bar. The driving force of the car is 2600 N. Resistances of 350 N on the car and 250 N on the trailer oppose the motion. Find the acceleration of the car and trailer.",
+    "answer": { "value": "1.25", "unit": "m/s²" },
+    "verify": { "expression": "(2600 - 350 - 250)/(1200 + 400)" },
+    "marks": 3,
+    "hint": "The car and trailer move together, so treat them as one body. The force in the tow-bar is internal and does not appear.",
+    "explanation": "For the car and trailer together: resultant force = 2600 - 350 - 250 = 2000 N and total mass = 1200 + 400 = 1600 kg. From F = ma, a = 2000/1600.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Connected particles moving together along a line have the same acceleration, and can be treated as one body whose mass is the total mass; the force in the connection is then found from one body alone.",
+        "ask": "How is the motion of two connected particles on a straight line found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "application to problems involving smooth pulleys and connected particles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:14:22Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0108",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r4-lp-connected-particles-on-a-line",
+    "expected_seconds": 140,
+    "prompt": "An engine of mass 9000 kg pulls a truck of mass 3000 kg along a straight horizontal track, using a light horizontal coupling. The driving force of the engine is 15000 N. Resistances of 1800 N on the engine and 1200 N on the truck oppose the motion. Find the tension in the coupling.",
+    "answer": { "value": "4200", "unit": "N" },
+    "verify": { "expression": "1200 + 3000*((15000 - 1800 - 1200)/(9000 + 3000))" },
+    "marks": 5,
+    "hint": "Find the acceleration by treating the engine and truck as one body. Then look at the truck alone: the tension is the only force pulling it forwards.",
+    "explanation": "Together: resultant force = 15000 - 1800 - 1200 = 12000 N and total mass = 12000 kg, so a = 1 m/s². For the truck alone: T - 1200 = 3000 × 1, so T = 1200 + 3000 = 4200 N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Connected particles moving together along a line have the same acceleration, and can be treated as one body whose mass is the total mass; the force in the connection is then found from one body alone.",
+        "ask": "How is the motion of two connected particles on a straight line found?"
+      },
+      {
+        "statement": "Newton's third law: if body A exerts a force on body B, then B exerts a force on A that is equal in magnitude, opposite in direction and of the same kind.",
+        "ask": "What does Newton's third law say about the forces two bodies exert on each other?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "application to problems involving smooth pulleys and connected particles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:14:23Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0109",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r4-lp-connected-particles-on-a-line",
+    "expected_seconds": 130,
+    "prompt": "A car of mass 1100 kg tows a caravan of mass 900 kg along a straight horizontal road, using a light rigid horizontal tow-bar. The car brakes, and a braking force of 5000 N acts on the car. No other horizontal forces act on the car or the caravan from outside. Find the magnitude of the force in the tow-bar while they are slowing down.",
+    "answer": { "value": "2250", "unit": "N" },
+    "verify": { "expression": "900*(5000/(1100 + 900))" },
+    "marks": 4,
+    "hint": "Find the size of the deceleration by treating the car and caravan as one body. Then look at the caravan alone: the tow-bar is the only horizontal force on it.",
+    "explanation": "Together: the only external horizontal force is the braking force of 5000 N on a total mass of 2000 kg, so the magnitude of the deceleration is 5000/2000 = 2.5 m/s². The caravan slows at the same rate, and the only horizontal force on it is the force in the tow-bar: 900 × 2.5. The tow-bar pushes back on the caravan, so it is in compression (a thrust).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Connected particles moving together along a line have the same acceleration, and can be treated as one body whose mass is the total mass; the force in the connection is then found from one body alone.",
+        "ask": "How is the motion of two connected particles on a straight line found?"
+      },
+      {
+        "statement": "Newton's third law: if body A exerts a force on body B, then B exerts a force on A that is equal in magnitude, opposite in direction and of the same kind.",
+        "ask": "What does Newton's third law say about the forces two bodies exert on each other?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "application to problems involving smooth pulleys and connected particles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:14:26Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0110",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r4-lp-particles-over-a-smooth-pulley",
+    "expected_seconds": 130,
+    "prompt": "Two particles of masses 4 kg and 3 kg are joined by a string that passes over a fixed pulley. The string is light and inextensible and the pulley is smooth. The particles hang vertically and are released from rest. Take g = 9.8 m/s². Find the magnitude of the acceleration of each particle while both are moving freely. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "1.4", "significant_figures": 2, "unit": "m/s²" },
+    "verify": { "expression": "(4 - 3)*9.8/(4 + 3)" },
+    "marks": 4,
+    "hint": "Write F = ma for each particle, with the heavier one moving down and the lighter one moving up. The tension is the same in both equations, so add them.",
+    "explanation": "Let the tension be T and the acceleration a. For the 4 kg particle, moving down: 4g - T = 4a. For the 3 kg particle, moving up: T - 3g = 3a. Adding: (4 - 3)g = (4 + 3)a, so a = 9.8/7.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A light inextensible string over a smooth pulley has the same tension throughout, and the particles it joins have accelerations of the same magnitude.",
+        "ask": "What is assumed about a light inextensible string over a smooth pulley?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "application to problems involving smooth pulleys and connected particles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:14:28Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0111",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r4-lp-particles-over-a-smooth-pulley",
+    "expected_seconds": 140,
+    "prompt": "Two particles of masses 6 kg and 2 kg are joined by a string that passes over a fixed pulley. The string is light and inextensible and the pulley is smooth. The particles hang vertically and are released from rest. Take g = 9.8 m/s². Find the tension in the string while both particles are moving freely. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "29", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "2*6*2*9.8/(6 + 2)" },
+    "marks": 5,
+    "hint": "Write F = ma for each particle and add the equations to find the acceleration. Then put it back into one equation to find the tension.",
+    "explanation": "For the 6 kg particle, moving down: 6g - T = 6a. For the 2 kg particle, moving up: T - 2g = 2a. Adding: 4g = 8a, so a = 4.9 m/s². Then T = 2g + 2a = 19.6 + 9.8 = 29.4 N, which is 29 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A light inextensible string over a smooth pulley has the same tension throughout, and the particles it joins have accelerations of the same magnitude.",
+        "ask": "What is assumed about a light inextensible string over a smooth pulley?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "application to problems involving smooth pulleys and connected particles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:14:29Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r4-0112",
+    "topic": "alevel-maths-r4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r4-lp-particles-over-a-smooth-pulley",
+    "expected_seconds": 140,
+    "prompt": "A particle A of mass 2.5 kg rests on a smooth horizontal table. It is joined by a string, which passes over a fixed pulley at the edge of the table, to a particle B of mass 1.5 kg that hangs freely. The part of the string between A and the pulley is horizontal. The string is light and inextensible and the pulley is smooth. The system is released from rest with the string taut. Take g = 9.8 m/s². Find the tension in the string while A is moving towards the pulley. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "9.2", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "2.5*1.5*9.8/(2.5 + 1.5)" },
+    "marks": 5,
+    "hint": "The table is smooth, so the tension is the only horizontal force on A. Write F = ma for A along the table and for B vertically, then add the equations.",
+    "explanation": "For A, along the table: T = 2.5a. For B, moving down: 1.5g - T = 1.5a. Adding: 1.5g = 4a, so a = 1.5 × 9.8/4 = 3.675 m/s². Then T = 2.5 × 3.675 = 9.1875 N, which is 9.2 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A light inextensible string over a smooth pulley has the same tension throughout, and the particles it joins have accelerations of the same magnitude.",
+        "ask": "What is assumed about a light inextensible string over a smooth pulley?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "equilibrium of forces on a particle and motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+        "quote": "application to problems involving smooth pulleys and connected particles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T14:25:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R4); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:14:31Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:44:26Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's question sentence, Q12's added sentence and the last step of Q8's working in the owner's approved wording."
+        }
+      ]
+    }
+  }
+]

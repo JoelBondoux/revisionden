@@ -1,0 +1,46 @@
+{
+  "id": "gcse-maths-h-g22-0201-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><line class=\"d-thin\" x1=\"46\" y1=\"154.6\" x2=\"46\" y2=\"102.6\"/><polygon class=\"d-solid\" points=\"46,96.6 41.7,106.8 50.3,106.8\"/><text class=\"d-small\" x=\"46\" y=\"90.5\" text-anchor=\"middle\">N</text><line class=\"d-thin\" x1=\"138.1\" y1=\"77.4\" x2=\"138.1\" y2=\"41.4\"/><polygon class=\"d-solid\" points=\"138.1,35.4 133.8,45.5 142.4,45.5\"/><text class=\"d-small\" x=\"138.1\" y=\"29.3\" text-anchor=\"middle\">N</text><line class=\"d-dash\" x1=\"46\" y1=\"154.6\" x2=\"272\" y2=\"154.6\"/><line class=\"d-line\" x1=\"46\" y1=\"154.6\" x2=\"133.5\" y2=\"81.2\"/><polygon class=\"d-solid\" points=\"138.1,77.4 127.6,80.6 133.1,87.2\"/><line class=\"d-line\" x1=\"138.1\" y1=\"77.4\" x2=\"266.8\" y2=\"151.6\"/><polygon class=\"d-solid\" points=\"272,154.6 265.4,145.9 261.1,153.3\"/><circle class=\"d-solid\" cx=\"46\" cy=\"154.6\" r=\"3.5\"/><circle class=\"d-solid\" cx=\"138.1\" cy=\"77.4\" r=\"3.5\"/><path class=\"d-line\" d=\"M 62.9,140.5 A 22 22 0 0 0 46,132.6\"/><text class=\"d-small\" x=\"54\" y=\"115.5\">050°</text><path class=\"d-line\" d=\"M 152,85.4 A 16 16 0 0 0 138.1,61.4\"/><text class=\"d-small\" x=\"171\" y=\"63.3\" text-anchor=\"middle\">120°</text><text class=\"d-label\" x=\"100.4\" y=\"131.6\">7 km</text><text class=\"d-label\" x=\"211.6\" y=\"110.3\">9 km</text><text class=\"d-label d-ask\" x=\"159\" y=\"176.2\" text-anchor=\"middle\">?</text><text class=\"d-small\" x=\"46\" y=\"176.5\" text-anchor=\"middle\">Start</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "first": 7, "firstBearing": 50, "second": 9, "secondBearing": 120, "unit": "km" },
+  "alt": "A ship’s journey in two straight parts, with an arrow pointing north where each part begins. From the start it goes 7 km on a bearing of 050°. From there it goes 9 km on a bearing of 120°. A dashed line from the start straight to the end is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G22",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 22 (page 10)",
+      "quote": "and cosine rule",
+      "retrieved_at": "2026-12-01",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-29",
+        "at": "2026-12-29T18:47:27Z",
+        "notes": "The product owner approved the drawing on 2026-12-29, after looking at pictures of all 29 and asking for label fixes, which were made and shown first. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

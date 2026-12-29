@@ -1,0 +1,215 @@
+[
+  {
+    "id": "gcse-physics-5-2-2-0101",
+    "topic": "gcse-physics-5-2-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-2-2-lp-radio-waves-and-circuits",
+    "expected_seconds": 60,
+    "prompt": "Radio waves from a transmitter reach the aerial of a radio. What do they induce in the radio's electrical circuit?",
+    "answer": {
+      "accepted": [
+        "oscillations",
+        "oscillation",
+        "an oscillation",
+        "electrical oscillations",
+        "electric oscillations",
+        "oscillations in the circuit",
+        "oscillations in the current",
+        "an oscillating current",
+        "oscillating current",
+        "they induce oscillations",
+        "alternating current",
+        "an alternating current",
+        "a.c.",
+        "ac",
+        "an a.c.",
+        "an ac",
+        "alternating currents",
+        "an alternating voltage",
+        "alternating voltage",
+        "an alternating potential difference",
+        "alternating potential difference"
+      ]
+    },
+    "marks": 1,
+    "hint": "Think about how the charges in the circuit move when the waves arrive.",
+    "explanation": "When radio waves are absorbed by an aerial, they can induce oscillations in the electrical circuit connected to it. The current in the circuit alternates.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "recall that radio waves can be produced by or can themselves induce oscillations in electrical circuits",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that radio waves can induce oscillations in electrical circuits. An oscillating current is an alternating current, so that is accepted too."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-2-2-0102",
+    "topic": "gcse-physics-5-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-2-2-lp-radio-waves-and-circuits",
+    "expected_seconds": 75,
+    "prompt": "A radio station sends a signal to a car radio. Which sequence describes how the signal gets from the station's circuit to the car radio's circuit?",
+    "options": [
+      "Oscillations, then sound waves, then oscillations",
+      "Oscillations, then radio waves, then oscillations",
+      "Radio waves, then oscillations, then radio waves",
+      "Sound waves, then oscillations, then sound waves"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "What happens in each circuit, and what travels between them?",
+    "explanation": "Oscillations in the station's circuit produce radio waves. The radio waves travel to the car's aerial, where they induce oscillations in the car radio's circuit.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "recall that radio waves can be produced by or can themselves induce oscillations in electrical circuits",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that radio waves can be produced by, and can induce, oscillations in electrical circuits."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-2-2-0103",
+    "topic": "gcse-physics-5-2-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-2-2-lp-radio-waves-and-circuits",
+    "expected_seconds": 120,
+    "prompt": "Oscillations in a transmitter's circuit have a frequency of 1 500 000 Hz. They produce radio waves of the same frequency, which travel at 300 000 000 m/s. Calculate the wavelength of the radio waves. Give your answer in metres (m).",
+    "answer": {
+      "value": "200",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "300000000/1500000"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 300 000 000 ÷ 1 500 000", "A1 for 200"],
+    "hint": "Use wave speed = frequency × wavelength, with the frequency of the oscillations.",
+    "explanation": "Wave speed = frequency × wavelength, so wavelength = wave speed ÷ frequency. The waves have the same frequency as the oscillations, so the wavelength is 300 000 000 ÷ 1 500 000 = 200 m.",
+    "relies_on": ["gcse-physics-result-wave-speed"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "recall that radio waves can be produced by or can themselves induce oscillations in electrical circuits",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "wave speed = frequency x wavelength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that oscillations in electrical circuits can produce radio waves. That the frequencies match, and the speed, are given in the question. The wavelength follows from the equation in relies_on."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]

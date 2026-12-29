@@ -1,0 +1,881 @@
+[
+  {
+    "id": "alevel-maths-k1-0101",
+    "topic": "alevel-maths-k1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-k1-lp-sampling-in-proportion",
+    "expected_seconds": 90,
+    "prompt": "A college has 240 students in Year 12 and 180 students in Year 13. A sample of 70 students is taken, with the number from each year group in proportion to the size of the year group. Find the number of Year 13 students in the sample.",
+    "answer": { "value": "30" },
+    "verify": { "expression": "180/(240 + 180)*70" },
+    "marks": 2,
+    "hint": "Find the fraction of all the students who are in Year 13, then take that fraction of the sample.",
+    "explanation": "There are 240 + 180 = 420 students. Year 13 is 180/420 of the college, so it has 180/420 × 70 = 30 of the 70 places in the sample.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A sample can be made to match the make-up of the population by taking from each group a number in proportion to the size of that group: group size ÷ population size × sample size.",
+        "ask": "How many should be taken from a group so that a sample matches the make-up of the population?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use sampling techniques, including simple random sampling and opportunity sampling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:31:09Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0102",
+    "topic": "alevel-maths-k1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-k1-lp-sampling-in-proportion",
+    "expected_seconds": 120,
+    "prompt": "A sports club has 96 junior members, 144 adult members and 60 senior members. A sample of the members is taken, with the number from each group in proportion to the size of the group. The sample contains 24 adult members. Find the total number of members in the sample.",
+    "answer": { "value": "50" },
+    "verify": { "expression": "24/144*(96 + 144 + 60)" },
+    "marks": 3,
+    "hint": "The adults in the sample are the same fraction of all the adults as the whole sample is of the whole club.",
+    "explanation": "24 of the 144 adults are chosen, which is 24/144 = 1/6 of them. Every group is sampled in the same proportion, so the sample is 1/6 of the 96 + 144 + 60 = 300 members: 300/6 = 50.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A sample can be made to match the make-up of the population by taking from each group a number in proportion to the size of that group: group size ÷ population size × sample size.",
+        "ask": "How many should be taken from a group so that a sample matches the make-up of the population?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use sampling techniques, including simple random sampling and opportunity sampling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:31:11Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0103",
+    "topic": "alevel-maths-k1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-k1-lp-sampling-in-proportion",
+    "expected_seconds": 130,
+    "prompt": "A factory has 650 workers. A sample of 52 workers is taken, with the number from each department in proportion to the size of the department. The sample contains 12 workers from the packing department. Find the number of workers in the packing department.",
+    "answer": { "value": "150" },
+    "verify": { "expression": "12/52*650" },
+    "marks": 3,
+    "hint": "The packing department has the same share of the factory as it has of the sample.",
+    "explanation": "Packing workers are 12/52 of the sample, so they are 12/52 of the factory: 12/52 × 650 = 150 workers.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A sample can be made to match the make-up of the population by taking from each group a number in proportion to the size of that group: group size ÷ population size × sample size.",
+        "ask": "How many should be taken from a group so that a sample matches the make-up of the population?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use sampling techniques, including simple random sampling and opportunity sampling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:31:12Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0104",
+    "topic": "alevel-maths-k1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-k1-lp-random-and-equal-interval-samples",
+    "expected_seconds": 80,
+    "prompt": "A membership list has 900 names, numbered from 1 to 900. The list is divided into 45 consecutive groups of equal size. One name is selected from the same position in each group. Find the interval between successive selected names.",
+    "answer": { "value": "20" },
+    "verify": { "expression": "900/45" },
+    "marks": 2,
+    "hint": "The chosen names are spread evenly through the whole list, so divide the size of the list by the size of the sample.",
+    "explanation": "Interval = population size ÷ sample size = 900 ÷ 45 = 20, so every 20th name is chosen.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "To take members at equal intervals down a numbered list, the interval is population size ÷ sample size; from a starting number s, the k-th member chosen is number s + (k - 1) × interval.",
+        "ask": "How is the interval found when members are taken at equal intervals down a list?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use sampling techniques, including simple random sampling and opportunity sampling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:31:14Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0105",
+    "topic": "alevel-maths-k1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-k1-lp-random-and-equal-interval-samples",
+    "expected_seconds": 120,
+    "prompt": "A list has 1200 names, numbered from 1 to 1200. A sample is taken by choosing a starting number at random from 1 to 25 and then taking every 25th name after it. The starting number chosen is 8. Find the number of the 12th name in the sample.",
+    "answer": { "value": "283" },
+    "verify": { "expression": "8 + (12 - 1)*25" },
+    "marks": 3,
+    "hint": "The first name is number 8. Each later name is 25 further on, and the 12th name is 11 steps after the first.",
+    "explanation": "The names chosen are 8, 33, 58, and so on, going up by 25 each time. The 12th name is 11 steps after the first: 8 + 11 × 25 = 8 + 275 = 283.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "To take members at equal intervals down a numbered list, the interval is population size ÷ sample size; from a starting number s, the k-th member chosen is number s + (k - 1) × interval.",
+        "ask": "How is the interval found when members are taken at equal intervals down a list?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use sampling techniques, including simple random sampling and opportunity sampling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:31:16Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0106",
+    "topic": "alevel-maths-k1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-k1-lp-random-and-equal-interval-samples",
+    "expected_seconds": 110,
+    "prompt": "A club has 360 members. A simple random sample of 15 members is taken. Find the probability that one particular member is included in the sample. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "1/24", "form": "simplest_fraction" },
+    "verify": { "expression": "15/360" },
+    "marks": 2,
+    "hint": "In a simple random sample every member has the same chance of being included: sample size over population size.",
+    "explanation": "In a simple random sample of n from N, each member has probability n/N of being included. Here that is 15/360 = 1/24.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In a simple random sample of size n, every possible set of n members of the population is equally likely to be chosen, so each member has probability n/N of being included, where N is the population size.",
+        "ask": "What makes a sample a simple random sample?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use sampling techniques, including simple random sampling and opportunity sampling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:31:18Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0107",
+    "topic": "alevel-maths-k1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-k1-lp-estimating-from-a-sample",
+    "expected_seconds": 130,
+    "prompt": "A supplier claims that 5% of its items are faulty. A random sample of 120 items from the supplier contains 9 faulty items. Find how many more faulty items the sample contains than the claim predicts for a sample of this size.",
+    "answer": { "value": "3" },
+    "verify": { "expression": "9 - 5/100*120" },
+    "marks": 3,
+    "hint": "Work out 5% of the sample size to see how many faulty items the claim predicts, then compare with the number found.",
+    "explanation": "If 5% are faulty, a sample of 120 would be expected to contain 0.05 × 120 = 6 faulty items. The sample contains 9, which is 9 - 6 = 3 more than the claim predicts. On its own this does not show the claim is wrong: samples vary.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A random sample can be used to estimate a population figure: a proportion or mean found from the sample is taken as an estimate of the same proportion or mean for the population.",
+        "ask": "How is a random sample used to estimate a figure for the population?"
+      },
+      {
+        "statement": "Different samples from the same population usually give different results, so an estimate from a sample is not exact and two samples can point to different conclusions.",
+        "ask": "Why can two samples from the same population lead to different conclusions?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Use samples to make informal inferences about the population",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:31:19Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0108",
+    "topic": "alevel-maths-k1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-k1-lp-estimating-from-a-sample",
+    "expected_seconds": 160,
+    "prompt": "A village has 1300 households. A random sample of 40 households has a mean of 1.35 cars per household. A second random sample, of 60 households, has a mean of 1.2 cars per household. Each sample is used on its own to estimate the total number of cars in the village. Find the difference between the two estimates.",
+    "answer": { "value": "195" },
+    "verify": { "expression": "1.35*1300 - 1.2*1300" },
+    "marks": 4,
+    "hint": "Each estimate of the total is the sample mean multiplied by the number of households in the village.",
+    "explanation": "First estimate: 1.35 × 1300 = 1755 cars. Second estimate: 1.2 × 1300 = 1560 cars. The difference is 1755 - 1560 = 195 cars. Both samples are random and from the same village, yet they give different estimates.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A random sample can be used to estimate a population figure: a proportion or mean found from the sample is taken as an estimate of the same proportion or mean for the population.",
+        "ask": "How is a random sample used to estimate a figure for the population?"
+      },
+      {
+        "statement": "Different samples from the same population usually give different results, so an estimate from a sample is not exact and two samples can point to different conclusions.",
+        "ask": "Why can two samples from the same population lead to different conclusions?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Select or critique sampling techniques in the context of solving a statistical problem, including understanding that different samples can lead to different conclusions about the population",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:31:21Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0109",
+    "topic": "alevel-maths-k1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-k1-lp-estimating-from-a-sample",
+    "expected_seconds": 150,
+    "prompt": "A shop takes a random sample of 50 of its customers and finds that 18 prefer brand A. It then takes a second random sample of 30 other customers and finds that 14 prefer brand A. Use the two samples together to estimate the percentage of all the shop's customers who prefer brand A.",
+    "answer": { "value": "40", "unit": "%" },
+    "verify": { "expression": "(18 + 14)/(50 + 30)*100" },
+    "marks": 3,
+    "hint": "Put the two samples together: add the numbers who prefer brand A, add the sample sizes, then find the percentage.",
+    "explanation": "Together the samples have 50 + 30 = 80 customers, of whom 18 + 14 = 32 prefer brand A. 32/80 = 0.4, so the estimate is 40%. (On their own the samples give 36% and about 47%: different samples give different estimates.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A random sample can be used to estimate a population figure: a proportion or mean found from the sample is taken as an estimate of the same proportion or mean for the population.",
+        "ask": "How is a random sample used to estimate a figure for the population?"
+      },
+      {
+        "statement": "Different samples from the same population usually give different results, so an estimate from a sample is not exact and two samples can point to different conclusions.",
+        "ask": "Why can two samples from the same population lead to different conclusions?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Use samples to make informal inferences about the population",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T03:31:22Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0110",
+    "topic": "alevel-maths-k1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-k1-lp-choosing-and-criticising-a-method",
+    "expected_seconds": 90,
+    "prompt": "A school has 600 students in five year groups. The headteacher wants a sample of 30 students. Which method gives a simple random sample?",
+    "options": [
+      "Ask the first 30 students who arrive at the school gate on Monday morning.",
+      "Take every 20th name on the alphabetical register, starting from a name chosen at random from the first 20.",
+      "Number every student from 1 to 600 and use a random number generator to pick 30 different numbers.",
+      "Choose 6 students at random from each of the five year groups."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "In a simple random sample, every possible group of 30 students must be equally likely to be the sample. Ask of each method: could any 30 students at all be chosen together?",
+    "explanation": "Numbering every student and picking 30 different numbers at random makes every possible group of 30 equally likely, which is what a simple random sample is. Asking the first 30 to arrive is an opportunity sample. Taking every 20th name can never choose two students who are next to each other on the register, and taking 6 from each year group can never choose 30 students from the same year, so in neither is every group of 30 equally likely.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "In a simple random sample of size n, every possible set of n members of the population is equally likely to be chosen, so each member has probability n/N of being included, where N is the population size.",
+        "ask": "What makes a sample a simple random sample?"
+      },
+      {
+        "statement": "An opportunity sample is made up of whoever is available at the time. It is quick and cheap, but it is unlikely to represent the population, so it is likely to be biased.",
+        "ask": "What is an opportunity sample, and what is its weakness?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use sampling techniques, including simple random sampling and opportunity sampling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Select or critique sampling techniques in the context of solving a statistical problem, including understanding that different samples can lead to different conclusions about the population",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:12:02Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0111",
+    "topic": "alevel-maths-k1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-k1-lp-choosing-and-criticising-a-method",
+    "expected_seconds": 100,
+    "prompt": "A researcher wants to know what the adults in a town think of its bus service. She interviews 40 adults from the town who are waiting at the bus station on a Tuesday morning. Which statement correctly names her method and gives a fair criticism of it?",
+    "options": [
+      "Opportunity sampling: it is quick, but people at the bus station are more likely than other adults in the town to use buses, so the sample is likely to be biased.",
+      "Simple random sampling: every adult in the town was equally likely to be chosen, so the sample cannot be biased.",
+      "Opportunity sampling: it is slow to carry out, but it always represents the population well.",
+      "Simple random sampling: it is quick, but it needs a list of every adult in the town."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Did every adult in the town have the same chance of being interviewed, or only those who happened to be there? Then think about who is likely to be at a bus station.",
+    "explanation": "She interviews whoever is available at the bus station, which is opportunity sampling, not simple random sampling: adults who were not there had no chance of being chosen. It is quick, but the people there are bus users, and probably not typical of all the town's adults, so the sample is likely to be biased. Opportunity sampling does not reliably represent the population.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "An opportunity sample is made up of whoever is available at the time. It is quick and cheap, but it is unlikely to represent the population, so it is likely to be biased.",
+        "ask": "What is an opportunity sample, and what is its weakness?"
+      },
+      {
+        "statement": "In a simple random sample of size n, every possible set of n members of the population is equally likely to be chosen, so each member has probability n/N of being included, where N is the population size.",
+        "ask": "What makes a sample a simple random sample?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Select or critique sampling techniques in the context of solving a statistical problem, including understanding that different samples can lead to different conclusions about the population",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use sampling techniques, including simple random sampling and opportunity sampling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:12:04Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-k1-0112",
+    "topic": "alevel-maths-k1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-k1-lp-choosing-and-criticising-a-method",
+    "expected_seconds": 80,
+    "prompt": "A school has 800 pupils. Two students each take a simple random sample of 25 pupils from the school and correctly work out the mean journey time to school for their own sample. The two sample means are different. Which statement is correct?",
+    "options": [
+      "At least one of the two samples cannot have been a simple random sample.",
+      "The mean journey time for all 800 pupils must be exactly halfway between the two sample means.",
+      "The two samples must have been taken from two different populations.",
+      "This is to be expected: different samples from the same population can give different estimates."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Each sample contains a different 25 pupils. Would you expect two different groups of 25 to have exactly the same mean?",
+    "explanation": "The population is all 800 pupils and each sample is 25 of them. Different samples contain different pupils, so their means usually differ: each is only an estimate of the mean for the population. This does not mean either sample was badly taken or that the populations differ, and the population mean need not lie halfway between the two.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference K1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A population is the whole set of people or items that a question is about. A sample is the part of the population that is actually observed.",
+        "ask": "What is the difference between a population and a sample?"
+      },
+      {
+        "statement": "Different samples from the same population usually give different results, so an estimate from a sample is not exact and two samples can point to different conclusions.",
+        "ask": "Why can two samples from the same population lead to different conclusions?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use the terms ‘population’ and ‘sample’",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Select or critique sampling techniques in the context of solving a statistical problem, including understanding that different samples can lead to different conclusions about the population",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+        "quote": "Understand and use sampling techniques, including simple random sampling and opportunity sampling",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T03:45:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference K1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T04:12:06Z",
+          "notes": "citation 1: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 3: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T03:50:20Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q4's prompt and Q11's sentence in the owner's own wording."
+        }
+      ]
+    }
+  }
+]

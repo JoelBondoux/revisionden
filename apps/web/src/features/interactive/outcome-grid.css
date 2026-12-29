@@ -1,0 +1,102 @@
+/* AP16 outcome grid. The card, Pip's box and the buttons are the bar model's (bar-model.css). */
+.outcome-model {
+  & .outcome-how {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  & .outcome-grid {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 3px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Room for six 44 px outcomes across a 390 px phone. */
+  & .bar-card {
+    padding-inline: 8px;
+    container-type: inline-size;
+  }
+  & .outcome-grid :is(th, td) {
+    padding: 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+  & .outcome-grid th {
+    font-size: 0.9rem;
+  }
+  & .outcome-grid tr > :first-child {
+    width: 40px;
+  }
+  /* Which way each side runs: in the grid's corner, or on a line above it when text is too large
+     for the corner, so it grows with the pupil's text size. */
+  & .outcome-key {
+    display: none;
+    text-align: center;
+    font-weight: 700;
+  }
+  & .outcome-corner > span {
+    display: block;
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+  @container (max-width: 15rem) {
+    & .outcome-key {
+      display: block;
+    }
+    & .outcome-corner > span {
+      display: none;
+    }
+    & .outcome-grid tr > :first-child {
+      width: 28px;
+    }
+  }
+  /* Each outcome sizes its own text, so two digits stay whole at 200% text (a table cell cannot
+     be a size container, so the button is). */
+  & .outcome-grid button.outcome {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    font-weight: 800;
+  }
+  & .outcome > span {
+    font-size: min(1em, 66cqi);
+  }
+  /* A marked outcome: a thick border, an underline and a tick, never colour alone. */
+  & .outcome-grid button.outcome[aria-pressed='true'] {
+    border-width: 4px;
+    box-shadow: none;
+  }
+  & .outcome[aria-pressed='true'] > span {
+    display: inline-block;
+    text-decoration: underline;
+    translate: -3px 2px;
+  }
+  & .outcome[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    box-sizing: content-box;
+    top: 2px;
+    right: 4px;
+    width: 3px;
+    height: 6px;
+    border: solid var(--bar-edge);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .outcome-model .outcome[aria-pressed='true'] {
+    animation: outcome-mark 0.2s ease-out;
+  }
+  @keyframes outcome-mark {
+    from {
+      scale: 0.88;
+    }
+  }
+}

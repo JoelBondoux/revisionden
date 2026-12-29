@@ -3,6 +3,7 @@ import { cors } from 'hono/cors';
 import { eq } from 'drizzle-orm';
 import { parentRemovalNotices, type Database } from '@revisionden/db';
 import { AUTH_BASE_PATH, type Auth } from './auth';
+import { limitBodySize } from './body-limit';
 import type { AppConfig } from './env';
 import { ClientErrorReportSchema } from '@revisionden/core';
 import { ApiError, createErrorReporting, notFound, unauthorized, type ErrorLog } from './errors';
@@ -121,6 +122,8 @@ export function createApp(deps: AppDeps) {
       allowHeaders: ['content-type'],
     }),
   );
+  // Before anything reads a body; after CORS, so the web app can read the 413.
+  app.use('*', limitBodySize);
 
   const limit = (scope: string, limiter: RateLimiter) => async (c: Context, next: Next) => {
     const { success } = await limiter.limit({ key: `${scope}:${clientKey(c.req.raw.headers)}` });

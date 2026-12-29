@@ -1,0 +1,241 @@
+[
+  {
+    "id": "gcse-biology-2-3-1-0101",
+    "topic": "gcse-biology-2-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-3-1-lp-heart-and-vessels",
+    "expected_seconds": 60,
+    "prompt": "In a human heart, the wall of the left ventricle is thicker than the wall of the right ventricle. What is the reason for this?",
+    "options": [
+      "The left ventricle receives blood from the body at higher pressure.",
+      "The left ventricle pumps blood to the lungs at higher pressure.",
+      "The left ventricle pumps blood to the right ventricle at higher pressure.",
+      "The left ventricle pumps blood around the rest of the body at higher pressure."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Where does each ventricle pump blood to?",
+    "explanation": "The left ventricle has a thicker muscular wall because it must generate higher pressure to pump blood around the rest of the body. The right ventricle pumps blood to the lungs at lower pressure.",
+    "relies_on_facts": ["gcse-biology-fact-2-3-1-002", "gcse-biology-fact-2-3-1-005"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "describe the human circulatory system, including the relationship with the gaseous exchange system, and explain how the structure of the heart and the blood vessels are adapted to their functions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-3-1-002": "a36a36a777b745e319a6a7ff76e0ff4083bc3515f4ced20b393a6ffa3be8d73e",
+        "gcse-biology-fact-2-3-1-005": "af70413b0ae890b6d2746a47c81705b741d4408d10f40ce763347ec7a93500f6"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T18:41:10Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T18:52:43Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27 with changes in the owner's own words, which this text includes. The reworded wrong options on the left ventricle question were shown to the owner and approved the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-3-1-0102",
+    "topic": "gcse-biology-2-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-3-1-lp-heart-and-vessels",
+    "expected_seconds": 45,
+    "prompt": "One type of blood vessel carries blood away from the heart at high pressure. Its thick walls contain muscle and elastic tissue. Which type of blood vessel is it?",
+    "answer": {
+      "accepted": [
+        "artery",
+        "the artery",
+        "it is artery",
+        "it's artery",
+        "it’s artery",
+        "its artery",
+        "arteries",
+        "the arteries",
+        "it is arteries",
+        "it's arteries",
+        "it’s arteries",
+        "its arteries",
+        "an artery",
+        "it is an artery",
+        "it's an artery",
+        "it’s an artery",
+        "they are arteries",
+        "the aorta",
+        "aorta"
+      ]
+    },
+    "marks": 1,
+    "hint": "There are three main types of blood vessel. Which one takes blood away from the heart?",
+    "explanation": "Arteries carry blood away from the heart. They have thick walls containing muscle and elastic tissue, because the blood in them is at high pressure.",
+    "relies_on_facts": ["gcse-biology-fact-2-3-1-007", "gcse-biology-fact-2-3-1-008"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "describe the human circulatory system, including the relationship with the gaseous exchange system, and explain how the structure of the heart and the blood vessels are adapted to their functions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-3-1-007": "5d1f6f60dcfabb35e04618a707263e47373dfb8f763095844d5f326c8580f695",
+        "gcse-biology-fact-2-3-1-008": "ec107d43f1510a87d9aa9ef1ed46ab8cd420096b67a760d9c3bf28f625d1a8cb"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T18:41:11Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T18:52:43Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27 with changes in the owner's own words, which this text includes. The reworded wrong options on the left ventricle question were shown to the owner and approved the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-3-1-0103",
+    "topic": "gcse-biology-2-3-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-2-3-1-lp-heart-and-vessels",
+    "expected_seconds": 45,
+    "prompt": "Both the heart and the veins contain structures that stop blood flowing backwards. What are these structures called?",
+    "answer": {
+      "accepted": [
+        "valves",
+        "they are valves",
+        "they're valves",
+        "they’re valves",
+        "they are called valves",
+        "valve",
+        "they are valve",
+        "they're valve",
+        "they’re valve",
+        "they are called valve",
+        "the valves",
+        "a valve",
+        "heart valves",
+        "valves stop it",
+        "one-way valves",
+        "one way valves"
+      ]
+    },
+    "marks": 1,
+    "hint": "They work like one-way doors. The word begins with v.",
+    "explanation": "Valves in the heart stop blood flowing backwards. Veins also have valves, which keep blood flowing in one direction.",
+    "relies_on_facts": ["gcse-biology-fact-2-3-1-006", "gcse-biology-fact-2-3-1-009"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "describe the human circulatory system, including the relationship with the gaseous exchange system, and explain how the structure of the heart and the blood vessels are adapted to their functions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-3-1-006": "36409d57ad40eb93282761bed696792c361814b7199dbf1ca8613d5462552282",
+        "gcse-biology-fact-2-3-1-009": "8a858be1e557c9c2eba236395a87512563509d855dc38ff6af0b609bc3bbba04"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T18:41:12Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T18:52:43Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27 with changes in the owner's own words, which this text includes. The reworded wrong options on the left ventricle question were shown to the owner and approved the same day."
+        }
+      ]
+    }
+  }
+]

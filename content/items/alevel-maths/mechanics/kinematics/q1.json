@@ -1,0 +1,645 @@
+[
+  {
+    "id": "alevel-maths-q1-0101",
+    "topic": "alevel-maths-q1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-q1-lp-displacement-and-distance-travelled",
+    "expected_seconds": 60,
+    "prompt": "A shuttle moves along a straight track. It starts at a point O and moves 17 m in one direction, then 26 m back in the opposite direction. Taking the first direction as positive, find the displacement of the shuttle from O at the end.",
+    "answer": { "value": "-9", "unit": "m" },
+    "verify": { "expression": "17 - 26" },
+    "marks": 1,
+    "hint": "Displacement is where the shuttle ends up compared with where it started, with a sign. Treat the second move as negative.",
+    "explanation": "The first move is +17 m and the second is -26 m, so the displacement is 17 - 26. It is negative because the shuttle finishes on the other side of O from the way it first moved. The distance travelled is different: 17 + 26 = 43 m.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Displacement is the change in position. It has a direction: positive one way along the line and negative the other way.",
+        "ask": "What is the displacement of a particle?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+        "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:33:43Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q1-0102",
+    "topic": "alevel-maths-q1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q1-lp-displacement-and-distance-travelled",
+    "expected_seconds": 80,
+    "prompt": "A ball is thrown vertically upwards from a point 1.5 m above the ground. It rises to a greatest height of 6.2 m above the ground and then falls to the ground. Find the total distance the ball travels.",
+    "answer": { "value": "10.9", "unit": "m" },
+    "verify": { "expression": "(6.2 - 1.5) + 6.2" },
+    "marks": 2,
+    "hint": "Distance travelled adds the length of each part of the path. How far does the ball go on the way up, and how far on the way down?",
+    "explanation": "On the way up the ball goes from 1.5 m to 6.2 m, which is 4.7 m. On the way down it falls the whole 6.2 m. The distance travelled is 4.7 + 6.2. The displacement is different: the ball finishes 1.5 m below where it started.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Distance travelled is the total length of the path moved, whatever the direction. It is never negative.",
+        "ask": "What is the distance travelled by a particle?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+        "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:33:44Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q1-0103",
+    "topic": "alevel-maths-q1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q1-lp-displacement-and-distance-travelled",
+    "expected_seconds": 80,
+    "prompt": "A particle moves along the x-axis. It starts at the point with position x = -4 m. It then has a displacement of 12.5 m, followed by a displacement of -15 m. Find the x-coordinate of its final position, in metres.",
+    "answer": { "value": "-6.5" },
+    "verify": { "expression": "-4 + 12.5 - 15" },
+    "marks": 2,
+    "hint": "A displacement is a change in position. Add each displacement, with its sign, to the starting position.",
+    "explanation": "Position after the first displacement: -4 + 12.5 = 8.5. After the second: 8.5 - 15. The total displacement is 12.5 - 15 = -2.5 m, which is not the same thing as the final position.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The position of a particle on a straight line is its displacement from a fixed origin on the line.",
+        "ask": "What does the position of a particle on a straight line measure?"
+      },
+      {
+        "statement": "Displacement is the change in position. It has a direction: positive one way along the line and negative the other way.",
+        "ask": "What is the displacement of a particle?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+        "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:33:46Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q1-0104",
+    "topic": "alevel-maths-q1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q1-lp-velocity-and-speed",
+    "expected_seconds": 90,
+    "prompt": "A particle moves along a straight line from A to B, a distance of 84 m, in 9 s. It then turns round and moves 28 m back towards A in a further 5 s. Taking the direction from A to B as positive, find the average velocity of the particle for the whole 14 s.",
+    "answer": { "value": "4", "unit": "m/s" },
+    "verify": { "expression": "(84 - 28)/(9 + 5)" },
+    "marks": 2,
+    "hint": "Average velocity uses the displacement, not the distance travelled. Where is the particle at the end, compared with A?",
+    "explanation": "The displacement from A at the end is 84 - 28 = 56 m, and the time is 14 s, so the average velocity is 56/14. The average speed is larger: (84 + 28)/14 = 8 m/s.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Average velocity is the displacement divided by the time taken. Velocity is the rate of change of displacement.",
+        "ask": "How is average velocity worked out?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+        "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:33:47Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q1-0105",
+    "topic": "alevel-maths-q1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q1-lp-velocity-and-speed",
+    "expected_seconds": 120,
+    "prompt": "A cyclist rides 3600 m along a straight road at a constant speed of 6 m/s, then turns round and rides back to the start at a constant speed of 4 m/s. Find the average speed of the cyclist for the whole journey.",
+    "answer": { "value": "4.8", "unit": "m/s" },
+    "verify": { "expression": "2*3600/(3600/6 + 3600/4)" },
+    "marks": 3,
+    "hint": "Average speed is the total distance divided by the total time. Find the time for each part first: the two parts do not take the same time.",
+    "explanation": "The ride out takes 3600/6 = 600 s and the ride back takes 3600/4 = 900 s. Average speed = total distance / total time = 7200/1500. It is not the mean of 6 and 4, because the cyclist spends longer at the slower speed. The average velocity for the whole journey is zero, because the displacement is zero.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Average speed is the total distance travelled divided by the total time taken. Speed is the magnitude of velocity.",
+        "ask": "How is average speed worked out?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+        "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:33:48Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q1-0106",
+    "topic": "alevel-maths-q1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q1-lp-velocity-and-speed",
+    "expected_seconds": 90,
+    "prompt": "A particle moves along the x-axis. When t = 2 s it is at the point with position x = 13 m, and when t = 7 s it is at the point with position x = -7 m. Find the average velocity of the particle between these two times.",
+    "answer": { "value": "-4", "unit": "m/s" },
+    "verify": { "expression": "(-7 - 13)/(7 - 2)" },
+    "marks": 2,
+    "hint": "Find the displacement as final position minus starting position, then divide by the time taken. Keep the sign.",
+    "explanation": "The displacement is -7 - 13 = -20 m and the time taken is 7 - 2 = 5 s, so the average velocity is -20/5. It is negative because the particle ends up further in the negative x direction.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Average velocity is the displacement divided by the time taken. Velocity is the rate of change of displacement.",
+        "ask": "How is average velocity worked out?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+        "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:33:49Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q1-0107",
+    "topic": "alevel-maths-q1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q1-lp-signs-and-meanings",
+    "expected_seconds": 80,
+    "prompt": "A particle moves along the x-axis from the point with position x = 9 m to the point with position x = -6 m in 6 s, without changing direction. Which gives its average velocity and its average speed?",
+    "options": [
+      "Average velocity 2.5 m/s, average speed 2.5 m/s",
+      "Average velocity -2.5 m/s, average speed 2.5 m/s",
+      "Average velocity -2.5 m/s, average speed -2.5 m/s",
+      "Average velocity -0.4 m/s, average speed 0.4 m/s"
+    ],
+    "answer": { "option": 1 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["(-6 - 9)/6 = 2.5", "abs(-6 - 9)/6 = 2.5"],
+        ["(-6 - 9)/6 = -2.5", "abs(-6 - 9)/6 = 2.5"],
+        ["(-6 - 9)/6 = -2.5", "abs(-6 - 9)/6 = -2.5"],
+        ["(-6 - 9)/6 = -0.4", "abs(-6 - 9)/6 = 0.4"]
+      ]
+    },
+    "marks": 1,
+    "hint": "Velocity uses the displacement, which has a sign. Speed uses the distance travelled, which does not.",
+    "explanation": "The displacement is -6 - 9 = -15 m, so the average velocity is -15/6 = -2.5 m/s. The particle does not turn round, so the distance travelled is 15 m and the average speed is 15/6 = 2.5 m/s. A speed is never negative, and 6/15 divides the wrong way round.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Average velocity is the displacement divided by the time taken. Velocity is the rate of change of displacement.",
+        "ask": "How is average velocity worked out?"
+      },
+      {
+        "statement": "Average speed is the total distance travelled divided by the total time taken. Speed is the magnitude of velocity.",
+        "ask": "How is average speed worked out?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+        "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q1); no Pearson document was read. The maths engine proves both numbers of the keyed option from the numbers in the question, and finds a wrong number in every other option (verify.options). Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:33:51Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q1-0108",
+    "topic": "alevel-maths-q1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q1-lp-signs-and-meanings",
+    "expected_seconds": 100,
+    "prompt": "A particle moves along a straight line with constant acceleration. Its velocity changes from -8 m/s to -2 m/s in 3 s. Which describes the motion during these 3 s?",
+    "options": [
+      "The acceleration is -2 m/s² and the speed falls by 6 m/s",
+      "The acceleration is 2 m/s² and the speed rises by 6 m/s",
+      "The acceleration is -2 m/s² and the speed rises by 6 m/s",
+      "The acceleration is 2 m/s² and the speed falls by 6 m/s"
+    ],
+    "answer": { "option": 3 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["(-2 - (-8))/3 = -2", "abs(-8) - abs(-2) = 6"],
+        ["(-2 - (-8))/3 = 2", "abs(-2) - abs(-8) = 6"],
+        ["(-2 - (-8))/3 = -2", "abs(-2) - abs(-8) = 6"],
+        ["(-2 - (-8))/3 = 2", "abs(-8) - abs(-2) = 6"]
+      ]
+    },
+    "marks": 1,
+    "hint": "Acceleration is the change in velocity, final minus initial, divided by the time. Speed is the size of the velocity, without its sign.",
+    "explanation": "The change in velocity is -2 - (-8) = 6 m/s, so the acceleration is 6/3 = 2 m/s². The speed goes from 8 m/s to 2 m/s, so it falls by 6 m/s. A positive acceleration slows the particle here because it is moving in the negative direction.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Acceleration is the rate of change of velocity.",
+        "ask": "What is acceleration?"
+      },
+      {
+        "statement": "Average speed is the total distance travelled divided by the total time taken. Speed is the magnitude of velocity.",
+        "ask": "How is average speed worked out?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+        "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q1); no Pearson document was read. The maths engine proves both numbers of the keyed option from the numbers in the question, and finds a wrong number in every other option (verify.options). Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:33:52Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q1-0109",
+    "topic": "alevel-maths-q1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q1-lp-signs-and-meanings",
+    "expected_seconds": 70,
+    "prompt": "A particle moves along a straight line. Which statement is always true?",
+    "options": [
+      "Its speed is the magnitude of its velocity.",
+      "The distance it travels is equal to the magnitude of its displacement.",
+      "If its acceleration is negative, it is slowing down.",
+      "If its acceleration is zero, it is at rest."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Test each statement against a particle that turns round, one that moves in the negative direction, and one that moves steadily.",
+    "explanation": "Speed is the magnitude of velocity by definition. The distance is greater than the magnitude of the displacement if the particle turns round. A negative acceleration speeds a particle up if its velocity is also negative. Zero acceleration means constant velocity, which need not be zero.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "Average speed is the total distance travelled divided by the total time taken. Speed is the magnitude of velocity.",
+        "ask": "How is average speed worked out?"
+      },
+      {
+        "statement": "Acceleration is the rate of change of velocity.",
+        "ask": "What is acceleration?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+        "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T04:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:33:53Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T07:06:57Z",
+          "notes": "The owner read all 9 language-of-kinematics questions (Q1), with their answers, hints and worked solutions, independently recalculated every answer and approved them unchanged. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  }
+]

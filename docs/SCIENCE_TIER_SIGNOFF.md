@@ -49,6 +49,10 @@ Checked so far: by script on every page; by eye on page 36 only (S8, 2026-12-08)
 | DfE-P9.5.2  | 44   | Decline in emission after several half-lives                      | Whole point       | calculate the net decline, expressed as a ratio, in a radioactive emission after a given number of half-lives (1c, 3d).                                                                                                                                                                                                                   |
 | DfE-P10.1.2 | 45   | Gravity and circular orbits                                       | Whole point       | explain for circular orbits how the force of gravity can lead to changing velocity of a planet but unchanged speed, and explain how, for a stable orbit, the radius must change if this speed changes (qualitative only)                                                                                                                  |
 
+DfE-P1.2.4, owner's ruling (2026-12-23): calculating efficiency itself is for both tiers. The energy
+transfers questions `gcse-physics-1-2-4-0101` and `-0103` are Higher because of their multi-step
+rearranging, so they stay on the Higher learning point.
+
 ## Chemistry (pages 21 to 32): 23 whole points and 3 part points
 
 Checked so far: by script on every page; by eye: not yet. Person's check: **not done**.
@@ -125,4 +129,6 @@ found four underlined equations; the other 24 are for both tiers. Person's check
 
 Worth a second look: the transformer power equation (primary p.d. x primary current = secondary
 p.d. x secondary current) is **not** underlined, although the transformer content in the body
-(DfE-P7.3.2, DfE-P7.5.1) is.
+(DfE-P7.3.2, DfE-P7.5.1) is. It is not underlined in the combined-science document either (page
+38). The owner classed it as Higher in both courses (2026-12-23), so its questions sit on a Higher
+learning point of DfE-P6.4.3, a point that comes from that ruling and not from underlining.

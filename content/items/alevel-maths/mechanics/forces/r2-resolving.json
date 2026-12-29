@@ -1,0 +1,878 @@
+[
+  {
+    "id": "alevel-maths-r2-0113",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-r2-lp-resolving-the-weight-on-a-smooth-plane",
+    "expected_seconds": 110,
+    "prompt": "A particle of mass 5 kg is on a smooth plane inclined at 32° to the horizontal. The only forces on the particle are its weight and the normal reaction. Take g = 9.8 m/s². Find the magnitude of the component of the weight of the particle that acts down the plane. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "26", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "5*9.8*sin(32*pi/180)" },
+    "marks": 2,
+    "hint": "The weight mg acts vertically. Its component down a plane inclined at θ is mg sin θ.",
+    "explanation": "The weight is 5 × 9.8 = 49 N. Its component down the plane is 49 sin 32° = 49 × 0.5299... = 25.9... N, which is 26 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The weight of an object of mass m is mg, acting vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      },
+      {
+        "statement": "For a body of mass m on a plane inclined at θ to the horizontal, the weight has component mg sin θ down the plane and mg cos θ into the plane.",
+        "ask": "What are the components of the weight of a body on an inclined plane?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:37Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0114",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-resolving-the-weight-on-a-smooth-plane",
+    "expected_seconds": 120,
+    "prompt": "A block of mass 8 kg is on a smooth plane inclined at 18° to the horizontal. The only forces on the block are its weight and the normal reaction. Take g = 9.81 m/s². Find the magnitude of the normal reaction of the plane on the block. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "74.6", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "8*9.81*cos(18*pi/180)" },
+    "marks": 2,
+    "hint": "The block has no acceleration at right angles to the plane, so the normal reaction balances the component of the weight into the plane, mg cos θ.",
+    "explanation": "At right angles to the plane the forces balance: R = mg cos 18° = 8 × 9.81 × 0.9510... = 78.48 × 0.9510... = 74.63... N, which is 74.6 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a body of mass m on a plane inclined at θ to the horizontal, the weight has component mg sin θ down the plane and mg cos θ into the plane.",
+        "ask": "What are the components of the weight of a body on an inclined plane?"
+      },
+      {
+        "statement": "A smooth surface exerts no friction: its only force on a body is the normal reaction, at right angles to the surface.",
+        "ask": "What force does a smooth surface exert on a body?"
+      },
+      {
+        "statement": "A body that stays on a surface has no acceleration at right angles to it, so the forces at right angles to the surface balance.",
+        "ask": "Why do the forces at right angles to a surface balance for a body that stays on it?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:39Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0115",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-resolving-the-weight-on-a-smooth-plane",
+    "expected_seconds": 110,
+    "prompt": "A crate of weight 60 N is on a smooth plane inclined at 27° to the horizontal. The only forces on the crate are its weight and the normal reaction. Find the magnitude of the normal reaction of the plane on the crate. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "53.5", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "60*cos(27*pi/180)" },
+    "marks": 2,
+    "hint": "The weight is given in newtons already, so no value of g is needed. Resolve at right angles to the plane.",
+    "explanation": "At right angles to the plane the forces balance: R = 60 cos 27° = 60 × 0.8910... = 53.46... N, which is 53.5 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a body of mass m on a plane inclined at θ to the horizontal, the weight has component mg sin θ down the plane and mg cos θ into the plane.",
+        "ask": "What are the components of the weight of a body on an inclined plane?"
+      },
+      {
+        "statement": "A smooth surface exerts no friction: its only force on a body is the normal reaction, at right angles to the surface.",
+        "ask": "What force does a smooth surface exert on a body?"
+      },
+      {
+        "statement": "A body that stays on a surface has no acceleration at right angles to it, so the forces at right angles to the surface balance.",
+        "ask": "Why do the forces at right angles to a surface balance for a body that stays on it?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:41Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0116",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-acceleration-on-a-smooth-plane",
+    "expected_seconds": 130,
+    "prompt": "A particle is released from rest on a smooth plane inclined at 16° to the horizontal. The only forces on the particle are its weight and the normal reaction. Take g = 9.8 m/s². Find the magnitude of the acceleration of the particle down the plane. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "2.7", "significant_figures": 2, "unit": "m/s²" },
+    "verify": { "expression": "9.8*sin(16*pi/180)" },
+    "marks": 3,
+    "hint": "Apply F = ma down the plane. The only force with a component along the plane is the weight; the mass cancels.",
+    "explanation": "Down the plane: mg sin 16° = ma, so a = g sin 16° = 9.8 × 0.2756... = 2.70... m/s², which is 2.7 m/s² to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a body of mass m on a plane inclined at θ to the horizontal, the weight has component mg sin θ down the plane and mg cos θ into the plane.",
+        "ask": "What are the components of the weight of a body on an inclined plane?"
+      },
+      {
+        "statement": "A smooth surface exerts no friction: its only force on a body is the normal reaction, at right angles to the surface.",
+        "ask": "What force does a smooth surface exert on a body?"
+      },
+      {
+        "statement": "Newton's second law: in any direction, the resultant force on a body equals its mass multiplied by its acceleration in that direction, F = ma.",
+        "ask": "What does Newton's second law say about the forces in one direction?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:43Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0117",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r2-lp-acceleration-on-a-smooth-plane",
+    "expected_seconds": 180,
+    "prompt": "A parcel is released from rest on a smooth ramp inclined at 12° to the horizontal, and it slides down the plane of the ramp. The only forces on the parcel are its weight and the normal reaction. Take g = 9.81 m/s². Find the speed of the parcel when it has moved 6 m down the plane. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "4.95", "significant_figures": 3, "unit": "m/s" },
+    "verify": { "expression": "sqrt(2*9.81*sin(12*pi/180)*6)" },
+    "marks": 4,
+    "hint": "Find the acceleration down the plane, g sin θ. Then use v² = u² + 2as from rest.",
+    "explanation": "Down the plane: mg sin 12° = ma, so a = 9.81 × 0.2079... = 2.039... m/s². From rest, v² = 2as = 2 × 2.039... × 6 = 24.47..., so v = 4.947... m/s, which is 4.95 m/s to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a body of mass m on a plane inclined at θ to the horizontal, the weight has component mg sin θ down the plane and mg cos θ into the plane.",
+        "ask": "What are the components of the weight of a body on an inclined plane?"
+      },
+      {
+        "statement": "Newton's second law: in any direction, the resultant force on a body equals its mass multiplied by its acceleration in that direction, F = ma.",
+        "ask": "What does Newton's second law say about the forces in one direction?"
+      },
+      {
+        "statement": "For motion in a straight line with constant acceleration a, v² = u² + 2as, where u is the initial velocity, v the final velocity and s the displacement.",
+        "ask": "Which constant acceleration formula links u, v, a and s?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:45Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0118",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-r2-lp-acceleration-on-a-smooth-plane",
+    "expected_seconds": 200,
+    "prompt": "A particle is projected with speed 7 m/s up a line of greatest slope of a smooth plane inclined at 38° to the horizontal. The only forces on the particle are its weight and the normal reaction. Take g = 9.8 m/s². Find the distance the particle moves up the plane before it comes to instantaneous rest. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "4.1", "significant_figures": 2, "unit": "m" },
+    "verify": { "expression": "7^2/(2*9.8*sin(38*pi/180))" },
+    "marks": 4,
+    "hint": "While the particle moves up the plane, the component of its weight slows it down at g sin θ. Then use v² = u² + 2as with v = 0.",
+    "explanation": "The component of the weight down the plane is mg sin 38°, so the particle slows down at g sin 38° = 9.8 × 0.6156... = 6.033... m/s². Using v² = u² + 2as with v = 0 and u = 7: distance = 7² ÷ (2 × 6.033...) = 49 ÷ 12.06... = 4.06... m, which is 4.1 m to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a body of mass m on a plane inclined at θ to the horizontal, the weight has component mg sin θ down the plane and mg cos θ into the plane.",
+        "ask": "What are the components of the weight of a body on an inclined plane?"
+      },
+      {
+        "statement": "Newton's second law: in any direction, the resultant force on a body equals its mass multiplied by its acceleration in that direction, F = ma.",
+        "ask": "What does Newton's second law say about the forces in one direction?"
+      },
+      {
+        "statement": "For motion in a straight line with constant acceleration a, v² = u² + 2as, where u is the initial velocity, v the final velocity and s the displacement.",
+        "ask": "Which constant acceleration formula links u, v, a and s?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:47Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0119",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-a-force-along-a-smooth-plane",
+    "expected_seconds": 130,
+    "prompt": "A box of mass 9 kg is held at rest on a smooth plane inclined at 26° to the horizontal by a force that acts up the plane, parallel to a line of greatest slope. The only forces on the box are this force, its weight and the normal reaction. Take g = 9.8 m/s². Find the magnitude of the force. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "39", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "9*9.8*sin(26*pi/180)" },
+    "marks": 3,
+    "hint": "The box is at rest, so the forces along the plane balance: the force up the plane equals the component of the weight down the plane.",
+    "explanation": "Along the plane the forces balance: P = mg sin 26° = 9 × 9.8 × 0.4383... = 88.2 × 0.4383... = 38.6... N, which is 39 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a body of mass m on a plane inclined at θ to the horizontal, the weight has component mg sin θ down the plane and mg cos θ into the plane.",
+        "ask": "What are the components of the weight of a body on an inclined plane?"
+      },
+      {
+        "statement": "A smooth surface exerts no friction: its only force on a body is the normal reaction, at right angles to the surface.",
+        "ask": "What force does a smooth surface exert on a body?"
+      },
+      {
+        "statement": "Newton's second law: in any direction, the resultant force on a body equals its mass multiplied by its acceleration in that direction, F = ma.",
+        "ask": "What does Newton's second law say about the forces in one direction?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:49Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0120",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r2-lp-a-force-along-a-smooth-plane",
+    "expected_seconds": 180,
+    "prompt": "A trolley of mass 4 kg is pulled up a line of greatest slope of a smooth plane inclined at 14° to the horizontal by a force of 20 N that acts parallel to the plane. The only forces on the trolley are this force, its weight and the normal reaction. Take g = 9.81 m/s². Find the magnitude of the acceleration of the trolley up the plane. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "2.63", "significant_figures": 3, "unit": "m/s²" },
+    "verify": { "expression": "(20 - 4*9.81*sin(14*pi/180))/4" },
+    "marks": 4,
+    "hint": "Apply F = ma up the plane: the pull acts up the plane and the component of the weight, mg sin θ, acts down it.",
+    "explanation": "Up the plane: 20 - mg sin 14° = ma. The component of the weight is 4 × 9.81 × 0.2419... = 9.493... N, so 4a = 20 - 9.493... = 10.50... and a = 2.626... m/s², which is 2.63 m/s² to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a body of mass m on a plane inclined at θ to the horizontal, the weight has component mg sin θ down the plane and mg cos θ into the plane.",
+        "ask": "What are the components of the weight of a body on an inclined plane?"
+      },
+      {
+        "statement": "Newton's second law: in any direction, the resultant force on a body equals its mass multiplied by its acceleration in that direction, F = ma.",
+        "ask": "What does Newton's second law say about the forces in one direction?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:50Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0121",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-r2-lp-a-force-along-a-smooth-plane",
+    "expected_seconds": 190,
+    "prompt": "A crate of mass 15 kg is pulled up a line of greatest slope of a smooth plane inclined at 10° to the horizontal by a rope parallel to the plane. The crate has an acceleration of 0.5 m/s² up the plane. The only forces on the crate are the tension in the rope, its weight and the normal reaction. Take g = 9.8 m/s². Find the magnitude of the tension in the rope. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "33", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "15*0.5 + 15*9.8*sin(10*pi/180)" },
+    "marks": 4,
+    "hint": "Apply F = ma up the plane: tension minus the component of the weight down the plane equals mass × acceleration.",
+    "explanation": "Up the plane: T - mg sin 10° = ma, so T = 15 × 0.5 + 15 × 9.8 × 0.1736... = 7.5 + 25.52... = 33.0... N, which is 33 N to 2 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a body of mass m on a plane inclined at θ to the horizontal, the weight has component mg sin θ down the plane and mg cos θ into the plane.",
+        "ask": "What are the components of the weight of a body on an inclined plane?"
+      },
+      {
+        "statement": "Newton's second law: in any direction, the resultant force on a body equals its mass multiplied by its acceleration in that direction, F = ma.",
+        "ask": "What does Newton's second law say about the forces in one direction?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:52Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0122",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r2-lp-a-force-at-an-angle-on-a-smooth-floor",
+    "expected_seconds": 140,
+    "prompt": "A block of mass 7 kg is pulled along a smooth horizontal floor by a force of 30 N that acts at 36° above the horizontal. The block stays in contact with the floor. The only forces on the block are this force, its weight and the normal reaction. Find the magnitude of the acceleration of the block. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "3.47", "significant_figures": 3, "unit": "m/s²" },
+    "verify": { "expression": "30*cos(36*pi/180)/7" },
+    "marks": 3,
+    "hint": "Only the horizontal component of the pull, P cos θ, accelerates the block along the floor.",
+    "explanation": "Horizontally: 30 cos 36° = ma. The horizontal component is 30 × 0.8090... = 24.27... N, so a = 24.27... ÷ 7 = 3.467... m/s², which is 3.47 m/s² to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A force of magnitude P at an angle θ to a direction has component P cos θ in that direction and P sin θ at right angles to it.",
+        "ask": "What are the components of a force P at an angle θ to a given direction?"
+      },
+      {
+        "statement": "A smooth surface exerts no friction: its only force on a body is the normal reaction, at right angles to the surface.",
+        "ask": "What force does a smooth surface exert on a body?"
+      },
+      {
+        "statement": "Newton's second law: in any direction, the resultant force on a body equals its mass multiplied by its acceleration in that direction, F = ma.",
+        "ask": "What does Newton's second law say about the forces in one direction?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:54Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0123",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r2-lp-a-force-at-an-angle-on-a-smooth-floor",
+    "expected_seconds": 170,
+    "prompt": "A sledge of mass 10 kg is pulled along smooth horizontal ice by a rope. The tension in the rope is 45 N and the rope is at 33° above the horizontal. The sledge stays in contact with the ice. The only forces on the sledge are the tension, its weight and the normal reaction. Take g = 9.8 m/s². Find the magnitude of the normal reaction of the ice on the sledge. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "73", "significant_figures": 2, "unit": "N" },
+    "verify": { "expression": "10*9.8 - 45*sin(33*pi/180)" },
+    "marks": 4,
+    "hint": "Resolve vertically. The upward component of the tension, T sin θ, helps to support the sledge, so the normal reaction is less than the weight. Keep full calculator accuracy until the final step, because the answer is close to a rounding boundary.",
+    "explanation": "Vertically the forces balance: R + 45 sin 33° = mg, so R = 10 × 9.8 - 45 × 0.5446... = 98 - 24.50... = 73.49... N, which is 73 N to 2 significant figures. Keep full calculator accuracy until the end: rounding to 73.5 first would wrongly give 74 N.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A force of magnitude P at an angle θ to a direction has component P cos θ in that direction and P sin θ at right angles to it.",
+        "ask": "What are the components of a force P at an angle θ to a given direction?"
+      },
+      {
+        "statement": "A body that stays on a surface has no acceleration at right angles to it, so the forces at right angles to the surface balance.",
+        "ask": "Why do the forces at right angles to a surface balance for a body that stays on it?"
+      },
+      {
+        "statement": "The weight of an object of mass m is mg, acting vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:56Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r2-0124",
+    "topic": "alevel-maths-r2",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-r2-lp-a-force-at-an-angle-on-a-smooth-floor",
+    "expected_seconds": 180,
+    "prompt": "A box of mass 6.5 kg is pushed along a smooth horizontal floor by a force of 40 N that acts at 21° below the horizontal, so that it pushes the box forwards and downwards. The only forces on the box are this force, its weight and the normal reaction. Take g = 9.81 m/s². Find the magnitude of the normal reaction of the floor on the box. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "78.1", "significant_figures": 3, "unit": "N" },
+    "verify": { "expression": "6.5*9.81 + 40*sin(21*pi/180)" },
+    "marks": 4,
+    "hint": "Resolve vertically. The push has a downward component, P sin θ, so the normal reaction is more than the weight.",
+    "explanation": "Vertically the forces balance: R = mg + 40 sin 21° = 6.5 × 9.81 + 40 × 0.3583... = 63.765 + 14.33... = 78.09... N, which is 78.1 N to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A force of magnitude P at an angle θ to a direction has component P cos θ in that direction and P sin θ at right angles to it.",
+        "ask": "What are the components of a force P at an angle θ to a given direction?"
+      },
+      {
+        "statement": "A body that stays on a surface has no acceleration at right angles to it, so the forces at right angles to the surface balance.",
+        "ask": "Why do the forces at right angles to a surface balance for a body that stays on it?"
+      },
+      {
+        "statement": "The weight of an object of mass m is mg, acting vertically downwards.",
+        "ask": "What is the weight of an object of mass m?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+        "quote": "extend to situations where forces need to be resolved (restricted to 2 dimensions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T07:10:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T07:03:57Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q11's hint and working in the owner's approved wording."
+        }
+      ]
+    }
+  }
+]

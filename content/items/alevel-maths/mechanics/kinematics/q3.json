@@ -1,0 +1,841 @@
+[
+  {
+    "id": "alevel-maths-q3-0101",
+    "topic": "alevel-maths-q3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q3-lp-using-the-formulae-with-time",
+    "expected_seconds": 90,
+    "prompt": "A tram moves along a straight track with constant acceleration. It passes a signal at 7 m/s, and 6 s later its speed is 16 m/s, without changing direction. Find the distance the tram travels in these 6 s.",
+    "answer": { "value": "69", "unit": "m" },
+    "verify": { "expression": "(7 + 16)/2*6" },
+    "marks": 2,
+    "hint": "You know u, v and t and want s. Which formula has those four and not the acceleration?",
+    "explanation": "Use s = ½(u + v)t, which needs no acceleration: s = ½ × (7 + 16) × 6 = ½ × 23 × 6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration, the displacement in time t is s = ½(u + v)t: the average of the initial and final velocities, times the time.",
+        "ask": "What is the displacement in time t in terms of the initial and final velocities?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:47Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0102",
+    "topic": "alevel-maths-q3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q3-lp-using-the-formulae-with-time",
+    "expected_seconds": 110,
+    "prompt": "A particle moves along a straight line with a constant acceleration of -1.5 m/s². At time t = 0 it passes a point O with velocity 9 m/s, taking this direction as positive. Find the displacement of the particle from O when t = 14.",
+    "answer": { "value": "-21", "unit": "m" },
+    "verify": { "expression": "9*14 + (1/2)*(-1.5)*14^2" },
+    "marks": 3,
+    "hint": "Use the formula with u, a and t. Keep the sign of the acceleration, and think about what the sign of your answer means.",
+    "explanation": "s = ut + ½at² = 9 × 14 + ½ × (-1.5) × 14² = 126 - 147. The displacement is negative: the particle has stopped, turned round and gone back past O.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration a, the displacement after time t is s = ut + ½at².",
+        "ask": "What is the displacement after time t under constant acceleration a from initial velocity u?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:48Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0103",
+    "topic": "alevel-maths-q3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q3-lp-using-the-formulae-with-time",
+    "expected_seconds": 90,
+    "prompt": "A train moving along a straight track slows uniformly from 30 m/s to 12 m/s in 45 s. Taking the direction of motion as positive, find the acceleration of the train.",
+    "answer": { "value": "-0.4", "unit": "m/s²" },
+    "verify": { "expression": "(12 - 30)/45" },
+    "marks": 2,
+    "hint": "Rearrange v = u + at for a. The train is slowing down, so decide what sign the acceleration has in the positive direction.",
+    "explanation": "From v = u + at, a = (v - u)/t = (12 - 30)/45 = -18/45. The acceleration is negative because the train is slowing down while moving in the positive direction.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration a, the velocity after time t is v = u + at, where u is the initial velocity.",
+        "ask": "What is the velocity after time t under constant acceleration a from initial velocity u?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:50Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0104",
+    "topic": "alevel-maths-q3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q3-lp-vertical-motion-under-gravity",
+    "expected_seconds": 100,
+    "prompt": "A ball is thrown vertically upwards at 14 m/s from a point P. Take upwards as the positive direction and g = 9.8 m/s², and ignore air resistance. Find the greatest height of the ball above P. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "10", "significant_figures": 2, "unit": "m" },
+    "verify": { "expression": "14^2/(2*9.8)" },
+    "marks": 3,
+    "hint": "At the greatest height the velocity is zero. Use the formula that links v, u, a and s, with a = -9.8.",
+    "explanation": "At the top v = 0. From v² = u² + 2as with a = -9.8: 0 = 14² - 2 × 9.8 × s, so s = 196/19.6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration a over a displacement s, v² = u² + 2as.",
+        "ask": "Which constant acceleration formula links v, u, a and s without the time?"
+      },
+      {
+        "statement": "An object moving freely under gravity, with air resistance ignored, has a constant acceleration of g downwards.",
+        "ask": "What is the acceleration of an object moving freely under gravity?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:51Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0105",
+    "topic": "alevel-maths-q3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q3-lp-vertical-motion-under-gravity",
+    "expected_seconds": 110,
+    "prompt": "A stone is thrown vertically upwards at 21 m/s from ground level and falls back to the ground. Take upwards as the positive direction and g = 9.8 m/s², and ignore air resistance. Find the time for which the stone is in the air. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "4.3", "significant_figures": 2, "unit": "s" },
+    "verify": { "expression": "2*21/9.8" },
+    "marks": 3,
+    "hint": "When the stone is back at ground level its displacement is zero. Put s = 0 into the formula with u, a and t, and ignore the solution t = 0.",
+    "explanation": "The displacement is zero on landing: 0 = 21t - ½ × 9.8 × t² = t(21 - 4.9t). So t = 0 (the throw) or t = 21/4.9 = 4.285...",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration a, the displacement after time t is s = ut + ½at².",
+        "ask": "What is the displacement after time t under constant acceleration a from initial velocity u?"
+      },
+      {
+        "statement": "An object moving freely under gravity, with air resistance ignored, has a constant acceleration of g downwards.",
+        "ask": "What is the acceleration of an object moving freely under gravity?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:52Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0106",
+    "topic": "alevel-maths-q3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q3-lp-vertical-motion-under-gravity",
+    "expected_seconds": 100,
+    "prompt": "A pebble is dropped from rest from the top of a cliff and falls vertically, hitting the sea 2.5 s later. Take g = 9.8 m/s² and ignore air resistance. Find the height of the cliff. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "31", "significant_figures": 2, "unit": "m" },
+    "verify": { "expression": "(1/2)*9.8*2.5^2" },
+    "marks": 3,
+    "hint": "The pebble starts from rest, so u = 0. Take downwards as positive and use the formula with u, a and t.",
+    "explanation": "Taking downwards as positive, u = 0 and a = 9.8: s = ½ × 9.8 × 2.5² = 4.9 × 6.25 = 30.625.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration a, the displacement after time t is s = ut + ½at².",
+        "ask": "What is the displacement after time t under constant acceleration a from initial velocity u?"
+      },
+      {
+        "statement": "An object moving freely under gravity, with air resistance ignored, has a constant acceleration of g downwards.",
+        "ask": "What is the acceleration of an object moving freely under gravity?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:53Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0107",
+    "topic": "alevel-maths-q3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q3-lp-quadratics-and-several-stages",
+    "expected_seconds": 130,
+    "prompt": "A particle moves along a straight line with a constant acceleration of 2 m/s². It passes a point O with velocity 3 m/s. Find the time it takes to travel 40 m from O.",
+    "answer": { "value": "5", "unit": "s" },
+    "verify": { "expression": "(-3 + sqrt(3^2 + 4*40))/2" },
+    "marks": 4,
+    "hint": "Put the values into the formula with s, u, a and t. You get a quadratic in t: solve it and decide which solution fits the question.",
+    "explanation": "s = ut + ½at² gives 40 = 3t + t², so t² + 3t - 40 = 0 and (t - 5)(t + 8) = 0. The solution t = -8 is before the particle reaches O, so it is rejected.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration a, the displacement after time t is s = ut + ½at².",
+        "ask": "What is the displacement after time t under constant acceleration a from initial velocity u?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:54Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0108",
+    "topic": "alevel-maths-q3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q3-lp-quadratics-and-several-stages",
+    "expected_seconds": 140,
+    "prompt": "A particle moves along a straight line with a constant acceleration of -4 m/s². At time t = 0 it passes a point O with velocity 18 m/s, taking this direction as positive. Find the two times at which the displacement of the particle from O is 36 m.",
+    "answer": { "solutions": ["3", "6"] },
+    "verify": { "method": "solve", "equation": "18t - 2t^2 = 36", "variable": "t", "real": true },
+    "marks": 4,
+    "hint": "Put s = 36 into the formula with u, a and t and solve the quadratic. Both solutions mean something here: think about why.",
+    "explanation": "s = ut + ½at² gives 36 = 18t - 2t², so t² - 9t + 18 = 0 and (t - 3)(t - 6) = 0. The two times are t = 3 s and t = 6 s. The particle passes the point on the way out and again on the way back, after it has turned round.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration a, the displacement after time t is s = ut + ½at².",
+        "ask": "What is the displacement after time t under constant acceleration a from initial velocity u?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. Answer worked out by the maths engine from the function or equation in the question (verify.method solve); this session supplied no working for the engine to trust. Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:56Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0109",
+    "topic": "alevel-maths-q3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q3-lp-quadratics-and-several-stages",
+    "expected_seconds": 150,
+    "prompt": "A cyclist moves along a straight road with constant acceleration, passing three posts A, B and C in that order. AB = 32 m and BC = 45 m. The cyclist takes 4 s to go from A to B and 3 s to go from B to C. Find the acceleration of the cyclist.",
+    "answer": { "value": "2", "unit": "m/s²" },
+    "verify": { "expression": "(45/3 - 32/4)/((4 + 3)/2)" },
+    "marks": 4,
+    "hint": "For constant acceleration, the average velocity over a stretch is the velocity at the middle of its time. Find that velocity for each stretch, and how far apart in time the two are.",
+    "explanation": "The average velocity from A to B is 32/4 = 8 m/s, which is the velocity 2 s after A. From B to C it is 45/3 = 15 m/s, the velocity 5.5 s after A. The velocity rises by 7 m/s in 3.5 s, so a = 7/3.5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration, the displacement in time t is s = ½(u + v)t: the average of the initial and final velocities, times the time.",
+        "ask": "What is the displacement in time t in terms of the initial and final velocities?"
+      },
+      {
+        "statement": "For constant acceleration a, the velocity after time t is v = u + at, where u is the initial velocity.",
+        "ask": "What is the velocity after time t under constant acceleration a from initial velocity u?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:57Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0110",
+    "topic": "alevel-maths-q3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-q3-lp-deriving-the-formulae",
+    "expected_seconds": 80,
+    "prompt": "Acceleration is the rate of change of velocity. A particle has constant acceleration a, and in time t its velocity changes from u to v, so a = (v - u)/t. Which formula follows from rearranging this?",
+    "options": ["v = u + ½at²", "v² = u + 2at", "v = u + at", "v = ut"],
+    "answer": { "option": 2 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["u + (1/2)*((v - u)/t)*t^2 = v"],
+        ["u + 2*((v - u)/t)*t = v^2"],
+        ["u + ((v - u)/t)*t = v"],
+        ["u*t = v"]
+      ]
+    },
+    "marks": 1,
+    "hint": "Multiply both sides of a = (v - u)/t by t, then make v the subject.",
+    "explanation": "a = (v - u)/t gives at = v - u, so v = u + at. The other formulae do not come from this definition: putting a = (v - u)/t into them does not give back v.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration a, the velocity after time t is v = u + at, where u is the initial velocity.",
+        "ask": "What is the velocity after time t under constant acceleration a from initial velocity u?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. The maths engine proves the algebra of the keyed option true for every value of the letters and the same step for every other option false (verify.options); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:58Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0111",
+    "topic": "alevel-maths-q3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q3-lp-deriving-the-formulae",
+    "expected_seconds": 100,
+    "prompt": "The velocity-time graph for constant acceleration is a straight line from velocity u at time 0 to velocity v at time t, where v > u > 0. The displacement s is the area under the graph, which is a rectangle of height u and a triangle of height v - u. Which expression is this area?",
+    "options": ["½(u + v)t", "(u + v)t", "½(v - u)t", "ut + ½vt"],
+    "answer": { "option": 0 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["u*t + (1/2)*(v - u)*t = (1/2)*(u + v)*t"],
+        ["u*t + (1/2)*(v - u)*t = (u + v)*t"],
+        ["u*t + (1/2)*(v - u)*t = (1/2)*(v - u)*t"],
+        ["u*t + (1/2)*(v - u)*t = u*t + (1/2)*v*t"]
+      ]
+    },
+    "marks": 1,
+    "hint": "Add the area of the rectangle, ut, to the area of the triangle, half its base times its height. Then collect the terms in u and v.",
+    "explanation": "The rectangle has area ut and the triangle has area ½(v - u)t. Together: ut + ½vt - ½ut = ½ut + ½vt = ½(u + v)t. ½(v - u)t is the triangle alone.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The displacement is the area under a velocity-time graph.",
+        "ask": "What does the area under a velocity-time graph give?"
+      },
+      {
+        "statement": "For constant acceleration, the displacement in time t is s = ½(u + v)t: the average of the initial and final velocities, times the time.",
+        "ask": "What is the displacement in time t in terms of the initial and final velocities?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. The maths engine proves the algebra of the keyed option true for every value of the letters and the same step for every other option false (verify.options); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:17:59Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-q3-0112",
+    "topic": "alevel-maths-q3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-q3-lp-deriving-the-formulae",
+    "expected_seconds": 100,
+    "prompt": "Two constant acceleration formulae are v = u + at and s = ½(u + v)t. Substituting the first into the second removes v. Which formula does this give?",
+    "options": ["s = ut + at²", "s = ½ut + ½at²", "s = ut - ½at²", "s = ut + ½at²"],
+    "answer": { "option": 3 },
+    "verify": {
+      "mode": "matrix",
+      "options": [
+        ["(1/2)*(u + (u + a*t))*t = u*t + a*t^2"],
+        ["(1/2)*(u + (u + a*t))*t = (1/2)*u*t + (1/2)*a*t^2"],
+        ["(1/2)*(u + (u + a*t))*t = u*t - (1/2)*a*t^2"],
+        ["(1/2)*(u + (u + a*t))*t = u*t + (1/2)*a*t^2"]
+      ]
+    },
+    "marks": 1,
+    "hint": "Replace v by u + at inside the bracket, add the two u terms, then multiply out by ½t.",
+    "explanation": "s = ½(u + u + at)t = ½(2u + at)t = ut + ½at². Forgetting the ½ on the at term gives ut + at². Applying the factor of ½ twice to the first term gives the incorrect expression ½ut + ½at².",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference Q3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For constant acceleration a, the displacement after time t is s = ut + ½at².",
+        "ask": "What is the displacement after time t under constant acceleration a from initial velocity u?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+        "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T03:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference Q3); no Pearson document was read. The maths engine proves the algebra of the keyed option true for every value of the letters and the same step for every other option false (verify.options); this session supplied no arithmetic for the engine to trust. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-16T03:18:01Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-16T15:12:09Z",
+          "notes": "The owner read all 12 constant-acceleration questions (Q3), with their answers, hints and worked solutions, and independently recalculated every answer. The owner asked for four edits (q3-0101 'without changing direction'; q3-0108 units on both times; q3-0111 option D replaced by ut + ½vt, v > u > 0 stated; q3-0112 the owner's own sentence in the working), read the edited items with the joining words, chose v > u > 0, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  }
+]

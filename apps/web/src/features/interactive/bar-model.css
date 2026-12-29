@@ -1,0 +1,345 @@
+/* AP4 bar model. Shares are solid colours from the look (owner, 23 Dec): a strong and a light
+   tint of its primary, so they differ in lightness, and each also has its own label. */
+/* In dark looks the primary can sit close to the surface (Pop Burst), so the second share is a
+   deeper shade of the surface instead: the two shares still differ in lightness. */
+:root[data-theme='dark'] .bar-model {
+  --bar-second: color-mix(in srgb, var(--color-surface) 55%, black);
+}
+.bar-model {
+  --bar-edge: var(--color-text);
+  --bar-fill: var(--color-surface);
+  --bar-ink: var(--color-primary-edge);
+  --bar-first: color-mix(in srgb, var(--color-primary) 55%, var(--color-surface));
+  --bar-second: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 450px;
+  margin: auto;
+  color: var(--bar-edge);
+  overflow-wrap: anywhere;
+  & * {
+    min-width: 0;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  & header > div {
+    flex: 1 1 8rem;
+  }
+  & header > span {
+    display: flex;
+    gap: 4px;
+    font-size: 1.25rem;
+  }
+  & header > span span {
+    color: var(--color-surface);
+    -webkit-text-stroke: 1.5px var(--bar-edge);
+  }
+  & header .won {
+    color: var(--bar-ink);
+  }
+  & h2,
+  & p {
+    margin: 0;
+  }
+  & h2 {
+    font: 700 1.2rem/1.3 var(--font-heading);
+    text-align: center;
+    text-wrap: balance;
+  }
+  /* Not the header: Pip and the bug button keep their own look. */
+  & > :not(header) button {
+    font: inherit;
+    font-weight: 700;
+    min-width: 44px;
+    min-height: 46px;
+    border: 2px solid var(--bar-edge);
+    border-radius: var(--radius-md);
+    color: var(--bar-edge);
+    background: var(--bar-fill);
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  & > :not(header) button:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  /* A step button at an end (EndButton) keeps focus, so its focus ring must keep full strength:
+     the colours fade and the border is dashed (not by colour alone), never the whole button. */
+  & > :not(header) button[aria-disabled='true'] {
+    cursor: default;
+    border-style: dashed;
+    color: color-mix(in srgb, var(--bar-edge) 80%, var(--bar-fill));
+    border-color: color-mix(in srgb, var(--bar-edge) 55%, var(--bar-fill));
+  }
+  & > :not(header) button[aria-pressed='true'] {
+    opacity: 1;
+    background: var(--color-primary-soft);
+    box-shadow: inset 0 -5px var(--bar-edge);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & .bar-card,
+  & .bar-bubble {
+    display: grid;
+    gap: 10px;
+    border: 2px solid var(--bar-edge);
+    border-radius: var(--radius-lg);
+    background: var(--bar-fill);
+    padding: 14px;
+    box-shadow: var(--shadow-card);
+  }
+  & .bar-bubble {
+    display: block;
+    background: var(--color-primary-soft);
+    box-shadow: none;
+    line-height: 1.35;
+  }
+  & .bar-stage {
+    text-align: center;
+    font-weight: 700;
+    color: var(--bar-ink);
+  }
+  & .bar-figure {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+  & .bar-total {
+    text-align: center;
+    font-weight: 800;
+    border: 2px solid var(--bar-edge);
+    border-bottom: 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .bar-strip {
+    display: flex;
+    /* Part values size to their own part (--parts and the value's --chars set by the bar), so a
+       three-digit value at 200% text stays whole on one line instead of wrapping and being cut
+       off, while a short value keeps its full size. */
+    container-type: inline-size;
+    height: 64px;
+    border: 3px solid var(--bar-edge);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  & .bar-part {
+    flex: 1 1 0;
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    white-space: nowrap;
+    font-size: min(1em, calc(100cqi / var(--parts, 1) / (0.65 * var(--chars, 3) + 0.6)));
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: var(--bar-fill);
+    border-left: 2px dashed var(--bar-edge);
+  }
+  & .bar-part:first-child {
+    border-left: 0;
+  }
+  & [data-share='first'] {
+    background: var(--bar-first);
+  }
+  & .bar-part[data-share='second'],
+  & .bar-key [data-share='second'],
+  & .bar-controls [data-share='second'] {
+    background: var(--bar-second);
+  }
+  & .bar-part > *,
+  & .bar-part {
+    text-shadow:
+      0 0 3px var(--bar-fill),
+      0 0 3px var(--bar-fill);
+  }
+  & .bar-part[data-picked='true'] {
+    outline: 4px solid var(--bar-ink);
+    outline-offset: -6px;
+  }
+  /* AP7b two bars: groups are outlined and spaced; left-over blocks are dashed and empty. */
+  & .bar-pair {
+    gap: 10px;
+  }
+  & .bar-row {
+    display: grid;
+    gap: 4px;
+    background: none !important;
+  }
+  & .bar-label {
+    justify-self: start;
+    font-weight: 700;
+    border: 2px solid var(--bar-edge);
+    border-radius: var(--radius-md);
+    padding: 0 8px;
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .bar-row[data-share='first'] .bar-label,
+  & .bar-row[data-share='first'] .bar-block {
+    background: var(--bar-first);
+  }
+  & .bar-row[data-share='second'] .bar-label,
+  & .bar-row[data-share='second'] .bar-block {
+    background: var(--bar-second);
+  }
+  & .bar-blocks {
+    display: flex;
+    gap: 4px;
+    height: 40px;
+    width: calc(var(--span, 1) * 100%);
+  }
+  & .bar-group,
+  & .bar-over {
+    display: flex;
+    flex: var(--blocks, 1) 1 0;
+    border: 3px solid var(--bar-edge);
+    border-radius: var(--radius-sm, 6px);
+    overflow: hidden;
+  }
+  & .bar-over {
+    border-style: dashed;
+  }
+  & .bar-block {
+    flex: 1 1 0;
+    border-left: 1px solid var(--bar-edge);
+  }
+  & .bar-block:first-child {
+    border-left: 0;
+  }
+  /* Left-over blocks are empty: no fill, only the dashed outline. */
+  & .bar-over .bar-block {
+    background: none !important;
+  }
+  & .bar-blocks.picked .bar-group {
+    outline: 3px solid var(--bar-ink);
+    outline-offset: 1px;
+  }
+  /* AP8 percentage bar: a fixed scale with room past the start. Parts taken away are dashed and
+     empty, parts put on past the start take the second share's colour with a heavy edge, and
+     "Where it started" marks 100%: never colour alone. */
+  & .percent-total {
+    width: calc(var(--span, 1) * 100%);
+  }
+  & .percent-strip {
+    display: flex;
+    height: 56px;
+  }
+  & .percent-part {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid var(--bar-edge);
+    border-left-width: 0;
+    background: var(--bar-first);
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .percent-part:first-child {
+    border-left-width: 2px;
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+  }
+  & .percent-part[data-change='removed'] {
+    border-style: dashed;
+    background: none;
+  }
+  & .percent-part[data-change='added'] {
+    background: var(--bar-second);
+    border-width: 3px 3px 3px 0;
+  }
+  & .percent-part[data-change='empty'] {
+    background: none;
+    border-color: transparent;
+  }
+  & .percent-part[data-start='true'] {
+    box-shadow: inset -4px 0 var(--bar-ink);
+  }
+  & .percent-start {
+    width: calc(var(--span, 1) * 100%);
+    text-align: right;
+    font-weight: 700;
+    border-right: 4px solid var(--bar-ink);
+    padding-right: 6px;
+  }
+  & .bar-key {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-weight: 700;
+  }
+  & .bar-key span {
+    border: 2px solid var(--bar-edge);
+    border-radius: var(--radius-md);
+    padding: 2px 8px;
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .bar-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  & .bar-controls > button {
+    flex: 1;
+  }
+  /* A share bar's value row keeps whole words: at large text sizes the slider drops to its own
+     line. */
+  & .bar-value {
+    flex-wrap: wrap;
+  }
+  & .bar-value > button {
+    flex: 1 1 max-content;
+    overflow-wrap: normal;
+  }
+  & .bar-value input[type='range'] {
+    flex: 2 1 8em;
+  }
+  /* Whole words on each button: at large text sizes the buttons stack instead. */
+  & .bar-wrap {
+    flex-wrap: wrap;
+  }
+  & .bar-wrap > button {
+    flex: 1 1 max-content;
+    overflow-wrap: normal;
+  }
+  & .bar-controls input[type='range'] {
+    flex: 2;
+    min-height: 44px;
+    accent-color: var(--bar-ink);
+  }
+  & .bar-controls [data-share] {
+    text-shadow: 0 0 3px var(--bar-fill);
+  }
+  & .bar-actions {
+    display: flex;
+    gap: 8px;
+  }
+  & .bar-go {
+    flex: 1;
+    background: var(--color-primary) !important;
+    color: var(--color-text-on-primary) !important;
+    box-shadow: var(--shadow-3d-primary);
+  }
+  & h2:focus {
+    outline: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar-model .bar-part {
+    transition:
+      flex-basis 0.25s ease-out,
+      background-color 0.2s;
+    animation: bar-part-in 0.25s ease-out;
+  }
+  @keyframes bar-part-in {
+    from {
+      flex-grow: 0;
+    }
+  }
+}

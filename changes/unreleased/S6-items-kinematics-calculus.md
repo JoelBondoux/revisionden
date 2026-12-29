@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths mechanics items (draft): 12 for calculus in kinematics (DfE content reference Q4) in `content/items/alevel-maths/mechanics/kinematics/q4.json`, 4 learning points with 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 12 of 12 exact. Every answer is worked out by the maths engine's own derivative, integral or solve of the question's function of t; it refused all 12 when each was made wrong. No multiple choice. Total distance over a turn is not asked: the engine cannot integrate |v|. No item shares its numbers with a GCSE Physics motion item. Blind answer, adversarial review and the fact-check stage were not run (no spend approved). No Pearson document was read or quoted.

@@ -15,8 +15,16 @@ import {
   comboBonusForSequence,
   comboBonusXp,
   INTERACTIVE_PILOT_TAG,
+  balance,
+  numberLine,
+  barModel,
+  linePlotter,
+  outcomeGrid,
+  moveCards,
   arrangeInteractivePilot,
+  factorGrid,
   createRng,
+  puzzleSources,
   helpedMasteryScore,
   helpedXp,
   RETRY_WEIGHT,
@@ -56,6 +64,7 @@ import {
   helpSteps,
   markItem,
   lessonReadyItem,
+  markableItem,
   selectableItem,
   servableItem,
   toLearnItem,
@@ -148,14 +157,24 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   // What is picked for students: without the maths engine, no typed working (F12).
   const selectable = selectableItem(config.serveDraftContent, mathsEngine !== undefined);
   const lessonReady = lessonReadyItem(config.serveDraftContent, mathsEngine !== undefined);
+  // What may be a marked question: no puzzle's item while puzzles are served (one shared filter).
+  const markable = markableItem(config.serveDraftContent, mathsEngine !== undefined);
+  // A topic's lesson loads its puzzle's items too, then leaves every puzzle source out of its
+  // marked questions with the same list.
+  const shownByPuzzles = new Set(config.serveDraftContent ? puzzleSources() : []);
+  const isPuzzleSource = (r: { item: { contentId: string | null } }) =>
+    shownByPuzzles.has(r.item.contentId ?? '');
 
-  /** Items this student may be picked (tier filter, F30), with topic titles, in a stable order. */
-  async function loadItems(studentId: string, where: SQL, limit?: number) {
+  /**
+   * Items this student may be picked (tier filter, F30), with topic titles, in a stable order:
+   * marked questions only, unless `base` lets a puzzle's own items in.
+   */
+  async function loadItems(studentId: string, where: SQL, limit?: number, base: SQL = markable) {
     const query = db
       .select({ item: items, topicTitle: topics.title, subjectId: topics.subjectId })
       .from(items)
       .innerJoin(topics, eq(topics.id, items.topicId))
-      .where(and(await pickableFor(db, studentId, selectable), where))
+      .where(and(await pickableFor(db, studentId, base), where))
       .orderBy(asc(items.difficulty), asc(items.contentId));
     return limit === undefined ? query : query.limit(limit);
   }
@@ -210,7 +229,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   async function withWarmUps(studentId: string, subjectId: string | undefined, list: LearnItem[]) {
     if (!subjectId) return list;
     // A warm-up already in the lesson moves to the front instead of showing twice.
-    const pickable = await pickableFor(db, studentId, selectable);
+    const pickable = await pickableFor(db, studentId, markable);
     const warm = await warmUps(db, pickable, studentId, [subjectId], clock.now());
     const warmIds = new Set(warm.map((i) => i.id));
     return [...warm, ...list.filter((i) => !warmIds.has(i.id))];
@@ -222,19 +241,198 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     if (query.topicId) {
       // A unit's id gives its challenge: items from every topic in the unit.
       const topicIds = await topicAndDescendants(db, query.topicId);
-      // F42: look-alikes (one template or learning point) spread out, never back to back.
-      const loaded = spreadLookAlikes(
-        await loadItems(studentId, inArray(items.topicId, topicIds)),
+      // F42: look-alikes (one template or learning point) spread out (see `spreadLookAlikes`).
+      // Every item, puzzles' own included: puzzle branches look their sources up here.
+      const loaded = await loadItems(
+        studentId,
+        inArray(items.topicId, topicIds),
+        undefined,
+        selectable,
+      );
+      // The lesson's unmarked prelude (W8 pilot steps, A17 balance steps), in their own order.
+      const prelude = loaded.filter((r) => isPilotStep(r) || r.item.type === 'balance');
+      // The marked questions: every puzzle's sources and the prelude taken out first, then
+      // look-alikes spread (F42), so removing a source never leaves two of a kind side by side.
+      const marked = spreadLookAlikes(
+        loaded.filter((r) => !isPuzzleSource(r) && !prelude.includes(r)),
         (r) => lookAlikeGroup(r.item),
       );
+      // AP3 uses existing A4 items as local demonstrations. Preserve W8 as the fallback.
+      if (
+        config.serveDraftContent &&
+        query.topicId === factorGrid.TOPIC &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const sources = factorGrid.challenges.map((task) =>
+          loaded.find((r) => r.item.contentId === task.id),
+        );
+        const rest = marked;
+        if (sources.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !sources.some((r) => r?.item.id === i.id)),
+            draftContent: true,
+            factorGrid: true,
+          });
+        }
+      }
+      // AP4: a draft bar model opens a weak topic's lesson, using its source items directly.
+      const barTopic = config.serveDraftContent ? barModel.barTopicOf(query.topicId) : undefined;
+      if (
+        barTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = barModel.lessons[barTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = marked;
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            barModel: { topic: barTopic, hints: hints as [string, string, string] },
+          });
+        }
+      }
+      // AP5: a draft line plotter opens a weak topic's lesson, using its source items directly.
+      const plotTopic = config.serveDraftContent
+        ? linePlotter.plotTopicOf(query.topicId)
+        : undefined;
+      if (
+        plotTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = linePlotter.lessons[plotTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = marked;
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            linePlotter: { topic: plotTopic, hints: hints as [string, string, string] },
+          });
+        }
+      }
+      // AP16: a draft outcome grid opens a weak topic's lesson, using its source items directly.
+      const gridTopic = config.serveDraftContent
+        ? outcomeGrid.gridTopicOf(query.topicId)
+        : undefined;
+      if (
+        gridTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = outcomeGrid.lessons[gridTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = marked;
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            outcomeGrid: { topic: gridTopic, hints: hints as [string, string, string] },
+          });
+        }
+      }
+      // AP11: draft move cards open a weak topic's lesson, using its source items directly.
+      const cardsTopic = config.serveDraftContent
+        ? moveCards.cardsTopicOf(query.topicId)
+        : undefined;
+      if (
+        cardsTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = moveCards.lessons[cardsTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = marked;
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            moveCards: { topic: cardsTopic, hints: hints as [string, string, string] },
+          });
+        }
+      }
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
+      const lineTopic = config.serveDraftContent
+        ? numberLine.lineTopicOf(query.topicId)
+        : undefined;
       const show =
-        loaded.some(isPilotStep) &&
+        (lineTopic !== undefined || loaded.some(isPilotStep)) &&
         showsInteractivePilot({
           mastery: (await masteryByTopic(studentId)).get(query.topicId),
           topicCount: topicIds.length,
         });
-      const rows = arrangeInteractivePilot(loaded, isPilotStep, show).slice(0, query.count);
+      // AP2 uses the source bank directly. A missing or held source disables the preview.
+      if (show && lineTopic) {
+        const steps = numberLine.lessons[lineTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = marked;
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            numberLine: { topic: lineTopic, hints },
+          });
+        }
+      }
+      const arranged = arrangeInteractivePilot([...prelude, ...marked], isPilotStep, show);
+      // AP1 is an unmarked prelude. It must not consume the ordinary question budget.
+      const steps = arranged
+        .filter((r) => r.item.type === 'balance')
+        .map((r) => toLearnItem(r.item, r.topicTitle));
+      const puzzles = balance.BALANCE_SOURCES.flatMap((source) =>
+        steps.filter((i) => i.type === 'balance' && i.source === source).slice(0, 1),
+      );
+      const questions = arranged.filter((r) => r.item.type !== 'balance');
+      const first = questions.find((r) => r.item.contentId === balance.BALANCE_HANDOFF);
+      if (
+        first &&
+        balance.hasCompleteBalancePrelude([...puzzles, toLearnItem(first.item, first.topicTitle)])
+      ) {
+        const tail = questions.filter((r) => r !== first).slice(0, query.count - 1);
+        const warm = await withWarmUps(
+          studentId,
+          first.subjectId,
+          tail.map((r) => toLearnItem(r.item, r.topicTitle)),
+        );
+        return c.json(
+          lessonResponse([
+            ...puzzles,
+            toLearnItem(first.item, first.topicTitle),
+            ...warm.filter((i) => i.id !== first.item.id),
+          ]),
+        );
+      }
+      const rows = questions.slice(0, query.count);
       const list = rows.map((r) => toLearnItem(r.item, r.topicTitle));
       return c.json(lessonResponse(await withWarmUps(studentId, rows[0]?.subjectId, list)));
     }
@@ -510,7 +708,8 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     // Help after a miss: a similar question (unless this was the retry), an easier one for a
     // step down after a second miss, and a confidence question the student got right before.
     const missed = timed && (!marked.correct || helped);
-    const pickable = missed ? await pickableFor(db, studentId, selectable) : selectable;
+    // Help after a miss is picked like any marked question: no puzzle's item (one shared filter).
+    const pickable = missed ? await pickableFor(db, studentId, markable) : selectable;
     const help = missed
       ? {
           similar: input.retry ? null : await findSimilar(db, pickable, studentId, row, now),

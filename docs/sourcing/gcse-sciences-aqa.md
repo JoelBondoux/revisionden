@@ -78,7 +78,8 @@ How each tree is made (the same for all three sciences):
 ### Physics (`content/topic-trees/gcse-physics-aqa.json`, 2026-12-08)
 
 - 10 topics, 43 groups, 123 leaves (DfE pages 34 to 45).
-- 23 leaves are Higher only; 2 are part Higher (DfE-P1.2.4 and DfE-P3.3.3).
+- 23 leaves are Higher only; 2 are part Higher (DfE-P1.2.4 and DfE-P3.3.3). DfE-P6.4.3 has a
+  Higher learning point too, by the owner's ruling of 2026-12-23, not by underlining.
 - 36 leaves are separate-only. All 87 physics bullets of the combined document are matched: 83
   word for word, 3 with small differences (a maths reference, and two typing slips in the single
   document, "expain" and "and and", which our quotes keep as printed), and 1 that is the first
@@ -138,6 +139,11 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 - Quote check, 2026-12-08: all 28 exact. Squared terms keep the extracted spacing, "(speed) 2".
 - Higher only (underlined): momentum, force on a conductor, transformer turns ratio, pressure
   due to a column of liquid. Listed in `docs/SCIENCE_TIER_SIGNOFF.md`.
+- Transformer power is not underlined in either DfE appendix, but the owner classed it as Higher
+  in both courses (2026-12-23). It is in the combined-science appendix (page 38), so its
+  questions sit on DfE-P6.4.3, on a Higher learning point, and cite that line too.
+- Checked 2026-12-23: every equation's questions sit on a topic that matches the combined
+  appendix (pages 37 and 38) and the underlining, transformer power's tier aside.
 - Not in the DfE combined-science appendix (so separate-only): moment of a force, pressure,
   transformer turns ratio, gases (pressure x volume), pressure due to a column of liquid.
 - "Quote states the result" check (lead's go-ahead, run once, 2026-12-08): all 28 passed both
@@ -163,7 +169,7 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 500 draft template items from 100 templates (21 two-factor relations, each asked three ways). Batch 1:
+- 529 draft template items from 113 templates (21 two-factor relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
@@ -193,7 +199,10 @@ trees) is not built yet either; the proposal is `docs/design/combined-science.md
   the deceleration (a typed negative deceleration is also marked right, with a note);
   these also rely on the deceleration definition. Slowing down (2026-12-15): the same
   equation for a car that slows from one velocity to another without stopping, asking for
-  the distance, the deceleration or the final velocity. `docs/TEMPLATES.md`, preview
+  the distance, the deceleration or the final velocity. Two equal products (2026-12-23):
+  transformer power (Higher, separate and Combined), transformer turns (Higher, separate-only) and pressure × volume for a
+  gas (separate-only), each asked four ways, two questions each; these were the last of the 28
+  equations without a question. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
   exact on all 255. Engine check, recheck and units check pass on all 255.
@@ -272,6 +281,392 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   The same family for concentration in mol/dm³ (2026-12-16, leaf 7.5.1, Higher and
   separate-only): 3 templates, 15 draft items, relying on the verified results
   `gcse-chemistry-result-concentration-moles` and `gcse-chemistry-result-dm3-cm3`.
+
+## Physics understanding questions
+
+**Set 1a, energy stores (2026-12-23):** 9 draft items, written by hand, in
+`content/items/gcse-physics/energy/`: three each for DfE-P1.1.2, 1.1.4 and 1.1.5. Most rest on the
+DfE GCSE text itself. The lead cleared one more source the same day, on gov.uk under the Open
+Government Licence v3.0: the **DfE key stage 3 science programme of study** (September 2013, page 10,
+"Changes in systems"), for which energy store goes up or down. Condition: the question states every
+visible change the answer relies on (speed, height, temperature, stretch).
+
+**Not allowed: the MOD flying manual AP3456**, including its Volume 13, "Maths and Physics". It is on
+an allowed host, and its gov.uk release page has the usual Open Government Licence footer, but the
+manual's own introduction says it may not be copied or shared with unauthorised people and allows
+downloads for personal use only. Do not clear it on the strength of the footer.
+
+## Physics understanding questions: energy transfers
+
+**Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in
+`content/items/gcse-physics/energy/`: DfE-P1.2.1 (3), 1.2.2 (3), 1.2.3 (6, three for each of its two
+learning points) and 1.2.4 (3 Higher questions; calculating efficiency itself is for both tiers). Most rest on the DfE GCSE text itself. The lead cleared one
+more source the same day, on gov.uk under the Open Government Licence v3.0: **"Retrofit Internal Wall
+Insulation: Guide to Best Practice"** (September 2021, glossary, page 3). It is for insulation only:
+insulation that is missing, thinner or a better conductor in one place means more heat loss there.
+Ask about heat loss, never the rate of cooling. Each part of the glossary entry is its own exact
+quote.
+
+**Gaps, no source yet, so no questions:**
+
+- Bare wall thickness and the rate at which a building cools (rest of DfE-P1.2.3). The source above
+  covers insulation only.
+- Named ways to make a particular machine more efficient (DfE-P1.2.4).
+- Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
+
+## Physics set 2: energy resources and choosing equations
+
+**13 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`
+(DfE-P1.2.5, 1.2.6, 1.3.1 and 2.5.2). The calculations rest on the DfE GCSE text. The lead cleared
+these gov.uk documents the same day, all under the Open Government Licence v3.0:
+
+- **National Planning Policy Framework** (August 2026, glossary, page 114): what renewable energy is.
+  Ask which source fits the definition. Biomass is not the thing being tested.
+- **National Policy Statement for Energy, EN-1** (December 2025, pages 32 and 37): wind and solar need
+  other supply alongside them, and nuclear is continuous. Facts about supply only, never which source
+  is best. Leave wave power out, because the next sentence ties it to the wind. The nuclear
+  sentence (paragraph 3.3.51, page 37) is cited as two exact quotes, because the PDF splits the
+  word "provides" between them and one longer quote only nearly matches.
+- **UK Energy in Brief 2025** (page 29): generation by fuel. Every question names the UK and the year
+  and gives the figures. The figures were checked by eye against the table in the PDF.
+- **Digest of UK Energy Statistics 2026, chapter 6** (page 9): for 2016 only, lower wind speeds, sun
+  hours and rainfall kept renewable output flat although capacity grew.
+
+- **Electricity statistics: Technical information & methodologies** (DESNZ, January 2026, section
+  1.2.1, page 5): coal, oil and gas are fossil fuels, which cannot be replenished. For nuclear it
+  says "Low carbon includes all forms of renewable generation, plus nuclear generation", which counts
+  nuclear separately from renewables but does not call it non-renewable. Cited for why the wrong
+  options in `gcse-physics-1-2-5-0101` do not fit.
+
+1 N m = 1 J follows from the approved work done equation (force in N × distance in m gives J).
+
+**Gaps, no source yet, so no questions:**
+
+- That fossil fuels or nuclear fuel will run out.
+- A source that calls nuclear fuel "non-renewable" in so many words.
+- What each source is used for besides electricity (transport, heating).
+- That the tides are predictable. EN-1 page 38 says only "relatively predictable", so no question
+  uses it.
+
+## Physics understanding, set 3: forces and Newton's laws (2026-12-23)
+
+15 draft questions, written by hand, in `content/items/gcse-physics/forces/`: DfE-P2.1.1 (3), P2.1.4 (3),
+P3.2.1 (3), P3.2.3 (3, Higher) and P3.2.4 (3). Eight are multiple choice. No paid model check was run.
+
+- **Newton's first and third laws.** The DfE document names both (pages 36 and 37) but states
+  neither. No official source we may use states them well enough: the key stage 3 programme of
+  study does not say "resultant". So each is a definition result (decision 0008),
+  `gcse-physics-result-newton-first-law` and `gcse-physics-result-newton-third-law`, resting on
+  the DfE bullet that names it. The owner approved both wordings on 2026-12-23; that
+  approval is recorded on each, so both are verified.
+- **Non-contact forces:** the key stage 3 programme of study (page 11) lists gravity, magnets and
+  static electricity. The DfE bullet names friction and the normal contact force as contact forces.
+- **Friction and air resistance:** the key stage 3 programme of study, page 10 (not page 11).
+- **Inertial mass:** the DfE bullet runs over two pages, so it is cited as two exact quotes (pages
+  36 and 37). It gives inertial mass as force over acceleration.
+
+**Gap, no source yet, so no question:** that a force arrow shows size and direction. The DfE
+bullet only says "represent such forces as vectors".
+
+## Physics set 4a: scalars, vectors and circular orbits
+
+**6 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.1
+(3) and 3.1.3 (3, Higher).
+
+**Scalars and vectors** are a definition result (decision 0008),
+`gcse-physics-result-scalars-and-vectors`, because the DfE names the distinction (page 36) but does not
+define it. The owner settled the exact words on 2026-12-23, and that sign-off is recorded, so it is
+verified. DfE-P3.1.1 rests on it, and so do the questions about changing velocity in a
+circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
+velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
+
+## Physics set 4b: describing motion
+
+**12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.2
+(6, three for each of its two learning points), 3.1.4 (3) and 3.4.1 (3). The owner approved all 12 on
+2026-12-29. The calculations rest on the
+DfE GCSE text. The DfE names the values to recall in 3.1.2 but does not give them, so the lead
+cleared these three documents the same day:
+
+- **Free fall, about 9.8 m/s²: Rail Accident Investigation Branch, "Derailment of a freight train at
+  Carrbridge, Badenoch and Strathspey, 4 January 2010", Report 03/2011** (footnote 17, page 24).
+  © Crown copyright 2011. Its own terms, page 2: "You may re-use this document/publication (not
+  including departmental or agency logos) free of charge in any format or medium. You must re-use it
+  accurately and not in a misleading context. The material must be acknowledged as Crown copyright
+  and you must give the title of the source publication." The footnote is the report's own text, not
+  third-party material. 9.81 and 10 are also marked right, and 9.8 and 10 are never rival options.
+- **Walking, about 1.3 m/s: Department for Transport, "Journey Time Statistics: Notes and
+  Definitions"** (2019, page 5, 4.8 km/h). The figure is an assumption used in modelling, not a
+  measurement. Open Government Licence v3.0 from the gov.uk site terms; the PDF prints no licence.
+- **Cycling, about 4.5 to 6.7 m/s: Department for Transport, "Cycle Infrastructure Design", LTN 1/20**
+  (paragraph 5.1.2, PDF page 39, printed page 40, 10 to 15 mph in towns). Open Government Licence
+  v3.0. Cited as two exact quotes, because the sentence is split across a line.
+
+**Not allowed: Traffic Signs Manual chapter 6** (walking at 1.2 m/s). Its own terms allow
+non-commercial use only.
+
+**Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
+speeds (rest of DfE-P3.1.2).
+
+## Physics set: electromagnetic waves
+
+**14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/em-waves/`:
+DfE-P5.1.2 (4), 5.1.3 (4), 5.2.2 (3, Higher) and 5.2.4 (3). The owner approved all 14 on 2026-12-29. They replace four drafts from pull request
+1131 (em-spectrum-01 to -04), which is not merged. The DfE lines state the facts tested: the waves are
+transverse, share one velocity in space and carry energy from source to absorber; the groups in order;
+radio waves and oscillations in circuits; the three groups with hazards. No new definition is needed.
+
+- Each quote is word for word a quote already checked in the DfE document (the topic tree and the
+  equation results), and a test holds it to that. The quote checker itself has **not** been run on these
+  items: the session that wrote them could not reach the DfE document. Run `pnpm content:quote-check`
+  before any release.
+- The pulse times and distances, the three frequencies in 5-1-3-0104 and the transmitter's frequency
+  are given in the questions.
+- Too much of any group can heat the body, so each hazard question also points to its answer by
+  wavelength or frequency.
+
+**Gap, no source yet, so no question:** the practical uses of each group (first half of DfE-P5.2.4). The
+DfE line asks for examples but gives none.
+
+## Biology set 1: cells and cell division
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,
+1.1.2, 1.2.1 and 1.2.4, three each. Some started as drafts made with another AI tool (pull request 1131) and were reworked. The owner approved all 12 on 2026-12-27.
+
+Each cites its DfE line for the question only, because the line names the topic without stating the
+facts. The facts come from verified rows of `content/fact-tables/gcse-biology.json`, named and pinned
+on each item. Figures the rows do not state are given in the question (46 chromosomes in a human skin
+cell, the sizes and magnifications of the images, 1 mm = 1000 µm).
+
+## Biology set 2: cancer, meiosis, enzymes and respiration
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/enzymes/`:
+DfE-B1.2.3, 1.2.6, 1.3.1 and 1.3.3, three each. The owner approved all 12
+on 2026-12-27, with wording changes. Sourced as set 1: the DfE line is cited for the
+question only, and the facts come from verified rows of the biology fact table. Figures the rows do
+not state are given in the question (38 chromosomes in the nucleus of a cat's body cell, 4 in a fruit fly's gamete,
+and a student's enzyme timings, which are made up for the question).
+
+## Biology set 3: transport, exchange surfaces, the heart and blood
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/transport/`:
+DfE-B2.1.1, 2.2.1, 2.3.1 and 2.3.2, three each. The owner approved all 12 on 2026-12-27, with changes. Sourced as set 1: the DfE line is cited for the
+question only, and the facts come from verified rows of the biology fact table.
+
+## Biology set 4: plants, and substances moved into and out of organisms
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/plants/`:
+DfE-B2.2.2 and 2.4.1 to 2.4.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The figures in the potometer question are
+made up for the question. Why heat and moving air speed up transpiration is left out: those fact rows
+are still drafts.
+
+Points added in the product owner's review (2026-12-27) now rest on verified rows: glucose is converted
+to sucrose for transport, and sucrose is the main sugar in phloem (2-4-1-0102; rows 2-4-3-006 and
+2-4-3-007); stomata open wider in brighter light (2-4-4-0102; row 2-4-4-007). Still a gap: humidity
+affects water uptake (2-4-4-0103). Row 2-4-4-005 stays a draft: no DfE line names humidity, and the two
+model checks did not agree on a line that covers it. That item cannot be verified yet.
+
+## Biology set 5: health, infection and the body's defences
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/infection/`:
+DfE-B3.1.1, 3.1.2, 3.2.1, 3.2.3 and 3.2.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The survey, river and
+greenhouse in the questions are made up. Vaccines, medicines and named human infections are left out:
+those fact rows are held until the NHS terms have been checked.
+
+Points added in the product owner's review (2026-12-27) now rest on verified rows: mucus is moved to
+the throat and swallowed or coughed out (3-2-3-0102; row 3-2-3-004); antitoxins are antibodies that
+bind to and neutralise toxins (3-2-4-0102; row 3-2-4-004).
+
+## Biology set 6: cell processes
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cell-processes/`:
+DfE-B1.1.3, 1.2.2, 1.2.5, 1.3.2 and 1.3.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The incubator setting, the
+seed flasks and the number of fat molecules are made up for the questions.
+
+Points added in the product owner's review (2026-12-27) now rest on verified rows: obtaining embryonic
+stem cells can involve destroying an embryo (1-2-5-0103; row 1-2-5-004); starch is made from glucose
+molecules (1-3-4-0101; row 1-3-4-001, reworded); one glycerol with three fatty acids describes a fat
+(triglyceride), not every lipid (1-3-4-0103; row 1-3-4-003, reworded).
+
+## Biology set 7: defences
+
+**18 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/defences/`:
+DfE-B3.1.3 and 3.2.5 to 3.2.9, three each. The owner approved all 18 on 2026-12-28, with changes. Sourced as set 1. The infection study, the hormone figures and
+the mint experiment's result are made up for the questions.
+
+Points the owner approved on 2026-12-28 that now rest on verified rows: anxiety is accepted beside
+depression (3-1-3-0102; row 3-1-3-004); a pregnancy test detects a hormone made by the developing
+placenta (3-2-6-0101; row 3-2-6-004); the leaf cuticle is waxy and reduces water loss (3-2-7-0101; row
+3-2-7-003). The cell wall is made of cellulose (3-2-7-0103): the row on this alone was dropped
+because no DfE line covers it, but row 5-1-2-002 (2026-12-29) says plants use glucose to build
+cellulose for cell walls, so the item now rests on that.
+
+## Biology set 8: coordination
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/coordination/`:
+DfE-B4.1.1 to 4.1.4, three each. The owner approved all 12 on 2026-12-29. Sourced as set 1. The axon length and impulse speeds are made up for
+the question.
+
+Three points the owner approved on 2026-12-29 now rest on verified rows: the pupil becomes smaller in
+bright light (4-1-3-0101; row 4-1-3-006); a thicker, more curved lens refracts light more strongly
+(4-1-3-0102; row 4-1-3-007); concave lenses spread light out (4-1-4-0103; row 4-1-4-004).
+
+## Biology set 9: photosynthesis
+
+**10 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/photosynthesis/`:
+DfE-B5.1.1 and 5.1.2, three each, and 5.1.3, four. The owner approved all 10 on 2026-12-29, with a new explanation for 5-1-1-0103 and narrower accepted answers for 5-1-2-0102. Sourced as set 1. The wheat field and the oxygen
+rates are made up for the questions.
+
+Three points the owner approved on 2026-12-29 now rest on verified rows: an endothermic reaction takes in
+energy from its surroundings (5-1-1-0102; row 5-1-1-004); some glucose is converted into insoluble
+starch for storage (5-1-1-0103; row 5-1-1-005); glucose is used to build biomass, including cellulose
+for cell walls (5-1-2-0101 and -0103; row 5-1-2-002).
+
+DfE-B5.1.4, factors limiting the rate together (Higher only), now has a fact row (5-1-4-001) but no
+questions yet.
+
+## Biology calculations set: areas, ratios, percentages and the inverse square law
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/calculations/`:
+DfE-B1.4.5, 2.5.1, 2.5.5 and 5.2.5 (Higher only), three each. The owner approved all 12 on 2026-12-29,
+with 1-4-5-0103 reworded to ask about colonies. They rework six drafts from pull request 1131. All
+measurements are made up for the questions. Five items need only the figures given, so they rest on no fact row; the other seven rest on verified rows.
+
+The quote check passed on all 12 (2026-12-29). `gcse-biology-2-5-1-0103` compares 1 cm and 3 cm cubes,
+because the first version used the same 2 cm cube as `gcse-biology-2-2-1-0101`.
+
+The DfE lines name the inverse square law and percentiles without stating them, so two fact rows were
+added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`, from NASA (which names the law and states the doubling case), and
+`gcse-biology-fact-2-5-5-001`, stated by the Treasury's Green Book. `gcse-biology-2-5-5-0103` and the
+three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
+percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.
+
+## Chemistry set 1: atomic structure
+
+**16 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/atomic-structure/`:
+DfE-C1.1.1 (3), 1.1.3 (4), 1.1.4 (3) and 1.1.5 (6: three on atoms and isotopes, three on ions). They
+replace eight drafts made with another AI tool (pull request 1131, not merged). The owner approved the questions and their facts on 2026-12-29.
+
+- DfE-C1.1.1 states its own facts (charge of the nucleus and electrons, size and mass of the nucleus),
+  so its questions rest on that line alone.
+- The other lines name their topic without stating the facts. The facts are 12 new draft rows (31 to 42) in `content/fact-tables/gcse-chemistry.json`, curriculum route. They still need the two model checks and the fact quote check, so no item that names one can be verified yet.
+- Every citation is copied word for word from the topic tree, whose quotes were checked on 2026-12-08,
+  and a test keeps them the same. The quote check of the items themselves has not been run: the
+  session that wrote them could not reach the DfE document.
+- The model atom (nucleus 2 mm, atom 10 000 times as wide) is made up for the question. Atomic numbers
+  and mass numbers are given in the questions.
+
+## Chemistry set 2: the Periodic Table
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/periodic-table/`:
+DfE-C1.2.2 (4) and 1.2.6 (9: three each on Groups 0, 1 and 7). They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (43 to 53), and some rows of set 1.
+- The mass numbers of argon and potassium, and the boiling points of argon and xenon, are given in the
+  questions. The boiling points, the krypton value and the comparisons of tellurium with iodine are
+  from general knowledge and have no citation yet.
+
+## Chemistry set 3: bonding
+
+**18 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/bonding/`:
+DfE-C2.2.1 (3), 2.2.2 (6: three each on ionic and covalent bonds) and 2.2.5 (9: three each on ionic
+compounds, simple molecules and metals). They replace six drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 17 new draft rows (54 to 70), and some rows of sets 1 and 2.
+- The melting points are given in the questions. They are from general knowledge and have no citation
+  yet, like the statement that diamond is a giant covalent structure (2-2-1-0103).
+
+## Chemistry set 4: structures and states
+
+**15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/structures/`:
+DfE-C2.1.1, 2.1.2 (Higher), 2.3.1, 2.3.3 and 2.4.2 (separate Chemistry only), three each. They replace
+five drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
+the same checks still to run.
+
+- DfE-C2.3.1 states that carbon can form four covalent bonds, so its questions rest on that line alone.
+- The other facts are 16 new draft rows (71 to 86).
+- The bonds in ethane and ethene are described in the questions. That rust is a new substance, and that
+  water boils at a higher temperature than methane, are from general knowledge and have no citation yet.
+
+## Chemistry set 5: acids and gases
+
+**19 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/acids-and-gases/`:
+DfE-C3.2.1 has four; 3.1.5, 3.3.2, 3.3.5, 3.3.7 (Higher) and 3.4.1 have three each. They replace seven
+drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
+the same checks still to run.
+
+- DfE-C3.3.2, 3.3.5 and 3.3.7 state their facts, so those questions rest on the lines alone.
+- The other facts are 8 new draft rows (87 to 94).
+- That sodium chloride dissolves in water, how citric acid and litmus paper behave, and that calcium
+  reacts faster with acid than zinc are given in the questions and have no citation yet.
+
+## Chemistry set 6: electrolysis and redox
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/electrolysis-and-redox/`: DfE-C3.5.2, 3.5.4, 3.6.1 and 3.6.2 (Higher),
+three each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29.
+Sourced as chemistry set 1, with the same checks still to run.
+
+- DfE-C3.5.2 states its facts, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (95 to 99).
+- The reactions and the reactivity of copper and potassium compared with hydrogen are given in the
+  questions.
+
+## Chemistry set 7: energy changes
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/energy-changes/`:
+DfE-C4.1.1, 4.1.3, 4.1.4 (Higher) and 4.3.1 (separate Chemistry only), three each. They replace four
+drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
+the same checks still to run.
+
+- DfE-C4.3.1 states its fact, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (100 to 104).
+- The bond energies (945 and 436 kJ/mol) and the energies for hydrogen and chlorine (678 and 862
+  kJ/mol) are given in the questions and have no citation yet. The temperatures are made up. That citric
+  acid and sodium hydrogencarbonate react endothermically has no citation yet.
+
+## Chemistry set 8: rates and equilibrium
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/rates-and-equilibrium/`: DfE-C5.1.4, 5.1.5, 5.1.8 and 5.2.2, three
+each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- DfE-C5.2.2 states its fact, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (105 to 109).
+- That manganese dioxide is a catalyst for hydrogen peroxide is given in the question and has no
+  citation yet. The equilibrium rates are made up.
+
+## Chemistry set 9: organic chemistry
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/organic-chemistry/`: DfE-C4.2.1, 3; DfE-C6.1.1 (separate Chemistry
+only), 3; DfE-C6.3.1 (separate Chemistry only), 3; DfE-C6.3.3 (Higher, separate Chemistry only), 3. They replace 4 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (110 to 120).
+- That propane is a hydrocarbon and the formulas of the other compounds follow from the formulas
+  given in the questions.
+
+## Chemistry set 10: chemical analysis
+
+**15 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/chemical-analysis/`: DfE-C7.1.3, 3; DfE-C7.1.4, 3; DfE-C7.1.5, 3;
+DfE-C7.1.7, 3; DfE-C7.2.2, 3. They replace 5 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 12 new draft rows (121 to 132).
+- The boiling points of ethanol (78 °C) and water (100 °C), and the melting point of aspirin (136
+  °C), are given in the questions and have no citation yet. The other measurements are made up.
+
+## Chemistry set 11: the atmosphere and water
+
+**11 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/atmosphere-and-water/`: DfE-C9.2.1, 3; DfE-C9.3.1, 5; DfE-C9.4.1, 3.
+They replace 4 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (133 to 143).
+- That coal can contain sulfur is given in the question and has no citation yet.
 
 ## Open
 
