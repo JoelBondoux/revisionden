@@ -282,11 +282,11 @@ Tags: #product #rules #limits #defaults
 - Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
   in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
   in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). The first table is
-  `content/fact-tables/gcse-biology.json`: 206 rows (12 on the dfe route, 48 official,
+  `content/fact-tables/gcse-biology.json`: 208 rows (12 on the dfe route, 50 official,
   146 curriculum; the 28 rows with an NHS citation in any role, 14 that rest on the NHS alone and
   14 curriculum rows with a partial NHS quote, are `held: true` and can never be used until the solicitor
   has looked at the NHS terms). The 146 curriculum rows carry both model checks, tied to the
-  row's wording. Every row has a quote-check record: 202 pass; the four rows citing a USGS page
+  row's wording. Every row has a quote-check record: 204 pass; the four rows citing a USGS page
   (draft rows 100, 107, 108, 109) fail because that page refuses the tool's fetch (HTTP 403).
   The lead recorded the owner's approval on every row on 2026-12-09 (the owner read draft rows
   1 to 176 in three batches on 2026-12-08, with rows 16, 17, 24, 27, 30, 32, 33, 95, 110 and 138
@@ -294,7 +294,8 @@ Tags: #product #rules #limits #defaults
   compared word for word with what the owner read). Nine rows were added and two reworded (version 2) on
   2026-12-28 from the owner's reviews of the question sets, with Gemini asked by hand in its app
   (`gemini:app-by-hand`), and 26 more later that day on the nervous system, reflexes, the eye and
-  photosynthesis (draft rows 186 to 211). 174 rows are verified; 32 stay draft: the 28
+  photosynthesis (draft rows 186 to 211). Two more came on 2026-12-29 (240 and 241,
+  percentiles and the inverse square law). 176 rows are verified; 32 stay draft: the 28
   held NHS rows and the four USGS rows. Each
   row keeps its number from the draft list as `draft_row`. The model-check spend record
   (US$1.1192 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
@@ -315,7 +316,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   the row's quotes, addresses, locations and recorded file hashes, and a verified row's quote check must match the
   current ones. It may read, besides the item checker's hosts, only `FACT_TABLE_HOSTS`
   (nhs.uk, genome.gov, cancer.gov, training.seer.cancer.gov, medlineplus.gov, nhlbi.nih.gov,
-  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. The validator refuses any row that cites an `nhs.uk` address in any role unless it is `held: true`
+  niddk.nih.gov, usgs.gov, science.gsfc.nasa.gov), a list the item quote checker never uses. The validator refuses any row that cites an `nhs.uk` address in any role unless it is `held: true`
   (S8, 2026-12-09, after 14 partly NHS-quoted rows were found not held). A `held` row cannot be verified and is never among the
   rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
   version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
@@ -427,7 +428,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
   exactly, none on a rounding boundary). A template can set its own `count` of items.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 56
-  draft rows behind the hand-written questions (31 to 94, approved by the owner, model and quote checks still to run, and 95 to 104, not approved yet) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+  draft rows behind the hand-written questions (31 to 99, approved by the owner, model and quote checks still to run, and 100 to 104, not approved yet) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
@@ -632,8 +633,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     (3 each), with fact rows 87 to 94. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
   - Set 6, electrolysis and redox: 12 draft items in
     `content/items/gcse-chemistry/electrolysis-and-redox/` on leaves `gcse-chemistry-3-5-2`,
-    `-3-5-4`, `-3-6-1` and `-3-6-2` (Higher), three each, with fact rows 95 to 99. The owner has not
-    approved either yet.
+    `-3-5-4`, `-3-6-1` and `-3-6-2` (Higher), three each, with fact rows 95 to 99. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
   - Set 7, energy changes: 12 draft items in `content/items/gcse-chemistry/energy-changes/` on leaves
     `gcse-chemistry-4-1-1`, `-4-1-3`, `-4-1-4` (Higher) and `-4-3-1` (separate Chemistry only), three
     each, with fact rows 100 to 104. The owner has not approved either yet.
@@ -681,6 +681,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `gcse-biology-5-1-1` and `-5-1-2` (three each) and `-5-1-3` (four), all in Combined Science too,
     approved by the owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of
     the verification pipeline runs.
+  - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
+    `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, approved by the
+    owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs. Two fact rows were added for it on 2026-12-29 (240, the inverse square law, from
+    NASA; 241, percentiles, from the Treasury's Green Book). A set lists calculations that need no fact row in `noFact`.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
@@ -1147,6 +1152,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   record (`docs/VERIFICATION.md`); verified content needs quotes and every pipeline check, and is
   immutable (edits create a new version). `pnpm content:validate --audit <id>` prints the audit trail.
 - Diagrams are SVG drawn by code from verified data; no AI-generated or raster teaching images.
+- Diagrams with questions (DG, 2026-12-29, `docs/DIAGRAMS.md`): a question's `diagram_ref` names a
+  file in `content/diagrams/`, written by `pnpm content:diagrams` from
+  `scripts/content/diagrams/sets/`. The drawing is a strict subset of SVG, 320 units wide and 80 to
+  320 high, with class names instead of colours (`packages/core/src/diagram.ts`); `alt` is at most
+  400 characters and is also read aloud. The app shows it under the prompt in every question and
+  under the card on Cards. Validation refuses one that shows or says the answer. The blind answer
+  and adversarial review do not see diagrams yet, so a question must be answerable without one, and
+  A-Level Maths L1 and L2 still wait. GCSE Maths Higher has 29 (2026-12-29): 24 in Geometry (G3, G10,
+  G15 to G20, G22, G23, G25), three in Algebra (A9, A15, A16) and two in Statistics (S3, S4), all
+  drafts.
 - Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
@@ -2067,6 +2082,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   typed with the number (`15 m`, `£9600`, `100p`, `28.3 cm²`, or with a plain digit for the power,
   `28.3 cm2`, F58); a different unit or power is wrong (S2,
   rule in PRODUCT_RULES "Learning loop").
+- Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets
+  `answer.bearing: true` (GCSE Maths Higher G15 0101 to 0103). Under 100° the question asks for a
+  three-figure bearing, the answer is shown as 035°, and a typed 35 is right with a note in Learn
+  mode. The validator holds this (`bearingErrors`).
 - Numeric items whose question asks for an answer form set `answer.form`: `fraction` (no decimals,
   so 0.375 is wrong for 3/8), `simplest_fraction` (69/99 wrong for 23/33), `improper_fraction`
   (lowest terms, never a mixed number; no form takes a mixed number), `standard_form` or

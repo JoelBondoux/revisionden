@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'electrolysis and redox',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-chemistry-3-5-2': 3,
     'gcse-chemistry-3-5-4': 3,

@@ -3,6 +3,7 @@ import {
   parsePowers,
   programLines,
   programTitle,
+  type DiagramSource,
   type ProgramLanguage,
   type Flashcard,
   type LearnItem,
@@ -143,16 +144,27 @@ export function programSpeech(of: ProgramSource): string[] {
   return of.code ? [programToSpeech(of.code, of.codeLanguage)] : [];
 }
 
+/** How read aloud says a question's or card's diagram: its words, as a screen reader hears them. */
+export function diagramSpeech(of: DiagramSource): string[] {
+  return of.diagram ? [`Diagram: ${mathsToSpeech(of.diagram.alt)}`] : [];
+}
+
 /** What read aloud says for a card: its front, program and options (in the order shown), or its back. */
 export function cardSpeechText(
-  card: Pick<Flashcard, 'front' | 'back' | 'sourceRef' | 'options' | 'code' | 'codeLanguage'>,
+  card: Pick<
+    Flashcard,
+    'front' | 'back' | 'sourceRef' | 'options' | 'code' | 'codeLanguage' | 'diagram'
+  >,
   flipped: boolean,
   order?: readonly number[],
 ): string {
   if (flipped) return [card.back, card.sourceRef].filter(Boolean).join('. ');
-  return [card.front, ...programSpeech(card), ...(order ?? []).map((i) => card.options![i]!)].join(
-    '. ',
-  );
+  return [
+    card.front,
+    ...diagramSpeech(card),
+    ...programSpeech(card),
+    ...(order ?? []).map((i) => card.options![i]!),
+  ].join('. ');
 }
 
 /**
@@ -160,10 +172,10 @@ export function cardSpeechText(
  * the order shown (`order`, F22), so "Option 2" is the second one on screen.
  */
 export function itemSpeechText(item: LearnItem, order?: readonly number[]): string {
-  const program = programSpeech(item);
-  if (item.type === 'flashcard') return [mathsToSpeech(item.front), ...program].join(' ');
+  const shown = [...diagramSpeech(item), ...programSpeech(item)];
+  if (item.type === 'flashcard') return [mathsToSpeech(item.front), ...shown].join(' ');
   const parts = [mathsToSpeech(item.prompt)];
-  parts.push(...program);
+  parts.push(...shown);
   if (item.type === 'multiple_choice') {
     const shown = order?.length === item.options.length ? order : item.options.map((_, i) => i);
     shown.forEach((index, i) =>

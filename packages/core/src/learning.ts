@@ -21,6 +21,7 @@ import {
   percentAsDecimal,
   inForm,
   standardForm,
+  threeFigures,
   withoutSubject,
   withMinus,
   withoutThousands,
@@ -132,6 +133,11 @@ export interface NumericKey extends Rounding {
   /** The form the question asks for (a fraction, simplest fraction, standard or index form). */
   form?: AnswerForm;
   /**
+   * The answer is a bearing in degrees, shown with three figures (owner ruling 2026-12-29). Typed
+   * without its leading zeros it is still right, with a note that shows them.
+   */
+  bearing?: boolean;
+  /**
    * F53 (owner ruling): other values also marked right, each with a short note shown with the
    * mark ("the deceleration" stored as 4: −4 is also right). Read like the main value.
    */
@@ -147,7 +153,12 @@ function isProportion(value: string): boolean {
 export function markNumeric(key: NumericKey, raw: unknown): MarkResult {
   if (typeof raw !== 'string' || raw.trim() === '') return wrong;
   const typed = readings(raw);
-  if (typed.some((text) => matchesValue(key, key.value, text))) return right;
+  if (typed.some((text) => matchesValue(key, key.value, text))) {
+    const figures = /\d+/.exec(raw)?.[0].length ?? 0;
+    if (!key.bearing || figures >= 3) return right;
+    const note = `Bearings are written with three figures, so write ${threeFigures(key.value)}°.`;
+    return { ...right, note };
+  }
   // F53 (owner ruling): another value the item also accepts, with full marks and its note.
   const also = key.also_accept?.find((entry) =>
     typed.some((text) => matchesValue(key, entry.value, text)),

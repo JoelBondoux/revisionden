@@ -35,6 +35,13 @@ describe('answer format when marking', () => {
     expect(correctAnswerText(item)).toBe('t = (v - u)/a');
     expect(correctAnswerText(row('worked_maths', { expression: '2x' }))).toBe('2x');
   });
+
+  it('shows a bearing with its three figures', () => {
+    const bearing = (value: string) =>
+      correctAnswerText(row('numeric', { value, bearing: true }, {}, { unit: '°' }));
+    expect(bearing('35')).toBe('035°');
+    expect(bearing('250')).toBe('250°');
+  });
 });
 
 describe('live marking reads the item the way content checking did (F47)', () => {
