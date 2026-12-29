@@ -75,10 +75,10 @@ test('every row is on the curriculum route, cites only the DfE line it falls und
   );
 });
 
-test('rows 31 to 132, behind the hand-written questions, are approved by the owner and still drafts', () => {
+test('rows 31 to 143, behind the hand-written questions, are approved by the owner and still drafts', () => {
   assert.deepEqual(
     readRows.map((r) => r.draft_row),
-    [...Array(102).keys()].map((i) => i + 31),
+    [...Array(113).keys()].map((i) => i + 31),
   );
   for (const r of readRows) {
     assert.equal(r.source_route, 'curriculum', r.id);

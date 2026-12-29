@@ -1,0 +1,188 @@
+[
+  {
+    "id": "gcse-chemistry-9-2-1-0101",
+    "topic": "gcse-chemistry-9-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-9-2-1-lp-greenhouse-effect",
+    "expected_seconds": 45,
+    "prompt": "How do greenhouse gases help to keep the Earth warm?",
+    "options": [
+      "They absorb infrared radiation from the surface of the Earth.",
+      "They reflect visible light from the Sun back into space.",
+      "They absorb all of the radiation that comes from the Sun.",
+      "They let all infrared radiation pass straight into space."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The surface of the Earth emits radiation. What happens to some of it on its way to space?",
+    "explanation": "The surface of the Earth emits infrared radiation. Greenhouse gases absorb some of it and emit it again in all directions, so less energy escapes into space.",
+    "relies_on_facts": ["gcse-chemistry-fact-9-2-1-001", "gcse-chemistry-fact-9-2-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C9.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Earth and atmospheric science (page 32)",
+        "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-9-2-1-001": "3a597b3274d2337ca3813a753c5627a8deb1361893473d525a69cca748c0f7d3",
+        "gcse-chemistry-fact-9-2-1-002": "d7593b8cd5a7a20dfb2b4cf8af1a24d57abcc33260ec5480c630f9855ae78e9d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:29Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:00:50Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 11 with its facts: all 11 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-9-2-1-0102",
+    "topic": "gcse-chemistry-9-2-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-9-2-1-lp-greenhouse-effect",
+    "expected_seconds": 45,
+    "prompt": "The surface of the Earth absorbs radiation from the Sun and then emits radiation. Is the wavelength of the emitted radiation longer or shorter than the wavelength of the radiation from the Sun?",
+    "answer": {
+      "accepted": [
+        "longer",
+        "it is longer",
+        "longer wavelength",
+        "a longer wavelength",
+        "the wavelength is longer",
+        "long"
+      ]
+    },
+    "marks": 1,
+    "hint": "The surface emits infrared radiation. Much of the radiation from the Sun is visible light.",
+    "explanation": "The Earth is much cooler than the Sun, so it emits infrared radiation with a longer wavelength. Greenhouse gases absorb some of this radiation.",
+    "relies_on_facts": ["gcse-chemistry-fact-9-2-1-001", "gcse-chemistry-fact-9-2-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C9.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Earth and atmospheric science (page 32)",
+        "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-9-2-1-001": "3a597b3274d2337ca3813a753c5627a8deb1361893473d525a69cca748c0f7d3",
+        "gcse-chemistry-fact-9-2-1-002": "d7593b8cd5a7a20dfb2b4cf8af1a24d57abcc33260ec5480c630f9855ae78e9d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:29Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:00:50Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 11 with its facts: all 11 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-9-2-1-0103",
+    "topic": "gcse-chemistry-9-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-9-2-1-lp-greenhouse-effect",
+    "expected_seconds": 30,
+    "prompt": "Nitrogen, oxygen and methane are all found in the atmosphere. Which one of these three is a greenhouse gas?",
+    "answer": {
+      "accepted": ["methane", "methane gas", "it is methane", "CH4", "CH₄", "the methane", "methan"]
+    },
+    "marks": 1,
+    "hint": "The other two make up most of the air, but they do not absorb infrared radiation.",
+    "explanation": "Methane is a greenhouse gas, like carbon dioxide and water vapour.",
+    "relies_on_facts": ["gcse-chemistry-fact-9-2-1-003"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C9.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Earth and atmospheric science (page 32)",
+        "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-9-2-1-003": "205f706eb798dc914a13cd160a98443a649b05fbd617bc2a0d2373513f4a95cc"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:29Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:00:50Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 11 with its facts: all 11 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  }
+]

@@ -5804,6 +5804,413 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-2-1-001",
+      "draft_row": 133,
+      "topic": "gcse-chemistry-9-2-1",
+      "statement": "Much of the shorter wavelength radiation from the Sun passes through the atmosphere and is absorbed by the surface of the Earth.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "3a597b3274d2337ca3813a753c5627a8deb1361893473d525a69cca748c0f7d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-2-1-002",
+      "draft_row": 134,
+      "topic": "gcse-chemistry-9-2-1",
+      "statement": "The surface of the Earth emits longer wavelength infrared radiation. Greenhouse gases in the atmosphere absorb some of it and emit it again in all directions, which keeps the Earth warmer than it would be without them.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "d7593b8cd5a7a20dfb2b4cf8af1a24d57abcc33260ec5480c630f9855ae78e9d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-2-1-003",
+      "draft_row": 135,
+      "topic": "gcse-chemistry-9-2-1",
+      "statement": "Carbon dioxide, methane and water vapour are greenhouse gases.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "205f706eb798dc914a13cd160a98443a649b05fbd617bc2a0d2373513f4a95cc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-001",
+      "draft_row": 136,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "When a fuel that contains carbon burns without enough oxygen, carbon monoxide and carbon particulates (soot) can form.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "0fe5b177b8c17c3fb9da299515afacdcc2c78bcb7a47cafaeaaa0ec9ab16f462"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-002",
+      "draft_row": 137,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "When a fuel that contains sulfur burns, sulfur dioxide forms.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "f48710e553ab1f8ce1ade46c434b1d24d44c4ca06b18f66adbebad0e925c2133"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-003",
+      "draft_row": 138,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "Oxides of nitrogen form when nitrogen and oxygen from the air react together at high temperatures, such as in a car engine.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "97c7052a8d025e1b45cf2c0144e3d003cc818e2197b3d191f82211ee869fabf3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-004",
+      "draft_row": 139,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "Carbon monoxide is toxic because it reduces the amount of oxygen that the blood can carry.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "553009bafb5dacd5150073f833715500280d333db3cbd9f2bcfed73a36d5ce02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-005",
+      "draft_row": 140,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "Sulfur dioxide and oxides of nitrogen cause acid rain and breathing problems.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "a203b88ed9453cd817067a0eaad78c416779dae73460c42796c9af1eb1cf8a55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-006",
+      "draft_row": 141,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "Particulates are tiny solid particles in the air that can harm the lungs.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "3a3c047ed55e4838137ed0cb882b8dc67c61acca8f1c3c8af7277513114c40aa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-4-1-001",
+      "draft_row": 142,
+      "topic": "gcse-chemistry-9-4-1",
+      "statement": "Fresh ground water is made safe to drink by filtration, which removes insoluble solids, and then sterilisation, which kills microbes. Chlorine can be used to sterilise it.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the principal methods for increasing the availability of potable water in terms of the separation techniques used, including ease of treatment of waste, ground and salt water.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "dc2488b4e8a5aaf290257d7d771ce2418853b9dfdc2195e968e7ae0a69517848"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-4-1-002",
+      "draft_row": 143,
+      "topic": "gcse-chemistry-9-4-1",
+      "statement": "Removing the salt from sea water is called desalination. It can be done by distillation or reverse osmosis, and both need a lot of energy.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the principal methods for increasing the availability of potable water in terms of the separation techniques used, including ease of treatment of waste, ground and salt water.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "11e1a1d689beccebbbdd8549ea899e0bfb50689821f990b00f40259b5f08bb6a"
+          }
+        ]
+      }
     }
   ]
 }
