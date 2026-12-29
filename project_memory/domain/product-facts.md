@@ -2715,10 +2715,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP12 adds a place-value slider for N2, draft serving only: 0013 (0.3 × 0.2), 0009 (3.7 × 0.64)
   and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
   through seven columns. A18 and N2 0008 are not in it.
-- AP17 adds a frequency tree for P9 (conditional probability), draft serving only: 0101, 0116 and 0117. The pupil fills six boxes under the given whole group (Fewer, More or a slider; live sums),
-  then taps the boxes the question chooses from; any picks covering exactly that group are right.
-  After Check, Pip names the first split that does not come to its box, or the box to look at again.
-  The item's explanation closes the puzzle; the probability itself is not typed.
+- AP17 adds a frequency tree for P9 (conditional probability), draft serving only, from three
+  items (0101, 0116, 0117). The pupil fills six boxes under the given whole group (Fewer, More or a
+  slider; live sums), then taps the boxes the question chooses from; any picks covering exactly
+  that group are right. After Check, Pip names the first split that does not come to its box, or
+  the box to look at again. The item's explanation closes the puzzle; the probability itself is
+  not typed.
 - Puzzle items are never marked questions (AP-sources, after AP15): while drafts are served, one
   shared list (core `puzzleSources()`, built from every puzzle's data) plus balance steps and
   area-model pilot steps is left out of every path that picks a marked question: topic, unit and
