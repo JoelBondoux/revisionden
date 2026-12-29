@@ -1,6 +1,8 @@
 // The real GCSE Chemistry fact table (S8): 21 formulas and 8 balanced equations on the
 // curriculum route. The owner approved all 29 on 2026-12-10 (recorded by the lead, never by a
-// build session); a thirtieth row, on hydrochloric acid, was dropped.
+// build session); a thirtieth row, on hydrochloric acid, was dropped. Rows from 31 on are the
+// facts behind the hand-written questions: approved by the owner on 2026-12-29, and drafts until their
+// model and quote checks have run.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -11,7 +13,9 @@ import { factHash, usableFactRows } from './fact-tables.mjs';
 const CONTENT = join(dirname(fileURLToPath(import.meta.url)), '../../content');
 const content = await loadContent(CONTENT);
 const table = content.factTables.find((t) => t.data.subject === 'gcse-chemistry');
-const rows = table?.data.rows ?? [];
+const allRows = table?.data.rows ?? [];
+const rows = allRows.filter((r) => r.draft_row <= 30);
+const newRows = allRows.filter((r) => r.draft_row > 30);
 
 // Atoms on one side of an equation: "2Mg + O2" -> { Mg: 2, O: 2 }.
 function atoms(side) {
@@ -69,4 +73,25 @@ test('every row is on the curriculum route, cites only the DfE line it falls und
     usableFactRows({ factTables: [table] }).map((r) => r.id),
     rows.map((r) => r.id),
   );
+});
+
+test('rows 31 to 42, behind the hand-written questions, are approved by the owner and still drafts', () => {
+  assert.deepEqual(
+    newRows.map((r) => r.draft_row),
+    [...Array(12).keys()].map((i) => i + 31),
+  );
+  for (const r of newRows) {
+    assert.match(r.topic, /^gcse-chemistry-1-1-[345]$/, r.id);
+    assert.equal(r.source_route, 'curriculum', r.id);
+    assert.deepEqual(
+      r.citations.map((c) => c.role),
+      ['scope'],
+      r.id,
+    );
+    assert.equal(r.verification.status, 'draft', r.id);
+    const approvals = r.verification.checks.filter((c) => c.name === 'human-approval');
+    assert.equal(approvals.length, 1, r.id);
+    assert.equal(approvals[0].tool, 'human:owner', r.id);
+    assert.equal(approvals[0].statement_sha256, factHash(r.statement), r.id);
+  }
 });
