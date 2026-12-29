@@ -61,7 +61,8 @@ const problemsWith = (page: Page, all: Drawn[], font: 'usual' | 'dyslexic') =>
         ).documentElement;
         svg.setAttribute('viewBox', next.getAttribute('viewBox')!);
         svg.replaceChildren(...Array.from(next.childNodes));
-        await document.fonts.load(`16px ${getComputedStyle(svg).fontFamily}`);
+        for (const weight of [600, 800])
+          await document.fonts.load(`${weight} 16px ${getComputedStyle(svg).fontFamily}`);
         const frame = svg.getBoundingClientRect();
         const scale = svg.getScreenCTM()!.a;
         const height = Number(next.getAttribute('viewBox')!.split(' ')[3]) * scale;
@@ -71,6 +72,31 @@ const problemsWith = (page: Page, all: Drawn[], font: 'usual' | 'dyslexic') =>
           // A line of text is taller than its letters: only the letters count.
           return { words: text.textContent!, x, y: y + high * 0.2, w: width, h: high * 0.6 };
         });
+        // A label's outline hides a line behind its letters, but not between its words.
+        const onScreen = svg.getScreenCTM()!;
+        const drawnLines = Array.from(
+          svg.querySelectorAll<SVGGeometryElement>('line, polyline, polygon, path, circle, rect'),
+        ).filter((el) => getComputedStyle(el).stroke !== 'none');
+        const points = drawnLines.flatMap((el) => {
+          const long = el.getTotalLength();
+          return Array.from({ length: Math.ceil(long) + 1 }, (_, i) =>
+            el.getPointAtLength(Math.min(i, long)).matrixTransform(onScreen),
+          );
+        });
+        for (const text of Array.from(svg.querySelectorAll('text'))) {
+          const words = text.textContent!;
+          for (let i = words.indexOf(' '); i !== -1; i = words.indexOf(' ', i + 1)) {
+            const gap = text.getExtentOfChar(i);
+            const from = new DOMPoint(gap.x, gap.y + gap.height * 0.3).matrixTransform(onScreen);
+            const to = new DOMPoint(gap.x + gap.width, gap.y + gap.height * 0.7).matrixTransform(
+              onScreen,
+            );
+            const crossed = points.some(
+              (p) => p.x >= from.x && p.x <= to.x && p.y >= from.y && p.y <= to.y,
+            );
+            if (crossed) found.push(`${id}: a line shows between the words of "${words}"`);
+          }
+        }
         for (const [i, a] of boxes.entries()) {
           const inside =
             a.x >= left - 0.5 &&
@@ -91,7 +117,9 @@ const problemsWith = (page: Page, all: Drawn[], font: 'usual' | 'dyslexic') =>
   );
 
 for (const font of ['usual', 'dyslexic'] as const) {
-  test(`no label leaves its drawing or touches another, ${font} font`, async ({ page }) => {
+  test(`no label leaves its drawing, touches another or has a line through it, ${font} font`, async ({
+    page,
+  }) => {
     await showLesson(page, drawn[0]!);
     await page.getByRole('img', { name: drawn[0]!.alt }).waitFor();
     expect(await problemsWith(page, drawn, font)).toEqual([]);
@@ -170,6 +198,12 @@ for (const scheme of ['light', 'dark'] as const) {
       ]) {
         root.dataset.effectStyle = look;
         const page = getComputedStyle(document.querySelector('.diagram')!).backgroundColor;
+        // On a dark page a coloured "?" is easily dimmer than the labels round it.
+        const [label, ask] = words.map((el) => ratio(getComputedStyle(el).fill, page));
+        if (theme === 'dark' && ask! < label! * 0.75)
+          found.push(
+            `${look}: the "?" is ${ask!.toFixed(1)}, dimmer than labels at ${label!.toFixed(1)}`,
+          );
         const behind = [page, ...shapes.map((el) => getComputedStyle(el).fill)];
         for (const back of behind) {
           for (const [name, el] of strokes) {

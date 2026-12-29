@@ -230,7 +230,7 @@ export const diagrams = [
     data: { base: 6, high: 4, long: 10, unit: 'cm' },
     alt: 'A prism with a triangle at each end. The base of the front triangle is 6 cm and its perpendicular height, a dashed line, is 4 cm. The prism is 10 cm long from front to back.',
     draw(d, { base, high, long, unit }) {
-      const back = ([x, y]) => [x + long * 0.8, y - long * 0.36];
+      const back = ([x, y]) => [x + long * 0.66, y - long * 0.28];
       const front = [[0, 0], [base, 0], [base / 2, -high]]; // prettier-ignore
       const foot = [base / 2, 0];
       const [a, b, c, , b2, c2, m] = fit([...front, ...front.map(back), foot], {
@@ -242,13 +242,13 @@ export const diagrams = [
       d.polygon([b, b2, c2, c]).polygon([a, b, c], 'd-shape-2');
       d.line(c, m, 'd-dash').rightAngle(m, c, b, 10);
       d.label([m[0], m[1] + 17], `${base} ${unit}`);
-      d.label([m[0] - 23, m[1] - 20], `${high} ${unit}`, { small: true });
+      d.label([m[0] - 24, m[1] - 14], `${high} ${unit}`, { small: true });
       d.beside(b, b2, `${long} ${unit}`, { gap: -21 });
     },
   },
   {
     for: ['gcse-maths-h-g17-0105'],
-    height: 172,
+    height: 184,
     data: { long: 10, wide: 6, unit: 'cm' },
     alt: 'A rectangle 10 cm long and 6 cm wide with a semicircle on its right-hand side. A dashed line shows where they join: that side of the rectangle is the diameter of the semicircle.',
     draw(d, { long, wide, unit }) {
@@ -265,7 +265,8 @@ export const diagrams = [
         'd-shape',
       );
       d.line([join[0], at[1]], [join[0], at[1] + h], 'd-dash');
-      d.label([at[0] + w / 2, at[1] + h + 18], `${long} ${unit}`);
+      // Marked end to end, so 10 cm is plainly the rectangle's length, not the whole shape's.
+      d.dimension([left, bottom], [right, bottom], `${long} ${unit}`, { out: -16, gap: 14 });
       d.label([at[0] - 10, at[1] + h / 2], `${wide} ${unit}`, { anchor: 'end' });
     },
   },
@@ -300,15 +301,7 @@ export const diagrams = [
       d.label([c[0] + 4, c[1] + 15], 'C').label([q[0] + 13, q[1] - 6], 'E');
       d.label([p[0] - 16, p[1] + 4], 'D');
       d.beside(a, p, `${AD} ${unit}`, { gap: -10 });
-      // The whole of AB, on a thin line of its own beside it.
-      const out = 144;
-      const [from, to] = [polar(a, 66, out), polar(b, 66, out)];
-      d.line(polar(a, 6, out), from, 'd-thin').line(polar(b, 6, out), to, 'd-thin');
-      d.line(from, to, 'd-thin').head(from, 53, 'd-solid', 8).head(to, 233, 'd-solid', 8);
-      d.label(
-        [from[0] + (to[0] - from[0]) * 0.68, from[1] + (to[1] - from[1]) * 0.68],
-        `${AB} ${unit}`,
-      );
+      d.dimension(a, b, `${AB} ${unit}`, { out: -66 });
       d.label([midpoint(p, q)[0], p[1] + 15], `${DE} ${unit}`);
       d.label([midpoint(b, c)[0], b[1] + 18], '?', ASK);
     },
@@ -359,7 +352,7 @@ export const diagrams = [
       d.label([midpoint(a, b)[0], a[1] + 18], `${long} ${unit}`);
       d.label([a[0] - 9, midpoint(a, e)[1]], `${high} ${unit}`, { anchor: 'end' });
       d.beside(e, e2, `${deep} ${unit}`, { gap: 9 });
-      d.label([a[0] + (c2[0] - a[0]) * 0.3, a[1] + (c2[1] - a[1]) * 0.3 - 15], '?', ASK);
+      d.label([a[0] + (c2[0] - a[0]) * 0.6, a[1] + (c2[1] - a[1]) * 0.6 - 18], '?', ASK);
     },
   },
   {
@@ -425,7 +418,7 @@ export const diagrams = [
       north(d, bend, 42);
       d.line(start, end, 'd-dash').arrow(start, bend).arrow(bend, end).dot(start).dot(bend);
       d.angle(start, bend, up(start), 22);
-      d.label(polar(start, 42, 90 - firstBearing / 2), `0${firstBearing}°`, { small: true });
+      d.label([start[0] + 8, start[1] - 44], `0${firstBearing}°`, { small: true, anchor: 'start' });
       d.angle(bend, end, up(bend), 16);
       d.label(polar(bend, 38, 90 - secondBearing / 2), `${secondBearing}°`, { small: true });
       d.beside(start, bend, `${first} ${unit}`, { gap: -13 });

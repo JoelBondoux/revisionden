@@ -2,7 +2,7 @@
   "id": "gcse-maths-h-g16-0106-diagram",
   "generated_by": "code",
   "format": "svg",
-  "svg": "<svg viewBox=\"0 0 320 190\"><polygon class=\"d-shape\" points=\"141.1,160.7 292,92.8 235.4,17.3 84.6,85.2\"/><polygon class=\"d-shape-2\" points=\"28,160.7 141.1,160.7 84.6,85.2\"/><line class=\"d-dash\" x1=\"84.6\" y1=\"85.2\" x2=\"84.6\" y2=\"160.7\"/><polyline class=\"d-line\" points=\"84.6,150.7 94.6,150.7 94.6,160.7\"/><text class=\"d-label\" x=\"84.6\" y=\"183.3\" text-anchor=\"middle\">6 cm</text><text class=\"d-small\" x=\"61.6\" y=\"145.6\" text-anchor=\"middle\">4 cm</text><text class=\"d-label\" x=\"225.2\" y=\"151.5\">10 cm</text></svg>",
+  "svg": "<svg viewBox=\"0 0 320 190\"><polygon class=\"d-shape\" points=\"153.7,160.2 292,101.6 229.1,17.8 90.9,76.4\"/><polygon class=\"d-shape-2\" points=\"28,160.2 153.7,160.2 90.9,76.4\"/><line class=\"d-dash\" x1=\"90.9\" y1=\"76.4\" x2=\"90.9\" y2=\"160.2\"/><polyline class=\"d-line\" points=\"90.9,150.2 100.9,150.2 100.9,160.2\"/><text class=\"d-label\" x=\"90.9\" y=\"182.8\" text-anchor=\"middle\">6 cm</text><text class=\"d-small\" x=\"66.9\" y=\"151.1\" text-anchor=\"middle\">4 cm</text><text class=\"d-label\" x=\"231.1\" y=\"155.8\">10 cm</text></svg>",
   "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
   "data": { "base": 6, "high": 4, "long": 10, "unit": "cm" },
   "alt": "A prism with a triangle at each end. The base of the front triangle is 6 cm and its perpendicular height, a dashed line, is 4 cm. The prism is 10 cm long from front to back.",

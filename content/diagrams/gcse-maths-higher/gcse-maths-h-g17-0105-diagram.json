@@ -2,7 +2,7 @@
   "id": "gcse-maths-h-g17-0105-diagram",
   "generated_by": "code",
   "format": "svg",
-  "svg": "<svg viewBox=\"0 0 320 172\"><path class=\"d-shape-2\" d=\"M 252,130 A 54 54 0 0 0 252,22\"/><path class=\"d-shape\" d=\"M 252 22 L 72 22 L 72 130 L 252 130\"/><line class=\"d-dash\" x1=\"252\" y1=\"22\" x2=\"252\" y2=\"130\"/><text class=\"d-label\" x=\"162\" y=\"153.6\" text-anchor=\"middle\">10 cm</text><text class=\"d-label\" x=\"62\" y=\"81.6\" text-anchor=\"end\">6 cm</text></svg>",
+  "svg": "<svg viewBox=\"0 0 320 184\"><path class=\"d-shape-2\" d=\"M 252,130 A 54 54 0 0 0 252,22\"/><path class=\"d-shape\" d=\"M 252 22 L 72 22 L 72 130 L 252 130\"/><line class=\"d-dash\" x1=\"252\" y1=\"22\" x2=\"252\" y2=\"130\"/><line class=\"d-thin\" x1=\"72\" y1=\"135\" x2=\"72\" y2=\"150\"/><line class=\"d-thin\" x1=\"252\" y1=\"135\" x2=\"252\" y2=\"150\"/><line class=\"d-thin\" x1=\"72\" y1=\"146\" x2=\"252\" y2=\"146\"/><polygon class=\"d-solid\" points=\"72,146 79.4,149.1 79.4,142.9\"/><polygon class=\"d-solid\" points=\"252,146 244.6,142.9 244.6,149.1\"/><text class=\"d-label\" x=\"162\" y=\"165.6\" text-anchor=\"middle\">10 cm</text><text class=\"d-label\" x=\"62\" y=\"81.6\" text-anchor=\"end\">6 cm</text></svg>",
   "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
   "data": { "long": 10, "wide": 6, "unit": "cm" },
   "alt": "A rectangle 10 cm long and 6 cm wide with a semicircle on its right-hand side. A dashed line shows where they join: that side of the rectangle is the diameter of the semicircle.",

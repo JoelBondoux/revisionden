@@ -103,6 +103,25 @@ export function drawing(height) {
       self.line(a, polar(b, 6, way + 180), name);
       return self.head(b, way, name === 'd-accent' ? 'd-accent-solid' : 'd-solid');
     },
+    /**
+     * How far it is from a to b: a thin line with an arrowhead at each end, `out` units to the
+     * left of the way from a to b (right if negative), joined to a and b, and its length beside it.
+     */
+    dimension(a, b, text, { out = 16, gap = 9, ...how } = {}) {
+      const way = direction(a, b);
+      const side = way + (out > 0 ? 90 : -90);
+      const far = Math.abs(out);
+      const [from, to] = [polar(a, far, side), polar(b, far, side)];
+      for (const [at, end] of [
+        [a, from],
+        [b, to],
+      ]) {
+        self.line(polar(at, 5, side), polar(end, 4, side), 'd-thin');
+      }
+      self.line(from, to, 'd-thin');
+      self.head(from, way + 180, 'd-solid', 8).head(to, way, 'd-solid', 8);
+      return self.beside(from, to, text, { gap: out > 0 ? gap : -gap, ...how });
+    },
     /** The marks on parallel lines: open arrowheads half way along. */
     parallel(a, b, at = 0.5) {
       const way = direction(a, b);

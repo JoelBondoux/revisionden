@@ -571,6 +571,10 @@ with a check constraint). It appears in the family data download. Existing enrol
   right in Learn and Test mode, and in Learn mode the note is shown under the feedback and read
   aloud; Test mode shows no feedback, so no note. For now the content validator allows only the
   exact negative of the stored value (not for 0), so it cannot be used to widen marking in general.
+- **Bearings (owner ruling 2026-12-29):** a numeric item whose answer is a bearing sets
+  `answer.bearing: true`. The question asks for three figures whenever the answer is under 100°, and
+  the answer is shown as 035°. A typed `35` is still right, with a short note in Learn mode:
+  "Bearings are written with three figures, so write 035°." The content validator holds all of this.
 - **Answer form**: when the question asks for the answer in a form, the numeric item sets
   `answer.form` (`inForm` and `indexForm` in `packages/core/src/answer-format.ts`; the maths
   engine uses the same names for worked maths, T2), and the answer must be in that form as well
