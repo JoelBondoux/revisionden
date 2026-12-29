@@ -4398,6 +4398,1819 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-5-4-001",
+      "draft_row": 95,
+      "topic": "gcse-chemistry-3-5-4",
+      "statement": "A small fraction of water molecules break down into hydrogen ions and hydroxide ions, so an aqueous solution of an ionic compound contains these ions as well as the ions of the compound.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "describe competing reactions in the electrolysis of aqueous solutions of ionic compounds in terms of the different species present.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "38831be122d2825f17717b6dc6b6eeb7750f99521574fe108d46146111e7b242"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-5-4-002",
+      "draft_row": 96,
+      "topic": "gcse-chemistry-3-5-4",
+      "statement": "When an aqueous solution of a metal compound is electrolysed using inert electrodes, hydrogen is formed at the cathode if the metal is more reactive than hydrogen, and the metal is formed if it is less reactive than hydrogen.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "describe competing reactions in the electrolysis of aqueous solutions of ionic compounds in terms of the different species present.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "1293715f27630b35968e3dff7f8b5fba25b5a05d4644a59f1cffb336d4fbbe24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-5-4-003",
+      "draft_row": 97,
+      "topic": "gcse-chemistry-3-5-4",
+      "statement": "When an aqueous solution of a sulfate or nitrate is electrolysed using inert electrodes, oxygen is formed at the anode.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "describe competing reactions in the electrolysis of aqueous solutions of ionic compounds in terms of the different species present.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "0040fca13a29b145c40e596ff21ed1e4591ad6645e091bd89f734a225632a623"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-6-1-001",
+      "draft_row": 98,
+      "topic": "gcse-chemistry-3-6-1",
+      "statement": "In terms of oxygen, oxidation is the gain of oxygen and reduction is the loss of oxygen.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "explain reduction and oxidation in terms of loss or gain of oxygen, identifying which species are oxidised and which are reduced",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "f6c89537c09a5be1743de351f90808847db8aaa5f845cd5fb457e336eb1959ac"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-6-2-001",
+      "draft_row": 99,
+      "topic": "gcse-chemistry-3-6-2",
+      "statement": "In terms of electrons, oxidation is the loss of electrons and reduction is the gain of electrons.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "explain reduction and oxidation in terms of gain or loss of electrons, identifying which species are oxidised and which are reduced.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "4ba884ef58bd5401557fc05764b5b93b51f2fbc4993cba8ba47a3c377b4ad680"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-4-1-1-001",
+      "draft_row": 100,
+      "topic": "gcse-chemistry-4-1-1",
+      "statement": "An exothermic reaction transfers energy to the surroundings, so the temperature of the surroundings increases.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Energy changes in chemistry (page 25)",
+          "quote": "distinguish between endothermic and exothermic reactions on the basis of the temperature change of the surroundings",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:57:24Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 7; the statement is word for word the one shown.",
+            "statement_sha256": "aeb1262592676908b9a529c5fb1893ffa3902227604f4546698b393aa4dda7c7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-4-1-1-002",
+      "draft_row": 101,
+      "topic": "gcse-chemistry-4-1-1",
+      "statement": "An endothermic reaction takes in energy from the surroundings, so the temperature of the surroundings decreases.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Energy changes in chemistry (page 25)",
+          "quote": "distinguish between endothermic and exothermic reactions on the basis of the temperature change of the surroundings",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:57:24Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 7; the statement is word for word the one shown.",
+            "statement_sha256": "67ece3548812ed6b75dd4778bcf6ada8a559e0cc66de2ebb2ef3dee090e21e41"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-4-1-3-001",
+      "draft_row": 102,
+      "topic": "gcse-chemistry-4-1-3",
+      "statement": "The activation energy is the minimum energy that colliding particles must have for a reaction to occur.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Energy changes in chemistry (page 25)",
+          "quote": "explain activation energy as the energy needed for a reaction to occur",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:57:24Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 7; the statement is word for word the one shown.",
+            "statement_sha256": "8c15a729a9d1959689fc86b7a3ea664b397ef10d5ee17f6c864e699318793ce1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-4-1-4-001",
+      "draft_row": 103,
+      "topic": "gcse-chemistry-4-1-4",
+      "statement": "Energy is taken in to break bonds and given out when bonds form.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Energy changes in chemistry (page 25)",
+          "quote": "calculate energy changes in a chemical reaction by considering bond making and bond breaking energies.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:57:24Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 7; the statement is word for word the one shown.",
+            "statement_sha256": "1a6229574e6e53b871d458266c161c722db1578874d37386e8def59a83ad795b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-4-1-4-002",
+      "draft_row": 104,
+      "topic": "gcse-chemistry-4-1-4",
+      "statement": "The energy change of a reaction is the energy taken in to break bonds minus the energy given out when bonds form, so it is negative for an exothermic reaction and positive for an endothermic reaction.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Energy changes in chemistry (page 25)",
+          "quote": "calculate energy changes in a chemical reaction by considering bond making and bond breaking energies.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:57:24Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 7; the statement is word for word the one shown.",
+            "statement_sha256": "abe00fffb99f7fc5e8d3fd712da63cfed3f616ef7efa90bab36933956bf7251c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-4-001",
+      "draft_row": 105,
+      "topic": "gcse-chemistry-5-1-4",
+      "statement": "Increasing the temperature increases the rate of a reaction, because the particles move faster, so they collide more often and more of the collisions have at least the activation energy.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "9d801a59a3ac1f526bbdf381c70bd0f99ab0841ff00bd7dda2e629b64202d944"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-4-002",
+      "draft_row": 106,
+      "topic": "gcse-chemistry-5-1-4",
+      "statement": "Increasing the concentration of a reactant in solution usually increases the rate of a reaction, because there are more reactant particles in the same volume, so they collide more often.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "d5edaeeea8326c6cae340a816e1432164a6ffc9814225bfc6601fadc90ff4d73"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-4-003",
+      "draft_row": 107,
+      "topic": "gcse-chemistry-5-1-4",
+      "statement": "Increasing the pressure of reacting gases usually increases the rate of a reaction, because the particles are closer together, so they collide more often.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "616df48c76825eb1dbc18145e1f95f926c71529bece1ccde1b628af3a5137e55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-5-001",
+      "draft_row": 108,
+      "topic": "gcse-chemistry-5-1-5",
+      "statement": "Breaking a solid reactant into smaller pieces increases its surface area to volume ratio, so particles collide with its surface more often and the rate of the reaction increases.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain the effects on rates of reaction of changes in the size of the pieces of a reacting solid in terms of surface area to volume ratio",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "22fa04c9e8eb0ab33f153a5cebb963014db55dab75916807e41427874e80b451"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-8-001",
+      "draft_row": 109,
+      "topic": "gcse-chemistry-5-1-8",
+      "statement": "A catalyst increases the rate of a reaction by providing a different pathway with a lower activation energy, and it is not used up in the reaction.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain catalytic action in terms of activation energy",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "79cbc8a29798c15e356e2c08fa44bd0aab5c20b624e101bf4c334fe9eedaa335"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-4-2-1-001",
+      "draft_row": 110,
+      "topic": "gcse-chemistry-4-2-1",
+      "statement": "A hydrocarbon is a compound made of hydrogen and carbon atoms only.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Energy changes in chemistry (page 25)",
+          "quote": "recall that crude oil is a main source of hydrocarbons and is a feedstock for the petrochemical industry",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "0b9c9e1aa80ebd1400dfd8670d0e5805695035189827fb710f349f86b7d34c8d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-4-2-1-002",
+      "draft_row": 111,
+      "topic": "gcse-chemistry-4-2-1",
+      "statement": "A feedstock is a raw material that an industry uses to make other substances.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Energy changes in chemistry (page 25)",
+          "quote": "recall that crude oil is a main source of hydrocarbons and is a feedstock for the petrochemical industry",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "b5b95c4086702dbcfb9c16b1ac7a02909c60b9bd7c0180bb940ebd757a84cda6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-1-1-001",
+      "draft_row": 112,
+      "topic": "gcse-chemistry-6-1-1",
+      "statement": "The members of a homologous series have the same functional group and the same general formula, and each member differs from the next by CH₂.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recognise functional groups and identify members of the same homologous series",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "cf76f93c9189ef98e0efc4ee64b3e2aadc4d490d8ffbfb92b6ecd039193b857a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-1-1-002",
+      "draft_row": 113,
+      "topic": "gcse-chemistry-6-1-1",
+      "statement": "Alkenes contain the functional group C=C, alcohols contain –OH and carboxylic acids contain –COOH.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recognise functional groups and identify members of the same homologous series",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "d60475091cbf42a1bafa55675990112773711f4bbaf3c864bf4fadf38fa26aab"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-1-1-003",
+      "draft_row": 114,
+      "topic": "gcse-chemistry-6-1-1",
+      "statement": "The general formula of the alkenes is CₙH₂ₙ.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recognise functional groups and identify members of the same homologous series",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "3308b54d9b05b23fcda45b2244b16a293f9f7bc6cd93de2c1b40b81e1abb8795"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-1-001",
+      "draft_row": 115,
+      "topic": "gcse-chemistry-6-3-1",
+      "statement": "In addition polymerisation, many monomer molecules that contain a C=C bond join together to form one polymer molecule, and no other product is formed.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recall the basic principles of addition polymerisation by reference to the functional group in the monomer and the repeating units in the polymer",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "3425388b59e94f8f06ed8837d5de9d95d6b99fa65806fa1e3385eb264353ce11"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-1-002",
+      "draft_row": 116,
+      "topic": "gcse-chemistry-6-3-1",
+      "statement": "The repeating unit of an addition polymer contains the same atoms as the monomer, but the C=C bond has become a C–C single bond.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recall the basic principles of addition polymerisation by reference to the functional group in the monomer and the repeating units in the polymer",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "5b372a941c134959bc0308e3c5b37d92933f15637b746a642495df15696b8caf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-1-003",
+      "draft_row": 117,
+      "topic": "gcse-chemistry-6-3-1",
+      "statement": "An addition polymer is named by writing poly in front of the name of its monomer, such as poly(ethene) from ethene.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recall the basic principles of addition polymerisation by reference to the functional group in the monomer and the repeating units in the polymer",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "ba1af494c84823ced2c0bb49172b92505aabae21e2c0a3a568d9ead364a2cee9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-3-001",
+      "draft_row": 118,
+      "topic": "gcse-chemistry-6-3-3",
+      "statement": "In condensation polymerisation, the functional groups of the monomers react together to form a polymer and many small molecules, such as water.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "explain the basic principles of condensation polymerisation by reference to the functional groups of the monomers, the minimum number of functional groups within a monomer, the number of repeating units in the polymer, and simultaneous formation of a small molecule",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "73b48de241ae899bcf471654ddd61bc1e444034ea432711eb9c5747c4fed784e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-3-002",
+      "draft_row": 119,
+      "topic": "gcse-chemistry-6-3-3",
+      "statement": "Each monomer in condensation polymerisation needs at least two functional groups, so that it can join to another monomer at each end.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "explain the basic principles of condensation polymerisation by reference to the functional groups of the monomers, the minimum number of functional groups within a monomer, the number of repeating units in the polymer, and simultaneous formation of a small molecule",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "8cf241cd25b0648e1e655a46fd9cacbe85b52f87e69335dc0362c7554a70fb5f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-3-003",
+      "draft_row": 120,
+      "topic": "gcse-chemistry-6-3-3",
+      "statement": "A diol and a dicarboxylic acid react together to form a polyester and water.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "explain the basic principles of condensation polymerisation by reference to the functional groups of the monomers, the minimum number of functional groups within a monomer, the number of repeating units in the polymer, and simultaneous formation of a small molecule",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 9; the statement is word for word the one shown.",
+            "statement_sha256": "2592a6b73b19b9ba5d84edd2653e7ac355a7a86c459a4f2a29db81d6ea85e025"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-3-001",
+      "draft_row": 121,
+      "topic": "gcse-chemistry-7-1-3",
+      "statement": "Filtration separates an insoluble solid from a liquid.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "describe, explain and exemplify the processes of filtration, crystallisation, simple distillation, and fractional distillation",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "7b7fb7ced8d00f38cf644338f90fcb894584fb0ee5de4d53f31d1aa7c530920e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-3-002",
+      "draft_row": 122,
+      "topic": "gcse-chemistry-7-1-3",
+      "statement": "In crystallisation, some of the solvent evaporates from a solution, and crystals of the dissolved solid form as the solution cools.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "describe, explain and exemplify the processes of filtration, crystallisation, simple distillation, and fractional distillation",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "2f250fcfa0c3b99bdc53f60d4ad85a24a4bfbd9ee1634ed70f9e6b52d521f585"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-3-003",
+      "draft_row": 123,
+      "topic": "gcse-chemistry-7-1-3",
+      "statement": "In simple distillation, the solvent in a solution evaporates and is then cooled and condensed, so that it is collected separately from the dissolved solid.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "describe, explain and exemplify the processes of filtration, crystallisation, simple distillation, and fractional distillation",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "2ce7ccb016d954b1f89bd4ea46a783b9e3cbf40c446838346620afccea06c68f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-3-004",
+      "draft_row": 124,
+      "topic": "gcse-chemistry-7-1-3",
+      "statement": "Fractional distillation separates a mixture of liquids that have different boiling points.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "describe, explain and exemplify the processes of filtration, crystallisation, simple distillation, and fractional distillation",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "2cfa3c0ee420489ea24b5be796c2a88661a25c69d4728d346f31904b70f8374c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-4-001",
+      "draft_row": 125,
+      "topic": "gcse-chemistry-7-1-4",
+      "statement": "In paper chromatography, the paper holds the stationary phase and the solvent that moves up the paper is the mobile phase.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "recall that chromatography involves a stationary and a mobile phase and that separation depends on the distribution between the phases",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "95bd8483c1b70cef1f9c57b8c420e6583a4cad7174f63230f18f314a0b25f9b4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-4-002",
+      "draft_row": 126,
+      "topic": "gcse-chemistry-7-1-4",
+      "statement": "In chromatography, a substance that spends more of its time in the mobile phase moves further than one that spends more of its time in the stationary phase.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "recall that chromatography involves a stationary and a mobile phase and that separation depends on the distribution between the phases",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "8801998d676f12e6b1a506483445553993311db0b567b6867f8fcd7542f20686"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-5-001",
+      "draft_row": 127,
+      "topic": "gcse-chemistry-7-1-5",
+      "statement": "The Rf value of a substance is the distance moved by the substance divided by the distance moved by the solvent, both measured from the start line.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "interpret chromatograms, including measuring Rf values",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "c247e99442066ef992ca413c3f3c13cbfdaf3ec03669ee6d8257a3c0346a6c65"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-5-002",
+      "draft_row": 128,
+      "topic": "gcse-chemistry-7-1-5",
+      "statement": "In the same solvent and on the same type of paper, a substance always has the same Rf value.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "interpret chromatograms, including measuring Rf values",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "dcb27f9e0c7569f07b8dc06f511fbb382c3a500fc130d8eb6d23363ac848f2f1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-7-001",
+      "draft_row": 129,
+      "topic": "gcse-chemistry-7-1-7",
+      "statement": "A pure substance melts at one fixed temperature.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "use melting point data to distinguish pure from impure substances",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "86edb8b3e6fb7841ae61468279ae92b597ec993896e5ce123d848cf49e2688b6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-7-002",
+      "draft_row": 130,
+      "topic": "gcse-chemistry-7-1-7",
+      "statement": "An impure substance usually melts over a range of temperatures, below the melting point of the pure substance.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "use melting point data to distinguish pure from impure substances",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "cdb702988a9ff9a0d3f8d2888e6d0c7c62bf6c1efaa4b894e362af0588a91880"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-2-2-001",
+      "draft_row": 131,
+      "topic": "gcse-chemistry-7-2-2",
+      "statement": "In a chemical reaction, atoms are rearranged but none are made or destroyed, so the total mass does not change.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "explain any observed changes in mass in non-enclosed systems during a chemical reaction and explain them using the particle model",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "b4aec24511ad4c975e568f98d378b923916c0115f1f65ac37d10df9ec1bf0ef7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-2-2-002",
+      "draft_row": 132,
+      "topic": "gcse-chemistry-7-2-2",
+      "statement": "In a container that is not sealed, the measured mass goes down if a gas escapes and goes up if a substance reacts with a gas from the air.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "explain any observed changes in mass in non-enclosed systems during a chemical reaction and explain them using the particle model",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 10; the statement is word for word the one shown.",
+            "statement_sha256": "a5973460cfc63e7431acdf892c57b7e35cd33d041109ba4b78077dfc3186b2e1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-2-1-001",
+      "draft_row": 133,
+      "topic": "gcse-chemistry-9-2-1",
+      "statement": "Much of the shorter wavelength radiation from the Sun passes through the atmosphere and is absorbed by the surface of the Earth.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "3a597b3274d2337ca3813a753c5627a8deb1361893473d525a69cca748c0f7d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-2-1-002",
+      "draft_row": 134,
+      "topic": "gcse-chemistry-9-2-1",
+      "statement": "The surface of the Earth emits longer wavelength infrared radiation. Greenhouse gases in the atmosphere absorb some of it and emit it again in all directions, which keeps the Earth warmer than it would be without them.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "d7593b8cd5a7a20dfb2b4cf8af1a24d57abcc33260ec5480c630f9855ae78e9d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-2-1-003",
+      "draft_row": 135,
+      "topic": "gcse-chemistry-9-2-1",
+      "statement": "Carbon dioxide, methane and water vapour are greenhouse gases.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "205f706eb798dc914a13cd160a98443a649b05fbd617bc2a0d2373513f4a95cc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-001",
+      "draft_row": 136,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "When a fuel that contains carbon burns without enough oxygen, carbon monoxide and carbon particulates (soot) can form.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "0fe5b177b8c17c3fb9da299515afacdcc2c78bcb7a47cafaeaaa0ec9ab16f462"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-002",
+      "draft_row": 137,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "When a fuel that contains sulfur burns, sulfur dioxide forms.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "f48710e553ab1f8ce1ade46c434b1d24d44c4ca06b18f66adbebad0e925c2133"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-003",
+      "draft_row": 138,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "Oxides of nitrogen form when nitrogen and oxygen from the air react together at high temperatures, such as in a car engine.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "97c7052a8d025e1b45cf2c0144e3d003cc818e2197b3d191f82211ee869fabf3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-004",
+      "draft_row": 139,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "Carbon monoxide is toxic because it reduces the amount of oxygen that the blood can carry.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "553009bafb5dacd5150073f833715500280d333db3cbd9f2bcfed73a36d5ce02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-005",
+      "draft_row": 140,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "Sulfur dioxide and oxides of nitrogen cause acid rain and breathing problems.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "a203b88ed9453cd817067a0eaad78c416779dae73460c42796c9af1eb1cf8a55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-3-1-006",
+      "draft_row": 141,
+      "topic": "gcse-chemistry-9-3-1",
+      "statement": "Particulates are tiny solid particles in the air that can harm the lungs.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "3a3c047ed55e4838137ed0cb882b8dc67c61acca8f1c3c8af7277513114c40aa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-4-1-001",
+      "draft_row": 142,
+      "topic": "gcse-chemistry-9-4-1",
+      "statement": "Fresh ground water is made safe to drink by filtration, which removes insoluble solids, and then sterilisation, which kills microbes. Chlorine can be used to sterilise it.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the principal methods for increasing the availability of potable water in terms of the separation techniques used, including ease of treatment of waste, ground and salt water.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "dc2488b4e8a5aaf290257d7d771ce2418853b9dfdc2195e968e7ae0a69517848"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-9-4-1-002",
+      "draft_row": 143,
+      "topic": "gcse-chemistry-9-4-1",
+      "statement": "Removing the salt from sea water is called desalination. It can be done by distillation or reverse osmosis, and both need a lot of energy.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Earth and atmospheric science (page 32)",
+          "quote": "describe the principal methods for increasing the availability of potable water in terms of the separation techniques used, including ease of treatment of waste, ground and salt water.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:00:50Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 11; the statement is word for word the one shown.",
+            "statement_sha256": "11e1a1d689beccebbbdd8549ea899e0bfb50689821f990b00f40259b5f08bb6a"
+          }
+        ]
+      }
     }
   ]
 }

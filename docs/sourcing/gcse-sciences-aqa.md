@@ -392,6 +392,26 @@ non-commercial use only.
 **Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
 speeds (rest of DfE-P3.1.2).
 
+## Physics set: electromagnetic waves
+
+**14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/em-waves/`:
+DfE-P5.1.2 (4), 5.1.3 (4), 5.2.2 (3, Higher) and 5.2.4 (3). The owner approved all 14 on 2026-12-29. They replace four drafts from pull request
+1131 (em-spectrum-01 to -04), which is not merged. The DfE lines state the facts tested: the waves are
+transverse, share one velocity in space and carry energy from source to absorber; the groups in order;
+radio waves and oscillations in circuits; the three groups with hazards. No new definition is needed.
+
+- Each quote is word for word a quote already checked in the DfE document (the topic tree and the
+  equation results), and a test holds it to that. The quote checker itself has **not** been run on these
+  items: the session that wrote them could not reach the DfE document. Run `pnpm content:quote-check`
+  before any release.
+- The pulse times and distances, the three frequencies in 5-1-3-0104 and the transmitter's frequency
+  are given in the questions.
+- Too much of any group can heat the body, so each hazard question also points to its answer by
+  wavelength or frequency.
+
+**Gap, no source yet, so no question:** the practical uses of each group (first half of DfE-P5.2.4). The
+DfE line asks for examples but gives none.
+
 ## Biology set 1: cells and cell division
 
 **12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,
@@ -576,6 +596,74 @@ the same checks still to run.
 - The other facts are 8 new draft rows (87 to 94).
 - That sodium chloride dissolves in water, how citric acid and litmus paper behave, and that calcium
   reacts faster with acid than zinc are given in the questions and have no citation yet.
+
+## Chemistry set 6: electrolysis and redox
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/electrolysis-and-redox/`: DfE-C3.5.2, 3.5.4, 3.6.1 and 3.6.2 (Higher),
+three each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29.
+Sourced as chemistry set 1, with the same checks still to run.
+
+- DfE-C3.5.2 states its facts, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (95 to 99).
+- The reactions and the reactivity of copper and potassium compared with hydrogen are given in the
+  questions.
+
+## Chemistry set 7: energy changes
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/energy-changes/`:
+DfE-C4.1.1, 4.1.3, 4.1.4 (Higher) and 4.3.1 (separate Chemistry only), three each. They replace four
+drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
+the same checks still to run.
+
+- DfE-C4.3.1 states its fact, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (100 to 104).
+- The bond energies (945 and 436 kJ/mol) and the energies for hydrogen and chlorine (678 and 862
+  kJ/mol) are given in the questions and have no citation yet. The temperatures are made up. That citric
+  acid and sodium hydrogencarbonate react endothermically has no citation yet.
+
+## Chemistry set 8: rates and equilibrium
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/rates-and-equilibrium/`: DfE-C5.1.4, 5.1.5, 5.1.8 and 5.2.2, three
+each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- DfE-C5.2.2 states its fact, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (105 to 109).
+- That manganese dioxide is a catalyst for hydrogen peroxide is given in the question and has no
+  citation yet. The equilibrium rates are made up.
+
+## Chemistry set 9: organic chemistry
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/organic-chemistry/`: DfE-C4.2.1, 3; DfE-C6.1.1 (separate Chemistry
+only), 3; DfE-C6.3.1 (separate Chemistry only), 3; DfE-C6.3.3 (Higher, separate Chemistry only), 3. They replace 4 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (110 to 120).
+- That propane is a hydrocarbon and the formulas of the other compounds follow from the formulas
+  given in the questions.
+
+## Chemistry set 10: chemical analysis
+
+**15 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/chemical-analysis/`: DfE-C7.1.3, 3; DfE-C7.1.4, 3; DfE-C7.1.5, 3;
+DfE-C7.1.7, 3; DfE-C7.2.2, 3. They replace 5 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 12 new draft rows (121 to 132).
+- The boiling points of ethanol (78 °C) and water (100 °C), and the melting point of aspirin (136
+  °C), are given in the questions and have no citation yet. The other measurements are made up.
+
+## Chemistry set 11: the atmosphere and water
+
+**11 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/atmosphere-and-water/`: DfE-C9.2.1, 3; DfE-C9.3.1, 5; DfE-C9.4.1, 3.
+They replace 4 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (133 to 143).
+- That coal can contain sulfur is given in the question and has no citation yet.
 
 ## Open
 

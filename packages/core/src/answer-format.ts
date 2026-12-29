@@ -200,12 +200,39 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
       'cubic centimeters per hour',
     ],
   ),
+  // GCSE chemistry: an amount in moles, and a concentration in moles per cubic decimetre.
+  ...same(['mol'], ['mol', 'moles', 'mole']),
+  ...same(
+    ['mol/dm³', 'mol/dm^3'],
+    ['mol', 'moles', 'mole'].flatMap((mol) => [
+      `${mol}/dm³`,
+      `${mol} per dm³`,
+      `${mol} dm⁻³`,
+      `${mol} dm^-3`,
+      `${mol} per cubic decimetre`,
+      `${mol} per cubic decimeter`,
+    ]),
+  ),
   // A magnification of 600 is usually written ×600.
   times: { before: ['×', 'x', 'X'], after: ['times', '×', 'x', 'X'] },
   ...same(['chromosomes'], ['chromosomes', 'chromosome']),
   ...same(
     ['fatty acid molecules'],
     ['fatty acid molecules', 'fatty acid molecule', 'fatty acids', 'fatty acid', 'molecules'],
+  ),
+  // GCSE chemistry: a bond energy or energy change.
+  ...same(
+    ['kj/mol'],
+    [
+      'kJ/mol',
+      'kJ/mole',
+      'kJ per mol',
+      'kJ per mole',
+      'kJ mol⁻¹',
+      'kJ mol^-1',
+      'kilojoules per mole',
+      'kilojoule per mole',
+    ],
   ),
   // GCSE chemistry: a count of hydrogen ions left after neutralisation.
   ...same(
