@@ -100,3 +100,51 @@ describe('GCSE physics electromagnetic waves questions, as a student types a num
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(expected);
   });
 });
+
+// The owner's list of answers to accept, 2026-12-29.
+describe('GCSE physics electromagnetic waves questions, every form the owner asked for', () => {
+  const OWNER: Record<string, string[]> = {
+    'gcse-physics-5-1-2-0102': ['transverse', 'transverse wave', 'transverse waves'],
+    'gcse-physics-5-1-3-0101': [
+      'infrared',
+      'infra-red',
+      'infra red',
+      'IR',
+      'infrared waves',
+      'infra-red waves',
+      'infra red waves',
+      'IR waves',
+    ],
+    'gcse-physics-5-1-3-0103': ['red', 'red light'],
+    'gcse-physics-5-2-2-0101': [
+      'oscillations',
+      'alternating current',
+      'an alternating current',
+      'ac',
+      'a.c.',
+    ],
+    'gcse-physics-5-2-4-0102': ['X-ray', 'X-rays', 'x ray', 'x rays'],
+    'gcse-physics-5-2-4-0103': [
+      'ultraviolet',
+      'ultra-violet',
+      'ultra violet',
+      'UV',
+      'UV waves',
+      'ultraviolet light',
+    ],
+  };
+  it.each(Object.entries(OWNER).flatMap(([id, typed]) => typed.map((t) => [id, t] as const)))(
+    '%s: marks "%s" right',
+    (id, typed) => {
+      expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+    },
+  );
+  it.each(['1500000', '1,500,000', '1 500 000', '1.5 × 10⁶', '1.5 x 10^6', '1.5 × 10^6', '1.5e6'])(
+    'the microwave pulse distance: marks "%s" right',
+    (typed) => {
+      expect(markNumeric(answerOf('gcse-physics-5-1-2-0103') as NumericKey, typed).correct).toBe(
+        true,
+      );
+    },
+  );
+});
