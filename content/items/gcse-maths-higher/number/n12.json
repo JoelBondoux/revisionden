@@ -198,6 +198,7 @@
     "steps": ["3/5 * (2/3 * 45)", "3/5 * 30", "18"],
     "marks": 2,
     "mark_scheme": ["M1 for 2/3 of 45 = 30 or 3/5 × 2/3 = 2/5", "A1 for 18"],
+    "explanation": "Work from the right. 2/3 of 45 is 45 ÷ 3 × 2 = 30. Then 3/5 of 30 is 30 ÷ 5 × 3 = 18.",
     "hint": "Work from the right: find 2/3 of 45 first, then find 3/5 of that.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N12",
     "checked_by": ["maths-engine", "author"],
@@ -233,7 +234,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N12). Answer and every step backed by the maths engine. Mark points written by this session. First step now shows 2/3 of 45 being found (adversarial review). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N12). Answer and every step backed by the maths engine. Mark points written by this session. First step now shows 2/3 of 45 being found (adversarial review). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:24:41Z"
         },
         {

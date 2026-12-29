@@ -347,6 +347,7 @@
     "steps": ["3 * 100 * 100", "3 * 10000", "30000"],
     "marks": 2,
     "mark_scheme": ["M1 for 3 × 100 × 100 or 3 × 10 000", "A1 for 30 000"],
+    "explanation": "1 m is 100 cm, so 1 m² is 100 × 100 = 10 000 cm². Then 3 m² is 3 × 10 000 = 30 000 cm².",
     "hint": "1 m = 100 cm, so a square metre is 100 cm by 100 cm. Work out how many cm² that is first.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N13",
     "checked_by": ["maths-engine", "author"],
@@ -383,7 +384,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N13). Conversion factor is the SI one (1 m = 100 cm, so 1 m² = 100^2 cm²); the units checker (scripts/verify/exact/units.mjs) uses the same factor and checks the answer unit has the dimension of area. Answer backed by the maths engine. Changed to worked maths with steps (the worked example for N13); the question now asks for a number of cm², so the answer has no unit. Mark points written by this session. Decision 0008: the answer rests on standard unit definitions (SI prefixes and 1 h = 60 min = 3600 s; average speed = distance ÷ time) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N13). Conversion factor is the SI one (1 m = 100 cm, so 1 m² = 100^2 cm²); the units checker (scripts/verify/exact/units.mjs) uses the same factor and checks the answer unit has the dimension of area. Answer backed by the maths engine. Changed to worked maths with steps (the worked example for N13); the question now asks for a number of cm², so the answer has no unit. Mark points written by this session. Decision 0008: the answer rests on standard unit definitions (SI prefixes and 1 h = 60 min = 3600 s; average speed = distance ÷ time) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:29:23Z"
         },
         {

@@ -13,6 +13,7 @@
     "steps": ["x^2 - 5x + 6 = 0", "(x - 2)(x - 3) = 0", "x = 2 or x = 3"],
     "marks": 3,
     "mark_scheme": ["M1 for x^2 - 5x + 6 = 0", "M1 for (x - 2)(x - 3)", "A1 for x = 2 and x = 3"],
+    "explanation": "The graph crosses the x-axis where y = 0. Two numbers that multiply to 6 and add to -5 are -2 and -3, so (x - 2)(x - 3) = 0. That gives x = 2 or x = 3.",
     "hint": "Set the expression equal to 0 and factorise it into two brackets.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
     "checked_by": ["maths-engine", "author"],
@@ -48,7 +49,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -107,6 +108,7 @@
     "steps": ["x^2 - 16 = 0", "(x - 4)(x + 4) = 0", "x = 4 or x = -4"],
     "marks": 2,
     "mark_scheme": ["M1 for (x - 4)(x + 4) = 0 or x^2 = 16", "A1 for x = 4 and x = -4"],
+    "explanation": "The graph crosses the x-axis where y = 0, so x^2 - 16 = 0. This is a difference of two squares: (x - 4)(x + 4) = 0, so x = 4 or x = -4.",
     "hint": "Set x^2 - 16 equal to 0: it is a difference of two squares.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
     "checked_by": ["maths-engine", "author"],
@@ -142,7 +144,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -200,6 +202,7 @@
     "verify": { "method": "solve", "equation": "(x + 1)(x - 7) = 0", "variable": "x" },
     "marks": 1,
     "mark_scheme": ["B1 for x = -1 and x = 7"],
+    "explanation": "y = 0 when one of the brackets is 0. x + 1 = 0 gives x = -1, and x - 7 = 0 gives x = 7.",
     "hint": "The graph crosses the x-axis where y = 0, so set each bracket equal to 0.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
     "checked_by": ["maths-engine", "author"],
@@ -235,7 +238,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Solutions backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {

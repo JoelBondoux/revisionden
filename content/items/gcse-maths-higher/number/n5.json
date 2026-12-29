@@ -12,6 +12,7 @@
     "steps": ["4 * 6 * 3", "24 * 3", "72"],
     "marks": 2,
     "mark_scheme": ["M1 for 4 × 6 × 3", "A1 for 72"],
+    "explanation": "Each starter can go with any main course, and each of those with any dessert, so multiply the choices: 4 × 6 × 3 = 72.",
     "hint": "Multiply the number of choices for each course.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N5",
     "checked_by": ["maths-engine", "author"],
@@ -56,7 +57,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Hint states the product rule, quoted from spec N5 (citation 2). Answer and every step backed by the maths engine. Mark points written by this session.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Hint states the product rule, quoted from spec N5 (citation 2). Answer and every step backed by the maths engine. Mark points written by this session. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:22:05Z"
         },
         {

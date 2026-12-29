@@ -11,6 +11,7 @@
     "verify": { "expression": "sqrt(49)" },
     "marks": 1,
     "mark_scheme": ["B1 for 7"],
+    "explanation": "A circle with centre (0, 0) and radius r has equation x^2 + y^2 = r^2. Here r^2 = 49, so r = √49 = 7.",
     "hint": "x^2 + y^2 = r^2, so the radius is the square root of the number on the right.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A16",
     "checked_by": ["maths-engine", "author"],
@@ -46,7 +47,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A16). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A16). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:26:22Z"
         },
         {
@@ -104,6 +105,7 @@
     "verify": { "expression": "sqrt(20)" },
     "marks": 1,
     "mark_scheme": ["B1 for 4.47"],
+    "explanation": "A circle with centre (0, 0) and radius r has equation x^2 + y^2 = r^2. Here r^2 = 20, so r = √20 = 4.472..., which is 4.47 to 3 significant figures.",
     "hint": "x^2 + y^2 = r^2, so take the square root of the number on the right, then round to 3 significant figures.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A16",
     "checked_by": ["maths-engine", "author"],
@@ -139,7 +141,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A16). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A16). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:51Z"
         },
         {
@@ -369,6 +371,7 @@
     "verify": { "expression": "4/3" },
     "marks": 1,
     "mark_scheme": ["B1 for 4/3"],
+    "explanation": "Gradient is change in y ÷ change in x. From O (0, 0) to P (3, 4), y goes up by 4 and x goes up by 3, so the gradient is 4/3.",
     "hint": "Gradient = change in y ÷ change in x, going from O to P.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A16",
     "checked_by": ["maths-engine", "author"],
@@ -425,7 +428,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A16). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A16). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:26:22Z"
         },
         {

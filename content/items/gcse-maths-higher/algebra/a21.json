@@ -22,6 +22,7 @@
       "M1 for 4n = 32",
       "A1 for 8"
     ],
+    "explanation": "Call the number n. Multiply by 4 and subtract 7: 4n - 7 = 25. Add 7: 4n = 32, so n = 8. Check: 4 × 8 - 7 = 25.",
     "hint": "Call the number n, write the operations in order as an equation, then solve it.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A21",
     "checked_by": ["maths-engine", "author"],
@@ -57,7 +58,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:52Z"
         },
         {
@@ -126,6 +127,7 @@
       "M1 for 4x + 10 = 38, (x + 5) + x = 19 or 4x = 28",
       "A1 for x = 7"
     ],
+    "explanation": "The perimeter is two lengths and two widths: 2(x + 5) + 2x = 38. Simplify: 4x + 10 = 38. Then 4x = 28, so x = 7. Check: the sides are 12 cm and 7 cm, and 2 × 12 + 2 × 7 = 38.",
     "hint": "Perimeter = 2 × length + 2 × width. Set that equal to 38 and solve.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A21",
     "checked_by": ["maths-engine", "author"],
@@ -161,7 +163,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:26:25Z"
         },
         {
@@ -226,6 +228,7 @@
     "steps": ["b + b + 3 = 41", "2b + 3 = 41", "2b = 38", "b = 19"],
     "marks": 3,
     "mark_scheme": ["B1 for b + b + 3 = 41 oe", "M1 for 2b = 38 oe", "A1 for 19"],
+    "explanation": "The sister is b + 3 years old, so b + b + 3 = 41. Then 2b = 38, so b = 19. Check: 19 + 22 = 41.",
     "hint": "The sister is b + 3. Add the two ages, set the total equal to 41, and solve.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A21",
     "checked_by": ["maths-engine", "author"],
@@ -261,7 +264,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:31:58Z"
         },
         {
@@ -330,6 +333,7 @@
       "M1 for 5x - 12 = 48 or 5x = 60",
       "A1 for 12"
     ],
+    "explanation": "A child ticket costs x - 4 pounds, so 2x + 3(x - 4) = 48. Expand and simplify: 5x - 12 = 48. Then 5x = 60, so x = 12.",
     "hint": "A child ticket costs £(x - 4). Write the total cost of 2 adult and 3 child tickets and set it equal to 48.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A21",
     "checked_by": ["maths-engine", "author"],
@@ -365,7 +369,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:52Z"
         },
         {
@@ -432,6 +436,7 @@
       "M1 for a correct method to eliminate one variable, for example subtracting to get 2p = 200",
       "A1 for 100"
     ],
+    "explanation": "Write 3p + 2r = 390 and p + 2r = 190. Subtract the second from the first: the rulers cancel and 2p = 200, so p = 100. One pen costs 100 pence.",
     "hint": "Both purchases include 2 rulers, so subtract one cost from the other to remove the rulers.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A21",
     "checked_by": ["maths-engine", "author"],
@@ -467,7 +472,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:31:58Z"
         },
         {
@@ -640,6 +645,7 @@
       "M1 for a correct method to solve the quadratic, for example (n + 13)(n - 12) = 0",
       "A1 for 12 (rejecting -13)"
     ],
+    "explanation": "Call the integers n and n + 1, so n(n + 1) = 156. Make one side 0: n^2 + n - 156 = 0. Factorise: (n + 13)(n - 12) = 0, so n = -13 or n = 12. The integers are positive, so the smaller one is 12. Check: 12 × 13 = 156.",
     "hint": "Call the integers n and n + 1, write n(n + 1) = 156, then solve the quadratic.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A21",
     "checked_by": ["maths-engine", "author"],
@@ -675,7 +681,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A21). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:31:58Z"
         },
         {

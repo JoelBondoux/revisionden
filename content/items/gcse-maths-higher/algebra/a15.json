@@ -11,6 +11,7 @@
     "verify": { "expression": "(19 - 4)/(5 - 0)" },
     "marks": 2,
     "mark_scheme": ["M1 for (19 - 4) ÷ 5", "A1 for 3"],
+    "explanation": "The gradient of a velocity-time graph is the acceleration. The velocity goes up by 19 - 4 = 15 m/s in 5 seconds, so the acceleration is 15 ÷ 5 = 3 m/s^2.",
     "hint": "Acceleration is the gradient of a velocity-time graph: change in velocity ÷ change in time.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A15",
     "checked_by": ["maths-engine", "author"],
@@ -80,7 +81,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine. Gradient of a velocity-time graph = acceleration: Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009).",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine. Gradient of a velocity-time graph = acceleration: Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009). Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:26:22Z"
         },
         {
@@ -146,6 +147,7 @@
     "verify": { "expression": "150/3" },
     "marks": 2,
     "mark_scheme": ["M1 for 150 ÷ 3", "A1 for 50"],
+    "explanation": "The gradient of a distance-time graph is the speed. The distance goes up by 150 km in 3 hours, so the speed is 150 ÷ 3 = 50 km/h.",
     "hint": "Speed is the gradient of a distance-time graph: change in distance ÷ change in time.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A15",
     "checked_by": ["maths-engine", "author"],
@@ -215,7 +217,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine. Gradient of a distance-time graph = speed: Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009).",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine. Gradient of a distance-time graph = speed: Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009). Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:26:22Z"
         },
         {
@@ -281,6 +283,7 @@
     "verify": { "expression": "(20 - 80)/12" },
     "marks": 2,
     "mark_scheme": ["M1 for (20 - 80) ÷ 12", "A1 for -5"],
+    "explanation": "Gradient is change in depth ÷ change in time. The change in depth is 20 - 80 = -60 cm, so the gradient is -60 ÷ 12 = -5. It is negative because the depth is falling.",
     "hint": "Gradient = change in depth ÷ time taken. The depth is falling, so think about the sign.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A15",
     "checked_by": ["maths-engine", "author"],
@@ -316,7 +319,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:26:22Z"
         },
         {
@@ -374,6 +377,7 @@
     "verify": { "expression": "(1/2)*10*20" },
     "marks": 2,
     "mark_scheme": ["M1 for (1/2) × 10 × 20", "A1 for 100"],
+    "explanation": "The distance is the area under a velocity-time graph. Here it is a triangle with base 10 and height 20, so the distance is 1/2 × 10 × 20 = 100 m.",
     "hint": "The distance travelled is the area under the graph, which here is a triangle.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A15",
     "checked_by": ["maths-engine", "author"],
@@ -444,7 +448,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine. Area under a velocity-time graph = distance travelled: Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009).",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine. Area under a velocity-time graph = distance travelled: Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:26:22Z"
         },
         {
@@ -511,6 +515,7 @@
     "verify": { "expression": "(1/2)*(6 + 14)*5" },
     "marks": 2,
     "mark_scheme": ["M1 for (1/2) × (6 + 14) × 5", "A1 for 50"],
+    "explanation": "The distance is the area under the velocity-time graph. Here it is a trapezium with parallel sides 6 and 14 and width 5, so the distance is 1/2 × (6 + 14) × 5 = 50 m.",
     "hint": "The area under the graph is a trapezium: add the two velocities, halve, then multiply by the time.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A15",
     "checked_by": ["maths-engine", "author"],
@@ -581,7 +586,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine. Area under a velocity-time graph = distance travelled: Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Codex review on #123: the matching blind statement assumed positive velocity, narrower than \"motion in one direction\", and the units proof cannot settle the sign, so it keeps individual human approval.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A15). Answer backed by the maths engine. Area under a velocity-time graph = distance travelled: Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Codex review on #123: the matching blind statement assumed positive velocity, narrower than \"motion in one direction\", and the units proof cannot settle the sign, so it keeps individual human approval. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:26:22Z"
         },
         {

@@ -102,6 +102,7 @@
     "verify": { "expression": "80 * 115/100" },
     "marks": 2,
     "mark_scheme": ["M1 for 80 x 1.15 or 80 + 12", "A1 for 92"],
+    "explanation": "15% of £80 is 0.15 × 80 = £12. Add it on: 80 + 12 = 92, so the new price is £92.",
     "hint": "Find 15% of £80 (10% plus 5%), then add it to the original price.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R9",
     "checked_by": ["maths-engine", "author"],
@@ -137,7 +138,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S2 audit 2026-11-25",
           "result": "pass",
-          "notes": "Audit after writing (no writer record existed). Question scope cited (spec R9). Answer and mark scheme arithmetic (80 x 1.15 = 80 + 12 = 92) backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Audit after writing (no writer record existed). Question scope cited (spec R9). Answer and mark scheme arithmetic (80 x 1.15 = 80 + 12 = 92) backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T16:02:20Z"
         },
         {
@@ -194,6 +195,7 @@
     "verify": { "expression": "pi * 3^2" },
     "marks": 2,
     "mark_scheme": ["M1 for pi x 3^2", "A1 for 28.27"],
+    "explanation": "The area of a circle is π × radius^2. Here that is π × 3^2 = 9π = 28.274..., which is 28.27 cm^2 to 2 decimal places.",
     "hint": "Use area = π × radius^2. Square the radius before you multiply by π, then round.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G17",
     "checked_by": ["maths-engine", "author"],
@@ -229,7 +231,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S2 audit 2026-11-25",
           "result": "pass",
-          "notes": "Audit after writing (no writer record existed). Question scope cited (spec G17). Answer backed by the maths engine (pi x 9 = 28.274..., 28.27 to 2 dp). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Audit after writing (no writer record existed). Question scope cited (spec G17). Answer backed by the maths engine (pi x 9 = 28.274..., 28.27 to 2 dp). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T16:02:20Z"
         },
         {
@@ -289,6 +291,7 @@
     "steps": ["3x^2 + 5x - 2 = 0", "(3x - 1)(x + 2) = 0", "x = 1/3 or x = -2"],
     "marks": 3,
     "mark_scheme": ["M1 for (3x - 1)(x + 2)", "A1 for x = 1/3", "A1 for x = -2"],
+    "explanation": "The expression factorises as (3x - 1)(x + 2) = 0. Then 3x - 1 = 0 gives x = 1/3, and x + 2 = 0 gives x = -2.",
     "hint": "Factorise the quadratic into two brackets, then set each bracket equal to zero.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A18",
     "checked_by": ["maths-engine", "author"],
@@ -324,7 +327,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S2 audit 2026-11-25",
           "result": "pass",
-          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A18). Solutions and steps backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A18). Solutions and steps backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T16:02:20Z"
         },
         {
@@ -387,6 +390,7 @@
       "M1 for collecting x terms on one side",
       "A1 for x = 7"
     ],
+    "explanation": "Expand the bracket: 5x - 15 = 2x + 6. Subtract 2x and add 15 on both sides: 3x = 21, so x = 7. Check: 5 × (7 - 3) = 20 and 2 × 7 + 6 = 20.",
     "hint": "Expand the bracket first, then collect the x terms on one side and the numbers on the other.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A17",
     "checked_by": ["maths-engine", "author"],
@@ -422,7 +426,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S2 audit 2026-11-25",
           "result": "pass",
-          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A17). Solution and steps backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A17). Solution and steps backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T16:02:20Z"
         },
         {
@@ -483,6 +487,7 @@
       "B2 for 3x(2x + 3)",
       "(B1 for a partial factorisation such as 3(2x^2 + 3x) or x(6x + 9))"
     ],
+    "explanation": "The highest common factor of 6x^2 and 9x is 3x. 6x^2 = 3x × 2x and 9x = 3x × 3, so 6x^2 + 9x = 3x(2x + 3).",
     "hint": "Find the highest common factor of both terms, including the x, and take it outside the bracket.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A4",
     "checked_by": ["maths-engine", "author"],
@@ -518,7 +523,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S2 audit 2026-11-25",
           "result": "pass",
-          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A4). Factorised form and steps backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A4). Factorised form and steps backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T16:02:20Z"
         },
         {
@@ -577,6 +582,7 @@
     "steps": ["(2x - 1)(x + 4)", "2x^2 + 8x - x - 4", "2x^2 + 7x - 4"],
     "marks": 2,
     "mark_scheme": ["M1 for at least three of the four terms correct", "A1 for 2x^2 + 7x - 4"],
+    "explanation": "Multiply each term in the first bracket by each term in the second: 2x^2 + 8x - x - 4. Collect like terms: 2x^2 + 7x - 4.",
     "hint": "Multiply each term in the first bracket by each term in the second, then collect like terms.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A4",
     "checked_by": ["maths-engine", "author"],
@@ -612,7 +618,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S2 audit 2026-11-25",
           "result": "pass",
-          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A4). Expanded form and steps backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A4). Expanded form and steps backed by the maths engine. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T16:02:20Z"
         },
         {
@@ -930,6 +936,7 @@
     "marks": 3,
     "mark_scheme_ref": "gcse-maths-ms-consecutive-integers-proof",
     "command_word": "Prove",
+    "explanation": "Call the integers n, n + 1 and n + 2. Their sum is n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1). n + 1 is an integer, so 3(n + 1) is always a multiple of 3.",
     "hint": "Call the first integer n and write the next two in terms of n. Add all three, then factorise.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["author"],
@@ -965,7 +972,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S2 audit 2026-11-25",
           "result": "pass",
-          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A6). Mark scheme gcse-maths-ms-consecutive-integers-proof cited to A6; exemplars written from that mark scheme. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Audit after writing (no writer record existed). Question scope cited (spec A6). Mark scheme gcse-maths-ms-consecutive-integers-proof cited to A6; exemplars written from that mark scheme. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T16:02:20Z"
         },
         {

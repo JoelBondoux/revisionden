@@ -356,6 +356,7 @@
     "verify": { "expression": "(1/2)*(5 + 9)*4" },
     "marks": 2,
     "mark_scheme": ["M1 for (1/2) × (5 + 9) × 4", "A1 for 28"],
+    "explanation": "Work out the bracket first: 5 + 9 = 14. Then A = 1/2 × 14 × 4 = 7 × 4 = 28.",
     "hint": "Add a and b first, then multiply by h and halve the result.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A5",
     "checked_by": ["maths-engine", "author"],
@@ -391,7 +392,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A5). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A5). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:51Z"
         },
         {
@@ -449,6 +450,7 @@
     "verify": { "expression": "pi*3^2" },
     "marks": 2,
     "mark_scheme": ["M1 for π × 3^2", "A1 for 28.3"],
+    "explanation": "Only the radius is squared: A = π × 3^2 = 9π = 28.27..., which is 28.3 cm^2 to 1 decimal place.",
     "hint": "Square the radius first, then multiply by π. Round only at the very end.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A5",
     "checked_by": ["maths-engine", "author"],
@@ -484,7 +486,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A5). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A5). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:50Z"
         },
         {
@@ -543,6 +545,7 @@
     "steps": ["30 = 2(9 + w)", "15 = 9 + w", "w = 6"],
     "marks": 2,
     "mark_scheme": ["M1 for 30 = 2(9 + w) or 15 = 9 + w", "A1 for w = 6"],
+    "explanation": "Put in the values you know: 30 = 2(9 + w). Divide both sides by 2: 15 = 9 + w. Subtract 9: w = 6.",
     "hint": "Put in the values you know, divide both sides by 2, then get w on its own.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A5",
     "checked_by": ["maths-engine", "author"],
@@ -599,7 +602,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A5). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A5). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:51Z"
         },
         {
@@ -658,6 +661,7 @@
     "steps": ["115 = 40 + 25h", "75 = 25h", "h = 3"],
     "marks": 2,
     "mark_scheme": ["M1 for 115 = 40 + 25h", "A1 for h = 3"],
+    "explanation": "Put in C = 115: 115 = 40 + 25h. Subtract 40: 75 = 25h. Divide by 25: h = 3.",
     "hint": "Put C = 115 into the formula, take away the fixed 40, then divide by the cost per hour.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A5",
     "checked_by": ["maths-engine", "author"],
@@ -714,7 +718,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A5). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A5). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:51Z"
         },
         {

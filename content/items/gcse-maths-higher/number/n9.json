@@ -334,6 +334,7 @@
     "steps": ["15 * 10^10", "1.5 * 10^11"],
     "marks": 2,
     "mark_scheme": ["M1 for 15 × 10^10 or 150 000 000 000", "A1 for 1.5 × 10^11"],
+    "explanation": "Multiply the numbers: 3 × 5 = 15. Add the powers: 10^4 × 10^6 = 10^10. 15 × 10^10 is not in standard form, because 15 is not between 1 and 10, so write it as 1.5 × 10^11.",
     "hint": "Multiply the numbers, and add the powers of 10. Then make sure the first number is between 1 and 10.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N9",
     "checked_by": ["maths-engine", "author"],
@@ -390,7 +391,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N9). Standard form A × 10^n with 1 ≤ A < 10 and n an integer, as quoted from spec N9 (citation 2). Answer and every step backed by the maths engine. Mark points written by this session. Fairness sweep (S3-N3): answer.form standard_form added, as the question asks for the answer in standard form; the value alone is no longer accepted. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N9). Standard form A × 10^n with 1 ≤ A < 10 and n an integer, as quoted from spec N9 (citation 2). Answer and every step backed by the maths engine. Mark points written by this session. Fairness sweep (S3-N3): answer.form standard_form added, as the question asks for the answer in standard form; the value alone is no longer accepted. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:24:41Z"
         },
         {

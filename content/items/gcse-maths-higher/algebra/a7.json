@@ -11,6 +11,7 @@
     "verify": { "expression": "3*4 - 5" },
     "marks": 1,
     "mark_scheme": ["B1 for 7"],
+    "explanation": "f(4) means put x = 4 into the function: 3 × 4 - 5 = 12 - 5 = 7.",
     "hint": "Replace x with 4 in 3x - 5.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A7",
     "checked_by": ["maths-engine", "author"],
@@ -46,7 +47,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -104,6 +105,7 @@
     "verify": { "expression": "(-3)^2 + 1" },
     "marks": 1,
     "mark_scheme": ["B1 for 10"],
+    "explanation": "g(-3) means put x = -3 into the function: (-3)^2 + 1 = 9 + 1 = 10.",
     "hint": "Replace x with -3, and remember that squaring a negative number gives a positive.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A7",
     "checked_by": ["maths-engine", "author"],
@@ -139,7 +141,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -197,6 +199,7 @@
     "verify": { "expression": "(-10 + 6)/2" },
     "marks": 1,
     "mark_scheme": ["B1 for -2"],
+    "explanation": "h(-10) means put x = -10 into the function: (-10 + 6) ÷ 2 = -4 ÷ 2 = -2.",
     "hint": "Replace x with -10, work out the top, then divide by 2.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A7",
     "checked_by": ["maths-engine", "author"],
@@ -232,7 +235,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -291,6 +294,7 @@
     "steps": ["4a + 9 = 1", "4a = -8", "a = -2"],
     "marks": 2,
     "mark_scheme": ["M1 for 4a + 9 = 1", "A1 for a = -2"],
+    "explanation": "f(a) means put x = a into the function, so 4a + 9 = 1. Subtract 9: 4a = -8, so a = -2.",
     "hint": "Write f(a) as 4a + 9, set it equal to 1, and solve for a.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A7",
     "checked_by": ["maths-engine", "author"],
@@ -326,7 +330,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -676,6 +680,7 @@
     "verify": { "expression": "2*(3^2) + 1" },
     "marks": 2,
     "mark_scheme": ["M1 for g(3) = 9", "A1 for 19"],
+    "explanation": "fg(3) means do g first, then f. g(3) = 3^2 = 9, then f(9) = 2 × 9 + 1 = 19.",
     "hint": "fg(3) means f(g(3)): work out g(3) first.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A7",
     "checked_by": ["maths-engine", "author"],
@@ -711,7 +716,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -770,6 +775,7 @@
     "verify": { "expression": "(2*3 + 1)^2" },
     "marks": 2,
     "mark_scheme": ["M1 for f(3) = 7", "A1 for 49"],
+    "explanation": "gf(3) means do f first, then g. f(3) = 2 × 3 + 1 = 7, then g(7) = 7^2 = 49.",
     "hint": "gf(3) means g(f(3)): work out f(3) first.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A7",
     "checked_by": ["maths-engine", "author"],
@@ -805,7 +811,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -865,6 +871,7 @@
     "steps": ["3(x + 4) - 2", "3x + 12 - 2", "3x + 10"],
     "marks": 2,
     "mark_scheme": ["M1 for 3(x + 4) - 2", "A1 for 3x + 10"],
+    "explanation": "fg(x) means do g first, then f. Put g(x) = x + 4 in place of x in f: 3(x + 4) - 2 = 3x + 12 - 2 = 3x + 10.",
     "hint": "fg(x) means f(g(x)): put the whole of g(x) in place of x in f(x), then simplify.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A7",
     "checked_by": ["maths-engine", "author"],
@@ -900,7 +907,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer and every step (expanded form) backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A7). Answer and every step (expanded form) backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {

@@ -521,6 +521,7 @@
     "steps": ["9a + (5 - a) = 21", "8a + 5 = 21", "8a = 16", "a = 2"],
     "marks": 3,
     "mark_scheme": ["M1 for a + b = 5 and 9a + b = 21", "M1 for 8a = 16", "A1 for a = 2"],
+    "explanation": "The 1st term gives a + b = 5. The 3rd term gives 9a + b = 21, because 3^2 = 9. Subtract: 8a = 16, so a = 2. Check: b = 3, and 9 × 2 + 3 = 21.",
     "hint": "Write an equation for the 1st term and one for the 3rd term, then use b = 5 - a from the first.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A25",
     "checked_by": ["maths-engine", "author"],
@@ -556,7 +557,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A25). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:18:48Z"
         },
         {

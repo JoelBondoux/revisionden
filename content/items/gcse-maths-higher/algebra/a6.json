@@ -399,6 +399,7 @@
       "M1 for both expansions with the subtraction applied to every term, or for 8 × 2x",
       "A1 for 16x"
     ],
+    "explanation": "Expand each square: (x + 4)^2 = x^2 + 8x + 16 and (x - 4)^2 = x^2 - 8x + 16. Subtract every term of the second one: x^2 + 8x + 16 - x^2 + 8x - 16 = 16x.",
     "hint": "Expand both squares (or use the difference of two squares), taking care that the minus sign applies to every term of the second square.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["maths-engine", "author"],
@@ -455,7 +456,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:50Z"
         },
         {
@@ -522,6 +523,7 @@
       "M1 for n^2 + 2n + 1, or for using the difference of two squares: ((n + 1) - n)((n + 1) + n)",
       "A1 for 2n + 1"
     ],
+    "explanation": "Expand the square: (n + 1)^2 = n^2 + 2n + 1. Subtract n^2: 2n + 1.",
     "hint": "Expand (n + 1)^2 as (n + 1)(n + 1), then subtract n^2.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["maths-engine", "author"],
@@ -557,7 +559,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:18:47Z"
         },
         {
@@ -627,6 +629,7 @@
       "M1 for subtracting every term of the second expansion, or for 6 × 4n",
       "A1 for 24n"
     ],
+    "explanation": "Expand each square: (2n + 3)^2 = 4n^2 + 12n + 9 and (2n - 3)^2 = 4n^2 - 12n + 9. Subtract every term of the second one: the 4n^2 and 9 terms cancel and 12n + 12n = 24n is left.",
     "hint": "Expand both squares, then subtract the whole of the second one, changing every sign inside it.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["maths-engine", "author"],
@@ -662,7 +665,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step (expanded form) backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Answer and every step (expanded form) backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:50Z"
         },
         {
@@ -737,6 +740,7 @@
         "answer": "(2n + 1)^2 = 4n^2 + 4n + 1 and (2n - 1)^2 = 4n^2 - 4n - 1, so the difference is 8n + 2."
       }
     ],
+    "explanation": "Expand each square: (2n + 1)^2 = 4n^2 + 4n + 1 and (2n - 1)^2 = 4n^2 - 4n + 1. Subtract: 4n + 4n = 8n. n is an integer, so 8n is always a multiple of 8.",
     "hint": "Expand both squares and simplify, then show that the result has 8 as a factor.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["author"],
@@ -775,7 +779,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-odd-squares-difference-proof cited to spec A6; exemplars written from that mark scheme.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-odd-squares-difference-proof cited to spec A6; exemplars written from that mark scheme. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -842,6 +846,7 @@
         "answer": "Let the integers be n and n + 1. (n + 1)^2 = n^2 + 2n + 1, so the difference is n^2 + 2n + 1 - n^2 = 2n."
       }
     ],
+    "explanation": "Call the integers n and n + 1. The difference between their squares is (n + 1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n + 1. 2n is always even, so 2n + 1 is always odd.",
     "hint": "Call the integers n and n + 1, expand the difference of their squares, and show the result is 2 × (something) + 1.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["author"],
@@ -877,7 +882,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-consecutive-squares-odd-proof cited to spec A6; exemplars written from that mark scheme.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-consecutive-squares-odd-proof cited to spec A6; exemplars written from that mark scheme. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {
@@ -943,6 +948,7 @@
         "answer": "Let the even number be 2m and the odd number be 2n + 1. Their product is 2m + 2n + 1."
       }
     ],
+    "explanation": "Write the even number as 2m and the odd number as 2n + 1, where m and n are integers. Their product is 2m(2n + 1) = 2 × m(2n + 1). m(2n + 1) is an integer, so the product is a multiple of 2, which means it is even.",
     "hint": "Write the even number as 2m and the odd number as 2n + 1, multiply them, and look for a factor of 2.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A6",
     "checked_by": ["author"],
@@ -978,7 +984,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-even-odd-product-proof cited to spec A6; exemplars written from that mark scheme.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A6). Mark scheme gcse-maths-ms-even-odd-product-proof cited to spec A6; exemplars written from that mark scheme. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:20:52Z"
         },
         {

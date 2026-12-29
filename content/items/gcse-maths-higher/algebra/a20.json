@@ -11,6 +11,7 @@
     "verify": { "expression": "2 + 3/1" },
     "marks": 1,
     "mark_scheme": ["B1 for 5"],
+    "explanation": "Put x_0 = 1 into the formula: x_1 = 2 + 3 ÷ 1 = 2 + 3 = 5.",
     "hint": "Replace x_n with x_0 = 1 in the formula and work it out.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A20",
     "checked_by": ["maths-engine", "author"],
@@ -46,7 +47,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:29:17Z"
         },
         {
@@ -104,6 +105,7 @@
     "verify": { "expression": "2 + 3/(2 + 3/1)" },
     "marks": 2,
     "mark_scheme": ["M1 for x_1 = 5", "A1 for 2.6"],
+    "explanation": "First x_1 = 2 + 3 ÷ 1 = 5. Then put 5 back into the formula: x_2 = 2 + 3 ÷ 5 = 2.6.",
     "hint": "Work out x_1 first, then put it back into the formula.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A20",
     "checked_by": ["maths-engine", "author"],
@@ -139,7 +141,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:29:17Z"
         },
         {
@@ -197,6 +199,7 @@
     "verify": { "expression": "2 + 3/(2 + 3/(2 + 3/1))" },
     "marks": 2,
     "mark_scheme": ["M1 for x_1 = 5 (or a correct x_2 = 2.6)", "A1 for 3.1538"],
+    "explanation": "x_1 = 2 + 3 ÷ 1 = 5 and x_2 = 2 + 3 ÷ 5 = 2.6. Then x_3 = 2 + 3 ÷ 2.6 = 3.15384..., which is 3.1538 to 4 decimal places.",
     "hint": "Work out x_1 and x_2 first, keeping full accuracy, then round x_3 at the end.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A20",
     "checked_by": ["maths-engine", "author"],
@@ -232,7 +235,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:29:17Z"
         },
         {
@@ -290,6 +293,7 @@
     "verify": { "expression": "((2 + 5)^(1/3) + 5)^(1/3)" },
     "marks": 2,
     "mark_scheme": ["M1 for x_1 = ∛7 = 1.91...", "A1 for 1.905"],
+    "explanation": "x_1 = ∛(2 + 5) = ∛7 = 1.91293.... Keep all the digits for the next step: x_2 = ∛(1.91293... + 5) = 1.90497..., which is 1.905 to 3 decimal places.",
     "hint": "Put x_0 = 2 into the formula to get x_1, then use x_1 to get x_2. Round only at the end.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A20",
     "needs_human_approval": true,
@@ -326,7 +330,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:29:17Z"
         },
         {
@@ -575,6 +579,7 @@
     "verify": { "expression": "2^3 - 4*2 - 1" },
     "marks": 1,
     "mark_scheme": ["B1 for -1"],
+    "explanation": "f(2) = 2^3 - 4 × 2 - 1 = 8 - 8 - 1 = -1. f(3) = 3^3 - 4 × 3 - 1 = 14 is positive, so the sign changes and there is a solution between 2 and 3.",
     "hint": "Put x = 2 into x^3 - 4x - 1: cube first, then multiply, then subtract.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A20",
     "checked_by": ["maths-engine", "author"],
@@ -610,7 +615,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A20). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:51Z"
         },
         {

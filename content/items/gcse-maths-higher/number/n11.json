@@ -469,6 +469,7 @@
     "steps": ["3/8 * 40", "15"],
     "marks": 2,
     "mark_scheme": ["M1 for 3/8 × 40 or 40 ÷ 8 × 3", "A1 for 15"],
+    "explanation": "The ratio 5 : 3 has 5 + 3 = 8 parts. One part is 40 ÷ 8 = 5 animals. Dogs are 3 parts: 3 × 5 = 15.",
     "hint": "Add the parts of the ratio to find the total number of parts, then find the dogs' share of the 40 animals.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N11",
     "checked_by": ["maths-engine", "author"],
@@ -504,7 +505,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N11). Answer and every step backed by the maths engine. Only cats and dogs at the shelter is stated in the question. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N11). Answer and every step backed by the maths engine. Only cats and dogs at the shelter is stated in the question. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:24:41Z"
         },
         {

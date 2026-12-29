@@ -12,6 +12,7 @@
     "verify": { "expression": "(12 - 3)/(4 - 1)" },
     "marks": 2,
     "mark_scheme": ["M1 for (12 - 3)/(4 - 1)", "A1 for 3"],
+    "explanation": "Gradient is change in y ÷ change in x. y goes up by 12 - 3 = 9 and x goes up by 4 - 1 = 3, so the gradient is 9 ÷ 3 = 3.",
     "hint": "Gradient = change in y ÷ change in x between the two points.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
     "checked_by": ["maths-engine", "author"],
@@ -68,7 +69,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -126,6 +127,7 @@
     "verify": { "expression": "(-7 - 5)/(4 - (-2))" },
     "marks": 2,
     "mark_scheme": ["M1 for (-7 - 5)/(4 - (-2))", "A1 for -2"],
+    "explanation": "Gradient is change in y ÷ change in x. The change in y is -7 - 5 = -12 and the change in x is 4 - (-2) = 6, so the gradient is -12 ÷ 6 = -2.",
     "hint": "Gradient = change in y ÷ change in x. Take the points in the same order on the top and the bottom.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
     "checked_by": ["maths-engine", "author"],
@@ -182,7 +184,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -412,6 +414,7 @@
     "steps": ["19 = 3m + 4", "15 = 3m", "m = 5"],
     "marks": 2,
     "mark_scheme": ["M1 for 19 = 3m + 4", "A1 for m = 5"],
+    "explanation": "The point is on the line, so put x = 3 and y = 19 into the equation: 19 = 3m + 4. Subtract 4: 15 = 3m, so m = 5.",
     "hint": "Substitute x = 3 and y = 19 into the equation and solve for m.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
     "checked_by": ["maths-engine", "author"],
@@ -447,7 +450,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A9). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {

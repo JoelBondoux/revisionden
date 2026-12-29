@@ -11,6 +11,7 @@
     "verify": { "expression": "2*(2*(2*5 - 3) - 3) - 3" },
     "marks": 2,
     "mark_scheme": ["M1 for 7 and 11", "A1 for 19"],
+    "explanation": "Use the rule three times. 2nd term: 5 × 2 - 3 = 7. 3rd term: 7 × 2 - 3 = 11. 4th term: 11 × 2 - 3 = 19.",
     "hint": "Apply the rule three times, starting from 5: multiply by 2, then subtract 3.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A23",
     "checked_by": ["maths-engine", "author"],
@@ -46,7 +47,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:31:59Z"
         },
         {
@@ -104,6 +105,7 @@
     "verify": { "expression": "3 + 9*4" },
     "marks": 2,
     "mark_scheme": ["M1 for 3 + 9 × 4", "A1 for 39"],
+    "explanation": "From the 1st term to the 10th term you add 4 nine times: 3 + 9 × 4 = 3 + 36 = 39.",
     "hint": "Each step adds 4. How many times do you add 4 to get from the 1st term to the 10th?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A23",
     "checked_by": ["maths-engine", "author"],
@@ -139,7 +141,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:31:59Z"
         },
         {
@@ -197,6 +199,7 @@
     "verify": { "expression": "3*(3*2 - 1) - 1" },
     "marks": 2,
     "mark_scheme": ["M1 for u_2 = 5", "A1 for 14"],
+    "explanation": "Put u_1 = 2 into the rule: u_2 = 3 × 2 - 1 = 5. Then put in u_2 = 5: u_3 = 3 × 5 - 1 = 14.",
     "hint": "Work out u_2 from u_1 first, then use u_2 to find u_3.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A23",
     "checked_by": ["maths-engine", "author"],
@@ -232,7 +235,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:31:59Z"
         },
         {
@@ -291,6 +294,7 @@
     "steps": ["2*3 + k = 10", "6 + k = 10", "k = 4"],
     "marks": 2,
     "mark_scheme": ["M1 for 2 × 3 + k = 10", "A1 for k = 4"],
+    "explanation": "Use the rule to get the second term: u_2 = 2 × 3 + k. This is 10, so 6 + k = 10 and k = 4.",
     "hint": "Put u_1 = 3 into the rule to write u_2 in terms of k, then set it equal to 10.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A23",
     "checked_by": ["maths-engine", "author"],
@@ -326,7 +330,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:52Z"
         },
         {
@@ -384,6 +388,7 @@
     "verify": { "expression": "4*20 - 3" },
     "marks": 1,
     "mark_scheme": ["B1 for 77"],
+    "explanation": "Put n = 20 into the rule: 4 × 20 - 3 = 80 - 3 = 77.",
     "hint": "Replace n with 20 in 4n - 3.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A23",
     "checked_by": ["maths-engine", "author"],
@@ -419,7 +424,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:52Z"
         },
         {
@@ -477,6 +482,7 @@
     "verify": { "expression": "5^2 + 2*5" },
     "marks": 1,
     "mark_scheme": ["B1 for 35"],
+    "explanation": "Put n = 5 into the rule: 5^2 + 2 × 5 = 25 + 10 = 35.",
     "hint": "Replace n with 5: square it first, then add 2 × 5.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A23",
     "checked_by": ["maths-engine", "author"],
@@ -512,7 +518,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:52Z"
         },
         {
@@ -570,6 +576,7 @@
     "verify": { "expression": "3*4^2 - 2" },
     "marks": 1,
     "mark_scheme": ["B1 for 46"],
+    "explanation": "Put n = 4 into the rule. Only n is squared: 3 × 4^2 - 2 = 3 × 16 - 2 = 46.",
     "hint": "Replace n with 4: square it first, then multiply by 3 and subtract 2.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A23",
     "checked_by": ["maths-engine", "author"],
@@ -605,7 +612,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:52Z"
         },
         {
@@ -663,6 +670,7 @@
     "verify": { "expression": "(5 + 1)/(2*5)" },
     "marks": 1,
     "mark_scheme": ["B1 for 3/5"],
+    "explanation": "Put n = 5 into the rule: (5 + 1)/(2 × 5) = 6/10. Divide the top and bottom by 2: 6/10 = 3/5.",
     "hint": "Replace n with 5 on the top and on the bottom, then simplify the fraction.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A23",
     "checked_by": ["maths-engine", "author"],
@@ -698,7 +706,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A23). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T18:04:52Z"
         },
         {

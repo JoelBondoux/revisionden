@@ -22,6 +22,7 @@
       "M1 for a common denominator, e.g. 28/12 + 21/12",
       "A1 for 49/12"
     ],
+    "explanation": "Write both as improper fractions: 7/3 + 7/4. Use 12 as the common denominator: 28/12 + 21/12 = 49/12.",
     "hint": "Change each mixed number into an improper fraction first, then use a common denominator to add.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N2",
     "checked_by": ["maths-engine", "author"],
@@ -57,7 +58,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N2). Answer and every step backed by the maths engine. 49/12 is in lowest terms (gcd 1, checked in Python). Mark points written by this session, not from an official mark scheme. Revised after adversarial review: steps now start by converting each mixed number to an improper fraction. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N2). Answer and every step backed by the maths engine. 49/12 is in lowest terms (gcd 1, checked in Python). Mark points written by this session, not from an official mark scheme. Revised after adversarial review: steps now start by converting each mixed number to an improper fraction. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:18:15Z"
         },
         {
@@ -122,6 +123,7 @@
     "steps": ["(3*2 + 1)/2 * (1*5 + 2)/5", "7/2 * 7/5", "49/10"],
     "marks": 2,
     "mark_scheme": ["M1 for 7/2 × 7/5", "A1 for 49/10"],
+    "explanation": "Write both as improper fractions: 7/2 × 7/5. Multiply the tops and multiply the bottoms: 49/10.",
     "hint": "Change both mixed numbers into improper fractions, then multiply the tops and multiply the bottoms.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N2",
     "checked_by": ["maths-engine", "author"],
@@ -157,7 +159,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N2). Answer and every step backed by the maths engine. 49/10 is in lowest terms (checked in Python). Mark points written by this session. Revised after adversarial review: steps now start by converting each mixed number to an improper fraction. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N2). Answer and every step backed by the maths engine. 49/10 is in lowest terms (checked in Python). Mark points written by this session. Revised after adversarial review: steps now start by converting each mixed number to an improper fraction. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:18:15Z"
         },
         {
@@ -226,6 +228,7 @@
       "M1 for 8/3 × 9/10",
       "A1 for 12/5"
     ],
+    "explanation": "Write both as improper fractions: 8/3 ÷ 10/9. Dividing by 10/9 is the same as multiplying by 9/10: 8/3 × 9/10 = 72/30. Divide the top and bottom by 6: 12/5.",
     "hint": "Change both mixed numbers into improper fractions. To divide, flip the second fraction and multiply, then simplify.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N2",
     "checked_by": ["maths-engine", "author"],
@@ -261,7 +264,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N2). Answer and every step backed by the maths engine. 12/5 is in lowest terms (checked in Python). Mark points written by this session. Steps changed to match n2-0001 (conversion shown first). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N2). Answer and every step backed by the maths engine. 12/5 is in lowest terms (checked in Python). Mark points written by this session. Steps changed to match n2-0001 (conversion shown first). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:18:15Z"
         },
         {
@@ -330,6 +333,7 @@
       "M1 for a common denominator, e.g. 63/15 - 40/15",
       "A1 for 23/15"
     ],
+    "explanation": "Write both as improper fractions: 21/5 - 8/3. Use 15 as the common denominator: 63/15 - 40/15 = 23/15.",
     "hint": "Change each mixed number into an improper fraction, then use a common denominator to subtract.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N2",
     "checked_by": ["maths-engine", "author"],
@@ -365,7 +369,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N2). Answer and every step backed by the maths engine. 23/15 is in lowest terms (checked in Python). Mark points written by this session. Revised after adversarial review: steps now start by converting each mixed number to an improper fraction. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N2). Answer and every step backed by the maths engine. 23/15 is in lowest terms (checked in Python). Mark points written by this session. Revised after adversarial review: steps now start by converting each mixed number to an improper fraction. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:18:15Z"
         },
         {

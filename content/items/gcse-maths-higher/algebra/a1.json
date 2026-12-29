@@ -309,6 +309,7 @@
     "steps": ["2x * 5x", "2 * 5 * x * x", "10x^2"],
     "marks": 1,
     "mark_scheme": ["B1 for 10x^2"],
+    "explanation": "Multiply the numbers: 2 × 5 = 10. Multiply the letters: x × x = x^2. So 2x × 5x = 10x^2.",
     "hint": "Multiply the numbers together, then the letters together: x × x can be written with a power.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A1",
     "checked_by": ["maths-engine", "author"],
@@ -344,7 +345,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A1). Answer and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A1). Answer and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:17:06Z"
         },
         {
@@ -806,6 +807,7 @@
     "steps": ["y + y + y + 2y", "3y + 2y", "5y"],
     "marks": 1,
     "mark_scheme": ["B1 for 5y"],
+    "explanation": "y means 1y, so count the y's: 1 + 1 + 1 + 2 = 5. That gives 5y.",
     "hint": "Count the y's: a y on its own means one y.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A1",
     "checked_by": ["maths-engine", "author"],
@@ -841,7 +843,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A1). Answer and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A1). Answer and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:32:27Z"
         },
         {

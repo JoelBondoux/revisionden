@@ -294,6 +294,7 @@
     "steps": ["3x - 6 = 0", "3x = 6", "x = 2"],
     "marks": 2,
     "mark_scheme": ["M1 for 3x - 6 = 0", "A1 for x = 2"],
+    "explanation": "Every point on the x-axis has y = 0. So 3x - 6 = 0, which gives 3x = 6 and x = 2. Check: 3 × 2 - 6 = 0.",
     "hint": "On the x-axis y = 0, so set 3x - 6 equal to 0 and solve.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A10",
     "checked_by": ["maths-engine", "author"],
@@ -329,7 +330,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A10). Solutions and every step backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A10). Solutions and every step backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {

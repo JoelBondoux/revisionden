@@ -394,6 +394,7 @@
     "verify": { "expression": "cos(pi)" },
     "marks": 1,
     "mark_scheme": ["B1 for -1"],
+    "explanation": "The graph of y = cos x starts at 1 when x = 0°, crosses the x-axis at 90° and reaches its lowest point, -1, at 180°.",
     "hint": "Picture the cos graph from 0° to 360°: where is it halfway along, at 180°?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A12",
     "checked_by": ["maths-engine", "author"],
@@ -429,7 +430,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -487,6 +488,7 @@
     "verify": { "expression": "sin(3pi/2)" },
     "marks": 1,
     "mark_scheme": ["B1 for -1"],
+    "explanation": "The graph of y = sin x is 0 at 0°, 1 at 90°, 0 at 180° and reaches its lowest point, -1, at 270°.",
     "hint": "Picture the sin graph from 0° to 360°: where is it three quarters of the way along, at 270°?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A12",
     "checked_by": ["maths-engine", "author"],
@@ -522,7 +524,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {
@@ -580,6 +582,7 @@
     "verify": { "expression": "tan(pi/4)" },
     "marks": 1,
     "mark_scheme": ["B1 for 1"],
+    "explanation": "In a right-angled triangle with a 45° angle, the opposite and adjacent sides are equal. tan is opposite ÷ adjacent, so tan 45° = 1.",
     "hint": "Think about a right-angled triangle whose two shorter sides are equal.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A12",
     "checked_by": ["maths-engine", "author"],
@@ -615,7 +618,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A12). Answer backed by the maths engine. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:23:37Z"
         },
         {

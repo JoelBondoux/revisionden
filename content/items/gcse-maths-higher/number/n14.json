@@ -114,6 +114,7 @@
     "steps": ["(70 + 10)/0.2", "80/0.2", "400"],
     "marks": 2,
     "mark_scheme": ["M1 for (70 + 10) ÷ 0.2", "A1 for 400"],
+    "explanation": "To 1 significant figure, 68.3 is 70, 12.1 is 10 and 0.192 is 0.2. So the estimate is (70 + 10) ÷ 0.2 = 80 ÷ 0.2 = 400.",
     "hint": "Round each number to 1 significant figure. Do the bracket first, then divide by the rounded decimal.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N14",
     "checked_by": ["maths-engine", "author"],
@@ -149,7 +150,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N14). The method (round each number to 1 significant figure) is stated in the question, so the estimate is unique; rounding checked in Python. Answer and every step backed by the maths engine. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N14). The method (round each number to 1 significant figure) is stated in the question, so the estimate is unique; rounding checked in Python. Answer and every step backed by the maths engine. Mark points written by this session. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:29:23Z"
         },
         {

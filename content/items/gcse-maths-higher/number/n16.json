@@ -425,6 +425,7 @@
     "steps": ["(6.2 + 0.05) - (2.4 - 0.05)", "6.25 - 2.35", "3.9"],
     "marks": 2,
     "mark_scheme": ["M1 for 6.25 - 2.35 (upper bound of a minus lower bound of b)", "A1 for 3.9"],
+    "explanation": "a - b is biggest when a is as big as possible and b is as small as possible. The upper bound of a is 6.25 and the lower bound of b is 2.35, so the upper bound of a - b is 6.25 - 2.35 = 3.9.",
     "hint": "To make a - b as big as possible, use the largest possible a and the smallest possible b.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N16",
     "checked_by": ["maths-engine", "author"],
@@ -461,7 +462,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N16). Bounds are the value ± half the unit of rounding (the same convention as the N15 error intervals), checked in Python. Upper bound of a difference is the upper bound of a minus the lower bound of b: 6.25 - 2.35. Answer backed by the maths engine. Changed to worked maths with steps (the worked example for N16). Mark points written by this session. Decision 0008: the answer rests on the standard definition of upper and lower bounds (the value ± half the unit of rounding), which the 1MA1 spec names (N16) but does not define, so needs_human_approval is set and the owner approves this item individually. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N16). Bounds are the value ± half the unit of rounding (the same convention as the N15 error intervals), checked in Python. Upper bound of a difference is the upper bound of a minus the lower bound of b: 6.25 - 2.35. Answer backed by the maths engine. Changed to worked maths with steps (the worked example for N16). Mark points written by this session. Decision 0008: the answer rests on the standard definition of upper and lower bounds (the value ± half the unit of rounding), which the 1MA1 spec names (N16) but does not define, so needs_human_approval is set and the owner approves this item individually. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Explanation added 2026-12-29, written from this item's own answer, worked steps and mark scheme under the same cited specification point; the model checks below ran before it was added and have not been re-run.",
           "at": "2026-11-25T17:29:23Z"
         },
         {
