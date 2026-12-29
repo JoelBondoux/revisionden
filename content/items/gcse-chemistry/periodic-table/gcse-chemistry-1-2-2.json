@@ -190,16 +190,16 @@
     "prompt": "Argon comes before potassium in the modern Periodic Table, but argon has a higher relative atomic mass. What is the reason for this?",
     "options": [
       "Argon atoms have more protons than potassium atoms.",
-      "Most argon atoms are of its heaviest isotope.",
+      "Most argon atoms are of its heaviest naturally occurring isotope.",
       "Argon atoms have more electrons than potassium atoms.",
-      "Most argon atoms have lost some electrons."
+      "Most naturally occurring argon atoms have lost some of their electrons."
     ],
     "answer": {
       "option": 1
     },
     "marks": 1,
     "hint": "Relative atomic mass is an average. Which atoms does it depend on?",
-    "explanation": "The relative atomic mass of an element depends on the masses of its isotopes and how much of each there is. Most argon atoms are of its heaviest isotope, so the average is high. Mendeleev did not know about isotopes, so his order by atomic weight did not always fit.",
+    "explanation": "The relative atomic mass of an element depends on the masses of its isotopes and how much of each there is. Most argon atoms are of its heaviest naturally occurring isotope, argon-40, while most potassium atoms are potassium-39. This gives argon the higher relative atomic mass. Mendeleev did not know about isotopes, so his order by atomic weight did not always fit.",
     "relies_on_facts": [
       "gcse-chemistry-fact-1-2-2-001",
       "gcse-chemistry-fact-1-2-2-003",
@@ -227,7 +227,7 @@
       "relies_on_fact_hashes": {
         "gcse-chemistry-fact-1-2-2-001": "33a9cbeb4d25f69df5704569b5bc818614defa7c106ee800f19a6ce5b520251a",
         "gcse-chemistry-fact-1-2-2-003": "d2fc5d3345829536843f54968dc21820902a5b688fb04c8c8d23f413eea6e611",
-        "gcse-chemistry-fact-1-2-2-004": "ab71bcfec5400d77e0fe910e967fba7aec8ded0062d26ff76a0d5fa4db249291"
+        "gcse-chemistry-fact-1-2-2-004": "58de58ae37dea41ed8cb221c5b635d43fb2598a9bd05269f44cd4aab679c5524"
       },
       "checks": [
         {
