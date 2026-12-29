@@ -20,6 +20,10 @@ test('the physics waves in matter set has thirteen draft questions, each with a 
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -90,15 +94,18 @@ const DEFINITIONS = {
     'In a transverse wave, the oscillations are at right angles to the direction in which the wave transfers energy. In a longitudinal wave, the oscillations are parallel to the direction in which the wave transfers energy. Longitudinal waves have compressions, where the particles are closest together, and rarefactions, where they are furthest apart.',
 };
 
-test('the two wave definitions keep their words and wait for the owner', () => {
+test('the two wave definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
     assert.equal(r?.statement, statement, id);
     assert.equal(r.route, 'definition');
     assert.equal(r.needs_human_approval, true);
-    const approved = r.verification.checks.some((c) => c.name === 'human-approval');
-    assert.equal(r.verification.status, approved ? 'verified' : 'draft', id);
+    const passed = (name) =>
+      r.verification.checks.some((c) => c.name === name && c.result === 'pass');
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 
