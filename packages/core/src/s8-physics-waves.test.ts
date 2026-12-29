@@ -88,3 +88,30 @@ describe('GCSE physics waves in matter questions, as a student types a number', 
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(expected);
   });
 });
+
+// The owner's list of answers to accept, 2026-12-29.
+describe('GCSE physics waves in matter questions, every form the owner asked for', () => {
+  const OWNER: Record<string, string[]> = {
+    'gcse-physics-4-1-2-0102': [
+      'east and west',
+      'west and east',
+      'east, west',
+      'west, east',
+      'east,west',
+      'west,east',
+      'east/west',
+      'west/east',
+      'east / west',
+      'west / east',
+      'East  and  West',
+    ],
+    'gcse-physics-4-1-2-0103': ['compression', 'compressions'],
+    'gcse-physics-4-1-2-0104': ['longitudinal', 'longitudinal wave', 'longitudinal waves'],
+  };
+  it.each(Object.entries(OWNER).flatMap(([id, typed]) => typed.map((t) => [id, t] as const)))(
+    '%s: marks "%s" right',
+    (id, typed) => {
+      expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+    },
+  );
+});
