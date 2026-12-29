@@ -306,7 +306,8 @@ Higher only), 10.1.3 (4), 10.2.1 (5). They replace four drafts (space-physics-01
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (page 45) but does not
   state them: `gcse-physics-result-circular-orbits`, `gcse-physics-result-life-of-a-stable-star`,
-  `gcse-physics-result-red-shift-and-the-big-bang`. All are drafts until the owner approves the exact words.
+  `gcse-physics-result-red-shift-and-the-big-bang`. The owner approved all 13 questions and the exact words
+  of all three definitions on 2026-12-29; the definitions stay drafts until the quote check has been run.
   Eleven of the 13 questions rest on them. All three topics are separate-only. Two questions on 10.1.3 rest
   on the DfE line itself.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The

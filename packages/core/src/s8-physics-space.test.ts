@@ -19,7 +19,13 @@ const answerOf = (id: string): unknown => {
 };
 
 const RIGHT: Record<string, string[]> = {
-  'gcse-physics-10-1-2-0101': ['velocity', 'Velocity', 'its velocity', 'the velocity'],
+  'gcse-physics-10-1-2-0101': [
+    'velocity',
+    'Velocity',
+    'its velocity',
+    'the velocity',
+    "the moon's velocity",
+  ],
   'gcse-physics-10-1-2-0104': [
     'lower',
     'Slower',
@@ -37,6 +43,7 @@ const RIGHT: Record<string, string[]> = {
   'gcse-physics-10-1-3-0104': [
     'contracts',
     'it contracts',
+    'contract',
     'Contract',
     'it shrinks',
     'gets smaller',
