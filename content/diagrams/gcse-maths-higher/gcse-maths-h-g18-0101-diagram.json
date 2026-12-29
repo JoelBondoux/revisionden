@@ -1,0 +1,67 @@
+{
+  "id": "gcse-maths-h-g18-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 184\"><path class=\"d-shape\" d=\"M 90,150 L 238,150 A 148 148 0 0 0 164,21.8 Z\"/><path class=\"d-accent\" d=\"M 238,150 A 148 148 0 0 0 164,21.8\"/><path class=\"d-line\" d=\"M 118,150 A 28 28 0 0 0 104,125.8\"/><text class=\"d-label\" x=\"133.3\" y=\"130.6\" text-anchor=\"middle\">60°</text><text class=\"d-label\" x=\"164\" y=\"173.6\" text-anchor=\"middle\">6 cm</text><text class=\"d-label d-ask\" x=\"231.2\" y=\"74.1\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "radius": 6, "angle": 60, "unit": "cm" },
+  "alt": "A sector of a circle, like a slice of pie. Its two straight sides are radii, one marked 6 cm, and the angle between them is 60°. The curved edge, the arc, is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G18",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 18 (page 10)",
+      "quote": "calculate arc lengths, angles and areas of sectors of circles",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    },
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G17",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 17 (page 10)",
+      "quote": "know the formulae: circumference of a circle",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-29",
+        "at": "2026-12-29T18:47:27Z",
+        "notes": "The product owner approved the drawing on 2026-12-29, after looking at pictures of all 29 and asking for label fixes, which were made and shown first. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

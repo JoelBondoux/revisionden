@@ -544,6 +544,7 @@
     "learning_point": "gcse-maths-h-g25-lp-geometry",
     "expected_seconds": 45,
     "prompt": "OA = a and OB = b. M is the midpoint of AB. Which vector is OM?",
+    "diagram_ref": "gcse-maths-h-g25-0107-diagram",
     "options": ["½a + b", "½(a + b)", "a + b", "½(b - a)"],
     "answer": { "option": 1 },
     "marks": 1,

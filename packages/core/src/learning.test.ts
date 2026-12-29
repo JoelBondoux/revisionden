@@ -543,3 +543,35 @@ describe('the ends of a tolerance', () => {
       expect(markNumeric({ value: '9.8', tolerance: 0.2 }, typed).correct, typed).toBe(false);
   });
 });
+
+describe('bearings and their three figures (owner ruling 2026-12-29)', () => {
+  const bearing: NumericKey = { value: '35', unit: '°', bearing: true };
+
+  it('marks a bearing written with three figures right, with no note', () => {
+    for (const answer of ['035', '035°', '035 degrees']) {
+      expect(markNumeric(bearing, answer), answer).toEqual({ correct: true, score: 1 });
+    }
+    expect(markNumeric({ ...bearing, value: '250' }, '250')).toEqual({ correct: true, score: 1 });
+  });
+
+  it('marks it right without the leading zero too, with a note that teaches the zero', () => {
+    for (const answer of ['35', '35°', '35.']) {
+      expect(markNumeric(bearing, answer), answer).toEqual({
+        correct: true,
+        score: 1,
+        note: 'Bearings are written with three figures, so write 035°.',
+      });
+    }
+    expect(markNumeric({ ...bearing, value: '5' }, '5').note).toMatch('005°');
+  });
+
+  it('keeps a wrong bearing wrong, with no note', () => {
+    for (const answer of ['350', '0.35', '215', '']) {
+      expect(markNumeric(bearing, answer), answer).toEqual({ correct: false, score: 0 });
+    }
+  });
+
+  it('adds no note to an angle that is not a bearing', () => {
+    expect(markNumeric({ value: '35', unit: '°' }, '35')).toEqual({ correct: true, score: 1 });
+  });
+});
