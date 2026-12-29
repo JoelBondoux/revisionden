@@ -2499,7 +2499,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "33a9cbeb4d25f69df5704569b5bc818614defa7c106ee800f19a6ce5b520251a"
+          }
+        ]
       }
     },
     {
@@ -2526,7 +2536,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "480bd47a58d6fdbf41f944ba6c3b41d24ec59754ccbd989be308acb430f980b7"
+          }
+        ]
       }
     },
     {
@@ -2553,7 +2573,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "d2fc5d3345829536843f54968dc21820902a5b688fb04c8c8d23f413eea6e611"
+          }
+        ]
       }
     },
     {
@@ -2580,7 +2610,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "58de58ae37dea41ed8cb221c5b635d43fb2598a9bd05269f44cd4aab679c5524"
+          }
+        ]
       }
     },
     {
@@ -2607,7 +2647,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "fd65593e7f30e2b3f9d8a2b0a4a7df3cdfa4745b24f14d438edeb3012496337c"
+          }
+        ]
       }
     },
     {
@@ -2634,7 +2684,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "e320583f84aad0c61581cb50ff6073ed1a57aa8f6b5a22d25207ea223078cb20"
+          }
+        ]
       }
     },
     {
@@ -2661,7 +2721,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "769159cf3043b8c37f2ca72136cd90e320507dd1777690c7a3536aa6c0a2a6db"
+          }
+        ]
       }
     },
     {
@@ -2688,7 +2758,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "e9660685d6f242bea027de3b157dcd8607e9cbc4f48a79b8caa709476f194e2f"
+          }
+        ]
       }
     },
     {
@@ -2715,7 +2795,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "47f95bae86592f4359170d0225760fa30ff66582c565c9c3c8ea8926a8543be1"
+          }
+        ]
       }
     },
     {
@@ -2742,7 +2832,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "8b7a59992a2d394a9cdeceac7e4dfbbb610b38c65f490996d4c6fce9b6d85c20"
+          }
+        ]
       }
     },
     {
@@ -2769,7 +2869,17 @@
       "verification": {
         "status": "draft",
         "version": 1,
-        "checks": []
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "d793a221fd73f92137a0621ee00f43eca0e7a660d5294c1a58c078b2c3ba4b7a"
+          }
+        ]
       }
     }
   ]

@@ -484,7 +484,7 @@ replace eight drafts made with another AI tool (pull request 1131, not merged). 
 ## Chemistry set 2: the Periodic Table
 
 **13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/periodic-table/`:
-DfE-C1.2.2 (4) and 1.2.6 (9: three each on Groups 0, 1 and 7). They replace four drafts from pull request 1131. The owner has not read them yet. Sourced as chemistry set 1, with the same checks still to run.
+DfE-C1.2.2 (4) and 1.2.6 (9: three each on Groups 0, 1 and 7). They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
 
 - The facts are 11 new draft rows (43 to 53), and some rows of set 1.
 - The mass numbers of argon and potassium, and the boiling points of argon and xenon, are given in the

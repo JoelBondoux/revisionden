@@ -75,7 +75,7 @@ test('every row is on the curriculum route, cites only the DfE line it falls und
   );
 });
 
-test('rows 31 to 53, on atomic structure and the Periodic Table, are drafts that wait for the owner', () => {
+test('rows 31 to 53, behind the hand-written questions, are approved by the owner and still drafts', () => {
   assert.deepEqual(
     newRows.map((r) => r.draft_row),
     [...Array(23).keys()].map((i) => i + 31),

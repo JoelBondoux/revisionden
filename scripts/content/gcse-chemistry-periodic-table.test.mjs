@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'Periodic Table',
-  approved: false,
+  approved: true,
   counts: { 'gcse-chemistry-1-2-2': 4, 'gcse-chemistry-1-2-6': 9 },
   keys: {
     'gcse-chemistry-1-2-2-0101': [1],
