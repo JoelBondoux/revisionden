@@ -1,0 +1,228 @@
+[
+  {
+    "id": "gcse-physics-6-5-2-0101",
+    "topic": "gcse-physics-6-5-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-5-2-lp-electric-fields",
+    "expected_seconds": 60,
+    "prompt": "The electric field at a point close to a negatively charged sphere has a direction. Is it towards the sphere or away from the sphere?",
+    "answer": {
+      "accepted": [
+        "towards",
+        "toward",
+        "towards the sphere",
+        "toward the sphere",
+        "towards it",
+        "toward it",
+        "it is towards the sphere",
+        "it's towards the sphere",
+        "it’s towards the sphere",
+        "it is towards",
+        "it points towards the sphere",
+        "it points towards it",
+        "points towards the sphere",
+        "towards the centre of the sphere",
+        "the field is towards the sphere"
+      ]
+    },
+    "marks": 1,
+    "hint": "Imagine a positive charge at that point. Which way would it be pulled?",
+    "explanation": "The direction of an electric field is the direction of the force on a positive charge. A positive charge is attracted to the negative sphere, so the field is towards the sphere.",
+    "relies_on": ["gcse-physics-result-electric-fields"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.5.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 41)",
+        "quote": "explain the concept of an electric field and how it helps to explain the phenomena of static electricity.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-5-2-0102",
+    "topic": "gcse-physics-6-5-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-5-2-lp-electric-fields",
+    "expected_seconds": 60,
+    "prompt": "There are no other charged objects near a charged metal ball. How does the strength of the electric field change as you move away from the outside of the ball?",
+    "options": [
+      "It stays the same at every distance.",
+      "It gets weaker as you move away.",
+      "It gets stronger as you move away.",
+      "It is zero except where you touch it."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Would another charged object feel a bigger force close to the ball or far from it?",
+    "explanation": "The electric field is strongest close to the charged ball and gets weaker as you move away from it.",
+    "relies_on": ["gcse-physics-result-electric-fields"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.5.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 41)",
+        "quote": "explain the concept of an electric field and how it helps to explain the phenomena of static electricity.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-5-2-0103",
+    "topic": "gcse-physics-6-5-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-5-2-lp-electric-fields",
+    "expected_seconds": 75,
+    "prompt": "A positively charged balloon attracts a negatively charged piece of foil without touching it. How does the idea of an electric field explain this?",
+    "options": [
+      "Air flows from the balloon to the foil, so a force acts on the foil.",
+      "The foil is in the balloon's magnetic field, so a force acts on it.",
+      "The balloon has the stronger gravity, so a force acts on the foil.",
+      "The foil is in the balloon's electric field, so a force acts on it."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "What is there around every charged object?",
+    "explanation": "The charged balloon has an electric field around it. The foil is charged and is in this field, so it experiences a force without being touched.",
+    "relies_on": ["gcse-physics-result-electric-fields"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.5.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 41)",
+        "quote": "explain the concept of an electric field and how it helps to explain the phenomena of static electricity.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-5-2-0104",
+    "topic": "gcse-physics-6-5-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-5-2-lp-electric-fields",
+    "expected_seconds": 60,
+    "prompt": "More and more charge is added to a metal dome until a spark jumps to a metal ball nearby. While the charge is being added, does the electric field between the dome and the ball become stronger, become weaker or stay the same?",
+    "answer": {
+      "accepted": [
+        "stronger",
+        "it becomes stronger",
+        "becomes stronger",
+        "become stronger",
+        "it gets stronger",
+        "gets stronger",
+        "get stronger",
+        "it is stronger",
+        "the field becomes stronger",
+        "the field gets stronger",
+        "the electric field becomes stronger",
+        "it increases",
+        "increases"
+      ]
+    },
+    "marks": 1,
+    "hint": "How does the amount of charge on an object affect the field around it?",
+    "explanation": "More charge on the dome makes the electric field around it stronger. When the field in the air is strong enough, a spark jumps to the ball.",
+    "relies_on": ["gcse-physics-result-electric-fields"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.5.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 41)",
+        "quote": "explain the concept of an electric field and how it helps to explain the phenomena of static electricity.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

@@ -607,6 +607,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   The owner approved all 10 and the two definition results behind them on 2026-12-29; the definitions stay
   drafts until the quote check has been run: `gcse-physics-result-free-body-diagrams`,
   `gcse-physics-result-area-under-a-velocity-time-graph`. The quote checker still has to be run on them.
+- GCSE Physics static electricity and the grid (S8, 2026-12-29): 15 draft items in
+  `content/items/gcse-physics/static-and-the-grid/` on DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4), 6.5.2 (4),
+  awaiting the owner's approval. They rest on four more definition results, also awaiting approval:
+  `gcse-physics-result-domestic-devices`, `gcse-physics-result-efficient-transmission`,
+  `gcse-physics-result-static-electricity`, `gcse-physics-result-electric-fields`. The quote checker still
+  has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one

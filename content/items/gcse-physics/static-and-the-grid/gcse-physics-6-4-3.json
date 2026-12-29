@@ -1,0 +1,269 @@
+[
+  {
+    "id": "gcse-physics-6-4-3-0101",
+    "topic": "gcse-physics-6-4-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-4-3-lp-core",
+    "expected_seconds": 75,
+    "prompt": "Power is sent along the transmission cables of the national grid at a very high potential difference. Why is this an efficient way to transfer energy?",
+    "options": [
+      "The current is larger, so the energy arrives more quickly.",
+      "The cables have no resistance at a high potential difference.",
+      "The current is smaller, so less energy is wasted by heating.",
+      "The transformers create extra energy to replace what is lost."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What does the current do to the cables it passes through?",
+    "explanation": "For the same power, a higher potential difference means a smaller current. A smaller current heats the cables less, so less energy is dissipated to the surroundings.",
+    "relies_on": ["gcse-physics-result-efficient-transmission"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that, in the national grid, electrical power is transferred at high voltages from power stations, and then transferred at lower voltages in each locality for domestic use, and explain how this system is an efficient way to transfer energy.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-3-0102",
+    "topic": "gcse-physics-6-4-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-4-3-lp-core",
+    "expected_seconds": 45,
+    "prompt": "Before power from the national grid reaches homes, it passes through a transformer near the homes. Does this transformer increase or decrease the potential difference?",
+    "answer": {
+      "accepted": [
+        "decrease",
+        "decreases",
+        "decreases it",
+        "it decreases",
+        "it decreases it",
+        "decrease it",
+        "decreased",
+        "it is decreased",
+        "it decreases the potential difference",
+        "decreases the potential difference",
+        "reduces it",
+        "it reduces it",
+        "reduce",
+        "reduces",
+        "it reduces",
+        "lowers it",
+        "it lowers it",
+        "lowers",
+        "lower",
+        "it lowers",
+        "step down",
+        "steps it down",
+        "it steps it down"
+      ]
+    },
+    "marks": 1,
+    "hint": "Is the potential difference higher in the transmission cables or in a home?",
+    "explanation": "The transmission cables are at a very high potential difference. A step-down transformer decreases it to a safer value for homes.",
+    "relies_on": ["gcse-physics-result-efficient-transmission"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that, in the national grid, electrical power is transferred at high voltages from power stations, and then transferred at lower voltages in each locality for domestic use, and explain how this system is an efficient way to transfer energy.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-3-0103",
+    "topic": "gcse-physics-6-4-3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-4-3-lp-core",
+    "expected_seconds": 120,
+    "prompt": "In a model power line, 60 W of power is sent along the cables, first at 12 V and then at 240 V. How many times larger is the current at 12 V than the current at 240 V?",
+    "answer": {
+      "value": "20",
+      "unit": "times"
+    },
+    "verify": {
+      "expression": "(60/12)/(60/240)"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 60 ÷ 12 or 60 ÷ 240",
+      "M1 for (60 ÷ 12) ÷ (60 ÷ 240), or for 240 ÷ 12",
+      "A1 for 20"
+    ],
+    "hint": "Current is power divided by potential difference. Work out the current each time.",
+    "explanation": "At 12 V the current is 60 ÷ 12 = 5 A. At 240 V the current is 60 ÷ 240 = 0.25 A. The current is 5 ÷ 0.25 = 20 times larger at 12 V.",
+    "relies_on": [
+      "gcse-physics-result-efficient-transmission",
+      "gcse-physics-result-electrical-power"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that, in the national grid, electrical power is transferred at high voltages from power stations, and then transferred at lower voltages in each locality for domestic use, and explain how this system is an efficient way to transfer energy.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = potential difference x current = (current) 2 x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-4-3-0104",
+    "topic": "gcse-physics-6-4-3",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-6-4-3-lp-core",
+    "expected_seconds": 120,
+    "prompt": "An engineer sends the same power along the same cables, but at ten times the potential difference. What happens to the power wasted by heating in the cables?",
+    "options": [
+      "It is divided by 10.",
+      "It is divided by 100.",
+      "It is multiplied by 10.",
+      "It stays the same."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "First find how the current changes. Then use power = current² × resistance for the cables.",
+    "explanation": "The power sent is the same, so at ten times the potential difference the current is divided by 10. The power wasted is current squared multiplied by the resistance of the cables, so it is divided by 10², which is 100.",
+    "relies_on": [
+      "gcse-physics-result-efficient-transmission",
+      "gcse-physics-result-electrical-power"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.4.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall that, in the national grid, electrical power is transferred at high voltages from power stations, and then transferred at lower voltages in each locality for domestic use, and explain how this system is an efficient way to transfer energy.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "power = potential difference x current = (current) 2 x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T23:55:17Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]
