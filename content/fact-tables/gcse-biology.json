@@ -2495,7 +2495,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 1,
@@ -3728,7 +3731,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 2,
@@ -3913,7 +3919,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 2,
@@ -7760,7 +7769,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 1,
@@ -7827,7 +7839,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 1,
@@ -8305,7 +8320,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 1,
@@ -9090,7 +9108,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 1,
@@ -10384,7 +10405,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 1,
@@ -10720,7 +10744,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 1,
@@ -11267,7 +11294,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 1,
@@ -11460,7 +11490,10 @@
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
-      "sources_searched": { "date": "2026-12-28", "sources": ["dfe"] },
+      "sources_searched": {
+        "date": "2026-12-28",
+        "sources": ["dfe"]
+      },
       "verification": {
         "status": "verified",
         "version": 1,
@@ -15597,18 +15630,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T01:26:25Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 8.",
-            "statement_sha256": "084b3a7eaf654f4712d30ab37a059c9a68dfa28d842c38bf55d51408ca95b81a"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -15618,6 +15642,34 @@
             "notes": "At GCSE level this is taught as the pupil reflex: in bright light the pupil constricts so less light enters the eye and reaches the retina, and this is part of explaining how eye structures are related to their functions. (chatcmpl-F0HyJ86S4nrzDVqpglriBLukcarju)",
             "statement_sha256": "084b3a7eaf654f4712d30ab37a059c9a68dfa28d842c38bf55d51408ca95b81a",
             "scope_quote_sha256": "458ca5efed9ed1ceff1f7e74d55d39f7018f3c99e47c789a40231f50c87913fe"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "The pupil constricting in bright light to limit light entering the eye is an accurate GCSE fact directly linking eye structures to their functions. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "084b3a7eaf654f4712d30ab37a059c9a68dfa28d842c38bf55d51408ca95b81a",
+            "scope_quote_sha256": "458ca5efed9ed1ceff1f7e74d55d39f7018f3c99e47c789a40231f50c87913fe"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:32Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "b7984d237ed11d6749f03fde434d856752ff51f8bfd4c69640e1a7f395b2f6a5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T01:26:25Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 8.",
+            "statement_sha256": "084b3a7eaf654f4712d30ab37a059c9a68dfa28d842c38bf55d51408ca95b81a"
           }
         ]
       }
@@ -15654,18 +15706,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T01:26:25Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 8.",
-            "statement_sha256": "2661f77640563a40ff2829c1b4354acfd51c0817dc025bc7046ab9c15512d42d"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -15675,6 +15718,34 @@
             "notes": "At GCSE level accommodation is taught as the lens becoming thicker and more strongly curved to increase refraction for near objects, and this is part of explaining how the eye’s lens structure relates to its function. (chatcmpl-F0HyLjHHgEQC0cOsbxBZ2icpx6Jfg)",
             "statement_sha256": "2661f77640563a40ff2829c1b4354acfd51c0817dc025bc7046ab9c15512d42d",
             "scope_quote_sha256": "458ca5efed9ed1ceff1f7e74d55d39f7018f3c99e47c789a40231f50c87913fe"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "A thicker, more curved lens refracting light more strongly accurately explains how the eye's lens focuses on near objects. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "2661f77640563a40ff2829c1b4354acfd51c0817dc025bc7046ab9c15512d42d",
+            "scope_quote_sha256": "458ca5efed9ed1ceff1f7e74d55d39f7018f3c99e47c789a40231f50c87913fe"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:33Z",
+            "notes": "citation 1: found on page 13",
+            "quotes_sha256": "b7984d237ed11d6749f03fde434d856752ff51f8bfd4c69640e1a7f395b2f6a5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T01:26:25Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 8.",
+            "statement_sha256": "2661f77640563a40ff2829c1b4354acfd51c0817dc025bc7046ab9c15512d42d"
           }
         ]
       }
@@ -15711,18 +15782,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T01:26:25Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 8.",
-            "statement_sha256": "46effc05faf8af9d5b15a2ae5514d98f2d1bf194fa435ffb43a15a360cc57e89"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -15732,6 +15794,34 @@
             "notes": "At GCSE level a concave lens is taught to diverge light rays, and this is directly relevant to explaining how short-sightedness is corrected using a concave lens under the topic of eye defects and their correction. (chatcmpl-F0HyNgG1dDwjq8VP5SCUG1VDc772Z)",
             "statement_sha256": "46effc05faf8af9d5b15a2ae5514d98f2d1bf194fa435ffb43a15a360cc57e89",
             "scope_quote_sha256": "0e02ee4eed108c8e257d27a131b2d77c48bf5709e7ba9dd33920503ca8f1df5b"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Concave lenses diverging light rays is accurate and is taught to explain how short sight is corrected with glasses or contact lenses. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "46effc05faf8af9d5b15a2ae5514d98f2d1bf194fa435ffb43a15a360cc57e89",
+            "scope_quote_sha256": "0e02ee4eed108c8e257d27a131b2d77c48bf5709e7ba9dd33920503ca8f1df5b"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:33Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "89214fa462c1809023c4e4f5c93d0ce9da94540972978a9e9818ee29e5b81c9c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T01:26:25Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 8.",
+            "statement_sha256": "46effc05faf8af9d5b15a2ae5514d98f2d1bf194fa435ffb43a15a360cc57e89"
           }
         ]
       }
@@ -15768,18 +15858,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T02:22:24Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 9.",
-            "statement_sha256": "2b1b5de46e02afc0bd2f58f84906d48a2a16d3063d9137c408377d878320d48c"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -15789,6 +15870,34 @@
             "notes": "At GCSE, endothermic reactions are taught as reactions that take in energy from the surroundings, and the quoted line explicitly requires teaching photosynthesis as an endothermic reaction. (chatcmpl-F0HyPIZJbU5DJSFto2Cer7HUNComg)",
             "statement_sha256": "2b1b5de46e02afc0bd2f58f84906d48a2a16d3063d9137c408377d878320d48c",
             "scope_quote_sha256": "c73b92025e0d2a3d606dbfbbcf4f3319a800cccf80e6ec272f31156ad19b179e"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Defining an endothermic reaction as one that takes in energy from its surroundings is accurate and necessary when teaching photosynthesis as an endothermic reaction. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "2b1b5de46e02afc0bd2f58f84906d48a2a16d3063d9137c408377d878320d48c",
+            "scope_quote_sha256": "c73b92025e0d2a3d606dbfbbcf4f3319a800cccf80e6ec272f31156ad19b179e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:34Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "6bc5ffef6437652b71ee169291b9a98510b460b2b0cf178f6baeac5bd96978fc"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T02:22:24Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 9.",
+            "statement_sha256": "2b1b5de46e02afc0bd2f58f84906d48a2a16d3063d9137c408377d878320d48c"
           }
         ]
       }
@@ -15825,18 +15934,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T02:22:24Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 9.",
-            "statement_sha256": "acea23431bb78ff7d4ffb78b6aed865963f6082ab770bb44545ac397806e8195"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -15846,6 +15946,34 @@
             "notes": "At GCSE level it is taught that plants may convert some photosynthesised glucose into insoluble starch for storage, and this is commonly included when describing photosynthesis and its products/uses. (chatcmpl-F0HyR1wrF81NXMXIjIJXJ98KpIduc)",
             "statement_sha256": "acea23431bb78ff7d4ffb78b6aed865963f6082ab770bb44545ac397806e8195",
             "scope_quote_sha256": "c73b92025e0d2a3d606dbfbbcf4f3319a800cccf80e6ec272f31156ad19b179e"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Plants converting some glucose from photosynthesis into insoluble starch for storage is accurate and routinely taught alongside the process of photosynthesis. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "acea23431bb78ff7d4ffb78b6aed865963f6082ab770bb44545ac397806e8195",
+            "scope_quote_sha256": "c73b92025e0d2a3d606dbfbbcf4f3319a800cccf80e6ec272f31156ad19b179e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:35Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "6bc5ffef6437652b71ee169291b9a98510b460b2b0cf178f6baeac5bd96978fc"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T02:22:24Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 9.",
+            "statement_sha256": "acea23431bb78ff7d4ffb78b6aed865963f6082ab770bb44545ac397806e8195"
           }
         ]
       }
@@ -15882,18 +16010,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T02:22:24Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 9.",
-            "statement_sha256": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -15903,6 +16022,34 @@
             "notes": "GCSE biology teaches that glucose made in photosynthesis is converted into substances such as cellulose and other materials that increase plant biomass, so this is correct and is directly covered by the idea that photosynthetic organisms produce food and therefore biomass. (chatcmpl-F0HyTLebwcCRh5STAYS99nMGNIX2Z)",
             "statement_sha256": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985",
             "scope_quote_sha256": "c65f50003bed6454a357a727e7a419000aebb0187817880ffbaede3616138203"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Plants using glucose from photosynthesis to build biomass such as cellulose for cell walls accurately illustrates how photosynthetic organisms produce biomass. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985",
+            "scope_quote_sha256": "c65f50003bed6454a357a727e7a419000aebb0187817880ffbaede3616138203"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:36Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "ae173c7b9b7a0f23741126fc3fff6848de54c6b09eba2494a4e5d5a120b529a7"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T02:22:24Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of this exact statement, one of three given with the approval of question set 9.",
+            "statement_sha256": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985"
           }
         ]
       }
@@ -15939,18 +16086,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 7 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "24a017805d5df82faf395a03cbb7205c3b0289600a438ccccf0ff15fa0a05c89"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -15960,6 +16098,34 @@
             "notes": "At GCSE Higher tier, students are taught that light intensity, carbon dioxide concentration and temperature can each be limiting factors, and that changing one can change whether another factor limits the rate, which is exactly the interaction referred to in the curriculum line. (chatcmpl-F0HyVSQRL4FkpMN4ylCyayBGmMNv5)",
             "statement_sha256": "24a017805d5df82faf395a03cbb7205c3b0289600a438ccccf0ff15fa0a05c89",
             "scope_quote_sha256": "e5d98f9dced5a48ca02809626e96bb6cce09cec2441e9fa9af307b3a320cd63e"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "This accurately describes how light intensity, carbon dioxide concentration, and temperature interact to limit the rate of photosynthesis at Higher tier. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "24a017805d5df82faf395a03cbb7205c3b0289600a438ccccf0ff15fa0a05c89",
+            "scope_quote_sha256": "e5d98f9dced5a48ca02809626e96bb6cce09cec2441e9fa9af307b3a320cd63e"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:36Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "2997f9a5d35de9ba128f0de1af339b35e69b65b92511e4a27c126c38bd757052"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 7 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "24a017805d5df82faf395a03cbb7205c3b0289600a438ccccf0ff15fa0a05c89"
           }
         ]
       }
@@ -15996,18 +16162,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 8 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "ae266fe643644382ef5a94eca9544303eb555de427af322d13f10cfc0649e776"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16017,6 +16174,34 @@
             "notes": "At GCSE, a plateau in the photosynthesis rate graph is taught as showing that the tested factor is no longer limiting and another factor has become limiting, and this is part of explaining how light intensity and carbon dioxide concentration affect the rate of photosynthesis. (chatcmpl-F0HyXZ0bprUKwO8rFgQmHWzcTI0dT)",
             "statement_sha256": "ae266fe643644382ef5a94eca9544303eb555de427af322d13f10cfc0649e776",
             "scope_quote_sha256": "ab88f36413be48bed09f244163e5286dc33243667d3a163be0bf1bc4d863a3ec"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "A photosynthesis rate graph against light intensity or carbon dioxide concentration levelling off indicates another factor is usually limiting, which is taught across both tiers under this line. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "ae266fe643644382ef5a94eca9544303eb555de427af322d13f10cfc0649e776",
+            "scope_quote_sha256": "ab88f36413be48bed09f244163e5286dc33243667d3a163be0bf1bc4d863a3ec"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:37Z",
+            "notes": "citation 1: found on page 15",
+            "quotes_sha256": "4b3cd0492deeb276ddf98a3180e2d82b0b9259e82a491df6bc370500f7f9864a"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 8 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "ae266fe643644382ef5a94eca9544303eb555de427af322d13f10cfc0649e776"
           }
         ]
       }
@@ -16053,18 +16238,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 9 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "66cd2067f49547daf00ba18ec400c2c953453c7fa6d259a1d51062f6bc653aa4"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16074,6 +16250,34 @@
             "notes": "At GCSE level it is correct to say the brain consists of billions of interconnected neurones, and this is part of describing the brain’s structure under the curriculum line about the structure and function of the brain. (chatcmpl-F0HyYkPYJdaCT3EOTS6apfZnbNoad)",
             "statement_sha256": "66cd2067f49547daf00ba18ec400c2c953453c7fa6d259a1d51062f6bc653aa4",
             "scope_quote_sha256": "96c8e1a1e2455d5b23371650e06fceeb5922f4a26feec68f1d413bb2dce5cff9"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Describing the brain as made of billions of interconnected neurones is an accurate, standard GCSE description of brain structure. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "66cd2067f49547daf00ba18ec400c2c953453c7fa6d259a1d51062f6bc653aa4",
+            "scope_quote_sha256": "96c8e1a1e2455d5b23371650e06fceeb5922f4a26feec68f1d413bb2dce5cff9"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:38Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "29a6f16a69f1a73645cc2e9d8428a1efe2aecdaab7cbf07d423b13ae7411cd4f"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 9 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "66cd2067f49547daf00ba18ec400c2c953453c7fa6d259a1d51062f6bc653aa4"
           }
         ]
       }
@@ -16110,18 +16314,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 10 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "67fd0e67cd9e79342de5f565918c6d5c8aa82a94cd69de94af78f8d5f21c406f"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16131,6 +16326,34 @@
             "notes": "At GCSE level this is a standard description of the cerebral cortex as the outer layer of the cerebrum and as being involved in higher functions such as consciousness, intelligence, memory and language, and it clearly fits under describing the structure and function of the brain. (chatcmpl-F0HyagEDdPoFR1W4ghfVYnIKQT3JZ)",
             "statement_sha256": "67fd0e67cd9e79342de5f565918c6d5c8aa82a94cd69de94af78f8d5f21c406f",
             "scope_quote_sha256": "96c8e1a1e2455d5b23371650e06fceeb5922f4a26feec68f1d413bb2dce5cff9"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "This accurately identifies the cerebral cortex as the outer layer of the cerebrum and lists its standard GCSE functions. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "67fd0e67cd9e79342de5f565918c6d5c8aa82a94cd69de94af78f8d5f21c406f",
+            "scope_quote_sha256": "96c8e1a1e2455d5b23371650e06fceeb5922f4a26feec68f1d413bb2dce5cff9"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:38Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "29a6f16a69f1a73645cc2e9d8428a1efe2aecdaab7cbf07d423b13ae7411cd4f"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 10 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "67fd0e67cd9e79342de5f565918c6d5c8aa82a94cd69de94af78f8d5f21c406f"
           }
         ]
       }
@@ -16168,18 +16391,9 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 11 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "21024e372d8711b17fbad6c87496c13df5cd43b8e358332ad887ec7c050895c9"
-          },
           {
             "name": "quote-check",
             "result": "pass",
@@ -16188,6 +16402,15 @@
             "at": "2026-12-29T03:16:19Z",
             "notes": "citation 1: found; citation 2: found on page 14",
             "quotes_sha256": "fec1c41149e588083210524862a6304fce3c537d7ece0013d8b2c5c13e6f0985"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 11 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "21024e372d8711b17fbad6c87496c13df5cd43b8e358332ad887ec7c050895c9"
           }
         ]
       }
@@ -16224,18 +16447,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 12 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "47dd4c5dc2009508385083f2224e7d0de85de091f78687a67a0ca6f63ae1e8fc"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16245,6 +16459,34 @@
             "notes": "At GCSE level the medulla is taught as part of the brain stem and as controlling involuntary functions such as breathing and heart rate, so this is a correct example of the structure and function of the brain. (chatcmpl-F0HycTbz8DklioV6OyXndn2x7FGcC)",
             "statement_sha256": "47dd4c5dc2009508385083f2224e7d0de85de091f78687a67a0ca6f63ae1e8fc",
             "scope_quote_sha256": "96c8e1a1e2455d5b23371650e06fceeb5922f4a26feec68f1d413bb2dce5cff9"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Identifying the medulla as part of the brain stem that controls unconscious activities like heart rate and breathing is accurate and core to GCSE brain structure and function. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "47dd4c5dc2009508385083f2224e7d0de85de091f78687a67a0ca6f63ae1e8fc",
+            "scope_quote_sha256": "96c8e1a1e2455d5b23371650e06fceeb5922f4a26feec68f1d413bb2dce5cff9"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:39Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "29a6f16a69f1a73645cc2e9d8428a1efe2aecdaab7cbf07d423b13ae7411cd4f"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 12 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "47dd4c5dc2009508385083f2224e7d0de85de091f78687a67a0ca6f63ae1e8fc"
           }
         ]
       }
@@ -16281,18 +16523,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 13 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "dc741ffa0c5af764380c12a0da894c55938ffa2a4d569ba4f2382f31a511c416"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16302,6 +16535,34 @@
             "notes": "GCSE Higher courses commonly teach that investigating the brain is difficult because it is very complex, easily damaged, and enclosed within the skull, so this directly fits the requirement to explain difficulties of investigating brain function. (chatcmpl-F0HyeHu879DDisJqqItISIRcTGleO)",
             "statement_sha256": "dc741ffa0c5af764380c12a0da894c55938ffa2a4d569ba4f2382f31a511c416",
             "scope_quote_sha256": "ca2c8aa60a106bd6dba4e64a33d7e0579599832dd61463a4a87f9ddd2b142e1f"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Complexity, delicacy, and enclosure inside the skull are accurate Higher-tier reasons why investigating brain function is difficult. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "dc741ffa0c5af764380c12a0da894c55938ffa2a4d569ba4f2382f31a511c416",
+            "scope_quote_sha256": "ca2c8aa60a106bd6dba4e64a33d7e0579599832dd61463a4a87f9ddd2b142e1f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:40Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "9a076a8576a17aaa810793e8d1b2157f351cd872185faec47bf6f975e8850993"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 13 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "dc741ffa0c5af764380c12a0da894c55938ffa2a4d569ba4f2382f31a511c416"
           }
         ]
       }
@@ -16338,18 +16599,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 14 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "5e3176743711b1efaffd744c1551b8e1f31f71952bdea4066639fdf2e298641d"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16359,6 +16611,34 @@
             "notes": "GCSE Higher Biology commonly teaches that case studies of brain damage, electrical stimulation and MRI scanning can be used to investigate brain function and that each has limitations, so this directly matches explaining difficulties in investigating brain function. (chatcmpl-F0HygSlEeRZXsKNn2xTP0g8bjSIP3)",
             "statement_sha256": "5e3176743711b1efaffd744c1551b8e1f31f71952bdea4066639fdf2e298641d",
             "scope_quote_sha256": "ca2c8aa60a106bd6dba4e64a33d7e0579599832dd61463a4a87f9ddd2b142e1f"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Naming brain-damage studies, electrical stimulation, and MRI scans and noting that each has limits accurately covers how brain function is investigated and the difficulties involved. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "5e3176743711b1efaffd744c1551b8e1f31f71952bdea4066639fdf2e298641d",
+            "scope_quote_sha256": "ca2c8aa60a106bd6dba4e64a33d7e0579599832dd61463a4a87f9ddd2b142e1f"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:41Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "9a076a8576a17aaa810793e8d1b2157f351cd872185faec47bf6f975e8850993"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 14 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "5e3176743711b1efaffd744c1551b8e1f31f71952bdea4066639fdf2e298641d"
           }
         ]
       }
@@ -16395,18 +16675,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 15 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "cabcc50b0faa6952646fa36b468a4c8f6d976e4d815735a5a7ba853555909612"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16416,6 +16687,34 @@
             "notes": "At GCSE level it is correct that damage to the brain and spinal cord is often difficult to treat because nerve cells in the central nervous system have very limited regeneration, so recovery may be incomplete; this is directly part of explaining limitations in treating damage to the nervous system. (chatcmpl-F0HyhQuz21ddQw6wtr76O1ryGSBpq)",
             "statement_sha256": "cabcc50b0faa6952646fa36b468a4c8f6d976e4d815735a5a7ba853555909612",
             "scope_quote_sha256": "251a3ff4ee1a77f7eb3e8f14ec37d4c578dcaad350256c1c1d436ad0dd86f8c0"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Limited regrowth of damaged axons in the brain and spinal cord accurately explains why lost functions may not fully recover and why CNS damage is hard to treat. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "cabcc50b0faa6952646fa36b468a4c8f6d976e4d815735a5a7ba853555909612",
+            "scope_quote_sha256": "251a3ff4ee1a77f7eb3e8f14ec37d4c578dcaad350256c1c1d436ad0dd86f8c0"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:41Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "85a04edf81bfcf6af4e6e1f7a8753a29ed23f1520b94055d55ba9e97db954ad3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 15 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "cabcc50b0faa6952646fa36b468a4c8f6d976e4d815735a5a7ba853555909612"
           }
         ]
       }
@@ -16452,18 +16751,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 16 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "25cb8d42d60705b5a2a6e492d6ce7ff332a45249132912cf2748b18ae50be87b"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16473,6 +16763,34 @@
             "notes": "At GCSE level it is correct that the blood-brain barrier prevents many drugs from entering the brain, making some brain disorders difficult to treat, and this is a direct example of a limitation in treating disease in the nervous system. (chatcmpl-F0HyjMALFUY7tJuTMF091HFH5bXdJ)",
             "statement_sha256": "25cb8d42d60705b5a2a6e492d6ce7ff332a45249132912cf2748b18ae50be87b",
             "scope_quote_sha256": "251a3ff4ee1a77f7eb3e8f14ec37d4c578dcaad350256c1c1d436ad0dd86f8c0"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Many drugs being unable to cross from the blood into the brain accurately describes a key Higher-tier limitation in treating brain diseases. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "25cb8d42d60705b5a2a6e492d6ce7ff332a45249132912cf2748b18ae50be87b",
+            "scope_quote_sha256": "251a3ff4ee1a77f7eb3e8f14ec37d4c578dcaad350256c1c1d436ad0dd86f8c0"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:42Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "85a04edf81bfcf6af4e6e1f7a8753a29ed23f1520b94055d55ba9e97db954ad3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 16 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "25cb8d42d60705b5a2a6e492d6ce7ff332a45249132912cf2748b18ae50be87b"
           }
         ]
       }
@@ -16509,18 +16827,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 17 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "b07c0b12603ea57f33ff6b14e3751e773e3f35629e24711394cb7439c46007e6"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16530,6 +16839,34 @@
             "notes": "At GCSE level, brain surgery is taught as risky because operating can accidentally damage healthy brain tissue, and this is one of the limitations of treating disease or damage in the brain. (chatcmpl-F0Hyl7j57UxEIm0ufm1YInlO0JanA)",
             "statement_sha256": "b07c0b12603ea57f33ff6b14e3751e773e3f35629e24711394cb7439c46007e6",
             "scope_quote_sha256": "251a3ff4ee1a77f7eb3e8f14ec37d4c578dcaad350256c1c1d436ad0dd86f8c0"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Risk of damaging healthy brain tissue is an accurate, standard GCSE reason why brain surgery is risky and limited as a treatment. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "b07c0b12603ea57f33ff6b14e3751e773e3f35629e24711394cb7439c46007e6",
+            "scope_quote_sha256": "251a3ff4ee1a77f7eb3e8f14ec37d4c578dcaad350256c1c1d436ad0dd86f8c0"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:43Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "85a04edf81bfcf6af4e6e1f7a8753a29ed23f1520b94055d55ba9e97db954ad3"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 17 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "b07c0b12603ea57f33ff6b14e3751e773e3f35629e24711394cb7439c46007e6"
           }
         ]
       }
@@ -16567,18 +16904,9 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 18 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "b93c10894aa8bbc84af740663f45ff587a9b9216bb7e60094b0a9094960f5dde"
-          },
           {
             "name": "quote-check",
             "result": "pass",
@@ -16587,6 +16915,15 @@
             "at": "2026-12-29T03:16:19Z",
             "notes": "citation 1: found; citation 2: found on page 14",
             "quotes_sha256": "a35d9bd3b7a539818c9bc339f2a633ceeca61bbdef4cc28e30aa85ba1d0119bc"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 18 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "b93c10894aa8bbc84af740663f45ff587a9b9216bb7e60094b0a9094960f5dde"
           }
         ]
       }
@@ -16635,18 +16972,9 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 19 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "d0e9e016a46c6d5016146826f485c1efd1e4900ea95b9d05d0fd484247fffb53"
-          },
           {
             "name": "quote-check",
             "result": "pass",
@@ -16655,6 +16983,15 @@
             "at": "2026-12-29T03:16:20Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 14",
             "quotes_sha256": "8473af19b8898187377e21c028b25475a949465d57d70b0ca5ae01aff3b83555"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 19 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "d0e9e016a46c6d5016146826f485c1efd1e4900ea95b9d05d0fd484247fffb53"
           }
         ]
       }
@@ -16691,18 +17028,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 20 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "fd328d51daa92968934232bad25addf66d7403da8e5e2100ffe4356242ec2579"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16712,6 +17040,34 @@
             "notes": "At GCSE level this is the standard comparison between hormonal and nervous coordination: hormones are carried in the blood so responses are usually slower but longer-lasting, and this is part of describing hormonal coordination and control by the endocrine system. (chatcmpl-F0HynCy9575HfHPOuES59grFm4AzG)",
             "statement_sha256": "fd328d51daa92968934232bad25addf66d7403da8e5e2100ffe4356242ec2579",
             "scope_quote_sha256": "854e3f82f8c1fb004f07cc459609a424c368cc521436b7c294fe146950beefb4"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Hormonal control usually acting more slowly but lasting longer than nervous control is an accurate core principle of the human endocrine system. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "fd328d51daa92968934232bad25addf66d7403da8e5e2100ffe4356242ec2579",
+            "scope_quote_sha256": "854e3f82f8c1fb004f07cc459609a424c368cc521436b7c294fe146950beefb4"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:44Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "5ca542e684b8abbbf472ea2766c685dd545a0a4232dcb22feecfcc8e86f155b5"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 20 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "fd328d51daa92968934232bad25addf66d7403da8e5e2100ffe4356242ec2579"
           }
         ]
       }
@@ -16760,18 +17116,9 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 21 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "71ab18b68a4e7e803dac6d4ab739bdd16f5bc4c5a281b4141488959fd499d72c"
-          },
           {
             "name": "quote-check",
             "result": "pass",
@@ -16780,6 +17127,15 @@
             "at": "2026-12-29T03:16:21Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 14",
             "quotes_sha256": "c2f5dfe483fbb9f04faff5f1e8cbab8056436fc76f80997e906ed62857cc3a8e"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 21 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "71ab18b68a4e7e803dac6d4ab739bdd16f5bc4c5a281b4141488959fd499d72c"
           }
         ]
       }
@@ -16816,18 +17172,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 22 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "a52e9bc51250c4fd4aa866682ce707fe9fdf72bf17bb4809ac209ac5f90ace78"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -16837,6 +17184,34 @@
             "notes": "GCSE Biology teaches that the thyroid gland secretes thyroxine, which increases basal metabolic rate, and explaining thyroxine’s role includes understanding BMR as the body’s energy use for essential functions at rest. (chatcmpl-F0HyqBzOYTW9Jzfc4J59MP6kinrsL)",
             "statement_sha256": "a52e9bc51250c4fd4aa866682ce707fe9fdf72bf17bb4809ac209ac5f90ace78",
             "scope_quote_sha256": "67c175e21a3292109cdc36aab83b260e1f6097834dc0673bff737529b07fe940"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Thyroxine from the thyroid gland increasing basal metabolic rate (energy use for essential functions at rest) accurately explains its Higher-tier role. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "a52e9bc51250c4fd4aa866682ce707fe9fdf72bf17bb4809ac209ac5f90ace78",
+            "scope_quote_sha256": "67c175e21a3292109cdc36aab83b260e1f6097834dc0673bff737529b07fe940"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:44Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "e98897da0987af5836aedac21a22ae64f75d9020e3d93f3cbcb22685fa6c8d40"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 22 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "a52e9bc51250c4fd4aa866682ce707fe9fdf72bf17bb4809ac209ac5f90ace78"
           }
         ]
       }
@@ -16885,18 +17260,9 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 23 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "8b87439d47220e43f80b77ce41779284dc97ab510bab9243a936d93a9bdeccf7"
-          },
           {
             "name": "quote-check",
             "result": "pass",
@@ -16905,6 +17271,15 @@
             "at": "2026-12-29T03:16:21Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 14",
             "quotes_sha256": "2f50e1f704d9230242990c7fa466c83cd5fcc6a24b054e9a7ff5a2299a820afd"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 23 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "8b87439d47220e43f80b77ce41779284dc97ab510bab9243a936d93a9bdeccf7"
           }
         ]
       }
@@ -16942,18 +17317,9 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 24 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "4c497fb67813b5f06995bb24162625e2ba1088a3ea09e133b2180b3b90cc466c"
-          },
           {
             "name": "quote-check",
             "result": "pass",
@@ -16962,6 +17328,15 @@
             "at": "2026-12-29T03:16:22Z",
             "notes": "citation 1: found; citation 2: found on page 14",
             "quotes_sha256": "f4878c9d578cee7bb0345813bc486e3c1f62d988c767c644bcbf224655290969"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 24 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "4c497fb67813b5f06995bb24162625e2ba1088a3ea09e133b2180b3b90cc466c"
           }
         ]
       }
@@ -17010,18 +17385,9 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 25 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "d077dc5effab9e6dc52f18b015e51f3c0533656093e6a68dfd3af647c01679fd"
-          },
           {
             "name": "quote-check",
             "result": "pass",
@@ -17030,6 +17396,15 @@
             "at": "2026-12-29T03:16:23Z",
             "notes": "citation 1: found; citation 2: found; citation 3: found on page 14",
             "quotes_sha256": "36950557ba985fd504ca76291261a15c13de7b6ca364b47f4e3a6cfc1a9abf55"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 25 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "d077dc5effab9e6dc52f18b015e51f3c0533656093e6a68dfd3af647c01679fd"
           }
         ]
       }
@@ -17066,18 +17441,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 26 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "e7bb9870a8ddd046a41f1c0b5e97c2f8e2760b174654bd3665faf0a7b55f5aca"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -17087,6 +17453,34 @@
             "notes": "At GCSE level adrenaline is taught as the fight-or-flight hormone that increases heart rate and boosts blood flow to muscles and the brain so more oxygen and glucose are delivered, which is part of explaining its role in the body. (chatcmpl-F0HysIJBiI9e4GH1UJGM3GX8YfRYE)",
             "statement_sha256": "e7bb9870a8ddd046a41f1c0b5e97c2f8e2760b174654bd3665faf0a7b55f5aca",
             "scope_quote_sha256": "67c175e21a3292109cdc36aab83b260e1f6097834dc0673bff737529b07fe940"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Adrenaline raising heart rate and boosting oxygen and glucose delivery to muscles and the brain accurately explains its Higher-tier fight-or-flight role. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "e7bb9870a8ddd046a41f1c0b5e97c2f8e2760b174654bd3665faf0a7b55f5aca",
+            "scope_quote_sha256": "67c175e21a3292109cdc36aab83b260e1f6097834dc0673bff737529b07fe940"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:45Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "e98897da0987af5836aedac21a22ae64f75d9020e3d93f3cbcb22685fa6c8d40"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 26 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "e7bb9870a8ddd046a41f1c0b5e97c2f8e2760b174654bd3665faf0a7b55f5aca"
           }
         ]
       }
@@ -17124,18 +17518,9 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 27 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "ccdbf9a0f82d872da38f57e0da025a5862e59aadb0d94b5d459ce55c4c09c7d6"
-          },
           {
             "name": "quote-check",
             "result": "pass",
@@ -17144,6 +17529,15 @@
             "at": "2026-12-29T03:16:24Z",
             "notes": "citation 1: found; citation 2: found on page 14",
             "quotes_sha256": "a410c040453f06058e26a4135014466da15407adcc1eddb75870f5d493338ba0"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 27 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "ccdbf9a0f82d872da38f57e0da025a5862e59aadb0d94b5d459ce55c4c09c7d6"
           }
         ]
       }
@@ -17180,18 +17574,9 @@
         ]
       },
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
-          {
-            "name": "human-approval",
-            "result": "pass",
-            "tool": "human:owner",
-            "tool_version": "sign-off 2026-12-29",
-            "at": "2026-12-29T03:15:01Z",
-            "notes": "Owner approval in the lead session, 2026-12-29, of number 28 in a numbered list of twenty-eight, in this exact wording.",
-            "statement_sha256": "387f1e7014f975c71c5ec61852610433c7fe190153701d2cd3e372dc7713cb2b"
-          },
           {
             "name": "model-fact-check:openai",
             "result": "pass",
@@ -17201,6 +17586,34 @@
             "notes": "At GCSE level this is a standard explanation of homeostasis: keeping the internal environment stable allows enzymes and cells to function properly, so it is directly covered by explaining the importance of maintaining a constant internal environment. (chatcmpl-F0HyusJq1BMlCUZ0iKXxTAYk4FEfx)",
             "statement_sha256": "387f1e7014f975c71c5ec61852610433c7fe190153701d2cd3e372dc7713cb2b",
             "scope_quote_sha256": "4ed4a7ba57de56e74e79b8953b77a751132d26b7b6fc10b38819c6108229d2c8"
+          },
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "not stated",
+            "at": "2026-12-29T03:24:23Z",
+            "notes": "Keeping internal conditions relatively constant so enzymes and cells can function properly accurately explains the importance of homeostasis. (Asked by the owner in the Gemini app, in one message with nineteen other statements and the same two questions as the tool; the message did not mention any approval.)",
+            "statement_sha256": "387f1e7014f975c71c5ec61852610433c7fe190153701d2cd3e372dc7713cb2b",
+            "scope_quote_sha256": "4ed4a7ba57de56e74e79b8953b77a751132d26b7b6fc10b38819c6108229d2c8"
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-fact-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-29T03:25:46Z",
+            "notes": "citation 1: found on page 14",
+            "quotes_sha256": "6f9f522313186eb5268cefbd6f789c90baa04a6d533974c88838b82067b64479"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T03:15:01Z",
+            "notes": "Owner approval in the lead session, 2026-12-29, of number 28 in a numbered list of twenty-eight, in this exact wording.",
+            "statement_sha256": "387f1e7014f975c71c5ec61852610433c7fe190153701d2cd3e372dc7713cb2b"
           }
         ]
       }

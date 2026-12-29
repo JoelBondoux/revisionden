@@ -1,8 +1,10 @@
-// The real GCSE Biology fact table (S8): 206 rows. The first 171 were reviewed by the owner in three batches
+// The real GCSE Biology fact table (S8): 234 rows. The first 171 were reviewed by the owner in three batches
 // and model-checked on 2026-12-09 (docs/drafts/biology-fact-rows-model-check.md). The owner's
 // approvals were recorded by the lead on 2026-12-09, never by a build session. Nine rows were
 // added and two reworded on 2026-12-28 from the owner's reviews of the question sets, and 26 more
-// (the nervous system, reflexes, the eye and photosynthesis) later that day: 174 rows are verified; the 28 held NHS-cited rows and the four USGS rows stay draft.
+// (the nervous system, reflexes, the eye and photosynthesis) later that day. Another 28 (light
+// in the eye, photosynthesis, the brain, hormones and homeostasis) came on 2026-12-29: 202 rows are
+// verified; the 28 held NHS-cited rows and the four USGS rows stay draft.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -13,10 +15,11 @@ import { factHash, quotesHash, usableFactRows } from './fact-tables.mjs';
 const USGS_ROWS = [100, 107, 108, 109];
 // Reworded after they were verified, so they are at version 2.
 const REWORDED_ROWS = [51, 53];
-// Added or reworded on 2026-12-28; Gemini was asked by hand in its own app, not through the tool.
+// Added or reworded on 2026-12-28 and 2026-12-29; Gemini was asked by hand in its own app, not through the tool.
 const ASKED_BY_HAND = [
   51, 53, 177, 178, 179, 180, 181, 182, 183, 184, 185, 190, 191, 192, 193, 194, 195, 196, 198, 199,
-  200, 203, 204, 205, 206, 207, 208, 209, 210, 211,
+  200, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220,
+  221, 223, 224, 225, 226, 227, 228, 231, 233, 237, 239,
 ];
 
 const CONTENT = join(dirname(fileURLToPath(import.meta.url)), '../../content');
@@ -45,15 +48,15 @@ test('the biology fact table is valid content', async () => {
   assert.deepEqual(await validateContent(content, {}), []);
 });
 
-test('it has 206 rows: 12 stated by the DfE, 48 by another official source, 146 curriculum-cited', () => {
-  assert.equal(rows.length, 206);
+test('it has 234 rows: 12 stated by the DfE, 56 by another official source, 166 curriculum-cited', () => {
+  assert.equal(rows.length, 234);
   assert.deepEqual(
     count(rows, (r) => r.source_route),
-    { official: 48, curriculum: 146, dfe: 12 },
+    { official: 56, curriculum: 166, dfe: 12 },
   );
   assert.deepEqual(
     count(rows, (r) => r.tier),
-    { foundation: 197, higher: 9 },
+    { foundation: 214, higher: 20 },
   );
 });
 
@@ -68,7 +71,7 @@ test("every row carries the owner's approval of its present wording, recorded by
   }
 });
 
-test('174 rows are verified; the 28 held NHS rows and the four USGS rows stay draft and unusable', () => {
+test('202 rows are verified; the 28 held NHS rows and the four USGS rows stay draft and unusable', () => {
   const draft = rows.filter((r) => r.verification.status === 'draft');
   assert.deepEqual(
     draft.map((r) => r.draft_row),
@@ -76,7 +79,7 @@ test('174 rows are verified; the 28 held NHS rows and the four USGS rows stay dr
   );
   assert.equal(draft.length, 32);
   const verified = rows.filter((r) => r.verification.status === 'verified');
-  assert.equal(verified.length, 174);
+  assert.equal(verified.length, 202);
   assert.deepEqual(
     // Only this table: other subjects' fact tables have their own tests.
     usableFactRows({ factTables: [table] }).map((r) => r.id),
@@ -86,9 +89,9 @@ test('174 rows are verified; the 28 held NHS rows and the four USGS rows stay dr
 
 test('each row keeps the number the owner read it under, and the five dropped rows are not here', () => {
   const numbers = rows.map((r) => r.draft_row);
-  assert.equal(new Set(numbers).size, 206);
+  assert.equal(new Set(numbers).size, 234);
   for (const dropped of [9, 64, 67, 121, 122]) assert.ok(!numbers.includes(dropped), `${dropped}`);
-  assert.ok(numbers.every((n) => n >= 1 && n <= 211));
+  assert.ok(numbers.every((n) => n >= 1 && n <= 239));
   for (const r of rows) {
     assert.ok(r.id.startsWith(`${r.topic.replace('gcse-biology-', 'gcse-biology-fact-')}-`), r.id);
   }
@@ -177,4 +180,22 @@ test('the rows that were re-cited or reworded keep their earlier version on reco
     'An antibody is specific: it works against one antigen and not against others.',
   );
   assert.match(reworded.superseded[0].statement, /one kind of pathogen/);
+});
+
+test('the eight questions that were waiting for a fact now rest on it', () => {
+  const waiting = {
+    '3-2-7-0103': '5-1-2-002',
+    '4-1-3-0101': '4-1-3-006',
+    '4-1-3-0102': '4-1-3-007',
+    '4-1-4-0103': '4-1-4-004',
+    '5-1-1-0102': '5-1-1-004',
+    '5-1-1-0103': '5-1-1-005',
+    '5-1-2-0101': '5-1-2-002',
+    '5-1-2-0103': '5-1-2-002',
+  };
+  const items = new Map(content.items.map((i) => [i.data.id, i.data]));
+  for (const [item, fact] of Object.entries(waiting)) {
+    const relies = items.get(`gcse-biology-${item}`).relies_on_facts;
+    assert.ok(relies.includes(`gcse-biology-fact-${fact}`), item);
+  }
 });
