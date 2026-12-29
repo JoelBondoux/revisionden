@@ -29,7 +29,8 @@ four skills, reworked from `gcse-fr-nouns-articles-01` to `-04`: "l’" before a
 multiple choice.
 
 The DfE line gives each rule. The example words, their genders and their meanings are the writer's, so every
-question needs the owner's approval. A missing accent is accepted ("gateaux"); a wrong article or ending
+question needed the owner's approval: given for all 12 on 2026-12-29, a `human-approval` check on each. They
+stay draft until the rest of the verification pipeline runs. A missing accent is accepted ("gateaux"); a wrong article or ending
 is not.
 
 ## Set 2: adjectives

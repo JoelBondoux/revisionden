@@ -58,6 +58,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:10Z",
           "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -113,6 +121,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:10Z",
           "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -167,6 +183,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:10Z",
           "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -221,6 +245,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:08Z",
           "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -240,7 +272,7 @@
     },
     "marks": 1,
     "hint": "Nouns ending in -eu follow the same rule as nouns ending in -eau.",
-    "explanation": "Nouns ending in -eu add -x in the plural, so “un jeu” becomes “des jeux”.",
+    "explanation": "Most nouns ending in -eu add -x in the plural, so “un jeu” becomes “des jeux”.",
     "source_ref": "DfE GCSE French subject content, Annex A",
     "checked_by": ["author"],
     "citations": [
@@ -276,6 +308,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:08Z",
           "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -330,6 +370,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:08Z",
           "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -347,7 +395,7 @@
       "accepted": ["du", "du piano", "je joue du piano"]
     },
     "marks": 1,
-    "hint": "After “jouer” with an instrument, use the masculine word for “some”.",
+    "hint": "After “jouer” with an instrument, use the word that “de” and “le” make when they join.",
     "explanation": "Use “du”, “de la” or “de l’” after “jouer” with an instrument. “Piano” is masculine, so it is “Je joue du piano.”",
     "source_ref": "DfE GCSE French subject content, Annex A",
     "checked_by": ["author"],
@@ -384,6 +432,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:11Z",
           "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -438,6 +494,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:11Z",
           "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -498,6 +562,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:11Z",
           "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -521,7 +593,7 @@
       "option": 2
     },
     "marks": 1,
-    "hint": "After “ne … pas”, the word “un” changes to one short word that is the same for every noun.",
+    "hint": "After “ne … pas”, the word “un” changes to one short word that is the same for masculine and feminine nouns.",
     "explanation": "After a negative such as “ne … pas”, “un” and “une” become “de”: “Je n’ai pas de frère.”",
     "source_ref": "DfE GCSE French subject content, Annex A",
     "checked_by": ["author"],
@@ -558,6 +630,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:09Z",
           "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -612,6 +692,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:09Z",
           "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }
@@ -677,6 +765,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:01:09Z",
           "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:33:19Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, with three wording changes (0202 explanation, 0301 hint, 0401 hint) and a request that 0101 and 0403 accept straight and curly apostrophes, 0101 a missing accent and 0403 the whole “d’animaux”. All are applied."
         }
       ]
     }

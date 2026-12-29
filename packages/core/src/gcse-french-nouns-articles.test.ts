@@ -18,7 +18,7 @@ const marked = (id: string, typed: string): boolean => {
 // Straight and curly apostrophes both count. A missing accent is forgiven: many keyboards make
 // accents hard to type, and these questions test articles and plurals.
 const RIGHT: Record<string, string[]> = {
-  '0101': ['l’école', "l'école", "L'École", "l'ecole", "l' école"],
+  '0101': ['l’école', "l'école", "L'École", "l'ecole", 'l’ecole', "l' école"],
   '0103': ['les amis', 'Les amis', 'les amis.'],
   '0201': ['cadeaux', 'Cadeaux', 'deux cadeaux'],
   '0203': ['gâteaux', 'gateaux', 'trois gâteaux'],

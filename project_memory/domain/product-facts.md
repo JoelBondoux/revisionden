@@ -654,7 +654,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - GCSE French (S10, 2026-12-29): topic list `content/topic-trees/gcse-french-aqa.json` (4 units, 9
   topics) built from the DfE subject content, with AQA as a label only. Set 1, nouns and articles: 12 draft
   items in `content/items/gcse-french/nouns-articles.json`, reworked from 4 drafts in pull request 1131,
-  waiting for the owner's approval. A missing accent is accepted in typed answers; a wrong article or
+  approved by the owner on 2026-12-29; they stay draft until the rest of the verification pipeline runs. A missing accent is accepted in typed answers; a wrong article or
   ending is not. Record: `docs/sourcing/gcse-french.md`.
   - Set 2, adjectives: 12 draft items in `content/items/gcse-french/adjectives.json`, waiting for the
     owner's approval. `scripts/content/gcse-french-set.mjs` holds the checks every French set runs.
