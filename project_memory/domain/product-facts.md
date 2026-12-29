@@ -656,8 +656,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   items in `content/items/gcse-french/nouns-articles.json`, reworked from 4 drafts in pull request 1131,
   approved by the owner on 2026-12-29; they stay draft until the rest of the verification pipeline runs. A missing accent is accepted in typed answers; a wrong article or
   ending is not. Record: `docs/sourcing/gcse-french.md`.
-  - Set 2, adjectives: 12 draft items in `content/items/gcse-french/adjectives.json`, waiting for the
-    owner's approval.
+  - Set 2, adjectives: 12 draft items in `content/items/gcse-french/adjectives.json`, approved by
+    the owner on 2026-12-29.
   - Set 3, pronouns and negatives: 12 draft items in `content/items/gcse-french/pronouns.json`, approved by
     the owner on 2026-12-29. “Y” and “en” are Higher only (provisional flag).
   - Set 4, present and future: 12 draft items in `content/items/gcse-french/present-future.json`, approved
