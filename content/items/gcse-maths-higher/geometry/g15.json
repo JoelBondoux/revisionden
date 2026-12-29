@@ -8,7 +8,8 @@
     "learning_point": "gcse-maths-h-g15-lp-bearings",
     "expected_seconds": 40,
     "prompt": "The bearing of B from A is 070°. Work out the bearing of A from B.",
-    "answer": { "value": "250", "unit": "°" },
+    "diagram_ref": "gcse-maths-h-g15-0101-diagram",
+    "answer": { "value": "250", "unit": "°", "bearing": true },
     "verify": { "expression": "70 + 180" },
     "marks": 1,
     "explanation": "The bearing back the other way differs by 180°: 070° + 180° = 250°.",
@@ -108,8 +109,8 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g15-lp-bearings",
     "expected_seconds": 40,
-    "prompt": "The bearing of Q from P is 215°. Work out the bearing of P from Q.",
-    "answer": { "value": "35", "unit": "°" },
+    "prompt": "The bearing of Q from P is 215°. Work out the bearing of P from Q. Give your answer as a three-figure bearing.",
+    "answer": { "value": "35", "unit": "°", "bearing": true },
     "verify": { "expression": "215 - 180" },
     "marks": 1,
     "explanation": "The back bearing differs by 180°: 215° - 180° = 035°.",
@@ -175,22 +176,6 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:20Z",
-          "notes": "model answered \"035°\"; expected \"35\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:21Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
@@ -210,7 +195,7 @@
     "learning_point": "gcse-maths-h-g15-lp-bearings",
     "expected_seconds": 20,
     "prompt": "A ship sails due south. What is its bearing?",
-    "answer": { "value": "180", "unit": "°" },
+    "answer": { "value": "180", "unit": "°", "bearing": true },
     "verify": { "expression": "180" },
     "marks": 1,
     "explanation": "Bearings are measured clockwise from north. South is a half turn from north: 180°.",

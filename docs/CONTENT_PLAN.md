@@ -192,7 +192,8 @@ Shared definitions live in `content/schemas/common.schema.json`.
   CI checks this against the base branch.
 - **Diagrams** (`content/diagrams/`, `diagram.schema.json`): SVG drawn by code from verified
   `data`, with alt text, citations and verification. AI-generated and raster images are refused.
-  Items point at them with `diagram_ref`.
+  Items point at them with `diagram_ref`. Written by `pnpm content:diagrams` from the sets in
+  `scripts/content/diagrams/sets/`; the drawing rules are in `docs/DIAGRAMS.md`.
 - **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
   program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
   for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
@@ -272,6 +273,13 @@ and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative at
 `content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
 yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
 from the owner-approved formula rows, and atom economy from the owner-approved equations).
+
+## GCSE French (AQA; built from the DfE subject content)
+
+`content/topic-trees/gcse-french-aqa.json` (4 units, 9 topics) and
+eight sets of draft questions in `content/items/gcse-french/` (nouns and articles, adjectives, pronouns
+and negatives, present and future, past tenses, conditional, commands and passive, vowel sounds, and
+consonant sounds and word families), all approved by the owner on 2026-12-29. Record: [`sourcing/gcse-french.md`](sourcing/gcse-french.md). Still `draft`.
 
 ## A-Level Computer Science (OCR H446)
 

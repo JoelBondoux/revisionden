@@ -1,0 +1,818 @@
+[
+  {
+    "id": "gcse-fr-perfect-imperfect-0101",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-perfect-tense",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Finir” means “to finish”. Fill the gap to say “I finished my homework”: “J’ai ___ mes devoirs.”",
+    "answer": {
+      "accepted": [
+        "fini",
+        "j’ai fini",
+        "j'ai fini",
+        "j’ai fini mes devoirs",
+        "j'ai fini mes devoirs",
+        "fini mes devoirs"
+      ]
+    },
+    "marks": 1,
+    "hint": "Most -ir verbs just lose one letter after “ai” to talk about the past.",
+    "explanation": "The perfect tense here is “ai” and a past participle. Most -ir verbs drop the -r: “J’ai fini mes devoirs.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Perfect tense, as equivalent of the English simple past (I walked, he went) and present perfect (I have walked, he has gone)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0102",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-perfect-tense",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Choisir” means “to choose”. What does “Elle a choisi un livre” mean?",
+    "options": [
+      "She is choosing a book.",
+      "She chooses a book.",
+      "She will choose a book.",
+      "She has chosen a book."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "“A” with “choisi” shows that the choosing is finished.",
+    "explanation": "“Elle a choisi” is the perfect tense, for something finished. It means “she has chosen” or “she chose”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Perfect tense, as equivalent of the English simple past (I walked, he went) and present perfect (I have walked, he has gone)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0103",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-perfect-tense",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“J’ai regardé” can be translated in two ways. One is “I watched”. Fill the gap with one word for the other: “I ___ watched”.",
+    "answer": {
+      "accepted": ["have", "i have", "have watched", "i have watched"]
+    },
+    "marks": 1,
+    "hint": "Look at “ai”, which comes from “avoir”. What does “avoir” mean?",
+    "explanation": "The French perfect tense covers both English forms: “I watched” and “I have watched”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Perfect tense, as equivalent of the English simple past (I walked, he went) and present perfect (I have walked, he has gone)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0201",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-irregular-participles",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Faire” means “to make” or “to do”. Fill the gap to say “I made a cake”: “J’ai ___ un gâteau.”",
+    "answer": {
+      "accepted": [
+        "fait",
+        "j’ai fait",
+        "j'ai fait",
+        "j’ai fait un gâteau",
+        "j'ai fait un gâteau",
+        "j’ai fait un gateau",
+        "j'ai fait un gateau",
+        "fait un gâteau",
+        "fait un gateau"
+      ]
+    },
+    "marks": 1,
+    "hint": "“Faire” has an irregular past participle. It is four letters long and ends in a silent -t.",
+    "explanation": "The past participle of “faire” is irregular: “J’ai fait un gâteau.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Irregular past participles of three very high frequency irregular verbs (été, eu, fait).",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:13Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0202",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-irregular-participles",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Avoir” means “to have”. Which word completes “J’ai ___ un problème.” (I had a problem.)?",
+    "options": ["avu", "eu", "été", "ai"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "“Avoir” has a very short, irregular past participle. Do not mix it up with the one from “être”.",
+    "explanation": "The past participle of “avoir” is “eu”, so “I had” is “j’ai eu”. “Été” comes from “être”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Irregular past participles of three very high frequency irregular verbs (été, eu, fait).",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:13Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0203",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-irregular-participles",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Être” means “to be”. Fill the gap to say “He has been ill”: “Il a ___ malade.”",
+    "answer": {
+      "accepted": [
+        "été",
+        "ete",
+        "a été",
+        "a ete",
+        "il a été",
+        "il a ete",
+        "il a été malade",
+        "il a ete malade",
+        "été malade",
+        "ete malade"
+      ]
+    },
+    "marks": 1,
+    "hint": "The past participle of “être” looks the same as the French word for “summer”.",
+    "explanation": "The past participle of “être” is irregular: “Il a été malade.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Irregular past participles of three very high frequency irregular verbs (été, eu, fait).",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:13Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0301",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-imperfect-tense",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Quand j’avais six ans, je jouais au foot.” Fill the gap with two words: “When I was six, I ___ play football.”",
+    "answer": {
+      "accepted": [
+        "used to",
+        "i used to",
+        "used to play",
+        "i used to play",
+        "i used to play football",
+        "used to play football"
+      ]
+    },
+    "marks": 1,
+    "hint": "“Je jouais” describes a habit in the past, something that happened again and again.",
+    "explanation": "The imperfect tense can describe a past habit, so “je jouais” means “I used to play”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Imperfect for habitual (only for equivalent of English ‘used to + verb’) and ongoing (BE + ing) functions.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:15Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0302",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-imperfect-tense",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Regarder” means “to watch”. How do you say “I was watching TV” in French?",
+    "options": [
+      "Je regardais la télé.",
+      "J’ai regardé la télé.",
+      "Je regarde la télé.",
+      "Je vais regarder la télé."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "“Was watching” is an action in progress in the past. Look for an ending that shows this, with no “ai”.",
+    "explanation": "The imperfect tense shows something that was going on: “Je regardais la télé.” “J’ai regardé” means “I watched”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Imperfect for habitual (only for equivalent of English ‘used to + verb’) and ongoing (BE + ing) functions.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:15Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0303",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-imperfect-tense",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "“Habiter” means “to live”. Fill the gap to say “Before, I used to live in Lyon”: “Avant, j’___ à Lyon.”",
+    "answer": {
+      "accepted": [
+        "habitais",
+        "j’habitais",
+        "j'habitais",
+        "j’habitais à lyon",
+        "j'habitais à lyon",
+        "avant, j’habitais à lyon",
+        "avant, j'habitais à lyon",
+        "avant j’habitais à lyon",
+        "avant j'habitais à lyon",
+        "habitais à lyon",
+        "j’habitais a lyon",
+        "j'habitais a lyon",
+        "avant, j’habitais a lyon",
+        "avant, j'habitais a lyon",
+        "avant j’habitais a lyon",
+        "avant j'habitais a lyon",
+        "habitais a lyon"
+      ]
+    },
+    "marks": 1,
+    "hint": "“Used to” needs the imperfect tense. The ending for “je” is -ais.",
+    "explanation": "For a past habit or state, use the imperfect tense. Take off -er and add -ais after “je”: “j’habitais”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Imperfect for habitual (only for equivalent of English ‘used to + verb’) and ongoing (BE + ing) functions.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:15Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed. The full phrase without the accent on “à” is now also accepted."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0401",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-depuis",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "How do you say “I have lived here for three years” in French, if you still live here?",
+    "options": [
+      "J’ai habité ici depuis trois ans.",
+      "J’habitais ici depuis trois ans.",
+      "J’habite ici depuis trois ans.",
+      "J’habite ici pour trois ans."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "You still live here, so French treats it as happening now.",
+    "explanation": "With “depuis”, French uses the present tense for something that is still going on: “J’habite ici depuis trois ans.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Inflectional morphology (page 18; PDF page 18)",
+        "quote": "Present tense with depuis",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:17Z",
+          "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0402",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-depuis",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap with one word to say “I have been learning French for two years”: “J’apprends le français ___ deux ans.”",
+    "answer": {
+      "accepted": ["depuis", "depuis deux ans"]
+    },
+    "marks": 1,
+    "hint": "This word can mean “for” or “since” when something is still going on. It is not “pour”.",
+    "explanation": "Use “depuis” with the present tense for something that started in the past and is still going on.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Inflectional morphology (page 18; PDF page 18)",
+        "quote": "Present tense with depuis",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:17Z",
+          "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0403",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-depuis",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "“Jouer” means “to play”. Fill the gap with one word to say “She has been playing tennis since 2020”: “Elle ___ au tennis depuis 2020.”",
+    "answer": {
+      "accepted": ["joue", "elle joue", "elle joue au tennis", "elle joue au tennis depuis 2020"]
+    },
+    "marks": 1,
+    "hint": "She still plays now. Which tense does French use with “depuis” when something is still going on?",
+    "explanation": "“Depuis” takes the present tense when something is still going on, so “has been playing” is just “joue”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Inflectional morphology (page 18; PDF page 18)",
+        "quote": "Present tense with depuis",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 5, 2026-12-29",
+          "at": "2026-12-29T18:58:05Z",
+          "notes": "Reworked from draft gcse-fr-perfect-imperfect-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:17Z",
+          "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+        }
+      ]
+    }
+  }
+]
