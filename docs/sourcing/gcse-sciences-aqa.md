@@ -494,6 +494,21 @@ Three points are not in a verified row yet. The owner approved these exact state
 **Gap:** DfE-B5.1.4, factors limiting the rate together (Higher only), has no fact rows yet, so it has no
 questions.
 
+## Chemistry set 1: atomic structure
+
+**16 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/atomic-structure/`:
+DfE-C1.1.1 (3), 1.1.3 (4), 1.1.4 (3) and 1.1.5 (6: three on atoms and isotopes, three on ions). They
+replace eight drafts made with another AI tool (pull request 1131, not merged). The owner approved the questions and their facts on 2026-12-29.
+
+- DfE-C1.1.1 states its own facts (charge of the nucleus and electrons, size and mass of the nucleus),
+  so its questions rest on that line alone.
+- The other lines name their topic without stating the facts. The facts are 12 new draft rows (31 to 42) in `content/fact-tables/gcse-chemistry.json`, curriculum route. They still need the two model checks and the fact quote check, so no item that names one can be verified yet.
+- Every citation is copied word for word from the topic tree, whose quotes were checked on 2026-12-08,
+  and a test keeps them the same. The quote check of the items themselves has not been run: the
+  session that wrote them could not reach the DfE document.
+- The model atom (nucleus 2 mm, atom 10 000 times as wide) is made up for the question. Atomic numbers
+  and mass numbers are given in the questions.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

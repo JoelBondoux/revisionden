@@ -426,8 +426,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `atom-economy-one-product`); two give whole numbers (4 items); three do not end as decimals,
   so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
   exactly, none on a rounding boundary). A template can set its own `count` of items.
-- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 29
-  rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 12
+  draft rows on atomic structure (31 to 42, approved by the owner on 2026-12-29, model and quote checks still to run) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
@@ -614,6 +614,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     2026-12-29, a `human-approval` check on each; they stay draft until the rest of the verification
     pipeline runs. With these, 43 of the 123 physics leaves have questions. Typical values used: free fall about
     9.8 m/s² (9.6 to 10 is marked right), walking about 1.3 m/s, cycling 4.5 to 6.7 m/s.
+- GCSE Chemistry questions written by hand (from 2026-12-29) rework the 55 chemistry drafts of pull
+  request 1131 in small sets, under the same rules as the biology sets. A fact the DfE line does not
+  state goes in as a draft row of the chemistry fact table for the owner to approve.
+  `scripts/content/gcse-chemistry-set.mjs` holds the checks every chemistry set runs.
+  - Set 1, atomic structure: 16 draft items in `content/items/gcse-chemistry/atomic-structure/` on
+    leaves `gcse-chemistry-1-1-1` (3), `-1-1-3` (4), `-1-1-4` (3) and `-1-1-5` (6), with fact rows 31 to 42. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
 - GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
   drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on
   2026-12-27 to fix its science and French questions and leave out its other five subjects). They
