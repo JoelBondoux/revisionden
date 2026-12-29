@@ -4,6 +4,7 @@ export * from './area-model';
 export * from './pilot-lesson';
 export * as moveCards from './move-cards';
 export * as linePlotter from './line-plotter';
+export * as outcomeGrid from './outcome-grid';
 export * as barModel from './bar-model';
 export * as factorGrid from './factor-grid';
 export * as percentBar from './percent-bar';

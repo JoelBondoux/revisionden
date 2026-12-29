@@ -1,6 +1,6 @@
 # Reusable puzzle types (J18)
 
-Six puzzle types a builder can reuse across many topics. Each is one interaction with
+Seven puzzle types a builder can reuse across many topics. Each is one interaction with
 the numbers supplied by a verified item, so one build serves many lessons. Topic ids and titles
 come from `content/topic-trees/gcse-maths-edexcel-1ma1-higher.json`. "Fits" means the puzzle can
 show the topic's idea; each lesson still needs its own verified items before it ships.
@@ -95,6 +95,16 @@ A ray turned about a point, with the angle read out in words and drawn as an arc
 
 G1 was listed here but left out (AP14 plan): its items are symmetry and naming choices, not
 angles to turn. G15 was left out in AP13: only two of its items fit a turner.
+
+## 7. Outcome grid
+
+Every outcome of two things happening (two dice, a coin and a dice, two spinners) in a grid of rows
+and columns. The pupil taps the outcomes the question asks for (AP16).
+
+**Fits:**
+
+- p7 Possibility spaces and combined events
+- p6, p8 and n5 (not built: each needs its own check for items that fit)
 
 ## What a builder needs from content
 
