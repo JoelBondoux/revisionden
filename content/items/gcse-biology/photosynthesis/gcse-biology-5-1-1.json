@@ -1,0 +1,233 @@
+[
+  {
+    "id": "gcse-biology-5-1-1-0101",
+    "topic": "gcse-biology-5-1-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-5-1-1-lp-process-of-photosynthesis",
+    "expected_seconds": 30,
+    "prompt": "In photosynthesis, plants use energy from light to convert carbon dioxide and one other substance into glucose and oxygen. What is the other substance?",
+    "answer": {
+      "accepted": [
+        "water",
+        "the water",
+        "it is water",
+        "it's water",
+        "it’s water",
+        "its water",
+        "H2O",
+        "the H2O",
+        "it is H2O",
+        "it's H2O",
+        "it’s H2O",
+        "its H2O",
+        "H₂O",
+        "the H₂O",
+        "it is H₂O",
+        "it's H₂O",
+        "it’s H₂O",
+        "its H₂O",
+        "liquid water",
+        "water from the soil",
+        "some water"
+      ]
+    },
+    "marks": 1,
+    "hint": "Plants take it in from the soil through their roots.",
+    "explanation": "In photosynthesis, plants use energy from light to convert carbon dioxide and water into glucose and oxygen.",
+    "relies_on_facts": ["gcse-biology-fact-5-1-1-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "describe the process of photosynthesis and describe photosynthesis as an endothermic reaction",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-1-001": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:30Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-5-1-1-0102",
+    "topic": "gcse-biology-5-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-5-1-1-lp-process-of-photosynthesis",
+    "expected_seconds": 45,
+    "prompt": "Why is photosynthesis described as an endothermic reaction?",
+    "options": [
+      "It gives out energy as heat.",
+      "It takes in carbon dioxide gas.",
+      "It takes in energy from light.",
+      "It gives out oxygen as a gas."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "“Endo” means inside. What must be taken in for photosynthesis to happen?",
+    "explanation": "An endothermic reaction takes in energy. Photosynthesis is endothermic because it takes in energy from light.",
+    "relies_on_facts": ["gcse-biology-fact-5-1-1-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "describe the process of photosynthesis and describe photosynthesis as an endothermic reaction",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-1-002": "f7e99a0ddc3822e7a5b3251a306312fd053af4fc70e84c34ef88f6b7b8658eac"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:32Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-5-1-1-0103",
+    "topic": "gcse-biology-5-1-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-5-1-1-lp-process-of-photosynthesis",
+    "expected_seconds": 60,
+    "prompt": "A plant has leaves with green parts and white parts. After a day in bright light, a leaf is tested for starch. The green parts contain starch but the white parts do not. Which substance, missing from the white parts, absorbs light for photosynthesis?",
+    "answer": {
+      "accepted": [
+        "chlorophyll",
+        "the chlorophyll",
+        "it is chlorophyll",
+        "it's chlorophyll",
+        "it’s chlorophyll",
+        "its chlorophyll",
+        "chlorophyl",
+        "the chlorophyl",
+        "it is chlorophyl",
+        "it's chlorophyl",
+        "it’s chlorophyl",
+        "its chlorophyl",
+        "chlorophill",
+        "the chlorophill",
+        "it is chlorophill",
+        "it's chlorophill",
+        "it’s chlorophill",
+        "its chlorophill",
+        "chlorophil",
+        "the chlorophil",
+        "it is chlorophil",
+        "it's chlorophil",
+        "it’s chlorophil",
+        "its chlorophil",
+        "chlorophyll pigment",
+        "green chlorophyll",
+        "chlorophylls"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is the green pigment inside chloroplasts.",
+    "explanation": "Chlorophyll in chloroplasts absorbs light for photosynthesis. The white parts have no chlorophyll, so they cannot make glucose by photosynthesis and store it as starch.",
+    "relies_on_facts": [
+      "gcse-biology-fact-5-1-1-003",
+      "gcse-biology-fact-5-1-1-001",
+      "gcse-biology-fact-1-3-4-001"
+    ],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "describe the process of photosynthesis and describe photosynthesis as an endothermic reaction",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-1-003": "749dd51bcb5caec7325432efeb08cdcbe1ee58330cafc85c695c29551538b8d4",
+        "gcse-biology-fact-5-1-1-001": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239",
+        "gcse-biology-fact-1-3-4-001": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:33Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

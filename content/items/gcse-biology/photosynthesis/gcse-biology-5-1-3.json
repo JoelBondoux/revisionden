@@ -1,0 +1,305 @@
+[
+  {
+    "id": "gcse-biology-5-1-3-0101",
+    "topic": "gcse-biology-5-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-5-1-3-lp-rate-of-photosynthesis",
+    "expected_seconds": 60,
+    "prompt": "A lamp is moved closer to some pondweed. At first, the rate of photosynthesis increases. Then the rate stays the same, even though the light keeps getting brighter. Why does the rate stop increasing?",
+    "options": [
+      "Light is still the limiting factor.",
+      "The pondweed is no longer absorbing any light.",
+      "The chlorophyll has all been used up.",
+      "Another factor is now limiting the rate."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "If more light no longer helps, what else might the pondweed need more of?",
+    "explanation": "Increasing the light intensity increases the rate only until another factor limits it. That factor could be the carbon dioxide concentration or the temperature.",
+    "relies_on_facts": ["gcse-biology-fact-5-1-3-001", "gcse-biology-fact-5-1-3-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-3-001": "db4093178edb23c18083f5e5ab8c8b748b2ae836b246ccf49c0f54959d1e09f3",
+        "gcse-biology-fact-5-1-3-004": "88043bca629913dd2243793d99c87fe5cfe6876e34c1bbae0af73059d62c10e4"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:37Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-5-1-3-0102",
+    "topic": "gcse-biology-5-1-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-5-1-3-lp-rate-of-photosynthesis",
+    "expected_seconds": 90,
+    "prompt": "The carbon dioxide concentration around a plant is increased, and all the other conditions are kept the same. The plant’s rate of oxygen production goes up from 20 cm³ per hour to 27 cm³ per hour. What is the percentage increase in the rate?",
+    "answer": { "value": "35", "unit": "%" },
+    "verify": { "expression": "(27-20)/20*100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (27 − 20) ÷ 20 (or 0.35)", "A1 for 35"],
+    "hint": "Find the increase first. Then compare it with the rate at the start.",
+    "explanation": "The increase is 27 − 20 = 7 cm³ per hour. The percentage increase is 7 ÷ 20 × 100 = 35 per cent.",
+    "relies_on_facts": ["gcse-biology-fact-5-1-3-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-3-002": "fabdfe6d8a16c1b0c325588bbc791eeaa6c6013d7b060f7fa95de7f7eeb29adc"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:38Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-5-1-3-0103",
+    "topic": "gcse-biology-5-1-3",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-5-1-3-lp-rate-of-photosynthesis",
+    "expected_seconds": 75,
+    "prompt": "A greenhouse is warm and has plenty of carbon dioxide. On a dull day, a grower switches on lamps that give out very little heat, and the plants photosynthesise faster. Which factor was limiting the rate before the lamps were switched on?",
+    "answer": {
+      "accepted": [
+        "light intensity",
+        "the light intensity",
+        "it is light intensity",
+        "it's light intensity",
+        "it’s light intensity",
+        "its light intensity",
+        "light",
+        "the light",
+        "it is light",
+        "it's light",
+        "it’s light",
+        "its light",
+        "intensity of light",
+        "the intensity of light",
+        "it is intensity of light",
+        "it's intensity of light",
+        "it’s intensity of light",
+        "its intensity of light",
+        "amount of light",
+        "the amount of light",
+        "it is amount of light",
+        "it's amount of light",
+        "it’s amount of light",
+        "its amount of light",
+        "level of light",
+        "the level of light",
+        "it is level of light",
+        "it's level of light",
+        "it’s level of light",
+        "its level of light",
+        "light level",
+        "the light level",
+        "it is light level",
+        "it's light level",
+        "it’s light level",
+        "its light level",
+        "brightness",
+        "the brightness",
+        "it is brightness",
+        "it's brightness",
+        "it’s brightness",
+        "its brightness",
+        "light intensity.",
+        "low light intensity",
+        "low light",
+        "lack of light",
+        "not enough light",
+        "intensity of the light",
+        "the intensity of the light",
+        "amount of the light",
+        "light levels",
+        "brightness of the light",
+        "the brightness of the light",
+        "the light was limiting",
+        "too little light",
+        "the lack of light"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which condition did the lamps change?",
+    "explanation": "Changing a limiting factor can increase the rate. The lamps increased the light intensity and the rate went up, so light intensity was the limiting factor.",
+    "relies_on_facts": ["gcse-biology-fact-5-1-3-004", "gcse-biology-fact-5-1-3-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-3-004": "88043bca629913dd2243793d99c87fe5cfe6876e34c1bbae0af73059d62c10e4",
+        "gcse-biology-fact-5-1-3-001": "db4093178edb23c18083f5e5ab8c8b748b2ae836b246ccf49c0f54959d1e09f3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:39Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-5-1-3-0104",
+    "topic": "gcse-biology-5-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-5-1-3-lp-rate-of-photosynthesis",
+    "expected_seconds": 60,
+    "prompt": "A plant is kept in bright light with plenty of carbon dioxide and water. When it is heated to 60 °C, photosynthesis almost stops. What is the most likely reason?",
+    "options": [
+      "The enzymes work too quickly for the plant to control.",
+      "Enzymes that photosynthesis needs are denatured.",
+      "The enzymes have all been used up in the reaction.",
+      "Light can no longer reach the leaves of the plant."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "What can happen to proteins at very high temperatures?",
+    "explanation": "Above the optimum temperature, the rate of photosynthesis falls. At very high temperatures, enzymes involved in photosynthesis can become denatured, so they no longer work.",
+    "relies_on_facts": ["gcse-biology-fact-5-1-3-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B5.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Photosynthesis (page 15)",
+        "quote": "explain the effect of temperature, light intensity and carbon dioxide concentration on the rate of photosynthesis",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-1-3-003": "066e3228496f258b713a77cc17ae30967bbf0446f6f9b7bc5bca59ceb22ea1ac"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:29:29Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:29:40Z",
+          "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
