@@ -54,6 +54,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T18:36:35Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
         }
       ]
     }
@@ -101,6 +109,14 @@
           "result": "pass",
           "at": "2026-12-29T18:36:35Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
         }
       ]
     }
@@ -157,6 +173,14 @@
           "result": "pass",
           "at": "2026-12-29T18:36:35Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
         }
       ]
     }
@@ -168,7 +192,7 @@
     "difficulty": 2,
     "learning_point": "gcse-physics-5-3-1-lp-lenses",
     "expected_seconds": 60,
-    "prompt": "Parallel rays of light travel along the axis of a concave lens and pass through it. What happens to the rays?",
+    "prompt": "Rays of light travel parallel to the axis of a concave lens and pass through it. What happens to the rays?",
     "options": [
       "They come together and meet at the principal focus of the lens.",
       "They spread out and seem to come from the principal focus.",
@@ -209,6 +233,14 @@
           "result": "pass",
           "at": "2026-12-29T18:36:35Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
         }
       ]
     }
@@ -220,7 +252,7 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-5-3-1-lp-lenses",
     "expected_seconds": 90,
-    "prompt": "Rays of light travelling along the axis of a convex lens meet 12 cm from the centre of the lens. An object is then placed 8 cm from the lens. Is the image of the object real or virtual?",
+    "prompt": "Rays of light travelling parallel to the axis of a convex lens meet 12 cm from the centre of the lens. An object is then placed 8 cm from the lens. Is the image of the object real or virtual?",
     "answer": {
       "accepted": [
         "virtual",
@@ -264,6 +296,14 @@
           "result": "pass",
           "at": "2026-12-29T18:36:35Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
         }
       ]
     }
@@ -285,7 +325,12 @@
         "it's convex",
         "it’s convex",
         "the lens is convex",
-        "it is a convex lens"
+        "it is a convex lens",
+        "converging",
+        "a converging lens",
+        "converging lens",
+        "it is converging",
+        "it is a converging lens"
       ]
     },
     "marks": 1,
@@ -319,6 +364,14 @@
           "result": "pass",
           "at": "2026-12-29T18:36:35Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
         }
       ]
     }

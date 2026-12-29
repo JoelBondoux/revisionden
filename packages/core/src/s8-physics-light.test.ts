@@ -83,3 +83,39 @@ describe('GCSE physics light, colour and radiation questions, as a student types
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(expected);
   });
 });
+
+// The owner's list of answers to accept, 2026-12-29.
+describe('GCSE physics light, colour and radiation questions, every form the owner asked for', () => {
+  const OWNER: Record<string, string[]> = {
+    'gcse-physics-5-3-1-0103': ['bends away from the normal', 'it bends away from the normal'],
+    'gcse-physics-5-3-1-0106': ['converging', 'converging lens', 'a converging lens'],
+    'gcse-physics-5-5-2-0104': [
+      'falls',
+      'it falls',
+      'decreases',
+      'it decreases',
+      'drops',
+      'it drops',
+      'cools',
+      'it cools',
+      'gets lower',
+      'it gets lower',
+      'goes down',
+      'it goes down',
+      'gets colder',
+      'it gets colder',
+      'cools down',
+      'it cools down',
+    ],
+  };
+  it.each(Object.entries(OWNER).flatMap(([id, typed]) => typed.map((t) => [id, t] as const)))(
+    '%s: marks "%s" right',
+    (id, typed) => {
+      expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
+    },
+  );
+  it('marks "diverging" wrong for the lens that makes an image on paper', () => {
+    const key = answerOf('gcse-physics-5-3-1-0106') as ShortAnswerKey;
+    expect(markShortAnswer(key, 'diverging').correct).toBe(false);
+  });
+});

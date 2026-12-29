@@ -6,7 +6,7 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-5-5-2-lp-radiation-balance",
     "expected_seconds": 120,
-    "prompt": "Each second, a metal plate in sunlight absorbs 520 J of radiation and emits 380 J. No energy is transferred in any other way. Calculate how much energy the plate gains in 60 s. Give your answer in joules (J).",
+    "prompt": "Each second, a metal plate in sunlight absorbs 520 J of radiation and emits 380 J. Assume that both rates stay the same and that no energy is transferred in any other way. Calculate how much energy the plate gains in 60 s. Give your answer in joules (J).",
     "answer": {
       "value": "8400",
       "unit": "J"
@@ -54,6 +54,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T18:36:35Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
         }
       ]
     }
@@ -106,6 +114,14 @@
           "result": "pass",
           "at": "2026-12-29T18:36:35Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
         }
       ]
     }
@@ -158,6 +174,14 @@
           "result": "pass",
           "at": "2026-12-29T18:36:35Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
         }
       ]
     }
@@ -197,7 +221,12 @@
         "it lowers",
         "it reduces",
         "it is falling",
-        "it is decreasing"
+        "it is decreasing",
+        "cools",
+        "lower",
+        "reduces",
+        "lowers",
+        "gets lower"
       ]
     },
     "marks": 1,
@@ -231,6 +260,14 @@
           "result": "pass",
           "at": "2026-12-29T18:36:35Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
         }
       ]
     }

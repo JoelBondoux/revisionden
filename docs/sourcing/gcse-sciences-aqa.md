@@ -373,8 +373,9 @@ velocity (qualitative only)", so no question on it asks for a calculation (lead 
 - **Four new definition results** (decision 0008), because the DfE names these ideas (page 39) but does not
   state them: `gcse-physics-result-reflection-and-refraction`,
   `gcse-physics-result-convex-and-concave-lenses`, `gcse-physics-result-colour-of-objects` and
-  `gcse-physics-result-radiation-and-temperature`. All are drafts until the owner approves the exact words.
-  Sixteen of the questions rest on them.
+  `gcse-physics-result-radiation-and-temperature`. The owner approved all 17
+  questions and the exact words of all four definitions on 2026-12-29; the definitions stay drafts until the
+  quote check has been run. Sixteen of the questions rest on them.
 - For 5.5.1 the DfE line itself states that all bodies emit radiation, which answers one question.
 - No question needs a ray diagram: each works from its words alone.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The

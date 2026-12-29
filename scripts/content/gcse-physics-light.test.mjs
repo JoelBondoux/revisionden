@@ -21,6 +21,10 @@ test('the physics light, colour and radiation set has seventeen draft questions,
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -102,7 +106,7 @@ const DEFINITIONS = {
     'The hotter a body is, the more radiation it emits each second, and the shorter the wavelength at which this radiation is most intense. When energy is transferred to and from a body only by radiation, its temperature rises if it absorbs radiation faster than it emits it, falls if it emits radiation faster than it absorbs it, and stays constant if the two rates are equal.',
 };
 
-test('the four light and radiation definitions keep their words and wait for the owner', () => {
+test('the four light and radiation definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -111,9 +115,9 @@ test('the four light and radiation definitions keep their words and wait for the
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 
@@ -188,8 +192,8 @@ const WORDING = {
   'gcse-physics-5-3-1-0101': '5f8a525c18ef',
   'gcse-physics-5-3-1-0102': '641a755583bf',
   'gcse-physics-5-3-1-0103': '7daa84d262e0',
-  'gcse-physics-5-3-1-0104': 'fb5cceddf0dd',
-  'gcse-physics-5-3-1-0105': '95daf97e0f73',
+  'gcse-physics-5-3-1-0104': 'aef607e9c044',
+  'gcse-physics-5-3-1-0105': '8bbda1c93c7b',
   'gcse-physics-5-3-1-0106': '9a972e218fed',
   'gcse-physics-5-4-1-0101': 'b9336878715f',
   'gcse-physics-5-4-1-0102': '91faea4ac0a7',
@@ -198,7 +202,7 @@ const WORDING = {
   'gcse-physics-5-5-1-0101': '74e7c29d8c45',
   'gcse-physics-5-5-1-0102': 'bf8379d3ce41',
   'gcse-physics-5-5-1-0103': '7f7cf2e43c41',
-  'gcse-physics-5-5-2-0101': '94a63cb54e00',
+  'gcse-physics-5-5-2-0101': '4322fb026b38',
   'gcse-physics-5-5-2-0102': 'd59c196f6db1',
   'gcse-physics-5-5-2-0103': 'a518ce3e73f6',
   'gcse-physics-5-5-2-0104': '9d5727d0d25e',
