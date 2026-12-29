@@ -1,0 +1,261 @@
+[
+  {
+    "id": "gcse-physics-7-2-3-0101",
+    "topic": "gcse-physics-7-2-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-2-3-lp-motor-effect",
+    "expected_seconds": 45,
+    "prompt": "When you use Fleming's left-hand rule, the thumb shows the direction of the force and the first finger shows the direction of the magnetic field. What does the second finger show?",
+    "answer": {
+      "accepted": [
+        "current",
+        "the current",
+        "direction of the current",
+        "the direction of the current",
+        "direction of current",
+        "current direction",
+        "the current direction",
+        "conventional current",
+        "the conventional current",
+        "it is the current",
+        "it shows the current",
+        "it shows the direction of the current",
+        "shows the current",
+        "the direction of the conventional current",
+        "direction of conventional current"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is the quantity that flows in the wire.",
+    "explanation": "The second finger shows the direction of the current in the wire, from the positive side of the supply to the negative side.",
+    "relies_on": ["gcse-physics-result-motor-effect"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe how a magnet and a current-carrying conductor exert a force on one another and show that Fleming’s left-hand rule represents the relative orientations of the force, the conductor and the magnetic field",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:02:01Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-3-0102",
+    "topic": "gcse-physics-7-2-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-7-2-3-lp-motor-effect",
+    "expected_seconds": 120,
+    "prompt": "Imagine a magnetic field that points from left to right across this page. A wire in the field carries a current directly away from you, into the page. In which direction is the force on the wire?",
+    "options": [
+      "Towards the top of the page",
+      "Towards the bottom of the page",
+      "Towards the left of the page",
+      "Out of the page, towards you"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Use your left hand. Point your first finger to the right and your second finger away from you.",
+    "explanation": "With the first finger pointing right (the field) and the second finger pointing away from you (the current), the thumb of the left hand points towards the bottom of the page. That is the direction of the force.",
+    "relies_on": ["gcse-physics-result-motor-effect"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe how a magnet and a current-carrying conductor exert a force on one another and show that Fleming’s left-hand rule represents the relative orientations of the force, the conductor and the magnetic field",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:02:01Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-3-0103",
+    "topic": "gcse-physics-7-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-2-3-lp-motor-effect",
+    "expected_seconds": 75,
+    "prompt": "A wire at right angles to a magnetic field has a force on it. The current and the magnetic field are then both reversed. What happens to the direction of the force?",
+    "options": [
+      "It reverses, because the current in the wire has been reversed.",
+      "It reverses, because the magnetic field has been reversed.",
+      "It turns through a right angle, because two things have changed.",
+      "It stays the same, because each change reverses the force."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Make one change at a time. What does each change do to the force?",
+    "explanation": "Reversing the current reverses the force. Reversing the magnetic field reverses it again. After both changes, the force is in its original direction.",
+    "relies_on": ["gcse-physics-result-motor-effect"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe how a magnet and a current-carrying conductor exert a force on one another and show that Fleming’s left-hand rule represents the relative orientations of the force, the conductor and the magnetic field",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:02:01Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-2-3-0104",
+    "topic": "gcse-physics-7-2-3",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-7-2-3-lp-motor-effect",
+    "expected_seconds": 120,
+    "prompt": "A magnet rests on a balance. A wire is clamped so that it passes through the magnetic field without touching the magnet. When a current is switched on, the reading on the balance increases. Is the force on the wire upwards or downwards?",
+    "answer": {
+      "accepted": [
+        "upwards",
+        "upward",
+        "up",
+        "it is upwards",
+        "it is upward",
+        "it is up",
+        "it's upwards",
+        "it’s upwards",
+        "the force is upwards",
+        "upwards force",
+        "an upwards force",
+        "vertically upwards",
+        "it acts upwards",
+        "acts upwards"
+      ]
+    },
+    "marks": 1,
+    "hint": "The reading shows the direction of the force on the magnet. The wire and the magnet exert forces on each other.",
+    "explanation": "The reading increases, so the wire pushes the magnet downwards. The magnet exerts an equal force on the wire in the opposite direction, so the force on the wire is upwards.",
+    "relies_on": ["gcse-physics-result-motor-effect", "gcse-physics-result-newton-third-law"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 41)",
+        "quote": "describe how a magnet and a current-carrying conductor exert a force on one another and show that Fleming’s left-hand rule represents the relative orientations of the force, the conductor and the magnetic field",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:02:01Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]

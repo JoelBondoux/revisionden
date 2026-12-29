@@ -129,6 +129,22 @@ How each tree is made (the same for all three sciences):
 The Combined Science subject (how it draws on the three
 trees) is not built yet either; the proposal is `docs/design/combined-science.md`.
 
+## Physics set: waves in matter
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/waves/`: DfE-P4.1.1 (5),
+4.1.2 (4) and 4.1.3 (4). The owner approved all 13 on 2026-12-29. They replace three drafts from pull
+request 1131 (wave-properties-01, -02 and -04), which is not merged.
+
+- **Two new definition results** (decision 0008), because the DfE names these ideas (pages 37 and 38) but
+  does not define them: `gcse-physics-result-wave-quantities` (amplitude, wavelength, frequency, period)
+  and `gcse-physics-result-transverse-and-longitudinal`. The owner approved the exact
+  words of both on 2026-12-29; they stay drafts until the quote check has been run. The nine questions on 4.1.1 and 4.1.2 rest on them.
+- For 4.1.3 the DfE line itself states that ripples and sound travel while the water and air do not.
+- The distances, times and frequencies, and how rock moves in a P wave, are given in the questions.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or the two definitions: the session could not
+  reach the DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics equations (`content/standard-results/gcse-physics.json`, 2026-12-08)
 
 - The 28 equations of DfE Appendix 1, "Equations in physics", as shared standard results on the
@@ -314,6 +330,47 @@ quote.
 - Named ways to make a particular machine more efficient (DfE-P1.2.4).
 - Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
 
+## Physics set: space
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/space/`: DfE-P10.1.2 (4,
+Higher only), 10.1.3 (4), 10.2.1 (5). They replace four drafts (space-physics-01 to -04) from pull request
+1131, which is not merged.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 45) but does not
+  state them: `gcse-physics-result-circular-orbits`, `gcse-physics-result-life-of-a-stable-star`,
+  `gcse-physics-result-red-shift-and-the-big-bang`. The owner approved all 13 questions and the exact words
+  of all three definitions on 2026-12-29; the definitions stay drafts until the quote check has been run.
+  Eleven of the 13 questions rest on them. All three topics are separate-only. Two questions on 10.1.3 rest
+  on the DfE line itself.
+
+## Physics set: atoms and radioactivity
+
+**14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/atoms-and-radioactivity/`:
+DfE-P9.1.4 (4), 9.2.5 (4), 9.2.6 (3), 9.5.2 (3, Higher only). They replace four drafts
+(atomic-radioactivity-01 to -04) from pull request 1131, which is not merged.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 44) but does not
+  state them: `gcse-physics-result-penetration-of-radiation`,
+  `gcse-physics-result-contamination-and-irradiation`, `gcse-physics-result-half-life-and-activity`. The
+  owner approved all 14 questions and the exact words of all three definitions on 2026-12-29; the
+  definitions stay drafts until the quote check has been run. Ten of the 14 questions rest on them. For 9.1.4 the DfE
+  line itself states the facts tested.
+
+## Physics set: pressure and particles
+
+**15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/pressure-and-particles/`:
+DfE-P2.3.2 (3, separate-only), 2.3.3 (5, Higher and separate-only), 8.2.2 (4), 8.2.3 (3). They replace four
+drafts (work-pressure-03 and -04, particle-model-02 and -03) from pull request 1131, which is not merged.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (pages 35, 36, 42 and 43) but does not state them: `gcse-physics-result-atmospheric-pressure`,
+  `gcse-physics-result-liquid-pressure-and-floating`, `gcse-physics-result-heat-capacity-and-latent-heat`,
+  `gcse-physics-result-gas-temperature-and-pressure`. The owner approved all 15 questions and the exact words
+  of all four definitions on 2026-12-29; the definitions stay drafts until the quote check has been run. All
+  15 questions rest on them.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics set 2: energy resources and choosing equations
 
 **13 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`
@@ -348,6 +405,24 @@ these gov.uk documents the same day, all under the Open Government Licence v3.0:
 - That the tides are predictable. EN-1 page 38 says only "relatively predictable", so no question
   uses it.
 
+## Physics set: magnetism
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/magnetism/`: DfE-P7.1.1 (4),
+7.2.3 (4, Higher only) and 7.3.2 (4, Higher only, separate-only). They replace three drafts from pull request
+1131 (magnetism-motor-01, -02 and -04), which is not merged. Its fourth, magnetism-motor-03, is a force on a
+conductor calculation, which the template questions on DfE-P7.2.4 already cover.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (pages 41 and 42) but
+  does not state them: `gcse-physics-result-magnets`, `gcse-physics-result-motor-effect` and
+  `gcse-physics-result-transformers`. The owner approved all 12 questions and the exact words of all three
+  definitions on 2026-12-29; the definitions stay drafts until the quote check has been run. Ten of the
+  questions rest on them, and the other two on the approved transformer turns equation.
+- No question needs a drawing: the directions for Fleming's left-hand rule are given in words, and a test
+  works out the direction of the force.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics understanding, set 3: forces and Newton's laws (2026-12-23)
 
 15 draft questions, written by hand, in `content/items/gcse-physics/forces/`: DfE-P2.1.1 (3), P2.1.4 (3),
@@ -367,6 +442,22 @@ P3.2.1 (3), P3.2.3 (3, Higher) and P3.2.4 (3). Eight are multiple choice. No pai
 
 **Gap, no source yet, so no question:** that a force arrow shows size and direction. The DfE
 bullet only says "represent such forces as vectors".
+
+## Physics set: circuits and mains electricity
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/circuits/`: DfE-P6.2.1 (5),
+6.3.1 (4) and 6.3.2 (4), all in Combined Science too. They replace three drafts from pull request 1131
+(circuits-iv-04, mains-grid-01 and -02), which is not merged.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 40) but does not
+  state them: `gcse-physics-result-series-and-parallel`, `gcse-physics-result-direct-and-alternating` and
+  `gcse-physics-result-mains-wires`. The owner approved all 13 questions and
+  the exact words of all three definitions on 2026-12-29; the definitions stay drafts until the quote check
+  has been run. Twelve of the questions rest on them.
+- For 6.3.1 the DfE line itself states that the UK supply is a.c., at 50 Hz and about 230 V.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
 
 ## Physics set 4a: scalars, vectors and circular orbits
 
@@ -407,6 +498,44 @@ non-commercial use only.
 
 **Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
 speeds (rest of DfE-P3.1.2).
+
+## Physics set: light, colour and radiation
+
+**17 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/light/`: DfE-P5.3.1 (6),
+5.4.1 (4), 5.5.1 (3) and 5.5.2 (4, Higher only). All four topics are separate-only. They replace the four
+`lenses-radiation` drafts from pull request 1131, which is not merged.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (page 39) but does not
+  state them: `gcse-physics-result-reflection-and-refraction`,
+  `gcse-physics-result-convex-and-concave-lenses`, `gcse-physics-result-colour-of-objects` and
+  `gcse-physics-result-radiation-and-temperature`. The owner approved all 17
+  questions and the exact words of all four definitions on 2026-12-29; the definitions stay drafts until the
+  quote check has been run. Sixteen of the questions rest on them.
+- For 5.5.1 the DfE line itself states that all bodies emit radiation, which answers one question.
+- No question needs a ray diagram: each works from its words alone.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: electromagnetic waves
+
+**14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/em-waves/`:
+DfE-P5.1.2 (4), 5.1.3 (4), 5.2.2 (3, Higher) and 5.2.4 (3). The owner approved all 14 on 2026-12-29. They replace four drafts from pull request
+1131 (em-spectrum-01 to -04), which is not merged. The DfE lines state the facts tested: the waves are
+transverse, share one velocity in space and carry energy from source to absorber; the groups in order;
+radio waves and oscillations in circuits; the three groups with hazards. No new definition is needed.
+
+- Each quote is word for word a quote already checked in the DfE document (the topic tree and the
+  equation results), and a test holds it to that. The quote checker itself has **not** been run on these
+  items: the session that wrote them could not reach the DfE document. Run `pnpm content:quote-check`
+  before any release.
+- The pulse times and distances, the three frequencies in 5-1-3-0104 and the transmitter's frequency
+  are given in the questions.
+- Too much of any group can heat the body, so each hazard question also points to its answer by
+  wavelength or frequency.
+
+**Gap, no source yet, so no question:** the practical uses of each group (first half of DfE-P5.2.4). The
+DfE line asks for examples but gives none.
 
 ## Biology set 1: cells and cell division
 

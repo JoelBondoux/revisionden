@@ -1,0 +1,275 @@
+[
+  {
+    "id": "gcse-physics-5-5-2-0101",
+    "topic": "gcse-physics-5-5-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-5-5-2-lp-radiation-balance",
+    "expected_seconds": 120,
+    "prompt": "Each second, a metal plate in sunlight absorbs 520 J of radiation and emits 380 J. Assume that both rates stay the same and that no energy is transferred in any other way. Calculate how much energy the plate gains in 60 s. Give your answer in joules (J).",
+    "answer": {
+      "value": "8400",
+      "unit": "J"
+    },
+    "verify": {
+      "expression": "(520-380)*60"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 520 − 380", "M1 for 140 × 60", "A1 for 8400"],
+    "hint": "Work out how much energy the plate gains in one second first.",
+    "explanation": "Each second the plate gains 520 − 380 = 140 J. In 60 s it gains 140 × 60 = 8400 J. It absorbs more than it emits, so its temperature rises.",
+    "relies_on": ["gcse-physics-result-radiation-and-temperature"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.5.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "explain how the temperature of a body is related to the balance between incoming radiation absorbed and radiation emitted; illustrate this balance using everyday examples and the example of the factors which determine the temperature of the earth.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-5-2-0102",
+    "topic": "gcse-physics-5-5-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-5-2-lp-radiation-balance",
+    "expected_seconds": 75,
+    "prompt": "A rock drifting in space moves into sunlight. It warms up, and then its temperature becomes steady. Why does the temperature stop rising?",
+    "options": [
+      "The rock has stopped absorbing radiation from the Sun.",
+      "The rock has stopped absorbing and emitting radiation.",
+      "The rock now emits radiation faster than it absorbs it.",
+      "The rock now emits radiation as fast as it absorbs it."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "As the rock gets hotter, what happens to the rate at which it emits radiation?",
+    "explanation": "As the rock warms up, it emits radiation at a greater rate. When this rate equals the rate at which it absorbs radiation, there is no overall gain of energy, so the temperature stays constant.",
+    "relies_on": ["gcse-physics-result-radiation-and-temperature"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.5.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "explain how the temperature of a body is related to the balance between incoming radiation absorbed and radiation emitted; illustrate this balance using everyday examples and the example of the factors which determine the temperature of the earth.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-5-2-0103",
+    "topic": "gcse-physics-5-5-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-5-5-2-lp-radiation-balance",
+    "expected_seconds": 90,
+    "prompt": "Suppose the Earth keeps absorbing radiation from the Sun at the same rate, but a change in the atmosphere lets less radiation escape to space. What happens to the Earth's temperature?",
+    "options": [
+      "It rises until the two rates are equal again.",
+      "It rises and never becomes steady again.",
+      "It falls until the two rates are equal again.",
+      "It does not change, as the Sun is the same."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Compare the energy arriving each second with the energy leaving. What does a warmer Earth do?",
+    "explanation": "The Earth now absorbs radiation faster than it sends it out to space, so its temperature rises. A warmer Earth emits more radiation, so the temperature rises until the two rates are equal again.",
+    "relies_on": ["gcse-physics-result-radiation-and-temperature"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.5.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "explain how the temperature of a body is related to the balance between incoming radiation absorbed and radiation emitted; illustrate this balance using everyday examples and the example of the factors which determine the temperature of the earth.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-5-2-0104",
+    "topic": "gcse-physics-5-5-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-5-2-lp-radiation-balance",
+    "expected_seconds": 60,
+    "prompt": "During a clear night, the ground emits radiation faster than it absorbs it. No energy is transferred in any other way. What happens to the temperature of the ground?",
+    "answer": {
+      "accepted": [
+        "it falls",
+        "falls",
+        "fall",
+        "it decreases",
+        "decreases",
+        "decrease",
+        "it goes down",
+        "goes down",
+        "it drops",
+        "drops",
+        "it gets colder",
+        "gets colder",
+        "it gets cooler",
+        "gets cooler",
+        "it cools",
+        "it cools down",
+        "cools down",
+        "it gets lower",
+        "the temperature falls",
+        "the temperature decreases",
+        "the temperature drops",
+        "the temperature goes down",
+        "it lowers",
+        "it reduces",
+        "it is falling",
+        "it is decreasing",
+        "cools",
+        "lower",
+        "reduces",
+        "lowers",
+        "gets lower"
+      ]
+    },
+    "marks": 1,
+    "hint": "Is the ground gaining energy or losing it?",
+    "explanation": "The ground loses energy by radiation faster than it gains it, so its temperature falls. This is why clear nights are often cold.",
+    "relies_on": ["gcse-physics-result-radiation-and-temperature"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.5.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "explain how the temperature of a body is related to the balance between incoming radiation absorbed and radiation emitted; illustrate this balance using everyday examples and the example of the factors which determine the temperature of the earth.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:36:35Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:46:04Z",
+          "notes": "The product owner was given all 17 questions in full with their answers and approved the set on 2026-12-29 with changes to three questions and some typed answers, which were made (this question was one of them)."
+        }
+      ]
+    }
+  }
+]
