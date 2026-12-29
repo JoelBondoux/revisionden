@@ -557,11 +557,11 @@ the same checks still to run.
 
 **12 draft items, written by hand (2026-12-29)**, in
 `content/items/gcse-chemistry/electrolysis-and-redox/`: DfE-C3.5.2, 3.5.4, 3.6.1 and 3.6.2 (Higher),
-three each. They replace four drafts from pull request 1131. The owner has not approved them yet.
+three each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29.
 Sourced as chemistry set 1, with the same checks still to run.
 
 - DfE-C3.5.2 states its facts, so those questions rest on the line alone.
-- The other facts are 5 new draft rows (95 to 99), which the owner has not approved yet either.
+- The other facts are 5 new draft rows (95 to 99).
 - The reactions and the reactivity of copper and potassium compared with hydrogen are given in the
   questions.
 
