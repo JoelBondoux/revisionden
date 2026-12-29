@@ -509,6 +509,26 @@ replace eight drafts made with another AI tool (pull request 1131, not merged). 
 - The model atom (nucleus 2 mm, atom 10 000 times as wide) is made up for the question. Atomic numbers
   and mass numbers are given in the questions.
 
+## Chemistry set 2: the Periodic Table
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/periodic-table/`:
+DfE-C1.2.2 (4) and 1.2.6 (9: three each on Groups 0, 1 and 7). They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (43 to 53), and some rows of set 1.
+- The mass numbers of argon and potassium, and the boiling points of argon and xenon, are given in the
+  questions. The boiling points, the krypton value and the comparisons of tellurium with iodine are
+  from general knowledge and have no citation yet.
+
+## Chemistry set 3: bonding
+
+**18 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/bonding/`:
+DfE-C2.2.1 (3), 2.2.2 (6: three each on ionic and covalent bonds) and 2.2.5 (9: three each on ionic
+compounds, simple molecules and metals). They replace six drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 17 new draft rows (54 to 70), and some rows of sets 1 and 2.
+- The melting points are given in the questions. They are from general knowledge and have no citation
+  yet, like the statement that diamond is a giant covalent structure (2-2-1-0103).
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

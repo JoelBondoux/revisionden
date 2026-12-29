@@ -105,7 +105,12 @@ export function testChemistrySet({ name, counts, stated = [], keys, sums, wordin
             ? [i.answer.value]
             : i.answer.accepted;
       for (const a of answers) {
-        assert.ok(!i.hint.toLowerCase().includes(a.toLowerCase()), `${i.id}: ${a}`);
+        // A one-letter answer, such as the symbol C, only counts as a word on its own.
+        const given =
+          a.length === 1
+            ? i.hint.split(/[^A-Za-z0-9]+/).includes(a)
+            : i.hint.toLowerCase().includes(a.toLowerCase());
+        assert.ok(!given, `${i.id}: ${a}`);
       }
     }
   });
