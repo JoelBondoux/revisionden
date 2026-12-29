@@ -479,6 +479,7 @@
     "learning_point": "gcse-maths-h-a16-lp-tangents",
     "expected_seconds": 60,
     "prompt": "P is the point (3, 4) on the circle x^2 + y^2 = 25. Work out the gradient of the tangent to the circle at P.",
+    "diagram_ref": "gcse-maths-h-a16-0106-diagram",
     "answer": { "value": "-3/4" },
     "verify": { "expression": "-1/(4/3)" },
     "marks": 2,
