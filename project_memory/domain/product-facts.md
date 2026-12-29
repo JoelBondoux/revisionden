@@ -427,7 +427,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
   exactly, none on a rounding boundary). A template can set its own `count` of items.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 56
-  draft rows behind the hand-written questions (31 to 94, approved by the owner, model and quote checks still to run, and 95 to 132, not approved yet) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+  draft rows behind the hand-written questions (31 to 94, approved by the owner, model and quote checks still to run, and 95 to 143, not approved yet) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
@@ -647,6 +647,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   - Set 10, chemical analysis: 15 draft items in `content/items/gcse-chemistry/chemical-analysis/`
     on leaves `gcse-chemistry-7-1-3`, 3; `gcse-chemistry-7-1-4`, 3; `gcse-chemistry-7-1-5`, 3;
     `gcse-chemistry-7-1-7`, 3; `gcse-chemistry-7-2-2`, 3, with fact rows 121 to 132. The owner has
+    not approved either yet.
+  - Set 11, the atmosphere and water: 11 draft items in
+    `content/items/gcse-chemistry/atmosphere-and-water/` on leaves `gcse-chemistry-9-2-1`, 3;
+    `gcse-chemistry-9-3-1`, 5; `gcse-chemistry-9-4-1`, 3, with fact rows 133 to 143. The owner has
     not approved either yet.
 - GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
   drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on

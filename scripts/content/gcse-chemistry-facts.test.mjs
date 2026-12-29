@@ -96,10 +96,10 @@ test('rows 31 to 94, behind the hand-written questions, are approved by the owne
   }
 });
 
-test('rows 95 to 132, on electrolysis and every later topic, are drafts that wait for the owner', () => {
+test('rows 95 to 143, on electrolysis and every later topic, are drafts that wait for the owner', () => {
   assert.deepEqual(
     newRows.map((r) => r.draft_row),
-    [...Array(38).keys()].map((i) => i + 95),
+    [...Array(49).keys()].map((i) => i + 95),
   );
   for (const r of newRows) {
     assert.equal(r.source_route, 'curriculum', r.id);
