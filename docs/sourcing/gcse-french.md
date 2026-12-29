@@ -63,7 +63,8 @@ pipeline runs.
 reworked from `gcse-fr-perfect-imperfect-01` to `-04`: the perfect tense, the irregular participles "été",
 "eu" and "fait", the imperfect tense, and "depuis" with the present. Eight are typed and four are multiple
 choice. Sourced, quote-checked and marked as set 1. "Depuis" is Higher only, from its Higher tier heading in
-the DfE annex (page 18); the flag is provisional.
+the DfE annex (page 18); the flag is provisional. The owner approved all 12 on 2026-12-29; they stay draft
+until the rest of the pipeline runs.
 
 **Gap:** the topic also covers verbs that take "être" in the perfect tense ("elle est allée"). No draft in
 pull request 1131 tested them, so there are no questions yet.

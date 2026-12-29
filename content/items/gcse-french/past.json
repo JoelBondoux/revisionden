@@ -56,6 +56,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:12Z",
           "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -116,6 +124,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:12Z",
           "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -170,6 +186,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:12Z",
           "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -234,6 +258,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:13Z",
           "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -289,6 +321,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:13Z",
           "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -354,6 +394,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:13Z",
           "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -415,6 +463,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:15Z",
           "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -475,6 +531,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:15Z",
           "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -499,7 +563,14 @@
         "avant, j'habitais à lyon",
         "avant j’habitais à lyon",
         "avant j'habitais à lyon",
-        "habitais à lyon"
+        "habitais à lyon",
+        "j’habitais a lyon",
+        "j'habitais a lyon",
+        "avant, j’habitais a lyon",
+        "avant, j'habitais a lyon",
+        "avant j’habitais a lyon",
+        "avant j'habitais a lyon",
+        "habitais a lyon"
       ]
     },
     "marks": 1,
@@ -540,6 +611,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:15Z",
           "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed. The full phrase without the accent on “à” is now also accepted."
         }
       ]
     }
@@ -600,6 +679,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:17Z",
           "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -654,6 +741,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:17Z",
           "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
@@ -708,6 +803,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:17Z",
           "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:02:26Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
         }
       ]
     }
