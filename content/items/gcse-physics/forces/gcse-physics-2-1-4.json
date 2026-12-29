@@ -74,6 +74,7 @@
     "learning_point": "gcse-physics-2-1-4-lp-more-than-one-force",
     "expected_seconds": 75,
     "prompt": "A plastic ruler lies across the gap between two desks, with one end resting on each desk. A student presses down on the middle of the ruler and it bends. Ignore the weight of the ruler. How many vertical forces act on the ruler?",
+    "diagram_ref": "gcse-physics-2-1-4-0102-diagram",
     "answer": {
       "value": "3",
       "unit": "forces"

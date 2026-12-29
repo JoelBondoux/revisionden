@@ -611,6 +611,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher).
     The owner approved all 6 on 2026-12-27, a `human-approval` check on each; they stay draft until
     the rest of the verification pipeline runs. With these, 40 of the 123 physics leaves have questions.
+    On 2026-12-29 the owner asked for compass directions to be taken out of the two orbit questions
+    (`-3-1-3-0102` and `-0103`): there is no north in space. 0102 now asks for up, down, left or
+    right on its diagram. The owner approved the new wording and diagrams the same day.
   - Set 4b, describing motion: 12 draft items in `content/items/gcse-physics/motion/` on leaves
     `gcse-physics-3-1-2` (6), `-3-1-4` (3) and `-3-4-1` (3). The owner approved all 12 on
     2026-12-29, a `human-approval` check on each; they stay draft until the rest of the verification
