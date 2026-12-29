@@ -288,8 +288,9 @@ motion-graphs-03) from pull request 1131, which is not merged.
 
 - **Two new definition results** (decision 0008), because the DfE names these ideas (pages 35 and 37) but
   does not state them: `gcse-physics-result-free-body-diagrams`,
-  `gcse-physics-result-area-under-a-velocity-time-graph`. All are drafts until the owner approves the exact
-  words. All 10 questions rest on them. No question needs a drawing: each diagram or graph is described in
+  `gcse-physics-result-area-under-a-velocity-time-graph`. The
+  owner approved all 10 questions and the exact words of both definitions on 2026-12-29; the definitions
+  stay drafts until the quote check has been run. All 10 questions rest on them. No question needs a drawing: each diagram or graph is described in
   words.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the

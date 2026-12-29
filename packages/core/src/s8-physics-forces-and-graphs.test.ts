@@ -34,7 +34,15 @@ const RIGHT: Record<string, string[]> = {
     'it is zero',
     'there is no resultant force',
   ],
-  'gcse-physics-2-1-3-0105': ['two', 'Two', '2', 'two arrows', '2 forces'],
+  'gcse-physics-2-1-3-0105': [
+    'two',
+    'Two',
+    '2',
+    'two arrows',
+    '2 arrows',
+    'two forces',
+    '2 forces',
+  ],
   'gcse-physics-3-4-3-0104': ['P', 'p', 'Train P', 'it is train P'],
 };
 const WRONG: Record<string, string[]> = {

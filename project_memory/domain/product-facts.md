@@ -558,8 +558,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   templates (see the entries above).
 - GCSE Physics forces and graphs (S8, 2026-12-29): 10 draft items in
   `content/items/gcse-physics/forces-and-graphs/` on DfE-P2.1.3 (5, Higher only), 3.4.3 (5, Higher only),
-  reworked from pull request 1131 and awaiting the owner's approval. They rest on two more definition
-  results, also awaiting approval: `gcse-physics-result-free-body-diagrams`,
+  reworked from pull request 1131.
+  The owner approved all 10 and the two definition results behind them on 2026-12-29; the definitions stay
+  drafts until the quote check has been run: `gcse-physics-result-free-body-diagrams`,
   `gcse-physics-result-area-under-a-velocity-time-graph`. The quote checker still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
