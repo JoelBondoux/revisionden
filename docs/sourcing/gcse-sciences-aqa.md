@@ -498,8 +498,8 @@ questions.
 
 **12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/calculations/`:
 DfE-B1.4.5, 2.5.1, 2.5.5 and 5.2.5 (Higher only), three each. The owner approved all 12 on 2026-12-29,
-with 1-4-5-0103 reworded to ask about colonies. They rework six drafts from pull request 1131. All measurements are made up for the questions. Five items
-need only the figures given, so they rest on no fact row; the other seven rest on verified rows.
+with 1-4-5-0103 reworded to ask about colonies. They rework six drafts from pull request 1131. All
+measurements are made up for the questions. Five items need only the figures given, so they rest on no fact row; the other seven rest on verified rows.
 
 The quote check passed on all 12 (2026-12-29). `gcse-biology-2-5-1-0103` compares 1 cm and 3 cm cubes,
 because the first version used the same 2 cm cube as `gcse-biology-2-2-1-0101`.
@@ -510,7 +510,40 @@ added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`
 three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
 percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.
 
-**Still to do:** the owner's approval of the questions.
+## Chemistry set 1: atomic structure
+
+**16 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/atomic-structure/`:
+DfE-C1.1.1 (3), 1.1.3 (4), 1.1.4 (3) and 1.1.5 (6: three on atoms and isotopes, three on ions). They
+replace eight drafts made with another AI tool (pull request 1131, not merged). The owner approved the questions and their facts on 2026-12-29.
+
+- DfE-C1.1.1 states its own facts (charge of the nucleus and electrons, size and mass of the nucleus),
+  so its questions rest on that line alone.
+- The other lines name their topic without stating the facts. The facts are 12 new draft rows (31 to 42) in `content/fact-tables/gcse-chemistry.json`, curriculum route. They still need the two model checks and the fact quote check, so no item that names one can be verified yet.
+- Every citation is copied word for word from the topic tree, whose quotes were checked on 2026-12-08,
+  and a test keeps them the same. The quote check of the items themselves has not been run: the
+  session that wrote them could not reach the DfE document.
+- The model atom (nucleus 2 mm, atom 10 000 times as wide) is made up for the question. Atomic numbers
+  and mass numbers are given in the questions.
+
+## Chemistry set 2: the Periodic Table
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/periodic-table/`:
+DfE-C1.2.2 (4) and 1.2.6 (9: three each on Groups 0, 1 and 7). They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (43 to 53), and some rows of set 1.
+- The mass numbers of argon and potassium, and the boiling points of argon and xenon, are given in the
+  questions. The boiling points, the krypton value and the comparisons of tellurium with iodine are
+  from general knowledge and have no citation yet.
+
+## Chemistry set 3: bonding
+
+**18 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/bonding/`:
+DfE-C2.2.1 (3), 2.2.2 (6: three each on ionic and covalent bonds) and 2.2.5 (9: three each on ionic
+compounds, simple molecules and metals). They replace six drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 17 new draft rows (54 to 70), and some rows of sets 1 and 2.
+- The melting points are given in the questions. They are from general knowledge and have no citation
+  yet, like the statement that diamond is a giant covalent structure (2-2-1-0103).
 
 ## Open
 
