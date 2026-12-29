@@ -1861,6 +1861,135 @@
       }
     },
     {
+      "id": "gcse-physics-result-magnets",
+      "statement": "Like magnetic poles repel each other, and unlike poles attract each other. A permanent magnet produces its own magnetic field. An induced magnet is a material that becomes a magnet when it is placed in a magnetic field, and loses most or all of its magnetism when it is taken out of the field. The force between a permanent magnet and an induced magnet is always attraction.",
+      "ask": "How do magnetic poles, permanent magnets and induced magnets behave?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 41)",
+          "quote": "describe the attraction and repulsion between unlike and like poles for permanent magnets and describe the difference between permanent and induced magnets",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:02:01Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names attraction and repulsion between poles, and the difference between permanent and induced magnets (page 41), but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:08:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-motor-effect",
+      "statement": "When a wire carrying a current is at right angles to the magnetic field of a magnet, the magnet and the wire exert a force on each other. Fleming's left-hand rule gives the direction of the force on the wire. Hold the thumb, first finger and second finger of the left hand at right angles to each other. The first finger points in the direction of the magnetic field, from north to south. The second finger points in the direction of the current, from positive to negative. The thumb then points in the direction of the force. Reversing either the current or the magnetic field reverses the force.",
+      "ask": "What is the motor effect, and what does Fleming's left-hand rule show?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 41)",
+          "quote": "describe how a magnet and a current-carrying conductor exert a force on one another and show that Fleming’s left-hand rule represents the relative orientations of the force, the conductor and the magnetic field",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:02:01Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the force between a magnet and a current-carrying conductor, and Fleming's left-hand rule (page 41), but does not state the rule. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:08:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-transformers",
+      "statement": "A transformer has a primary coil and a secondary coil wound on an iron core. An alternating current in the primary coil makes a changing magnetic field in the core. The changing field induces an alternating potential difference across the secondary coil. A steady direct current makes a magnetic field that does not change, so no potential difference is induced. A step-up transformer has more turns on the secondary coil than on the primary coil, and a step-down transformer has fewer.",
+      "ask": "How does a transformer work?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 42)",
+          "quote": "explain how the effect of an alternating current in one circuit in inducing a current in another is used in transformers and how the ratio of the p.d.’s across the two depends on the ratio of the numbers of turns in each.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:02:01Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that an alternating current in one circuit induces a current in another (page 42) but does not state how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:08:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-newton-first-law",
       "statement": "An object stays at rest, or keeps moving at a steady speed in a straight line, unless a resultant force acts on it.",
       "ask": "What does Newton's first law say?",

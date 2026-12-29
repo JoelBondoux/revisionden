@@ -348,6 +348,24 @@ these gov.uk documents the same day, all under the Open Government Licence v3.0:
 - That the tides are predictable. EN-1 page 38 says only "relatively predictable", so no question
   uses it.
 
+## Physics set: magnetism
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/magnetism/`: DfE-P7.1.1 (4),
+7.2.3 (4, Higher only) and 7.3.2 (4, Higher only, separate-only). They replace three drafts from pull request
+1131 (magnetism-motor-01, -02 and -04), which is not merged. Its fourth, magnetism-motor-03, is a force on a
+conductor calculation, which the template questions on DfE-P7.2.4 already cover.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (pages 41 and 42) but
+  does not state them: `gcse-physics-result-magnets`, `gcse-physics-result-motor-effect` and
+  `gcse-physics-result-transformers`. The owner approved all 12 questions and the exact words of all three
+  definitions on 2026-12-29; the definitions stay drafts until the quote check has been run. Ten of the
+  questions rest on them, and the other two on the approved transformer turns equation.
+- No question needs a drawing: the directions for Fleming's left-hand rule are given in words, and a test
+  works out the direction of the force.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics understanding, set 3: forces and Newton's laws (2026-12-23)
 
 15 draft questions, written by hand, in `content/items/gcse-physics/forces/`: DfE-P2.1.1 (3), P2.1.4 (3),
