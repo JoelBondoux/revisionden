@@ -364,6 +364,34 @@ verified. DfE-P3.1.1 rests on it, and so do the questions about changing velocit
 circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
 velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
 
+## Physics set 4b: describing motion
+
+**12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.2
+(6, three for each of its two learning points), 3.1.4 (3) and 3.4.1 (3). The owner approved all 12 on
+2026-12-29. The calculations rest on the
+DfE GCSE text. The DfE names the values to recall in 3.1.2 but does not give them, so the lead
+cleared these three documents the same day:
+
+- **Free fall, about 9.8 m/s²: Rail Accident Investigation Branch, "Derailment of a freight train at
+  Carrbridge, Badenoch and Strathspey, 4 January 2010", Report 03/2011** (footnote 17, page 24).
+  © Crown copyright 2011. Its own terms, page 2: "You may re-use this document/publication (not
+  including departmental or agency logos) free of charge in any format or medium. You must re-use it
+  accurately and not in a misleading context. The material must be acknowledged as Crown copyright
+  and you must give the title of the source publication." The footnote is the report's own text, not
+  third-party material. 9.81 and 10 are also marked right, and 9.8 and 10 are never rival options.
+- **Walking, about 1.3 m/s: Department for Transport, "Journey Time Statistics: Notes and
+  Definitions"** (2019, page 5, 4.8 km/h). The figure is an assumption used in modelling, not a
+  measurement. Open Government Licence v3.0 from the gov.uk site terms; the PDF prints no licence.
+- **Cycling, about 4.5 to 6.7 m/s: Department for Transport, "Cycle Infrastructure Design", LTN 1/20**
+  (paragraph 5.1.2, PDF page 39, printed page 40, 10 to 15 mph in towns). Open Government Licence
+  v3.0. Cited as two exact quotes, because the sentence is split across a line.
+
+**Not allowed: Traffic Signs Manual chapter 6** (walking at 1.2 m/s). Its own terms allow
+non-commercial use only.
+
+**Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
+speeds (rest of DfE-P3.1.2).
+
 ## Biology set 1: cells and cell division
 
 **12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,
