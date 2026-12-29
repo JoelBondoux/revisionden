@@ -254,6 +254,9 @@ Combined Science subject is not built yet; the proposal is
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
 It also holds four definitions: deceleration, which the owner approved on 2026-12-15, Newton's first
 and third laws, and scalars and vectors, whose wording the owner approved on 2026-12-23.
+`content/items/gcse-physics/magnetism/` holds 12 more draft understanding questions, on magnetism, reworked
+from pull request 1131. They rest on three further draft definitions (magnets; the motor effect;
+transformers).
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. `content/items/gcse-physics/energy/`, `energy-resources/`,
