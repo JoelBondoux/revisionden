@@ -178,6 +178,9 @@
               "id": "gcse-fr-perfect-imperfect-lp-perfect-tense"
             },
             {
+              "id": "gcse-fr-perfect-imperfect-lp-perfect-with-etre"
+            },
+            {
               "id": "gcse-fr-perfect-imperfect-lp-irregular-participles"
             },
             {
@@ -207,6 +210,23 @@
           "id": "gcse-fr-conditional-imperative",
           "title": "Conditional, imperative and passive voice",
           "spec_ref": ["Fr-Verb-3"],
+          "learning_points": [
+            {
+              "id": "gcse-fr-conditional-imperative-lp-would-like"
+            },
+            {
+              "id": "gcse-fr-conditional-imperative-lp-lets",
+              "tier": "higher"
+            },
+            {
+              "id": "gcse-fr-conditional-imperative-lp-passive",
+              "tier": "higher"
+            },
+            {
+              "id": "gcse-fr-conditional-imperative-lp-before-doing",
+              "tier": "higher"
+            }
+          ],
           "citations": [
             {
               "source_type": "dfe_subject_content",

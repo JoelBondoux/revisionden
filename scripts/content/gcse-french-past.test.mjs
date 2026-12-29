@@ -14,6 +14,9 @@ test('only “depuis” is Higher tier among the French past tense skills', () =
 testFrenchSet({
   name: 'past tenses',
   topic: TOPIC,
+  skills: ['perfect-tense', 'irregular-participles', 'imperfect-tense', 'depuis'].map(
+    (skill) => `${TOPIC}-lp-${skill}`,
+  ),
   approved: false,
   keys: {
     'gcse-fr-perfect-imperfect-0101': ['fini', 'f8f8e1dcb029'],

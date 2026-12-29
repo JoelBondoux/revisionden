@@ -1,0 +1,691 @@
+[
+  {
+    "id": "gcse-fr-conditional-imperative-0101",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-conditional-imperative-lp-would-like",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Vouloir” means “to want”. Fill the gap with its right form to say “I would like a coffee”: “Je ___ un café.”",
+    "answer": {
+      "accepted": [
+        "voudrais",
+        "je voudrais",
+        "je voudrais un café",
+        "je voudrais un cafe",
+        "voudrais un café",
+        "voudrais un cafe"
+      ]
+    },
+    "marks": 1,
+    "hint": "“Je veux” means “I want”. This form is more polite and ends in -ais.",
+    "explanation": "“Je voudrais” means “I would like”. It is a polite way to ask for something: “Je voudrais un café.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Modal verbs (page 14; PDF page 14)",
+        "quote": "of vouloir (voudrais, voudrait), as equivalent of English ‘would like (to) + verb’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:16Z",
+          "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-01 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0102",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-would-like",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What does “Elle voudrait visiter Paris” mean?",
+    "options": [
+      "She wants to visit Paris.",
+      "She would like to visit Paris.",
+      "She wanted to visit Paris.",
+      "She used to want to visit Paris."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "“Elle veut” means “she wants”. “Elle voudrait” is softer.",
+    "explanation": "“Voudrait” is the conditional of “vouloir”, so it means “would like”: “She would like to visit Paris.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Modal verbs (page 14; PDF page 14)",
+        "quote": "of vouloir (voudrais, voudrait), as equivalent of English ‘would like (to) + verb’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:16Z",
+          "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-01 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0103",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-would-like",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Je voudrais” means “I would like”. Fill the gap to say “He would like to leave”: “Il ___ partir.”",
+    "answer": {
+      "accepted": ["voudrait", "il voudrait", "il voudrait partir", "voudrait partir"]
+    },
+    "marks": 1,
+    "hint": "Only the last letter changes when you go from “je” to “il”.",
+    "explanation": "The “je” form ends in -ais and the “il” or “elle” form ends in -ait: “Il voudrait partir.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Modal verbs (page 14; PDF page 14)",
+        "quote": "of vouloir (voudrais, voudrait), as equivalent of English ‘would like (to) + verb’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:16Z",
+          "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-01 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0201",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-lets",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Nous parlons français” means “We speak French”. Fill the gap with one word to say “Let’s speak French!”: “___ français !”",
+    "answer": {
+      "accepted": [
+        "parlons",
+        "parlons français",
+        "parlons français !",
+        "parlons français!",
+        "parlons francais",
+        "parlons francais !",
+        "parlons francais!"
+      ]
+    },
+    "marks": 1,
+    "hint": "Use the same verb form as in the first sentence, but leave out one word.",
+    "explanation": "To say “let’s”, use the “nous” form of the verb without “nous”: “Parlons français !”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Inflectional morphology (page 18; PDF page 18)",
+        "quote": "with the function ‘Let’s + verb!’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:19Z",
+          "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0202",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-lets",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How do you say “Let’s go to the cinema!” in French?",
+    "options": [
+      "Allons au cinéma !",
+      "Nous allons au cinéma.",
+      "Allez au cinéma !",
+      "Je vais au cinéma."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Use the “nous” form of “aller”, but without the word “nous”.",
+    "explanation": "“Allons” without “nous” means “let’s go”. “Nous allons” means “we are going”, and “Allez” tells someone else to go.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Inflectional morphology (page 18; PDF page 18)",
+        "quote": "with the function ‘Let’s + verb!’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:19Z",
+          "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0203",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-lets",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap with one word to translate “Regardons ce film !”: “___ watch this film!”",
+    "answer": {
+      "accepted": ["let’s", "let's", "lets", "let us", "let’s watch", "let's watch"]
+    },
+    "marks": 1,
+    "hint": "There is no “nous”, so this is not “we watch”. It is a suggestion to do something together.",
+    "explanation": "The “nous” form without “nous” makes a suggestion, so “Regardons” means “Let’s watch”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Inflectional morphology (page 18; PDF page 18)",
+        "quote": "with the function ‘Let’s + verb!’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:19Z",
+          "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0301",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-passive",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap with one word to say “The letter is written by my sister”: “La lettre est écrite ___ ma sœur.”",
+    "answer": {
+      "accepted": ["par", "par ma sœur", "par ma soeur", "écrite par", "est écrite par"]
+    },
+    "marks": 1,
+    "hint": "It is the French word for “by”. Do not mix it up with “pour”, which means “for”.",
+    "explanation": "In a passive sentence, “par” means “by” and shows who does the action: “écrite par ma sœur”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - VERB PHRASES (page 17; PDF page 17)",
+        "quote": "Passive voice in the present (full form only i.e., with par)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:20Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0302",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-passive",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What does “Le repas est préparé par mon père” mean?",
+    "options": [
+      "My father has prepared the meal.",
+      "The meal is prepared for my father.",
+      "My father is prepared for the meal.",
+      "The meal is prepared by my father."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Look at “par”. It shows who does the action.",
+    "explanation": "“Est préparé” means “is prepared” and “par” means “by”, so the father does the preparing.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - VERB PHRASES (page 17; PDF page 17)",
+        "quote": "Passive voice in the present (full form only i.e., with par)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:20Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0303",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-conditional-imperative-lp-passive",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "“Le repas est préparé par le chef” means “The meal is prepared by the chef”. Fill the gap to say “The meals are prepared by the chef”: “Les repas ___ préparés par le chef.”",
+    "answer": {
+      "accepted": [
+        "sont",
+        "les repas sont",
+        "sont préparés",
+        "sont prepares",
+        "les repas sont préparés par le chef",
+        "les repas sont prepares par le chef"
+      ]
+    },
+    "marks": 1,
+    "hint": "“Est” is for one meal. Which form of “être” goes with more than one?",
+    "explanation": "The passive uses “être” in the present tense, matched to the subject. “Les repas” is plural: “Les repas sont préparés par le chef.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - VERB PHRASES (page 17; PDF page 17)",
+        "quote": "Passive voice in the present (full form only i.e., with par)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:20Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0401",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-before-doing",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap with one word to say “I wash my hands before eating”: “Je me lave les mains avant ___ manger.”",
+    "answer": {
+      "accepted": ["de", "avant de", "de manger", "avant de manger"]
+    },
+    "marks": 1,
+    "hint": "“Avant” needs a short linking word before a verb.",
+    "explanation": "Use “avant de” and the infinitive to say “before doing” something: “avant de manger”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - PREPOSITIONS (page 19; PDF page 19)",
+        "quote": "Preposition (avant de) + infinitive",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:18Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-04 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0402",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-before-doing",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Partir” means “to leave”. How do you say “before leaving” in French?",
+    "options": ["avant partir", "avant de parti", "avant de partir", "avant de partant"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "French does not copy the English “-ing”. It uses a linking word and the dictionary form of the verb.",
+    "explanation": "“Avant de” is followed by the infinitive, so “before leaving” is “avant de partir”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - PREPOSITIONS (page 19; PDF page 19)",
+        "quote": "Preposition (avant de) + infinitive",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:18Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-04 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-0403",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-before-doing",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Je dors” means “I sleep”. Fill the gap to say “I read before sleeping”: “Je lis avant de ___.”",
+    "answer": {
+      "accepted": ["dormir", "de dormir", "avant de dormir", "je lis avant de dormir"]
+    },
+    "marks": 1,
+    "hint": "After “avant de”, use the infinitive. This verb ends in -ir.",
+    "explanation": "After “avant de”, the verb is in the infinitive: “Je lis avant de dormir.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - PREPOSITIONS (page 19; PDF page 19)",
+        "quote": "Preposition (avant de) + infinitive",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Reworked from draft gcse-fr-conditional-imperative-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:18Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-04 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  }
+]

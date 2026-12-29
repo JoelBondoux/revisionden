@@ -17,12 +17,16 @@ const right = (i) =>
 
 /**
  * Tests one set.
+ * - `skills`: the set's learning points, when another set has questions on the same topic.
  * - `keys`: for every question, the right answer and a fingerprint of the words the owner reads, so
  *   any edit fails here.
  * - `approved`: whether the owner's approval has been recorded on the questions.
  */
-export function testFrenchSet({ name, topic, keys, approved }) {
-  const items = () => content.items.map(({ data }) => data).filter((i) => i.topic === topic);
+export function testFrenchSet({ name, topic, skills, keys, approved }) {
+  const items = () =>
+    content.items
+      .map(({ data }) => data)
+      .filter((i) => i.topic === topic && (!skills || skills.includes(i.learning_point)));
 
   test(`the French ${name} set keeps its right answers and its wording`, () => {
     assert.deepEqual(

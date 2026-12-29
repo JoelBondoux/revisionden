@@ -65,11 +65,24 @@ reworked from `gcse-fr-perfect-imperfect-01` to `-04`: the perfect tense, the ir
 choice. Sourced, quote-checked and marked as set 1. "Depuis" is Higher only, from its Higher tier heading in
 the DfE annex (page 18); the flag is provisional.
 
-**Gap:** the topic also covers verbs that take "être" in the perfect tense ("elle est allée"). No draft in
-pull request 1131 tested them, so there are no questions yet.
+Verbs that take "être" in the perfect tense are in set 6.
+
+## Set 6: conditional, commands and passive
+
+**12 draft questions (2026-12-29)** in `content/items/gcse-french/conditional.json`, three on each of four
+skills, reworked from `gcse-fr-conditional-imperative-01` to `-04`: "voudrais" and "voudrait", "let's", the
+passive with "par", and "avant de". All but the first skill are Higher only, from their Higher tier headings
+in the DfE annex (pages 17 to 19); the flags are provisional.
+
+**3 draft questions on verbs that take "être" in the perfect tense**, in
+`content/items/gcse-french/past-etre.json`. They are new, because no draft in pull request 1131 tested these verbs.
+Their quote is the DfE line on the perfect tense ("he went"); it does not name "être", so that rule rests on
+the owner's approval until a more exact line is quote-checked.
+
+Ten of the 15 are typed and five are multiple choice. Sourced, quote-checked and marked as set 1.
 
 ## Still to do
 
-The other 14 kept drafts: vowel sounds (4), consonants and
-liaison (4), conditional and imperative (4), word
+The other 10 kept drafts: vowel sounds (4), consonants and
+liaison (4), word
 families and cognates (2).
