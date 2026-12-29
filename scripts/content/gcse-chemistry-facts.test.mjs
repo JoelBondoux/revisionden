@@ -75,13 +75,13 @@ test('every row is on the curriculum route, cites only the DfE line it falls und
   );
 });
 
-test('rows 31 to 42, behind the hand-written questions, are approved by the owner and still drafts', () => {
+test('rows 31 to 53, behind the hand-written questions, are approved by the owner and still drafts', () => {
   assert.deepEqual(
     newRows.map((r) => r.draft_row),
-    [...Array(12).keys()].map((i) => i + 31),
+    [...Array(23).keys()].map((i) => i + 31),
   );
   for (const r of newRows) {
-    assert.match(r.topic, /^gcse-chemistry-1-1-[345]$/, r.id);
+    assert.match(r.topic, /^gcse-chemistry-(1-1-[345]|1-2-[26])$/, r.id);
     assert.equal(r.source_route, 'curriculum', r.id);
     assert.deepEqual(
       r.citations.map((c) => c.role),
