@@ -1,0 +1,333 @@
+[
+  {
+    "id": "gcse-fr-vocab-tiers-0101",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-vocab-tiers-lp-ment-adverbs",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Rapide” means “quick”. What does “rapidement” mean? Type one English word.",
+    "answer": {
+      "accepted": ["quickly", "rapidly", "fast", "speedily"]
+    },
+    "marks": 1,
+    "hint": "The ending “-ment” often does the same job as “-ly” in English.",
+    "explanation": "Many French adverbs end in “-ment”, like “-ly” in English, so “rapidement” means “quickly”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - DERIVATIONAL MORPHOLOGY (page 16; PDF page 16)",
+        "quote": "adding -ment to the feminine form of adjectives e.g., première ➜ premièrement",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-vocab-tiers-02 in pull request 1131. The quoted DfE line states the rule or the definition; the example words and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:43Z",
+          "notes": "citation 1: found on page 16 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vocab-tiers-0102",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vocab-tiers-lp-ment-adverbs",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Lent” means “slow”. What does “Elle parle lentement” mean?",
+    "options": [
+      "She speaks clearly.",
+      "She speaks slowly.",
+      "She spoke slowly.",
+      "She speaks quickly."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Look for the word “lent” inside the longer word, and check when it happens.",
+    "explanation": "“Lentement” is made from “lente”, the feminine of “lent”, and “-ment”. “Parle” is in the present: “She speaks slowly.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - DERIVATIONAL MORPHOLOGY (page 16; PDF page 16)",
+        "quote": "adding -ment to the feminine form of adjectives e.g., première ➜ premièrement",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-vocab-tiers-02 in pull request 1131. The quoted DfE line states the rule or the definition; the example words and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:43Z",
+          "notes": "citation 1: found on page 16 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vocab-tiers-0103",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-vocab-tiers-lp-ment-adverbs",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Facile” means “easy” and “facilement” means “easily”. Which four letters do the same job as “-ly” in English?",
+    "answer": {
+      "accepted": ["ment", "-ment"]
+    },
+    "marks": 1,
+    "hint": "Compare the two French words. What has been added?",
+    "explanation": "French often adds “-ment” to the feminine form of an adjective to say how something is done: “facilement”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - DERIVATIONAL MORPHOLOGY (page 16; PDF page 16)",
+        "quote": "adding -ment to the feminine form of adjectives e.g., première ➜ premièrement",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-vocab-tiers-02 in pull request 1131. The quoted DfE line states the rule or the definition; the example words and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:43Z",
+          "notes": "citation 1: found on page 16 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vocab-tiers-0201",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vocab-tiers-lp-cognates",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which of these French words means the same as the English word it looks like?",
+    "options": ["librairie", "journée", "animal", "pain"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Three of these words are traps. One means “bread” and another means “bookshop”.",
+    "explanation": "“Animal” is a cognate: it looks the same and means the same in both languages. “Librairie” is a bookshop, “journée” is a day and “pain” is bread.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Composition of vocabulary content (page 6; PDF page 6)",
+        "quote": "Cognates are words in which the substantial majority of letters are the same in English and the assessed language; they have the same meaning in both languages",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-vocab-tiers-03 in pull request 1131. The quoted DfE line states the rule or the definition; the example words and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:42Z",
+          "notes": "citation 1: found on page 6 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vocab-tiers-0202",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-vocab-tiers-lp-cognates",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Both main words in “un problème difficile” look like English words and mean the same. Translate the phrase into English.",
+    "answer": {
+      "accepted": ["a difficult problem", "difficult problem", "a hard problem", "hard problem"]
+    },
+    "marks": 1,
+    "hint": "In English, the describing word comes first.",
+    "explanation": "“Problème” and “difficile” look like “problem” and “difficult” and mean the same: “a difficult problem”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Composition of vocabulary content (page 6; PDF page 6)",
+        "quote": "Cognates are words in which the substantial majority of letters are the same in English and the assessed language; they have the same meaning in both languages",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-vocab-tiers-03 in pull request 1131. The quoted DfE line states the rule or the definition; the example words and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:42Z",
+          "notes": "citation 1: found on page 6 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-vocab-tiers-0203",
+    "topic": "gcse-fr-vocab-tiers",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-vocab-tiers-lp-cognates",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Three of these French words mean the same as the English word they look like: “village”, “chat”, “table”, “fruit”. Type the one that does not.",
+    "answer": {
+      "accepted": ["chat"]
+    },
+    "marks": 1,
+    "hint": "One of them is an animal in French.",
+    "explanation": "“Chat” means “cat” in French, not “a talk”. The other three mean the same in both languages.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Composition of vocabulary content (page 6; PDF page 6)",
+        "quote": "Cognates are words in which the substantial majority of letters are the same in English and the assessed language; they have the same meaning in both languages",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-vocab-tiers-03 in pull request 1131. The quoted DfE line states the rule or the definition; the example words and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:15:42Z",
+          "notes": "citation 1: found on page 6 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  }
+]

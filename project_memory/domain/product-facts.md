@@ -669,6 +669,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     approval. “Let’s”, the passive and “avant de” are Higher only (provisional flags).
   - Set 7, vowel sounds: 12 draft items in `content/items/gcse-french/vowel-sounds.json`, waiting for the
     owner's approval. French sound questions have no audio: they compare words or ask for a spelling.
+  - Set 8, consonant sounds, word families and cognates: 12 draft items in
+    `content/items/gcse-french/consonant-sounds.json` and 6 in `content/items/gcse-french/word-families.json`,
+    waiting for the owner's approval. “-ment” adverbs are tested for reading only, as the DfE document says.
     `scripts/content/gcse-french-set.mjs` holds the checks every French set runs.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation

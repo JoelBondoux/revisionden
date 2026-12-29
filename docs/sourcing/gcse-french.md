@@ -92,6 +92,22 @@ The DfE annex (pages 19 and 20) lists each sound and its spellings. Which words 
 writer's, and there is no audio, so the questions compare words or ask for a spelling. Sounds the drafts did
 not test, such as "u" and "ou", are not covered yet.
 
+## Set 8: consonant sounds, word families and cognates
+
+**12 draft questions (2026-12-29)** in `content/items/gcse-french/consonant-sounds.json`, three on each of
+four skills, reworked from `gcse-fr-consonants-liaison-01` to `-04`: liaison with "s", "ç" and soft "c",
+"qu", and silent final consonants.
+
+**6 draft questions** in `content/items/gcse-french/word-families.json`, three on each of two skills,
+reworked from `gcse-fr-vocab-tiers-02` and `-03`: adverbs in "-ment", and cognates. The DfE document says
+these word-building patterns are normally for reading only, so the "-ment" questions ask what a word means, not for
+the student to build one. Its cognate line does not mention look-alike words with a different meaning ("chat",
+"pain"); those are the writer's.
+
+Twelve of the 18 are typed and six are multiple choice. Sourced, quote-checked and marked as set 1; no audio,
+as set 7.
+
 ## Still to do
 
-The other 6 kept drafts: consonants and liaison (4), word families and cognates (2).
+All 34 kept drafts are now reworked. Open: the owner's approval of the sets not marked approved above,
+re-running the quote checks where gov.uk can be reached, and the blind-answer and adversarial-review checks.
