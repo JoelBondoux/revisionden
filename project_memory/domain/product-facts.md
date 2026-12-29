@@ -627,6 +627,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   - Set 4, structures and states: 15 draft items in `content/items/gcse-chemistry/structures/` on
     leaves `gcse-chemistry-2-1-1`, `-2-1-2` (Higher), `-2-3-1`, `-2-3-3` and `-2-4-2` (separate Chemistry
     only), three each, with fact rows 71 to 86. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 5, acids and gases: 19 draft items in `content/items/gcse-chemistry/acids-and-gases/` on
+    leaves `gcse-chemistry-3-2-1` (4), `-3-1-5`, `-3-3-2`, `-3-3-5`, `-3-3-7` (Higher) and `-3-4-1`
+    (3 each), with fact rows 87 to 94. The owner has not approved either yet.
 - GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
   drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on
   2026-12-27 to fix its science and French questions and leave out its other five subjects). They

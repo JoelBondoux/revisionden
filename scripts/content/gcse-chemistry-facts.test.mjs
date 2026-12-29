@@ -1,8 +1,8 @@
 // The real GCSE Chemistry fact table (S8): 21 formulas and 8 balanced equations on the
 // curriculum route. The owner approved all 29 on 2026-12-10 (recorded by the lead, never by a
-// build session); a thirtieth row, on hydrochloric acid, was dropped. Rows from 31 on are the
+// build session); a thirtieth row, on hydrochloric acid, was dropped. Rows 31 to 86 are the
 // facts behind the hand-written questions: approved by the owner on 2026-12-29, and drafts until their
-// model and quote checks have run.
+// model and quote checks have run. Rows from 87 on still wait for the owner.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -15,7 +15,8 @@ const content = await loadContent(CONTENT);
 const table = content.factTables.find((t) => t.data.subject === 'gcse-chemistry');
 const allRows = table?.data.rows ?? [];
 const rows = allRows.filter((r) => r.draft_row <= 30);
-const readRows = allRows.filter((r) => r.draft_row > 30);
+const readRows = allRows.filter((r) => r.draft_row > 30 && r.draft_row <= 86);
+const newRows = allRows.filter((r) => r.draft_row > 86);
 
 // Atoms on one side of an equation: "2Mg + O2" -> { Mg: 2, O: 2 }.
 function atoms(side) {
@@ -92,5 +93,18 @@ test('rows 31 to 86, behind the hand-written questions, are approved by the owne
     assert.equal(approvals.length, 1, r.id);
     assert.equal(approvals[0].tool, 'human:owner', r.id);
     assert.equal(approvals[0].statement_sha256, factHash(r.statement), r.id);
+  }
+});
+
+test('rows 87 to 94, on acids, gases and metals, are drafts that wait for the owner', () => {
+  assert.deepEqual(
+    newRows.map((r) => r.draft_row),
+    [...Array(8).keys()].map((i) => i + 87),
+  );
+  for (const r of newRows) {
+    assert.match(r.topic, /^gcse-chemistry-3-(1-5|2-1|4-1)$/, r.id);
+    assert.equal(r.source_route, 'curriculum', r.id);
+    assert.equal(r.verification.status, 'draft', r.id);
+    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
   }
 });
