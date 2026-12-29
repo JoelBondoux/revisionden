@@ -1,4 +1,12 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { testBiologySet } from './gcse-biology-set.mjs';
+import { loadContent } from './validate.mjs';
+
+const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
+const items = new Map(content.items.map((i) => [i.data.id, i.data]));
 
 testBiologySet({
   name: 'calculations',
@@ -15,9 +23,6 @@ testBiologySet({
     'gcse-biology-1-4-5-0103',
     'gcse-biology-2-5-1-0101',
     'gcse-biology-2-5-1-0102',
-    'gcse-biology-2-5-5-0103',
-    'gcse-biology-5-2-5-0101',
-    'gcse-biology-5-2-5-0102',
   ],
   keys: {
     'gcse-biology-1-4-5-0101': [2, '78.5'],
@@ -57,4 +62,17 @@ testBiologySet({
     'gcse-biology-5-2-5-0102': '72a44229c996',
     'gcse-biology-5-2-5-0103': 'a0af081ec93a',
   },
+});
+
+test('the percentile and inverse square law questions rest on the facts that state them', () => {
+  const needs = {
+    '2-5-5-0103': '2-5-5-001',
+    '5-2-5-0101': '5-2-5-001',
+    '5-2-5-0102': '5-2-5-001',
+    '5-2-5-0103': '5-2-5-001',
+  };
+  for (const [item, fact] of Object.entries(needs)) {
+    const relies = items.get(`gcse-biology-${item}`).relies_on_facts ?? [];
+    assert.ok(relies.includes(`gcse-biology-fact-${fact}`), item);
+  }
 });

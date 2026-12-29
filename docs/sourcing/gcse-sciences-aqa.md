@@ -470,15 +470,19 @@ questions.
 
 **12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/calculations/`:
 DfE-B1.4.5, 2.5.1, 2.5.5 and 5.2.5 (Higher only), three each, waiting for the owner's approval. They
-rework six drafts from pull request 1131. All measurements are made up for the questions. Eight items
-need only the figures given, so they rest on no fact row; the other four rest on verified rows.
+rework six drafts from pull request 1131. All measurements are made up for the questions. Five items
+need only the figures given, so they rest on no fact row; the other seven rest on verified rows.
 
 The quote check passed on all 12 (2026-12-29). `gcse-biology-2-5-1-0103` compares 1 cm and 3 cm cubes,
 because the first version used the same 2 cm cube as `gcse-biology-2-2-1-0101`.
 
-**Still to do:** the owner's approval, and approved fact rows for the inverse square law and for what a
-percentile is. The DfE lines name both without stating them, so `gcse-biology-2-5-5-0103` and the three
-items on DfE-B5.2.5 should rest on those rows before the set is merged.
+The DfE lines name the inverse square law and percentiles without stating them, so two fact rows were
+added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`, stated by NASA, and
+`gcse-biology-fact-2-5-5-001`, stated by the Treasury's Green Book. `gcse-biology-2-5-5-0103` and the
+three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
+percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.
+
+**Still to do:** the owner's approval of the questions.
 
 ## Open
 

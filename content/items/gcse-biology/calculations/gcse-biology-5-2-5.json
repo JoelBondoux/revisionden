@@ -7,12 +7,18 @@
     "learning_point": "gcse-biology-5-2-5-lp-inverse-square-law",
     "expected_seconds": 90,
     "prompt": "At 10 cm from a lamp, the light intensity is 900 units. Use the inverse square law to calculate the light intensity at 30 cm from the lamp.",
-    "answer": { "value": "100", "unit": "units" },
-    "verify": { "expression": "900/(30/10)^2" },
+    "answer": {
+      "value": "100",
+      "unit": "units"
+    },
+    "verify": {
+      "expression": "900/(30/10)^2"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 900 ÷ 3² (or 900 ÷ 9)", "A1 for 100"],
     "hint": "How many times as far away is the second position? Square that number.",
     "explanation": "The distance is 30 ÷ 10 = 3 times as large. The light intensity is divided by 3², which is 9. So it is 900 ÷ 9 = 100 units.",
+    "relies_on_facts": ["gcse-biology-fact-5-2-5-001"],
     "source_ref": "DfE GCSE biology subject content DfE-B5.2.5",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -32,6 +38,9 @@
     "verification": {
       "status": "draft",
       "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-2-5-001": "2112401262429f5a396ed4bf686b878ad5180affa5ca05109c0bdd7d7daae666"
+      },
       "checks": [
         {
           "name": "grounded-writing",
@@ -74,10 +83,13 @@
       "It falls to a half of its old value",
       "It falls to a quarter of its old value"
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "First decide whether the light gets brighter or dimmer. Then square the change in distance.",
     "explanation": "The distance is halved. Light intensity is proportional to 1 ÷ distance², so halving the distance makes the intensity 2² = 4 times as great.",
+    "relies_on_facts": ["gcse-biology-fact-5-2-5-001"],
     "source_ref": "DfE GCSE biology subject content DfE-B5.2.5",
     "checked_by": ["author"],
     "citations": [
@@ -97,6 +109,9 @@
     "verification": {
       "status": "draft",
       "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-5-2-5-001": "2112401262429f5a396ed4bf686b878ad5180affa5ca05109c0bdd7d7daae666"
+      },
       "checks": [
         {
           "name": "grounded-writing",
@@ -125,13 +140,18 @@
     "learning_point": "gcse-biology-5-2-5-lp-inverse-square-law",
     "expected_seconds": 120,
     "prompt": "Pondweed 15 cm from a lamp gives off 36 bubbles of oxygen per minute. The lamp is moved so that it is 30 cm from the pondweed. Light intensity is the limiting factor at both distances, and the rate of bubbling is directly proportional to it. How many bubbles per minute would you expect now?",
-    "answer": { "value": "9", "unit": "bubbles per minute" },
-    "verify": { "expression": "36/(30/15)^2" },
+    "answer": {
+      "value": "9",
+      "unit": "bubbles per minute"
+    },
+    "verify": {
+      "expression": "36/(30/15)^2"
+    },
     "marks": 3,
     "mark_scheme": ["M1 for (30 ÷ 15)² (or 4)", "M1 for 36 ÷ 4", "A1 for 9"],
     "hint": "Use the inverse square law to find how the light intensity changes. The rate of bubbling changes in the same way.",
     "explanation": "The distance is 30 ÷ 15 = 2 times as large, so the light intensity is divided by 2², which is 4. The rate of bubbling is divided by 4 as well: 36 ÷ 4 = 9 bubbles per minute.",
-    "relies_on_facts": ["gcse-biology-fact-5-1-3-001"],
+    "relies_on_facts": ["gcse-biology-fact-5-1-3-001", "gcse-biology-fact-5-2-5-001"],
     "source_ref": "DfE GCSE biology subject content DfE-B5.2.5",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -152,7 +172,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-5-1-3-001": "db4093178edb23c18083f5e5ab8c8b748b2ae836b246ccf49c0f54959d1e09f3"
+        "gcse-biology-fact-5-1-3-001": "db4093178edb23c18083f5e5ab8c8b748b2ae836b246ccf49c0f54959d1e09f3",
+        "gcse-biology-fact-5-2-5-001": "2112401262429f5a396ed4bf686b878ad5180affa5ca05109c0bdd7d7daae666"
       },
       "checks": [
         {
