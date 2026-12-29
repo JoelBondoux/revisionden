@@ -422,8 +422,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `atom-economy-one-product`); two give whole numbers (4 items); three do not end as decimals,
   so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
   exactly, none on a rounding boundary). A template can set its own `count` of items.
-- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 40
-  draft rows behind the hand-written questions (31 to 70, approved by the owner on 2026-12-29, model and quote checks still to run) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+- GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 56
+  draft rows behind the hand-written questions (31 to 70, approved by the owner on 2026-12-29, model and quote checks still to run, and 71 to 86, not approved yet) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
@@ -615,6 +615,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     leaves `gcse-chemistry-1-2-2` (4) and `-1-2-6` (9), with fact rows 43 to 53. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
   - Set 3, bonding: 18 draft items in `content/items/gcse-chemistry/bonding/` on leaves
     `gcse-chemistry-2-2-1` (3), `-2-2-2` (6) and `-2-2-5` (9), with fact rows 54 to 70. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
+  - Set 4, structures and states: 15 draft items in `content/items/gcse-chemistry/structures/` on
+    leaves `gcse-chemistry-2-1-1`, `-2-1-2` (Higher), `-2-3-1`, `-2-3-3` and `-2-4-2` (separate Chemistry
+    only), three each, with fact rows 71 to 86, not approved yet.
 - GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
   drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on
   2026-12-27 to fix its science and French questions and leave out its other five subjects). They
