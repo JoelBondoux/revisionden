@@ -95,3 +95,8 @@
   fill: var(--color-primary-edge);
   font-weight: 800;
 }
+
+/* On a dark page the "?" is lightened towards the labels, so it is as easy to see as they are. */
+:root[data-theme='dark'] .diagram .d-ask {
+  fill: color-mix(in srgb, var(--color-primary-edge) 45%, var(--color-text));
+}

@@ -8,7 +8,7 @@ const steps = (from, to, by) =>
 
 /**
  * Axes from the origin with their numbers, and where a pair of values goes. x and y are
- * { max, step, title }; the drawing area is `box`.
+ * { max, step, title }; the drawing area is `box`; `grid` 'across' leaves out the upright lines.
  */
 function axes(d, { x, y, box = { left: 46, top: 32, width: 240, height: 106 }, grid = true }) {
   const at = (vx, vy) => [
@@ -16,7 +16,9 @@ function axes(d, { x, y, box = { left: 46, top: 32, width: 240, height: 106 }, g
     box.top + box.height - (vy / y.max) * box.height,
   ];
   if (grid) {
-    for (const v of steps(x.step, x.max, x.step)) d.line(at(v, 0), at(v, y.max), 'd-thin');
+    if (grid !== 'across') {
+      for (const v of steps(x.step, x.max, x.step)) d.line(at(v, 0), at(v, y.max), 'd-thin');
+    }
     for (const v of steps(y.step, y.max, y.step)) d.line(at(0, v), at(x.max, v), 'd-thin');
   }
   const finish = () => {
@@ -51,7 +53,7 @@ export const diagrams = [
         .dot(at(...from), 4.5)
         .dot(at(...to), 4.5);
       d.label([at(...from)[0] + 10, at(...from)[1] + 9], '(1, 3)', { anchor: 'start' });
-      d.label([at(...to)[0] - 10, at(...to)[1] - 7], '(4, 12)', { anchor: 'end' });
+      d.label([at(...to)[0] - 4, at(...to)[1] - 14], '(4, 12)', { anchor: 'end' });
     },
   },
   {
@@ -68,7 +70,7 @@ export const diagrams = [
       finish();
       d.line(at(0, start), at(seconds, end), 'd-accent');
       d.dot(at(0, start), 4.5).dot(at(seconds, end), 4.5);
-      d.label([at(0, start)[0] + 12, at(0, start)[1] + 14], start);
+      d.label([at(0, start)[0] + 15, at(0, start)[1] + 8], start);
       d.label([at(seconds, end)[0] + 9, at(seconds, end)[1]], end, { anchor: 'start' });
     },
   },
@@ -107,14 +109,16 @@ export const diagrams = [
     draw(d, { bars }) {
       const { at, finish } = axes(d, {
         x: { max: 30, step: 5, title: 't' },
-        y: { max: 4, step: 1, title: 'Frequency density' },
+        y: { max: 5, step: 1, title: 'Frequency density' },
+        grid: 'across',
         box: { left: 46, top: 34, width: 244, height: 112 },
       });
       for (const { from, to, density } of bars) {
         const [left, top] = at(from, density);
         const [right, bottom] = at(to, 0);
         d.rect([left, top], right - left, bottom - top);
-        d.label([(left + right) / 2, density > 3 ? top + 14 : top - 12], density);
+        // Always above the bar: inside it, a number reads as the frequency (the area).
+        d.label([(left + right) / 2, top - 12], density);
       }
       finish();
     },

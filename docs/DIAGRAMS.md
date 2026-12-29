@@ -60,7 +60,10 @@ draws each shape itself from what that file reads, so no markup from content rea
 
 - Colour alone never carries meaning: say it with a label, a dash or a mark as well.
 - Leave room round labels: the dyslexia-friendly font is wider. A browser test checks every
-  diagram, in both fonts, for a label that leaves the drawing or touches another.
+  diagram, in both fonts, for a label that leaves the drawing, touches another or has a line
+  showing between its words. Put a length beside its line, not on it.
+- Where a length could be read as the whole shape's, mark it end to end (`dimension`). On a
+  histogram, put each frequency density above its bar: inside, it reads as the frequency.
 - Label only numbers the question gives (a test checks this for maths). Draw to scale from `data`. If a drawing can't be to scale, say so in it with a small label.
 
 ## Rules for the words (`alt`)

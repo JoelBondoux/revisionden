@@ -520,7 +520,12 @@ function linkErrors(content) {
     codeErrors(item).forEach(fail);
     hintErrors(item).forEach(fail);
     if (item.type === 'numeric') {
-      [...roundingErrors(item), ...formErrors(item), ...alsoAcceptErrors(item)].forEach(fail);
+      [
+        ...roundingErrors(item),
+        ...formErrors(item),
+        ...alsoAcceptErrors(item),
+        ...bearingErrors(item),
+      ].forEach(fail);
     }
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
     if (item.type === 'balance') {
@@ -596,6 +601,26 @@ export function alsoAcceptErrors(item) {
       (entry) =>
         `answer.also_accept value ${entry.value} must be the negative of answer.value ${value} (${negated(value)})`,
     );
+}
+
+// The question asks for a bearing itself, not for a length on a journey that has bearings.
+const ASKS_FOR_BEARING =
+  /\b(?:work out|find|calculate|write down|state|give|what is)\s+(?:the|its|their)\s+bearing\b/i;
+
+/** Owner ruling 2026-12-29: a bearing is asked for and shown with three figures (035°). */
+function bearingErrors(item) {
+  const { value, unit, bearing } = item.answer;
+  if (!bearing) {
+    return ASKS_FOR_BEARING.test(item.prompt)
+      ? ['the question asks for a bearing: set answer.bearing to true']
+      : [];
+  }
+  if (unit !== '°' || !/^(0|[1-9]\d*)$/.test(value) || Number(value) > 360) {
+    return ['a bearing answer is a whole number from 0 to 360 with the unit °'];
+  }
+  return Number(value) < 100 && !/three[- ]figure/i.test(item.prompt)
+    ? ['the bearing is under 100°: the question must ask for three figures']
+    : [];
 }
 
 /** A rounded numeric answer: the question says so, the answer says how, and its value is written so. */

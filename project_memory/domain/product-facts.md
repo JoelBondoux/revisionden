@@ -73,6 +73,10 @@ Tags: #product #rules #limits #defaults
   `apps/api/src/routes/devices.ts` (`deviceForUnlock`).
 - Rate limits per address: 30 a minute on sign-in and device routes, 20 a minute on AI routes.
   Implemented in `apps/api`.
+- Largest request the API reads: 32 KB, or 128 KB for `POST /v1/review/batches` (reviewers only;
+  batches made from drafts are not affected). Larger is 413 `body_too_large`. This is what keeps
+  zod 3's memory flaw (GHSA-mrhx-c7xc-m3w5, fixed only in zod 4.6.6) out of reach, so do not raise
+  it without upgrading zod. Implemented in `apps/api/src/body-limit.ts`.
 
 ## Subjects
 
@@ -2048,6 +2052,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   typed with the number (`15 m`, `£9600`, `100p`, `28.3 cm²`, or with a plain digit for the power,
   `28.3 cm2`, F58); a different unit or power is wrong (S2,
   rule in PRODUCT_RULES "Learning loop").
+- Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets
+  `answer.bearing: true` (GCSE Maths Higher G15 0101 to 0103). Under 100° the question asks for a
+  three-figure bearing, the answer is shown as 035°, and a typed 35 is right with a note in Learn
+  mode. The validator holds this (`bearingErrors`).
 - Numeric items whose question asks for an answer form set `answer.form`: `fraction` (no decimals,
   so 0.375 is wrong for 3/8), `simplest_fraction` (69/99 wrong for 23/33), `improper_fraction`
   (lowest terms, never a mixed number; no form takes a mixed number), `standard_form` or
@@ -2750,6 +2758,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   part: 20" and so on. On every share bar a share worth the asked share's value is right (either
   coin share), the tapped share is the one marked, and which parts belong to which share shows only
   after the split passes Check. A fair split with parts that are not whole is not a miss.
+- AP16 adds outcome grids for P7 (0101, 0105, 0106), draft serving only, same one-topic weak-spot
+  rule: the pupil marks every outcome the question asks for. Pip only counts marks before Check.
 - AP14 adds transformations for G7 (0101, 0104, 0108) and G8 (0101, 0103, 0105) to the line
   plotter's point puzzle, draft serving only: the pupil moves the point from a labelled Start mark
   to its image; the centre and a named mirror line (y = x) are drawn. Only the final position is

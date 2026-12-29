@@ -267,6 +267,9 @@ export function withoutUnit(text: string, unit: string | undefined): string {
 
 const gcd = (a: bigint, b: bigint): bigint => (b === 0n ? a : gcd(b, a % b));
 
+/** A bearing in degrees with its three figures: "35" is "035". */
+export const threeFigures = (degrees: string) => degrees.trim().padStart(3, '0');
+
 /** The form a question asks the answer in (`answer.form`), as the maths engine reads it too. */
 export type AnswerForm =
   'fraction' | 'simplest_fraction' | 'improper_fraction' | 'standard_form' | 'index_form';
