@@ -512,9 +512,11 @@ DfE-B4.1.5 (separate Biology), 4.1.6 and 4.1.7 (separate Biology, Higher only), 
 only), three each, waiting for the owner's approval. Sourced as set 1. The drug concentrations, heart
 rates and volume of blood per beat are made up for the questions.
 
-Points not in a verified row: MRI scans can show active areas without opening the skull (4-1-6-0102), one
-case of brain damage cannot show that no other area is involved (4-1-6-0103), and the pituitary gland is
-called the "master gland" and is just below the brain (4-2-1-0103).
+Points not in a verified row: the cerebellum is at the back of the head (4-1-5-0101), the medulla is the
+lowest part of the brain stem (the hint of 4-1-5-0102), functional MRI scans can show active areas
+without opening the skull (4-1-6-0102), one case of brain damage cannot show that no other area is
+involved (4-1-6-0103), impulses cannot pass badly damaged axons in the spinal cord (4-1-7-0101), and the
+pituitary gland is called the "master gland" and is just below the brain (4-2-1-0103).
 
 ## Chemistry set 1: atomic structure
 

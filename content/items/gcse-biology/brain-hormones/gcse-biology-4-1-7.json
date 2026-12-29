@@ -13,11 +13,13 @@
       "The blood no longer carries oxygen to the leg muscles.",
       "The leg muscles have changed into nerve cells."
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
-    "hint": "What would need to grow back for impulses to reach the leg muscles again?",
+    "hint": "Think about the route that impulses take from the brain to the leg muscles.",
     "explanation": "Damaged axons in the spinal cord usually have very limited ability to regrow. Impulses from the brain cannot pass the damaged part to reach the leg muscles, so the lost movement may not return.",
-    "relies_on_facts": ["gcse-biology-fact-4-1-7-001"],
+    "relies_on_facts": ["gcse-biology-fact-4-1-7-001", "gcse-biology-fact-4-1-1-004"],
     "source_ref": "DfE GCSE biology subject content DfE-B4.1.7",
     "checked_by": ["author"],
     "citations": [
@@ -38,7 +40,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-4-1-7-001": "cabcc50b0faa6952646fa36b468a4c8f6d976e4d815735a5a7ba853555909612"
+        "gcse-biology-fact-4-1-7-001": "cabcc50b0faa6952646fa36b468a4c8f6d976e4d815735a5a7ba853555909612",
+        "gcse-biology-fact-4-1-1-004": "d490cb38deba6aeacff63cdd70af263d38c7aa9a821a9665ff1c6d72ed8c1933"
       },
       "checks": [
         {
@@ -68,8 +71,13 @@
     "learning_point": "gcse-biology-4-1-7-lp-treating-the-nervous-system",
     "expected_seconds": 90,
     "prompt": "A patient is given a drug for a brain disease. The concentration of the drug is 25 µg/cm³ in the patient’s blood but only 0.5 µg/cm³ in their brain tissue. What is the concentration in the brain tissue as a percentage of the concentration in the blood?",
-    "answer": { "value": "2", "unit": "%" },
-    "verify": { "expression": "0.5/25*100" },
+    "answer": {
+      "value": "2",
+      "unit": "%"
+    },
+    "verify": {
+      "expression": "0.5/25*100"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 0.5 ÷ 25 (or 0.02)", "A1 for 2"],
     "hint": "Which of the two concentrations are you comparing with? Divide by that one.",
@@ -139,10 +147,12 @@
       "Drugs can always cure a brain tumour.",
       "Surgeons are unable to open the skull."
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "What would a surgeon have to pass through to reach the tumour?",
-    "explanation": "Brain surgery is risky because it can damage healthy brain tissue. Doctors weigh this risk against the harm that the tumour could cause.",
+    "explanation": "Brain surgery is risky because it can damage healthy brain tissue around the tumour.",
     "relies_on_facts": ["gcse-biology-fact-4-1-7-003"],
     "source_ref": "DfE GCSE biology subject content DfE-B4.1.7",
     "checked_by": ["author"],

@@ -8,14 +8,16 @@
     "expected_seconds": 45,
     "prompt": "Why is it harder to investigate a living person’s brain than the skin on their arm?",
     "options": [
-      "It has no nerve cells that can be studied.",
+      "It has no blood supply that can be studied.",
       "It is made up of only one type of cell.",
       "It is delicate and is enclosed in the skull.",
       "It is active only when a person is awake."
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
-    "hint": "Think about where the brain is, and how easily it could be harmed.",
+    "hint": "Think about what surrounds and protects the brain.",
     "explanation": "The brain is complex and delicate, and it is protected by the skull. This makes it hard to reach and easy to harm.",
     "relies_on_facts": ["gcse-biology-fact-4-1-6-001"],
     "source_ref": "DfE GCSE biology subject content DfE-B4.1.6",
@@ -67,7 +69,7 @@
     "difficulty": 2,
     "learning_point": "gcse-biology-4-1-6-lp-investigating-the-brain",
     "expected_seconds": 60,
-    "prompt": "A scientist wants to see which areas of the brain are active while healthy volunteers read. The scientist does not want to open the skull or pass electricity into the brain. Which type of scan could be used?",
+    "prompt": "A scientist wants to see which areas of the brain are active while healthy volunteers read. The scientist does not want to open the skull, pass electricity into the brain or inject anything radioactive. Which type of scan could be used?",
     "answer": {
       "accepted": [
         "MRI",
@@ -156,12 +158,29 @@
         "it's an MRI scan",
         "M.R.I.",
         "MRI brain scan",
-        "MRI scans of the brain"
+        "MRI scans of the brain",
+        "a MRI",
+        "a MRI scan",
+        "a functional MRI",
+        "a functional MRI scan",
+        "functional MRI scans",
+        "a fMRI scan",
+        "MRI scan of the brain",
+        "an MRI scan of the brain",
+        "MRI imaging",
+        "an MRI scan could be used",
+        "MRI could be used",
+        "MRI scans could be used",
+        "magnetic resonance imaging (MRI)",
+        "MRI (magnetic resonance imaging)",
+        "magnetic resonance imaging scans",
+        "a magnetic resonance imaging scan",
+        "a functional magnetic resonance imaging scan"
       ]
     },
     "marks": 1,
     "hint": "Its name is usually shortened to three letters.",
-    "explanation": "MRI scans can show which areas of the brain are active without opening the skull. Like every method, MRI has limits, so scientists compare its results with evidence from other methods.",
+    "explanation": "Some MRI scans, called functional MRI, can show which areas of the brain are active without opening the skull. Like every method of studying the brain, MRI has limits.",
     "relies_on_facts": ["gcse-biology-fact-4-1-6-002"],
     "source_ref": "DfE GCSE biology subject content DfE-B4.1.6",
     "checked_by": ["author"],
@@ -219,7 +238,9 @@
       "Memory does not depend on the brain in any way.",
       "The damaged area is likely to be involved in memory."
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "What does the evidence suggest, without claiming too much?",
     "explanation": "Losing an ability after damage suggests that the damaged area is involved in it. One case cannot show that no other area is involved, which is one limit of studying brain damage.",
