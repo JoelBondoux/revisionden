@@ -83,6 +83,7 @@
     "learning_point": "gcse-biology-2-4-3-lp-transpiration-and-translocation",
     "expected_seconds": 45,
     "prompt": "Each pore on the surface of a leaf has two cells around it that open and close it. What are these cells called?",
+    "diagram_ref": "gcse-biology-2-4-3-0102-diagram",
     "answer": {
       "accepted": [
         "guard cells",

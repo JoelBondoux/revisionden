@@ -48,7 +48,8 @@ Tags: #tooling #ci
   already spied on returns the same spy with its old calls, so the web config sets
   `restoreMocks: true`. A long test with no `await` now fails at the time limit instead of passing
   late, so `packages/core` allows 20 seconds. If a test there times out, look for slow code before
-  raising the limit: CI can take twice as long from one run to the next (AP13 label search).
+  raising the limit: CI can take twice as long from one run to the next (AP13 label
+  search; the doodle tile in `apps/web`, whose limit is 15 seconds).
   It no longer brings in `@types/node`, so each package that uses Node lists it.
 - **jsdom 29 treats a `span` as inline, and tests load no stylesheets**, so a button's name loses
   the space a browser puts between its parts ("Again10 min"). `apps/web/src/test-setup.ts` marks

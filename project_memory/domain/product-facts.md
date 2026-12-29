@@ -702,6 +702,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     NASA; 241, percentiles, from the Treasury's Green Book). A set lists calculations that need no fact row in `noFact`.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
+- GCSE Physics questions reworked from pull request 1131 (from 2026-12-29; the owner decided to fix its
+  science and French questions, and that pull request is not merged): small hand-written sets under the
+  same rules as the other physics understanding sets.
+  - Electromagnetic waves: 14 draft items in `content/items/gcse-physics/em-waves/` on leaves
+    `gcse-physics-5-1-2` (4), `-5-1-3` (4), `-5-2-2` (3, Higher) and `-5-2-4` (3), all in Combined
+    Science too. The owner approved all 14 on 2026-12-29. The quote checker still has to be run on them, and the
+    uses of each group still need a source.
 - GCSE French (S10, 2026-12-29): topic list `content/topic-trees/gcse-french-aqa.json` (4 units, 9
   topics) built from the DfE subject content, with AQA as a label only. Set 1, nouns and articles: 12 draft
   items in `content/items/gcse-french/nouns-articles.json`, reworked from 4 drafts in pull request 1131,
@@ -1197,7 +1204,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and adversarial review do not see diagrams yet, so a question must be answerable without one, and
   A-Level Maths L1 and L2 still wait. GCSE Maths Higher has 29 (2026-12-29): 24 in Geometry (G3, G10,
   G15 to G20, G22, G23, G25), three in Algebra (A9, A15, A16) and two in Statistics (S3, S4), all
-  drafts.
+  drafts. GCSE Biology has seven, also drafts: osmosis, root hair cell, guard cells, antimicrobial
+  discs, reflex arc, long sight and a variegated leaf. Leaf parts keep their real colours in every
+  look (`d-green`, `d-white`).
 - Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
