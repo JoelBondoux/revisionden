@@ -13,7 +13,9 @@
       "Exactly on the retina",
       "In the optic nerve"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "hint": "The light comes to a focus too soon.",
     "explanation": "In short sight (myopia), light from distant objects is focused in front of the retina, so the objects look blurred.",
@@ -262,11 +264,17 @@
       "Concave lenses, because they spread light out",
       "Concave lenses, because they bring light together"
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "First name the defect. Then decide whether the light must be focused nearer to the front of the eye or further back.",
     "explanation": "The person has short sight, so light from distant objects is focused in front of the retina. Concave lenses spread the light out before it enters the eye, so it is focused further back, on the retina.",
-    "relies_on_facts": ["gcse-biology-fact-4-1-4-001", "gcse-biology-fact-4-1-4-003"],
+    "relies_on_facts": [
+      "gcse-biology-fact-4-1-4-001",
+      "gcse-biology-fact-4-1-4-003",
+      "gcse-biology-fact-4-1-4-004"
+    ],
     "source_ref": "DfE GCSE biology subject content DfE-B4.1.4",
     "checked_by": ["author"],
     "citations": [
@@ -288,7 +296,8 @@
       "version": 1,
       "relies_on_fact_hashes": {
         "gcse-biology-fact-4-1-4-001": "89e655694f4a52f1683c2e3c9f82de5a398087311707a033e1a0e2c4accf1019",
-        "gcse-biology-fact-4-1-4-003": "53a974506ae89e69962c6241628f980766ced7f483c706ebec4b24b4c8dba9cc"
+        "gcse-biology-fact-4-1-4-003": "53a974506ae89e69962c6241628f980766ced7f483c706ebec4b24b4c8dba9cc",
+        "gcse-biology-fact-4-1-4-004": "46effc05faf8af9d5b15a2ae5514d98f2d1bf194fa435ffb43a15a360cc57e89"
       },
       "checks": [
         {

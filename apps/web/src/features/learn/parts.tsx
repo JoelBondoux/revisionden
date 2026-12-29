@@ -2,6 +2,7 @@ import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { hasPowers, showsPowers, type LearnItem, type Progress } from '@revisionden/core';
 import { Button } from '../../components/Button';
 import { MathText } from '../../components/MathText';
+import { ShownDiagram } from '../../components/DiagramFigure';
 import { ShownProgram } from '../../components/ProgramBlock';
 import { Pill } from '../../components/Pill';
 import { ProgressBar } from '../../components/ProgressBar';
@@ -92,6 +93,7 @@ function FlashcardCheck({
       <p className="question__prompt">
         <MathText text={item.front} subject={item.topicId} />
       </p>
+      <ShownDiagram of={item} />
       <ShownProgram of={item} />
       {revealed ? (
         <>
@@ -180,6 +182,7 @@ function TextAnswer({
       <p className="question__prompt">
         <MathText text={item.prompt} subject={item.topicId} />
       </p>
+      <ShownDiagram of={item} />
       <ShownProgram of={item} />
       <div className="field">
         <label className="field__label" htmlFor={id}>
@@ -236,6 +239,7 @@ function MultipleChoiceInput({
       <legend className="question__prompt">
         <MathText text={item.prompt} subject={item.topicId} />
       </legend>
+      <ShownDiagram of={item} />
       <ShownProgram of={item} />
       <div className="answer-grid">
         {order.map((index) => {
@@ -298,6 +302,7 @@ export function ItemInput({
           <p className="question__prompt">
             <MathText text={item.prompt} subject={item.topicId} />
           </p>
+          <ShownDiagram of={item} />
           <ShownProgram of={item} />
           <label className="field">
             <span className="field__label">
@@ -334,6 +339,7 @@ export function ItemInput({
     case 'area_model':
       return (
         <>
+          <ShownDiagram of={item} />
           <ShownProgram of={item} />
           <AreaModelStep item={item} draft={text} disabled={disabled} onChange={onChange} />
         </>

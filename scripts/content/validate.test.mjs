@@ -563,7 +563,7 @@ const diagram = {
   id: 'diagram-line',
   generated_by: 'code',
   format: 'svg',
-  svg: '<svg xmlns="http://www.w3.org/2000/svg"></svg>',
+  svg: '<svg viewBox="0 0 320 100"><line class="d-line" x1="10" y1="50" x2="90" y2="50"/></svg>',
   alt: 'A line',
   citations: [citation({ supports: ['diagram'] })],
   verification: draft(),
@@ -573,6 +573,18 @@ test('an item pointing at a missing diagram fails; an existing one passes', asyn
   const item = { ...numericItem, diagram_ref: 'diagram-line' };
   assert.match(messages(await check([item])), /diagram diagram-line does not exist/);
   assert.deepEqual(await check([item], { diagrams: [at('diagrams/line.json', diagram)] }), []);
+});
+
+test('a diagram that breaks the drawing rules or gives the answer away fails', async () => {
+  const item = { ...numericItem, diagram_ref: 'diagram-line' };
+  const bad = {
+    ...diagram,
+    svg: '<svg viewBox="0 0 320 100"><script>1</script></svg>',
+    alt: `The answer is ${numericItem.answer.value}`,
+  };
+  const found = messages(await check([item], { diagrams: [at('diagrams/line.json', bad)] }));
+  assert.match(found, /drawing: script is not allowed/);
+  assert.match(found, /gives the answer \(.*\) in its alt/);
 });
 
 test('diagram ids must be unique too', async () => {

@@ -7,6 +7,7 @@
     "learning_point": "gcse-maths-h-g18-lp-arc",
     "expected_seconds": 45,
     "prompt": "A sector of a circle has radius 6 cm and angle 60°. Work out the arc length. Give your answer correct to 2 decimal places.",
+    "diagram_ref": "gcse-maths-h-g18-0101-diagram",
     "answer": {
       "value": "6.28",
       "unit": "cm",
