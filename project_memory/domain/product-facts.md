@@ -1175,7 +1175,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and adversarial review do not see diagrams yet, so a question must be answerable without one, and
   A-Level Maths L1 and L2 still wait. GCSE Maths Higher has 29 (2026-12-29): 24 in Geometry (G3, G10,
   G15 to G20, G22, G23, G25), three in Algebra (A9, A15, A16) and two in Statistics (S3, S4), all
-  drafts.
+  drafts. GCSE Biology has seven, also drafts: osmosis, root hair cell, guard cells, antimicrobial
+  discs, reflex arc, long sight and a variegated leaf. Leaf parts keep their real colours in every
+  look (`d-green`, `d-white`).
 - Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97

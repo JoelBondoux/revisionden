@@ -23,6 +23,8 @@ export const SHAPE_CLASSES = [
   'd-accent',
   'd-shape',
   'd-shape-2',
+  'd-green',
+  'd-white',
   'd-solid',
   'd-accent-solid',
 ] as const;
