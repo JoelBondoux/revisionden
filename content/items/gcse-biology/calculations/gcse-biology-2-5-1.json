@@ -1,0 +1,223 @@
+[
+  {
+    "id": "gcse-biology-2-5-1-0101",
+    "topic": "gcse-biology-2-5-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-5-1-lp-surface-area-to-volume",
+    "expected_seconds": 120,
+    "prompt": "A cube of agar has sides of 5 cm. Its surface area to volume ratio can be written as n : 1. Calculate n.",
+    "answer": {
+      "value": "1.2",
+      "subject": "n",
+      "unit": ": 1"
+    },
+    "verify": {
+      "expression": "6*5^2/5^3"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 6 × 5 × 5 (or 150)", "M1 for 5 × 5 × 5 (or 125)", "A1 for 1.2"],
+    "hint": "A cube has six square faces.",
+    "explanation": "The surface area is 6 × 5 × 5 = 150 cm². The volume is 5 × 5 × 5 = 125 cm³. Then 150 ÷ 125 = 1.2, so the ratio is 1.2 : 1.",
+    "source_ref": "DfE GCSE biology subject content DfE-B2.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 12)",
+        "quote": "calculate surface area:volume ratios (1c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "biology rework thread 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:06Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:49:26Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full, with 1-4-5-0103 reworded at the owner's request to ask about colonies rather than clear zones. The change is applied."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-5-1-0102",
+    "topic": "gcse-biology-2-5-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-2-5-1-lp-surface-area-to-volume",
+    "expected_seconds": 150,
+    "prompt": "A flatworm is modelled as a box 10 mm long, 4 mm wide and 1 mm thick. Its surface area to volume ratio can be written as n : 1. Calculate n.",
+    "answer": {
+      "value": "2.7",
+      "subject": "n",
+      "unit": ": 1"
+    },
+    "verify": {
+      "expression": "2*(10*4+10*1+4*1)/(10*4*1)"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 2 × (40 + 10 + 4) (or 108)", "M1 for 10 × 4 × 1 (or 40)", "A1 for 2.7"],
+    "hint": "The box has three pairs of matching faces. Find the area of one face from each pair first.",
+    "explanation": "One face from each pair gives 40 + 10 + 4 = 54 mm², so the surface area is 2 × 54 = 108 mm². The volume is 10 × 4 × 1 = 40 mm³. Then 108 ÷ 40 = 2.7, so the ratio is 2.7 : 1.",
+    "source_ref": "DfE GCSE biology subject content DfE-B2.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 12)",
+        "quote": "calculate surface area:volume ratios (1c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "biology rework thread 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:07Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:49:26Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full, with 1-4-5-0103 reworded at the owner's request to ask about colonies rather than clear zones. The change is applied."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-5-1-0103",
+    "topic": "gcse-biology-2-5-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-5-1-lp-surface-area-to-volume",
+    "expected_seconds": 75,
+    "prompt": "A cube has sides of 1 cm. A larger cube has sides of 3 cm. How does the surface area to volume ratio change from the smaller cube to the larger one?",
+    "options": [
+      "It trebles, from 6 : 1 to 18 : 1",
+      "It stays the same, at 6 : 1",
+      "It falls to a third, from 6 : 1 to 2 : 1",
+      "It goes up, from 6 : 1 to 54 : 1"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Work out the surface area and the volume of each cube, then divide.",
+    "explanation": "The small cube has a surface area of 6 cm² and a volume of 1 cm³, so its ratio is 6 : 1. The large cube has a surface area of 6 × 3 × 3 = 54 cm² and a volume of 3 × 3 × 3 = 27 cm³. Then 54 ÷ 27 = 2, so its ratio is 2 : 1. When an object gets larger but keeps the same shape, its surface area to volume ratio gets smaller.",
+    "relies_on_facts": ["gcse-biology-fact-2-2-1-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.5.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 12)",
+        "quote": "calculate surface area:volume ratios (1c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-2-1-002": "06a29a4d8b651f8c1c98157ce13b299afc9947ee17bd8fb27d439db36d5d5dcd"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "biology rework thread 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The biology comes from the owner-approved fact rows in relies_on_facts; the figures are given in the question."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:08Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:49:26Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full, with 1-4-5-0103 reworded at the owner's request to ask about colonies rather than clear zones. The change is applied."
+        }
+      ]
+    }
+  }
+]

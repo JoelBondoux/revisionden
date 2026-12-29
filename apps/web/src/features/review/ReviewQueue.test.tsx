@@ -203,6 +203,10 @@ describe('Batch review', () => {
         prompt: 'Fixture proof question?',
         hint: 'Fixture hint words',
         mark_scheme: ['M1 fixture method mark'],
+        diagram_detail: {
+          svg: '<svg viewBox="0 0 320 100"><circle class="d-line" r="9"/></svg>',
+          alt: 'Fixture diagram words',
+        },
         mark_scheme_detail: {
           type: 'points',
           points: [{ code: 'B1', description: 'Fixture scheme point' }],
@@ -245,6 +249,8 @@ describe('Batch review', () => {
     renderRoute(`/review/batches/${BATCH_ID}`);
     const item = await screen.findByRole('article', { name: 'fixture-proof' });
     expect(within(item).getByText('Fixture hint words')).toBeInTheDocument();
+    expect(within(item).getByRole('img', { name: 'Fixture diagram words' })).toBeInTheDocument();
+    expect(within(item).getByText('Read out as: Fixture diagram words')).toBeInTheDocument();
     expect(within(item).getByText('M1 fixture method mark')).toBeInTheDocument();
     expect(within(item).getByText(/B1: Fixture scheme point/)).toBeInTheDocument();
     expect(within(item).getByText(/Top \(3\): Fixture top answer/)).toBeInTheDocument();
