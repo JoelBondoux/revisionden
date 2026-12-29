@@ -384,7 +384,7 @@ const diagram = {
   id: 'diagram-right-triangle',
   generated_by: 'code',
   format: 'svg',
-  svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0L10 10"/></svg>',
+  svg: '<svg viewBox="0 0 320 100"><path class="d-line" d="M0 0L10 10"/></svg>',
   data: { a: 3, b: 4, c: 5 },
   alt: 'Right-angled triangle with sides 3, 4 and 5',
   citations: [citation({ supports: ['diagram'] })],

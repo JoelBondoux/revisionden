@@ -1,0 +1,206 @@
+[
+  {
+    "id": "gcse-chemistry-2-4-2-0101",
+    "topic": "gcse-chemistry-2-4-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-4-2-lp-surface-area-to-volume",
+    "expected_seconds": 90,
+    "prompt": "A cube has sides 2 cm long. The ratio of its surface area (in cm²) to its volume (in cm³) can be written as n : 1. Calculate the value of n.",
+    "answer": {
+      "value": "3",
+      "subject": "n"
+    },
+    "verify": {
+      "expression": "6*2*2/(2*2*2)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 24 and 8", "A1 for 3"],
+    "hint": "A cube has six square faces. Find the surface area and the volume, then divide.",
+    "explanation": "Each face has an area of 2 × 2 = 4 cm², so the surface area is 6 × 4 = 24 cm². The volume is 2 × 2 × 2 = 8 cm³. The ratio is 24 : 8, and 24 ÷ 8 = 3, so n is 3.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-4-2-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+        "quote": "describe the surface area to volume relationship for different-sized particles and describe how this affects properties",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-4-2-001": "eb8213dbec7e4ace38ab29f133e5c4a7323a8f38d46d95f5561907f3e926e99a"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T18:35:03Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:35:03Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:42:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 4 with its facts: all 15 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-4-2-0102",
+    "topic": "gcse-chemistry-2-4-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-2-4-2-lp-surface-area-to-volume",
+    "expected_seconds": 90,
+    "prompt": "One cube has sides 10 nm long. A second cube of the same material has sides 1 nm long. How many times greater is the surface area to volume ratio of the smaller cube?",
+    "answer": {
+      "value": "10",
+      "unit": "times"
+    },
+    "verify": {
+      "expression": "(6*1*1/(1*1*1))/(6*10*10/(10*10*10))"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.6 or 6", "A1 for 10"],
+    "hint": "Work out surface area ÷ volume for each cube, then compare the two results.",
+    "explanation": "For the larger cube, surface area ÷ volume is 600 ÷ 1000 = 0.6. For the smaller cube it is 6 ÷ 1 = 6. The smaller cube has a ratio 6 ÷ 0.6 = 10 times greater.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-4-2-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+        "quote": "describe the surface area to volume relationship for different-sized particles and describe how this affects properties",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-4-2-001": "eb8213dbec7e4ace38ab29f133e5c4a7323a8f38d46d95f5561907f3e926e99a"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T18:35:03Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:35:03Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:42:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 4 with its facts: all 15 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-4-2-0103",
+    "topic": "gcse-chemistry-2-4-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-4-2-lp-surface-area-to-volume",
+    "expected_seconds": 45,
+    "prompt": "Why may a smaller mass of a catalyst be needed when it is made of nanoparticles instead of larger pieces?",
+    "options": [
+      "They are made of smaller atoms than the pieces.",
+      "They have a smaller surface area for their volume.",
+      "They have a larger surface area for their volume.",
+      "They are made of a different element from the pieces."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "A solid catalyst works at its surface. How does cutting a solid into tiny pieces change its surface?",
+    "explanation": "Nanoparticles have a large surface area to volume ratio, so much more of the catalyst is at the surface, where it can work. A smaller amount may be needed.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-4-2-001", "gcse-chemistry-fact-2-4-2-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+        "quote": "describe the surface area to volume relationship for different-sized particles and describe how this affects properties",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-4-2-001": "eb8213dbec7e4ace38ab29f133e5c4a7323a8f38d46d95f5561907f3e926e99a",
+        "gcse-chemistry-fact-2-4-2-002": "f27f7bee03b9354b52800244098cc4b5f8a042499299956be7a747f457561acc"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T18:35:03Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:42:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 4 with its facts: all 15 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  }
+]
