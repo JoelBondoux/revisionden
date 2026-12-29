@@ -96,13 +96,13 @@ test('rows 31 to 94, behind the hand-written questions, are approved by the owne
   }
 });
 
-test('rows 95 to 99, on electrolysis and redox, are drafts that wait for the owner', () => {
+test('rows 95 to 104, on electrolysis, redox and energy changes, are drafts that wait for the owner', () => {
   assert.deepEqual(
     newRows.map((r) => r.draft_row),
-    [...Array(5).keys()].map((i) => i + 95),
+    [...Array(10).keys()].map((i) => i + 95),
   );
   for (const r of newRows) {
-    assert.match(r.topic, /^gcse-chemistry-3-(5-4|6-1|6-2)$/, r.id);
+    assert.match(r.topic, /^gcse-chemistry-(3-(5-4|6-1|6-2)|4-1-(1|3|4))$/, r.id);
     assert.equal(r.source_route, 'curriculum', r.id);
     assert.equal(r.verification.status, 'draft', r.id);
     assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);

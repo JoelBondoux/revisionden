@@ -1,0 +1,163 @@
+[
+  {
+    "id": "gcse-chemistry-4-1-3-0101",
+    "topic": "gcse-chemistry-4-1-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-4-1-3-lp-activation-energy",
+    "expected_seconds": 30,
+    "prompt": "What is the name for the minimum energy that colliding particles must have for a reaction to occur?",
+    "answer": {
+      "accepted": [
+        "activation energy",
+        "the activation energy",
+        "it is the activation energy",
+        "it is activation energy",
+        "activation",
+        "activasion energy",
+        "activation enegry"
+      ]
+    },
+    "marks": 1,
+    "hint": "On a reaction profile, it is the height from the reactants to the top of the curve.",
+    "explanation": "Colliding particles must have at least the activation energy, or no reaction occurs.",
+    "relies_on_facts": ["gcse-chemistry-fact-4-1-3-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C4.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25)",
+        "quote": "explain activation energy as the energy needed for a reaction to occur",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-4-1-3-001": "8c15a729a9d1959689fc86b7a3ea664b397ef10d5ee17f6c864e699318793ce1"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:06:55Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-4-1-3-0102",
+    "topic": "gcse-chemistry-4-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-4-1-3-lp-activation-energy",
+    "expected_seconds": 45,
+    "prompt": "Methane and air can mix at room temperature without reacting. A spark makes the mixture burn. What does the spark do?",
+    "options": [
+      "It lowers the energy that the particles need to react.",
+      "It gives some particles enough energy to react.",
+      "It adds oxygen, which the methane needs to react.",
+      "It makes the reaction endothermic, so it can start."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "The methane and oxygen are already mixed. What do their particles not have enough of at room temperature?",
+    "explanation": "At room temperature, the colliding particles do not have the activation energy. The spark gives some of them enough energy to react. The reaction then gives out energy, which keeps it going.",
+    "relies_on_facts": ["gcse-chemistry-fact-4-1-3-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C4.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25)",
+        "quote": "explain activation energy as the energy needed for a reaction to occur",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-4-1-3-001": "8c15a729a9d1959689fc86b7a3ea664b397ef10d5ee17f6c864e699318793ce1"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:06:55Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-4-1-3-0103",
+    "topic": "gcse-chemistry-4-1-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-4-1-3-lp-activation-energy",
+    "expected_seconds": 45,
+    "prompt": "The activation energies of three reactions, for the same amount of reactants, are: P 50 kJ, Q 85 kJ and R 120 kJ. For which reaction do colliding particles need the most energy to react?",
+    "answer": {
+      "accepted": ["R", "reaction R", "it is R", "it is reaction R"]
+    },
+    "marks": 1,
+    "hint": "The activation energy is the energy needed for a reaction to occur. Compare the values.",
+    "explanation": "R has the highest activation energy, so its particles need the most energy to react.",
+    "relies_on_facts": ["gcse-chemistry-fact-4-1-3-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C4.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25)",
+        "quote": "explain activation energy as the energy needed for a reaction to occur",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-4-1-3-001": "8c15a729a9d1959689fc86b7a3ea664b397ef10d5ee17f6c864e699318793ce1"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:06:55Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  }
+]

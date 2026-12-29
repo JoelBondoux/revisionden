@@ -1,0 +1,153 @@
+[
+  {
+    "id": "gcse-chemistry-4-3-1-0101",
+    "topic": "gcse-chemistry-4-3-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-4-3-1-lp-chemical-cells",
+    "expected_seconds": 30,
+    "prompt": "A chemical cell produces a potential difference for a time and then stops. What has been used up inside the cell?",
+    "answer": {
+      "accepted": [
+        "reactants",
+        "the reactants",
+        "reactant",
+        "its reactants",
+        "the reactants in the cell",
+        "one of the reactants",
+        "a reactant",
+        "the reacting chemicals",
+        "reactents"
+      ]
+    },
+    "marks": 1,
+    "hint": "A chemical reaction inside the cell produces the potential difference. What does a reaction need to keep going?",
+    "explanation": "A chemical cell produces a potential difference until the reactants are used up.",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C4.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25)",
+        "quote": "recall that a chemical cell produces a potential difference until the reactants are used up",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:06:55Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text states the facts the answer needs; any figures are given in the question."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-4-3-1-0102",
+    "topic": "gcse-chemistry-4-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-4-3-1-lp-chemical-cells",
+    "expected_seconds": 45,
+    "prompt": "A torch is powered by a chemical cell that cannot be recharged. After many hours, the lamp goes out, but the lamp and wires still work. What is the best explanation?",
+    "options": [
+      "The electrons in the wires have been used up.",
+      "The products in the cell have been used up.",
+      "The reactants in the cell have been used up.",
+      "The current in the lamp has been used up."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What produces the potential difference inside the cell, and what does it need?",
+    "explanation": "The cell produces a potential difference until its reactants are used up. After that, there is no potential difference to make a current flow through the lamp.",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C4.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25)",
+        "quote": "recall that a chemical cell produces a potential difference until the reactants are used up",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:06:55Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text states the facts the answer needs; any figures are given in the question."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-4-3-1-0103",
+    "topic": "gcse-chemistry-4-3-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-4-3-1-lp-chemical-cells",
+    "expected_seconds": 45,
+    "prompt": "Cells P and Q contain the same types of reactants, but P contains twice as much of each one. The cells power identical lamps. Which cell should produce a potential difference for longer?",
+    "answer": {
+      "accepted": ["P", "cell P", "it is P", "it is cell P", "the cell P"]
+    },
+    "marks": 1,
+    "hint": "Both cells stop when something inside them runs out. In which cell will that take longer?",
+    "explanation": "A cell produces a potential difference until its reactants are used up. The lamps are identical, so the reactants in P should last longer because there is more of each one.",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C4.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25)",
+        "quote": "recall that a chemical cell produces a potential difference until the reactants are used up",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:06:55Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text states the facts the answer needs; any figures are given in the question."
+        }
+      ]
+    }
+  }
+]
