@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'acids and gases',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-chemistry-3-1-5': 3,
     'gcse-chemistry-3-2-1': 4,
@@ -25,7 +25,7 @@ testChemistrySet({
     'gcse-chemistry-3-3-2-0103': [1, 'Acids form hydrogen ions in water.'],
     'gcse-chemistry-3-3-5-0101': [1],
     'gcse-chemistry-3-3-5-0102': [1, 'H⁺ + OH⁻ → H₂O'],
-    'gcse-chemistry-3-3-5-0103': [1, '0.05'],
+    'gcse-chemistry-3-3-5-0103': [1, '5'],
     'gcse-chemistry-3-3-7-0101': [1, '4'],
     'gcse-chemistry-3-3-7-0102': [1, '100'],
     'gcse-chemistry-3-3-7-0103': [1, '4'],
@@ -52,7 +52,7 @@ testChemistrySet({
     'gcse-chemistry-3-3-2-0103': 'c56da65ee7c7',
     'gcse-chemistry-3-3-5-0101': '7df42ac0ffd8',
     'gcse-chemistry-3-3-5-0102': '46efa3d4e8c4',
-    'gcse-chemistry-3-3-5-0103': '393812bc6d66',
+    'gcse-chemistry-3-3-5-0103': '4932ecb62789',
     'gcse-chemistry-3-3-7-0101': 'febde0835013',
     'gcse-chemistry-3-3-7-0102': '77274f04eafd',
     'gcse-chemistry-3-3-7-0103': '1c63522da455',

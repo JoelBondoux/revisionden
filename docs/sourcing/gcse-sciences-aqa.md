@@ -545,11 +545,11 @@ the same checks still to run.
 
 **19 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/acids-and-gases/`:
 DfE-C3.2.1 has four; 3.1.5, 3.3.2, 3.3.5, 3.3.7 (Higher) and 3.4.1 have three each. They replace seven
-drafts from pull request 1131. The owner has not approved them yet. Sourced as chemistry set 1, with
+drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
 the same checks still to run.
 
 - DfE-C3.3.2, 3.3.5 and 3.3.7 state their facts, so those questions rest on the lines alone.
-- The other facts are 8 new draft rows (87 to 94), which the owner has not approved yet either.
+- The other facts are 8 new draft rows (87 to 94).
 - That sodium chloride dissolves in water, how citric acid and litmus paper behave, and that calcium
   reacts faster with acid than zinc are given in the questions and have no citation yet.
 
