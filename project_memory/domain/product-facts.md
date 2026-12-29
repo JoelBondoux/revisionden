@@ -702,6 +702,28 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     NASA; 241, percentiles, from the Treasury's Green Book). A set lists calculations that need no fact row in `noFact`.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
+- GCSE French (S10, 2026-12-29): topic list `content/topic-trees/gcse-french-aqa.json` (4 units, 9
+  topics) built from the DfE subject content, with AQA as a label only. Set 1, nouns and articles: 12 draft
+  items in `content/items/gcse-french/nouns-articles.json`, reworked from 4 drafts in pull request 1131,
+  approved by the owner on 2026-12-29; they stay draft until the rest of the verification pipeline runs. A missing accent is accepted in typed answers; a wrong article or
+  ending is not. Record: `docs/sourcing/gcse-french.md`.
+  - Set 2, adjectives: 12 draft items in `content/items/gcse-french/adjectives.json`, approved by
+    the owner on 2026-12-29.
+  - Set 3, pronouns and negatives: 12 draft items in `content/items/gcse-french/pronouns.json`, approved by
+    the owner on 2026-12-29. “Y” and “en” are Higher only (provisional flag).
+  - Set 4, present and future: 12 draft items in `content/items/gcse-french/present-future.json`, approved
+    by the owner on 2026-12-29. “Venir de” is Higher only (provisional flag).
+  - Set 5, past tenses: 12 draft items in `content/items/gcse-french/past.json`, approved by the
+    owner on 2026-12-29. “Depuis” is Higher only (provisional flag).
+  - Set 6, conditional, commands and passive: 12 draft items in `content/items/gcse-french/conditional.json`,
+    and 3 on verbs that take “être” in `content/items/gcse-french/past-etre.json`, approved by the
+    owner on 2026-12-29. “Let’s”, the passive and “avant de” are Higher only (provisional flags).
+  - Set 7, vowel sounds: 12 draft items in `content/items/gcse-french/vowel-sounds.json`, approved by
+    the owner on 2026-12-29. French sound questions have no audio: they compare words or ask for a spelling.
+  - Set 8, consonant sounds, word families and cognates: 12 draft items in
+    `content/items/gcse-french/consonant-sounds.json` and 6 in `content/items/gcse-french/word-families.json`,
+    approved by the owner on 2026-12-29. “-ment” adverbs are tested for reading only, as the DfE document says.
+    `scripts/content/gcse-french-set.mjs` holds the checks every French set runs.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
