@@ -76,3 +76,30 @@ test('the drawings waiting for template questions already keep the rules', () =>
       assert.ok(given.has(n), `${item.id}: ${n}`);
   }
 });
+
+// The owner asked for biology drawings close to real biological illustrations (2026-12-29), so
+// each one labels the structures a textbook drawing of it would.
+const STRUCTURES = {
+  'gcse-biology-2-4-3-0102': ['pore', 'epidermal cell', 'chloroplast', 'nucleus'],
+  'gcse-biology-4-1-2-0103': [
+    'sensory neurone',
+    'motor neurone',
+    'spinal cord',
+    'grey matter',
+    'receptor',
+    'muscle',
+  ],
+  'gcse-biology-3-2-8-0103': ['bacteria', 'clear area', 'mint extract', 'water'],
+  'gcse-biology-2-1-1-0102': ['partially permeable', 'membrane', 'solute', 'water'],
+  'gcse-biology-2-4-2-0102': ['root hair', 'cell wall', 'vacuole', 'nucleus', 'soil particle'],
+  'gcse-biology-5-1-1-0103': ['green part', 'white part', 'vein'],
+  'gcse-biology-4-1-4-0102': ['cornea', 'iris', 'lens', 'retina', 'optic nerve'],
+};
+
+test('each biology drawing labels the structures a textbook drawing would', () => {
+  for (const [id, wanted] of Object.entries(STRUCTURES)) {
+    const d = built.find((b) => b.id === `${id}-diagram`);
+    const labels = texts(d.svg).join(' '); // a long label may run over two lines
+    for (const name of wanted) assert.ok(labels.includes(name), `${id} has no "${name}" label`);
+  }
+});
