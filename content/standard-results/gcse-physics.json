@@ -1626,6 +1626,111 @@
       }
     },
     {
+      "id": "gcse-physics-result-circular-orbits",
+      "statement": "In a circular orbit, the force of gravity on the orbiting object acts towards the centre of the orbit, at right angles to the direction in which the object is moving. This force changes the direction of the velocity, but not the speed. The effect of gravity is stronger closer to the body being orbited, so an object in a stable circular orbit with a smaller radius moves faster, and one in a stable circular orbit with a larger radius moves more slowly.",
+      "ask": "How does gravity keep an object in a circular orbit?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Space physics (page 45)",
+          "quote": "explain for circular orbits how the force of gravity can lead to changing velocity of a planet but unchanged speed, and explain how, for a stable orbit, the radius must change if this speed changes (qualitative only)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:28:58Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that gravity changes the velocity but not the speed, and that the radius must change if the speed changes (page 45), but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-life-of-a-stable-star",
+      "statement": "The Sun formed when gravity pulled a cloud of dust and gas together. As the cloud collapsed, it became denser and hotter, until it was hot enough for hydrogen nuclei to fuse to make helium. The energy from fusion tends to make a star expand, and gravity tends to make it collapse. The star is stable while these two effects balance. If the effect of fusion becomes weaker than the effect of gravity, the star contracts.",
+      "ask": "How did the Sun form, and what keeps it stable?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Space physics (page 45)",
+          "quote": "recall that our sun was formed from dust and gas drawn together by gravity and explain how this caused fusion reactions, leading to equilibrium between gravitational collapse and expansion due to the fusion energy.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:28:58Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the formation of the Sun and the equilibrium between gravity and fusion (page 45) but does not explain how they lead to a stable star. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-red-shift-and-the-big-bang",
+      "statement": "Red-shift is an increase in the wavelength of light from an object that is moving away from us. The faster a galaxy is moving away, the greater its red-shift. Light from distant galaxies is red-shifted, and the further away a galaxy is, the faster it is moving away. This is evidence that the universe is expanding. The Big Bang model says that the universe began in a very small, hot and dense state, and has been expanding ever since.",
+      "ask": "What is red-shift, and what does it tell us about the universe?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Space physics (page 45)",
+          "quote": "explain the red-shift of light from galaxies which are receding (qualitative only), that the change with distance of each galaxy’s speed is evidence of an expanding universe and hence explain the link between this evidence and the Big-Bang model.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:28:58Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names red-shift, the expanding universe and the Big Bang model (page 45) but does not define them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "gcse-physics-10-1-2-0101",
+    "topic": "gcse-physics-10-1-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-10-1-2-lp-circular-orbits",
+    "expected_seconds": 60,
+    "prompt": "A moon moves in a circular orbit around a planet. Gravity changes one of these two quantities but not the other: the moon's speed or the moon's velocity. Which one does it change?",
+    "answer": {
+      "accepted": [
+        "velocity",
+        "the velocity",
+        "its velocity",
+        "the moon's velocity",
+        "the moon’s velocity",
+        "it is velocity",
+        "it is the velocity",
+        "it changes the velocity",
+        "it changes its velocity",
+        "velocity changes",
+        "the velocity changes"
+      ]
+    },
+    "marks": 1,
+    "hint": "One of these quantities includes direction.",
+    "explanation": "Velocity has a direction as well as a size. Gravity keeps changing the direction in which the moon moves, so its velocity changes while its speed stays the same.",
+    "relies_on": ["gcse-physics-result-circular-orbits"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "explain for circular orbits how the force of gravity can lead to changing velocity of a planet but unchanged speed, and explain how, for a stable orbit, the radius must change if this speed changes (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:28:58Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-1-2-0102",
+    "topic": "gcse-physics-10-1-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-10-1-2-lp-circular-orbits",
+    "expected_seconds": 90,
+    "prompt": "Two satellites are in stable circular orbits around the Earth. The orbit of satellite A has a smaller radius than the orbit of satellite B. Which satellite moves faster?",
+    "options": [
+      "Satellite A, because the effect of gravity is stronger closer to the Earth.",
+      "Satellite B, because it has further to travel in each complete orbit.",
+      "Satellite B, because the effect of gravity is stronger further from the Earth.",
+      "Neither, because every stable orbit around the Earth has the same speed."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Where is the effect of the Earth's gravity stronger?",
+    "explanation": "The effect of gravity is stronger closer to the Earth. An object in a stable circular orbit with a smaller radius must move faster, so satellite A moves faster.",
+    "relies_on": ["gcse-physics-result-circular-orbits"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "explain for circular orbits how the force of gravity can lead to changing velocity of a planet but unchanged speed, and explain how, for a stable orbit, the radius must change if this speed changes (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:28:58Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-1-2-0103",
+    "topic": "gcse-physics-10-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-10-1-2-lp-circular-orbits",
+    "expected_seconds": 60,
+    "prompt": "In which direction does the star's gravity pull a planet that is in a circular orbit around it?",
+    "options": [
+      "Forwards, in the direction the planet is moving",
+      "Backwards, against the direction the planet is moving",
+      "Towards the star, at right angles to the planet's motion",
+      "Away from the star, at right angles to the planet's motion"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "If the force acted forwards or backwards, the speed would change.",
+    "explanation": "Gravity pulls the planet towards the star, which is at the centre of the orbit. This is at right angles to the planet's motion, so it changes the planet's direction but not its speed.",
+    "relies_on": ["gcse-physics-result-circular-orbits"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "explain for circular orbits how the force of gravity can lead to changing velocity of a planet but unchanged speed, and explain how, for a stable orbit, the radius must change if this speed changes (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:28:58Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-1-2-0104",
+    "topic": "gcse-physics-10-1-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-10-1-2-lp-circular-orbits",
+    "expected_seconds": 60,
+    "prompt": "A satellite is moved from one stable circular orbit to another that has a larger radius. Is its speed in the new orbit higher or lower than before?",
+    "answer": {
+      "accepted": [
+        "lower",
+        "it is lower",
+        "it's lower",
+        "it’s lower",
+        "slower",
+        "it is slower",
+        "it's slower",
+        "it’s slower",
+        "smaller",
+        "it is smaller",
+        "it's smaller",
+        "it’s smaller",
+        "less",
+        "it is less",
+        "it's less",
+        "it’s less",
+        "lower than before",
+        "slower than before",
+        "it is lower than before",
+        "it is slower than before",
+        "a lower speed",
+        "lower speed",
+        "slower speed",
+        "it moves slower",
+        "it moves more slowly",
+        "more slowly",
+        "the speed is lower",
+        "its speed is lower",
+        "reduced",
+        "it decreases",
+        "decreases"
+      ]
+    },
+    "marks": 1,
+    "hint": "The effect of gravity is weaker further away.",
+    "explanation": "In a stable circular orbit with a larger radius, the effect of gravity is weaker and the satellite moves more slowly. Its speed is lower than before.",
+    "relies_on": ["gcse-physics-result-circular-orbits"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "explain for circular orbits how the force of gravity can lead to changing velocity of a planet but unchanged speed, and explain how, for a stable orbit, the radius must change if this speed changes (qualitative only)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:28:58Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]
