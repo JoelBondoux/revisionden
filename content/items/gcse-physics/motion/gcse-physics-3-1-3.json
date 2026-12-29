@@ -136,6 +136,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T04:09:52Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:56:09Z",
+          "notes": "The product owner saw the reworded question and its new diagram on the lesson screen and approved them on 2026-12-29."
         }
       ]
     }
@@ -199,6 +207,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T07:23:39Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:56:09Z",
+          "notes": "The product owner saw the reworded question and its new diagram on the lesson screen and approved them on 2026-12-29."
         }
       ]
     }

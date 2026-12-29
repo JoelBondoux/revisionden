@@ -85,7 +85,6 @@
     "learning_point": "gcse-biology-2-1-1-lp-transport-into-cells",
     "expected_seconds": 45,
     "prompt": "Water moves through a partially permeable membrane from a dilute solution to a more concentrated solution. What is the name of this process?",
-    "diagram_ref": "gcse-biology-2-1-1-0102-diagram",
     "answer": {
       "accepted": [
         "osmosis",

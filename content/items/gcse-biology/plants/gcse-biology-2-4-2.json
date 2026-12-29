@@ -79,7 +79,6 @@
     "learning_point": "gcse-biology-2-4-2-lp-root-hair-cells",
     "expected_seconds": 60,
     "prompt": "A root hair cell has a long, thin extension that reaches into the soil. What does this shape increase, so that the cell can take in water faster?",
-    "diagram_ref": "gcse-biology-2-4-2-0102-diagram",
     "answer": {
       "accepted": [
         "surface area",

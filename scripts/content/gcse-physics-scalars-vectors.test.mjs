@@ -14,10 +14,6 @@ const COUNTS = {
 const setItems = () =>
   content.items.map(({ data }) => data).filter((i) => i.topic in COUNTS && !i.template);
 
-// Reworded on 2026-12-29 at the owner's request: the owner has not yet read the new wording in
-// full, so the 2026-12-27 approval no longer counts for these two.
-const AWAITING_APPROVAL = new Set(['gcse-physics-3-1-3-0102', 'gcse-physics-3-1-3-0103']);
-
 test('the physics scalars and vectors set has six draft questions, every quote found and every sum checked', () => {
   const counts = {};
   for (const i of setItems()) {
@@ -26,7 +22,7 @@ test('the physics scalars and vectors set has six draft questions, every quote f
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
-    assert.equal(passed('human-approval'), !AWAITING_APPROVAL.has(i.id), `${i.id}: human-approval`);
+    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
     assert.ok(i.hint && i.explanation && i.learning_point, i.id);
   }
@@ -225,4 +221,14 @@ test('the physics scalars and vectors mark schemes add up, and every sum written
     }
   }
   assert.ok(sums > 0);
+});
+
+// Owner, 2026-12-29: the reworded orbit questions were approved after that date's change, so the
+// approval on each must be newer than the rewording, not the one of 2026-12-27.
+test('the two reworded orbit questions carry an approval of the new wording', () => {
+  for (const id of ['gcse-physics-3-1-3-0102', 'gcse-physics-3-1-3-0103']) {
+    const { checks } = setItems().find((i) => i.id === id).verification;
+    const at = (name) => checks.find((c) => c.name === name)?.at;
+    assert.ok(at('human-approval') > at('grounded-writing'), id);
+  }
 });
