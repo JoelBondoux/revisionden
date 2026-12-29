@@ -651,6 +651,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     the verification pipeline runs.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
+- GCSE Physics questions reworked from pull request 1131 (from 2026-12-29; the owner decided to fix its
+  science and French questions, and that pull request is not merged): small hand-written sets under the
+  same rules as the other physics understanding sets.
+  - Electromagnetic waves: 14 draft items in `content/items/gcse-physics/em-waves/` on leaves
+    `gcse-physics-5-1-2` (4), `-5-1-3` (4), `-5-2-2` (3, Higher) and `-5-2-4` (3), all in Combined
+    Science too, awaiting the owner's approval. The quote checker still has to be run on them, and the
+    uses of each group still need a source.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:

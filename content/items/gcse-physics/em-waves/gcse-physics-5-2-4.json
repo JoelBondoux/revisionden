@@ -1,0 +1,227 @@
+[
+  {
+    "id": "gcse-physics-5-2-4-0101",
+    "topic": "gcse-physics-5-2-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-2-4-lp-hazards",
+    "expected_seconds": 75,
+    "prompt": "The three groups of electromagnetic waves with the highest frequencies can all harm the human body. Which three groups are they?",
+    "options": [
+      "Infra-red, visible light and ultra-violet",
+      "Microwaves, infra-red and visible light",
+      "Ultra-violet, X-rays and gamma-rays",
+      "Visible light, X-rays and gamma-rays"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Start at the high frequency end of the spectrum and count back three groups.",
+    "explanation": "In order of rising frequency, the last three groups are ultra-violet, X-rays and gamma-rays. All three can have hazardous effects on human body tissue.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "give examples of some practical uses of electromagnetic waves in the radio, micro-wave, infra-red, visible, ultra-violet, X-ray and gamma-ray regions and describe how ultra-violet waves, X-rays and gamma-rays can have hazardous effects, notably on human bodily tissues.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text names ultra-violet waves, X-rays and gamma-rays as hazardous to human bodily tissues. Their place in the spectrum comes from the second quote."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-2-4-0102",
+    "topic": "gcse-physics-5-2-4",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-2-4-lp-hazards",
+    "expected_seconds": 60,
+    "prompt": "A machine gives out one type of electromagnetic wave that can harm body tissue. The frequency of the waves is higher than ultra-violet but lower than gamma-rays. What type of wave is it?",
+    "answer": {
+      "accepted": [
+        "X-rays",
+        "X-ray",
+        "X rays",
+        "X ray",
+        "xrays",
+        "xray",
+        "an X-ray",
+        "X-ray waves",
+        "X-ray radiation",
+        "it is an X-ray",
+        "it is X-rays",
+        "they are X-rays",
+        "it's an X-ray",
+        "it’s an X-ray"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which group comes between ultra-violet and gamma-rays in the spectrum?",
+    "explanation": "X-rays come between ultra-violet waves and gamma-rays in order of frequency. All three can have hazardous effects on body tissue.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "give examples of some practical uses of electromagnetic waves in the radio, micro-wave, infra-red, visible, ultra-violet, X-ray and gamma-ray regions and describe how ultra-violet waves, X-rays and gamma-rays can have hazardous effects, notably on human bodily tissues.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text names X-rays as hazardous to human bodily tissues. Their place in the spectrum comes from the second quote."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-2-4-0103",
+    "topic": "gcse-physics-5-2-4",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-2-4-lp-hazards",
+    "expected_seconds": 60,
+    "prompt": "Sunlight contains infra-red waves, visible light and ultra-violet waves. The type with the shortest wavelength can damage body tissue such as skin. Which type is it?",
+    "answer": {
+      "accepted": [
+        "ultra-violet",
+        "ultraviolet",
+        "ultra violet",
+        "UV",
+        "ultra-violet waves",
+        "ultra-violet wave",
+        "ultra-violet radiation",
+        "ultra-violet light",
+        "ultraviolet waves",
+        "ultraviolet wave",
+        "ultraviolet radiation",
+        "ultraviolet light",
+        "ultra violet waves",
+        "ultra violet wave",
+        "ultra violet radiation",
+        "ultra violet light",
+        "UV waves",
+        "UV wave",
+        "UV radiation",
+        "UV light",
+        "it is ultra-violet",
+        "it's ultra-violet",
+        "it’s ultra-violet",
+        "it is ultraviolet",
+        "it's ultraviolet",
+        "it’s ultraviolet",
+        "it is ultra violet",
+        "it's ultra violet",
+        "it’s ultra violet",
+        "it is UV",
+        "it's UV",
+        "it’s UV"
+      ]
+    },
+    "marks": 1,
+    "hint": "Put the three types in order from longest to shortest wavelength.",
+    "explanation": "From longest to shortest wavelength, the three are infra-red, visible light and ultra-violet. Ultra-violet waves can have hazardous effects on body tissue such as skin.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "give examples of some practical uses of electromagnetic waves in the radio, micro-wave, infra-red, visible, ultra-violet, X-ray and gamma-ray regions and describe how ultra-violet waves, X-rays and gamma-rays can have hazardous effects, notably on human bodily tissues.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text names ultra-violet waves as hazardous to human bodily tissues. Their place in the spectrum comes from the second quote."
+        }
+      ]
+    }
+  }
+]

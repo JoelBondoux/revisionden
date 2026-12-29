@@ -364,6 +364,26 @@ verified. DfE-P3.1.1 rests on it, and so do the questions about changing velocit
 circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
 velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
 
+## Physics set: electromagnetic waves
+
+**14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/em-waves/`:
+DfE-P5.1.2 (4), 5.1.3 (4), 5.2.2 (3, Higher) and 5.2.4 (3). They replace four drafts from pull request
+1131 (em-spectrum-01 to -04), which is not merged. The DfE lines state the facts tested: the waves are
+transverse, share one velocity in space and carry energy from source to absorber; the groups in order;
+radio waves and oscillations in circuits; the three groups with hazards. No new definition is needed.
+
+- Each quote is word for word a quote already checked in the DfE document (the topic tree and the
+  equation results), and a test holds it to that. The quote checker itself has **not** been run on these
+  items: the session that wrote them could not reach the DfE document. Run `pnpm content:quote-check`
+  before any release.
+- The pulse times and distances, the three frequencies in 5-1-3-0104 and the transmitter's frequency
+  are given in the questions.
+- Too much of any group can heat the body, so each hazard question also points to its answer by
+  wavelength or frequency.
+
+**Gap, no source yet, so no question:** the practical uses of each group (first half of DfE-P5.2.4). The
+DfE line asks for examples but gives none.
+
 ## Biology set 1: cells and cell division
 
 **12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,

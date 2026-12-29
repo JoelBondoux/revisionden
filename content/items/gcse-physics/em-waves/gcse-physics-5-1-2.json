@@ -1,0 +1,234 @@
+[
+  {
+    "id": "gcse-physics-5-1-2-0101",
+    "topic": "gcse-physics-5-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-1-2-lp-shared-properties",
+    "expected_seconds": 75,
+    "prompt": "A distant star gives out visible light and radio waves at the same moment. They travel to Earth through empty space. Which statement is correct?",
+    "options": [
+      "The visible light reaches Earth first.",
+      "The radio waves reach Earth first.",
+      "Both reach Earth at the same time.",
+      "Only the visible light reaches Earth."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What do all electromagnetic waves have in common when they travel through space?",
+    "explanation": "Visible light and radio waves are both electromagnetic waves. All electromagnetic waves travel through space at the same velocity, so waves that leave together arrive together.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "recall that electromagnetic waves are transverse, are transmitted through space where all have the same velocity, and explain, with examples, that they transfer energy from source to absorber",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that electromagnetic waves are transmitted through space, where all have the same velocity."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-1-2-0102",
+    "topic": "gcse-physics-5-1-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-5-1-2-lp-shared-properties",
+    "expected_seconds": 45,
+    "prompt": "Sound waves in air are longitudinal. Microwaves are the other type of wave. What is the name of that type?",
+    "answer": {
+      "accepted": [
+        "transverse",
+        "transverse wave",
+        "transverse waves",
+        "a transverse wave",
+        "they are transverse",
+        "they're transverse",
+        "they’re transverse",
+        "they are transverse waves",
+        "it is transverse",
+        "it's transverse",
+        "it’s transverse",
+        "it is a transverse wave",
+        "microwaves are transverse"
+      ]
+    },
+    "marks": 1,
+    "hint": "Every electromagnetic wave is this type.",
+    "explanation": "Microwaves are electromagnetic waves, and all electromagnetic waves are transverse.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "recall that electromagnetic waves are transverse, are transmitted through space where all have the same velocity, and explain, with examples, that they transfer energy from source to absorber",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that electromagnetic waves are transverse. That sound waves in air are longitudinal is given in the question."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-1-2-0103",
+    "topic": "gcse-physics-5-1-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-1-2-lp-shared-properties",
+    "expected_seconds": 120,
+    "prompt": "In 3.0 s, a pulse of laser light travels 900 000 km through space. How far does a pulse of microwaves travel through space in 5.0 s? Give your answer in kilometres (km).",
+    "answer": {
+      "value": "1500000",
+      "unit": "km"
+    },
+    "verify": {
+      "expression": "900000/3*5"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 900 000 ÷ 3.0 × 5.0 (or 300 000 × 5.0)", "A1 for 1 500 000"],
+    "hint": "Laser light and microwaves are both electromagnetic waves. What does that tell you about their speeds in space?",
+    "explanation": "All electromagnetic waves have the same velocity in space, so the microwaves travel at the same speed as the laser light: 900 000 ÷ 3.0 = 300 000 km/s. In 5.0 s they travel 300 000 × 5.0 = 1 500 000 km.",
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "recall that electromagnetic waves are transverse, are transmitted through space where all have the same velocity, and explain, with examples, that they transfer energy from source to absorber",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that all electromagnetic waves have the same velocity in space. The distance follows from the equation in relies_on."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-1-2-0104",
+    "topic": "gcse-physics-5-1-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-5-1-2-lp-shared-properties",
+    "expected_seconds": 60,
+    "prompt": "Sunlight warms a dark stone on a beach by transferring energy to it. Which statement names the source and the absorber of this energy?",
+    "options": [
+      "The Sun is the source and the stone is the absorber.",
+      "The stone is the source and the Sun is the absorber.",
+      "The Sun is the source and space is the absorber.",
+      "Space is the source and the stone is the absorber."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Where do the waves start, and what takes in their energy?",
+    "explanation": "Electromagnetic waves transfer energy from a source to an absorber. The waves come from the Sun, so the Sun is the source. The stone takes in the energy and warms up, so the stone is the absorber.",
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "recall that electromagnetic waves are transverse, are transmitted through space where all have the same velocity, and explain, with examples, that they transfer energy from source to absorber",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:47Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that electromagnetic waves transfer energy from source to absorber. Which object is which follows from the situation in the question."
+        }
+      ]
+    }
+  }
+]
