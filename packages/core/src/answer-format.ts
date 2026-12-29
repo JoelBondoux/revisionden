@@ -381,6 +381,11 @@ export function withoutThousands(text: string): string {
   return GROUPED.test(trimmed) ? trimmed.replace(/[ \u00a0\u2009\u202f,]/g, '') : text;
 }
 
+/** A decimal typed without its leading zero, with it (".45" -> "0.45"), else `text`. */
+export function withLeadingZero(text: string): string {
+  return text.trim().replace(/^(-?)\s*\.(?=\d)/, '$10.');
+}
+
 // Standard form, a × 10^n: the multiply sign may be ×, x, X, *, · or ⋅, the power ^n, ^(n) or
 // superscript digits; e-notation (6.4e8) is the same number. Read exactly, never through floats.
 const STANDARD =

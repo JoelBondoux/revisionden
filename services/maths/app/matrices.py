@@ -62,7 +62,7 @@ FUNCTIONS = (
     "norm", "abs",
 )
 MAX_NAMES = 10
-TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|[A-Za-z]+|[-+*/^(),])")
+TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|\.\d+|[A-Za-z]+|[-+*/^(),])")
 
 Value = Expr | ImmutableMatrix
 
