@@ -436,6 +436,21 @@ placenta (3-2-6-0101; row 3-2-6-004); the leaf cuticle is waxy and reduces water
 3-2-7-003). Still a gap: the cell wall is made of cellulose (3-2-7-0103). The row was dropped because
 no DfE line covers it, so that item cannot be verified yet.
 
+## Biology set 8: coordination
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/coordination/`:
+DfE-B4.1.1 to 4.1.4, three each. The owner approved all 12 on 2026-12-29. Sourced as set 1. The axon length and impulse speeds are made up for
+the question.
+
+Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the
+next batch of fact rows, which still need their source or two-model checks:
+
+- "In bright light, the pupil becomes smaller, reducing the amount of light reaching the retina."
+  (4-1-3-0101)
+- "When the lens of the eye becomes thicker and more curved, it refracts light more strongly."
+  (4-1-3-0102)
+- "Concave lenses cause light rays to spread out (diverge)." (4-1-4-0103)
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
