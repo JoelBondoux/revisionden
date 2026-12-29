@@ -255,6 +255,12 @@ Combined Science subject is not built yet; the proposal is
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
 It also holds four definitions: deceleration, which the owner approved on 2026-12-15, Newton's first
 and third laws, and scalars and vectors, whose wording the owner approved on 2026-12-23.
+`content/items/gcse-physics/magnetism/` holds 12 more draft understanding questions, on magnetism, reworked
+from pull request 1131. They rest on three further draft definitions (magnets; the motor effect;
+transformers).
+`content/items/gcse-physics/circuits/` holds 13 more draft understanding questions, on circuits and mains
+electricity, reworked from pull request 1131. They rest on three further draft definitions (series and
+parallel circuits; direct and alternating voltage; the mains wires).
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. `content/items/gcse-physics/energy/`, `energy-resources/`,
@@ -265,6 +271,11 @@ on scalars, vectors and circular orbits, 12 on describing motion). Record:
 
 `content/items/gcse-physics/pressure-and-particles/` holds 15 more draft physics understanding questions, on
 pressure and particles, reworked from pull request 1131. They rest on four further draft definitions.
+`content/items/gcse-physics/light/` holds 17 more draft physics understanding questions, on light, colour and
+radiation, reworked from pull request 1131. They rest on four further draft definitions (reflection and
+refraction; lenses; colour; radiation and temperature).
+`content/items/gcse-physics/em-waves/` holds 14 more draft understanding questions, on electromagnetic
+waves, reworked from pull request 1131.
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
@@ -272,6 +283,10 @@ and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative at
 `content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
 yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
 from the owner-approved formula rows, and atom economy from the owner-approved equations).
+
+`content/items/gcse-physics/waves/` holds 13 more draft physics understanding questions, on waves in matter,
+reworked from pull request 1131. They rest on two further draft definitions (wave quantities; transverse
+and longitudinal waves), which bring the physics definitions to six.
 
 ## GCSE French (AQA; built from the DfE subject content)
 
