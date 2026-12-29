@@ -98,3 +98,21 @@ ten new, and three rewordings (draft rows 51, 53 and 109).
   109 goes **back to its earlier wording** and stays an unusable draft.
 - **Spend.** The record stands at US$1.0870 of US$5.00. That counts US$0.1729 for two failed calls at
   their worst case: one that never left the machine and the Gemini call that was refused.
+
+## Third batch, 2026-12-28
+
+Twenty-six new statements on the nervous system, reflexes, the eye and photosynthesis (draft rows 186
+to 211), in the owner's approved wording. The owner amended five of them before approving: draft rows
+191, 195, 196, 210 and 211.
+
+- **Official sources first.** Seven are stated by a page we may cite, so they needed no model check:
+  rows 186 to 189 (SEER Training Modules) and 197, 201 and 202 (MedlinePlus). The MedlinePlus pages
+  quoted carry no copyright label (checked 2026-12-28). Its encyclopedia pages were not used.
+- **OpenAI** (`gpt-5.4-2026-03-05`) through the tool, with `--provider openai`: the other nineteen all
+  passed first time. No call failed.
+- **Gemini** by hand, as for the second batch: the owner pasted the tool's two questions and the
+  nineteen statements into the Gemini app, with no mention of any approval. All nineteen passed. The
+  app's model name was not stated.
+- **Limiting factors.** Row 211 defines a limiting factor for both tiers, so it is cited to the line on
+  the effect of each factor, not to the Higher-only line on factors working together.
+- **Spend.** US$0.0322. The record stands at US$1.1192 of US$5.00.
