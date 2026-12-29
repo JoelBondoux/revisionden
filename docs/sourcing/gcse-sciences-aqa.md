@@ -364,6 +364,23 @@ verified. DfE-P3.1.1 rests on it, and so do the questions about changing velocit
 circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
 velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
 
+## Physics set: light, colour and radiation
+
+**17 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/light/`: DfE-P5.3.1 (6),
+5.4.1 (4), 5.5.1 (3) and 5.5.2 (4, Higher only). All four topics are separate-only. They replace the four
+`lenses-radiation` drafts from pull request 1131, which is not merged.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (page 39) but does not
+  state them: `gcse-physics-result-reflection-and-refraction`,
+  `gcse-physics-result-convex-and-concave-lenses`, `gcse-physics-result-colour-of-objects` and
+  `gcse-physics-result-radiation-and-temperature`. All are drafts until the owner approves the exact words.
+  Sixteen of the questions rest on them.
+- For 5.5.1 the DfE line itself states that all bodies emit radiation, which answers one question.
+- No question needs a ray diagram: each works from its words alone.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Biology set 1: cells and cell division
 
 **12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,
