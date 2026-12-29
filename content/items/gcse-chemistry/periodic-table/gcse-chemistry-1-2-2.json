@@ -125,7 +125,7 @@
     "difficulty": 3,
     "learning_point": "gcse-chemistry-1-2-2-lp-mendeleev-and-isotopes",
     "expected_seconds": 90,
-    "prompt": "Most argon atoms have 18 protons and a mass number of 40. Most potassium atoms have 19 protons and a mass number of 39. How many more neutrons are in this argon atom than in this potassium atom?",
+    "prompt": "The most common argon atom has 18 protons and a mass number of 40. The most common potassium atom has 19 protons and a mass number of 39. How many more neutrons does this argon atom have than this potassium atom?",
     "answer": {
       "value": "2"
     },

@@ -27,7 +27,7 @@ testChemistrySet({
   wording: {
     'gcse-chemistry-1-2-2-0101': 'fb96463b9100',
     'gcse-chemistry-1-2-2-0102': '917479974ce6',
-    'gcse-chemistry-1-2-2-0103': 'e6e94ccaffea',
+    'gcse-chemistry-1-2-2-0103': 'f0e21c1a2a0f',
     'gcse-chemistry-1-2-2-0104': '79eaa3686605',
     'gcse-chemistry-1-2-6-0101': '73835836353e',
     'gcse-chemistry-1-2-6-0102': '874998e5391c',
