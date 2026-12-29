@@ -39,6 +39,8 @@ is not.
 skills, reworked from `gcse-fr-adjectives-agreement-01` to `-04`: position, feminine of -f, plural of
 -al, and comparatives. Eight are typed and four are multiple choice. Sourced, quote-checked and marked as
 set 1. "Mieux" is only offered as a wrong option before a noun, because "c'est mieux" is good French.
+The owner approved all 12 on 2026-12-29, with their wording changes made; they stay draft until the rest of the
+pipeline runs.
 
 ## Still to do
 

@@ -3,7 +3,7 @@ import { testFrenchSet } from './gcse-french-set.mjs';
 testFrenchSet({
   name: 'adjectives',
   topic: 'gcse-fr-adjectives-agreement',
-  approved: false,
+  approved: true,
   keys: {
     'gcse-fr-adjectives-agreement-0101': ['un chat noir', '16d1ab4146cc'],
     'gcse-fr-adjectives-agreement-0102': ['une grande maison', 'bfdc02d1a351'],
