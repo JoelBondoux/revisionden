@@ -224,8 +224,6 @@ function drawReflexArc(d, { ask: mark, relay, middle }) {
   note(d, [92, 13], 'sensory neurone');
   leader(d, [84, 22], [86, 62]);
   note(d, [250, 13], 'spinal cord');
-  note(d, [250, 188], 'grey matter');
-  leader(d, [262, 178], [268, 134]);
   note(d, [129, 111], 'motor');
   note(d, [129, 128], 'neurone');
   leader(d, [130, 137], [138, 152]);
@@ -484,7 +482,7 @@ export const diagrams = [
   entry(
     'gcse-biology-4-1-2-0103',
     200,
-    'A reflex arc through a cross-section of the spinal cord. A pin pricks the skin above a receptor. A sensory neurone runs into the grey matter, where a short neurone marked with a question mark links it to a motor neurone that runs out to a muscle.',
+    'A reflex arc through a cross-section of the spinal cord. A pin pricks the skin above a receptor. A sensory neurone runs into the spinal cord, where a short neurone marked with a question mark links it to a motor neurone that runs out to a muscle.',
     drawReflexArc,
     { middle: 232, relay: [215, 88], ask: [180, 94] },
   ),

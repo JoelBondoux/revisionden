@@ -23,14 +23,7 @@ const STRUCTURES = {
   '2-4-2-0102': ['root hair', 'cell wall', 'vacuole', 'nucleus', 'soil particle'],
   '2-4-3-0102': ['pore', 'epidermal cell', 'chloroplast', 'nucleus'],
   '3-2-8-0103': ['bacteria', 'clear area', 'mint extract', 'water'],
-  '4-1-2-0103': [
-    'sensory neurone',
-    'motor neurone',
-    'spinal cord',
-    'grey matter',
-    'receptor',
-    'muscle',
-  ],
+  '4-1-2-0103': ['sensory neurone', 'motor neurone', 'spinal cord', 'receptor', 'muscle'],
   '4-1-4-0102': ['cornea', 'iris', 'lens', 'retina', 'optic nerve'],
   '5-1-1-0103': ['green part', 'white part', 'vein'],
 };
@@ -58,6 +51,11 @@ test('not even a small label says an answer the question leaves out', () => {
       assert.ok(!shown.includes(word.toLowerCase()), `${id} gives away "${word}"`);
     }
   }
+});
+
+test('the reflex arc does not name the grey matter (owner, 2026-12-29)', () => {
+  const { svg, alt } = built.get('4-1-2-0103');
+  assert.doesNotMatch(svg + alt, /grey matter/);
 });
 
 test('the leaf is drawn in green and white, and chloroplasts are green', () => {
