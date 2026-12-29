@@ -29,6 +29,17 @@ test('the physics describing motion set has twelve draft questions, every quote 
   assert.deepEqual(counts, COUNTS);
 });
 
+test('the owner has approved every physics describing motion question', () => {
+  for (const i of setItems()) {
+    const approvals = i.verification.checks.filter((c) => c.name === 'human-approval');
+    assert.deepEqual(
+      approvals.map((c) => [c.tool, c.result]),
+      [['human:owner', 'pass']],
+      i.id,
+    );
+  }
+});
+
 test('multiple choice in the physics describing motion set does not give the answer away', () => {
   const items = setItems();
   const choice = items.filter((i) => i.type === 'multiple_choice');

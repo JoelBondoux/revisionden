@@ -60,6 +60,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:41:35Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:26:28Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-29, after reading each question, slightly shortened, with its answer in the project thread. Hints, explanations and mark schemes were not shown."
         }
       ]
     }
@@ -146,6 +154,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T07:51:18Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 24 (sha256 806e134341505afde771db5c277115d9323b38eb6bc8f5b59e0f76cc87f24964)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:26:28Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-29, after reading each question, slightly shortened, with its answer in the project thread. Hints, explanations and mark schemes were not shown."
         }
       ]
     }
@@ -219,6 +235,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:41:39Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 24 (sha256 806e134341505afde771db5c277115d9323b38eb6bc8f5b59e0f76cc87f24964)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:26:28Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-29, after reading each question, slightly shortened, with its answer in the project thread. Hints, explanations and mark schemes were not shown."
         }
       ]
     }
@@ -296,6 +320,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:41:41Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 5 (sha256 c518e54019f19392ae0a378766b036fd3a0b0feb4034bff52588f44f8bd4de17); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:26:28Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-29, after reading each question, slightly shortened, with its answer in the project thread. Hints, explanations and mark schemes were not shown."
         }
       ]
     }
@@ -381,6 +413,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:41:45Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 39 (sha256 5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b); citation 3: found on page 39 (sha256 5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:26:28Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-29, after reading each question, slightly shortened, with its answer in the project thread. Hints, explanations and mark schemes were not shown."
         }
       ]
     }
@@ -497,6 +537,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:41:49Z",
           "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 5 (sha256 c518e54019f19392ae0a378766b036fd3a0b0feb4034bff52588f44f8bd4de17); citation 3: found on page 39 (sha256 5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b); citation 4: found on page 39 (sha256 5ae10a29d52f41c661e394fdd381806d027f0d696c427421cc125fd4d5772c9b); citation 5: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:26:28Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-29, after reading each question, slightly shortened, with its answer in the project thread. Hints, explanations and mark schemes were not shown."
         }
       ]
     }

@@ -367,7 +367,8 @@ velocity (qualitative only)", so no question on it asks for a calculation (lead 
 ## Physics set 4b: describing motion
 
 **12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.2
-(6, three for each of its two learning points), 3.1.4 (3) and 3.4.1 (3). The calculations rest on the
+(6, three for each of its two learning points), 3.1.4 (3) and 3.4.1 (3). The owner approved all 12 on
+2026-12-29. The calculations rest on the
 DfE GCSE text. The DfE names the values to recall in 3.1.2 but does not give them, so the lead
 cleared these three documents the same day:
 
