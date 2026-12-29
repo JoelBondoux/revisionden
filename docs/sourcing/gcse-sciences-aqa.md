@@ -451,6 +451,21 @@ next batch of fact rows, which still need their source or two-model checks:
   (4-1-3-0102)
 - "Concave lenses cause light rays to spread out (diverge)." (4-1-4-0103)
 
+## Biology set 9: photosynthesis
+
+**10 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/photosynthesis/`:
+DfE-B5.1.1 and 5.1.2, three each, and 5.1.3, four. The owner approved all 10 on 2026-12-29, with a new explanation for 5-1-1-0103 and narrower accepted answers for 5-1-2-0102. Sourced as set 1. The wheat field and the oxygen
+rates are made up for the questions.
+
+Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the next batch of fact rows, which still need their source or two-model checks:
+
+- "An endothermic reaction takes in energy from its surroundings." (5-1-1-0102)
+- "Plants convert some of the glucose made during photosynthesis into insoluble starch for storage." (5-1-1-0103)
+- "Plants use glucose made during photosynthesis to build biomass, including cellulose for cell walls." (5-1-2-0101 and -0103)
+
+**Gap:** DfE-B5.1.4, factors limiting the rate together (Higher only), has no fact rows yet, so it has no
+questions.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
