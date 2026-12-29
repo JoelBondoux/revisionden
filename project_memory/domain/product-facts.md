@@ -73,6 +73,10 @@ Tags: #product #rules #limits #defaults
   `apps/api/src/routes/devices.ts` (`deviceForUnlock`).
 - Rate limits per address: 30 a minute on sign-in and device routes, 20 a minute on AI routes.
   Implemented in `apps/api`.
+- Largest request the API reads: 32 KB, or 128 KB for `POST /v1/review/batches` (reviewers only;
+  batches made from drafts are not affected). Larger is 413 `body_too_large`. This is what keeps
+  zod 3's memory flaw (GHSA-mrhx-c7xc-m3w5, fixed only in zod 4.6.6) out of reach, so do not raise
+  it without upgrading zod. Implemented in `apps/api/src/body-limit.ts`.
 
 ## Subjects
 
@@ -605,6 +609,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher).
     The owner approved all 6 on 2026-12-27, a `human-approval` check on each; they stay draft until
     the rest of the verification pipeline runs. With these, 40 of the 123 physics leaves have questions.
+  - Set 4b, describing motion: 12 draft items in `content/items/gcse-physics/motion/` on leaves
+    `gcse-physics-3-1-2` (6), `-3-1-4` (3) and `-3-4-1` (3). The owner approved all 12 on
+    2026-12-29, a `human-approval` check on each; they stay draft until the rest of the verification
+    pipeline runs. With these, 43 of the 123 physics leaves have questions. Typical values used: free fall about
+    9.8 m/s² (9.6 to 10 is marked right), walking about 1.3 m/s, cycling 4.5 to 6.7 m/s.
 - GCSE Chemistry questions written by hand (from 2026-12-29) rework the 55 chemistry drafts of pull
   request 1131 in small sets, under the same rules as the biology sets. A fact the DfE line does not
   state goes in as a draft row of the chemistry fact table for the owner to approve.
