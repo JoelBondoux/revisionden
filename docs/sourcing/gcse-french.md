@@ -63,7 +63,8 @@ pipeline runs.
 reworked from `gcse-fr-perfect-imperfect-01` to `-04`: the perfect tense, the irregular participles "été",
 "eu" and "fait", the imperfect tense, and "depuis" with the present. Eight are typed and four are multiple
 choice. Sourced, quote-checked and marked as set 1. "Depuis" is Higher only, from its Higher tier heading in
-the DfE annex (page 18); the flag is provisional.
+the DfE annex (page 18); the flag is provisional. The owner approved all 12 on 2026-12-29; they stay draft
+until the rest of the pipeline runs.
 
 Verbs that take "être" in the perfect tense are in set 6.
 
@@ -79,7 +80,8 @@ in the DfE annex (pages 17 to 19); the flags are provisional.
 Their quote is the DfE line on the perfect tense ("he went"); it does not name "être", so that rule rests on
 the owner's approval until a more exact line is quote-checked.
 
-Ten of the 15 are typed and five are multiple choice. Sourced, quote-checked and marked as set 1.
+Ten of the 15 are typed and five are multiple choice. Sourced, quote-checked and marked as set 1. The owner
+approved all 15 on 2026-12-29; they stay draft until the rest of the pipeline runs.
 
 ## Still to do
 

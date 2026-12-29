@@ -14,7 +14,7 @@ test('every French conditional, commands and passive skill except “would like�
 testFrenchSet({
   name: 'conditional, commands and passive',
   topic: TOPIC,
-  approved: false,
+  approved: true,
   keys: {
     'gcse-fr-conditional-imperative-0101': ['voudrais', '9e433a9098a4'],
     'gcse-fr-conditional-imperative-0102': ['She would like to visit Paris.', 'ea29708da9f4'],
@@ -35,7 +35,7 @@ testFrenchSet({
   name: 'perfect tense with être',
   topic: 'gcse-fr-perfect-imperfect',
   skills: ['gcse-fr-perfect-imperfect-lp-perfect-with-etre'],
-  approved: false,
+  approved: true,
   keys: {
     'gcse-fr-perfect-imperfect-0501': ['suis', '95358f2c6a05'],
     'gcse-fr-perfect-imperfect-0502': ['est allée', 'b9275d58d284'],
