@@ -1,0 +1,349 @@
+[
+  {
+    "id": "gcse-chemistry-2-2-2-0101",
+    "topic": "gcse-chemistry-2-2-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-2-lp-ionic-bonding",
+    "expected_seconds": 60,
+    "prompt": "When magnesium reacts with chlorine, each magnesium atom loses 2 electrons and each chlorine atom gains 1 electron. How many chlorine atoms are needed for each magnesium atom?",
+    "answer": {
+      "value": "2"
+    },
+    "verify": {
+      "expression": "2/1"
+    },
+    "marks": 1,
+    "hint": "Every electron that is lost must be gained by another atom.",
+    "explanation": "Each magnesium atom transfers 2 electrons. Each chlorine atom takes only 1, so 2 ÷ 1 = 2 chlorine atoms are needed.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-2-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-2-001": "0c21160dcf41e519a9968cb6e7b1c548e9a41607241a6aa74411130a0d37ae4b"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-2-0102",
+    "topic": "gcse-chemistry-2-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-2-lp-ionic-bonding",
+    "expected_seconds": 45,
+    "prompt": "Sodium chloride is an ionic compound. What holds its particles together?",
+    "options": [
+      "Pairs of electrons shared between atoms",
+      "Attraction between oppositely charged ions",
+      "Attraction between ions and free electrons",
+      "Weak forces between small molecules"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Sodium chloride contains positive and negative particles. How do opposite charges affect each other?",
+    "explanation": "An ionic bond is the strong electrostatic attraction between oppositely charged ions. In sodium chloride these are positive sodium ions and negative chloride ions.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-2-002", "gcse-chemistry-fact-2-2-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-2-002": "2543f57098db12bc6053ddec3fa141dd59a89fcdd618c87b3bf9d805188b90ca",
+        "gcse-chemistry-fact-2-2-1-002": "910a8e5cf30b9237e3cbba115485eda5be42646679f46ee9f81f57dcc3a66c05"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-2-0103",
+    "topic": "gcse-chemistry-2-2-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-2-lp-ionic-bonding",
+    "expected_seconds": 45,
+    "prompt": "Sodium is a metal and chlorine is a non-metal. What happens to electrons when they react to form sodium chloride?",
+    "options": [
+      "Each sodium atom transfers one to a chlorine atom.",
+      "Each chlorine atom transfers one to a sodium atom.",
+      "Each sodium atom shares one with a chlorine atom.",
+      "Each sodium atom transfers all of its electrons."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Sodium is in Group 1. What do its atoms do with their one outer electron?",
+    "explanation": "Electrons are transferred from metal atoms to non-metal atoms. Each sodium atom transfers its one outer electron to a chlorine atom, forming a positive sodium ion and a negative chloride ion.",
+    "relies_on_facts": [
+      "gcse-chemistry-fact-2-2-2-001",
+      "gcse-chemistry-fact-1-2-6-003",
+      "gcse-chemistry-fact-1-1-5-004"
+    ],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-2-001": "0c21160dcf41e519a9968cb6e7b1c548e9a41607241a6aa74411130a0d37ae4b",
+        "gcse-chemistry-fact-1-2-6-003": "769159cf3043b8c37f2ca72136cd90e320507dd1777690c7a3536aa6c0a2a6db",
+        "gcse-chemistry-fact-1-1-5-004": "a915fc7e003dbddd225d23e30977a219f0ec3ca424ce2362614b45a6a55c87d3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-2-0104",
+    "topic": "gcse-chemistry-2-2-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-2-2-2-lp-covalent-bonding",
+    "expected_seconds": 30,
+    "prompt": "Two hydrogen atoms are held together by a shared pair of electrons. What type of bond is this?",
+    "answer": {
+      "accepted": [
+        "covalent",
+        "covalent bond",
+        "a covalent bond",
+        "covalent bonds",
+        "covalent bonding",
+        "it is a covalent bond",
+        "single covalent bond",
+        "a single covalent bond",
+        "covelant",
+        "covalant"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is not ionic, because no electrons are transferred.",
+    "explanation": "A covalent bond is a shared pair of electrons between two atoms.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-2-003"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-2-003": "4eb23635b5de6e8b2caff68ed33014f226094cde6f300b155468f1af5ae73426"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-2-0105",
+    "topic": "gcse-chemistry-2-2-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-2-lp-covalent-bonding",
+    "expected_seconds": 45,
+    "prompt": "A methane molecule has 4 single covalent bonds. How many electrons are shared in these bonds altogether?",
+    "answer": {
+      "value": "8"
+    },
+    "verify": {
+      "expression": "4*2"
+    },
+    "marks": 1,
+    "hint": "How many electrons make up one single covalent bond?",
+    "explanation": "Each single covalent bond is one shared pair, which is 2 electrons. The total is 4 × 2 = 8 electrons.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-2-003"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-2-003": "4eb23635b5de6e8b2caff68ed33014f226094cde6f300b155468f1af5ae73426"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-2-2-0106",
+    "topic": "gcse-chemistry-2-2-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-2-2-lp-covalent-bonding",
+    "expected_seconds": 45,
+    "prompt": "Sodium, carbon, magnesium and calcium all form compounds with oxygen. Which one of these four elements joins to oxygen by covalent bonds?",
+    "answer": {
+      "accepted": ["carbon", "C", "it is carbon", "carbon (C)", "carbon atoms"]
+    },
+    "marks": 1,
+    "hint": "Oxygen is a non-metal. Which of the four elements is also a non-metal?",
+    "explanation": "Atoms of non-metals join to each other by covalent bonds. Carbon and oxygen are both non-metals. Sodium, magnesium and calcium are metals, so they form ionic compounds with oxygen.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-2-2-004", "gcse-chemistry-fact-2-2-2-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+        "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-2-2-004": "60d792be1fad567f89c9f25f0e39646c3645f2bd06e56788cc101e9eea5e570d",
+        "gcse-chemistry-fact-2-2-2-001": "0c21160dcf41e519a9968cb6e7b1c548e9a41607241a6aa74411130a0d37ae4b"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T17:57:42Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  }
+]
