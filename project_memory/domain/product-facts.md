@@ -696,8 +696,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     approved by the owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of
     the verification pipeline runs.
   - Set 10, the brain and hormones: 15 draft items in `content/items/gcse-biology/brain-hormones/` on
-    leaves `gcse-biology-4-1-5`, `-4-1-6`, `-4-1-7`, `-4-2-1` and `-4-2-2`, three each, waiting for the
-    owner's approval. The three brain leaves are separate Biology only; `-4-1-6`, `-4-1-7`
+    leaves `gcse-biology-4-1-5`, `-4-1-6`, `-4-1-7`, `-4-2-1` and `-4-2-2`, three each, approved by the
+    owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs. The three brain leaves are separate Biology only; `-4-1-6`, `-4-1-7`
     and `-4-2-2` are Higher only.
   - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
     `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, approved by the

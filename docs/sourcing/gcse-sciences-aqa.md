@@ -529,7 +529,7 @@ percentiles and calculate percentage gain and loss of mass"), so they are not fo
 
 **15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/brain-hormones/`:
 DfE-B4.1.5 (separate Biology), 4.1.6 and 4.1.7 (separate Biology, Higher only), 4.2.1 and 4.2.2 (Higher
-only), three each, waiting for the owner's approval. Sourced as set 1. The drug concentrations, heart
+only), three each. The owner approved all 15 on 2026-12-29. Sourced as set 1. The drug concentrations, heart
 rates and volume of blood per beat are made up for the questions.
 
 Points not in a verified row: the cerebellum is at the back of the head (4-1-5-0101), the medulla is the

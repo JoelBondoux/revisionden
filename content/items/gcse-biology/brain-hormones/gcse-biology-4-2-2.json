@@ -59,6 +59,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T20:15:38Z",
           "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all 15 questions shown in full, with their answers, hints and explanations. Wording unchanged since."
         }
       ]
     }
@@ -231,6 +239,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T20:15:40Z",
           "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all 15 questions shown in full, with their answers, hints and explanations. Wording unchanged since."
         }
       ]
     }
@@ -302,6 +318,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T20:15:42Z",
           "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all 15 questions shown in full, with their answers, hints and explanations. Wording unchanged since."
         }
       ]
     }

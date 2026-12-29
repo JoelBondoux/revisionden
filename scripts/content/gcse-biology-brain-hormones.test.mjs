@@ -2,7 +2,7 @@ import { testBiologySet } from './gcse-biology-set.mjs';
 
 testBiologySet({
   name: 'brain and hormones',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-biology-4-1-5': 3,
     'gcse-biology-4-1-6': 3,
