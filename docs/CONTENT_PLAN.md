@@ -263,6 +263,9 @@ stores and transfers, 13 on energy resources and choosing equations, 15 on force
 on scalars, vectors and circular orbits, 12 on describing motion). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
+`content/items/gcse-physics/light/` holds 17 more draft physics understanding questions, on light, colour and
+radiation, reworked from pull request 1131. They rest on four further draft definitions (reflection and
+refraction; lenses; colour; radiation and temperature).
 `content/items/gcse-physics/em-waves/` holds 14 more draft understanding questions, on electromagnetic
 waves, reworked from pull request 1131.
 

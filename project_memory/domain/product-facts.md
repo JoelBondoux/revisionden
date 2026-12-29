@@ -461,6 +461,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   owner approved on 2026-12-23; the DfE document names the laws but does not state them. Every
   question on DfE-P3.2.1 or P3.2.4 relies on them. That approval is recorded as a `human-approval`
   check on each, so both are verified. Do not reword them without the owner.
+- GCSE Physics light, colour and radiation (S8, 2026-12-29): 17 draft items in
+  `content/items/gcse-physics/light/` on leaves `gcse-physics-5-3-1` (6), `-5-4-1` (4), `-5-5-1` (3) and
+  `-5-5-2` (4, Higher only), all separate-only, reworked from pull request 1131.
+  The owner approved all 17 and the four definition results they rest on, on 2026-12-29; the definitions stay
+  drafts until the quote check has been run:
+  `gcse-physics-result-reflection-and-refraction`, `gcse-physics-result-convex-and-concave-lenses`,
+  `gcse-physics-result-colour-of-objects` and `gcse-physics-result-radiation-and-temperature`. The quote
+  checker still has to be run on them.
 - GCSE Physics scalars and vectors (S8, 2026-12-23): `gcse-physics-result-scalars-and-vectors` is a
   definition result (decision 0008) in the owner's exact words of 2026-12-23; the DfE document names
   the distinction but does not define it. The owner's sign-off is recorded as a `human-approval`

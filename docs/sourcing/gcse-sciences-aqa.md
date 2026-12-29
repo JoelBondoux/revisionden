@@ -408,6 +408,24 @@ non-commercial use only.
 **Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
 speeds (rest of DfE-P3.1.2).
 
+## Physics set: light, colour and radiation
+
+**17 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/light/`: DfE-P5.3.1 (6),
+5.4.1 (4), 5.5.1 (3) and 5.5.2 (4, Higher only). All four topics are separate-only. They replace the four
+`lenses-radiation` drafts from pull request 1131, which is not merged.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (page 39) but does not
+  state them: `gcse-physics-result-reflection-and-refraction`,
+  `gcse-physics-result-convex-and-concave-lenses`, `gcse-physics-result-colour-of-objects` and
+  `gcse-physics-result-radiation-and-temperature`. The owner approved all 17
+  questions and the exact words of all four definitions on 2026-12-29; the definitions stay drafts until the
+  quote check has been run. Sixteen of the questions rest on them.
+- For 5.5.1 the DfE line itself states that all bodies emit radiation, which answers one question.
+- No question needs a ray diagram: each works from its words alone.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics set: electromagnetic waves
 
 **14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/em-waves/`:
