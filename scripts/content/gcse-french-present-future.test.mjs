@@ -14,7 +14,7 @@ test('only the recent past is Higher tier among the French present and future sk
 testFrenchSet({
   name: 'present and future',
   topic: TOPIC,
-  approved: false,
+  approved: true,
   keys: {
     'gcse-fr-present-future-0101': ['parle', '6ea609af46d2'],
     'gcse-fr-present-future-0102': ['Elle joue au tennis.', '0d971a6970eb'],

@@ -54,7 +54,8 @@ provisional. The owner approved all 12 on 2026-12-29; they stay draft until the 
 four skills, reworked from `gcse-fr-present-future-01` to `-04`: the present tense, "aller" with an
 infinitive, modal verbs, and "venir de". Eight are typed and four are multiple choice. Sourced, quote-checked
 and marked as set 1. "Venir de" is Higher only, from its Higher tier heading in the DfE annex (page 17);
-the flag is provisional.
+the flag is provisional. The owner approved all 12 on 2026-12-29; they stay draft until the rest of the
+pipeline runs.
 
 ## Still to do
 
