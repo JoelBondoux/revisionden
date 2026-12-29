@@ -181,6 +181,8 @@ for (const scheme of ['light', 'dark'] as const) {
         return (x! + 0.05) / (y! + 0.05);
       };
       const shapes = [probe('d-shape'), probe('d-shape-2')];
+      // A leaf's own colours never have words or the accent line on them.
+      const leaf = [probe('d-green'), probe('d-white')];
       const strokes = ['d-line', 'd-thin', 'd-accent'].map((name) => [name, probe(name)] as const);
       const words = [probe('d-label', 'text'), probe('d-label d-ask', 'text')];
       const found: string[] = [];
@@ -205,6 +207,13 @@ for (const scheme of ['light', 'dark'] as const) {
             `${look}: the "?" is ${ask!.toFixed(1)}, dimmer than labels at ${label!.toFixed(1)}`,
           );
         const behind = [page, ...shapes.map((el) => getComputedStyle(el).fill)];
+        for (const part of leaf) {
+          const back = getComputedStyle(part).fill;
+          for (const [name, el] of strokes.slice(0, 2)) {
+            const r = ratio(getComputedStyle(el).stroke, back);
+            if (r < 3) found.push(`${look}: ${name} on leaf colour ${back} is ${r.toFixed(2)}`);
+          }
+        }
         for (const back of behind) {
           for (const [name, el] of strokes) {
             const r = ratio(getComputedStyle(el).stroke, back);

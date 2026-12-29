@@ -33,7 +33,7 @@
   line-height: 1.35;
 }
 
-.diagram :is(.d-line, .d-thin, .d-dash, .d-accent, .d-shape, .d-shape-2) {
+.diagram :is(.d-line, .d-thin, .d-dash, .d-accent, .d-shape, .d-shape-2, .d-green, .d-white) {
   fill: none;
   stroke: var(--color-text);
   stroke-width: 2;
@@ -62,6 +62,23 @@
 
 .diagram .d-shape-2 {
   fill: var(--color-warning-soft);
+}
+
+/* The real colours of a leaf, the same in every look; darker on a dark page, whose lines are pale. */
+.diagram .d-green {
+  fill: #b5dcaa;
+}
+
+.diagram .d-white {
+  fill: #ffffff;
+}
+
+:root[data-theme='dark'] .diagram .d-green {
+  fill: #1f5a2e;
+}
+
+:root[data-theme='dark'] .diagram .d-white {
+  fill: #62626e;
 }
 
 .diagram .d-solid {
