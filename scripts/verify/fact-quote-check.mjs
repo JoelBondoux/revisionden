@@ -25,6 +25,7 @@ export const FACT_TABLE_HOSTS = [
   'www.nhlbi.nih.gov',
   'www.niddk.nih.gov',
   'www.usgs.gov',
+  'science.gsfc.nasa.gov',
 ];
 
 /** A source store (see sources.mjs) that also reads the fact-table hosts. */

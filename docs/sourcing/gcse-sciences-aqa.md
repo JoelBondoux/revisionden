@@ -479,8 +479,9 @@ the mint experiment's result are made up for the questions.
 Points the owner approved on 2026-12-28 that now rest on verified rows: anxiety is accepted beside
 depression (3-1-3-0102; row 3-1-3-004); a pregnancy test detects a hormone made by the developing
 placenta (3-2-6-0101; row 3-2-6-004); the leaf cuticle is waxy and reduces water loss (3-2-7-0101; row
-3-2-7-003). Still a gap: the cell wall is made of cellulose (3-2-7-0103). The row was dropped because
-no DfE line covers it, so that item cannot be verified yet.
+3-2-7-003). The cell wall is made of cellulose (3-2-7-0103): the row on this alone was dropped
+because no DfE line covers it, but row 5-1-2-002 (2026-12-29) says plants use glucose to build
+cellulose for cell walls, so the item now rests on that.
 
 ## Biology set 8: coordination
 
@@ -488,14 +489,9 @@ no DfE line covers it, so that item cannot be verified yet.
 DfE-B4.1.1 to 4.1.4, three each. The owner approved all 12 on 2026-12-29. Sourced as set 1. The axon length and impulse speeds are made up for
 the question.
 
-Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the
-next batch of fact rows, which still need their source or two-model checks:
-
-- "In bright light, the pupil becomes smaller, reducing the amount of light reaching the retina."
-  (4-1-3-0101)
-- "When the lens of the eye becomes thicker and more curved, it refracts light more strongly."
-  (4-1-3-0102)
-- "Concave lenses cause light rays to spread out (diverge)." (4-1-4-0103)
+Three points the owner approved on 2026-12-29 now rest on verified rows: the pupil becomes smaller in
+bright light (4-1-3-0101; row 4-1-3-006); a thicker, more curved lens refracts light more strongly
+(4-1-3-0102; row 4-1-3-007); concave lenses spread light out (4-1-4-0103; row 4-1-4-004).
 
 ## Biology set 9: photosynthesis
 
@@ -503,14 +499,156 @@ next batch of fact rows, which still need their source or two-model checks:
 DfE-B5.1.1 and 5.1.2, three each, and 5.1.3, four. The owner approved all 10 on 2026-12-29, with a new explanation for 5-1-1-0103 and narrower accepted answers for 5-1-2-0102. Sourced as set 1. The wheat field and the oxygen
 rates are made up for the questions.
 
-Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the next batch of fact rows, which still need their source or two-model checks:
+Three points the owner approved on 2026-12-29 now rest on verified rows: an endothermic reaction takes in
+energy from its surroundings (5-1-1-0102; row 5-1-1-004); some glucose is converted into insoluble
+starch for storage (5-1-1-0103; row 5-1-1-005); glucose is used to build biomass, including cellulose
+for cell walls (5-1-2-0101 and -0103; row 5-1-2-002).
 
-- "An endothermic reaction takes in energy from its surroundings." (5-1-1-0102)
-- "Plants convert some of the glucose made during photosynthesis into insoluble starch for storage." (5-1-1-0103)
-- "Plants use glucose made during photosynthesis to build biomass, including cellulose for cell walls." (5-1-2-0101 and -0103)
+DfE-B5.1.4, factors limiting the rate together (Higher only), now has a fact row (5-1-4-001) but no
+questions yet.
 
-**Gap:** DfE-B5.1.4, factors limiting the rate together (Higher only), has no fact rows yet, so it has no
-questions.
+## Biology calculations set: areas, ratios, percentages and the inverse square law
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/calculations/`:
+DfE-B1.4.5, 2.5.1, 2.5.5 and 5.2.5 (Higher only), three each. The owner approved all 12 on 2026-12-29,
+with 1-4-5-0103 reworded to ask about colonies. They rework six drafts from pull request 1131. All
+measurements are made up for the questions. Five items need only the figures given, so they rest on no fact row; the other seven rest on verified rows.
+
+The quote check passed on all 12 (2026-12-29). `gcse-biology-2-5-1-0103` compares 1 cm and 3 cm cubes,
+because the first version used the same 2 cm cube as `gcse-biology-2-2-1-0101`.
+
+The DfE lines name the inverse square law and percentiles without stating them, so two fact rows were
+added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`, from NASA (which names the law and states the doubling case), and
+`gcse-biology-fact-2-5-5-001`, stated by the Treasury's Green Book. `gcse-biology-2-5-5-0103` and the
+three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
+percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.
+
+## Chemistry set 1: atomic structure
+
+**16 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/atomic-structure/`:
+DfE-C1.1.1 (3), 1.1.3 (4), 1.1.4 (3) and 1.1.5 (6: three on atoms and isotopes, three on ions). They
+replace eight drafts made with another AI tool (pull request 1131, not merged). The owner approved the questions and their facts on 2026-12-29.
+
+- DfE-C1.1.1 states its own facts (charge of the nucleus and electrons, size and mass of the nucleus),
+  so its questions rest on that line alone.
+- The other lines name their topic without stating the facts. The facts are 12 new draft rows (31 to 42) in `content/fact-tables/gcse-chemistry.json`, curriculum route. They still need the two model checks and the fact quote check, so no item that names one can be verified yet.
+- Every citation is copied word for word from the topic tree, whose quotes were checked on 2026-12-08,
+  and a test keeps them the same. The quote check of the items themselves has not been run: the
+  session that wrote them could not reach the DfE document.
+- The model atom (nucleus 2 mm, atom 10 000 times as wide) is made up for the question. Atomic numbers
+  and mass numbers are given in the questions.
+
+## Chemistry set 2: the Periodic Table
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/periodic-table/`:
+DfE-C1.2.2 (4) and 1.2.6 (9: three each on Groups 0, 1 and 7). They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (43 to 53), and some rows of set 1.
+- The mass numbers of argon and potassium, and the boiling points of argon and xenon, are given in the
+  questions. The boiling points, the krypton value and the comparisons of tellurium with iodine are
+  from general knowledge and have no citation yet.
+
+## Chemistry set 3: bonding
+
+**18 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/bonding/`:
+DfE-C2.2.1 (3), 2.2.2 (6: three each on ionic and covalent bonds) and 2.2.5 (9: three each on ionic
+compounds, simple molecules and metals). They replace six drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 17 new draft rows (54 to 70), and some rows of sets 1 and 2.
+- The melting points are given in the questions. They are from general knowledge and have no citation
+  yet, like the statement that diamond is a giant covalent structure (2-2-1-0103).
+
+## Chemistry set 4: structures and states
+
+**15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/structures/`:
+DfE-C2.1.1, 2.1.2 (Higher), 2.3.1, 2.3.3 and 2.4.2 (separate Chemistry only), three each. They replace
+five drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
+the same checks still to run.
+
+- DfE-C2.3.1 states that carbon can form four covalent bonds, so its questions rest on that line alone.
+- The other facts are 16 new draft rows (71 to 86).
+- The bonds in ethane and ethene are described in the questions. That rust is a new substance, and that
+  water boils at a higher temperature than methane, are from general knowledge and have no citation yet.
+
+## Chemistry set 5: acids and gases
+
+**19 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/acids-and-gases/`:
+DfE-C3.2.1 has four; 3.1.5, 3.3.2, 3.3.5, 3.3.7 (Higher) and 3.4.1 have three each. They replace seven
+drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
+the same checks still to run.
+
+- DfE-C3.3.2, 3.3.5 and 3.3.7 state their facts, so those questions rest on the lines alone.
+- The other facts are 8 new draft rows (87 to 94).
+- That sodium chloride dissolves in water, how citric acid and litmus paper behave, and that calcium
+  reacts faster with acid than zinc are given in the questions and have no citation yet.
+
+## Chemistry set 6: electrolysis and redox
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/electrolysis-and-redox/`: DfE-C3.5.2, 3.5.4, 3.6.1 and 3.6.2 (Higher),
+three each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29.
+Sourced as chemistry set 1, with the same checks still to run.
+
+- DfE-C3.5.2 states its facts, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (95 to 99).
+- The reactions and the reactivity of copper and potassium compared with hydrogen are given in the
+  questions.
+
+## Chemistry set 7: energy changes
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/energy-changes/`:
+DfE-C4.1.1, 4.1.3, 4.1.4 (Higher) and 4.3.1 (separate Chemistry only), three each. They replace four
+drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
+the same checks still to run.
+
+- DfE-C4.3.1 states its fact, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (100 to 104).
+- The bond energies (945 and 436 kJ/mol) and the energies for hydrogen and chlorine (678 and 862
+  kJ/mol) are given in the questions and have no citation yet. The temperatures are made up. That citric
+  acid and sodium hydrogencarbonate react endothermically has no citation yet.
+
+## Chemistry set 8: rates and equilibrium
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/rates-and-equilibrium/`: DfE-C5.1.4, 5.1.5, 5.1.8 and 5.2.2, three
+each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- DfE-C5.2.2 states its fact, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (105 to 109).
+- That manganese dioxide is a catalyst for hydrogen peroxide is given in the question and has no
+  citation yet. The equilibrium rates are made up.
+
+## Chemistry set 9: organic chemistry
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/organic-chemistry/`: DfE-C4.2.1, 3; DfE-C6.1.1 (separate Chemistry
+only), 3; DfE-C6.3.1 (separate Chemistry only), 3; DfE-C6.3.3 (Higher, separate Chemistry only), 3. They replace 4 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (110 to 120).
+- That propane is a hydrocarbon and the formulas of the other compounds follow from the formulas
+  given in the questions.
+
+## Chemistry set 10: chemical analysis
+
+**15 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/chemical-analysis/`: DfE-C7.1.3, 3; DfE-C7.1.4, 3; DfE-C7.1.5, 3;
+DfE-C7.1.7, 3; DfE-C7.2.2, 3. They replace 5 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 12 new draft rows (121 to 132).
+- The boiling points of ethanol (78 °C) and water (100 °C), and the melting point of aspirin (136
+  °C), are given in the questions and have no citation yet. The other measurements are made up.
+
+## Chemistry set 11: the atmosphere and water
+
+**11 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/atmosphere-and-water/`: DfE-C9.2.1, 3; DfE-C9.3.1, 5; DfE-C9.4.1, 3.
+They replace 4 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (133 to 143).
+- That coal can contain sulfur is given in the question and has no citation yet.
 
 ## Open
 
