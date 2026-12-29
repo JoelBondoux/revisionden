@@ -1,0 +1,33 @@
+{
+  "id": "gcse-maths-h-g10-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><circle class=\"d-shape\" cx=\"160\" cy=\"100\" r=\"78\"/><text class=\"d-label\" x=\"77.5\" y=\"144.1\" text-anchor=\"middle\">A</text><text class=\"d-label\" x=\"242.5\" y=\"144.1\" text-anchor=\"middle\">B</text><text class=\"d-label\" x=\"144.2\" y=\"16\" text-anchor=\"middle\">C</text><polyline class=\"d-line\" points=\"89.3,133 146.5,23.2 230.7,133\"/><polyline class=\"d-line\" points=\"89.3,133 160,100 230.7,133\"/><circle class=\"d-solid\" cx=\"160\" cy=\"100\" r=\"3.5\"/><text class=\"d-label\" x=\"160\" y=\"89.6\" text-anchor=\"middle\">O</text><path class=\"d-line\" d=\"M 145.5,106.8 A 16 16 0 0 0 174.5,106.8\"/><text class=\"d-label\" x=\"160\" y=\"137.6\" text-anchor=\"middle\">130°</text><path class=\"d-line\" d=\"M 137.2,40.9 A 20 20 0 0 0 158.6,39.1\"/><text class=\"d-label d-ask\" x=\"149.4\" y=\"62.7\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "centreAngle": 130 },
+  "alt": "A circle with centre O. A and B are on the circle near the bottom and C is on the circle at the top. Lines join O to A and B, and C to A and B. Angle AOB at the centre is 130°. Angle ACB at C is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G10",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 10 (page 10)",
+      "quote": "apply and prove the standard circle theorems concerning angles, radii, tangents and chords, and use them to prove related results",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

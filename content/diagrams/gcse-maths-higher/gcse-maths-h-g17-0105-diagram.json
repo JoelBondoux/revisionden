@@ -1,0 +1,45 @@
+{
+  "id": "gcse-maths-h-g17-0105-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 172\"><path class=\"d-shape-2\" d=\"M 252,130 A 54 54 0 0 0 252,22\"/><path class=\"d-shape\" d=\"M 252 22 L 72 22 L 72 130 L 252 130\"/><line class=\"d-dash\" x1=\"252\" y1=\"22\" x2=\"252\" y2=\"130\"/><text class=\"d-label\" x=\"162\" y=\"153.6\" text-anchor=\"middle\">10 cm</text><text class=\"d-label\" x=\"62\" y=\"81.6\" text-anchor=\"end\">6 cm</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "long": 10, "wide": 6, "unit": "cm" },
+  "alt": "A rectangle 10 cm long and 6 cm wide with a semicircle on its right-hand side. A dashed line shows where they join: that side of the rectangle is the diameter of the semicircle.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G17",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 17 (page 10)",
+      "quote": "calculate: perimeters of 2D shapes, including circles; areas of circles and composite shapes",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 17 (page 10)",
+      "quote": "area of a circle",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

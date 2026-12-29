@@ -2,7 +2,7 @@
   "id": "gcse-maths-h-g20-0101-diagram",
   "generated_by": "code",
   "format": "svg",
-  "svg": "<svg viewBox=\"0 0 320 190\"><polygon class=\"d-shape\" points=\"75,155 255,155 75,20\"/><polyline class=\"d-line\" points=\"89,155 89,141 75,141\"/><text class=\"d-label\" x=\"165\" y=\"178.6\" text-anchor=\"middle\">8 cm</text><text class=\"d-label\" x=\"63\" y=\"93.1\" text-anchor=\"end\">6 cm</text><text class=\"d-label d-ask\" x=\"174.6\" y=\"80.3\">?</text></svg>",
+  "svg": "<svg viewBox=\"0 0 320 190\"><polygon class=\"d-shape\" points=\"77.2,146 247.8,146 77.2,18\"/><polyline class=\"d-line\" points=\"91.2,146 91.2,132 77.2,132\"/><text class=\"d-label\" x=\"162.5\" y=\"168.6\" text-anchor=\"middle\">8 cm</text><text class=\"d-label\" x=\"65.2\" y=\"87.6\" text-anchor=\"end\">6 cm</text><text class=\"d-label d-ask\" x=\"172.1\" y=\"74.8\">?</text></svg>",
   "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
   "data": { "across": 8, "up": 6, "unit": "cm" },
   "alt": "A right-angled triangle. The two shorter sides, which meet at the right angle, are 8 cm and 6 cm. The longest side, the hypotenuse, is marked with a question mark.",

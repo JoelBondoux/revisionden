@@ -1,0 +1,33 @@
+{
+  "id": "gcse-maths-h-g16-0106-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 190\"><polygon class=\"d-shape\" points=\"141.1,160.7 292,92.8 235.4,17.3 84.6,85.2\"/><polygon class=\"d-shape-2\" points=\"28,160.7 141.1,160.7 84.6,85.2\"/><line class=\"d-dash\" x1=\"84.6\" y1=\"85.2\" x2=\"84.6\" y2=\"160.7\"/><polyline class=\"d-line\" points=\"84.6,150.7 94.6,150.7 94.6,160.7\"/><text class=\"d-label\" x=\"84.6\" y=\"183.3\" text-anchor=\"middle\">6 cm</text><text class=\"d-small\" x=\"61.6\" y=\"145.6\" text-anchor=\"middle\">4 cm</text><text class=\"d-label\" x=\"225.2\" y=\"151.5\">10 cm</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "base": 6, "high": 4, "long": 10, "unit": "cm" },
+  "alt": "A prism with a triangle at each end. The base of the front triangle is 6 cm and its perpendicular height, a dashed line, is 4 cm. The prism is 10 cm long from front to back.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G16",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 16 (page 10)",
+      "quote": "know and apply formulae to calculate: area of triangles, parallelograms, trapezia; volume of cuboids and other right prisms (including cylinders)",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

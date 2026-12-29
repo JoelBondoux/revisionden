@@ -1,0 +1,33 @@
+{
+  "id": "gcse-maths-h-g20-0106-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><polygon class=\"d-shape\" points=\"108.8,146 216.2,146 108.8,18\"/><polyline class=\"d-line\" points=\"122.8,146 122.8,132 108.8,132\"/><path class=\"d-line\" d=\"M 196.9,123 A 30 30 0 0 0 186.2,146\"/><text class=\"d-label\" x=\"169.1\" y=\"129.6\" text-anchor=\"middle\">50°</text><text class=\"d-label\" x=\"162.5\" y=\"168.6\" text-anchor=\"middle\">8 cm</text><text class=\"d-label d-ask\" x=\"96.8\" y=\"87.6\" text-anchor=\"end\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "adjacent": 8, "angle": 50, "unit": "cm" },
+  "alt": "A right-angled triangle. One angle is 50°. The side next to that angle, between it and the right angle, is 8 cm. The side opposite the 50° angle is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G20",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 20 (page 10)",
+      "quote": "angles and lengths in right-angled triangles and, where possible, general triangles in two and three dimensional figures",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}
