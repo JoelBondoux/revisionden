@@ -14,6 +14,10 @@ const COUNTS = {
 const setItems = () =>
   content.items.map(({ data }) => data).filter((i) => i.topic in COUNTS && !i.template);
 
+// Reworded on 2026-12-29 at the owner's request: the owner has not yet read the new wording in
+// full, so the 2026-12-27 approval no longer counts for these two.
+const AWAITING_APPROVAL = new Set(['gcse-physics-3-1-3-0102', 'gcse-physics-3-1-3-0103']);
+
 test('the physics scalars and vectors set has six draft questions, every quote found and every sum checked', () => {
   const counts = {};
   for (const i of setItems()) {
@@ -22,7 +26,7 @@ test('the physics scalars and vectors set has six draft questions, every quote f
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
-    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
+    assert.equal(passed('human-approval'), !AWAITING_APPROVAL.has(i.id), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
     assert.ok(i.hint && i.explanation && i.learning_point, i.id);
   }
@@ -119,6 +123,14 @@ test('no circular orbit question asks for a calculation', () => {
   }
 });
 
+// Owner, 2026-12-29: a compass has no meaning in space, so nothing in orbit is "north".
+test('no circular orbit question gives a compass direction', () => {
+  for (const i of setItems().filter((q) => q.topic === 'gcse-physics-3-1-3')) {
+    const words = [i.prompt, i.hint, i.explanation, ...(i.answer.accepted ?? [])].join(' ');
+    assert.doesNotMatch(words, /\b(north|south|east|west)\w*/i, i.id);
+  }
+});
+
 // Marks for every question, with the right option or the number. A changed key must fail here.
 const SCALARS_AND_VECTORS_KEYS = {
   'gcse-physics-3-1-1-0101': [1, 'Displacement and velocity'],
@@ -194,8 +206,8 @@ const SCALARS_AND_VECTORS_WORDING = {
   'gcse-physics-3-1-1-0102': '74a875c71d74',
   'gcse-physics-3-1-1-0103': '07a5b7f06c97',
   'gcse-physics-3-1-3-0101': '4bc4944cf9fc',
-  'gcse-physics-3-1-3-0102': '98019e7c9ac7',
-  'gcse-physics-3-1-3-0103': 'a0b46a8b6c36',
+  'gcse-physics-3-1-3-0102': '16ddf8acc866',
+  'gcse-physics-3-1-3-0103': '19c27152bf7c',
 };
 
 test('every physics scalars and vectors question keeps its agreed wording and mark scheme', () => {

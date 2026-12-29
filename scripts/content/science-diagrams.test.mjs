@@ -103,3 +103,13 @@ test('each biology drawing labels the structures a textbook drawing would', () =
     for (const name of wanted) assert.ok(labels.includes(name), `${id} has no "${name}" label`);
   }
 });
+
+// Owner, 2026-12-29: there is no north in space.
+test('an orbit drawing has no compass, only the way the thing is moving', () => {
+  const orbits = built.filter((d) => d.item.topic === 'gcse-physics-3-1-3');
+  assert.equal(orbits.length, 2);
+  for (const d of orbits) {
+    assert.ok(!texts(d.svg).includes('N'), `${d.id} has a north arrow`);
+    assert.doesNotMatch(d.alt, /north|compass/i, d.id);
+  }
+});

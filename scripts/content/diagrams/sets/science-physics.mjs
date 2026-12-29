@@ -78,14 +78,13 @@ function drawBoards(d, { boards }) {
   note(d, [160, 160], 'same thickness, same area');
 }
 
-/** Something on a circular orbit, moving north at one moment. */
+/** Something on a circular orbit, moving up the page at one moment. No compass: there is no north in space. */
 function drawOrbit(d, { centre, body, speed }) {
   d.circle([130, 114], 74, 'd-dash').circle([130, 114], 23, 'd-shape-2');
   note(d, [130, 149], centre);
   d.arrow([204, 104], [204, 36], 'd-accent').circle([204, 114], 10, 'd-solid');
   note(d, [220, 114], body, 'start');
   note(d, [212, 62], speed, 'start');
-  d.arrow([296, 62], [296, 28]).label([296, 15], 'N');
   note(d, [246, 184], 'not to scale');
 }
 
@@ -112,7 +111,7 @@ const orbit = (id, data) => ({
   for: [id],
   height: 200,
   data,
-  alt: `A dashed circular orbit around ${data.centre === 'Mars' ? 'Mars' : 'a planet'}, not to scale. The ${data.body} is on the right-hand side of the circle, with an arrow pointing north labelled ${data.speed}. A compass arrow shows north.`,
+  alt: `A dashed circular orbit around ${data.centre === 'Mars' ? 'Mars' : 'a planet'}, not to scale. The ${data.body} is on the right-hand side of the circle, with an arrow ${data.arrow} labelled ${data.speed}.`,
   draw: drawOrbit,
 });
 
@@ -136,8 +135,18 @@ export const diagrams = [
     alt: 'Part of a wall with two insulation boards of the same size fitted side by side. Board A is labelled 0.022 W/m °C and board B is labelled 0.040 W/m °C.',
     draw: drawBoards,
   },
-  orbit('gcse-physics-3-1-3-0102', { centre: 'planet', body: 'moon', speed: '2000 m/s' }),
-  orbit('gcse-physics-3-1-3-0103', { centre: 'Mars', body: 'probe', speed: '3 km/s' }),
+  orbit('gcse-physics-3-1-3-0102', {
+    centre: 'planet',
+    body: 'moon',
+    speed: '2000 m/s',
+    arrow: 'pointing up',
+  }),
+  orbit('gcse-physics-3-1-3-0103', {
+    centre: 'Mars',
+    body: 'probe',
+    speed: '3 km/s',
+    arrow: 'showing the way it is moving,',
+  }),
   {
     for: ['gcse-physics-2-1-4-0102'],
     height: 188,
