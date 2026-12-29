@@ -1758,6 +1758,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T18:50:03Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the difference between series and parallel circuits, and what happens to the net resistance (page 40), but does not say why. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:00:16Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1793,6 +1801,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T18:50:03Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names direct and alternating voltage (page 40) but does not state the difference. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:00:16Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1828,6 +1844,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T18:50:03Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the functions of the three wires, the potential differences between them and the danger of the live wire (page 40) but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:00:16Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }

@@ -360,8 +360,9 @@ bullet only says "represent such forces as vectors".
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (page 40) but does not
   state them: `gcse-physics-result-series-and-parallel`, `gcse-physics-result-direct-and-alternating` and
-  `gcse-physics-result-mains-wires`. All are drafts until the owner approves the exact words. Twelve of the
-  questions rest on them.
+  `gcse-physics-result-mains-wires`. The owner approved all 13 questions and
+  the exact words of all three definitions on 2026-12-29; the definitions stay drafts until the quote check
+  has been run. Twelve of the questions rest on them.
 - For 6.3.1 the DfE line itself states that the UK supply is a.c., at 50 Hz and about 230 V.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the

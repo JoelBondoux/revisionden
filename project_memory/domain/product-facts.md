@@ -474,8 +474,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   deceleration follows the owner's ruling of 2026-12-15 (F53).
 - GCSE Physics circuits and mains (S8, 2026-12-29): 13 draft items in
   `content/items/gcse-physics/circuits/` on leaves `gcse-physics-6-2-1` (5), `-6-3-1` (4) and `-6-3-2` (4),
-  all in Combined Science too, reworked from pull request 1131 and awaiting the owner's approval. They rest
-  on three more definition results, also awaiting approval: `gcse-physics-result-series-and-parallel`,
+  all in Combined Science too, reworked from pull request 1131. The owner approved all 13 and the
+  three definition results behind them on 2026-12-29; the definitions stay drafts until the quote check has
+  been run: `gcse-physics-result-series-and-parallel`,
   `gcse-physics-result-direct-and-alternating` and `gcse-physics-result-mains-wires`. The quote checker still
   has to be run on them.
 - GCSE Physics braking questions (S8, 2026-12-15): a car that brakes to rest with uniform

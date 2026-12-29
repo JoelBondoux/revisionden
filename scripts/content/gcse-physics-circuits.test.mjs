@@ -20,6 +20,10 @@ test('the physics circuits and mains set has thirteen draft questions, each with
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -99,7 +103,7 @@ const DEFINITIONS = {
     'The live wire carries the alternating potential difference from the supply. The neutral wire completes the circuit and is close to 0 V. The earth wire is a safety wire at 0 V, and carries a current only if there is a fault. The potential difference is about 230 V between the live and neutral wires, about 230 V between the live and earth wires, and close to 0 V between the neutral and earth wires. When a switch in the live wire is open, the part of the live wire between the supply and the switch is still at about 230 V. A person touching it could complete a circuit to the ground, so a current could pass through their body.',
 };
 
-test('the three circuits and mains definitions keep their words and wait for the owner', () => {
+test('the three circuits and mains definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -108,9 +112,9 @@ test('the three circuits and mains definitions keep their words and wait for the
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 
