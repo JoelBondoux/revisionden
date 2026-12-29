@@ -19,9 +19,16 @@ const RIGHT: Record<string, string[]> = {
   '0101': ['fini', 'Fini', "j'ai fini", 'J’ai fini mes devoirs.'],
   '0103': ['have', 'Have', 'I have', 'I have watched'],
   '0201': ['fait', "j'ai fait", 'J’ai fait un gâteau.', "j'ai fait un gateau"],
-  '0203': ['été', 'ete', 'a été', 'Il a été malade.'],
+  '0203': ['été', 'ete', 'Ete', 'a été', 'a ete', 'Il a été malade.'],
   '0301': ['used to', 'Used to', 'I used to', 'used to play'],
-  '0303': ['habitais', "j'habitais", 'J’habitais', "Avant, j'habitais à Lyon."],
+  '0303': [
+    'habitais',
+    "j'habitais",
+    'J’habitais',
+    "Avant, j'habitais à Lyon.",
+    "j'habitais a Lyon",
+    "Avant, j'habitais a Lyon.",
+  ],
   '0402': ['depuis', 'Depuis', 'depuis deux ans'],
   '0403': ['joue', 'elle joue', 'Elle joue au tennis depuis 2020.'],
 };

@@ -17,7 +17,7 @@ testFrenchSet({
   skills: ['perfect-tense', 'irregular-participles', 'imperfect-tense', 'depuis'].map(
     (skill) => `${TOPIC}-lp-${skill}`,
   ),
-  approved: false,
+  approved: true,
   keys: {
     'gcse-fr-perfect-imperfect-0101': ['fini', 'f8f8e1dcb029'],
     'gcse-fr-perfect-imperfect-0102': ['She has chosen a book.', '1621fe307412'],

@@ -662,13 +662,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     the owner on 2026-12-29. “Y” and “en” are Higher only (provisional flag).
   - Set 4, present and future: 12 draft items in `content/items/gcse-french/present-future.json`, approved
     by the owner on 2026-12-29. “Venir de” is Higher only (provisional flag).
-  - Set 5, past tenses: 12 draft items in `content/items/gcse-french/past.json`, waiting for the owner's
-    approval. “Depuis” is Higher only (provisional flag).
+  - Set 5, past tenses: 12 draft items in `content/items/gcse-french/past.json`, approved by the
+    owner on 2026-12-29. “Depuis” is Higher only (provisional flag).
   - Set 6, conditional, commands and passive: 12 draft items in `content/items/gcse-french/conditional.json`,
-    and 3 on verbs that take “être” in `content/items/gcse-french/past-etre.json`, waiting for the owner's
-    approval. “Let’s”, the passive and “avant de” are Higher only (provisional flags).
-  - Set 7, vowel sounds: 12 draft items in `content/items/gcse-french/vowel-sounds.json`, waiting for the
-    owner's approval. French sound questions have no audio: they compare words or ask for a spelling.
+    and 3 on verbs that take “être” in `content/items/gcse-french/past-etre.json`, approved by the
+    owner on 2026-12-29. “Let’s”, the passive and “avant de” are Higher only (provisional flags).
+  - Set 7, vowel sounds: 12 draft items in `content/items/gcse-french/vowel-sounds.json`, approved by
+    the owner on 2026-12-29. French sound questions have no audio: they compare words or ask for a spelling.
     `scripts/content/gcse-french-set.mjs` holds the checks every French set runs.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation

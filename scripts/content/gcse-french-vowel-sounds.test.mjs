@@ -3,7 +3,7 @@ import { testFrenchSet } from './gcse-french-set.mjs';
 testFrenchSet({
   name: 'vowel sounds',
   topic: 'gcse-fr-vowels-nasals',
-  approved: false,
+  approved: true,
   keys: {
     'gcse-fr-vowels-nasals-0101': ['eau', '30e0ccedd74c'],
     'gcse-fr-vowels-nasals-0102': ['chaud', '1d95de880392'],

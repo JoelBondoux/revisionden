@@ -56,6 +56,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:16Z",
           "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -116,6 +124,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:16Z",
           "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -170,6 +186,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:16Z",
           "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -232,6 +256,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:19Z",
           "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -292,6 +324,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:19Z",
           "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -346,6 +386,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:19Z",
           "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -400,6 +448,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:20Z",
           "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -460,6 +516,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:20Z",
           "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -521,6 +585,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:20Z",
           "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -575,6 +647,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:18Z",
           "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -630,6 +710,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:18Z",
           "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -684,6 +772,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:03:18Z",
           "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-conditional-imperative-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
         }
       ]
     }
