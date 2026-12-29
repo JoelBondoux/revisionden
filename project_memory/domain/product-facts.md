@@ -610,6 +610,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher).
     The owner approved all 6 on 2026-12-27, a `human-approval` check on each; they stay draft until
     the rest of the verification pipeline runs. With these, 40 of the 123 physics leaves have questions.
+  - Set 4b, describing motion: 12 draft items in `content/items/gcse-physics/motion/` on leaves
+    `gcse-physics-3-1-2` (6), `-3-1-4` (3) and `-3-4-1` (3). The owner approved all 12 on
+    2026-12-29, a `human-approval` check on each; they stay draft until the rest of the verification
+    pipeline runs. With these, 43 of the 123 physics leaves have questions. Typical values used: free fall about
+    9.8 m/s² (9.6 to 10 is marked right), walking about 1.3 m/s, cycling 4.5 to 6.7 m/s.
 - GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
   drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on
   2026-12-27 to fix its science and French questions and leave out its other five subjects). They
@@ -655,8 +660,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     approved by the owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of
     the verification pipeline runs.
   - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
-    `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, waiting for the
-    owner's approval. Two fact rows were added for it on 2026-12-29 (240, the inverse square law, from
+    `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, approved by the
+    owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs. Two fact rows were added for it on 2026-12-29 (240, the inverse square law, from
     NASA; 241, percentiles, from the Treasury's Green Book). A set lists calculations that need no fact row in `noFact`.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.

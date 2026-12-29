@@ -65,6 +65,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T17:39:11Z",
           "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:49:26Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full, with 1-4-5-0103 reworded at the owner's request to ask about colonies rather than clear zones. The change is applied."
         }
       ]
     }
@@ -128,6 +136,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T17:39:12Z",
           "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:49:26Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full, with 1-4-5-0103 reworded at the owner's request to ask about colonies rather than clear zones. The change is applied."
         }
       ]
     }
@@ -199,6 +215,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T17:39:13Z",
           "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:49:26Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full, with 1-4-5-0103 reworded at the owner's request to ask about colonies rather than clear zones. The change is applied."
         }
       ]
     }

@@ -10,7 +10,7 @@ const items = new Map(content.items.map((i) => [i.data.id, i.data]));
 
 testBiologySet({
   name: 'calculations',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-biology-1-4-5': 3,
     'gcse-biology-2-5-1': 3,
