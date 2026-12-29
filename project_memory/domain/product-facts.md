@@ -643,7 +643,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `-3-2-5`, `-3-2-6` and `-3-2-9` (separate Biology, Higher only), three each, approved by the owner on 2026-12-28 with changes, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs.
   - Set 8, coordination: 12 draft items in `content/items/gcse-biology/coordination/` on leaves
     `gcse-biology-4-1-1` and `-4-1-2` (Combined Science too), and `-4-1-3` and `-4-1-4` (separate Biology
-    only), three each, waiting for the owner's approval.
+    only), three each, approved by the owner on 2026-12-29, a `human-approval` check on each; they stay
+    draft until the rest of the verification pipeline runs.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come

@@ -57,6 +57,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T01:04:09Z",
           "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T01:26:25Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full. No wording changed after the owner read them."
         }
       ]
     }
@@ -118,6 +126,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T01:04:10Z",
           "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T01:26:25Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full. No wording changed after the owner read them."
         }
       ]
     }
@@ -180,6 +196,11 @@
         "interneurons",
         "connector neurone",
         "connector neuron",
+        "a connector neurone",
+        "a connector neuron",
+        "connector neurones",
+        "connector neurons",
+        "connector",
         "a relay nerve cell"
       ]
     },
@@ -225,6 +246,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T01:04:11Z",
           "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T01:26:25Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full. No wording changed after the owner read them."
         }
       ]
     }

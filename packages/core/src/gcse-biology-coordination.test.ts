@@ -23,9 +23,19 @@ const marked = (id: string, typed: string): boolean => {
 };
 
 const RIGHT: Record<string, string[]> = {
-  'gcse-biology-4-1-1-0101': ['spinal cord', 'The spinal cord', 'spinal cord.'],
+  'gcse-biology-4-1-1-0101': [
+    'spinal chord',
+    'the spinal chord',
+    'spinal cord',
+    'The spinal cord',
+    'spinal cord.',
+  ],
   'gcse-biology-4-1-1-0103': ['0.58', '0.58 s', '0.58 seconds'],
   'gcse-biology-4-1-2-0103': [
+    'interneuron',
+    'connector neuron',
+    'connector neurone',
+    'a connector neuron',
     'relay',
     'relay neurone',
     'Relay neuron',
@@ -35,6 +45,10 @@ const RIGHT: Record<string, string[]> = {
   'gcse-biology-4-1-3-0101': ['iris', 'the iris', 'Iris', 'muscles in the iris'],
   'gcse-biology-4-1-3-0103': ['optic nerve', 'the optic nerve', 'Optic nerve'],
   'gcse-biology-4-1-4-0102': [
+    'long sightedness',
+    'longsightedness',
+    'far sightedness',
+    'hypermetropia',
     'long sight',
     'long-sightedness',
     'Long sighted',
@@ -61,4 +75,12 @@ describe('GCSE biology coordination questions, as a student types the answer', (
   it.each(pairs(WRONG))('%s: "%s" is wrong', (id, typed) => {
     expect(marked(id, typed)).toBe(false);
   });
+});
+
+it('Q1 accepts the misspelling "chord" but the feedback shows the right spelling', () => {
+  const items = JSON.parse(readFileSync(join(COORDINATION, 'gcse-biology-4-1-1.json'), 'utf8'));
+  const [first] = items as { answer: { accepted: string[] }; explanation: string }[];
+  expect(first!.answer.accepted[0]).toBe('spinal cord');
+  expect(first!.explanation).toContain('spinal cord');
+  expect(first!.explanation).not.toContain('chord');
 });
