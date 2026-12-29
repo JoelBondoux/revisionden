@@ -228,3 +228,25 @@ describe('physics unit spellings in short answers (F46, Codex review of #895)', 
     expect(markShortAnswer({ accepted: ['3'], units: ['kJ'] }, '3 J').correct).toBe(false);
   });
 });
+
+describe('a decimal typed without its leading zero in a short answer', () => {
+  it('counts .5 as 0.5 on its own, after a sign and inside a longer answer', () => {
+    expect(sameAnswer('0.5', '.5')).toBe(true);
+    expect(sameAnswer('-0.5', '−.5')).toBe(true);
+    expect(sameAnswer('y = 0.5x + 0.25', 'y = .5x + .25')).toBe(true);
+    expect(sameAnswer('(0.5, -0.2)', '(.5, -.2)')).toBe(true);
+    expect(sameAnswer('x < 0.5', 'x < .5')).toBe(true);
+    expect(sameAnswer('√0.5', '√(.5)')).toBe(true);
+    expect(sameAnswer('0.5 cm', '.5', { units: ['cm'] })).toBe(true);
+    expect(sameAnswer('0.2, 0.5', '.5, .2', { anyOrder: true })).toBe(true);
+  });
+
+  it('leaves whole numbers, other decimals and dots after a digit or letter alone', () => {
+    expect(sameAnswer('0.5', '5')).toBe(false);
+    expect(sameAnswer('0.5', '.05')).toBe(false);
+    expect(sameAnswer('0.5', '..5')).toBe(false);
+    expect(normaliseAnswer('3.5')).toBe('3.5');
+    expect(normaliseAnswer('fig.5')).toBe('fig.5');
+    expect(normaliseAnswer('192.168.0.1')).toBe('192.168.0.1');
+  });
+});

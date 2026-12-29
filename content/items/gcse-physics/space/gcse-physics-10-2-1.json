@@ -1,0 +1,345 @@
+[
+  {
+    "id": "gcse-physics-10-2-1-0101",
+    "topic": "gcse-physics-10-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-10-2-1-lp-red-shift",
+    "expected_seconds": 45,
+    "prompt": "Light from a distant galaxy is red-shifted when it reaches the Earth. Is its wavelength longer or shorter than if the galaxy were not moving away?",
+    "answer": {
+      "accepted": [
+        "longer",
+        "it is longer",
+        "it's longer",
+        "it’s longer",
+        "greater",
+        "it is greater",
+        "it's greater",
+        "it’s greater",
+        "bigger",
+        "it is bigger",
+        "it's bigger",
+        "it’s bigger",
+        "larger",
+        "it is larger",
+        "it's larger",
+        "it’s larger",
+        "longer wavelength",
+        "a longer wavelength",
+        "it has a longer wavelength",
+        "the wavelength is longer",
+        "its wavelength is longer",
+        "increased",
+        "it increases",
+        "it has increased",
+        "it gets longer",
+        "the wavelength increases"
+      ]
+    },
+    "marks": 1,
+    "hint": "Red light is at the long-wavelength end of the visible spectrum.",
+    "explanation": "Red-shift is an increase in wavelength. It happens when the source of the light is moving away from us, so the wavelength is longer.",
+    "relies_on": ["gcse-physics-result-red-shift-and-the-big-bang"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "explain the red-shift of light from galaxies which are receding (qualitative only), that the change with distance of each galaxy’s speed is evidence of an expanding universe and hence explain the link between this evidence and the Big-Bang model.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:28:58Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:18:28Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-2-1-0102",
+    "topic": "gcse-physics-10-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-10-2-1-lp-red-shift",
+    "expected_seconds": 75,
+    "prompt": "The light from galaxy P has a greater red-shift than the light from galaxy Q. What does this show?",
+    "options": [
+      "Galaxy P is moving away from us faster than galaxy Q.",
+      "Galaxy P is moving away from us more slowly than galaxy Q.",
+      "Galaxy P is moving towards us faster than galaxy Q.",
+      "Galaxy P is giving out hotter light than galaxy Q."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "What does the size of the red-shift tell you about the motion of a galaxy?",
+    "explanation": "Red-shift shows that a galaxy is moving away from us. The faster it moves away, the greater the red-shift, so galaxy P is moving away faster.",
+    "relies_on": ["gcse-physics-result-red-shift-and-the-big-bang"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "explain the red-shift of light from galaxies which are receding (qualitative only), that the change with distance of each galaxy’s speed is evidence of an expanding universe and hence explain the link between this evidence and the Big-Bang model.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:28:58Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:18:28Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-2-1-0103",
+    "topic": "gcse-physics-10-2-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-10-2-1-lp-red-shift",
+    "expected_seconds": 60,
+    "prompt": "Galaxy X is 100 million light-years from us, and galaxy Y is 900 million light-years from us. Which galaxy would you expect to be moving away from us faster?",
+    "answer": {
+      "accepted": [
+        "Y",
+        "galaxy Y",
+        "it is Y",
+        "it is galaxy Y",
+        "it's Y",
+        "it’s Y",
+        "it's galaxy Y",
+        "it’s galaxy Y",
+        "the galaxy Y",
+        "Y is faster",
+        "galaxy Y is faster",
+        "Y is moving faster",
+        "galaxy Y is moving away faster",
+        "Y is moving away faster"
+      ]
+    },
+    "marks": 1,
+    "hint": "How is the speed of a galaxy linked to its distance from us?",
+    "explanation": "The further away a galaxy is, the faster it is moving away from us. Galaxy Y is further away, so it should be moving away faster.",
+    "relies_on": ["gcse-physics-result-red-shift-and-the-big-bang"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "explain the red-shift of light from galaxies which are receding (qualitative only), that the change with distance of each galaxy’s speed is evidence of an expanding universe and hence explain the link between this evidence and the Big-Bang model.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:28:58Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:18:28Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-2-1-0104",
+    "topic": "gcse-physics-10-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-10-2-1-lp-red-shift",
+    "expected_seconds": 75,
+    "prompt": "Which observation is evidence that the universe is expanding?",
+    "options": [
+      "The most distant galaxies are moving towards us the fastest.",
+      "The most distant galaxies are not moving away from us.",
+      "The most distant galaxies are moving away from us the fastest.",
+      "All of the galaxies are moving away from us at the same speed."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "How would the galaxies move if the space between them were growing?",
+    "explanation": "Light from distant galaxies is red-shifted, so they are moving away from us. The further away a galaxy is, the faster it moves away, which is evidence that the universe is expanding.",
+    "relies_on": ["gcse-physics-result-red-shift-and-the-big-bang"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "explain the red-shift of light from galaxies which are receding (qualitative only), that the change with distance of each galaxy’s speed is evidence of an expanding universe and hence explain the link between this evidence and the Big-Bang model.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:28:58Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:18:28Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-10-2-1-0105",
+    "topic": "gcse-physics-10-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-10-2-1-lp-red-shift",
+    "expected_seconds": 45,
+    "prompt": "Think about the Big Bang model. Does it say that the universe was once much larger or much smaller than it is now?",
+    "answer": {
+      "accepted": [
+        "smaller",
+        "it is smaller",
+        "it's smaller",
+        "it’s smaller",
+        "much smaller",
+        "it is much smaller",
+        "it's much smaller",
+        "it’s much smaller",
+        "a lot smaller",
+        "it was smaller",
+        "it was much smaller",
+        "the universe was smaller",
+        "the universe was much smaller",
+        "it was once much smaller",
+        "much smaller than now",
+        "smaller than now",
+        "smaller than it is now",
+        "much smaller than it is now"
+      ]
+    },
+    "marks": 1,
+    "hint": "The universe has been expanding ever since it began.",
+    "explanation": "The Big Bang model says that the universe began in a very small, hot and dense state. It has been expanding ever since, so it was once much smaller.",
+    "relies_on": ["gcse-physics-result-red-shift-and-the-big-bang"],
+    "source_ref": "DfE GCSE physics subject content DfE-P10.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Space physics (page 45)",
+        "quote": "explain the red-shift of light from galaxies which are receding (qualitative only), that the change with distance of each galaxy’s speed is evidence of an expanding universe and hence explain the link between this evidence and the Big-Bang model.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:28:58Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:18:28Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]

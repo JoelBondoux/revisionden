@@ -575,3 +575,39 @@ describe('bearings and their three figures (owner ruling 2026-12-29)', () => {
     expect(markNumeric({ value: '35', unit: '°' }, '35')).toEqual({ correct: true, score: 1 });
   });
 });
+
+describe('a decimal typed without its leading zero', () => {
+  const marks = (key: NumericKey, typed: string) => markNumeric(key, typed).correct;
+
+  it('counts .45 as 0.45 in a numeric answer, with or without a minus sign', () => {
+    expect(marks({ value: '0.45' }, '.45')).toBe(true);
+    expect(marks({ value: '0.45' }, ' .45 ')).toBe(true);
+    expect(marks({ value: '-0.45' }, '-.45')).toBe(true);
+    expect(marks({ value: '-0.45' }, '− .45')).toBe(true);
+    expect(marks({ value: '.45' }, '0.45')).toBe(true);
+  });
+
+  it('still reads the unit, the letter, the full stop and the percentage around it', () => {
+    expect(marks({ value: '0.45', unit: 'mol' }, '.45 mol')).toBe(true);
+    expect(marks({ value: '0.45', unit: 'pounds' }, '£.45')).toBe(true);
+    expect(marks({ value: '0.45', subject: 'x' }, 'x = .45')).toBe(true);
+    expect(marks({ value: '0.45' }, '.45.')).toBe(true);
+    expect(marks({ value: '0.005' }, '.5%')).toBe(true);
+  });
+
+  it('still judges the accuracy, the form and the value as typed', () => {
+    expect(marks({ value: '0.45', decimal_places: 2 }, '.45')).toBe(true);
+    expect(marks({ value: '0.45', decimal_places: 2 }, '.450')).toBe(false);
+    expect(marks({ value: '0.045', significant_figures: 2 }, '.045')).toBe(true);
+    expect(marks({ value: '1/2', form: 'fraction' }, '.5')).toBe(false);
+    expect(marks({ value: '4.5 × 10^3' }, '.45 × 10^4')).toBe(false);
+    expect(marks({ value: '0.45' }, '.54')).toBe(false);
+    expect(marks({ value: '0.45' }, '45')).toBe(false);
+  });
+
+  it('does not guess at stray dots or join a split number', () => {
+    for (const typed of ['..45', '.', '.4.5', '0 .45', '. 45', '1/.45'])
+      expect(marks({ value: '0.45' }, typed), typed).toBe(false);
+    expect(marks({ value: '3.45' }, '3 .45')).toBe(false);
+  });
+});

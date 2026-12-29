@@ -52,6 +52,8 @@ draws each shape itself from what that file reads, so no markup from content rea
   | `d-accent`       | the line the question is about                         |
   | `d-shape`        | a softly filled shape with an outline                  |
   | `d-shape-2`      | a second fill, to tell two shapes apart                |
+  | `d-green`        | a green part of a plant, green in every look           |
+  | `d-white`        | a white part of a plant, pale in every look            |
   | `d-solid`        | dots and arrowheads                                    |
   | `d-accent-solid` | the arrowhead of an accent line                        |
   | `d-label`        | a label (16 units)                                     |

@@ -19,12 +19,12 @@ import re
 
 DASHES = re.compile(r"[−–—‒]")
 TIMES = re.compile(r"[×·⋅]")
-TIMES_X = re.compile(r"(\d)\s*[xX]\s*(?=\d)")
+TIMES_X = re.compile(r"(\d)\s*[xX]\s*(?=\.?\d)")
 SUPERSCRIPT = re.compile(r"[⁻⁰¹²³⁴-⁹]+")
 SUPERSCRIPT_DIGITS = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹",
                                    "-0123456789")
 ROOT_BRACKET = re.compile(r"√\s*\(")
-ROOT_ATOM = re.compile(r"√\s*(\d+(?:\.\d+)?|[A-Za-z])")
+ROOT_ATOM = re.compile(r"√\s*(\d+(?:\.\d+)?|\.\d+|[A-Za-z])")
 UNARY_PLUS = re.compile(r"([=(]\s*)\+\s*")
 THOUSANDS = re.compile(r"(?<![\d.,])(\d{1,3})([,    ])(\d{3}(?:\2\d{3})*)(?![\d,])")
 

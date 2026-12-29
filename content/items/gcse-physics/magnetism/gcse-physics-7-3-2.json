@@ -1,0 +1,282 @@
+[
+  {
+    "id": "gcse-physics-7-3-2-0101",
+    "topic": "gcse-physics-7-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-3-2-lp-transformers",
+    "expected_seconds": 75,
+    "prompt": "Why does a transformer not work when there is a steady direct current in its primary coil?",
+    "options": [
+      "A direct current cannot pass through a coil of wire.",
+      "The current cannot pass through the core to the other coil.",
+      "The magnetic field in the core does not change.",
+      "There is no magnetic field in the core."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What is needed to induce a potential difference across the secondary coil?",
+    "explanation": "A steady direct current makes a magnetic field in the core, but the field is constant. A potential difference is induced across the secondary coil only when the magnetic field changes, so an alternating current is needed.",
+    "relies_on": ["gcse-physics-result-transformers"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "explain how the effect of an alternating current in one circuit in inducing a current in another is used in transformers and how the ratio of the p.d.’s across the two depends on the ratio of the numbers of turns in each.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:02:01Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-3-2-0102",
+    "topic": "gcse-physics-7-3-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-3-2-lp-transformers",
+    "expected_seconds": 90,
+    "prompt": "In a transformer, the primary coil has 500 turns and the secondary coil has 50 turns. The potential difference across the primary coil is 230 V. Calculate the potential difference across the secondary coil. Give your answer in volts (V).",
+    "answer": {
+      "value": "23",
+      "unit": "V"
+    },
+    "verify": {
+      "expression": "230*50/500"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 230 × 50 ÷ 500", "A1 for 23"],
+    "hint": "The secondary coil has one tenth of the number of turns.",
+    "explanation": "The ratio of the potential differences equals the ratio of the numbers of turns. The potential difference across the secondary coil is 230 × 50 ÷ 500 = 23 V.",
+    "relies_on": ["gcse-physics-result-transformer-turns"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "explain how the effect of an alternating current in one circuit in inducing a current in another is used in transformers and how the ratio of the p.d.’s across the two depends on the ratio of the numbers of turns in each.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:02:01Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text says that the ratio of the potential differences depends on the ratio of the turns. The answer follows from the figures in the question and the equation in relies_on."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T19:02:01Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-3-2-0103",
+    "topic": "gcse-physics-7-3-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-7-3-2-lp-transformers",
+    "expected_seconds": 45,
+    "prompt": "The primary coil of a transformer has 200 turns, and the secondary coil has 3000 turns. Is this a step-up transformer or a step-down transformer?",
+    "answer": {
+      "accepted": [
+        "step-up",
+        "step up",
+        "stepup",
+        "a step-up transformer",
+        "a step up transformer",
+        "step-up transformer",
+        "step up transformer",
+        "it is step-up",
+        "it is step up",
+        "it is a step-up transformer",
+        "it is a step up transformer",
+        "it's a step-up transformer",
+        "it’s a step-up transformer",
+        "up"
+      ]
+    },
+    "marks": 1,
+    "hint": "Compare the number of turns on the two coils.",
+    "explanation": "The secondary coil has more turns than the primary coil, so the potential difference across it is larger. This is a step-up transformer.",
+    "relies_on": ["gcse-physics-result-transformers"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "explain how the effect of an alternating current in one circuit in inducing a current in another is used in transformers and how the ratio of the p.d.’s across the two depends on the ratio of the numbers of turns in each.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:02:01Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-3-2-0104",
+    "topic": "gcse-physics-7-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-3-2-lp-transformers",
+    "expected_seconds": 60,
+    "prompt": "An engineer doubles the number of turns on the secondary coil of a transformer. The primary coil and the potential difference across it stay the same. What happens to the potential difference across the secondary coil?",
+    "options": [
+      "It halves.",
+      "It stays the same.",
+      "It doubles.",
+      "It becomes four times as large."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Compare the ratio of the turns before and after the change.",
+    "explanation": "The ratio of the potential differences equals the ratio of the numbers of turns. The secondary coil now has twice as many turns, so the potential difference across it doubles.",
+    "relies_on": ["gcse-physics-result-transformer-turns"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "explain how the effect of an alternating current in one circuit in inducing a current in another is used in transformers and how the ratio of the p.d.’s across the two depends on the ratio of the numbers of turns in each.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:02:01Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text says that the ratio of the potential differences depends on the ratio of the turns. The answer follows from the equation in relies_on."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]
