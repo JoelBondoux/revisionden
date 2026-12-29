@@ -8,6 +8,7 @@
     "learning_point": "gcse-maths-h-g15-lp-bearings",
     "expected_seconds": 40,
     "prompt": "The bearing of B from A is 070°. Work out the bearing of A from B.",
+    "diagram_ref": "gcse-maths-h-g15-0101-diagram",
     "answer": { "value": "250", "unit": "°" },
     "verify": { "expression": "70 + 180" },
     "marks": 1,

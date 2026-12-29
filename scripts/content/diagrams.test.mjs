@@ -8,6 +8,7 @@ import { diagramProblems } from '../../packages/core/src/diagram.ts';
 import { changes, drawAll, loadSets, withDiagramRef } from './diagrams/build.mjs';
 import { diagramErrors, pairErrors } from './diagrams/rules.mjs';
 import { direction, drawing, fit, polar } from './diagrams/svg.mjs';
+import { loadContent } from './validate.mjs';
 import { citation, draft, verified } from './test-helpers.mjs';
 
 test('every diagram in content/ is exactly as its set draws it, and its questions point at it', async () => {
@@ -172,6 +173,23 @@ test('a released question needs a released diagram, and no question may use a wi
 test('a drawing that breaks the rules or has too many words is refused', () => {
   const bad = { ...drawn, svg: '<svg><script/></svg>', alt: 'a'.repeat(401) };
   assert.match(diagramErrors(bad).join('; '), /script is not allowed.*alt is longer than 400/);
+});
+
+test('every number labelled on a maths diagram is one the question gives', async () => {
+  const root = join(import.meta.dirname, '../../content');
+  const { items } = await loadContent(root);
+  const maths = (await loadSets()).filter((d) => /\/maths-[^/]+$/.test(d.generator));
+  const numbers = (text) => text.match(/\d+(?:\.\d+)?/g) ?? [];
+  assert.ok(maths.length > 0);
+  for (const { for: ids, height, data, draw } of maths) {
+    const d = drawing(height);
+    draw(d, data);
+    const labels = [...String(d).matchAll(/<text class="d-label[^>]*>([^<]*)</g)].map((m) => m[1]);
+    for (const id of ids) {
+      const given = new Set(numbers(items.find((i) => i.data.id === id).data.prompt));
+      for (const n of labels.flatMap(numbers)) assert.ok(given.has(n), `${id}: label ${n}`);
+    }
+  }
 });
 
 test('every set gives each of its diagrams what the builder needs', async () => {

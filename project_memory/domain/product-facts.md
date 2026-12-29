@@ -1122,7 +1122,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   400 characters and is also read aloud. The app shows it under the prompt in every question and
   under the card on Cards. Validation refuses one that shows or says the answer. The blind answer
   and adversarial review do not see diagrams yet, so a question must be answerable without one, and
-  A-Level Maths L1 and L2 still wait.
+  A-Level Maths L1 and L2 still wait. GCSE Maths Higher has 29 (2026-12-29): 24 in Geometry (G3, G10,
+  G15 to G20, G22, G23, G25), three in Algebra (A9, A15, A16) and two in Statistics (S3, S4), all
+  drafts.
 - Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97

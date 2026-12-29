@@ -1218,6 +1218,7 @@
     "learning_point": "gcse-maths-h-s3-lp-histogram",
     "expected_seconds": 180,
     "prompt": "A histogram shows these classes and frequency densities: 0 < t ≤ 10, frequency density 1.2; 10 < t ≤ 15, frequency density 3.6; 15 < t ≤ 30, frequency density 0.8. Estimate how many values are between 12 and 20.",
+    "diagram_ref": "gcse-maths-h-s3-0201-diagram",
     "answer": {
       "no_subject": "The answer is a number of values (a frequency), not a value of t.",
       "value": "14.8"

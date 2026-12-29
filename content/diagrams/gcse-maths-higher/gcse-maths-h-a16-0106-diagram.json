@@ -1,0 +1,33 @@
+{
+  "id": "gcse-maths-h-a16-0106-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><circle class=\"d-shape\" cx=\"132\" cy=\"108\" r=\"78\"/><line class=\"d-thin\" x1=\"36\" y1=\"108\" x2=\"284\" y2=\"108\"/><polygon class=\"d-solid\" points=\"290,108 279.9,103.7 279.9,112.3\"/><line class=\"d-thin\" x1=\"132\" y1=\"194\" x2=\"132\" y2=\"18\"/><polygon class=\"d-solid\" points=\"132,12 127.7,22.1 136.3,22.1\"/><line class=\"d-line\" x1=\"132\" y1=\"108\" x2=\"178.8\" y2=\"45.6\"/><line class=\"d-accent\" x1=\"129.2\" y1=\"8.4\" x2=\"268.4\" y2=\"112.8\"/><polyline class=\"d-line\" points=\"171.6,55.2 181.2,62.4 188.4,52.8\"/><circle class=\"d-solid\" cx=\"132\" cy=\"108\" r=\"3.5\"/><circle class=\"d-solid\" cx=\"178.8\" cy=\"45.6\" r=\"4.5\"/><text class=\"d-label\" x=\"120\" y=\"127.6\" text-anchor=\"middle\">O</text><text class=\"d-label\" x=\"192.8\" y=\"41.2\">P (3, 4)</text><text class=\"d-small\" x=\"302\" y=\"112.9\" text-anchor=\"middle\">x</text><text class=\"d-small\" x=\"118\" y=\"18.9\" text-anchor=\"middle\">y</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-graphs.mjs",
+  "data": { "radius": 5, "point": [3, 4] },
+  "alt": "A circle with its centre O where the x-axis and y-axis cross. P is the point (3, 4) on the circle, up and to the right of O. A line joins O to P. The tangent at P, a straight line that touches the circle only there, meets OP at a right angle.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 A16",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Algebra, statement 16 (page 7)",
+      "quote": "find the equation of a tangent to a circle at a given point",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

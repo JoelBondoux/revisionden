@@ -1,0 +1,33 @@
+{
+  "id": "gcse-maths-h-g15-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 190\"><line class=\"d-thin\" x1=\"62\" y1=\"142\" x2=\"62\" y2=\"86\"/><polygon class=\"d-solid\" points=\"62,80 57.7,90.1 66.3,90.1\"/><text class=\"d-small\" x=\"62\" y=\"73.9\" text-anchor=\"middle\">N</text><line class=\"d-thin\" x1=\"226.4\" y1=\"82.1\" x2=\"226.4\" y2=\"40.1\"/><polygon class=\"d-solid\" points=\"226.4,34.1 222.1,44.3 230.7,44.3\"/><text class=\"d-small\" x=\"226.4\" y=\"28\" text-anchor=\"middle\">N</text><line class=\"d-line\" x1=\"62\" y1=\"142\" x2=\"226.4\" y2=\"82.1\"/><circle class=\"d-solid\" cx=\"62\" cy=\"142\" r=\"3.5\"/><circle class=\"d-solid\" cx=\"226.4\" cy=\"82.1\" r=\"3.5\"/><text class=\"d-label\" x=\"62\" y=\"165.6\" text-anchor=\"middle\">A</text><text class=\"d-label\" x=\"210.4\" y=\"75.7\" text-anchor=\"middle\">B</text><path class=\"d-line\" d=\"M 88.3,132.4 A 28 28 0 0 0 62,114\"/><text class=\"d-label\" x=\"90.7\" y=\"106.6\" text-anchor=\"middle\">070°</text><path class=\"d-line\" d=\"M 209.5,88.3 A 18 18 0 1 0 226.4,64.1\"/><text class=\"d-label d-ask\" x=\"252.7\" y=\"106.1\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "bearing": 70 },
+  "alt": "Points A and B joined by a straight line, with B to the right of A and a little higher. An arrow points north from each. At A, the angle clockwise from north to the line AB is 070°. At B, the angle clockwise from north all the way round to the line BA is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G15",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 15 (page 10)",
+      "quote": "measure line segments and angles in geometric figures, including interpreting maps and scale drawings and use of bearings",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}
