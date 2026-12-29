@@ -1,0 +1,186 @@
+[
+  {
+    "id": "gcse-chemistry-6-1-1-0101",
+    "topic": "gcse-chemistry-6-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-6-1-1-lp-functional-groups",
+    "expected_seconds": 45,
+    "prompt": "A compound has the formula CH₃CH₂COOH. Which homologous series does it belong to?",
+    "options": ["Alkanes", "Alkenes", "Alcohols", "Carboxylic acids"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Look at the last four symbols in the formula.",
+    "explanation": "The formula ends in –COOH, which is the functional group of the carboxylic acids. Although it contains the letters OH, this is not an alcohol.",
+    "relies_on_facts": ["gcse-chemistry-fact-6-1-1-001", "gcse-chemistry-fact-6-1-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C6.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Organic chemistry (page 27)",
+        "quote": "recognise functional groups and identify members of the same homologous series",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-6-1-1-001": "cf76f93c9189ef98e0efc4ee64b3e2aadc4d490d8ffbfb92b6ecd039193b857a",
+        "gcse-chemistry-fact-6-1-1-002": "d60475091cbf42a1bafa55675990112773711f4bbaf3c864bf4fadf38fa26aab"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:08Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:58:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 9 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-6-1-1-0102",
+    "topic": "gcse-chemistry-6-1-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-6-1-1-lp-functional-groups",
+    "expected_seconds": 30,
+    "prompt": "CH₃OH, CH₃CH₂OH and CH₃CH₂CH₂OH belong to the same homologous series. What is the name of this series?",
+    "answer": {
+      "accepted": [
+        "alcohols",
+        "alcohol",
+        "the alcohols",
+        "they are alcohols",
+        "the alcohol series",
+        "alchohols",
+        "alcahols"
+      ]
+    },
+    "marks": 1,
+    "hint": "Each formula ends in –OH. One member of the series is found in beer and wine.",
+    "explanation": "All three compounds contain the functional group –OH, so they are alcohols.",
+    "relies_on_facts": ["gcse-chemistry-fact-6-1-1-001", "gcse-chemistry-fact-6-1-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C6.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Organic chemistry (page 27)",
+        "quote": "recognise functional groups and identify members of the same homologous series",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-6-1-1-001": "cf76f93c9189ef98e0efc4ee64b3e2aadc4d490d8ffbfb92b6ecd039193b857a",
+        "gcse-chemistry-fact-6-1-1-002": "d60475091cbf42a1bafa55675990112773711f4bbaf3c864bf4fadf38fa26aab"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:08Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:58:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 9 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-6-1-1-0103",
+    "topic": "gcse-chemistry-6-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-6-1-1-lp-functional-groups",
+    "expected_seconds": 45,
+    "prompt": "C₂H₄, C₃H₆ and C₄H₈ are the first three alkenes. What is the formula of the next member of this homologous series?",
+    "options": ["C₅H₁₀", "C₅H₁₂", "C₅H₈", "C₄H₁₀"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "What is added each time you go from one member to the next?",
+    "explanation": "Each member differs from the next by CH₂. Adding CH₂ to C₄H₈ gives C₅H₁₀, which fits the general formula CₙH₂ₙ.",
+    "relies_on_facts": ["gcse-chemistry-fact-6-1-1-001", "gcse-chemistry-fact-6-1-1-003"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C6.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Organic chemistry (page 27)",
+        "quote": "recognise functional groups and identify members of the same homologous series",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-6-1-1-001": "cf76f93c9189ef98e0efc4ee64b3e2aadc4d490d8ffbfb92b6ecd039193b857a",
+        "gcse-chemistry-fact-6-1-1-003": "3308b54d9b05b23fcda45b2244b16a293f9f7bc6cd93de2c1b40b81e1abb8795"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:08Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:58:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 9 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  }
+]

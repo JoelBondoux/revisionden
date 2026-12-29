@@ -1,0 +1,195 @@
+[
+  {
+    "id": "gcse-chemistry-3-3-7-0101",
+    "topic": "gcse-chemistry-3-3-7",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-3-3-7-lp-ph-and-concentration",
+    "expected_seconds": 30,
+    "prompt": "A solution has a pH of 5. Its hydrogen ion concentration is increased by a factor of 10. What is its new pH?",
+    "answer": {
+      "value": "4"
+    },
+    "verify": {
+      "expression": "5 - 1"
+    },
+    "marks": 1,
+    "hint": "Does the solution become more acidic or less acidic? Which way does the pH change?",
+    "explanation": "When the hydrogen ion concentration increases by a factor of 10, the pH goes down by 1. The new pH is 5 − 1 = 4.",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C3.3.7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 24)",
+        "quote": "recall that as hydrogen ion concentration increases by a factor of ten the pH value of a solution decreases by a factor of one",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T18:56:03Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text states the facts the answer needs; any figures are given in the question."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:56:03Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:55:33Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 5 with its facts: all 19 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-3-3-7-0102",
+    "topic": "gcse-chemistry-3-3-7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-3-3-7-lp-ph-and-concentration",
+    "expected_seconds": 60,
+    "prompt": "Solution A has a pH of 2 and solution B has a pH of 4. How many times greater is the hydrogen ion concentration in solution A than in solution B?",
+    "answer": {
+      "value": "100",
+      "unit": "times"
+    },
+    "verify": {
+      "expression": "10^(4 - 2)"
+    },
+    "marks": 1,
+    "hint": "Go down from the higher pH one step at a time. What happens to the concentration at each step?",
+    "explanation": "Each decrease of 1 in pH means that the hydrogen ion concentration is 10 times greater. The pH differs by 2, so the concentration is 10 × 10 = 100 times greater.",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C3.3.7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 24)",
+        "quote": "recall that as hydrogen ion concentration increases by a factor of ten the pH value of a solution decreases by a factor of one",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T18:56:03Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text states the facts the answer needs; any figures are given in the question."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:56:03Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:55:33Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 5 with its facts: all 19 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-3-3-7-0103",
+    "topic": "gcse-chemistry-3-3-7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-chemistry-3-3-7-lp-ph-and-concentration",
+    "expected_seconds": 60,
+    "prompt": "An acid has a pH of 1. It is diluted until its hydrogen ion concentration is 1000 times lower. What is its new pH?",
+    "answer": {
+      "value": "4"
+    },
+    "verify": {
+      "expression": "1 + 3"
+    },
+    "marks": 1,
+    "hint": "Write 1000 as 10 multiplied by itself. How many tens do you need?",
+    "explanation": "Each time the hydrogen ion concentration becomes 10 times lower, the pH goes up by 1. A decrease of 1000 times is 10 × 10 × 10, so the pH goes up by 3. The new pH is 1 + 3 = 4.",
+    "source_ref": "DfE GCSE chemistry subject content DfE-C3.3.7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical changes (page 24)",
+        "quote": "recall that as hydrogen ion concentration increases by a factor of ten the pH value of a solution decreases by a factor of one",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T18:56:03Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text states the facts the answer needs; any figures are given in the question."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:56:03Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:55:33Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 5 with its facts: all 19 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  }
+]
