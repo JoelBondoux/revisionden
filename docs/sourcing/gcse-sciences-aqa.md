@@ -391,6 +391,108 @@ non-commercial use only.
 **Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
 speeds (rest of DfE-P3.1.2).
 
+## Biology set 1: cells and cell division
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,
+1.1.2, 1.2.1 and 1.2.4, three each. Some started as drafts made with another AI tool (pull request 1131) and were reworked. The owner approved all 12 on 2026-12-27.
+
+Each cites its DfE line for the question only, because the line names the topic without stating the
+facts. The facts come from verified rows of `content/fact-tables/gcse-biology.json`, named and pinned
+on each item. Figures the rows do not state are given in the question (46 chromosomes in a human skin
+cell, the sizes and magnifications of the images, 1 mm = 1000 µm).
+
+## Biology set 2: cancer, meiosis, enzymes and respiration
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/enzymes/`:
+DfE-B1.2.3, 1.2.6, 1.3.1 and 1.3.3, three each. The owner approved all 12
+on 2026-12-27, with wording changes. Sourced as set 1: the DfE line is cited for the
+question only, and the facts come from verified rows of the biology fact table. Figures the rows do
+not state are given in the question (38 chromosomes in the nucleus of a cat's body cell, 4 in a fruit fly's gamete,
+and a student's enzyme timings, which are made up for the question).
+
+## Biology set 3: transport, exchange surfaces, the heart and blood
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/transport/`:
+DfE-B2.1.1, 2.2.1, 2.3.1 and 2.3.2, three each. The owner approved all 12 on 2026-12-27, with changes. Sourced as set 1: the DfE line is cited for the
+question only, and the facts come from verified rows of the biology fact table.
+
+## Biology set 4: plants, and substances moved into and out of organisms
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/plants/`:
+DfE-B2.2.2 and 2.4.1 to 2.4.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The figures in the potometer question are
+made up for the question. Why heat and moving air speed up transpiration is left out: those fact rows
+are still drafts.
+
+Points added in the product owner's review (2026-12-27) now rest on verified rows: glucose is converted
+to sucrose for transport, and sucrose is the main sugar in phloem (2-4-1-0102; rows 2-4-3-006 and
+2-4-3-007); stomata open wider in brighter light (2-4-4-0102; row 2-4-4-007). Still a gap: humidity
+affects water uptake (2-4-4-0103). Row 2-4-4-005 stays a draft: no DfE line names humidity, and the two
+model checks did not agree on a line that covers it. That item cannot be verified yet.
+
+## Biology set 5: health, infection and the body's defences
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/infection/`:
+DfE-B3.1.1, 3.1.2, 3.2.1, 3.2.3 and 3.2.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The survey, river and
+greenhouse in the questions are made up. Vaccines, medicines and named human infections are left out:
+those fact rows are held until the NHS terms have been checked.
+
+Points added in the product owner's review (2026-12-27) now rest on verified rows: mucus is moved to
+the throat and swallowed or coughed out (3-2-3-0102; row 3-2-3-004); antitoxins are antibodies that
+bind to and neutralise toxins (3-2-4-0102; row 3-2-4-004).
+
+## Biology set 6: cell processes
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cell-processes/`:
+DfE-B1.1.3, 1.2.2, 1.2.5, 1.3.2 and 1.3.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The incubator setting, the
+seed flasks and the number of fat molecules are made up for the questions.
+
+Points added in the product owner's review (2026-12-27) now rest on verified rows: obtaining embryonic
+stem cells can involve destroying an embryo (1-2-5-0103; row 1-2-5-004); starch is made from glucose
+molecules (1-3-4-0101; row 1-3-4-001, reworded); one glycerol with three fatty acids describes a fat
+(triglyceride), not every lipid (1-3-4-0103; row 1-3-4-003, reworded).
+
+## Biology set 7: defences
+
+**18 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/defences/`:
+DfE-B3.1.3 and 3.2.5 to 3.2.9, three each. The owner approved all 18 on 2026-12-28, with changes. Sourced as set 1. The infection study, the hormone figures and
+the mint experiment's result are made up for the questions.
+
+Points the owner approved on 2026-12-28 that now rest on verified rows: anxiety is accepted beside
+depression (3-1-3-0102; row 3-1-3-004); a pregnancy test detects a hormone made by the developing
+placenta (3-2-6-0101; row 3-2-6-004); the leaf cuticle is waxy and reduces water loss (3-2-7-0101; row
+3-2-7-003). Still a gap: the cell wall is made of cellulose (3-2-7-0103). The row was dropped because
+no DfE line covers it, so that item cannot be verified yet.
+
+## Biology set 8: coordination
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/coordination/`:
+DfE-B4.1.1 to 4.1.4, three each. The owner approved all 12 on 2026-12-29. Sourced as set 1. The axon length and impulse speeds are made up for
+the question.
+
+Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the
+next batch of fact rows, which still need their source or two-model checks:
+
+- "In bright light, the pupil becomes smaller, reducing the amount of light reaching the retina."
+  (4-1-3-0101)
+- "When the lens of the eye becomes thicker and more curved, it refracts light more strongly."
+  (4-1-3-0102)
+- "Concave lenses cause light rays to spread out (diverge)." (4-1-4-0103)
+
+## Biology set 9: photosynthesis
+
+**10 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/photosynthesis/`:
+DfE-B5.1.1 and 5.1.2, three each, and 5.1.3, four. The owner approved all 10 on 2026-12-29, with a new explanation for 5-1-1-0103 and narrower accepted answers for 5-1-2-0102. Sourced as set 1. The wheat field and the oxygen
+rates are made up for the questions.
+
+Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the next batch of fact rows, which still need their source or two-model checks:
+
+- "An endothermic reaction takes in energy from its surroundings." (5-1-1-0102)
+- "Plants convert some of the glucose made during photosynthesis into insoluble starch for storage." (5-1-1-0103)
+- "Plants use glucose made during photosynthesis to build biomass, including cellulose for cell walls." (5-1-2-0101 and -0103)
+
+**Gap:** DfE-B5.1.4, factors limiting the rate together (Higher only), has no fact rows yet, so it has no
+questions.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

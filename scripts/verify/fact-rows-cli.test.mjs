@@ -231,3 +231,46 @@ test('a normal save replaces the file and leaves no temporary file behind', asyn
   assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), { spent_usd: 2 });
   assert.deepEqual(await readdir(dir), ['spend.json']);
 });
+
+test('--provider runs one model only, says the row still needs the other, and leaves it draft', async () => {
+  const s = await setup([row('a')]);
+  const code = await run([...s.args, '--paid', '--provider', 'openai'], s.deps);
+  assert.equal(code, 0);
+  assert.deepEqual(s.calls, ['openai']);
+  const { rows } = await json(s.files.rows);
+  assert.deepEqual(
+    rows[0].verification.checks.map((c) => c.name),
+    ['model-fact-check:openai'],
+  );
+  assert.equal(rows[0].verification.status, 'draft');
+  assert.match(s.lines.join('\n'), /1 of the 2 checks/);
+  assert.deepEqual((await json(s.files.ledger)).runs[0].tools, ['openai:m-o']);
+});
+
+test('--provider later runs just the missing check and keeps the first', async () => {
+  const s = await setup([row('a')]);
+  await run([...s.args, '--paid', '--provider', 'openai'], s.deps);
+  await run([...s.args, '--paid', '--provider', 'openai'], s.deps);
+  await run([...s.args, '--paid', '--provider', 'gemini'], s.deps);
+  assert.deepEqual(s.calls, ['openai', 'gemini']);
+  const { rows } = await json(s.files.rows);
+  assert.deepEqual(
+    rows[0].verification.checks.map((c) => c.name),
+    ['model-fact-check:openai', 'model-fact-check:gemini'],
+  );
+});
+
+test('--provider refuses a model that is not one of the two checkers, before any call', async () => {
+  const s = await setup([row('a')]);
+  assert.equal(await run([...s.args, '--paid', '--provider', 'anthropic'], s.deps), 2);
+  assert.match(s.lines.join('\n'), /--provider must be openai or gemini/);
+  assert.equal(s.calls.length, 0);
+});
+
+test('a dry run with --provider estimates that model only', async () => {
+  const s = await setup([row('a')]);
+  assert.equal(await run([...s.args, '--provider', 'openai'], s.deps), 0);
+  const text = s.lines.join('\n');
+  assert.match(text, /for openai:m-o \(a guess\)/);
+  assert.equal(s.calls.length, 0);
+});

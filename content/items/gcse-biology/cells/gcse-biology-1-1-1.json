@@ -1,0 +1,236 @@
+[
+  {
+    "id": "gcse-biology-1-1-1-0101",
+    "topic": "gcse-biology-1-1-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-1-1-1-lp-cell-structures",
+    "expected_seconds": 45,
+    "prompt": "The genetic material of a cell is not enclosed in a nucleus. Which of these could the cell be?",
+    "options": ["A human cheek cell", "A bacterial cell", "An onion root cell", "A leaf cell"],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Which group of living things has prokaryotic cells?",
+    "explanation": "Bacterial cells are prokaryotic: their genetic material is not enclosed in a nucleus. Plant and animal cells are eukaryotic, so their genetic material is enclosed in a nucleus.",
+    "relies_on_facts": ["gcse-biology-fact-1-1-1-001", "gcse-biology-fact-1-1-1-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain how the main sub-cellular structures of eukaryotic cells (plants and animals) and prokaryotic cells are related to their functions, including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-1-1-001": "831644736273afebd85bd83efffd8cbfabb583a120510543fce857d29f05fc0f",
+        "gcse-biology-fact-1-1-1-002": "fc578e2a7392b36baae90b58f800f1210b645a76e0542d151b9c97b940e3029d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:36Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T16:01:09Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-1-1-0102",
+    "topic": "gcse-biology-1-1-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-1-1-lp-cell-structures",
+    "expected_seconds": 45,
+    "prompt": "Some prokaryotic cells contain small rings of DNA. What are these small rings called?",
+    "answer": {
+      "accepted": [
+        "plasmids",
+        "they are plasmids",
+        "they're plasmids",
+        "they’re plasmids",
+        "they are called plasmids",
+        "plasmid",
+        "they are plasmid",
+        "they're plasmid",
+        "they’re plasmid",
+        "they are called plasmid",
+        "plasmid DNA",
+        "they are plasmid DNA",
+        "they're plasmid DNA",
+        "they’re plasmid DNA",
+        "they are called plasmid DNA",
+        "DNA plasmids",
+        "they are DNA plasmids",
+        "they're DNA plasmids",
+        "they’re DNA plasmids",
+        "they are called DNA plasmids",
+        "plasmid rings",
+        "they are plasmid rings",
+        "they're plasmid rings",
+        "they’re plasmid rings",
+        "they are called plasmid rings",
+        "a plasmid",
+        "the plasmids",
+        "bacterial plasmids",
+        "bacterial plasmid",
+        "DNA plasmid",
+        "called plasmids",
+        "these are plasmids",
+        "these are called plasmids"
+      ]
+    },
+    "marks": 1,
+    "hint": "The word begins with the letter p.",
+    "explanation": "A prokaryotic cell may contain small rings of DNA called plasmids.",
+    "relies_on_facts": ["gcse-biology-fact-1-1-1-007"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain how the main sub-cellular structures of eukaryotic cells (plants and animals) and prokaryotic cells are related to their functions, including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-1-1-007": "fa6c4f183bc45eb54a6f4c5dede116d2208ce87f6829f96df17f60c23c9b375d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:37Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T16:01:09Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-1-1-0103",
+    "topic": "gcse-biology-1-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-1-1-lp-cell-structures",
+    "expected_seconds": 60,
+    "prompt": "Cell X and cell Y are both animal cells. Cell X contains many more mitochondria than cell Y. What does this suggest?",
+    "options": [
+      "Cell X makes glucose by photosynthesis.",
+      "Cell X has no genetic material.",
+      "Cell X is a prokaryotic cell.",
+      "Cell X needs more energy than cell Y."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Which process takes place mostly in mitochondria, and what does that process transfer?",
+    "explanation": "Most aerobic respiration takes place in mitochondria, and respiration transfers the energy a cell needs. A cell with many more mitochondria can respire faster, which suggests that it needs more energy.",
+    "relies_on_facts": ["gcse-biology-fact-1-1-1-004", "gcse-biology-fact-1-3-2-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "explain how the main sub-cellular structures of eukaryotic cells (plants and animals) and prokaryotic cells are related to their functions, including the nucleus/genetic material, plasmids, mitochondria, chloroplasts and cell membranes",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-1-1-004": "de5165ab05a3a5d91a6fe624d10cd672849b60b26b6d619119891eb989b66134",
+        "gcse-biology-fact-1-3-2-002": "3435e52137c39a2b8dbd9cdff21b34d2084f83962fa07bea6517828f1e20679b"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T15:29:35Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T15:29:38Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T16:01:09Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27."
+        }
+      ]
+    }
+  }
+]

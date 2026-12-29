@@ -1,0 +1,231 @@
+[
+  {
+    "id": "gcse-biology-4-1-1-0101",
+    "topic": "gcse-biology-4-1-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-4-1-1-lp-nervous-system-structure",
+    "expected_seconds": 30,
+    "prompt": "The central nervous system is made up of the brain and one other part. What is the other part?",
+    "answer": {
+      "accepted": [
+        "spinal cord",
+        "the spinal cord",
+        "it is spinal cord",
+        "it's spinal cord",
+        "it’s spinal cord",
+        "its spinal cord",
+        "spinal chord",
+        "the spinal chord",
+        "it is spinal chord",
+        "it's spinal chord",
+        "it’s spinal chord",
+        "its spinal chord",
+        "a spinal cord",
+        "the spinal cord in the back",
+        "the spinal cord in the spine"
+      ]
+    },
+    "marks": 1,
+    "hint": "It runs down the back, protected by the bones of the backbone.",
+    "explanation": "The central nervous system (CNS) is made up of the brain and the spinal cord.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-1-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 13)",
+        "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-1-001": "95a580f131d48406d3a0107a8d5b5207ad7c76773dc90d25447b9b0dddd0a608"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:03:54Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:04:06Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T01:26:25Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full. No wording changed after the owner read them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-1-0102",
+    "topic": "gcse-biology-4-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-1-lp-nervous-system-structure",
+    "expected_seconds": 60,
+    "prompt": "A person hears their name and decides to turn their head. Which order shows the route of the impulses?",
+    "options": [
+      "Receptor, motor neurone, CNS, sensory neurone, muscle",
+      "Muscle, sensory neurone, CNS, motor neurone, receptor",
+      "Receptor, sensory neurone, CNS, motor neurone, muscle",
+      "Receptor, CNS, sensory neurone, motor neurone, muscle"
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "What detects the sound, and what moves the head?",
+    "explanation": "Receptors in the ear detect the sound. Sensory neurones carry impulses to the CNS, and motor neurones carry impulses from the CNS to muscles that turn the head.",
+    "relies_on_facts": [
+      "gcse-biology-fact-4-1-1-002",
+      "gcse-biology-fact-4-1-1-003",
+      "gcse-biology-fact-4-1-1-004"
+    ],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 13)",
+        "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-1-002": "1fc064c7fdab0bd8cffdb1ae60b3761d8eb60c4e8b48a2ea13b8ba25a6a9137e",
+        "gcse-biology-fact-4-1-1-003": "daadff0dbabb52673efe61dc0c8e1e3eeb038395020664ede8229c00a31ed7a4",
+        "gcse-biology-fact-4-1-1-004": "d490cb38deba6aeacff63cdd70af263d38c7aa9a821a9665ff1c6d72ed8c1933"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:03:54Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:04:07Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T01:26:25Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full. No wording changed after the owner read them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-1-0103",
+    "topic": "gcse-biology-4-1-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-4-1-1-lp-nervous-system-structure",
+    "expected_seconds": 120,
+    "prompt": "Two axons are each 1.2 m long. Impulses travel at 60 m/s along the axon that has a myelin sheath, and at 2 m/s along the axon that does not. How many seconds longer does an impulse take to travel the length of the axon without a sheath?",
+    "answer": { "value": "0.58", "unit": "s" },
+    "verify": { "expression": "1.2/2-1.2/60" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 1.2 ÷ 60 (or 0.02)", "M1 for 1.2 ÷ 2 (or 0.6)", "A1 for 0.58"],
+    "hint": "Work out the time for each axon first. Time is distance divided by speed.",
+    "explanation": "With a sheath: 1.2 ÷ 60 = 0.02 s. Without a sheath: 1.2 ÷ 2 = 0.6 s. The difference is 0.6 − 0.02 = 0.58 s. The myelin sheath makes impulses travel faster.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-1-006"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 13)",
+        "quote": "explain how the structure of the nervous system (including CNS, sensory and motor neurones and sensory receptors) is adapted to its functions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-1-006": "d294aedd74a55c9c316da8f75e2fb44305429f187a4a0017489f0a91293cf49e"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T01:03:54Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T01:03:54Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T01:04:08Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T01:26:25Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full. No wording changed after the owner read them."
+        }
+      ]
+    }
+  }
+]
