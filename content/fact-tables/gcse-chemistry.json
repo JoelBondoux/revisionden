@@ -2030,6 +2030,2374 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-3-001",
+      "draft_row": 31,
+      "topic": "gcse-chemistry-1-1-3",
+      "statement": "The plum pudding model described the atom as a ball of positive charge with negative electrons spread through it.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "describe how and why the atomic model has changed over time",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "451ac32b4ea1c8e52f586a6fa5df6eb788044f08cbc0ba6d09ecb1c02438560b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-3-002",
+      "draft_row": 32,
+      "topic": "gcse-chemistry-1-1-3",
+      "statement": "In the alpha scattering experiment, positively charged alpha particles were fired at thin gold foil, and a few of them bounced back.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "describe how and why the atomic model has changed over time",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "5a11aaf1707142bc93a54c52cace184d3783c55d7483b3ba255cc489ca0321dc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-3-003",
+      "draft_row": 33,
+      "topic": "gcse-chemistry-1-1-3",
+      "statement": "The results of the alpha scattering experiment showed that the positive charge of an atom is in a tiny nucleus.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "describe how and why the atomic model has changed over time",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "04421f59f19e29cf97a1e250af4384f5b0c9b151f88bd4a6c5db184116ae02dc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-3-004",
+      "draft_row": 34,
+      "topic": "gcse-chemistry-1-1-3",
+      "statement": "The nuclear model replaced the plum pudding model because the plum pudding model could not explain the results of the alpha scattering experiment.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "describe how and why the atomic model has changed over time",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "6ae438e89755a1d3de7bccf8dae08fdf903af60f5e60a43468d9b60a3e0a9a64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-4-001",
+      "draft_row": 35,
+      "topic": "gcse-chemistry-1-1-4",
+      "statement": "A proton has a relative charge of +1 and a relative mass of 1.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "recall relative charges and approximate relative masses of protons, neutrons and electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "4e25a83915d084c8617456d8b38cf27cf8133a3146c3c6d9a217f4be45c12c55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-4-002",
+      "draft_row": 36,
+      "topic": "gcse-chemistry-1-1-4",
+      "statement": "A neutron has a relative charge of 0 and a relative mass of 1.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "recall relative charges and approximate relative masses of protons, neutrons and electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "bc86ef23b3cac87000c8c7ed3d932637769012c0c5f0c22606ce3dcec0503c72"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-4-003",
+      "draft_row": 37,
+      "topic": "gcse-chemistry-1-1-4",
+      "statement": "An electron has a relative charge of −1 and a relative mass much smaller than 1.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "recall relative charges and approximate relative masses of protons, neutrons and electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "8f715930a82db76b43cbcf17362f883be2a0b630b8ff1c68b95f18bda682cbfb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-001",
+      "draft_row": 38,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "The atomic number of an atom is the number of protons in its nucleus.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "8402d7c64ffb090b9056faf5efd588d66bb80f76813c498bec6ba12686790785"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-002",
+      "draft_row": 39,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "The mass number of an atom is the total number of protons and neutrons in its nucleus.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "233dcb9b02b983835e6983cdf466326acfee25d009ecee0534a88af2d1155875"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-003",
+      "draft_row": 40,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "An atom has the same number of electrons as protons, so it has no overall charge.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "8e215af6cd0d9c1eef18e8621b2c019e1265d6813b21ee3a6f4892f55ba7498b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-004",
+      "draft_row": 41,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "An atom that loses electrons becomes a positive ion, and an atom that gains electrons becomes a negative ion.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "a915fc7e003dbddd225d23e30977a219f0ec3ca424ce2362614b45a6a55c87d3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-005",
+      "draft_row": 42,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "Isotopes of an element are atoms with the same number of protons but different numbers of neutrons.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "4f1be5a3ebe5a73f00be8c8e6649a310f67072e9639c10c19190a35488674862"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-2-001",
+      "draft_row": 43,
+      "topic": "gcse-chemistry-1-2-2",
+      "statement": "Mendeleev used atomic weight to put the elements in order.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "33a9cbeb4d25f69df5704569b5bc818614defa7c106ee800f19a6ce5b520251a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-2-002",
+      "draft_row": 44,
+      "topic": "gcse-chemistry-1-2-2",
+      "statement": "The elements in the modern Periodic Table are in order of atomic number.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "480bd47a58d6fdbf41f944ba6c3b41d24ec59754ccbd989be308acb430f980b7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-2-003",
+      "draft_row": 45,
+      "topic": "gcse-chemistry-1-2-2",
+      "statement": "The relative atomic mass of an element depends on the masses of its isotopes and how much of each there is.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "d2fc5d3345829536843f54968dc21820902a5b688fb04c8c8d23f413eea6e611"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-2-004",
+      "draft_row": 46,
+      "topic": "gcse-chemistry-1-2-2",
+      "statement": "Argon has a higher relative atomic mass than potassium because most naturally occurring argon atoms are a heavier isotope (argon-40) than most potassium atoms (potassium-39).",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "58de58ae37dea41ed8cb221c5b635d43fb2598a9bd05269f44cd4aab679c5524"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-001",
+      "draft_row": 47,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "The elements in Group 0 are unreactive because their atoms have full outer shells of electrons.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "fd65593e7f30e2b3f9d8a2b0a4a7df3cdfa4745b24f14d438edeb3012496337c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-002",
+      "draft_row": 48,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "The boiling points of the Group 0 elements increase going down the group.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "e320583f84aad0c61581cb50ff6073ed1a57aa8f6b5a22d25207ea223078cb20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-003",
+      "draft_row": 49,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "When a Group 1 element reacts, each of its atoms loses the one electron in its outer shell and becomes a 1+ ion.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "769159cf3043b8c37f2ca72136cd90e320507dd1777690c7a3536aa6c0a2a6db"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-004",
+      "draft_row": 50,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "Group 1 elements get more reactive going down the group.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "e9660685d6f242bea027de3b157dcd8607e9cbc4f48a79b8caa709476f194e2f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-005",
+      "draft_row": 51,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "Going down Group 1, the outer electron is further from the nucleus and is lost more easily.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "47f95bae86592f4359170d0225760fa30ff66582c565c9c3c8ea8926a8543be1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-006",
+      "draft_row": 52,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "When a Group 7 element reacts with a metal, each of its atoms gains one electron to fill its outer shell and becomes a 1− ion.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "8b7a59992a2d394a9cdeceac7e4dfbbb610b38c65f490996d4c6fce9b6d85c20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-007",
+      "draft_row": 53,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "Group 7 elements get less reactive going down the group, because the outer shell is further from the nucleus and an electron is gained less easily.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "d793a221fd73f92137a0621ee00f43eca0e7a660d5294c1a58c078b2c3ba4b7a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-1-001",
+      "draft_row": 54,
+      "topic": "gcse-chemistry-2-2-1",
+      "statement": "In a metal, positive ions are held in a giant structure by delocalised electrons that are free to move through it.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "describe and compare the nature and arrangement of chemical bonds in ionic compounds, simple molecules, giant covalent structures, polymers and metals",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "40efb3864265a91c3f3332d51b3c9859671da38605346573efa167b8dfeb82da"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-1-002",
+      "draft_row": 55,
+      "topic": "gcse-chemistry-2-2-1",
+      "statement": "An ionic compound is a giant structure of oppositely charged ions.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "describe and compare the nature and arrangement of chemical bonds in ionic compounds, simple molecules, giant covalent structures, polymers and metals",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "910a8e5cf30b9237e3cbba115485eda5be42646679f46ee9f81f57dcc3a66c05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-1-003",
+      "draft_row": 56,
+      "topic": "gcse-chemistry-2-2-1",
+      "statement": "A simple molecule is a small group of atoms joined by covalent bonds.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "describe and compare the nature and arrangement of chemical bonds in ionic compounds, simple molecules, giant covalent structures, polymers and metals",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "219617d811d8bedbd6ab09dbd5ecbf0ef56b1784be3f0ec9eaae6dba7c0dbfbb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-1-004",
+      "draft_row": 57,
+      "topic": "gcse-chemistry-2-2-1",
+      "statement": "In a giant covalent structure, a huge number of atoms are joined by covalent bonds.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "describe and compare the nature and arrangement of chemical bonds in ionic compounds, simple molecules, giant covalent structures, polymers and metals",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "fed2c2466343348312f10467f8f3c092b7b70b5f76a9da6421c397f13de3c965"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-2-001",
+      "draft_row": 58,
+      "topic": "gcse-chemistry-2-2-2",
+      "statement": "When a metal reacts with a non-metal to form an ionic compound, electrons are transferred from the metal atoms to the non-metal atoms.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "0c21160dcf41e519a9968cb6e7b1c548e9a41607241a6aa74411130a0d37ae4b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-2-002",
+      "draft_row": 59,
+      "topic": "gcse-chemistry-2-2-2",
+      "statement": "An ionic bond is the strong electrostatic attraction between oppositely charged ions.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "2543f57098db12bc6053ddec3fa141dd59a89fcdd618c87b3bf9d805188b90ca"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-2-003",
+      "draft_row": 60,
+      "topic": "gcse-chemistry-2-2-2",
+      "statement": "A covalent bond is a shared pair of electrons between two atoms.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "4eb23635b5de6e8b2caff68ed33014f226094cde6f300b155468f1af5ae73426"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-2-004",
+      "draft_row": 61,
+      "topic": "gcse-chemistry-2-2-2",
+      "statement": "Atoms of non-metals join to each other by covalent bonds.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain chemical bonding in terms of electrostatic forces and the transfer or sharing of electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "60d792be1fad567f89c9f25f0e39646c3645f2bd06e56788cc101e9eea5e570d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-5-001",
+      "draft_row": 62,
+      "topic": "gcse-chemistry-2-2-5",
+      "statement": "Ionic compounds have high melting points because a lot of energy is needed to overcome the strong attraction between their oppositely charged ions.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "c78ac90c0e802522fd63639716194735c2948694aa29efb8c0793acaf46faafa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-5-002",
+      "draft_row": 63,
+      "topic": "gcse-chemistry-2-2-5",
+      "statement": "An ionic compound does not conduct electricity when solid, but it does when melted or dissolved in water, because its ions are then free to move.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "4fa1f1fd2be742f2c61aacebcd0e107900b2c6f7a607b1d5c51b72d4710e33a9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-5-003",
+      "draft_row": 64,
+      "topic": "gcse-chemistry-2-2-5",
+      "statement": "Substances made of simple molecules have low melting and boiling points because the forces between their molecules are weak.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "2608341b974743f90e0f312c05cead8fae7722851695ae83ef3280d8738c66b3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-5-004",
+      "draft_row": 65,
+      "topic": "gcse-chemistry-2-2-5",
+      "statement": "When a substance made of simple molecules melts or boils, the forces between its molecules are overcome but the covalent bonds inside them do not break.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "211a0cc63fe9ca45d5e309ef46753c159923b5d8b26b7da959dfaac13c3d2cf0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-5-005",
+      "draft_row": 66,
+      "topic": "gcse-chemistry-2-2-5",
+      "statement": "Substances made of simple molecules do not conduct electricity because their molecules have no overall electric charge.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "08dedc00a28cf8b7d654e97cc3609ad5c7b872aaaccf511b4e36f5322105e4fe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-5-006",
+      "draft_row": 67,
+      "topic": "gcse-chemistry-2-2-5",
+      "statement": "Metals conduct electricity because their delocalised electrons are free to move and carry charge.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "7481d2538aae94287e1dae6df068acba8ba3c233d96fc4bad54831321cf39e33"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-5-007",
+      "draft_row": 68,
+      "topic": "gcse-chemistry-2-2-5",
+      "statement": "Pure metals can be bent and shaped because their layers of ions can slide over each other.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "8f2cf4be66508df9fe35e163eace0c444bded12d17332f5ddfbe8a28149f5afd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-5-008",
+      "draft_row": 69,
+      "topic": "gcse-chemistry-2-2-5",
+      "statement": "Most metals have high melting points because metallic bonds are strong.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "cef1ed812d9cc92b870edab6af19edcec16d53f03d3cd0b275dbc7fff681bfe4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-2-5-009",
+      "draft_row": 70,
+      "topic": "gcse-chemistry-2-2-5",
+      "statement": "A single atom or ion does not have a melting point, because melting point is a property of the bulk substance.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain how the bulk properties of materials are related to the different types of bonds they contain, their bond strengths in relation to intermolecular forces and the ways in which their bonds are arranged, recognising that the atoms themselves do not have these properties.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:29:01Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry sets 1, 2 and 3; the statement is word for word the one shown.",
+            "statement_sha256": "5b6e0ee301dc572ecdabcf79e4dc469261ec294dd6bc668011f304011992c785"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-1-1-001",
+      "draft_row": 71,
+      "topic": "gcse-chemistry-2-1-1",
+      "statement": "In a solid, the particles are close together in a regular arrangement and can only vibrate about fixed positions.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "recall and explain the main features of the particle model in terms of the states of matter and change of state, distinguishing between physical and chemical changes",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "417f3b8226183b6c7ec79e9bbea38881a529f841080f9c19f3164f8b47e444f8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-1-1-002",
+      "draft_row": 72,
+      "topic": "gcse-chemistry-2-1-1",
+      "statement": "In a liquid, the particles are close together but can move past each other.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "recall and explain the main features of the particle model in terms of the states of matter and change of state, distinguishing between physical and chemical changes",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "8a7e436461bf3a1a7c3d6cbf6e9ae36da63255a6298da8e6657fa908dabc8e7a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-1-1-003",
+      "draft_row": 73,
+      "topic": "gcse-chemistry-2-1-1",
+      "statement": "In a gas, the particles are far apart and move quickly in all directions.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "recall and explain the main features of the particle model in terms of the states of matter and change of state, distinguishing between physical and chemical changes",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "5b174c5f3c0f3610b281f5738ee2553a2889b014ede21218155813f5887722c3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-1-1-004",
+      "draft_row": 74,
+      "topic": "gcse-chemistry-2-1-1",
+      "statement": "A change of state is a physical change, because no new substance is made.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "recall and explain the main features of the particle model in terms of the states of matter and change of state, distinguishing between physical and chemical changes",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "0ca3df95ce4107cbb25213dae94f03105208cad69316aba414635f277896b4a9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-1-1-005",
+      "draft_row": 75,
+      "topic": "gcse-chemistry-2-1-1",
+      "statement": "In a chemical change, one or more new substances are made.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "recall and explain the main features of the particle model in terms of the states of matter and change of state, distinguishing between physical and chemical changes",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "0ad9d8b3dceb4db4f0be4e620432bb5dbf334201db444c11a6df8165de1b141c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-1-2-001",
+      "draft_row": 76,
+      "topic": "gcse-chemistry-2-1-2",
+      "statement": "The simple particle model shows every particle as a solid sphere and shows no forces between the particles.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain the limitations of the particle model in relation to changes of state when particles are represented by inelastic spheres",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "00ffbf663becdc3425dd84badceabee45cc855aaa1078b279c1dbda7ae85dd81"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-1-2-002",
+      "draft_row": 77,
+      "topic": "gcse-chemistry-2-1-2",
+      "statement": "Many real particles are not spheres, because molecules have different shapes.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain the limitations of the particle model in relation to changes of state when particles are represented by inelastic spheres",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "e52e2715ad10a151e37fa60c8c6dd0c9d17102bec1132e7fc46fff72ff753e83"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-1-2-003",
+      "draft_row": 78,
+      "topic": "gcse-chemistry-2-1-2",
+      "statement": "The stronger the forces between the particles of a substance, the higher its melting point and boiling point.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 22)",
+          "quote": "explain the limitations of the particle model in relation to changes of state when particles are represented by inelastic spheres",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "56e7fe5536ccae2520aefdea05bb1b849d6f401ec415695f9467c31de34d6f46"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-3-3-001",
+      "draft_row": 79,
+      "topic": "gcse-chemistry-2-3-3",
+      "statement": "In diamond, each carbon atom forms four covalent bonds in a giant covalent structure.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+          "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "dbe0e5b6da7eeae82cc71f7e52e572d6ccb8684ae748563c61dc9b6516217ae8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-3-3-002",
+      "draft_row": 80,
+      "topic": "gcse-chemistry-2-3-3",
+      "statement": "In graphite, each carbon atom forms three covalent bonds, and the atoms are arranged in layers.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+          "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "c02d4de976ec2d856059cab3b532828d50d98716e247f290919bcaa232475b77"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-3-3-003",
+      "draft_row": 81,
+      "topic": "gcse-chemistry-2-3-3",
+      "statement": "Each carbon atom in graphite provides one delocalised electron.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+          "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "09c5a95199f2e180d7bc592a9d6042c44a1839663ad720bbc62bd398398bafb5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-3-3-004",
+      "draft_row": 82,
+      "topic": "gcse-chemistry-2-3-3",
+      "statement": "Graphite conducts electricity because its delocalised electrons can move along the layers.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+          "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "4e53a05aa5d4c7e10e6c14d8a06d96c44ee85756278495ef2ddaa1fe915dbb1b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-3-3-005",
+      "draft_row": 83,
+      "topic": "gcse-chemistry-2-3-3",
+      "statement": "Diamond does not conduct electricity because it has no delocalised electrons.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+          "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "78932b73b243c9e848132bc2c7ed42def03acdc587c15fbc169b5c19571cb391"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-3-3-006",
+      "draft_row": 84,
+      "topic": "gcse-chemistry-2-3-3",
+      "statement": "Graphite is soft and slippery because there are no covalent bonds between its layers, so the layers can slide over each other.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+          "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "e9a6d7f1a8e98c7d6becd0d465b51fd9e81e7bdfe8c213ed7861b6f4a21dcf8c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-4-2-001",
+      "draft_row": 85,
+      "topic": "gcse-chemistry-2-4-2",
+      "statement": "As the particles of a material get smaller, their surface area to volume ratio gets larger.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+          "quote": "describe the surface area to volume relationship for different-sized particles and describe how this affects properties",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "eb8213dbec7e4ace38ab29f133e5c4a7323a8f38d46d95f5561907f3e926e99a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-2-4-2-002",
+      "draft_row": 86,
+      "topic": "gcse-chemistry-2-4-2",
+      "statement": "A smaller amount of a catalyst may be needed when it is made of nanoparticles, because nanoparticles have a large surface area to volume ratio.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+          "quote": "describe the surface area to volume relationship for different-sized particles and describe how this affects properties",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:42:57Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 4; the statement is word for word the one shown.",
+            "statement_sha256": "f27f7bee03b9354b52800244098cc4b5f8a042499299956be7a747f457561acc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-5-001",
+      "draft_row": 87,
+      "topic": "gcse-chemistry-3-1-5",
+      "statement": "In a chemical equation, the state symbols are (s) for a solid, (l) for a liquid, (g) for a gas and (aq) for an aqueous solution.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe the physical states of products and reactants using state symbols (s, l, g and aq).",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "e23cd34afc9653421fc20b85d625f4043f1b65005b4972ec7f6bdc10e10c6f57"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-5-002",
+      "draft_row": 88,
+      "topic": "gcse-chemistry-3-1-5",
+      "statement": "An aqueous solution is made when a substance dissolves in water.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe the physical states of products and reactants using state symbols (s, l, g and aq).",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "b039585986cbdae75440ada61f900cf394ae501d97ba4b5f5c4c2ba077fc2fd7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-2-1-001",
+      "draft_row": 89,
+      "topic": "gcse-chemistry-3-2-1",
+      "statement": "Hydrogen burns with a squeaky pop when a burning splint is held at the open end of a test tube of the gas.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "a425d351a1caea0a04410a1220e1589582b204b7421ac70a642c0ae0620413a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-2-1-002",
+      "draft_row": 90,
+      "topic": "gcse-chemistry-3-2-1",
+      "statement": "Oxygen relights a glowing splint.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "b3bd4c738fe96370dd04b66bf481fa643277dbd6b6d07d9d67c95e98d54ee7a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-2-1-003",
+      "draft_row": 91,
+      "topic": "gcse-chemistry-3-2-1",
+      "statement": "Carbon dioxide turns limewater cloudy.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "996b40ccc6224f74f42022d633f9b036a4d44738f5287e888c87cd208ba6c783"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-2-1-004",
+      "draft_row": 92,
+      "topic": "gcse-chemistry-3-2-1",
+      "statement": "Chlorine bleaches damp litmus paper, turning it white.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "4007facee7aef8e01d41d361c4b03ea1ffbfe6ccf83595d683fdb426646a48e6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-4-1-001",
+      "draft_row": 93,
+      "topic": "gcse-chemistry-3-4-1",
+      "statement": "When a metal reacts with water or a dilute acid, its atoms lose electrons to form positive ions.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "explain how the reactivity of metals with water or dilute acids is related to the tendency of the metal to form its positive ion",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "6e32e5d960b6e7809bb16c14112a059ed8cff70dd65a3d964c53b939ebcc33b0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-4-1-002",
+      "draft_row": 94,
+      "topic": "gcse-chemistry-3-4-1",
+      "statement": "The more easily the atoms of a metal lose electrons to form positive ions, the more reactive the metal is.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "explain how the reactivity of metals with water or dilute acids is related to the tendency of the metal to form its positive ion",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "d464409230ec9e20b2492484c73236f931f2e46a78d76c276fd79f2e78036fee"
+          }
+        ]
+      }
     }
   ]
 }
