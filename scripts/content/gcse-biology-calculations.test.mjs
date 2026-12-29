@@ -51,7 +51,7 @@ testBiologySet({
   wording: {
     'gcse-biology-1-4-5-0101': '6738c5b9504f',
     'gcse-biology-1-4-5-0102': '1c10bc30dc72',
-    'gcse-biology-1-4-5-0103': 'd1f19f588402',
+    'gcse-biology-1-4-5-0103': '8d8c98255197',
     'gcse-biology-2-5-1-0101': '2f7c2dcb9cf6',
     'gcse-biology-2-5-1-0102': '13d6d0bb53c8',
     'gcse-biology-2-5-1-0103': '595cda2f489c',
@@ -75,4 +75,9 @@ test('the percentile and inverse square law questions rest on the facts that sta
     const relies = items.get(`gcse-biology-${item}`).relies_on_facts ?? [];
     assert.ok(relies.includes(`gcse-biology-fact-${fact}`), item);
   }
+});
+
+test('the question on two radii asks about whole colonies, not zones with a disc to subtract', () => {
+  const { prompt } = items.get('gcse-biology-1-4-5-0103');
+  assert.match(prompt, /^Two round colonies .* from the first colony to the second\?$/);
 });

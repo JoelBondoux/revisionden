@@ -132,7 +132,7 @@
     "difficulty": 2,
     "learning_point": "gcse-biology-1-4-5-lp-circle-areas",
     "expected_seconds": 60,
-    "prompt": "Two round clear zones are measured on an agar plate. The first has a radius of 6 mm and the second has a radius of 12 mm. How does the area change from the first zone to the second?",
+    "prompt": "Two round colonies are measured on an agar plate. The first has a radius of 6 mm and the second has a radius of 12 mm. How does the area change from the first colony to the second?",
     "options": [
       "It becomes 2 times as large",
       "It becomes 4 times as large",
