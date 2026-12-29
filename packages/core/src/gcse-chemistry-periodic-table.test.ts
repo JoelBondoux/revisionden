@@ -29,7 +29,7 @@ const RIGHT: Record<string, string[]> = {
   ],
   'gcse-chemistry-1-2-2-0103': ['2'],
   'gcse-chemistry-1-2-6-0103': ['8'],
-  'gcse-chemistry-1-2-6-0104': ['1+', '+1', '+'],
+  'gcse-chemistry-1-2-6-0104': ['1+', '+1', '+', 'K+'],
   'gcse-chemistry-1-2-6-0106': ['rubidium', 'Rubidium', 'Rb'],
   'gcse-chemistry-1-2-6-0108': ['10'],
   'gcse-chemistry-1-2-6-0109': ['fluorine', 'Fluorine', 'F', 'flourine'],
