@@ -195,14 +195,19 @@ describe('the frequency tree lesson (AP17)', () => {
     expect(box('Top number')).toBeDisabled();
   });
 
-  it('accepts the simplest form straight away', async () => {
+  it('accepts the simplest form straight away, with its star, in every puzzle', async () => {
     const user = userEvent.setup();
     start();
-    await fill(user, 0);
-    await pick(user, 0);
-    await write(user, 3, 7);
-    expect(status()).toHaveTextContent('Spot on!');
-    expect(screen.queryByTestId('tree-written')).toBeNull();
+    for (const [index, [, , top, bottom]] of FRACTIONS.entries()) {
+      await fill(user, index);
+      await pick(user, index);
+      expect(stars()).toBe(index);
+      await write(user, top, bottom);
+      expect(status()).toHaveTextContent('Spot on!');
+      expect(stars()).toBe(index + 1);
+      expect(screen.queryByTestId('tree-written')).toBeNull();
+      if (index < 2) await user.click(button('Next puzzle'));
+    }
   });
 
   it('shows a tick on a picked box, never colour alone', async () => {
