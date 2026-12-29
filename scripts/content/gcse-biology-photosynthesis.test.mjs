@@ -2,7 +2,7 @@ import { testBiologySet } from './gcse-biology-set.mjs';
 
 testBiologySet({
   name: 'photosynthesis',
-  approved: false,
+  approved: true,
   counts: { 'gcse-biology-5-1-1': 3, 'gcse-biology-5-1-2': 3, 'gcse-biology-5-1-3': 4 },
   keys: {
     'gcse-biology-5-1-1-0101': [1],
@@ -23,7 +23,7 @@ testBiologySet({
   wording: {
     'gcse-biology-5-1-1-0101': '8cf1e82d4bf4',
     'gcse-biology-5-1-1-0102': '289429446150',
-    'gcse-biology-5-1-1-0103': '0489ff64ff53',
+    'gcse-biology-5-1-1-0103': 'c591cf39947c',
     'gcse-biology-5-1-2-0101': '1d4642864fd6',
     'gcse-biology-5-1-2-0102': '5f6560a574c5',
     'gcse-biology-5-1-2-0103': 'cc0135d66def',

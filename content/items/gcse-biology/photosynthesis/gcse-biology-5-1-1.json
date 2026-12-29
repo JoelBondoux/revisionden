@@ -74,6 +74,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T01:29:30Z",
           "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T02:22:24Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all ten questions shown in full, with the owner's exact new explanation for 5-1-1-0103 and two accepted answers removed from 5-1-2-0102. Both changes are applied."
         }
       ]
     }
@@ -135,6 +143,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T01:29:32Z",
           "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T02:22:24Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all ten questions shown in full, with the owner's exact new explanation for 5-1-1-0103 and two accepted answers removed from 5-1-2-0102. Both changes are applied."
         }
       ]
     }
@@ -180,7 +196,7 @@
     },
     "marks": 1,
     "hint": "It is the green pigment inside chloroplasts.",
-    "explanation": "Chlorophyll in chloroplasts absorbs light for photosynthesis. The white parts have no chlorophyll, so they cannot make glucose by photosynthesis and store it as starch.",
+    "explanation": "Chlorophyll in chloroplasts absorbs light for photosynthesis. The green parts make glucose, some of which is converted into starch for storage. The white parts lack chlorophyll, so they cannot carry out photosynthesis.",
     "relies_on_facts": [
       "gcse-biology-fact-5-1-1-003",
       "gcse-biology-fact-5-1-1-001",
@@ -226,6 +242,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-29T01:29:33Z",
           "notes": "citation 1: found on page 15 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T02:22:24Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all ten questions shown in full, with the owner's exact new explanation for 5-1-1-0103 and two accepted answers removed from 5-1-2-0102. Both changes are applied."
         }
       ]
     }

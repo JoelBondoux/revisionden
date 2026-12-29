@@ -25,7 +25,7 @@ const marked = (id: string, typed: string): boolean => {
 const RIGHT: Record<string, string[]> = {
   'gcse-biology-5-1-1-0101': ['water', 'Water', 'H2O', 'the water'],
   'gcse-biology-5-1-1-0103': ['chlorophyll', 'Chlorophyll', 'chlorophyl', 'the chlorophyll'],
-  'gcse-biology-5-1-2-0102': ['algae', 'Algae', 'green algae', 'alga'],
+  'gcse-biology-5-1-2-0102': ['algae', 'Algae', 'alga', 'the algae'],
   'gcse-biology-5-1-2-0103': ['6000', '6000 kg', '6,000', '6000 kilograms'],
   'gcse-biology-5-1-3-0102': ['35', '35%', '35 %', '35 percent'],
   'gcse-biology-5-1-3-0103': [
@@ -39,7 +39,7 @@ const RIGHT: Record<string, string[]> = {
 const WRONG: Record<string, string[]> = {
   'gcse-biology-5-1-1-0101': ['oxygen', 'glucose', 'nitrogen'],
   'gcse-biology-5-1-1-0103': ['chloroplast', 'chloroplasts', 'starch', 'glucose'],
-  'gcse-biology-5-1-2-0102': ['fungi', 'fish', 'bacteria'],
+  'gcse-biology-5-1-2-0102': ['fungi', 'fish', 'bacteria', 'green algae', 'marine algae'],
   'gcse-biology-5-1-2-0103': ['4000', '195', '6'],
   'gcse-biology-5-1-3-0102': ['7', '0.35', '25.9', '135'],
   'gcse-biology-5-1-3-0103': ['temperature', 'carbon dioxide', 'water'],
@@ -55,4 +55,12 @@ describe('GCSE biology photosynthesis questions, as a student types the answer',
   it.each(pairs(WRONG))('%s: "%s" is wrong', (id, typed) => {
     expect(marked(id, typed)).toBe(false);
   });
+});
+
+it('Q3 explains how the glucose becomes the starch that the test finds', () => {
+  const items = JSON.parse(readFileSync(join(PHOTOSYNTHESIS, 'gcse-biology-5-1-1.json'), 'utf8'));
+  const third = (items as { id: string; explanation: string }[]).find((i) => i.id.endsWith('0103'));
+  expect(third!.explanation).toBe(
+    'Chlorophyll in chloroplasts absorbs light for photosynthesis. The green parts make glucose, some of which is converted into starch for storage. The white parts lack chlorophyll, so they cannot carry out photosynthesis.',
+  );
 });
