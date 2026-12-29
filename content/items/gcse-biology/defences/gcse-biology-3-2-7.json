@@ -200,7 +200,7 @@
     "marks": 1,
     "hint": "Animal cells do not have this layer. In plants, it contains cellulose.",
     "explanation": "Each plant cell is surrounded by a cell wall. Like the leaf cuticle, it is a physical defence against pathogens.",
-    "relies_on_facts": ["gcse-biology-fact-3-2-7-001"],
+    "relies_on_facts": ["gcse-biology-fact-3-2-7-001", "gcse-biology-fact-5-1-2-002"],
     "source_ref": "DfE GCSE biology subject content DfE-B3.2.7",
     "checked_by": ["author"],
     "citations": [
@@ -221,7 +221,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-3-2-7-001": "53e28e80379601acee5be1361b248504e2138acba198a0a35e5f8b4af7c79d95"
+        "gcse-biology-fact-3-2-7-001": "53e28e80379601acee5be1361b248504e2138acba198a0a35e5f8b4af7c79d95",
+        "gcse-biology-fact-5-1-2-002": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985"
       },
       "checks": [
         {

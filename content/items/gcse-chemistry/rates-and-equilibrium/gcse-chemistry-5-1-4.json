@@ -1,0 +1,192 @@
+[
+  {
+    "id": "gcse-chemistry-5-1-4-0101",
+    "topic": "gcse-chemistry-5-1-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-5-1-4-lp-collisions",
+    "expected_seconds": 45,
+    "prompt": "The temperature of a reaction mixture is increased. Why does the rate of reaction increase?",
+    "options": [
+      "The particles collide more often and with more energy.",
+      "The particles collide less often but with more energy.",
+      "The particles collide more often but with less energy.",
+      "The activation energy of the reaction becomes lower."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "What happens to the speed of the particles when they get hotter?",
+    "explanation": "At a higher temperature, the particles move faster. They collide more often, and more of the collisions have at least the activation energy. The activation energy itself does not change.",
+    "relies_on_facts": ["gcse-chemistry-fact-5-1-4-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C5.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 26)",
+        "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-5-1-4-001": "9d801a59a3ac1f526bbdf381c70bd0f99ab0841ff00bd7dda2e629b64202d944"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:17:30Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:58:07Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 8 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-5-1-4-0102",
+    "topic": "gcse-chemistry-5-1-4",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-5-1-4-lp-collisions",
+    "expected_seconds": 30,
+    "prompt": "Magnesium reacts with dilute acid. The experiment is repeated with a more concentrated acid at the same temperature. Do acid particles collide with the magnesium more often, less often or equally often?",
+    "answer": {
+      "accepted": [
+        "more often",
+        "more",
+        "more frequently",
+        "they collide more often",
+        "more often than before",
+        "often more"
+      ]
+    },
+    "marks": 1,
+    "hint": "Compare the number of acid particles in the same volume of each acid.",
+    "explanation": "With more acid particles in the same volume, they collide with the magnesium more often. This makes the reaction faster.",
+    "relies_on_facts": ["gcse-chemistry-fact-5-1-4-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C5.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 26)",
+        "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-5-1-4-002": "d5edaeeea8326c6cae340a816e1432164a6ffc9814225bfc6601fadc90ff4d73"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:17:30Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:58:07Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 8 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-5-1-4-0103",
+    "topic": "gcse-chemistry-5-1-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-5-1-4-lp-collisions",
+    "expected_seconds": 45,
+    "prompt": "Two gases react together. The pressure is increased at a constant temperature, and the reaction gets faster. What is the best explanation?",
+    "options": [
+      "The particles move faster, so they collide with more energy.",
+      "The particles are closer together, so they collide more often.",
+      "The particles are further apart, so they have more space to react.",
+      "The particles need less energy to react, so more of them react."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "The temperature is constant, so the average speed of the particles does not change. What happens to the space between them?",
+    "explanation": "At a higher pressure, the gas particles are closer together, so they collide more often. Their average energy does not change, because the temperature is constant.",
+    "relies_on_facts": ["gcse-chemistry-fact-5-1-4-003"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C5.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 26)",
+        "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-5-1-4-003": "616df48c76825eb1dbc18145e1f95f926c71529bece1ccde1b628af3a5137e55"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:17:30Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:58:07Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 8 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  }
+]

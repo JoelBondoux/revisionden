@@ -1,0 +1,760 @@
+[
+  {
+    "id": "gcse-fr-consonants-liaison-0101",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-s-liaison",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In “les amis” (the friends), how do you say the “s” in “les”?",
+    "options": [
+      "Like the “s” in “sun”",
+      "Like the “z” in “zoo”",
+      "Like the “t” in “top”",
+      "You do not say it"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "The “s” in “les” is usually silent, but here the next word starts with a vowel.",
+    "explanation": "Before a vowel, the silent “s” in “les” joins on to the next word and sounds like “z”: “les amis”. This is called liaison.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "s-liaison",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-01 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0102",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-s-liaison",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "In which of these do you hear a “z” sound between the two words: “les chats”, “les enfants” or “les livres”?",
+    "answer": {
+      "accepted": ["les enfants", "enfants"]
+    },
+    "marks": 1,
+    "hint": "The final “s” of “les” is only heard when the next word starts with a vowel sound.",
+    "explanation": "“Enfants” starts with a vowel, so the “s” in “les” is heard as a “z”: “les enfants” (the children).",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "s-liaison",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-01 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0103",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-s-liaison",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "When you say “nous avons” (we have) aloud, you hear the “s” in “nous”. Which English letter does it sound like?",
+    "answer": {
+      "accepted": ["z"]
+    },
+    "marks": 1,
+    "hint": "The “s” joins on to the vowel that follows. It does not keep its usual hissing sound.",
+    "explanation": "In liaison, a final “s” sounds like “z” before a vowel: “nous avons”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "s-liaison",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-01 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:22Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0201",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-consonants-liaison-lp-soft-c",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Boy” in French has a soft “s” sound in the middle. Which spelling is right?",
+    "options": ["garcon", "garsson", "garçon", "garçion"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "A small tail under one of the letters makes it soft.",
+    "explanation": "The cedilla in “ç” makes the “c” sound like “s” before “a”, “o” or “u”: “garçon”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "ç (and soft 'c')",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-02 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0202",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-consonants-liaison-lp-soft-c",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "If you wrote “garçon” without the small tail under the “c”, the “c” would sound like a different English letter. Which one?",
+    "answer": {
+      "accepted": ["k", "hard c", "a hard c"]
+    },
+    "marks": 1,
+    "hint": "Think of the first sound in “café” and “comment”.",
+    "explanation": "Before “a”, “o” or “u”, a plain “c” is hard, like “k”. The cedilla makes it soft, like “s”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "ç (and soft 'c')",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-02 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0203",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-soft-c",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "In three of these words, the “c” or “ç” sounds like “s”: “ça”, “cinéma”, “leçon”, “combien”. Type the one where it does not.",
+    "answer": {
+      "accepted": ["combien"]
+    },
+    "marks": 1,
+    "hint": "“Ç” is always soft. A plain “c” is soft before “e” or “i”.",
+    "explanation": "A plain “c” before “o” is hard, like “k”, so “combien” (how much or how many) is the odd one out.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "ç (and soft 'c')",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-02 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0301",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-consonants-liaison-lp-qu",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How do you say the “qu” in “quatre” (four)?",
+    "options": [
+      "Like the “qu” in “queen”",
+      "Like the “sh” in “shoe”",
+      "Like the “g” in “goat”",
+      "Like the “k” in “kite”"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "You do not hear the “u”.",
+    "explanation": "In French, “qu” usually sounds like “k”. The “u” is silent, so there is no “w” sound as in “queen”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "qu",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-03 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:24Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0302",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-qu",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Three of these words start with the same sound: “qui”, “chat”, “café”, “quatre”. Type the one that does not.",
+    "answer": {
+      "accepted": ["chat"]
+    },
+    "marks": 1,
+    "hint": "Say each word aloud. Different letters can make the same sound.",
+    "explanation": "“Qu” and the hard “c” both sound like “k”. In “chat” (cat), “ch” sounds like “sh”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "qu",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-03 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:24Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0303",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-qu",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "The French word for “music” ends with a “k” sound, spelt with three letters. The last one is silent. Fill the gap: “la musi___”.",
+    "answer": {
+      "accepted": ["que", "musique", "la musique"]
+    },
+    "marks": 1,
+    "hint": "“Afrique” and “Belgique” end in the same way.",
+    "explanation": "“Qu” sounds like “k” and the final “e” is silent: “la musique”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 20; PDF page 20)",
+        "quote": "qu",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-03 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:24Z",
+          "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0401",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-silent-consonant",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In which word is the last letter silent?",
+    "options": ["petit", "avec", "neuf", "bonjour"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The letters “c”, “r”, “f” and “l” are often heard at the end of a word. Most other consonants are not.",
+    "explanation": "The final “t” in “petit” (small) is silent. You hear the last letter of “avec”, “neuf” and “bonjour”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "silent final consonant",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-04 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0402",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-silent-consonant",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Un chat, deux chats.” How many letters at the end of “chats” are silent? Type a number.",
+    "answer": {
+      "accepted": ["2", "two", "deux"]
+    },
+    "marks": 1,
+    "hint": "“Chat” and “chats” sound the same.",
+    "explanation": "Most final consonants are silent, so you do not hear the “t” or the “s”: “chat” and “chats” sound the same.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "silent final consonant",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-04 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-consonants-liaison-0403",
+    "topic": "gcse-fr-consonants-liaison",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-consonants-liaison-lp-silent-consonant",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Three of these words end in a silent consonant: “temps”, “sac”, “vous”, “sport”. Type the one that does not.",
+    "answer": {
+      "accepted": ["sac"]
+    },
+    "marks": 1,
+    "hint": "The letters “s” and “t” are usually silent at the end of a word.",
+    "explanation": "You hear the “c” at the end of “sac” (bag). The final “s” in “temps” and “vous” and the final “t” in “sport” are silent.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French sound-symbol correspondences (page 19; PDF page 19)",
+        "quote": "silent final consonant",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 8, 2026-12-29",
+          "at": "2026-12-29T19:11:52Z",
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-04 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:14:23Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  }
+]
