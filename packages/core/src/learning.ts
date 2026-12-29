@@ -23,6 +23,7 @@ import {
   standardForm,
   threeFigures,
   withoutSubject,
+  withLeadingZero,
   withMinus,
   withoutThousands,
   withoutUnit,
@@ -168,8 +169,8 @@ export function markNumeric(key: NumericKey, raw: unknown): MarkResult {
 
 /** Whether `raw` is `value`, read with the item's unit, form, rounding and tolerance. */
 function matchesValue(key: NumericKey, value: string, raw: string): boolean {
-  const typed = withoutThousands(
-    withoutUnit(withoutSubject(withMinus(raw), key.subject), key.unit),
+  const typed = withLeadingZero(
+    withoutThousands(withoutUnit(withoutSubject(withMinus(raw), key.subject), key.unit)),
   );
   // F51: a decimal answer from 0 to 1 with no unit may be typed as a percentage ("80%" for 0.8).
   const asDecimal = !key.unit && !key.form && isProportion(value) && percentAsDecimal(typed);
@@ -184,7 +185,7 @@ function matchesValue(key: NumericKey, value: string, raw: string): boolean {
   if (standardForm(value) && !shown?.proper) return false;
   const rounding = roundingOf(key);
   if (rounding) return meetsRounding(answer, value, rounding);
-  const expected = parseNumber(standardForm(value)?.plain ?? value);
+  const expected = parseNumber(standardForm(value)?.plain ?? withLeadingZero(value));
   if (expected === null) return squash(answer) === squash(value);
   const given = parseNumber(shown?.plain ?? answer);
   if (given === null) return false;
