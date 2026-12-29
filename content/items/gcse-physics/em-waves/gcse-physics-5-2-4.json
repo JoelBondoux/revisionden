@@ -58,6 +58,14 @@
           "result": "pass",
           "at": "2026-12-29T04:45:47Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text names ultra-violet waves, X-rays and gamma-rays as hazardous to human bodily tissues. Their place in the spectrum comes from the second quote."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }
@@ -130,6 +138,14 @@
           "result": "pass",
           "at": "2026-12-29T04:45:47Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text names X-rays as hazardous to human bodily tissues. Their place in the spectrum comes from the second quote."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }
@@ -220,6 +236,14 @@
           "result": "pass",
           "at": "2026-12-29T04:45:47Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text names ultra-violet waves as hazardous to human bodily tissues. Their place in the spectrum comes from the second quote."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }

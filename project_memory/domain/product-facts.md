@@ -665,7 +665,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   same rules as the other physics understanding sets.
   - Electromagnetic waves: 14 draft items in `content/items/gcse-physics/em-waves/` on leaves
     `gcse-physics-5-1-2` (4), `-5-1-3` (4), `-5-2-2` (3, Higher) and `-5-2-4` (3), all in Combined
-    Science too, awaiting the owner's approval. The quote checker still has to be run on them, and the
+    Science too. The owner approved all 14 on 2026-12-29. The quote checker still has to be run on them, and the
     uses of each group still need a source.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation

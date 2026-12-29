@@ -21,6 +21,10 @@ test('the physics electromagnetic waves set has fourteen draft questions, each w
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),

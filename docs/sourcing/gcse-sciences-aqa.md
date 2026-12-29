@@ -395,7 +395,7 @@ speeds (rest of DfE-P3.1.2).
 ## Physics set: electromagnetic waves
 
 **14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/em-waves/`:
-DfE-P5.1.2 (4), 5.1.3 (4), 5.2.2 (3, Higher) and 5.2.4 (3). They replace four drafts from pull request
+DfE-P5.1.2 (4), 5.1.3 (4), 5.2.2 (3, Higher) and 5.2.4 (3). The owner approved all 14 on 2026-12-29. They replace four drafts from pull request
 1131 (em-spectrum-01 to -04), which is not merged. The DfE lines state the facts tested: the waves are
 transverse, share one velocity in space and carry energy from source to absorber; the groups in order;
 radio waves and oscillations in circuits; the three groups with hazards. No new definition is needed.

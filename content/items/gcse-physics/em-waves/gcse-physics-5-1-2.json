@@ -46,6 +46,14 @@
           "result": "pass",
           "at": "2026-12-29T04:45:47Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that electromagnetic waves are transmitted through space, where all have the same velocity."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }
@@ -105,6 +113,14 @@
           "result": "pass",
           "at": "2026-12-29T04:45:47Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that electromagnetic waves are transverse. That sound waves in air are longitudinal is given in the question."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }
@@ -176,6 +192,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T04:45:47Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }
@@ -227,6 +251,14 @@
           "result": "pass",
           "at": "2026-12-29T04:45:47Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states that electromagnetic waves transfer energy from source to absorber. Which object is which follows from the situation in the question."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:12:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }
