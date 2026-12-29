@@ -191,11 +191,11 @@ const ROAD_SAFETY_WORDING = {
   'gcse-physics-3-3-1-0102': '0ada2086bbd9',
   'gcse-physics-3-3-1-0103': '295bb0c0a31a',
   'gcse-physics-3-3-2-0101': '7613ce736e95',
-  'gcse-physics-3-3-2-0102': 'b3423e62d4b1',
+  'gcse-physics-3-3-2-0102': 'c858ee18f11d',
   'gcse-physics-3-3-2-0103': '58661a7e7afa',
-  'gcse-physics-3-3-3-0101': 'e2c7df6d0e5c',
+  'gcse-physics-3-3-3-0101': '0ef2a9ab3905',
   'gcse-physics-3-3-3-0102': 'd0cfd01f554f',
-  'gcse-physics-3-3-3-0103': 'd37dc04e58df',
+  'gcse-physics-3-3-3-0103': 'ac847acbdd7f',
   'gcse-physics-3-3-3-0104': 'e45f86a1d30b',
   'gcse-physics-3-3-3-0105': '1c43d199144d',
   'gcse-physics-3-3-3-0106': '67801712d6e3',
@@ -238,7 +238,8 @@ test('no other physics road safety question gives away the wet road answer', () 
 test('core questions on large decelerations never ask for the size of a force', () => {
   const core = setItems().filter((i) => i.learning_point === 'gcse-physics-3-3-3-lp-core');
   assert.equal(core.length, 3);
-  for (const i of core) assert.notEqual(i.answer.unit, 'N', i.id);
+  for (const i of core)
+    assert.doesNotMatch(`${i.prompt} ${i.options ?? ''} ${i.answer.unit ?? ''}`, /\bN\b/, i.id);
 });
 
 // A pupil who only copies a number from the question must not score.

@@ -618,8 +618,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `gcse-physics-3-3-1` (3), `-3-3-2` (3) and `-3-3-3` (6, three on its Higher learning point),
     awaiting the owner's approval. With these, 46 of the 123 physics leaves have questions. Wet
     roads: stopping distances at least double. Alcohol: slows reactions, nothing more is claimed.
-    Estimating a force is only on the Higher learning point, as the DfE marks it. "Thinking distance" and "braking distance" are not
-    used until their definitions are recorded as approved.
+    Estimating a force is only on the Higher learning point, as the DfE marks it. "Thinking
+    distance" and "braking distance" are not used until their definitions are recorded as approved.
 - GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
   drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on
   2026-12-27 to fix its science and French questions and leave out its other five subjects). They

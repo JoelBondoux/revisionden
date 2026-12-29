@@ -152,8 +152,8 @@ describe('GCSE physics road safety questions, units in words and short sentences
   });
 });
 
-// Every pairing of who, when and which word, so no ordinary sentence is missed.
-describe('GCSE physics road safety, the alcohol question takes every ordinary sentence', () => {
+// The common pairings of who, when and which word.
+describe('GCSE physics road safety, the alcohol question takes ordinary sentences', () => {
   const typed = [
     ...['it', 'the distance'].flatMap((who) => [
       ...['increases', 'increased', 'is increased', 'goes up', 'has increased'].map(
@@ -179,6 +179,11 @@ describe('GCSE physics road safety, the alcohol question takes every ordinary se
     'it is further',
     'the distance travelled increases',
     'the distance the car travels increases',
+    'the distance travelled will increase',
+    'the distance is further',
+    'the distance will be further',
+    'it is more',
+    'it has gone up',
   ];
   it.each(typed)('marks "%s" right', (answer) => {
     expect(word('gcse-physics-3-3-2-0103', answer)).toBe(true);
@@ -203,6 +208,9 @@ describe('GCSE physics road safety, the ruler question takes ordinary sentences'
     'Priya has the quicker reaction time',
     'Priya reacted faster',
     'Priya reacted quicker',
+    'Priya had a faster reaction time',
+    'Priya reacts faster',
+    'Priya reacted more quickly',
     "Priya's is shorter",
   ])('marks "%s" right', (answer) => {
     expect(word('gcse-physics-3-3-1-0103', answer)).toBe(true);

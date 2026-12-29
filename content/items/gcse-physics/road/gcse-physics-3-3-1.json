@@ -162,7 +162,10 @@
         "Priya reacted faster",
         "Priya reacted quicker",
         "Priya's is shorter",
-        "Priya’s is shorter"
+        "Priya’s is shorter",
+        "Priya had a faster reaction time",
+        "Priya reacts faster",
+        "Priya reacted more quickly"
       ]
     },
     "marks": 1,
@@ -201,7 +204,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-29T18:53:41Z",
+          "at": "2026-12-29T18:58:08Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

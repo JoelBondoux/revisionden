@@ -15,7 +15,7 @@
     ],
     "answer": { "option": 0 },
     "marks": 1,
-    "hint": "Force = mass × acceleration. Which part of this changes when stopping takes longer?",
+    "hint": "Think about how quickly the passenger's velocity changes, with and without the stretch.",
     "explanation": "The passenger's velocity changes by the same amount, but over a longer time, so the deceleration is smaller. Force = mass × acceleration, so a smaller deceleration means a smaller force on the passenger.",
     "relies_on": [
       "gcse-physics-result-acceleration",
@@ -79,7 +79,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-29T18:53:46Z",
+          "at": "2026-12-29T18:58:13Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -93,6 +93,12 @@
     "learning_point": "gcse-physics-3-3-3-lp-core",
     "expected_seconds": 75,
     "prompt": "A bag rests on the smooth, level back seat of a car travelling along a straight road. The car crashes and stops very quickly. Friction on the bag is small enough to ignore. What happens to the bag when the car starts to stop?",
+    "options": [
+      "It is thrown forwards by a new forward force.",
+      "It stops at exactly the same moment as the car.",
+      "It carries on forwards at its original speed.",
+      "It moves backwards, towards the back of the car."
+    ],
     "answer": { "option": 2 },
     "marks": 1,
     "hint": "Is there a resultant force on the bag when the car starts to stop?",
@@ -143,17 +149,11 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-29T18:53:47Z",
+          "at": "2026-12-29T18:58:15Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
-    },
-    "options": [
-      "It is thrown forwards by a new forward force.",
-      "It stops at exactly the same moment as the car.",
-      "It carries on forwards at its original speed.",
-      "It moves backwards, towards the back of the car."
-    ]
+    }
   },
   {
     "id": "gcse-physics-3-3-3-0103",
@@ -162,7 +162,7 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-3-3-3-lp-core",
     "expected_seconds": 150,
-    "prompt": "When a driver brakes hard, the size of a car's deceleration is 8.0 m/s². In a crash, the same car goes from 16 m/s to rest in 0.080 s. How many times as big as the deceleration when braking is the average deceleration in the crash? Give your answer as a number.",
+    "prompt": "When a driver brakes hard, the size of a car's deceleration is 8.0 m/s². In a crash, the same car goes from 16 m/s to rest in 0.080 s. The average deceleration in the crash is how many times as big as the deceleration when braking? Give your answer as a number.",
     "answer": { "value": "25", "unit": "times" },
     "verify": { "expression": "16/0.08/8" },
     "marks": 3,
@@ -223,7 +223,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-29T18:53:48Z",
+          "at": "2026-12-29T18:58:16Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
