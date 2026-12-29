@@ -81,8 +81,17 @@ the owner's approval until a more exact line is quote-checked.
 
 Ten of the 15 are typed and five are multiple choice. Sourced, quote-checked and marked as set 1.
 
+## Set 7: vowel sounds
+
+**12 draft questions (2026-12-29)** in `content/items/gcse-french/vowel-sounds.json`, three on each of four
+skills, reworked from `gcse-fr-vowels-nasals-01` to `-04`: the closed "o" (au, eau, ô), the open "è" (è, ê,
+ai), the nasal sound in "dans" (en, an, em, am), and the silent final "e". Eight are typed and four are
+multiple choice. Sourced, quote-checked and marked as set 1.
+
+The DfE annex (pages 19 and 20) lists each sound and its spellings. Which words have the sound is the
+writer's, and there is no audio, so the questions compare words or ask for a spelling. Sounds the drafts did
+not test, such as "u" and "ou", are not covered yet.
+
 ## Still to do
 
-The other 10 kept drafts: vowel sounds (4), consonants and
-liaison (4), word
-families and cognates (2).
+The other 6 kept drafts: consonants and liaison (4), word families and cognates (2).
