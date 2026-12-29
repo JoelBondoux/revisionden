@@ -13,9 +13,7 @@
       "The passenger has less kinetic energy to lose.",
       "The passenger stops in a shorter distance."
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "hint": "Think about how quickly the passenger's velocity changes, with and without the stretch.",
     "explanation": "The passenger's velocity changes by the same amount, but over a longer time, so the deceleration is smaller. Force = mass × acceleration, so a smaller deceleration means a smaller force on the passenger.",
@@ -25,9 +23,7 @@
       "gcse-physics-result-deceleration"
     ],
     "source_ref": "DfE GCSE physics subject content DfE-P3.3.3",
-    "checked_by": [
-      "author"
-    ],
+    "checked_by": ["author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -38,9 +34,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -52,9 +46,7 @@
         "location": "Appendix 1, Equations in physics, list (a) (page 46)",
         "quote": "acceleration = change in velocity ÷ time",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "answer"
-        ],
+        "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -66,9 +58,7 @@
         "location": "Appendix 1, Equations in physics, list (a) (page 46)",
         "quote": "force = mass x acceleration",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "answer"
-        ],
+        "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -117,19 +107,13 @@
       "It carries on forwards at its original speed.",
       "It moves backwards, towards the back of the car."
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "Is there a resultant force on the bag when the car starts to stop?",
     "explanation": "With no friction, there is no resultant force on the bag, so it keeps moving forwards at a steady speed in a straight line. The car stops, but the bag does not stop until it hits something. This is why loose objects are dangerous in a crash.",
-    "relies_on": [
-      "gcse-physics-result-newton-first-law"
-    ],
+    "relies_on": ["gcse-physics-result-newton-first-law"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.3.3",
-    "checked_by": [
-      "author"
-    ],
+    "checked_by": ["author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -140,9 +124,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -154,9 +136,7 @@
         "location": "Physics: Forces and motion (page 36)",
         "quote": "apply Newton’s First Law to explain the motion of objects moving with uniform velocity and also objects where the speed and/or direction change",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -199,30 +179,15 @@
     "learning_point": "gcse-physics-3-3-3-lp-core",
     "expected_seconds": 150,
     "prompt": "When a driver brakes hard, the size of a car's deceleration is 8.0 m/s². In a crash, the same car goes from 16 m/s to rest in 0.080 s. The average deceleration in the crash is how many times as big as the deceleration when braking? Give your answer as a number.",
-    "answer": {
-      "value": "25",
-      "unit": "times"
-    },
-    "verify": {
-      "expression": "16/0.08/8"
-    },
+    "answer": { "value": "25", "unit": "times" },
+    "verify": { "expression": "16/0.08/8" },
     "marks": 3,
-    "mark_scheme": [
-      "M1 for 16 ÷ 0.080 (or 16 ÷ 8.0)",
-      "A1 for 200 (or 2)",
-      "A1 for 25"
-    ],
+    "mark_scheme": ["M1 for 16 ÷ 0.080 (or 16 ÷ 8.0)", "A1 for 200 (or 2)", "A1 for 25"],
     "hint": "Work out the size of the deceleration in the crash, then compare it with 8.0 m/s².",
     "explanation": "In the crash, the size of the deceleration is 16 ÷ 0.080 = 200 m/s². 200 ÷ 8.0 = 25, so it is 25 times as big as when braking hard.",
-    "relies_on": [
-      "gcse-physics-result-acceleration",
-      "gcse-physics-result-deceleration"
-    ],
+    "relies_on": ["gcse-physics-result-acceleration", "gcse-physics-result-deceleration"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.3.3",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -233,9 +198,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -247,9 +210,7 @@
         "location": "Appendix 1, Equations in physics, list (a) (page 46)",
         "quote": "acceleration = change in velocity ÷ time",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "answer"
-        ],
+        "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -270,7 +231,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-29T23:39:32Z",
+          "at": "2026-12-29T18:53:38Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -300,15 +261,8 @@
     "learning_point": "gcse-physics-3-3-3-lp-higher",
     "expected_seconds": 120,
     "prompt": "A loaded lorry has a mass of about 20 000 kg. It brakes from about 20 m/s to rest in about 10 s. Which is the best estimate of the size of the average resultant force on the lorry while it brakes?",
-    "options": [
-      "About 4000 N",
-      "About 40 000 N",
-      "About 400 000 N",
-      "About 4 000 000 N"
-    ],
-    "answer": {
-      "option": 1
-    },
+    "options": ["About 4000 N", "About 40 000 N", "About 400 000 N", "About 4 000 000 N"],
+    "answer": { "option": 1 },
     "marks": 1,
     "hint": "Estimate the size of the deceleration first, then use the mass.",
     "explanation": "The size of the deceleration is about 20 ÷ 10 = 2 m/s². The size of the force is about 20 000 × 2 = 40 000 N.",
@@ -318,9 +272,7 @@
       "gcse-physics-result-deceleration"
     ],
     "source_ref": "DfE GCSE physics subject content DfE-P3.3.3",
-    "checked_by": [
-      "author"
-    ],
+    "checked_by": ["author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -331,9 +283,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -345,9 +295,7 @@
         "location": "Appendix 1, Equations in physics, list (a) (page 46)",
         "quote": "acceleration = change in velocity ÷ time",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "answer"
-        ],
+        "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -359,9 +307,7 @@
         "location": "Appendix 1, Equations in physics, list (a) (page 46)",
         "quote": "force = mass x acceleration",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "answer"
-        ],
+        "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -404,13 +350,8 @@
     "learning_point": "gcse-physics-3-3-3-lp-higher",
     "expected_seconds": 180,
     "prompt": "A car of mass 1200 kg travels at 20 m/s along a level road. The driver brakes and the car stops after travelling a further 40 m. Assume that all the car's kinetic energy is transferred by the work done by the braking force. Estimate the size of the average braking force. Give your answer in newtons (N).",
-    "answer": {
-      "value": "6000",
-      "unit": "N"
-    },
-    "verify": {
-      "expression": "0.5*1200*20**2/40"
-    },
+    "answer": { "value": "6000", "unit": "N" },
+    "verify": { "expression": "0.5*1200*20**2/40" },
     "marks": 4,
     "mark_scheme": [
       "M1 for 0.5 × 1200 × 20² (or 20² ÷ (2 × 40), or 40 ÷ 10)",
@@ -420,15 +361,9 @@
     ],
     "hint": "How much kinetic energy does the car have before it brakes? The braking force must do that much work.",
     "explanation": "Kinetic energy = 0.5 × 1200 × 20² = 240 000 J. Work done = force × distance, so 240 000 = force × 40. The force is 240 000 ÷ 40 = 6000 N.",
-    "relies_on": [
-      "gcse-physics-result-kinetic-energy",
-      "gcse-physics-result-work-done"
-    ],
+    "relies_on": ["gcse-physics-result-kinetic-energy", "gcse-physics-result-work-done"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.3.3",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -439,9 +374,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -453,9 +386,7 @@
         "location": "Appendix 1, Equations in physics, list (a) (page 46)",
         "quote": "kinetic energy = 0.5 x mass x (speed) 2",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "answer"
-        ],
+        "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -467,9 +398,7 @@
         "location": "Appendix 1, Equations in physics, list (a) (page 46)",
         "quote": "work done = force x distance (along the line of action of the force)",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "answer"
-        ],
+        "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -490,7 +419,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-29T23:39:32Z",
+          "at": "2026-12-29T18:53:38Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -520,13 +449,8 @@
     "learning_point": "gcse-physics-3-3-3-lp-higher",
     "expected_seconds": 180,
     "prompt": "A crash-test dummy of mass 70 kg is in a car travelling at 25 m/s. The engineers want the average force on the dummy to be no more than 7000 N when the car crashes and stops. Estimate the shortest time in which the dummy can come to rest. Give your answer in seconds (s).",
-    "answer": {
-      "value": "0.25",
-      "unit": "s"
-    },
-    "verify": {
-      "expression": "25/(7000/70)"
-    },
+    "answer": { "value": "0.25", "unit": "s" },
+    "verify": { "expression": "25/(7000/70)" },
     "marks": 4,
     "mark_scheme": [
       "M1 for 7000 ÷ 70 (or 70 × 25)",
@@ -542,10 +466,7 @@
       "gcse-physics-result-deceleration"
     ],
     "source_ref": "DfE GCSE physics subject content DfE-P3.3.3",
-    "checked_by": [
-      "maths-engine",
-      "author"
-    ],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -556,9 +477,7 @@
         "location": "Physics: Forces and motion (page 37)",
         "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "question"
-        ],
+        "supports": ["question"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -570,9 +489,7 @@
         "location": "Appendix 1, Equations in physics, list (a) (page 46)",
         "quote": "force = mass x acceleration",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "answer"
-        ],
+        "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       },
       {
@@ -584,9 +501,7 @@
         "location": "Appendix 1, Equations in physics, list (a) (page 46)",
         "quote": "acceleration = change in velocity ÷ time",
         "retrieved_at": "2026-12-08",
-        "supports": [
-          "answer"
-        ],
+        "supports": ["answer"],
         "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
       }
     ],
@@ -607,7 +522,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-29T23:39:32Z",
+          "at": "2026-12-23T04:57:37Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
