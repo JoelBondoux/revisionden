@@ -48,8 +48,8 @@ function drawReflexArc(d) {
     .rect([10, 164], 62, 10, 'd-shape-2')
     .line([72, 169], [104, 163]);
   note(d, [52, 148], 'receptor', 'start');
-  note(d, [46, 188], 'hot pan');
-  note(d, [160, 178], 'muscle', 'end');
+  note(d, [48, 188], 'hot pan');
+  note(d, [163, 178], 'muscle', 'end');
   note(d, [92, 24], 'sensory neurone');
   leader(d, [82, 34], [100, 68]);
   note(d, [200, 126], 'motor neurone');
@@ -76,7 +76,7 @@ function drawDiscs(d) {
   leader(d, [266, 30], [222, 62]);
   note(d, [272, 18], 'bacteria');
   leader(d, [62, 176], [120, 111]);
-  note(d, [66, 189], 'mint extract');
+  note(d, [80, 189], 'mint extract');
   leader(d, [262, 176], [203, 111]);
   note(d, [276, 189], 'water');
 }
@@ -124,7 +124,7 @@ function drawMembrane(d) {
     [222, 126],
     [284, 129],
   ];
-  note(d, [160, 13], 'partially permeable membrane');
+  note(d, [160, 13], 'membrane');
   d.rect([20, 26], 280, 112).line([160, 22], [160, 142], 'd-dash');
   for (const at of water) d.circle(at, 3.5, 'd-shape');
   for (const at of solute) d.circle(at, 7, 'd-solid');
@@ -156,7 +156,7 @@ function drawRootHair(d) {
     .circle([55, 56], 10, 'd-solid');
   note(d, [78, 20], 'root hair cell');
   leader(d, [250, 172], [242, 146]);
-  note(d, [256, 183], 'soil particle');
+  note(d, [244, 183], 'soil particle');
 }
 
 function drawLeaf(d) {
@@ -178,7 +178,7 @@ function drawEye(d) {
     .ellipse([lens, axis], 10, 29, 'd-shape-2')
     .arc([188, axis], 68, 310, 50, 'd-accent')
     .rect([16, 72], 16, 56, 'd-shape-2');
-  note(d, [28, 145], 'book');
+  note(d, [34, 145], 'book');
   for (const at of [82, 118]) {
     // Where this ray crosses the retina on its way to the focus.
     const y = at + ((axis - at) * (retina - lens)) / (focus - lens);
@@ -187,7 +187,7 @@ function drawEye(d) {
       .line([retina, y], [focus, axis], 'd-dash');
   }
   d.dot([focus, axis]);
-  note(d, [290, 134], 'focus');
+  note(d, [282, 134], 'focus');
   leader(d, [132, 174], [132, 131]);
   note(d, [132, 187], 'lens');
   leader(d, [232, 174], [243, 142]);

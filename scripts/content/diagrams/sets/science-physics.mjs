@@ -49,8 +49,8 @@ function drawMagnet(d) {
   d.line([20, 119], [300, 119]);
   for (let x = 28; x <= 292; x += 12) d.line([x, 119], [x - 7, 126], 'd-thin');
   d.rect([95, 88], 70, 30).rect([252, 88], 48, 30, 'd-shape-2');
-  note(d, [242, 141], 'second magnet');
-  note(d, [62, 141], 'rough table');
+  note(d, [234, 141], 'second magnet');
+  note(d, [70, 141], 'rough table');
   const middle = [130, 103];
   for (const tip of [
     [130, 32],
