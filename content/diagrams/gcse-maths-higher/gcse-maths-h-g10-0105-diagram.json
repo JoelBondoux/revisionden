@@ -1,0 +1,46 @@
+{
+  "id": "gcse-maths-h-g10-0105-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 186\"><circle class=\"d-shape\" cx=\"100\" cy=\"84\" r=\"72\"/><line class=\"d-line\" x1=\"24\" y1=\"156\" x2=\"296\" y2=\"156\"/><polyline class=\"d-line\" points=\"100,156 100,84 215.2,156\"/><circle class=\"d-solid\" cx=\"100\" cy=\"84\" r=\"3.5\"/><text class=\"d-label\" x=\"100\" y=\"73.6\" text-anchor=\"middle\">O</text><text class=\"d-label\" x=\"100\" y=\"177.6\" text-anchor=\"middle\">T</text><text class=\"d-label\" x=\"215.2\" y=\"177.6\" text-anchor=\"middle\">P</text><path class=\"d-line\" d=\"M 100,102 A 18 18 0 0 0 115.3,93.5\"/><text class=\"d-label\" x=\"118.4\" y=\"122.8\" text-anchor=\"middle\">58°</text><path class=\"d-line\" d=\"M 189.8,140.1 A 30 30 0 0 0 185.2,156\"/><text class=\"d-label d-ask\" x=\"174.9\" y=\"150\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "angle": 58 },
+  "alt": "A circle with centre O, and a straight line touching it at T, directly below O. P is on that line, to the right of T. Lines join O to T and O to P. Angle TOP at O is 58°. Angle OPT at P is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G10",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 10 (page 10)",
+      "quote": "apply and prove the standard circle theorems concerning angles, radii, tangents and chords, and use them to prove related results",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-29",
+        "at": "2026-12-29T18:47:27Z",
+        "notes": "The product owner approved the drawing on 2026-12-29, after looking at pictures of all 29 and asking for label fixes, which were made and shown first. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

@@ -8,6 +8,7 @@
     "learning_point": "gcse-maths-h-g23-lp-area-trig",
     "expected_seconds": 40,
     "prompt": "A triangle has sides of 8 cm and 11 cm with an angle of 30° between them. Work out its area.",
+    "diagram_ref": "gcse-maths-h-g23-0101-diagram",
     "answer": { "value": "22", "unit": "cm²" },
     "verify": { "expression": "1/2 * 8 * 11 * sin(pi/6)" },
     "marks": 1,

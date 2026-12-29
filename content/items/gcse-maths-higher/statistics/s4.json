@@ -574,6 +574,7 @@
     "learning_point": "gcse-maths-h-s4-lp-spread",
     "expected_seconds": 30,
     "prompt": "A box plot has minimum 5, lower quartile 12, median 18, upper quartile 25 and maximum 40. Work out the interquartile range.",
+    "diagram_ref": "gcse-maths-h-s4-0107-diagram",
     "answer": { "value": "13" },
     "verify": { "expression": "25 - 12" },
     "marks": 1,

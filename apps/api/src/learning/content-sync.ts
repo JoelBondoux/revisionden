@@ -8,6 +8,7 @@ import {
   ItemTypeSchema,
   itemIsHigherOnly,
   ProgramLanguageSchema,
+  type Diagram,
   type ProgramLanguage,
 } from '@revisionden/core';
 import { items, subjectViews, topics, type Database } from '@revisionden/db';
@@ -76,6 +77,8 @@ export interface ContentItem {
   /** A-Level Computer Science program tracing: the program, shown under the prompt (W29). */
   code?: string;
   code_language?: string;
+  /** The diagram in content/diagrams/ shown under the prompt (docs/DIAGRAMS.md). */
+  diagram_ref?: string;
   [key: string]: unknown;
 }
 
@@ -101,6 +104,8 @@ export interface ItemBody {
   code?: string;
   /** The program's language: OCR pseudocode or Little Man Computer (S5, content `code_language`). */
   codeLanguage?: ProgramLanguage;
+  /** The question's diagram: the drawing and its words. */
+  diagram?: Diagram;
 }
 
 /** answer: kept on the server. key is the content item's answer; markScheme its mark points. */
@@ -117,7 +122,30 @@ export interface ItemAnswer {
 const defined = <T extends object>(value: T): T =>
   Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as T;
 
-export function itemBody(item: ContentItem): ItemBody {
+/** A diagram from content/diagrams/. Only its drawing and its words ever leave the content folder. */
+export interface ContentDiagram extends Diagram {
+  id: string;
+  [key: string]: unknown;
+}
+
+export type Diagrams = ReadonlyMap<string, Diagram>;
+
+export const diagramsById = (diagrams: readonly ContentDiagram[]): Diagrams =>
+  new Map(diagrams.map(({ id, svg, alt }) => [id, { svg, alt }]));
+
+/**
+ * The diagram a question points at. A missing one fails the sync: a question must never be served
+ * without the diagram it was written for. With no diagrams given at all (a partial sync, as in
+ * tests of other parts) none is attached.
+ */
+function diagramOf(item: ContentItem, diagrams?: Diagrams): Diagram | undefined {
+  if (!item.diagram_ref || !diagrams) return undefined;
+  const diagram = diagrams.get(item.diagram_ref);
+  if (!diagram) throw new Error(`${item.id}: diagram ${item.diagram_ref} does not exist`);
+  return diagram;
+}
+
+export function itemBody(item: ContentItem, diagrams?: Diagrams): ItemBody {
   const unit = typeof item.answer?.unit === 'string' ? item.answer.unit : undefined;
   return defined({
     prompt: item.prompt,
@@ -134,6 +162,7 @@ export function itemBody(item: ContentItem): ItemBody {
     code: item.code,
     // Only a language the app can caption and read aloud is kept (ProgramLanguageSchema).
     codeLanguage: ProgramLanguageSchema.safeParse(item.code_language).data,
+    diagram: diagramOf(item, diagrams),
   });
 }
 
@@ -249,15 +278,22 @@ export interface ContentMarkScheme {
 
 /**
  * What a human reviewer sees (workstream S2): the whole content item, with its linked mark
- * scheme copied in as mark_scheme_detail. Kept server-side for review batches only.
+ * scheme copied in as mark_scheme_detail and its diagram as diagram_detail. Kept server-side for
+ * review batches only.
  */
 export function reviewSnapshot(
   item: ContentItem,
   schemes: ReadonlyMap<string, ContentMarkScheme>,
+  diagrams?: Diagrams,
 ): Record<string, unknown> {
   const ref = typeof item.mark_scheme_ref === 'string' ? item.mark_scheme_ref : undefined;
   const scheme = ref ? schemes.get(ref) : undefined;
-  return scheme ? { ...item, mark_scheme_detail: scheme } : { ...item };
+  const diagram = diagramOf(item, diagrams);
+  return {
+    ...item,
+    ...(scheme ? { mark_scheme_detail: scheme } : {}),
+    ...(diagram ? { diagram_detail: diagram } : {}),
+  };
 }
 
 /** F54: Postgres takes at most this many parameters ($1 to $65535) in one statement. */
@@ -287,6 +323,7 @@ export async function syncContent(
     topicTrees: ContentTopicTree[];
     items: ContentItem[];
     markSchemes?: ContentMarkScheme[];
+    diagrams?: ContentDiagram[];
     /** content/subjects (F39); when left out, the stored subject views are kept as they are. */
     subjects?: ContentSubject[];
   },
@@ -294,6 +331,7 @@ export async function syncContent(
 ): Promise<{ topics: number; items: number }> {
   const now = options.now ?? new Date();
   const schemes = new Map((content.markSchemes ?? []).map((m) => [m.id, m]));
+  const diagrams = content.diagrams && diagramsById(content.diagrams);
   const topicRows = content.topicTrees.flatMap(flattenTopics);
   const tiers = tierMarks(content.topicTrees);
   const course = courseMarks(content.topicTrees);
@@ -322,7 +360,7 @@ export async function syncContent(
     topicId: item.topic,
     // Content files and the app share the item type names (packages/core ItemTypeSchema).
     type: ItemTypeSchema.parse(item.type),
-    body: itemBody(item),
+    body: itemBody(item, diagrams),
     answer: itemAnswer(item),
     sourceRef: item.source_ref,
     checkedBy: item.checked_by.join(','),
@@ -332,7 +370,7 @@ export async function syncContent(
     tags: item.tags ?? [],
     learningPoint: item.learning_point ?? null,
     expectedSeconds: item.expected_seconds ?? null,
-    reviewSnapshot: reviewSnapshot(item, schemes),
+    reviewSnapshot: reviewSnapshot(item, schemes, diagrams),
     higherOnly: tiers.higherOnly(item),
     ...course(item),
     // W10: when the item became servable; see the update below for later syncs.

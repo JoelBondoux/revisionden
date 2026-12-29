@@ -192,7 +192,8 @@ Shared definitions live in `content/schemas/common.schema.json`.
   CI checks this against the base branch.
 - **Diagrams** (`content/diagrams/`, `diagram.schema.json`): SVG drawn by code from verified
   `data`, with alt text, citations and verification. AI-generated and raster images are refused.
-  Items point at them with `diagram_ref`.
+  Items point at them with `diagram_ref`. Written by `pnpm content:diagrams` from the sets in
+  `scripts/content/diagrams/sets/`; the drawing rules are in `docs/DIAGRAMS.md`.
 - **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
   program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
   for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
