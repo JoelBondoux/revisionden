@@ -598,11 +598,11 @@ the same checks still to run.
 
 **12 draft items, written by hand (2026-12-29)**, in
 `content/items/gcse-chemistry/rates-and-equilibrium/`: DfE-C5.1.4, 5.1.5, 5.1.8 and 5.2.2, three
-each. They replace four drafts from pull request 1131. The owner has not approved them yet. Sourced as
+each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
 chemistry set 1, with the same checks still to run.
 
 - DfE-C5.2.2 states its fact, so those questions rest on the line alone.
-- The other facts are 5 new draft rows (105 to 109), which the owner has not approved yet either.
+- The other facts are 5 new draft rows (105 to 109).
 - That manganese dioxide is a catalyst for hydrogen peroxide is given in the question and has no
   citation yet. The equilibrium rates are made up.
 
