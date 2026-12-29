@@ -40,8 +40,16 @@ skills, reworked from `gcse-fr-adjectives-agreement-01` to `-04`: position, femi
 -al, and comparatives. Eight are typed and four are multiple choice. Sourced, quote-checked and marked as
 set 1. "Mieux" is only offered as a wrong option before a noun, because "c'est mieux" is good French.
 
+## Set 3: pronouns and negatives
+
+**12 draft questions (2026-12-29)** in `content/items/gcse-french/pronouns.json`, three on each of four
+skills, reworked from `gcse-fr-pronouns-negation-01` to `-04`: object pronouns, negatives, "qui", and "y" and
+"en". Eight are typed and four are multiple choice. Sourced, quote-checked and marked as set 1. "Y" and
+"en" are Higher only, from the Higher tier heading they sit under in the DfE annex (page 17); the flag is
+provisional.
+
 ## Still to do
 
-The other 26 kept drafts: pronouns and negation (4), vowel sounds (4), consonants and
+The other 22 kept drafts: vowel sounds (4), consonants and
 liaison (4), present and future (4), perfect and imperfect (4), conditional and imperative (4), word
 families and cognates (2).

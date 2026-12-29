@@ -273,8 +273,8 @@ from the owner-approved formula rows, and atom economy from the owner-approved e
 ## GCSE French (AQA; built from the DfE subject content)
 
 `content/topic-trees/gcse-french-aqa.json` (4 units, 9 topics) and
-two sets of 12 draft questions in `content/items/gcse-french/` (nouns and articles, approved by the
-owner on 2026-12-29, and adjectives, waiting for approval). Record: [`sourcing/gcse-french.md`](sourcing/gcse-french.md). Still `draft`.
+three sets of 12 draft questions in `content/items/gcse-french/` (nouns and articles, approved by the
+owner on 2026-12-29, adjectives, and pronouns and negatives, both waiting for approval). Record: [`sourcing/gcse-french.md`](sourcing/gcse-french.md). Still `draft`.
 
 ## A-Level Computer Science (OCR H446)
 

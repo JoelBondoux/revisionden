@@ -99,6 +99,21 @@
           "id": "gcse-fr-pronouns-negation",
           "title": "Pronouns, negation and relative clauses",
           "spec_ref": ["Fr-Gram-3"],
+          "learning_points": [
+            {
+              "id": "gcse-fr-pronouns-negation-lp-object-pronouns"
+            },
+            {
+              "id": "gcse-fr-pronouns-negation-lp-negatives"
+            },
+            {
+              "id": "gcse-fr-pronouns-negation-lp-qui"
+            },
+            {
+              "id": "gcse-fr-pronouns-negation-lp-y-and-en",
+              "tier": "higher"
+            }
+          ],
           "citations": [
             {
               "source_type": "dfe_subject_content",
@@ -228,5 +243,5 @@
     ]
   },
   "tier_flags": "provisional",
-  "notes": "Target board AQA (8652). Built from the DfE subject content only (Open Government Licence v3.0), as decision 0014 does for the sciences: no AQA document was read, quoted or cited. Drafted in pull request 1131. spec_ref is RevisionDen's own numbering, not a board number. One tree serves Foundation and Higher; no topic is Higher only as a whole. Higher-only learning points are still to be added, so the flags are provisional."
+  "notes": "Target board AQA (8652). Built from the DfE subject content only (Open Government Licence v3.0), as decision 0014 does for the sciences: no AQA document was read, quoted or cited. Drafted in pull request 1131. spec_ref is RevisionDen's own numbering, not a board number. One tree serves Foundation and Higher; no topic is Higher only as a whole. Higher-only learning points are added with the question sets that need them, read from the headings of the DfE annex, and are provisional until a person has checked them."
 }
