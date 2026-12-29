@@ -1,0 +1,770 @@
+[
+  {
+    "id": "gcse-fr-pronouns-negation-0101",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-pronouns-negation-lp-object-pronouns",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Je vois le film” means “I see the film”. Fill the gap to say “I see it”: “Je ___ vois.”",
+    "answer": {
+      "accepted": ["le", "je le vois"]
+    },
+    "marks": 1,
+    "hint": "“Film” is masculine. The word for “it” looks just like the word for “the”.",
+    "explanation": "“Le” replaces a masculine noun and goes before the verb: “Je le vois.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Pronouns (page 11; PDF page 11)",
+        "quote": "Preverbal position of singular direct object pronouns (me, te, vous, le, la) (not juxtaposed with indirect object pronouns)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0102",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-object-pronouns",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“La télé” means “the TV”. How do you say “She is watching it” in French?",
+    "options": ["Elle regarde la.", "Elle le regarde.", "La elle regarde.", "Elle la regarde."],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "“Télé” is feminine. In French, the word for “it” does not go where it goes in English.",
+    "explanation": "“La” replaces a feminine noun. It goes straight before the verb: “Elle la regarde.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Pronouns (page 11; PDF page 11)",
+        "quote": "Preverbal position of singular direct object pronouns (me, te, vous, le, la) (not juxtaposed with indirect object pronouns)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0103",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-object-pronouns",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "Put these words in the right order to say “My friend understands me”: me / comprend / mon ami",
+    "answer": {
+      "accepted": ["mon ami me comprend"]
+    },
+    "marks": 1,
+    "hint": "Start with who is doing the understanding. The word for “me” goes before the verb.",
+    "explanation": "“Me” goes before the verb in French, not after it as in English: “Mon ami me comprend.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Pronouns (page 11; PDF page 11)",
+        "quote": "Preverbal position of singular direct object pronouns (me, te, vous, le, la) (not juxtaposed with indirect object pronouns)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:13Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-01 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0201",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-pronouns-negation-lp-negatives",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap to say “I never eat meat”: “Je ne mange ___ de viande.”",
+    "answer": {
+      "accepted": [
+        "jamais",
+        "je ne mange jamais",
+        "je ne mange jamais de viande",
+        "ne mange jamais"
+      ]
+    },
+    "marks": 1,
+    "hint": "“Pas” would mean “not”. You need the word for “never”.",
+    "explanation": "“Ne … jamais” goes around the verb and means “never”: “Je ne mange jamais de viande.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Negation (page 12; PDF page 12)",
+        "quote": "Syntax of verbal negation with ne…pas, ne…jamais, ne…rien (as equivalent of ‘not verb anything’ and ‘verb nothing’), and ne…personne (as equivalent of ‘not verb anyone/body’ and ‘verb nobody’)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "citation 1: found on page 12 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0202",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-negatives",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What does “Je ne vois personne” mean?",
+    "options": [
+      "I never see anything.",
+      "I do not see anyone.",
+      "I can see one person.",
+      "I do not see anything."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "“Une personne” is a person, but “ne … personne” is a negative.",
+    "explanation": "“Ne … personne” means “not … anyone” or “nobody”, so this means “I do not see anyone.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Negation (page 12; PDF page 12)",
+        "quote": "Syntax of verbal negation with ne…pas, ne…jamais, ne…rien (as equivalent of ‘not verb anything’ and ‘verb nothing’), and ne…personne (as equivalent of ‘not verb anyone/body’ and ‘verb nobody’)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "citation 1: found on page 12 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0203",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-negatives",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap to say “I do nothing on Sundays”: “Je ne fais ___ le dimanche.”",
+    "answer": {
+      "accepted": ["rien", "je ne fais rien", "je ne fais rien le dimanche", "ne fais rien"]
+    },
+    "marks": 1,
+    "hint": "“Pas” means “not” and “jamais” means “never”. Which word means “nothing”?",
+    "explanation": "“Ne … rien” means “nothing” or “not … anything”: “Je ne fais rien le dimanche.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Negation (page 12; PDF page 12)",
+        "quote": "Syntax of verbal negation with ne…pas, ne…jamais, ne…rien (as equivalent of ‘not verb anything’ and ‘verb nothing’), and ne…personne (as equivalent of ‘not verb anyone/body’ and ‘verb nobody’)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "citation 1: found on page 12 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0301",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-pronouns-negation-lp-qui",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“J’ai un frère. Il habite à Paris.” Join the two sentences with one word: “J’ai un frère ___ habite à Paris.” (I have a brother who lives in Paris.)",
+    "answer": {
+      "accepted": [
+        "qui",
+        "qui habite",
+        "j’ai un frère qui habite à Paris",
+        "j'ai un frère qui habite à Paris"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is also the French question word for “who”.",
+    "explanation": "“Qui” means “who” here. It stands for “un frère”, who does the living: “J’ai un frère qui habite à Paris.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Pronouns (page 11; PDF page 11)",
+        "quote": "Use of relative pronoun qui in subject relative clauses",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:16Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0302",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-qui",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What does “une fille qui parle français” mean?",
+    "options": [
+      "Which girl speaks French?",
+      "a girl who is from France",
+      "a girl who speaks French",
+      "The girl speaks French."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "There is no question mark, so “qui” is joining two ideas, not asking something.",
+    "explanation": "“Qui” links “une fille” to what she does: “a girl who speaks French”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Pronouns (page 11; PDF page 11)",
+        "quote": "Use of relative pronoun qui in subject relative clauses",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:16Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0303",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-qui",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap to say “The dog that is sleeping is black”: “Le chien ___ dort est noir.”",
+    "answer": {
+      "accepted": ["qui", "qui dort", "le chien qui dort est noir"]
+    },
+    "marks": 1,
+    "hint": "The missing word is the same for people, animals and things when it comes straight before the verb.",
+    "explanation": "“Qui” can mean “who”, “which” or “that”. Use it when the noun does the action: “Le chien qui dort est noir.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Pronouns (page 11; PDF page 11)",
+        "quote": "Use of relative pronoun qui in subject relative clauses",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:16Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-04 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0401",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-y-and-en",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Je vais à Paris” means “I am going to Paris”. Fill the gap to say “I am going there”: “J’___ vais.”",
+    "answer": {
+      "accepted": ["y", "j’y vais", "j'y vais", "j’y", "j'y"]
+    },
+    "marks": 1,
+    "hint": "It is a single letter that replaces “à” and a place.",
+    "explanation": "“Y” means “there”. It replaces “à” with a place and goes before the verb: “J’y vais.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Pronouns (page 17; PDF page 17)",
+        "quote": "Preverbal use of pronouns y and en",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0402",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-pronouns-negation-lp-y-and-en",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Tu as des frères ?” means “Do you have any brothers?” Which word completes “Oui, j’___ ai deux.” (Yes, I have two of them.)?",
+    "options": ["en", "y", "les", "leur"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "You need the word that means “of them” with a number.",
+    "explanation": "“En” means “of it” or “of them”. French keeps it even where English leaves it out: “J’en ai deux.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Pronouns (page 17; PDF page 17)",
+        "quote": "Preverbal use of pronouns y and en",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-pronouns-negation-0403",
+    "topic": "gcse-fr-pronouns-negation",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-pronouns-negation-lp-y-and-en",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "“Je mange du fromage” means “I eat cheese”. Replace “du fromage” with one word: “J’___ mange.” (I eat some.)",
+    "answer": {
+      "accepted": ["en", "j’en mange", "j'en mange", "j’en", "j'en"]
+    },
+    "marks": 1,
+    "hint": "“Du fromage” starts with a form of “de”. Which small word replaces “de” and a noun?",
+    "explanation": "“En” replaces “du”, “de la”, “de l’” or “des” with a noun: “J’en mange.” “Y” would replace “à” with a place.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Pronouns (page 17; PDF page 17)",
+        "quote": "Preverbal use of pronouns y and en",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 3, 2026-12-29",
+          "at": "2026-12-29T18:36:54Z",
+          "notes": "Reworked from draft gcse-fr-pronouns-negation-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:15Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-pronouns-negation-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:44:31Z",
+          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, asking that 0103 accept a capital letter and a full stop, and that 0401 and 0403 accept the answer typed with “j’”. All were already accepted and are tested. No wording changed."
+        }
+      ]
+    }
+  }
+]

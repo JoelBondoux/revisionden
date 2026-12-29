@@ -1,0 +1,205 @@
+[
+  {
+    "id": "gcse-fr-perfect-imperfect-0501",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-perfect-with-etre",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "A boy says “I went to the cinema”. Fill the gap with one word: “Je ___ allé au cinéma.”",
+    "answer": {
+      "accepted": [
+        "suis",
+        "je suis",
+        "suis allé",
+        "suis alle",
+        "je suis allé",
+        "je suis alle",
+        "je suis allé au cinéma",
+        "je suis alle au cinema"
+      ]
+    },
+    "marks": 1,
+    "hint": "“Aller” does not use “avoir” to make the perfect tense. It uses “être”.",
+    "explanation": "“Aller” makes the perfect tense with “être”, not “avoir”: “Je suis allé au cinéma.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Perfect tense, as equivalent of the English simple past (I walked, he went) and present perfect (I have walked, he has gone)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Written for French set 6: no draft in pull request 1131 tested verbs that take “être”. The quoted DfE line gives the perfect tense and its meaning (“he went”); that these verbs take “être” and agree, the example words and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0502",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-perfect-with-etre",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Which words complete “Elle ___ au parc.” (She went to the park.)?",
+    "options": ["est allée", "est aller", "a allée", "a allé"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "“Aller” makes the perfect tense with “être”, and its past participle matches “elle”.",
+    "explanation": "“Aller” takes “être”, and the past participle adds -e to match “elle”: “Elle est allée au parc.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Perfect tense, as equivalent of the English simple past (I walked, he went) and present perfect (I have walked, he has gone)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Written for French set 6: no draft in pull request 1131 tested verbs that take “être”. The quoted DfE line gives the perfect tense and its meaning (“he went”); that these verbs take “être” and agree, the example words and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-0503",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-perfect-with-etre",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "“Il est arrivé” means “He has arrived”. Fill the gap to say “She has arrived”: “Elle est ___.”",
+    "answer": {
+      "accepted": [
+        "arrivée",
+        "arrivee",
+        "est arrivée",
+        "est arrivee",
+        "elle est arrivée",
+        "elle est arrivee"
+      ]
+    },
+    "marks": 1,
+    "hint": "With “être”, the past participle works like an adjective. What do you add for “elle”?",
+    "explanation": "With “être”, the past participle matches the subject. “Elle” is feminine, so add -e: “Elle est arrivée.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Perfect tense, as equivalent of the English simple past (I walked, he went) and present perfect (I have walked, he has gone)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 6, 2026-12-29",
+          "at": "2026-12-29T19:02:15Z",
+          "notes": "Written for French set 6: no draft in pull request 1131 tested verbs that take “être”. The quoted DfE line gives the perfect tense and its meaning (“he went”); that these verbs take “être” and agree, the example words and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-perfect-imperfect-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:04:56Z",
+          "notes": "Owner approval, 2026-12-29, of all fifteen questions shown in full. No wording changed."
+        }
+      ]
+    }
+  }
+]
