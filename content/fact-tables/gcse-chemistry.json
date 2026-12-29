@@ -4768,6 +4768,191 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-4-001",
+      "draft_row": 105,
+      "topic": "gcse-chemistry-5-1-4",
+      "statement": "Increasing the temperature increases the rate of a reaction, because the particles move faster, so they collide more often and more of the collisions have at least the activation energy.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "9d801a59a3ac1f526bbdf381c70bd0f99ab0841ff00bd7dda2e629b64202d944"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-4-002",
+      "draft_row": 106,
+      "topic": "gcse-chemistry-5-1-4",
+      "statement": "Increasing the concentration of a reactant in solution usually increases the rate of a reaction, because there are more reactant particles in the same volume, so they collide more often.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "d5edaeeea8326c6cae340a816e1432164a6ffc9814225bfc6601fadc90ff4d73"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-4-003",
+      "draft_row": 107,
+      "topic": "gcse-chemistry-5-1-4",
+      "statement": "Increasing the pressure of reacting gases usually increases the rate of a reaction, because the particles are closer together, so they collide more often.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain the effects on rates of reaction of changes in temperature, concentration and pressure in terms of frequency and energy of collision between particles",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "616df48c76825eb1dbc18145e1f95f926c71529bece1ccde1b628af3a5137e55"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-5-001",
+      "draft_row": 108,
+      "topic": "gcse-chemistry-5-1-5",
+      "statement": "Breaking a solid reactant into smaller pieces increases its surface area to volume ratio, so particles collide with its surface more often and the rate of the reaction increases.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain the effects on rates of reaction of changes in the size of the pieces of a reacting solid in terms of surface area to volume ratio",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "22fa04c9e8eb0ab33f153a5cebb963014db55dab75916807e41427874e80b451"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-5-1-8-001",
+      "draft_row": 109,
+      "topic": "gcse-chemistry-5-1-8",
+      "statement": "A catalyst increases the rate of a reaction by providing a different pathway with a lower activation energy, and it is not used up in the reaction.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: The rate and extent of chemical change (page 26)",
+          "quote": "explain catalytic action in terms of activation energy",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:58:07Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 8; the statement is word for word the one shown.",
+            "statement_sha256": "79cbc8a29798c15e356e2c08fa44bd0aab5c20b624e101bf4c334fe9eedaa335"
+          }
+        ]
+      }
     }
   ]
 }

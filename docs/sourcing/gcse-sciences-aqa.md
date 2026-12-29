@@ -589,6 +589,18 @@ the same checks still to run.
   kJ/mol) are given in the questions and have no citation yet. The temperatures are made up. That citric
   acid and sodium hydrogencarbonate react endothermically has no citation yet.
 
+## Chemistry set 8: rates and equilibrium
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/rates-and-equilibrium/`: DfE-C5.1.4, 5.1.5, 5.1.8 and 5.2.2, three
+each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- DfE-C5.2.2 states its fact, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (105 to 109).
+- That manganese dioxide is a catalyst for hydrogen peroxide is given in the question and has no
+  citation yet. The equilibrium rates are made up.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
