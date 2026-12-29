@@ -656,6 +656,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   items in `content/items/gcse-french/nouns-articles.json`, reworked from 4 drafts in pull request 1131,
   waiting for the owner's approval. A missing accent is accepted in typed answers; a wrong article or
   ending is not. Record: `docs/sourcing/gcse-french.md`.
+  - Set 2, adjectives: 12 draft items in `content/items/gcse-french/adjectives.json`, waiting for the
+    owner's approval. `scripts/content/gcse-french-set.mjs` holds the checks every French set runs.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:

@@ -32,8 +32,15 @@ The DfE line gives each rule. The example words, their genders and their meaning
 question needs the owner's approval. A missing accent is accepted ("gateaux"); a wrong article or ending
 is not.
 
+## Set 2: adjectives
+
+**12 draft questions (2026-12-29)** in `content/items/gcse-french/adjectives.json`, three on each of four
+skills, reworked from `gcse-fr-adjectives-agreement-01` to `-04`: position, feminine of -f, plural of
+-al, and comparatives. Eight are typed and four are multiple choice. Sourced, quote-checked and marked as
+set 1. "Mieux" is only offered as a wrong option before a noun, because "c'est mieux" is good French.
+
 ## Still to do
 
-The other 30 kept drafts: adjectives (4), pronouns and negation (4), vowel sounds (4), consonants and
+The other 26 kept drafts: pronouns and negation (4), vowel sounds (4), consonants and
 liaison (4), present and future (4), perfect and imperfect (4), conditional and imperative (4), word
 families and cognates (2).
