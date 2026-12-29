@@ -1,0 +1,288 @@
+[
+  {
+    "id": "gcse-physics-3-4-3-0101",
+    "topic": "gcse-physics-3-4-3",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-4-3-lp-area-under-graph",
+    "expected_seconds": 45,
+    "prompt": "What does the area between the line and the time axis of a velocity-time graph represent?",
+    "options": [
+      "The acceleration of the object",
+      "The average speed of the object",
+      "The displacement of the object",
+      "The resultant force on the object"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Think about what you get when you multiply a velocity by a time.",
+    "explanation": "Velocity multiplied by time gives displacement, so the area between the line and the time axis represents the displacement of the object.",
+    "relies_on": ["gcse-physics-result-area-under-a-velocity-time-graph"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-3-0102",
+    "topic": "gcse-physics-3-4-3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-3-lp-area-under-graph",
+    "expected_seconds": 120,
+    "prompt": "The velocity-time graph for a cyclist on a straight road is a straight line. It rises from 0 m/s at 0 s to 8.0 m/s at 10 s. Calculate the distance the cyclist travels in the 10 s. Give your answer in metres (m).",
+    "answer": {
+      "value": "40",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "0.5*10*8"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for using the area under the graph", "M1 for ½ × 10 × 8.0", "A1 for 40"],
+    "hint": "What shape is the area under the line?",
+    "explanation": "The distance is the area under the line, which is a triangle. Its area is 0.5 × 10 × 8.0 = 40, so the cyclist travels 40 m.",
+    "relies_on": ["gcse-physics-result-area-under-a-velocity-time-graph"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-3-0103",
+    "topic": "gcse-physics-3-4-3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-physics-3-4-3-lp-area-under-graph",
+    "expected_seconds": 150,
+    "prompt": "A tram moves along a straight track. Its velocity-time graph is horizontal at 12 m/s from 0 s to 5.0 s. The line then falls steadily to 0 m/s at 9.0 s. Calculate the total distance the tram travels in the 9.0 s. Give your answer in metres (m).",
+    "answer": {
+      "value": "84",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "12*5+0.5*(9-5)*12"
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for 12 × 5.0",
+      "M1 for ½ × 4.0 × 12",
+      "M1 for adding the two areas",
+      "A1 for 84"
+    ],
+    "hint": "Split the area into a rectangle and a triangle.",
+    "explanation": "The rectangle has an area of 12 × 5.0 = 60. The line falls for 9.0 − 5.0 = 4.0 s, so the triangle has an area of 0.5 × 4.0 × 12 = 24. The total distance is 60 + 24 = 84 m.",
+    "relies_on": ["gcse-physics-result-area-under-a-velocity-time-graph"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-3-0104",
+    "topic": "gcse-physics-3-4-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-3-lp-area-under-graph",
+    "expected_seconds": 60,
+    "prompt": "Two trains, P and Q, move along straight tracks without changing direction. The area under the velocity-time graph is larger for train P than for train Q. The graphs cover the same length of time. Which train travels further?",
+    "answer": {
+      "accepted": [
+        "P",
+        "train P",
+        "it is P",
+        "it is train P",
+        "it's P",
+        "it’s P",
+        "it's train P",
+        "it’s train P",
+        "the train P",
+        "P travels further",
+        "train P travels further",
+        "P travels furthest"
+      ]
+    },
+    "marks": 1,
+    "hint": "What does the area under a velocity-time graph represent?",
+    "explanation": "The area under the graph is equal to the distance travelled, because the trains do not change direction. The area is larger for train P, so train P travels further.",
+    "relies_on": ["gcse-physics-result-area-under-a-velocity-time-graph"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-3-0105",
+    "topic": "gcse-physics-3-4-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-3-lp-area-under-graph",
+    "expected_seconds": 90,
+    "prompt": "The line on an object's velocity-time graph is horizontal, at a velocity greater than zero. What happens to the area under the line as time passes?",
+    "options": [
+      "It stays the same, because the velocity does not change.",
+      "It decreases, because the object is slowing down.",
+      "It stays at zero, because the line has no slope.",
+      "It increases, because the object keeps moving forwards."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "The area represents displacement. Is the object still moving?",
+    "explanation": "The object moves at a constant velocity, so its displacement keeps increasing. The area under the line represents displacement, so the area increases too.",
+    "relies_on": ["gcse-physics-result-area-under-a-velocity-time-graph"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:22:24Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

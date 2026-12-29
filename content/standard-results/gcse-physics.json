@@ -1626,6 +1626,76 @@
       }
     },
     {
+      "id": "gcse-physics-result-free-body-diagrams",
+      "statement": "A free body diagram shows one object on its own, with an arrow for each force that acts on it. Each arrow points in the direction of its force, and a longer arrow shows a larger force. The resultant force is the single force that has the same effect as all the forces on the object acting together. When two forces act in opposite directions along the same line, the resultant force is in the direction of the larger one. When the forces are balanced, the resultant force is zero.",
+      "ask": "What does a free body diagram show?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces (page 35)",
+          "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T20:22:24Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names free body diagrams, resultant forces and balanced forces (page 35) but does not explain them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-area-under-a-velocity-time-graph",
+      "statement": "On a velocity-time graph, the area between the line and the time axis represents displacement. When an object moves in a straight line without changing direction, this is equal to the distance it travels. The area can be found by splitting it into rectangles and triangles.",
+      "ask": "What does the area under a velocity-time graph represent?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces and motion (page 37)",
+          "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T20:22:24Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the enclosed areas in velocity-time graphs (page 37) but does not say what they represent. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

@@ -280,6 +280,21 @@ an allowed host, and its gov.uk release page has the usual Open Government Licen
 manual's own introduction says it may not be copied or shared with unauthorised people and allows
 downloads for personal use only. Do not clear it on the strength of the footer.
 
+## Physics set: forces and graphs
+
+**10 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/forces-and-graphs/`:
+DfE-P2.1.3 (5, Higher only), 3.4.3 (5, Higher only). They replace two drafts (forces-interactions-03 and
+motion-graphs-03) from pull request 1131, which is not merged.
+
+- **Two new definition results** (decision 0008), because the DfE names these ideas (pages 35 and 37) but
+  does not state them: `gcse-physics-result-free-body-diagrams`,
+  `gcse-physics-result-area-under-a-velocity-time-graph`. All are drafts until the owner approves the exact
+  words. All 10 questions rest on them. No question needs a drawing: each diagram or graph is described in
+  words.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics understanding questions: energy transfers
 
 **Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in
