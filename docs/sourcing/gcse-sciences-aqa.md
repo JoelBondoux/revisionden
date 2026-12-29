@@ -461,8 +461,9 @@ the mint experiment's result are made up for the questions.
 Points the owner approved on 2026-12-28 that now rest on verified rows: anxiety is accepted beside
 depression (3-1-3-0102; row 3-1-3-004); a pregnancy test detects a hormone made by the developing
 placenta (3-2-6-0101; row 3-2-6-004); the leaf cuticle is waxy and reduces water loss (3-2-7-0101; row
-3-2-7-003). Still a gap: the cell wall is made of cellulose (3-2-7-0103). The row was dropped because
-no DfE line covers it, so that item cannot be verified yet.
+3-2-7-003). The cell wall is made of cellulose (3-2-7-0103): the row on this alone was dropped
+because no DfE line covers it, but row 5-1-2-002 (2026-12-29) says plants use glucose to build
+cellulose for cell walls, so the item now rests on that.
 
 ## Biology set 8: coordination
 
@@ -470,14 +471,9 @@ no DfE line covers it, so that item cannot be verified yet.
 DfE-B4.1.1 to 4.1.4, three each. The owner approved all 12 on 2026-12-29. Sourced as set 1. The axon length and impulse speeds are made up for
 the question.
 
-Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the
-next batch of fact rows, which still need their source or two-model checks:
-
-- "In bright light, the pupil becomes smaller, reducing the amount of light reaching the retina."
-  (4-1-3-0101)
-- "When the lens of the eye becomes thicker and more curved, it refracts light more strongly."
-  (4-1-3-0102)
-- "Concave lenses cause light rays to spread out (diverge)." (4-1-4-0103)
+Three points the owner approved on 2026-12-29 now rest on verified rows: the pupil becomes smaller in
+bright light (4-1-3-0101; row 4-1-3-006); a thicker, more curved lens refracts light more strongly
+(4-1-3-0102; row 4-1-3-007); concave lenses spread light out (4-1-4-0103; row 4-1-4-004).
 
 ## Biology set 9: photosynthesis
 
@@ -485,14 +481,13 @@ next batch of fact rows, which still need their source or two-model checks:
 DfE-B5.1.1 and 5.1.2, three each, and 5.1.3, four. The owner approved all 10 on 2026-12-29, with a new explanation for 5-1-1-0103 and narrower accepted answers for 5-1-2-0102. Sourced as set 1. The wheat field and the oxygen
 rates are made up for the questions.
 
-Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the next batch of fact rows, which still need their source or two-model checks:
+Three points the owner approved on 2026-12-29 now rest on verified rows: an endothermic reaction takes in
+energy from its surroundings (5-1-1-0102; row 5-1-1-004); some glucose is converted into insoluble
+starch for storage (5-1-1-0103; row 5-1-1-005); glucose is used to build biomass, including cellulose
+for cell walls (5-1-2-0101 and -0103; row 5-1-2-002).
 
-- "An endothermic reaction takes in energy from its surroundings." (5-1-1-0102)
-- "Plants convert some of the glucose made during photosynthesis into insoluble starch for storage." (5-1-1-0103)
-- "Plants use glucose made during photosynthesis to build biomass, including cellulose for cell walls." (5-1-2-0101 and -0103)
-
-**Gap:** DfE-B5.1.4, factors limiting the rate together (Higher only), has no fact rows yet, so it has no
-questions.
+DfE-B5.1.4, factors limiting the rate together (Higher only), now has a fact row (5-1-4-001) but no
+questions yet.
 
 ## Biology calculations set: areas, ratios, percentages and the inverse square law
 
