@@ -386,7 +386,9 @@ A parent only ever sees their own family: another family's student answers 404. 
 holds `<web origin>/link?token=…&family=…`. The passkey relying party is the web app's host
 (`PASSKEY_RP_ID`). Student sessions use the `__Host-rd_student` cookie (HttpOnly, Secure,
 SameSite=Lax) and last 12 hours. Sign-in, device and AI routes are rate limited per address
-(30 and 20 requests a minute) and answer 429 with `Retry-After`.
+(30 and 20 requests a minute) and answer 429 with `Retry-After`. A request body may be at most
+32 KB (128 KB for `POST /v1/review/batches`); a larger one gets 413 `body_too_large` before
+anything parses it (`apps/api/src/body-limit.ts`).
 
 **Error reference codes.** Every error response has a short code in its body
 (`error.ref`, for example `RD-7K2M9Q`, `makeErrorRef` in core). The API logs one line per error

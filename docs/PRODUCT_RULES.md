@@ -544,7 +544,13 @@ with a check constraint). It appears in the family data download. Existing enrol
   metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words;
   F46 adds the GCSE physics units: °C (degrees C, deg C, degrees Celsius), J/kg °C (J/kg°C,
   J/kg/°C, J kg^-1 °C^-1, J per kg per °C), J, kJ, kJ/kg, N, N/kg, N/m, N m (Nm), W, Pa, Hz, A,
-  V, C, Ω, kg m/s and (F49) T for teslas and TWh (terawatt-hours or terawatt hours), each also in words (joules, newtons per kilogram, watts, amps, ohms…);
+  V, C, Ω, kg m/s and (F49) T for teslas and TWh (terawatt-hours or terawatt hours), each also in words
+  (joules, newtons per kilogram, watts, amps, ohms…); m/s may also be `m/sec` or metre(s) or
+  meter(s) per second, km/s may also be `km/sec`, `km per second` or kilometre(s) or kilometer(s)
+  per second, and a counted number of forces `2 force`, `2 contact forces` or
+  `2 vertical forces`; GCSE biology adds µm (μm, um, micrometres, microns), a magnification (unit
+  `times`: `×600`, `x600`, `600x`, `600 times`), a count of
+  chromosomes, and a surface area to volume ratio (unit `cm²/cm³`: `3 cm²`, `3 cm⁻¹`, `3 : 1`) and cm³ per hour (`cm³/h`, `cm³/hour`), fatty acid molecules (`36 fatty acids`), and ng/cm³ (`15 ng/cm³`, `15 ng`, `15 nanograms`);
   one list, `unitSpellings`, serves numeric and short answers). Symbols stay case-sensitive
   (`j` is not J), and a bare `C` is coulombs, never °C. A different unit (`15 cm` when the
   unit is m) or a unit on an item without one stays wrong, with one exception (F51, lead
@@ -769,6 +775,17 @@ Centre at (0, 0). Dashed line y = x."). Exactly one mark is drawn, at the start.
 buttons are EndButtons: at the grid's edge a button is marked ended and keeps focus. The "y = x"
 label and the axis names stay clear of the line, the grid's numbers and the edge in both fonts.
 A13, G11 and G24 are left out: only one item each has an answer inside the grid.
+AP16 adds an outcome grid (`packages/core/src/interactive/outcome-grid.ts`) for P7 (0101, 0105,
+0106), under the same one-topic weak-spot rule and only while drafts are served. The grid holds every
+outcome of the item's two dice, coin and dice, or two spinners; each shows its total, its product or
+both results, worked out from its row and column. The pupil taps outcomes to mark or unmark them. It
+is right when every outcome the item asks for is marked and no other (`judge`). Before Check, Pip only
+counts the marks, the same for right and wrong ones; after a miss the marks stay and Pip gives the
+item's own hint. Solved shows the item's explanation. A marked outcome has a thick border, an
+underline and a tick, never colour alone. The grid is one tab stop, moved with the arrow keys, Home
+and End. Outcomes are at least 44 × 44 px from 390 px wide; at 320 px they stay 44 px tall but are
+narrower. The lesson response carries `outcomeGrid`; nothing is stored per move.
+
 AP15 serves P2 (expected outcomes) on the bar model, under the same one-topic weak-spot rule and
 only while drafts are served: 0101 (a fair dice rolled 120 times, how many 6s), 0103 (a fair coin
 flipped 90 times, how many heads) and 0104 (3 red and 7 blue counters, 50 draws with replacement,

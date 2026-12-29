@@ -177,7 +177,8 @@ function matchesValue(key: NumericKey, value: string, raw: string): boolean {
   if (expected === null) return squash(answer) === squash(value);
   const given = parseNumber(shown?.plain ?? answer);
   if (given === null) return false;
-  return Math.abs(given - expected) <= (key.tolerance ?? 1e-9);
+  // The tiny allowance keeps both ends of a tolerance right: 9.8 - 9.6 comes out just over 0.2.
+  return Math.abs(given - expected) <= (key.tolerance ?? 0) + 1e-9;
 }
 
 // ---------------------------------------------------------------------------------------------

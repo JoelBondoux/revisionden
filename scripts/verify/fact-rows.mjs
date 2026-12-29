@@ -77,8 +77,12 @@ export const factRowPrompt = (row) => ({
     'Is the statement correct at GCSE level, and does it fall under that line?',
 });
 
-function assertProviders(providers) {
-  if (providers.length !== 2) throw new Error('a fact row is checked by exactly two providers');
+// onlyOne: a run may do one of the two checks, for when the other provider is unavailable. The
+// row still needs both before it can be verified (scripts/content/fact-tables.mjs).
+function assertProviders(providers, { onlyOne = false } = {}) {
+  if (providers.length !== (onlyOne ? 1 : 2)) {
+    throw new Error('a fact row is checked by exactly two providers');
+  }
   const names = providers.map((p) => p.provider);
   if (names[0] === names[1]) throw new Error('the two checks must come from different providers');
   if (names.includes(DRAFTING_PROVIDER)) {
@@ -248,11 +252,12 @@ export async function budgetedRun(
     spentBefore = 0,
     onRow = async () => {},
     onCharge = async () => {},
+    onlyOne = false,
   },
 ) {
   if (!isMoney(budget)) throw new Error('the budget must be a number of dollars, zero or more');
   if (!isMoney(spentBefore)) throw new Error('the amount already spent must be a number');
-  assertProviders(providers);
+  assertProviders(providers, { onlyOne });
   for (const p of providers) {
     if (!isLimit(p.maxOutputTokens)) throw new Error(`${toolOf(p)} has no output limit`);
   }

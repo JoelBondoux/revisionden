@@ -73,6 +73,10 @@ Tags: #product #rules #limits #defaults
   `apps/api/src/routes/devices.ts` (`deviceForUnlock`).
 - Rate limits per address: 30 a minute on sign-in and device routes, 20 a minute on AI routes.
   Implemented in `apps/api`.
+- Largest request the API reads: 32 KB, or 128 KB for `POST /v1/review/batches` (reviewers only;
+  batches made from drafts are not affected). Larger is 413 `body_too_large`. This is what keeps
+  zod 3's memory flaw (GHSA-mrhx-c7xc-m3w5, fixed only in zod 4.6.6) out of reach, so do not raise
+  it without upgrading zod. Implemented in `apps/api/src/body-limit.ts`.
 
 ## Subjects
 
@@ -278,19 +282,22 @@ Tags: #product #rules #limits #defaults
 - Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
   in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
   in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). The first table is
-  `content/fact-tables/gcse-biology.json`: 171 rows (12 on the dfe route, 41 official,
-  118 curriculum; the 28 rows with an NHS citation in any role, 14 that rest on the NHS alone and
+  `content/fact-tables/gcse-biology.json`: 206 rows (12 on the dfe route, 48 official,
+  146 curriculum; the 28 rows with an NHS citation in any role, 14 that rest on the NHS alone and
   14 curriculum rows with a partial NHS quote, are `held: true` and can never be used until the solicitor
-  has looked at the NHS terms). The 118 curriculum rows carry both model checks, tied to the
-  row's wording. Every row has a quote-check record: 167 pass; the four rows citing a USGS page
+  has looked at the NHS terms). The 146 curriculum rows carry both model checks, tied to the
+  row's wording. Every row has a quote-check record: 202 pass; the four rows citing a USGS page
   (draft rows 100, 107, 108, 109) fail because that page refuses the tool's fetch (HTTP 403).
   The lead recorded the owner's approval on every row on 2026-12-09 (the owner read draft rows
   1 to 176 in three batches on 2026-12-08, with rows 16, 17, 24, 27, 30, 32, 33, 95, 110 and 138
   in the owner's own wording; each approval is tied to the row's present wording, which was
-  compared word for word with what the owner read). 139 rows are verified; 32 stay draft: the 28
+  compared word for word with what the owner read). Nine rows were added and two reworded (version 2) on
+  2026-12-28 from the owner's reviews of the question sets, with Gemini asked by hand in its app
+  (`gemini:app-by-hand`), and 26 more later that day on the nervous system, reflexes, the eye and
+  photosynthesis (draft rows 186 to 211). 174 rows are verified; 32 stay draft: the 28
   held NHS rows and the four USGS rows. Each
   row keeps its number from the draft list as `draft_row`. The model-check spend record
-  (US$0.8874 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
+  (US$1.1192 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
   `scripts/verify/fact-rows-cli.mjs` now refuses to start without `--ledger <file>`. A
   row has an id `<subject>-fact-...`, a `topic` that is a leaf of that subject's tree, a
   `statement`, a `tier` (a Foundation row is refused on a Higher-only leaf), a `source_route` and
@@ -447,6 +454,15 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics Newton's laws (S8, 2026-12-23): the first and third laws are definition results
+  (decision 0008), `gcse-physics-result-newton-first-law` and `-newton-third-law`, in the words the
+  owner approved on 2026-12-23; the DfE document names the laws but does not state them. Every
+  question on DfE-P3.2.1 or P3.2.4 relies on them. That approval is recorded as a `human-approval`
+  check on each, so both are verified. Do not reword them without the owner.
+- GCSE Physics scalars and vectors (S8, 2026-12-23): `gcse-physics-result-scalars-and-vectors` is a
+  definition result (decision 0008) in the owner's exact words of 2026-12-23; the DfE document names
+  the distinction but does not define it. The owner's sign-off is recorded as a `human-approval`
+  check, so it is verified. Do not reword it without the owner.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
   definition-route standard result: "When an object slows down, its acceleration in the direction
   it is moving is negative. Its deceleration is the size of that acceleration, written as a
@@ -583,8 +599,62 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   - Set 2, energy resources and choosing equations: 13 draft items in
     `content/items/gcse-physics/energy-resources/` on leaves `gcse-physics-1-2-5` (3), `-1-2-6` (4),
     `-1-3-1` (3) and `-2-5-2` (3). The owner approved all 13 on 2026-12-23, a `human-approval`
-    check on each; they stay draft until the rest of the verification pipeline runs. With these,
-    33 of the 123 physics leaves have questions.
+    check on each; they stay draft until the rest of the verification pipeline runs.
+  - Set 3, forces and Newton's laws: 15 draft items in `content/items/gcse-physics/forces/` on
+    leaves `gcse-physics-2-1-1`, `-2-1-4`, `-3-2-1`, `-3-2-3` (Higher) and `-3-2-4`, three each.
+    The owner approved all 15 on 2026-12-27, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these, 38 of the 123 physics leaves have
+    questions.
+  - Set 4a, scalars, vectors and circular orbits: 6 draft items in
+    `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher).
+    The owner approved all 6 on 2026-12-27, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these, 40 of the 123 physics leaves have questions.
+- GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
+  drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on
+  2026-12-27 to fix its science and French questions and leave out its other five subjects). They
+  rest on owner-approved rows of the biology fact table, named in `relies_on_facts` and pinned; the
+  DfE line is cited for the question only. A leaf that needs a held row waits. The physics rules
+  apply: at least 3 questions for each learning point, at most half multiple choice, 1 mark each for
+  those, and a mark scheme for any calculation worth more than 1 mark.
+  - Set 1, cells and cell division: 12 draft items in `content/items/gcse-biology/cells/` on leaves
+    `gcse-biology-1-1-1`, `-1-1-2`, `-1-2-1` and `-1-2-4`, three each. The owner
+    approved all 12 on 2026-12-27, a `human-approval` check on each; they stay draft until the rest
+    of the verification pipeline runs. All four leaves are in Combined Science too, so a Combined pupil gets the same items;
+    no copies are kept under `gcse-combined-science`.
+  - Set 2, cancer, meiosis, enzymes and respiration: 12 draft items in
+    `content/items/gcse-biology/enzymes/` on leaves `gcse-biology-1-2-3`, `-1-2-6`, `-1-3-1` and
+    `-1-3-3`, three each. The owner approved all 12 on 2026-12-27 with wording changes, a
+    `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. All four leaves are in Combined Science too.
+  - Set 3, transport, exchange surfaces, the heart and blood: 12 draft items in
+    `content/items/gcse-biology/transport/` on leaves `gcse-biology-2-1-1`, `-2-2-1`, `-2-3-1` and
+    `-2-3-2`, three each. The owner approved all 12 on 2026-12-27 with changes, a `human-approval`
+    check on each; they stay draft until the rest of the verification pipeline runs. All four leaves are in Combined Science too.
+  - Set 4, plant transport, and substances moved into and out of organisms: 15 draft items in
+    `content/items/gcse-biology/plants/` on leaves `gcse-biology-2-2-2` and `-2-4-1` to `-2-4-4`, three
+    each. The owner approved all 15 on 2026-12-27 with changes, a `human-approval` check on each; they
+    stay draft until the rest of the verification pipeline runs. All five leaves are in Combined Science too. The four draft
+    transpiration rows (2-4-3-001, 2-4-4-003 to -005) are not used. Three points from the owner's review
+    (sucrose, wider stomata, humidity) still need verified rows: see `docs/sourcing/gcse-sciences-aqa.md`.
+  - Set 5, health, infection and the body's defences: 15 draft items in
+    `content/items/gcse-biology/infection/` on leaves `gcse-biology-3-1-1`, `-3-1-2`, `-3-2-1`, `-3-2-3`
+    and `-3-2-4`, three each. The owner approved all 15 on 2026-12-27 with changes, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. All five leaves are in Combined Science
+    too. Vaccines, medicines and named human infections wait: those rows are held (NHS terms).
+  - Set 6, cell processes: 15 draft items in `content/items/gcse-biology/cell-processes/` on leaves
+    `gcse-biology-1-1-3` (separate Biology only), `-1-2-2`, `-1-2-5`, `-1-3-2` and `-1-3-4`, three each,
+    approved by the owner on 2026-12-27 with changes, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs. The last four leaves are in Combined Science too.
+  - Set 7, defences: 18 draft items in `content/items/gcse-biology/defences/` on leaves
+    `gcse-biology-3-1-3` (Combined Science too), `-3-2-7` and `-3-2-8` (separate Biology only), and
+    `-3-2-5`, `-3-2-6` and `-3-2-9` (separate Biology, Higher only), three each, approved by the owner on 2026-12-28 with changes, a `human-approval` check on each; they stay draft until the rest of the verification pipeline runs.
+  - Set 8, coordination: 12 draft items in `content/items/gcse-biology/coordination/` on leaves
+    `gcse-biology-4-1-1` and `-4-1-2` (Combined Science too), and `-4-1-3` and `-4-1-4` (separate Biology
+    only), three each, approved by the owner on 2026-12-29, a `human-approval` check on each; they stay
+    draft until the rest of the verification pipeline runs.
+  - Set 9, photosynthesis: 10 draft items in `content/items/gcse-biology/photosynthesis/` on leaves
+    `gcse-biology-5-1-1` and `-5-1-2` (three each) and `-5-1-3` (four), all in Combined Science too,
+    approved by the owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of
+    the verification pipeline runs.
+  - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
+    file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation
   (find each quantity), whole numbers only, one look-alike family per relation. First relation:
@@ -1988,7 +2058,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
   accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
   ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min; F46 adds the GCSE
-  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); TWh is also terawatt-hours or terawatt hours; F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule); F53 (owner ruling 2026-12-15): a numeric item may set `answer.also_accept` (up to 3 entries of value and note; the validator allows only the exact negative of the stored value, not 0), and a typed answer matching one scores as right in Learn and Test mode, with the note shown and read aloud in Learn mode only (a braking item may accept −4 for a deceleration of 4 this way);
+  physics units °C, J/kg °C, J, kJ, kJ/kg, N, N/kg, N/m, N m, W, Pa, Hz, A, V, C, Ω and kg m/s; F49 adds T (tesla, teslas; lower-case t is not accepted); TWh is also terawatt-hours or terawatt hours; m/s is also m/sec and metre(s) or meter(s) per second; km/s is also km/sec, km per second and kilometre(s) or kilometer(s) per second; a count of `forces` may end in force, contact forces or vertical forces; µm is also μm, um, micrometre(s) and micron(s); a magnification (unit `times`) may be typed `×600`, `x600`, `600x` or `600 times`; `chromosomes` may end a count of them; `fatty acid molecules` may be typed as fatty acids or molecules; `ng/cm³` may be typed as ng or nanograms; a surface area to volume ratio (unit `cm²/cm³`) may be typed as cm², cm⁻¹ or a ratio to 1 (`3 : 1`); cm³ per hour is also cm³/h and cm³/hour; F51: a numeric answer from 0 to 1 with no unit and no form may be typed as a percentage of equal value (`80%` for 0.8, judged as 0.80; plain `80` stays wrong; core `percentAsDecimal`); signed answers (lead ruling 2026-12-15): the wording carries the sign and marking is strict (a braking question asks for "the deceleration", stored positive; where direction matters the stored answer is negative and the size alone is wrong; no global either-sign rule); F53 (owner ruling 2026-12-15): a numeric item may set `answer.also_accept` (up to 3 entries of value and note; the validator allows only the exact negative of the stored value, not 0), and a typed answer matching one scores as right in Learn and Test mode, with the note shown and read aloud in Learn mode only (a braking item may accept −4 for a deceleration of 4 this way);
   symbols case-sensitive, bare C is coulombs, never °C). `answer.kind: "hex"`
   (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
@@ -2671,6 +2741,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   part: 20" and so on. On every share bar a share worth the asked share's value is right (either
   coin share), the tapped share is the one marked, and which parts belong to which share shows only
   after the split passes Check. A fair split with parts that are not whole is not a miss.
+- AP16 adds outcome grids for P7 (0101, 0105, 0106), draft serving only, same one-topic weak-spot
+  rule: the pupil marks every outcome the question asks for. Pip only counts marks before Check.
 - AP14 adds transformations for G7 (0101, 0104, 0108) and G8 (0101, 0103, 0105) to the line
   plotter's point puzzle, draft serving only: the pupil moves the point from a labelled Start mark
   to its image; the centre and a named mirror line (y = x) are drawn. Only the final position is

@@ -42,11 +42,51 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   minutes: { after: ['minutes', 'minute', 'mins', 'min'] },
   hours: { after: ['hours', 'hour', 'hrs', 'hr', 'h'] },
   'km/h': { after: ['km/h', 'kph', 'km per hour'] },
-  'm/s': { after: ['m/s', 'metres per second'] },
+  'm/s': {
+    after: [
+      'm/s',
+      'm/sec',
+      'metres per second',
+      'metre per second',
+      'meters per second',
+      'meter per second',
+    ],
+  },
+  'km/s': {
+    after: [
+      'km/s',
+      'km/sec',
+      'km per second',
+      'kilometres per second',
+      'kilometre per second',
+      'kilometers per second',
+      'kilometer per second',
+    ],
+  },
   // F25: more units content uses, as pupils spell them. Symbols are case-sensitive (mL listed).
   ...same(['°', 'degrees'], ['°', 'degrees', 'degree', 'deg']),
   ...same(['ml'], ['ml', 'mL', 'millilitres', 'millilitre', 'milliliters', 'milliliter']),
   ...same(['mg'], ['mg', 'milligrams', 'milligram']),
+  // Asked as "how many nanograms in each cm³", so nanograms alone are right too.
+  ...same(
+    ['ng/cm³'],
+    [
+      'ng/cm³',
+      'ng/cm3',
+      'ng/cm^3',
+      'ng per cm³',
+      'ng per cm3',
+      'ng per cm^3',
+      'ng cm⁻³',
+      'ng cm^-3',
+      'nanograms per cubic centimetre',
+      'nanograms per cm³',
+      'nanograms per cm3',
+      'ng',
+      'nanograms',
+      'nanogram',
+    ],
+  ),
   ...same(['%'], ['%', 'percent', 'per cent']),
   ...same(['days'], ['days', 'day']),
   ...same(['n/m²', 'n/m^2'], ['N/m²', 'newtons per square metre', 'newtons per square meter']),
@@ -96,6 +136,62 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   ...same(['kg m/s'], ['kg m/s', 'kgm/s', 'kg·m/s']),
   // F49: magnetic flux density (S8 #907). T is case-sensitive: a lower-case t is not a tesla.
   ...same(['t'], ['T', 'teslas', 'tesla']),
+  // S8's counting questions ("How many of these are contact forces?"): the number, then the noun.
+  ...same(['forces'], ['forces', 'force', 'contact forces', 'vertical forces']),
+  // GCSE biology: a length in micrometres, typed with either Greek letter ("µ" or "μ") or a u.
+  ...same(
+    ['µm', 'μm'],
+    [
+      'µm',
+      'μm',
+      'um',
+      'micrometres',
+      'micrometre',
+      'micrometers',
+      'micrometer',
+      'microns',
+      'micron',
+    ],
+  ),
+  // GCSE biology: surface area to volume ratio. The same number may be typed per cm (cm⁻¹), as the
+  // area for each 1 cm³ (cm²), or as a ratio to 1 (3 : 1).
+  ...same(
+    ['cm²/cm³', 'cm^2/cm^3'],
+    [
+      'cm²/cm³',
+      'cm² per cm³',
+      'cm²',
+      'cm⁻¹',
+      'cm^-1',
+      'cm-1',
+      'per cm',
+      '/cm',
+      ': 1',
+      ':1',
+      'to 1',
+    ],
+  ),
+  // GCSE biology: a rate of water uptake.
+  ...same(
+    ['cm³ per hour', 'cm^3 per hour', 'cm³/h', 'cm^3/h'],
+    [
+      'cm³ per hour',
+      'cm³/hour',
+      'cm³/hr',
+      'cm³/h',
+      'cm³ h⁻¹',
+      'cm³ h^-1',
+      'cubic centimetres per hour',
+      'cubic centimeters per hour',
+    ],
+  ),
+  // A magnification of 600 is usually written ×600.
+  times: { before: ['×', 'x', 'X'], after: ['times', '×', 'x', 'X'] },
+  ...same(['chromosomes'], ['chromosomes', 'chromosome']),
+  ...same(
+    ['fatty acid molecules'],
+    ['fatty acid molecules', 'fatty acid molecule', 'fatty acids', 'fatty acid', 'molecules'],
+  ),
   // S8's UK electricity questions, whose prompts say "terawatt-hours (TWh)".
   ...same(['twh'], ['TWh', 'terawatt-hours', 'terawatt-hour', 'terawatt hours', 'terawatt hour']),
 };
