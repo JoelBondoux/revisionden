@@ -2715,6 +2715,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP12 adds a place-value slider for N2, draft serving only: 0013 (0.3 × 0.2), 0009 (3.7 × 0.64)
   and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
   through seven columns. A18 and N2 0008 are not in it.
+- AP17 adds a frequency tree for P9 (conditional probability), draft serving only: 0101, 0116 and 0117. The pupil fills six boxes under the given whole group (Fewer, More or a slider; live sums),
+  then taps the boxes the question chooses from; any picks covering exactly that group are right.
+  After Check, Pip names the first split that does not come to its box, or the box to look at again.
+  The item's explanation closes the puzzle; the probability itself is not typed.
 - Puzzle items are never marked questions (AP-sources, after AP15): while drafts are served, one
   shared list (core `puzzleSources()`, built from every puzzle's data) plus balance steps and
   area-model pilot steps is left out of every path that picks a marked question: topic, unit and
@@ -2723,7 +2727,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   locked. Exceptions: flashcards keep theirs (a pupil may already be learning the card); a 5-a-day
   set already made keeps what it was given; an answer to a question already given is still
   accepted. Drafts off (production) is unchanged. A lesson left short serves what is left, and
-  look-alikes are spread after the puzzle items are taken out. 23 of the 69 puzzle sources are
+  look-alikes are spread after the puzzle items are taken out. 23 puzzle sources are
   flashcards: they stay in the deck but no longer appear in lessons or new 5-a-day sets while
   drafts are on. With drafts on, these puzzle topics' lessons drop below 10 questions when their
   puzzle is not shown (more questions wanted): with a maths engine, A5, A8, A10, N1, N11, N15,

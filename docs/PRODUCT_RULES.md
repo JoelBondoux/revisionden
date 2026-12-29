@@ -792,6 +792,21 @@ after the split has passed Check, so a right split looks and reads the same as a
 Check (N11 0005's given amount shows from the start, at every split); part values shrink to fit
 their part, so a three-digit value at 200% text stays whole on one line; and the value row keeps
 "Lower" and "Higher" whole, the slider dropping to its own line.
+AP17 adds a frequency tree for P9 (conditional probability), under the same one-topic weak-spot
+rule and only while drafts are served: 0101 (a club's chess players), 0116 (adults and children in
+a survey) and 0117 (French and Spanish students). The top box holds the whole group (the prompt's
+own number, or its two parts put together) and is given; the other six start at 0. The pupil taps
+a box and sets its number with Fewer, More or the slider, from 0 to the whole group, and each split
+shows its live sum ("9 + 18 = 27"). Nothing is judged before Check. Check then says, from the top
+down, the first split that does not come to its box ("Girls: 30. Chess and no chess: 9 + 18 =
+27."), or, when every split fits, the first box whose number is not the question's; what was filled
+in stays. The second step asks the pupil to tap every box the question chooses from. Any picks that
+cover exactly that group are right ("Children" is as right as both of the children's boxes), the
+whole group can be picked and is a miss, and a miss keeps the picks and shows the item's hint. Pip
+names what is picked, never whether it is right, before Check. A picked box has a thick border and
+a tick, not only a colour. The solved puzzle shows the item's own explanation; the pupil does not
+type the probability. In a narrow card or at large text sizes the two parts stack, each above its
+own two boxes.
 A puzzle's items are never marked questions while puzzles are served (drafts on): one shared list
 of every puzzle's sources (core `puzzleSources()`, built from the puzzle data, so a new puzzle
 cannot be missed), plus balance steps and area-model pilot steps, is left out of every path that

@@ -17,6 +17,7 @@ const puzzles = {
   'line plotter': ['a8', '.line-plotter', { linePlotter: { topic: 'a8', hints } }],
   'move cards': ['a21', '.move-cards', { moveCards: { topic: 'a21', hints } }],
   'number line': ['n1', '.number-line', { numberLine: { topic: 'n1', hints } }],
+  'frequency tree': ['p9', '.frequency-tree', { frequencyTree: { topic: 'p9', hints } }],
   'factor grid': ['a4', '.factor-grid', { factorGrid: true }],
 } as const;
 

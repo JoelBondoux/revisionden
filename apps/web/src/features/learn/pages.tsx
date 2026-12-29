@@ -55,6 +55,7 @@ export function TopicLessonPage() {
           linePlotter={lesson.data.linePlotter}
           barModel={lesson.data.barModel}
           numberLine={lesson.data.numberLine}
+          frequencyTree={lesson.data.frequencyTree}
           items={lesson.data.items}
           draftContent={lesson.data.draftContent}
           factorGrid={lesson.data.factorGrid}

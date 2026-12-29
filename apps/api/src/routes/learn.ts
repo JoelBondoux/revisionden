@@ -17,6 +17,7 @@ import {
   INTERACTIVE_PILOT_TAG,
   balance,
   numberLine,
+  frequencyTree,
   barModel,
   linePlotter,
   moveCards,
@@ -375,6 +376,31 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
             items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
             draftContent: true,
             numberLine: { topic: lineTopic, hints },
+          });
+        }
+      }
+      // AP17: draft frequency trees open a weak topic's lesson, using its source items directly.
+      const treeTopic = config.serveDraftContent
+        ? frequencyTree.treeTopicOf(query.topicId)
+        : undefined;
+      if (
+        treeTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = frequencyTree.lessons[treeTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = marked;
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            frequencyTree: { topic: treeTopic, hints: hints as [string, string, string] },
           });
         }
       }

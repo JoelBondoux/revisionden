@@ -13,6 +13,7 @@ import {
   INTERACTIVE_PILOT_TAG,
   TopicMapSchema,
   barModel,
+  frequencyTree,
   localDate,
   numberLine,
 } from '@revisionden/core';
@@ -478,6 +479,12 @@ describe("a puzzle branch leaves out other puzzles' sources too", () => {
   for (const [branch, topicId, field, sources] of [
     ['bar-model', 'gcse-maths-h-r5', 'barModel', barModel.shownSources('gcse-maths-h-r5')],
     ['number-line', 'gcse-maths-h-n1', 'numberLine', numberLine.shownSources('gcse-maths-h-n1')],
+    [
+      'frequency-tree',
+      'gcse-maths-h-p9',
+      'frequencyTree',
+      frequencyTree.shownSources('gcse-maths-h-p9'),
+    ],
   ] as const)
     it(`the ${branch} branch`, async () => {
       const branchTree: ContentTopicTree = {
