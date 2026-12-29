@@ -314,6 +314,19 @@ quote.
 - Named ways to make a particular machine more efficient (DfE-P1.2.4).
 - Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
 
+## Physics set: space
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/space/`: DfE-P10.1.2 (4,
+Higher only), 10.1.3 (4), 10.2.1 (5). They replace four drafts (space-physics-01 to -04) from pull request
+1131, which is not merged.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 45) but does not
+  state them: `gcse-physics-result-circular-orbits`, `gcse-physics-result-life-of-a-stable-star`,
+  `gcse-physics-result-red-shift-and-the-big-bang`. The owner approved all 13 questions and the exact words
+  of all three definitions on 2026-12-29; the definitions stay drafts until the quote check has been run.
+  Eleven of the 13 questions rest on them. All three topics are separate-only. Two questions on 10.1.3 rest
+  on the DfE line itself.
+
 ## Physics set: atoms and radioactivity
 
 **14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/atoms-and-radioactivity/`:

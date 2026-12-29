@@ -564,6 +564,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
   planet is named, because a planet's value would be a new fact needing its own source. The
   units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
+- GCSE Physics space (S8, 2026-12-29): 13 draft items in `content/items/gcse-physics/space/` on DfE-P10.1.2
+  (4, Higher only), 10.1.3 (4), 10.2.1 (5), reworked from pull request 1131. The owner approved all 13
+  and the three definition results behind them on 2026-12-29; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-circular-orbits`, `gcse-physics-result-life-of-a-stable-star`,
+  `gcse-physics-result-red-shift-and-the-big-bang`. The quote checker still has to be run on them.
 - GCSE Physics efficiency questions (S8, 2026-12-15): efficiency = output energy transfer ÷
   input energy transfer on leaf `gcse-physics-1-2-4`, asked three ways (3 templates, 15 draft
   items, family `efficiency-three-ways`), relying on `gcse-physics-result-efficiency`. The
