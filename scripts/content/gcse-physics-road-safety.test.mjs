@@ -220,3 +220,19 @@ test('the physics road safety mark schemes add up, and every sum written out is 
   }
   assert.ok(sums > 0);
 });
+
+// The owner's rule: no two questions may feel the same, here or in the motion sets before it.
+test('no two physics motion or road safety questions open the same way', () => {
+  const items = content.items
+    .map(({ data }) => data)
+    .filter((i) => /^gcse-physics-3-(1-[1-4]|3-[1-3]|4-1)$/.test(i.topic) && !i.template);
+  assert.ok(items.length > setItems().length);
+  const openings = items.map((i) => i.prompt.split(' ').slice(0, 4).join(' '));
+  assert.equal(new Set(openings).size, items.length, openings.join('\n'));
+});
+
+// The Highway Code fact must be recalled, so only its own question may state or hint at it.
+test('no other physics road safety question gives away the wet road answer', () => {
+  for (const i of setItems().filter((q) => q.id !== 'gcse-physics-3-3-2-0102'))
+    assert.doesNotMatch(`${i.prompt} ${i.hint} ${i.options ?? ''}`, /wet|rain|double/i, i.id);
+});

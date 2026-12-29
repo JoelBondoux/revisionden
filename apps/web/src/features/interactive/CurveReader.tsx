@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { EndButton } from './EndButton';
+import { useOnePointer } from './drag';
 import { curveReader, linePlotter } from '@revisionden/core';
 import { PlotHeader, type Props } from './plot-parts';
 
@@ -39,7 +41,7 @@ function Graph({
 }) {
   const { sx, sy } = scale(task);
   const svg = useRef<SVGSVGElement>(null);
-  const dragging = useRef(false);
+  const one = useOnePointer();
   function at(event: PointerEvent<SVGSVGElement>) {
     const box = svg.current?.getBoundingClientRect();
     if (!box || !box.width || !drag) return;
@@ -58,14 +60,12 @@ function Graph({
       viewBox={`0 0 ${W} ${H}`}
       aria-hidden="true"
       onPointerDown={(event) => {
-        if (!drag) return;
-        dragging.current = true;
-        event.currentTarget.setPointerCapture?.(event.pointerId);
+        if (!drag || !one.start(event)) return;
         at(event);
       }}
-      onPointerMove={(event) => dragging.current && at(event)}
-      onPointerUp={() => (dragging.current = false)}
-      onPointerCancel={() => (dragging.current = false)}
+      onPointerMove={(event) => one.owns(event) && at(event)}
+      onPointerUp={one.end}
+      onPointerCancel={one.end}
     >
       {steps(task.x.min, task.x.max, task.x.grid).map((n) => (
         <line
@@ -301,23 +301,19 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
         </div>
         {!done && stage === 'slide' && (
           <div className="plot-moves" role="group" aria-label={ui.slide}>
-            <button type="button" onClick={() => slide(at - 1)} disabled={at === 0}>
+            <EndButton end={at === 0} onPress={() => slide(at - 1)}>
               {ui.left}
-            </button>
-            <button
-              type="button"
-              onClick={() => slide(at + 1)}
-              disabled={at === task.xs.length - 1}
-            >
+            </EndButton>
+            <EndButton end={at === task.xs.length - 1} onPress={() => slide(at + 1)}>
               {ui.right}
-            </button>
+            </EndButton>
           </div>
         )}
         {!done && stage === 'read' && (
           <div className="plot-moves curve-set">
-            <button type="button" onClick={() => set(level - 1)} disabled={level === 0}>
+            <EndButton end={level === 0} onPress={() => set(level - 1)}>
               {ui.lower}
-            </button>
+            </EndButton>
             <input
               type="range"
               aria-label={ui.reading}
@@ -328,9 +324,9 @@ export function CurvePuzzle({ lesson, index, next, task }: Props & { task: Task 
               value={level}
               onChange={(event) => set(Number(event.target.value))}
             />
-            <button type="button" onClick={() => set(level + 1)} disabled={level === ys.length - 1}>
+            <EndButton end={level === ys.length - 1} onPress={() => set(level + 1)}>
               {ui.higher}
-            </button>
+            </EndButton>
           </div>
         )}
       </div>

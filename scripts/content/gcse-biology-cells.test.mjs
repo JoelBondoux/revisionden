@@ -1,0 +1,46 @@
+import { testBiologySet } from './gcse-biology-set.mjs';
+
+testBiologySet({
+  name: 'cells',
+  approved: true,
+  counts: {
+    'gcse-biology-1-1-1': 3,
+    'gcse-biology-1-1-2': 3,
+    'gcse-biology-1-2-1': 3,
+    'gcse-biology-1-2-4': 3,
+  },
+  keys: {
+    'gcse-biology-1-1-1-0101': [1, 'A bacterial cell'],
+    'gcse-biology-1-1-1-0102': [1],
+    'gcse-biology-1-1-1-0103': [1, 'Cell X needs more energy than cell Y.'],
+    'gcse-biology-1-1-2-0101': [1, 'It has a higher resolution and a higher magnification.'],
+    'gcse-biology-1-1-2-0102': [2, '600'],
+    'gcse-biology-1-1-2-0103': [3, '2'],
+    'gcse-biology-1-2-1-0101': [1, 'Replacing damaged skin cells'],
+    'gcse-biology-1-2-1-0102': [1, '46'],
+    'gcse-biology-1-2-1-0103': [2, '16'],
+    'gcse-biology-1-2-4-0101': [1, 'They can form fewer types of cell.'],
+    'gcse-biology-1-2-4-0102': [1],
+    'gcse-biology-1-2-4-0103': [1],
+  },
+  sums: {
+    'gcse-biology-1-1-2-0102': ([image, real]) => image / real,
+    'gcse-biology-1-1-2-0103': ([image, magnification, , perMm]) => (image / magnification) * perMm,
+    'gcse-biology-1-2-1-0102': ([chromosomes]) => chromosomes,
+    'gcse-biology-1-2-1-0103': ([rounds]) => 2 ** rounds,
+  },
+  wording: {
+    'gcse-biology-1-1-1-0101': 'f8dff087d4a0',
+    'gcse-biology-1-1-1-0102': 'a308c181248f',
+    'gcse-biology-1-1-1-0103': '2b67d62ae9b4',
+    'gcse-biology-1-1-2-0101': 'af1fc95cf533',
+    'gcse-biology-1-1-2-0102': 'a597dd2f8dd6',
+    'gcse-biology-1-1-2-0103': '0191fdde2e86',
+    'gcse-biology-1-2-1-0101': '80c385de6c62',
+    'gcse-biology-1-2-1-0102': '4cec4f8b1e3f',
+    'gcse-biology-1-2-1-0103': '969d3856a654',
+    'gcse-biology-1-2-4-0101': '3210a520f91c',
+    'gcse-biology-1-2-4-0102': 'f60187dd3da5',
+    'gcse-biology-1-2-4-0103': '2afcec361428',
+  },
+});

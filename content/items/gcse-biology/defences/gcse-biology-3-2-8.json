@@ -1,0 +1,232 @@
+[
+  {
+    "id": "gcse-biology-3-2-8-0101",
+    "topic": "gcse-biology-3-2-8",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-2-8-lp-chemical-plant-defences",
+    "expected_seconds": 45,
+    "prompt": "Some plants make antimicrobial substances. How do these substances help to protect the plants?",
+    "options": [
+      "They kill microorganisms or stop them growing.",
+      "They attract insects that pollinate the flowers.",
+      "They make the cuticle of each leaf thicker.",
+      "They help the roots to take in more water."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Split the word up: “anti” means against.",
+    "explanation": "Antimicrobial substances are a chemical defence. They act against microorganisms, including some that cause disease.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-8-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe chemical plant defence responses (including antimicrobial substances)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-8-001": "5b9b75da9ba06fa5f654213e14e481fc1b98ed86d5c3d3784fe477722938ed7c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:11Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-8-0102",
+    "topic": "gcse-biology-3-2-8",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-2-8-lp-chemical-plant-defences",
+    "expected_seconds": 45,
+    "prompt": "A plant makes a substance that harms animals that eat its leaves, so animals leave the plant alone. What is a harmful substance like this called?",
+    "answer": {
+      "accepted": [
+        "poison",
+        "the poison",
+        "it is poison",
+        "it's poison",
+        "it’s poison",
+        "its poison",
+        "toxin",
+        "the toxin",
+        "it is toxin",
+        "it's toxin",
+        "it’s toxin",
+        "its toxin",
+        "a poison",
+        "a toxin",
+        "it is a poison",
+        "it is a toxin",
+        "poisons",
+        "toxins",
+        "poisonous",
+        "it is poisonous",
+        "a poisonous substance",
+        "poisonous substance",
+        "toxic",
+        "it is toxic",
+        "a toxic substance",
+        "toxic substance"
+      ]
+    },
+    "marks": 1,
+    "hint": "You might see a warning about this on a bottle with a skull symbol.",
+    "explanation": "Some plants make poisons that deter animals from eating them. This is a chemical defence.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-8-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe chemical plant defence responses (including antimicrobial substances)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-8-002": "e8aeb4f0b3955598f8c9502e27b7d4f72b4e7b803874dcc5c3105b4fbbb43e8e"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:13Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-8-0103",
+    "topic": "gcse-biology-3-2-8",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-8-lp-chemical-plant-defences",
+    "expected_seconds": 75,
+    "prompt": "A student puts two paper discs on a plate of growing bacteria. One disc was soaked in mint extract and the other in water. Two days later, there is a clear area with no bacteria around the mint disc only. What does this suggest?",
+    "options": [
+      "The water contains an antimicrobial substance.",
+      "The bacteria use the mint extract as food.",
+      "The mint extract contains an antimicrobial substance.",
+      "The mint plant is protected by a waxy cuticle."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "What must have happened to the bacteria in the clear area? Why was the water disc used?",
+    "explanation": "No bacteria grew near the mint extract, but they grew next to the water disc. This suggests that the mint extract contains an antimicrobial substance.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-8-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe chemical plant defence responses (including antimicrobial substances)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-8-001": "5b9b75da9ba06fa5f654213e14e481fc1b98ed86d5c3d3784fe477722938ed7c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T23:16:07Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T23:16:16Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-28",
+          "at": "2026-12-28T01:18:33Z",
+          "notes": "The product owner read all eighteen questions in full, gave exact changes, and approved the set with them on 2026-12-28. The changes are applied as given."
+        }
+      ]
+    }
+  }
+]

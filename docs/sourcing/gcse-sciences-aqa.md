@@ -280,6 +280,118 @@ an allowed host, and its gov.uk release page has the usual Open Government Licen
 manual's own introduction says it may not be copied or shared with unauthorised people and allows
 downloads for personal use only. Do not clear it on the strength of the footer.
 
+## Physics understanding questions: energy transfers
+
+**Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in
+`content/items/gcse-physics/energy/`: DfE-P1.2.1 (3), 1.2.2 (3), 1.2.3 (6, three for each of its two
+learning points) and 1.2.4 (3 Higher questions; calculating efficiency itself is for both tiers). Most rest on the DfE GCSE text itself. The lead cleared one
+more source the same day, on gov.uk under the Open Government Licence v3.0: **"Retrofit Internal Wall
+Insulation: Guide to Best Practice"** (September 2021, glossary, page 3). It is for insulation only:
+insulation that is missing, thinner or a better conductor in one place means more heat loss there.
+Ask about heat loss, never the rate of cooling. Each part of the glossary entry is its own exact
+quote.
+
+**Gaps, no source yet, so no questions:**
+
+- Bare wall thickness and the rate at which a building cools (rest of DfE-P1.2.3). The source above
+  covers insulation only.
+- Named ways to make a particular machine more efficient (DfE-P1.2.4).
+- Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
+
+## Physics set 2: energy resources and choosing equations
+
+**13 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`
+(DfE-P1.2.5, 1.2.6, 1.3.1 and 2.5.2). The calculations rest on the DfE GCSE text. The lead cleared
+these gov.uk documents the same day, all under the Open Government Licence v3.0:
+
+- **National Planning Policy Framework** (August 2026, glossary, page 114): what renewable energy is.
+  Ask which source fits the definition. Biomass is not the thing being tested.
+- **National Policy Statement for Energy, EN-1** (December 2025, pages 32 and 37): wind and solar need
+  other supply alongside them, and nuclear is continuous. Facts about supply only, never which source
+  is best. Leave wave power out, because the next sentence ties it to the wind. The nuclear
+  sentence (paragraph 3.3.51, page 37) is cited as two exact quotes, because the PDF splits the
+  word "provides" between them and one longer quote only nearly matches.
+- **UK Energy in Brief 2025** (page 29): generation by fuel. Every question names the UK and the year
+  and gives the figures. The figures were checked by eye against the table in the PDF.
+- **Digest of UK Energy Statistics 2026, chapter 6** (page 9): for 2016 only, lower wind speeds, sun
+  hours and rainfall kept renewable output flat although capacity grew.
+
+- **Electricity statistics: Technical information & methodologies** (DESNZ, January 2026, section
+  1.2.1, page 5): coal, oil and gas are fossil fuels, which cannot be replenished. For nuclear it
+  says "Low carbon includes all forms of renewable generation, plus nuclear generation", which counts
+  nuclear separately from renewables but does not call it non-renewable. Cited for why the wrong
+  options in `gcse-physics-1-2-5-0101` do not fit.
+
+1 N m = 1 J follows from the approved work done equation (force in N × distance in m gives J).
+
+**Gaps, no source yet, so no questions:**
+
+- That fossil fuels or nuclear fuel will run out.
+- A source that calls nuclear fuel "non-renewable" in so many words.
+- What each source is used for besides electricity (transport, heating).
+- That the tides are predictable. EN-1 page 38 says only "relatively predictable", so no question
+  uses it.
+
+## Physics understanding, set 3: forces and Newton's laws (2026-12-23)
+
+15 draft questions, written by hand, in `content/items/gcse-physics/forces/`: DfE-P2.1.1 (3), P2.1.4 (3),
+P3.2.1 (3), P3.2.3 (3, Higher) and P3.2.4 (3). Eight are multiple choice. No paid model check was run.
+
+- **Newton's first and third laws.** The DfE document names both (pages 36 and 37) but states
+  neither. No official source we may use states them well enough: the key stage 3 programme of
+  study does not say "resultant". So each is a definition result (decision 0008),
+  `gcse-physics-result-newton-first-law` and `gcse-physics-result-newton-third-law`, resting on
+  the DfE bullet that names it. The owner approved both wordings on 2026-12-23; that
+  approval is recorded on each, so both are verified.
+- **Non-contact forces:** the key stage 3 programme of study (page 11) lists gravity, magnets and
+  static electricity. The DfE bullet names friction and the normal contact force as contact forces.
+- **Friction and air resistance:** the key stage 3 programme of study, page 10 (not page 11).
+- **Inertial mass:** the DfE bullet runs over two pages, so it is cited as two exact quotes (pages
+  36 and 37). It gives inertial mass as force over acceleration.
+
+**Gap, no source yet, so no question:** that a force arrow shows size and direction. The DfE
+bullet only says "represent such forces as vectors".
+
+## Physics set 4a: scalars, vectors and circular orbits
+
+**6 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.1
+(3) and 3.1.3 (3, Higher).
+
+**Scalars and vectors** are a definition result (decision 0008),
+`gcse-physics-result-scalars-and-vectors`, because the DfE names the distinction (page 36) but does not
+define it. The owner settled the exact words on 2026-12-23, and that sign-off is recorded, so it is
+verified. DfE-P3.1.1 rests on it, and so do the questions about changing velocity in a
+circular orbit (3.1.3). The DfE states that motion in a circular orbit has "constant speed but changing
+velocity (qualitative only)", so no question on it asks for a calculation (lead ruling, 2026-12-27).
+
+## Physics set 4b: describing motion
+
+**12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/motion/`: DfE-P3.1.2
+(6, three for each of its two learning points), 3.1.4 (3) and 3.4.1 (3). The owner approved all 12 on
+2026-12-29. The calculations rest on the
+DfE GCSE text. The DfE names the values to recall in 3.1.2 but does not give them, so the lead
+cleared these three documents the same day:
+
+- **Free fall, about 9.8 m/s²: Rail Accident Investigation Branch, "Derailment of a freight train at
+  Carrbridge, Badenoch and Strathspey, 4 January 2010", Report 03/2011** (footnote 17, page 24).
+  © Crown copyright 2011. Its own terms, page 2: "You may re-use this document/publication (not
+  including departmental or agency logos) free of charge in any format or medium. You must re-use it
+  accurately and not in a misleading context. The material must be acknowledged as Crown copyright
+  and you must give the title of the source publication." The footnote is the report's own text, not
+  third-party material. 9.81 and 10 are also marked right, and 9.8 and 10 are never rival options.
+- **Walking, about 1.3 m/s: Department for Transport, "Journey Time Statistics: Notes and
+  Definitions"** (2019, page 5, 4.8 km/h). The figure is an assumption used in modelling, not a
+  measurement. Open Government Licence v3.0 from the gov.uk site terms; the PDF prints no licence.
+- **Cycling, about 4.5 to 6.7 m/s: Department for Transport, "Cycle Infrastructure Design", LTN 1/20**
+  (paragraph 5.1.2, PDF page 39, printed page 40, 10 to 15 mph in towns). Open Government Licence
+  v3.0. Cited as two exact quotes, because the sentence is split across a line.
+
+**Not allowed: Traffic Signs Manual chapter 6** (walking at 1.2 m/s). Its own terms allow
+non-commercial use only.
+
+**Gaps, no source yet, so no questions:** the speed of sound, typical wind speeds and typical running
+speeds (rest of DfE-P3.1.2).
+
 ## Physics set 5a: road safety
 
 **12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/road/`: DfE-P3.3.1
@@ -308,6 +420,108 @@ check cannot confirm a web page that has no page number or specification code.
 test in full instead), typical reaction times to recall, injuries caused by large decelerations, worn
 tyres and brakes, tiredness slowing reactions, and the Highway Code's stopping distance chart. The
 terms "thinking distance" and "braking distance" are not used until the owner approves a definition.
+
+## Biology set 1: cells and cell division
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cells/`: DfE-B1.1.1,
+1.1.2, 1.2.1 and 1.2.4, three each. Some started as drafts made with another AI tool (pull request 1131) and were reworked. The owner approved all 12 on 2026-12-27.
+
+Each cites its DfE line for the question only, because the line names the topic without stating the
+facts. The facts come from verified rows of `content/fact-tables/gcse-biology.json`, named and pinned
+on each item. Figures the rows do not state are given in the question (46 chromosomes in a human skin
+cell, the sizes and magnifications of the images, 1 mm = 1000 µm).
+
+## Biology set 2: cancer, meiosis, enzymes and respiration
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/enzymes/`:
+DfE-B1.2.3, 1.2.6, 1.3.1 and 1.3.3, three each. The owner approved all 12
+on 2026-12-27, with wording changes. Sourced as set 1: the DfE line is cited for the
+question only, and the facts come from verified rows of the biology fact table. Figures the rows do
+not state are given in the question (38 chromosomes in the nucleus of a cat's body cell, 4 in a fruit fly's gamete,
+and a student's enzyme timings, which are made up for the question).
+
+## Biology set 3: transport, exchange surfaces, the heart and blood
+
+**12 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/transport/`:
+DfE-B2.1.1, 2.2.1, 2.3.1 and 2.3.2, three each. The owner approved all 12 on 2026-12-27, with changes. Sourced as set 1: the DfE line is cited for the
+question only, and the facts come from verified rows of the biology fact table.
+
+## Biology set 4: plants, and substances moved into and out of organisms
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/plants/`:
+DfE-B2.2.2 and 2.4.1 to 2.4.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The figures in the potometer question are
+made up for the question. Why heat and moving air speed up transpiration is left out: those fact rows
+are still drafts.
+
+Points added in the product owner's review (2026-12-27) now rest on verified rows: glucose is converted
+to sucrose for transport, and sucrose is the main sugar in phloem (2-4-1-0102; rows 2-4-3-006 and
+2-4-3-007); stomata open wider in brighter light (2-4-4-0102; row 2-4-4-007). Still a gap: humidity
+affects water uptake (2-4-4-0103). Row 2-4-4-005 stays a draft: no DfE line names humidity, and the two
+model checks did not agree on a line that covers it. That item cannot be verified yet.
+
+## Biology set 5: health, infection and the body's defences
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/infection/`:
+DfE-B3.1.1, 3.1.2, 3.2.1, 3.2.3 and 3.2.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The survey, river and
+greenhouse in the questions are made up. Vaccines, medicines and named human infections are left out:
+those fact rows are held until the NHS terms have been checked.
+
+Points added in the product owner's review (2026-12-27) now rest on verified rows: mucus is moved to
+the throat and swallowed or coughed out (3-2-3-0102; row 3-2-3-004); antitoxins are antibodies that
+bind to and neutralise toxins (3-2-4-0102; row 3-2-4-004).
+
+## Biology set 6: cell processes
+
+**15 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/cell-processes/`:
+DfE-B1.1.3, 1.2.2, 1.2.5, 1.3.2 and 1.3.4, three each. The owner approved all 15 on 2026-12-27, with changes. Sourced as set 1. The incubator setting, the
+seed flasks and the number of fat molecules are made up for the questions.
+
+Points added in the product owner's review (2026-12-27) now rest on verified rows: obtaining embryonic
+stem cells can involve destroying an embryo (1-2-5-0103; row 1-2-5-004); starch is made from glucose
+molecules (1-3-4-0101; row 1-3-4-001, reworded); one glycerol with three fatty acids describes a fat
+(triglyceride), not every lipid (1-3-4-0103; row 1-3-4-003, reworded).
+
+## Biology set 7: defences
+
+**18 draft items, written by hand (2026-12-27)**, in `content/items/gcse-biology/defences/`:
+DfE-B3.1.3 and 3.2.5 to 3.2.9, three each. The owner approved all 18 on 2026-12-28, with changes. Sourced as set 1. The infection study, the hormone figures and
+the mint experiment's result are made up for the questions.
+
+Points the owner approved on 2026-12-28 that now rest on verified rows: anxiety is accepted beside
+depression (3-1-3-0102; row 3-1-3-004); a pregnancy test detects a hormone made by the developing
+placenta (3-2-6-0101; row 3-2-6-004); the leaf cuticle is waxy and reduces water loss (3-2-7-0101; row
+3-2-7-003). Still a gap: the cell wall is made of cellulose (3-2-7-0103). The row was dropped because
+no DfE line covers it, so that item cannot be verified yet.
+
+## Biology set 8: coordination
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/coordination/`:
+DfE-B4.1.1 to 4.1.4, three each. The owner approved all 12 on 2026-12-29. Sourced as set 1. The axon length and impulse speeds are made up for
+the question.
+
+Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the
+next batch of fact rows, which still need their source or two-model checks:
+
+- "In bright light, the pupil becomes smaller, reducing the amount of light reaching the retina."
+  (4-1-3-0101)
+- "When the lens of the eye becomes thicker and more curved, it refracts light more strongly."
+  (4-1-3-0102)
+- "Concave lenses cause light rays to spread out (diverge)." (4-1-4-0103)
+
+## Biology set 9: photosynthesis
+
+**10 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/photosynthesis/`:
+DfE-B5.1.1 and 5.1.2, three each, and 5.1.3, four. The owner approved all 10 on 2026-12-29, with a new explanation for 5-1-1-0103 and narrower accepted answers for 5-1-2-0102. Sourced as set 1. The wheat field and the oxygen
+rates are made up for the questions.
+
+Three points are not in a verified row yet. The owner approved these exact statements on 2026-12-29 for the next batch of fact rows, which still need their source or two-model checks:
+
+- "An endothermic reaction takes in energy from its surroundings." (5-1-1-0102)
+- "Plants convert some of the glucose made during photosynthesis into insoluble starch for storage." (5-1-1-0103)
+- "Plants use glucose made during photosynthesis to build biomass, including cellulose for cell walls." (5-1-2-0101 and -0103)
+
+**Gap:** DfE-B5.1.4, factors limiting the rate together (Higher only), has no fact rows yet, so it has no
+questions.
 
 ## Open
 

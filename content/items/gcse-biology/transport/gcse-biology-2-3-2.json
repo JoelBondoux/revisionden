@@ -1,0 +1,288 @@
+[
+  {
+    "id": "gcse-biology-2-3-2-0101",
+    "topic": "gcse-biology-2-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-3-2-lp-blood",
+    "expected_seconds": 60,
+    "prompt": "A mature human red blood cell has no nucleus. How does this help the cell to do its job?",
+    "options": [
+      "It leaves more room for antibodies.",
+      "It leaves more room for haemoglobin.",
+      "It lets the cell divide more quickly.",
+      "It lets the cell engulf pathogens."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "What does a red blood cell carry, and which substance does it use to carry it?",
+    "explanation": "A red blood cell has no nucleus, which leaves more room for haemoglobin. Haemoglobin binds to oxygen, so the cell can carry more oxygen.",
+    "relies_on_facts": [
+      "gcse-biology-fact-2-3-2-001",
+      "gcse-biology-fact-2-3-2-002",
+      "gcse-biology-fact-2-3-2-003"
+    ],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how red blood cells, white blood cells, platelets and plasma are adapted to their functions in the blood.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-3-2-001": "d06ff0f2ed82bef80db44288b4e5d8f62d9a0bfcd4550a0f6ebd8830b04c8bbe",
+        "gcse-biology-fact-2-3-2-002": "3c667c06e35dfef31fde86a7a6627e687206097a03dcbf1914b587e50e5cd0f0",
+        "gcse-biology-fact-2-3-2-003": "7922b7f005d5df033f0e1aa421ba77f07f6e723f5a0089bd951e26ec137d01a1"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T18:41:13Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T18:52:43Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27 with changes in the owner's own words, which this text includes. The reworded wrong options on the left ventricle question were shown to the owner and approved the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-3-2-0102",
+    "topic": "gcse-biology-2-3-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-3-2-lp-blood",
+    "expected_seconds": 60,
+    "prompt": "A patient has far fewer platelets in their blood than normal. Which process that helps stop bleeding at a wound is likely to be slower than normal?",
+    "answer": {
+      "accepted": [
+        "clotting",
+        "the clotting",
+        "it is clotting",
+        "it's clotting",
+        "it’s clotting",
+        "its clotting",
+        "blood clotting",
+        "the blood clotting",
+        "it is blood clotting",
+        "it's blood clotting",
+        "it’s blood clotting",
+        "its blood clotting",
+        "clotting of the blood",
+        "the clotting of the blood",
+        "it is clotting of the blood",
+        "it's clotting of the blood",
+        "it’s clotting of the blood",
+        "its clotting of the blood",
+        "clotting of blood",
+        "the clotting of blood",
+        "it is clotting of blood",
+        "it's clotting of blood",
+        "it’s clotting of blood",
+        "its clotting of blood",
+        "blood clot",
+        "the blood clot",
+        "it is blood clot",
+        "it's blood clot",
+        "it’s blood clot",
+        "its blood clot",
+        "clot",
+        "the clot",
+        "it is clot",
+        "it's clot",
+        "it’s clot",
+        "its clot",
+        "clot formation",
+        "the clot formation",
+        "it is clot formation",
+        "it's clot formation",
+        "it’s clot formation",
+        "its clot formation",
+        "blood clot formation",
+        "the blood clot formation",
+        "it is blood clot formation",
+        "it's blood clot formation",
+        "it’s blood clot formation",
+        "its blood clot formation",
+        "clotting the blood",
+        "the blood clots",
+        "forming a clot",
+        "forming clots",
+        "forming blood clots",
+        "forming a blood clot",
+        "making a clot",
+        "the formation of a clot",
+        "formation of a clot",
+        "the blood will clot",
+        "coagulation",
+        "blood coagulation",
+        "clots forming",
+        "the formation of a blood clot",
+        "formation of a blood clot",
+        "coagulation of the blood",
+        "coagulation of blood"
+      ]
+    },
+    "marks": 1,
+    "hint": "What do platelets help the blood to do at a cut in the skin?",
+    "explanation": "Platelets are fragments of cells that help the blood to clot at a wound. With far fewer platelets, clotting is likely to be slower.",
+    "relies_on_facts": ["gcse-biology-fact-2-3-2-006"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how red blood cells, white blood cells, platelets and plasma are adapted to their functions in the blood.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-3-2-006": "dd20c91556afc367feae4b3243b16c7b713042492dda7d04d42cb6f34c8f89ed"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T18:41:14Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T18:52:43Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27 with changes in the owner's own words, which this text includes. The reworded wrong options on the left ventricle question were shown to the owner and approved the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-2-3-2-0103",
+    "topic": "gcse-biology-2-3-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-2-3-2-lp-blood",
+    "expected_seconds": 45,
+    "prompt": "Which part of the blood carries dissolved substances such as glucose, carbon dioxide and urea around the body?",
+    "answer": {
+      "accepted": [
+        "plasma",
+        "the plasma",
+        "it is plasma",
+        "it's plasma",
+        "it’s plasma",
+        "its plasma",
+        "blood plasma",
+        "the blood plasma",
+        "it is blood plasma",
+        "it's blood plasma",
+        "it’s blood plasma",
+        "its blood plasma",
+        "in the plasma",
+        "the plasma does"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is the liquid part of the blood.",
+    "explanation": "Plasma is the liquid part of the blood. It carries the blood cells, platelets and dissolved substances such as glucose, carbon dioxide and urea.",
+    "relies_on_facts": ["gcse-biology-fact-2-3-2-007"],
+    "source_ref": "DfE GCSE biology subject content DfE-B2.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Transport systems (page 11)",
+        "quote": "explain how red blood cells, white blood cells, platelets and plasma are adapted to their functions in the blood.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-2-3-2-007": "3a7239644ee84f79fc3e6dc4c71579ea55390b4e1bcef9bcecb16c4bd309f068"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T18:41:01Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T18:41:15Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T18:52:43Z",
+          "notes": "The product owner read all twelve questions in full and approved them on 2026-12-27 with changes in the owner's own words, which this text includes. The reworded wrong options on the left ventricle question were shown to the owner and approved the same day."
+        }
+      ]
+    }
+  }
+]

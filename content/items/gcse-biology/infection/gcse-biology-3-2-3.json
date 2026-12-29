@@ -1,0 +1,257 @@
+[
+  {
+    "id": "gcse-biology-3-2-3-0101",
+    "topic": "gcse-biology-3-2-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-2-3-lp-body-defences",
+    "expected_seconds": 45,
+    "prompt": "Which organ covers the body and is a barrier that stops pathogens entering?",
+    "answer": {
+      "accepted": [
+        "skin",
+        "the skin",
+        "it is skin",
+        "it's skin",
+        "it’s skin",
+        "its skin",
+        "it's the skin",
+        "it is the skin",
+        "it’s the skin",
+        "your skin",
+        "our skin"
+      ]
+    },
+    "marks": 1,
+    "hint": "A cut or a graze makes a gap in this barrier.",
+    "explanation": "The skin is a barrier that stops pathogens entering the body.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-3-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe the non-specific defence systems of the human body against pathogens",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-3-001": "c76abe377575d3bbe6194daf2a66fab6b19785771bb7e5b543dab3829fc937ce"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:03:56Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:03:58Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T21:26:04Z",
+          "notes": "The product owner read all fifteen questions in full, gave exact wording for the changes, and approved the set with them on 2026-12-27. The changes are applied word for word."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-3-0102",
+    "topic": "gcse-biology-3-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-3-2-3-lp-body-defences",
+    "expected_seconds": 60,
+    "prompt": "Mucus in the trachea traps pathogens from the air. How do cilia then help to protect the lungs?",
+    "options": [
+      "They make acid that kills the pathogens.",
+      "They make antibodies against the pathogens.",
+      "They move the mucus away from the lungs.",
+      "They move the mucus down into the lungs."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Cilia are tiny hairs that can move. Where should the trapped pathogens go?",
+    "explanation": "Mucus traps pathogens. Cilia in the trachea and bronchi beat to move the mucus towards the throat, where it can be swallowed or coughed out.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-3-002", "gcse-biology-fact-3-2-3-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe the non-specific defence systems of the human body against pathogens",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-3-002": "81055fc344ec2a9ee549b128af1010cd1aa235eff6c257a60f0af1469026dcc0",
+        "gcse-biology-fact-3-2-3-004": "697e86b604e173eba9c1bccfd104be6d6afbbdcb208d58befc501448f94372b4"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:03:56Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:04:00Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T21:26:04Z",
+          "notes": "The product owner read all fifteen questions in full, gave exact wording for the changes, and approved the set with them on 2026-12-27. The changes are applied word for word."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-3-2-3-0103",
+    "topic": "gcse-biology-3-2-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-3-2-3-lp-body-defences",
+    "expected_seconds": 45,
+    "prompt": "What does the stomach contain that kills many of the pathogens swallowed with food?",
+    "answer": {
+      "accepted": [
+        "acid",
+        "the acid",
+        "it is acid",
+        "it's acid",
+        "it’s acid",
+        "its acid",
+        "stomach acid",
+        "the stomach acid",
+        "it is stomach acid",
+        "it's stomach acid",
+        "it’s stomach acid",
+        "its stomach acid",
+        "hydrochloric acid",
+        "the hydrochloric acid",
+        "it is hydrochloric acid",
+        "it's hydrochloric acid",
+        "it’s hydrochloric acid",
+        "its hydrochloric acid",
+        "HCl",
+        "the HCl",
+        "it is HCl",
+        "it's HCl",
+        "it’s HCl",
+        "its HCl",
+        "gastric acid",
+        "the gastric acid",
+        "it is gastric acid",
+        "it's gastric acid",
+        "it’s gastric acid",
+        "its gastric acid",
+        "strong acid",
+        "the strong acid",
+        "it is strong acid",
+        "it's strong acid",
+        "it’s strong acid",
+        "its strong acid",
+        "an acid",
+        "it contains acid",
+        "acid in the stomach",
+        "dilute hydrochloric acid"
+      ]
+    },
+    "marks": 1,
+    "hint": "This liquid has a pH below 7.",
+    "explanation": "Acid in the stomach kills many of the pathogens taken in with food and drink.",
+    "relies_on_facts": ["gcse-biology-fact-3-2-3-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B3.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Health, disease and the development of medicines (page 12)",
+        "quote": "describe the non-specific defence systems of the human body against pathogens",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-3-2-3-003": "ee8d990488043369d9cc5d938894e0433b0e339f30dce6d17ee4b13725516eac"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:03:56Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:04:02Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T21:26:04Z",
+          "notes": "The product owner read all fifteen questions in full, gave exact wording for the changes, and approved the set with them on 2026-12-27. The changes are applied word for word."
+        }
+      ]
+    }
+  }
+]

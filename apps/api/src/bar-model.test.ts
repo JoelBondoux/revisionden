@@ -9,6 +9,7 @@ import fractionsInRatio from '../../../content/items/gcse-maths-higher/number/n1
 import operators from '../../../content/items/gcse-maths-higher/number/n12.json';
 import ratios from '../../../content/items/gcse-maths-higher/ratio/r4.json';
 import percentages from '../../../content/items/gcse-maths-higher/ratio/r9.json';
+import expected from '../../../content/items/gcse-maths-higher/probability/p2.json';
 
 const topic = 'gcse-maths-h-r5';
 const tree = {
@@ -143,6 +144,7 @@ it('never offers a bar-model source as a confidence question after a miss in ano
 it.each([
   ['n11', fractionsInRatio],
   ['n12', operators],
+  ['p2', expected],
   ['r4', ratios],
 ] as const)('previews the %s bar model from its own sources', async (short, list) => {
   const id = 'gcse-maths-h-' + short;

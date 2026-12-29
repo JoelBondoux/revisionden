@@ -1,0 +1,249 @@
+[
+  {
+    "id": "gcse-biology-1-3-2-0101",
+    "topic": "gcse-biology-1-3-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-1-3-2-lp-respiration-exothermic",
+    "expected_seconds": 45,
+    "prompt": "When does cellular respiration take place?",
+    "options": [
+      "Only when an animal is moving",
+      "Only at night, in plant cells",
+      "Only when there is bright light",
+      "All the time, in every living cell"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Do cells ever stop needing energy?",
+    "explanation": "Cellular respiration happens continuously in all living cells, because cells always need energy for their processes.",
+    "relies_on_facts": ["gcse-biology-fact-1-3-2-001", "gcse-biology-fact-1-3-2-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe cellular respiration as an exothermic reaction which is continuously occurring in all living cells",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-3-2-001": "0b586ddf995177a0badfb67e44d20fc8afbdf535d7d1fcfd37788ad9975fee2a",
+        "gcse-biology-fact-1-3-2-002": "3435e52137c39a2b8dbd9cdff21b34d2084f83962fa07bea6517828f1e20679b"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:13Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T22:58:15Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-3-2-0102",
+    "topic": "gcse-biology-1-3-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-1-3-2-lp-respiration-exothermic",
+    "expected_seconds": 45,
+    "prompt": "Respiration transfers energy to the surroundings. What type of reaction does this make it?",
+    "answer": {
+      "accepted": [
+        "exothermic",
+        "the exothermic",
+        "it is exothermic",
+        "it's exothermic",
+        "it’s exothermic",
+        "its exothermic",
+        "exothermic reaction",
+        "the exothermic reaction",
+        "it is exothermic reaction",
+        "it's exothermic reaction",
+        "it’s exothermic reaction",
+        "its exothermic reaction",
+        "an exothermic reaction",
+        "it is an exothermic reaction",
+        "it's an exothermic reaction",
+        "exothermic reactions"
+      ]
+    },
+    "marks": 1,
+    "hint": "The start of the word means “out”, as in “exit”.",
+    "explanation": "A reaction that transfers energy to the surroundings is exothermic. Cellular respiration is an exothermic reaction.",
+    "relies_on_facts": ["gcse-biology-fact-1-3-2-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe cellular respiration as an exothermic reaction which is continuously occurring in all living cells",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-3-2-001": "0b586ddf995177a0badfb67e44d20fc8afbdf535d7d1fcfd37788ad9975fee2a"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:15Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T22:58:15Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-3-2-0103",
+    "topic": "gcse-biology-1-3-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-3-2-lp-respiration-exothermic",
+    "expected_seconds": 75,
+    "prompt": "One flask holds living seeds that are starting to grow. An identical flask holds seeds that have been killed by boiling. Only the flask of living seeds becomes warmer. Which process in the living seeds causes this?",
+    "answer": {
+      "accepted": [
+        "respiration",
+        "the respiration",
+        "it is respiration",
+        "it's respiration",
+        "it’s respiration",
+        "its respiration",
+        "cellular respiration",
+        "the cellular respiration",
+        "it is cellular respiration",
+        "it's cellular respiration",
+        "it’s cellular respiration",
+        "its cellular respiration",
+        "aerobic respiration",
+        "the aerobic respiration",
+        "it is aerobic respiration",
+        "it's aerobic respiration",
+        "it’s aerobic respiration",
+        "its aerobic respiration",
+        "cell respiration",
+        "the cell respiration",
+        "it is cell respiration",
+        "it's cell respiration",
+        "it’s cell respiration",
+        "its cell respiration",
+        "respiration in the seeds",
+        "the seeds are respiring",
+        "they are respiring",
+        "the living seeds are respiring",
+        "respiring"
+      ]
+    },
+    "marks": 1,
+    "hint": "This process happens all the time in living cells and stops when they die.",
+    "explanation": "Living seeds respire, and respiration is exothermic, so it warms the flask. Dead seeds do not respire.",
+    "relies_on_facts": ["gcse-biology-fact-1-3-2-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B1.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 10)",
+        "quote": "describe cellular respiration as an exothermic reaction which is continuously occurring in all living cells",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-1-3-2-001": "0b586ddf995177a0badfb67e44d20fc8afbdf535d7d1fcfd37788ad9975fee2a"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-27",
+          "result": "pass",
+          "at": "2026-12-27T21:48:11Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T21:48:17Z",
+          "notes": "citation 1: found on page 10 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-27",
+          "at": "2026-12-27T22:58:15Z",
+          "notes": "The product owner read all fifteen questions in full on 2026-12-27, asked for changes, and approved the final wording the same day."
+        }
+      ]
+    }
+  }
+]

@@ -15,6 +15,7 @@ const ordinary = (topicId: string) => ({
 const puzzles = {
   'bar model': ['r4', '.bar-model', { barModel: { topic: 'r4', hints } }],
   'line plotter': ['a8', '.line-plotter', { linePlotter: { topic: 'a8', hints } }],
+  'outcome grid': ['p7', '.outcome-model', { outcomeGrid: { topic: 'p7', hints } }],
   'move cards': ['a21', '.move-cards', { moveCards: { topic: 'a21', hints } }],
   'number line': ['n1', '.number-line', { numberLine: { topic: 'n1', hints } }],
   'factor grid': ['a4', '.factor-grid', { factorGrid: true }],
