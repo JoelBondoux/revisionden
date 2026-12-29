@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import type { OnboardedChild } from '@revisionden/core';
 import { Card } from '../../components/Card';
 import {
   BackIcon,
@@ -23,17 +24,22 @@ import { NotSetUp } from '../stats/Tile';
 import { useStatsApi, type Child } from '../stats/statsApi';
 import { FamilyLog, ParentsPanel, RemovalNotice } from '../parents';
 import { LinkedDevicesCard } from '../onboarding/LinkedDevicesCard';
+import { checkItems } from '../onboarding/checks';
 import { ThingsToCheckCard } from '../onboarding/checksUi';
+import { useOnboardingApi } from '../onboarding/OnboardingApiContext';
 import { BetaBadge } from '../programmes/BetaBadge';
 import { InstallCard } from '../../pwa/InstallCard';
 import { ParentFriendsTile } from '../league';
 import './parent.css';
 import { ChildBugButtonNote } from '../feedback/BugButtonRest';
 
+/** The parent home with this child chosen, so Back returns to the child you came from. */
+const homeFor = (studentId: string) => `/parent?student=${encodeURIComponent(studentId)}`;
+
 /**
- * Parent home (workstream P): the parent's way in to everything that is theirs. Shows nicknames
- * only. Links to pages that exist today; focus suggestions are not built yet. The data export
- * download is on the onboarding family list (workstream B2).
+ * Parent home (workstream P): the parent's way in to everything that is theirs. One child at a
+ * time: the switcher picks who, and everything under it is about that child only. The whole
+ * family's parts follow, the long ones folded. Shows nicknames only.
  */
 export function ParentHomePage() {
   const api = useStatsApi();
@@ -50,73 +56,106 @@ export function ParentHomePage() {
             <NotSetUp text="No children yet." link={{ to: '/onboarding', label: 'Add a child' }} />
           </Card>
         ) : (
-          <ChildCard choices={children.data} />
+          <ChosenChild choices={children.data} />
         )
       ) : (
         <LoadingOrError resource={children} />
       )}
-      <LinkedDevicesCard />
-      <ThingsToCheckCard />
       <InstallCard />
-      <div className="parent-home__grid">
-        <Card title="Progress">
-          <ButtonTiles>
-            <ButtonTile to="/parent/stats" icon={<ProgressIcon />} label="Stats dashboard" />
-          </ButtonTiles>
-        </Card>
-        <Card title="Family">
-          <ButtonTiles>
-            <ButtonTile to="/onboarding" icon={<UsersIcon />} label="Children" />
-            <ButtonTile to="/feedback/family" icon={<ChatIcon />} label="Family feedback" />
-            <ButtonTile to="/complaints" icon={<DocumentIcon />} label="Complaints" />
-            <ButtonTile to="/onboarding" icon={<DownloadIcon />} label="Your data" />
-          </ButtonTiles>
-        </Card>
-        <ParentRewardNews />
-        <ParentsPanel onDeleted={() => navigate('/', { replace: true })} />
-        <FamilyLog />
-        <Card title="Settings and policies">
-          <ButtonTiles>
-            <ButtonTile to="/settings" icon={<SettingsIcon />} label="App settings" />
-            <ButtonTile to="/legal" icon={<ShieldIcon />} label="Policies" />
-            <ButtonTile to="/parent/help" icon={<HeartIcon />} label="Get help" tone="help" />
-          </ButtonTiles>
-        </Card>
-      </div>
+      <Card title="Family">
+        <ButtonTiles>
+          <ButtonTile to="/onboarding" icon={<UsersIcon />} label="Children" />
+          <ButtonTile to="/feedback/family" icon={<ChatIcon />} label="Family feedback" />
+          <ButtonTile to="/onboarding#your-data" icon={<DownloadIcon />} label="Your data" />
+          <ButtonTile to="/settings" icon={<SettingsIcon />} label="App settings" />
+          <ButtonTile to="/legal" icon={<ShieldIcon />} label="Policies" />
+          <ButtonTile to="/complaints" icon={<DocumentIcon />} label="Complaints" />
+          <ButtonTile to="/parent/help" icon={<HeartIcon />} label="Get help" tone="help" />
+        </ButtonTiles>
+      </Card>
+      <ParentsPanel onDeleted={() => navigate('/', { replace: true })} />
+      <FamilyLog />
+      <ParentRewardNews />
     </div>
   );
 }
 
-function ChildCard({ choices }: { choices: Child[] }) {
-  // "Who's revising?" opens this page with ?student=<id> for the child the parent tapped.
-  const [params] = useSearchParams();
-  const asked = params.get('student');
-  const [childId, setChildId] = useState(choices.find((c) => c.id === asked)?.id ?? choices[0]!.id);
-  const child = choices.find((c) => c.id === childId) ?? choices[0]!;
+/** The family as onboarding knows it (subjects, things to check), and a way to load it again. */
+function useFamily() {
+  const api = useOnboardingApi();
+  const [children, setChildren] = useState<OnboardedChild[]>([]);
+  const load = useCallback(() => {
+    api.getFamily().then(
+      (family) => setChildren(family.children),
+      () => undefined,
+    );
+  }, [api]);
+  useEffect(load, [load]);
+  return { children, load };
+}
+
+function ChosenChild({ choices }: { choices: Child[] }) {
+  // The chosen child is in the address (?student=<id>), so Back from one of their pages, and a
+  // tap on "Who's revising?", both open the right one.
+  const [params, setParams] = useSearchParams();
+  const child = choices.find((c) => c.id === params.get('student')) ?? choices[0]!;
+  const family = useFamily();
+  const toCheck = (id: string) => {
+    const found = family.children.find((c) => c.student.id === id);
+    return found ? checkItems(found.enrolments).length : 0;
+  };
+  const onboarded = family.children.find((c) => c.student.id === child.id);
   const id = encodeURIComponent(child.id);
+  const several = choices.length > 1;
   return (
     <>
-      {choices.length > 1 && (
-        <label className="field parent-home__switcher">
-          <span>Student</span>
-          <select value={child.id} onChange={(e) => setChildId(e.target.value)}>
-            {choices.map((c) => (
-              <option key={c.id} value={c.id}>
+      {several && (
+        <div role="group" aria-label="Choose a child" className="chip-row">
+          {choices.map((c) => {
+            const waiting = toCheck(c.id);
+            return (
+              <button
+                key={c.id}
+                type="button"
+                className="chip"
+                aria-pressed={c.id === child.id}
+                aria-label={waiting > 0 ? `${c.nickname}, ${waiting} to check` : undefined}
+                onClick={() => setParams({ student: c.id }, { replace: true })}
+              >
                 {c.nickname}
-              </option>
-            ))}
-          </select>
-        </label>
+                {waiting > 0 && <span className="parent-home__count">{waiting}</span>}
+              </button>
+            );
+          })}
+        </div>
       )}
-      <Card title={child.nickname} className="parent-home__child">
+      {/* The switcher already shows the name, so it is only said, not shown, here. */}
+      <section aria-label={child.nickname} className="card parent-home__child">
+        {!several && <h2 className="card__title">{child.nickname}</h2>}
         <ButtonTiles>
-          <ButtonTile to={`/family/${id}/rewards`} icon={<CrownIcon />} label="Rewards you set" />
+          <ButtonTile
+            to={`/parent/stats?student=${id}`}
+            icon={<ProgressIcon />}
+            label="Stats dashboard"
+          />
+          <ButtonTile
+            to={`/family/${id}/rewards`}
+            state={{ nickname: child.nickname }}
+            icon={<CrownIcon />}
+            label="Rewards you set"
+          />
           <ButtonTile to={`/parent/reminders/${id}`} icon={<BellIcon />} label="Reminder times" />
           <ButtonTile to={`/parent/subjects/${id}`} icon={<LearnIcon />} label="Subjects" />
           <ParentFriendsTile studentId={child.id} nickname={child.nickname} />
         </ButtonTiles>
         <ChildBugButtonNote studentId={child.id} nickname={child.nickname} />
-      </Card>
+      </section>
+      {onboarded && <ThingsToCheckCard key={child.id} child={onboarded} onSaved={family.load} />}
+      <LinkedDevicesCard
+        key={`devices-${child.id}`}
+        studentId={child.id}
+        nickname={child.nickname}
+      />
     </>
   );
 }
@@ -128,7 +167,7 @@ export function ParentRemindersPage() {
     <div className="stack">
       <h1>Reminder times</h1>
       <ChildReminderSettings studentId={studentId} />
-      <LinkButton to="/parent" variant="quiet" icon={<BackIcon />}>
+      <LinkButton to={homeFor(studentId)} variant="quiet" icon={<BackIcon />}>
         Back to parent home
       </LinkButton>
     </div>

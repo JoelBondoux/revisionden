@@ -133,12 +133,6 @@
   gap: var(--space-2);
 }
 
-/* Room for the bug button (L7) below the content on focused and public pages, where it floats in
-   the corner: it is 48px tall and sits 16px from the bottom. */
-.focus-main.has-bug-button {
-  padding-bottom: calc(var(--tap-target) + var(--space-8) + env(safe-area-inset-bottom));
-}
-
 /* In the student app it sits in the top row beside Get help and mute instead, so it can never
    cover a button or text while the page scrolls (I12). */
 .app-shell .sound-header {
@@ -170,21 +164,21 @@
   box-shadow: none;
 }
 
-/* Parent screens have no top row of their own, so they get one just for the bug button (I15). */
-.parent-top-row {
+/* Pages with no top row of their own get one just for the bug button (I15). */
+.page-top-row {
   display: flex;
   justify-content: flex-end;
   margin-bottom: var(--space-2);
 }
 
-.parent-top-row .bug-button {
+.page-top-row .bug-button {
   position: static;
   width: var(--tap-target);
   height: var(--tap-target);
 }
 
 /* Flat in the row, but keyboard focus still shows the ring (.bug-button:focus-visible). */
-.parent-top-row .bug-button:not(:focus-visible) {
+.page-top-row .bug-button:not(:focus-visible) {
   box-shadow: none;
 }
 

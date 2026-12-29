@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
+import { FoldCard } from '../../components/FoldCard';
 import { ShareLink } from '../../pwa/ShareLink';
 import { browserShareApis, type ShareApis } from '../../pwa/share';
 import {
@@ -57,7 +57,11 @@ export function ParentsPanel({
   const request = state?.deletionRequest ?? null;
 
   return (
-    <Card title="Parents">
+    <FoldCard
+      title="Parents"
+      note={state && String(state.parents.length)}
+      attention={request !== null || waitingFor !== undefined || error !== undefined}
+    >
       <div className="stack">
         {error && (
           <p role="alert" className="field__error">
@@ -201,6 +205,6 @@ export function ParentsPanel({
           </div>
         )}
       </div>
-    </Card>
+    </FoldCard>
   );
 }

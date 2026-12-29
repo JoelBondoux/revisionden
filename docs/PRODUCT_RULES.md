@@ -173,11 +173,23 @@ formula and its assumptions. Summary of what is built:
 
 ## Parent home (workstream P)
 
-- `/parent` is the parent's way in: a student switcher (when there is more than one child) with
-  that child's "Rewards you set" and "Reminder times" (`/parent/reminders/:id`), and cards for the
-  stats dashboard, add or manage children, family feedback, download your family's data (the
-  B2 panel on `/onboarding`), Reward news for this device, app settings and policies. Linked from the profile picker (`/family`, where a parent lands after
-  signing in) and from Settings. Focus suggestions get a card once it exists.
+- `/parent` is the parent's way in. It stays short however many children there are (owner,
+  2026-12-29): **one child at a time**. A row of buttons, one per child, chooses the child
+  (`/parent?student=<id>`, so Back returns to the same child); a number on a button is how many
+  things that child has left to check. With one child there are no buttons, just the name.
+- For the chosen child: tiles for the stats dashboard, "Rewards you set", "Reminder times"
+  (`/parent/reminders/:id`), "Subjects" and "Friends"; "Things to check" when there are any; and
+  their linked devices.
+- For everyone: one "Family" card (children, family feedback, your data, app settings, policies,
+  complaints, Get help), then Parents, Family activity and Reward news.
+- Linked devices, Parents and Family activity are **folded** behind their title and number. They
+  open by themselves when something needs the parent (no device linked, a request to delete the
+  family, a loading error).
+- Linked from the profile picker (`/family`, where a parent lands after signing in) and from
+  Settings. Focus suggestions get a card once it exists.
+- **Nothing is shown twice** (owner, 2026-12-29): the chosen child's name is in the switcher, not
+  again as a title under it (Parent home, the stats dashboard, Friends), and Pip is on a student
+  screen once, as the Home button.
 
 ## Nickname and avatar
 
@@ -235,7 +247,7 @@ formula and its assumptions. Summary of what is built:
   code is stored, never a gender. On the child's first open on a newly linked device, "Make it
   yours" shows the avatar builder with "Maybe later" (`GET`/`PUT /v1/student/avatar`; locked items
   still need their reward).
-- Changing subjects later (E5): each child's card in Parent home links to "Subjects"
+- Changing subjects later (E5): the chosen child's card in Parent home links to "Subjects"
   (`/parent/subjects/:studentId`), where either parent can add a subject (the same picker as
   onboarding, with "Not sure" for the board, and only subjects for the child's level that they
   do not already take), change its board or tier (under the headings "Exam board" and "Tier"), or remove it. Removing asks first and says the
@@ -252,7 +264,8 @@ formula and its assumptions. Summary of what is built:
   starts in September), Years 10 and 12 a year later, Year 9 two years later.
 - A new child has earned no rewards, so their avatar cannot use locked items.
 - The school report step (upload, same school as a sibling, skip) stores nothing yet: report
-  reading arrives in Stage 5.
+  reading arrives in Stage 5. The parent stats dashboard says so too, with no "add" link until it
+  works (2026-12-29).
 - Implemented: `packages/core/src/onboarding.ts`, `apps/api/src/routes/onboarding.ts`,
   `apps/web/src/features/onboarding/`.
 
@@ -265,9 +278,10 @@ Product owner decision, 2026-11-25: **parent view only**.
 - Tapping a child opens the parent's view of that child: the parent home with that child
   chosen (`/parent?student=<id>`, workstream P), which links on to their stats, rewards and
   reminder times. It never opens student screens.
-- Each child also shows "Rewards you set" (`/family/:id/rewards`) and "Link a device"
-  (`/onboarding?link=<id>`, straight to that child's QR code). The page links to family
-  feedback (`/feedback/family`) and to the parent home (`/parent`).
+- Each child is one row: avatar, name, year, and a badge only when something needs doing ("No
+  device linked", "2 to check"). Rewards and linking a device are inside that child's parent home
+  (owner, 2026-12-29: too busy with several children). The page links to family feedback
+  (`/feedback/family`) and to adding or managing children (`/onboarding`).
 - Students always use their own device, linked by QR code and passkey. A student device behaves
   as before.
 - After the 12-hour device session, the student unlocks with the passkey: on the welcome page
@@ -321,7 +335,7 @@ Product owner decision, 2026-11-25: **parent view only**.
   records its own set-up, so another device or link never marks it done), and parents with
   push on are told "<nickname>'s device is set up" (a family event with no parent as the actor,
   so both parents hear).
-- The parent home lists each child's linked devices: device type (phone, tablet or computer, as
+- The parent home lists the chosen child's linked devices: device type (phone, tablet or computer, as
   the device reported it; never the browser or model) and the date linked, with "Remove", which
   ends that device's session.
 - API: `POST /v1/students/:id/link-tokens` (`{ kind: 'qr' | 'share' }`), `GET`/`DELETE
@@ -1338,6 +1352,7 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   or live), build date and short commit id, all injected at build.
 - **What's new**: the plain-English changelog. Each version lists the lines from its
   `### What's new` subsection in `CHANGELOG.md`, newest first; versions without one are hidden.
+  The newest five lines show first, with a "Show all" button for the rest (2026-12-29).
   The technical changelog stays on GitHub.
 
 ### What's new for you (W10, owner approved 2026-12-15)
@@ -1387,8 +1402,8 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   request, 22 Dec; `e2e/tests/lesson-bug-button.spec.ts`); the lesson's header sits outside its answer form, so sending a
   bug report never submits or re-sends the answer (Codex on #1096); a puzzle's own button styles
   apply only below its header, so Pip and the bug button look the same in every puzzle as in an
-  ordinary lesson (`e2e/tests/puzzle-header-buttons.spec.ts`); on other focused and public screens
-  (welcome, About) it sits in a corner, with room left below the page. It is hidden during timed papers and Test mode
+  ordinary lesson (`e2e/tests/puzzle-header-buttons.spec.ts`); on every other screen
+  (welcome, About, feedback, adding children) it sits in a top row of its own too, never floating (2026-12-29). It is hidden during timed papers and Test mode
   questions. It opens the bug report
   sheet straight away, with the current screen filled in. Students can turn the icon off in
   Settings.

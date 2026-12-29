@@ -16,7 +16,9 @@ const only = (...indexes: number[]) =>
 
 const click = (name: string | RegExp) => userEvent.click(screen.getByRole('button', { name }));
 const feedback = () => screen.findByRole('status', { name: 'Answer feedback' });
-const optionLabel = (name: string) => screen.getByRole('radio', { name }).closest('label')!;
+// Starts with the option: a wrong pick's name also says "Your answer".
+const optionLabel = (name: string) =>
+  screen.getByRole('radio', { name: new RegExp(`^${name}`) }).closest('label')!;
 
 async function answerText(text: string) {
   await userEvent.type(await screen.findByLabelText('Your answer'), text);

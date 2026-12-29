@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode, type Ref } from 'react';
 import { LessonBugButton } from '../feedback/BugButton';
 import { LinePlotterLesson } from '../interactive/LinePlotterLesson';
 import { OutcomeGridLesson } from '../interactive/OutcomeGridLesson';
@@ -76,7 +76,9 @@ function Feedback({
   item,
   miss,
   comeback,
+  boxRef,
 }: {
+  boxRef: Ref<HTMLDivElement>;
   result: LearnAttemptResponse;
   item: LearnItem;
   miss: MissOutcome | null;
@@ -89,6 +91,8 @@ function Feedback({
       className={`feedback feedback--${result.correct ? 'correct' : 'wrong'}`}
       role="status"
       aria-label="Answer feedback"
+      ref={boxRef}
+      tabIndex={-1}
     >
       <div className="read-aloud-row">
         <p className="feedback__title">
@@ -317,6 +321,19 @@ function MarkedLesson({
   const xpRef = useRef<HTMLSpanElement>(null);
   const { celebrate } = useCelebrate();
 
+  // Check and Continue both leave the page, so the keyboard would go back to the top of it. After
+  // marking it goes to the feedback (Continue is the next stop); after Continue, to the question.
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const questionRef = useRef<HTMLHeadingElement>(null);
+  const firstQuestion = useRef(true);
+  useEffect(() => {
+    if (result) feedbackRef.current?.focus();
+  }, [result]);
+  useEffect(() => {
+    if (firstQuestion.current) firstQuestion.current = false;
+    else questionRef.current?.focus();
+  }, [index]);
+
   // J asked for the reaction to land with the feedback: this runs after the marked state renders.
   useEffect(() => {
     if (!reaction) return;
@@ -486,6 +503,7 @@ function MarkedLesson({
   const right = result ? rightOption(item, result, draft) : null;
   const optionMark = (option: number): OptionMark => ({
     right: option === right,
+    yours: result?.correct === false && option === draft,
     extra: result?.correct && option === right ? <RightAnswerEffects combo={combo} /> : null,
   });
   return (
@@ -523,6 +541,9 @@ function MarkedLesson({
         {comeBackNote(entry) && <p className="lesson__comeback">{comeBackNote(entry)}</p>}
         {/* The question and its answers: a calm stage each effect style keeps plain (J10a2). */}
         <div className="lesson__stage">
+          <h2 ref={questionRef} tabIndex={-1} className="visually-hidden">
+            {`Question ${index + 1} of ${queue.length}`}
+          </h2>
           <ReadAloudButton
             text={itemSpeechText(item, optionOrder)}
             label="Read the question aloud"
@@ -570,12 +591,22 @@ function MarkedLesson({
               We can&apos;t mark typed working right now, so this one&apos;s skipped. No XP lost.
             </p>
           )}
-          {result && <Feedback result={result} item={item} miss={miss} comeback={comeback} />}
+          {result && (
+            <Feedback
+              result={result}
+              item={item}
+              miss={miss}
+              comeback={comeback}
+              boxRef={feedbackRef}
+            />
+          )}
           {result && <NewRewards rewards={result.newlyEarned} />}
           {result || unmarked || skipped ? (
-            <Button block variant={result?.correct ? 'success' : 'primary'} onClick={advance}>
-              {finishing ? 'Finish' : 'Continue'}
-            </Button>
+            <div className="lesson__next">
+              <Button block variant={result?.correct ? 'success' : 'primary'} onClick={advance}>
+                {finishing ? 'Finish' : 'Continue'}
+              </Button>
+            </div>
           ) : (
             item.type !== 'flashcard' && (
               <>

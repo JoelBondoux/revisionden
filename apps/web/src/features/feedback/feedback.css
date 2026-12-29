@@ -97,12 +97,9 @@
   align-items: center;
 }
 
-/* ---------- Bug button (L7): a corner button above the bottom nav, never over content ---------- */
+/* ---------- Bug button (L7): always in a page's top row, never floating ---------- */
 .bug-button {
-  position: fixed;
-  right: var(--space-4);
-  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
-  z-index: 15;
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;

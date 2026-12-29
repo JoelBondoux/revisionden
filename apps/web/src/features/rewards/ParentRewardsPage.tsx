@@ -21,8 +21,8 @@ export function ParentRewardsPage() {
         studentId={studentId}
         nickname={state?.nickname ?? 'your child'}
       />
-      <ButtonLink to="/onboarding" variant="secondary" block>
-        Back to the family
+      <ButtonLink to={`/parent?student=${encodeURIComponent(studentId)}`} variant="secondary" block>
+        Back to parent home
       </ButtonLink>
     </div>
   );

@@ -34,11 +34,35 @@ describe("a parent's friends card for one child", () => {
     show(api);
     expect(await screen.findByText('from football')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Remove Wren_2' }));
+    expect(api.parentRemove).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Yes, remove Wren_2' }));
     expect(api.parentRemove).toHaveBeenCalledWith('s1', 'f-wren');
-    await userEvent.click(screen.getByRole('button', { name: 'Block Wren_2' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Block Wren_2' }));
+    expect(api.parentBlock).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Yes, block Wren_2' }));
     expect(api.parentBlock).toHaveBeenCalledWith('s1', 'f-wren');
     await userEvent.click(screen.getByRole('button', { name: 'Unblock Ember_8' }));
     expect(api.unblock).toHaveBeenCalledWith('s1', 'b-1');
+  });
+
+  it('can back out of removing or blocking', async () => {
+    const api = fakeLeagueApi();
+    show(api);
+    await userEvent.click(await screen.findByRole('button', { name: 'Block Wren_2' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Keep Wren_2' }));
+    expect(api.parentBlock).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Block Wren_2' })).toHaveFocus();
+  });
+
+  it('says so when blocking did not work, and lets the parent try again', async () => {
+    const api = fakeLeagueApi({
+      parentBlock: vi.fn(() => Promise.reject(new Error('offline'))),
+    });
+    show(api);
+    await userEvent.click(await screen.findByRole('button', { name: 'Block Wren_2' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Yes, block Wren_2' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent("That didn't work");
+    expect(screen.getByRole('button', { name: 'Yes, block Wren_2' })).toBeInTheDocument();
   });
 
   it('saves a private label', async () => {
@@ -89,6 +113,11 @@ describe('the parent friends page', () => {
     expect(
       await screen.findByRole('checkbox', { name: 'Allow friends for demo_fox' }),
     ).toBeChecked();
+    expect(screen.getAllByRole('heading', { name: /^Friends/ })).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Back to parent home' })).toHaveAttribute(
+      'href',
+      '/parent?student=00000000-0000-4000-8000-0000000000a1',
+    );
   });
 });
 

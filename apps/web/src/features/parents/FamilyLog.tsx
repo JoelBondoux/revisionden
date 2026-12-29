@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '../../components/Button';
-import { Card } from '../../components/Card';
+import { FoldCard } from '../../components/FoldCard';
 import { longDate, useParentsApi, type FamilyEvents, type ParentsApi } from './parentsApi';
 
 /** F36: the child added or removed a subject for fun. Named in the new-since-last-visit notice. */
@@ -45,7 +45,7 @@ export function FamilyLog({ api: given }: { api?: ParentsApi }) {
   };
 
   return (
-    <Card title="Family activity">
+    <FoldCard title="Family activity" note={fresh.length > 0 ? `${fresh.length} new` : undefined}>
       <div className="stack">
         {log.newFromOtherParent > 0 && (
           <div className="stack" role="status">
@@ -78,6 +78,6 @@ export function FamilyLog({ api: given }: { api?: ParentsApi }) {
           </ul>
         )}
       </div>
-    </Card>
+    </FoldCard>
   );
 }

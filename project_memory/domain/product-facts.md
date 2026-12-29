@@ -44,7 +44,7 @@ Tags: #product #rules #limits #defaults
   with no nickname in the link or message. Each link has an 8-character short code (no
   look-alikes, stored hashed) the child can type at `/link`; code attempts are rate-limited per
   address. Parents can cancel a link (it also stops a set-up already under way), see "Waiting for <nickname>'s device…", and are pushed
-  "<nickname>'s device is set up". Parent home lists each child's devices (type, date linked) with
+  "<nickname>'s device is set up". Parent home lists the chosen child's devices (type, date linked) with
   Remove.
 - A student device session lasts 12 hours, then the student unlocks again with the passkey.
   Parents can unlink a device, which ends its session.
@@ -1097,8 +1097,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   must use real API paths (`apps/api/routes.json`). Parents sign in from the welcome page
   (Better Auth) and land on "Who's revising?" (`/family`, `GET /v1/onboarding/family`), or on
   `/onboarding` if they have no children yet. Tapping a child there opens the parent's view
-  (the parent home `/parent?student=<id>` with that child chosen), never student screens; each child has "Rewards you set" and
-  "Link a device" (product owner, 2026-11-25). Students use only their own linked device. Signed out, any screen shows the sign-in buttons
+  (the parent home `/parent?student=<id>` with that child chosen), never student screens; each child is one row, with a badge only for "No device
+  linked" or "N to check" (owner, 2026-12-29). Students use only their own linked device. Signed out, any screen shows the sign-in buttons
   and returns to the same page after sign-in. Sign out is on the welcome page and `/family`. The topic map and Cards badge wait for F2's
   `GET /v1/student/map` and `GET /v1/student/cards/due`.
 - Every error with a reference code has a one-tap "Send error report" button: an anonymous report
@@ -2701,7 +2701,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Level bar and parent-set rewards come from the rewards progression (same numbers as the Rewards
   page), read with the read-only `rewardsProgress`: it counts earned-but-unseen rewards and saves
   nothing, so the stats pages and the parent's parent-rewards view never use up the student's
-  "New!" rewards (the student's Rewards page, answers and flashcard sessions save and announce them). Plan, school report effort and predicted grade panels show "Not set up yet"
+  "New!" rewards (the student's Rewards page, answers and flashcard sessions save and announce them). School report import is not built (onboarding's upload step stores nothing); the parent dashboard says it is coming. Plan and predicted grade panels show "Not set up yet"
   (adapters in `apps/api/src/stats/adapters.ts`) until those features land; predicted grades wait
   for verified grade boundaries.
 - Target grades (K8, owner decision 2026-11-25): two per subject, both goals to reach for. The
@@ -2732,11 +2732,17 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 
 ## Parent home
 
-- `/parent` (workstream P): student switcher, per-child "Rewards you set" and "Reminder times"
-  (`/parent/reminders/:id`), stats dashboard, add or manage children, family feedback, download your family's data
-  (`/onboarding`), Reward news, app settings and policies. Tapping a child on `/family` (where a parent lands after
-  signing in) opens `/parent?student=<id>` with that child chosen; also linked from `/family`
-  and Settings. No focus-suggestions page exists yet, so it has no card.
+- `/parent` (workstream P; simplified 2026-12-29, owner request): one child at a time, chosen with
+  a button per child (a number on it = things to check). That child's tiles (Stats dashboard,
+  Rewards you set, Reminder times, Subjects, Friends), things to check and linked devices; then one
+  Family card (Children, Family feedback, Your data, App settings, Policies, Complaints, Get help),
+  Parents, Family activity and Reward news. Linked devices, Parents and Family activity are folded
+  until opened, or until one needs the parent. Rules: `docs/PRODUCT_RULES.md` (Parent home).
+- Nothing is shown twice (owner, 2026-12-29): the chosen child's name only in the switcher; Pip
+  once per student screen, as the Home button (the map's current topic has a pin instead).
+- Tapping a child on `/family` (where a parent lands after
+  signing in) opens `/parent?student=<id>` with that child chosen; also linked from
+  Settings. No focus-suggestions page exists yet, so it has no card.
 
 ## Policies, About and feedback
 
@@ -2745,7 +2751,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   Shown at `/legal/<name>`, signed out, printable. Operator name, email and address are
   build-time placeholders, never in the repository.
 - About page: version, environment, build date, commit, "What's new" (the `### What's new`
-  lines in `CHANGELOG.md`), policy links, open-source licences, and "Need help? Email
+  lines in `CHANGELOG.md`; the newest five, then "Show all"), policy links, open-source licences, and "Need help? Email
   help@revisionden.com".
 - What's new for you (W10, owner approved 2026-12-15; rules in `docs/PRODUCT_RULES.md`): a
   student page at `/settings/whats-new` (tile "What's new" on Me). New challenges: study-subject
@@ -3028,9 +3034,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   About's "This version" card has the version, environment, build date and commit.
 - Button tiles and page transitions (J15a, owner request 2026-11-26): parent home and Policies
   show their links as `ButtonTile`s in a grid (two to a row on phones): a big icon and a 2–3 word
-  label, no helper sentence (Policies add who each is for as a badge). Parent home labels: Stats
-  dashboard, Children, Family feedback, Complaints, Your data, App settings, Policies, Get help, and
-  per child Rewards you set, Reminder times, Subjects. Each effect style has its own tile look, and
+  label, no helper sentence (Policies add who each is for as a badge). Parent home labels: Children,
+  Family feedback, Your data, App settings, Policies, Complaints, Get help, and
+  per child Stats dashboard, Rewards you set, Reminder times, Subjects, Friends. Each effect style has its own tile look, and
   opening a page from a tile plays the style's page transition (350ms at most, reversed on Back,
   never blocking taps). None for Get help or with reduced motion. Me (`/settings`) adopts the tiles
   with W9 (W owns the layout). See `docs/GAME_FEEL.md` (Links; Page transitions).
@@ -3105,7 +3111,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 
 ## Bug Hunter and secret achievements (planned)
 
-- Bug icon on every screen opens the bug report sheet (student app: in the top row beside Get help and sound; parent screens, `/parent…` and `/family…`: a top row of its own; other focused and public screens: a corner button, with room below the page). A student's bug confirmed by the lead's triage, or by the operator:
+- Bug icon on every screen opens the bug report sheet (student app: in the top row beside Get help and sound; parent screens, `/parent…` and `/family…`: a top row of its own; every other screen: a top row of its own too, never floating, since 2026-12-29). A student's bug confirmed by the lead's triage, or by the operator:
   +50 XP and a step on the hidden Bug Hunter track (badge, title, avatar item, frame, Pip outfit,
   effect, legendary set at 20). Duplicates +10 XP; at most 3 confirmed-bug rewards a week; parents
   are thanked, not rewarded.

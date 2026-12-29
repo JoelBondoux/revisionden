@@ -51,6 +51,36 @@ describe('Lesson player', () => {
     );
   });
 
+  it('moves focus to the feedback, then to the next question, so the keyboard is never lost', async () => {
+    only(0, 1);
+    renderRoute('/learn/topic/demo-topic-a');
+    await userEvent.click(await screen.findByRole('radio', { name: 'Option B' }));
+    await click('Check');
+    expect(await feedback()).toHaveFocus();
+    await click('Continue');
+    expect(screen.getByRole('heading', { name: /^Question 2 of/ })).toHaveFocus();
+  });
+
+  it("says calmly which option was the student's own when it was not right", async () => {
+    only(0, 1);
+    renderRoute('/learn/topic/demo-topic-a');
+    await userEvent.click(await screen.findByRole('radio', { name: 'Option A' }));
+    expect(screen.queryByText('Your answer')).not.toBeInTheDocument();
+    await click('Check');
+    await feedback();
+    expect(screen.getAllByText('Your answer')).toHaveLength(1);
+    expect(screen.getByText('Your answer').closest('label')).toHaveTextContent('Option A');
+  });
+
+  it('does not tag the answer when it was right', async () => {
+    only(0, 1);
+    renderRoute('/learn/topic/demo-topic-a');
+    await userEvent.click(await screen.findByRole('radio', { name: 'Option B' }));
+    await click('Check');
+    await feedback();
+    expect(screen.queryByText('Your answer')).not.toBeInTheDocument();
+  });
+
   it('announces a reward the answer earned', async () => {
     mockNextRewards([{ id: 'streak-7', name: '7-day streak', rarity: 'common' }]);
     only(0, 1);

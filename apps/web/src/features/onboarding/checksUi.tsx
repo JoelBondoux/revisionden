@@ -25,15 +25,7 @@ import './onboarding.css';
 type Save = (subjectId: string, change: UpdateSubjectChoiceRequest) => Promise<unknown>;
 
 /** One picker per Not sure board or tier. "Not sure" is not offered again here. */
-function CheckPickers({
-  items,
-  labelPrefix = '',
-  save,
-}: {
-  items: CheckItem[];
-  labelPrefix?: string;
-  save: Save;
-}) {
+function CheckPickers({ items, save }: { items: CheckItem[]; save: Save }) {
   const [error, setError] = useState<string>();
   const choose = async (subjectId: string, change: UpdateSubjectChoiceRequest) => {
     setError(undefined);
@@ -47,7 +39,7 @@ function CheckPickers({
     <>
       {items.map((item) => {
         const subject = findSubject(item.subjectId);
-        const label = `${labelPrefix}${item.text}`;
+        const label = item.text;
         return item.field === 'board' ? (
           <ChoiceGroup<Board>
             key={label}
@@ -78,40 +70,32 @@ function CheckPickers({
   );
 }
 
-/** Parent home: "Things to check: 3", with a picker for each Not sure board or tier. */
-export function ThingsToCheckCard() {
+/**
+ * Parent home: the chosen child's "Things to check: 3", with a picker for each Not sure board or
+ * tier. Nothing when all is set.
+ */
+export function ThingsToCheckCard({
+  child,
+  onSaved,
+}: {
+  child: OnboardedChild;
+  onSaved: () => void;
+}) {
   const api = useOnboardingApi();
-  const [children, setChildren] = useState<OnboardedChild[]>([]);
-  const load = useCallback(() => {
-    api.getFamily().then(
-      (family) => setChildren(family.children),
-      () => setChildren([]),
-    );
-  }, [api]);
-  useEffect(load, [load]);
-
-  const withItems = children
-    .map((c) => ({ child: c, items: checkItems(c.enrolments) }))
-    .filter((c) => c.items.length > 0);
-  const total = withItems.reduce((n, c) => n + c.items.length, 0);
-  if (total === 0) return null;
-
+  const items = checkItems(child.enrolments);
+  if (items.length === 0) return null;
   return (
-    <Card title={`Things to check: ${total}`} className="things-to-check">
+    <Card title={`Things to check: ${items.length}`} className="things-to-check">
       <p className="secondary-text">Boards and tiers left as Not sure. Set them when you know.</p>
-      {withItems.map(({ child, items }) => (
-        <div key={child.student.id} className="stack">
-          <h3>{child.student.nickname}</h3>
-          <CheckPickers
-            items={items}
-            labelPrefix={`${child.student.nickname}: `}
-            save={async (subjectId, change) => {
-              await api.updateChildSubject(child.student.id, subjectId, change);
-              load();
-            }}
-          />
-        </div>
-      ))}
+      <div className="stack">
+        <CheckPickers
+          items={items}
+          save={async (subjectId, change) => {
+            await api.updateChildSubject(child.student.id, subjectId, change);
+            onSaved();
+          }}
+        />
+      </div>
     </Card>
   );
 }

@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import type { ShareApis } from '../../pwa/share';
@@ -46,12 +46,15 @@ function fakeApi(over: Partial<ParentsApi> = {}): ParentsApi {
   };
 }
 
-const renderPanel = (api: ParentsApi, onDeleted = vi.fn(), share: ShareApis = {}) =>
+const renderPanel = (api: ParentsApi, onDeleted = vi.fn(), share: ShareApis = {}) => {
   render(
     <MemoryRouter>
       <ParentsPanel api={api} onDeleted={onDeleted} share={share} />
     </MemoryRouter>,
   );
+  // Folded until the parent opens it.
+  fireEvent.click(screen.getByRole('button', { name: /^Parents/ }));
+};
 
 describe('Parents panel', () => {
   it('invites a second parent with a code and a link valid for 7 days', async () => {
@@ -178,6 +181,7 @@ describe('Family activity log', () => {
       })),
     });
     render(<FamilyLog api={api} />);
+    await userEvent.click(await screen.findByRole('button', { name: /^Family activity/ }));
     expect(await screen.findByText('1 new change by the other parent')).toBeInTheDocument();
     expect(screen.getByText('Parent 2 added nova')).toBeInTheDocument();
     expect(screen.getByText('You set a reward for nova')).toBeInTheDocument();
@@ -208,6 +212,7 @@ describe('Family activity log', () => {
       })),
     });
     render(<FamilyLog api={api} />);
+    await userEvent.click(await screen.findByRole('button', { name: /^Family activity/ }));
     const notice = await screen.findByRole('status');
     expect(notice).toHaveTextContent('3 new changes since your last visit');
     expect(

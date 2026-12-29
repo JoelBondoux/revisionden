@@ -1,14 +1,29 @@
+import { useState } from 'react';
 import changelogText from '../../../../../CHANGELOG.md?raw';
+import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { BugIcon, DocumentIcon, IdeaIcon, ShieldIcon } from '../../components/icons';
 import { LinkTile, TextLink } from '../../components/links';
 import { usePolicyLibrary } from '../legal/PolicyLibraryContext';
 import { SUPPORT_EMAIL } from '../legal/supportEmail';
 import { buildInfo, type BuildInfo } from './buildInfo';
-import { parseWhatsNew } from './whatsNew';
+import { parseWhatsNew, type WhatsNewVersion } from './whatsNew';
 import './about.css';
 
 const OGL_URL = 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/';
+
+/** How many changes show before "Show all": the whole list is several screens long. */
+const LATEST = 5;
+
+/** The first `count` lines across the versions, newest first. */
+function latest(versions: WhatsNewVersion[], count: number): WhatsNewVersion[] {
+  let left = count;
+  return versions.flatMap((v) => {
+    const lines = v.lines.slice(0, left);
+    left -= lines.length;
+    return lines.length > 0 ? [{ ...v, lines }] : [];
+  });
+}
 
 interface AboutPageProps {
   info?: BuildInfo;
@@ -18,6 +33,9 @@ interface AboutPageProps {
 /** Version facts, the plain-English changelog, policies, licences and feedback links. */
 export function AboutPage({ info = buildInfo, changelog = changelogText }: AboutPageProps) {
   const versions = parseWhatsNew(changelog);
+  const total = versions.reduce((n, v) => n + v.lines.length, 0);
+  const [showAll, setShowAll] = useState(false);
+  const shown = showAll ? versions : latest(versions, LATEST);
   const policies = usePolicyLibrary().available();
 
   return (
@@ -43,7 +61,7 @@ export function AboutPage({ info = buildInfo, changelog = changelogText }: About
         {versions.length === 0 ? (
           <p className="secondary-text">Nothing to show yet.</p>
         ) : (
-          versions.map((v) => (
+          shown.map((v) => (
             <div key={v.version} className="about__version">
               <h3>
                 {v.version === 'Unreleased'
@@ -57,6 +75,11 @@ export function AboutPage({ info = buildInfo, changelog = changelogText }: About
               </ul>
             </div>
           ))
+        )}
+        {total > LATEST && (
+          <Button variant="secondary" onClick={() => setShowAll((all) => !all)}>
+            {showAll ? 'Show fewer' : `Show all ${total} changes`}
+          </Button>
         )}
       </Card>
 

@@ -1,7 +1,7 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Link, Outlet, createMemoryRouter, RouterProvider } from 'react-router-dom';
-import { RouteChange } from './RouteChange';
+import { RouteChange, titleFor } from './RouteChange';
 
 /** Pretend the window is scrolled to `y` (jsdom never scrolls on its own). */
 function windowAt(y: number) {
@@ -22,6 +22,22 @@ function Page({ title, children }: { title: string; children?: React.ReactNode }
     </>
   );
 }
+
+describe('the browser tab title', () => {
+  it("is the screen's own heading, and follows it to the next screen", async () => {
+    setup();
+    await waitFor(() => expect(document.title).toBe('Page one · RevisionDen'));
+    await userEvent.click(screen.getByRole('link', { name: 'Go to two' }));
+    await waitFor(() => expect(document.title).toBe('Page two · RevisionDen'));
+  });
+
+  it('is just RevisionDen where a screen has no heading, or that is its heading', async () => {
+    const router = setup();
+    await act(async () => void (await router.navigate('/empty')));
+    await waitFor(() => expect(document.title).toBe('RevisionDen'));
+    expect(titleFor('RevisionDen')).toBe('RevisionDen');
+  });
+});
 
 function setup(initial = '/one') {
   const router = createMemoryRouter(

@@ -74,6 +74,8 @@ interface ItemInputProps {
 
 export interface OptionMark {
   right?: boolean;
+  /** The student's own pick when it was not right: tagged in words, with no alarm colour. */
+  yours?: boolean;
   /** Shown inside the option, e.g. a particle burst. */
   extra?: ReactNode;
 }
@@ -260,6 +262,12 @@ function MultipleChoiceInput({
               <span>
                 <MathText text={option} subject={item.topicId} />
               </span>
+              {mark?.yours && (
+                <>
+                  {' '}
+                  <span className="answer-option__yours">Your answer</span>
+                </>
+              )}
               {mark?.extra}
             </label>
           );

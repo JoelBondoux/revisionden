@@ -104,7 +104,7 @@
 
 .bar-chart__label {
   fill: var(--color-text-secondary);
-  font-size: 10px;
+  font-size: 13px;
   text-anchor: middle;
 }
 
@@ -197,6 +197,19 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+/* Said to screen readers and printed, but not shown beside the switcher that already says it. */
+@media screen {
+  .print-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* Save as PDF: the browser prints the dashboard; controls and navigation are left out. */

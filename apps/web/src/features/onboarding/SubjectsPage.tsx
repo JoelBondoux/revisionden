@@ -388,7 +388,11 @@ export function SubjectsPage() {
   };
 
   const back = (
-    <LinkButton to="/parent" variant="quiet" icon={<BackIcon />}>
+    <LinkButton
+      to={`/parent?student=${encodeURIComponent(studentId)}`}
+      variant="quiet"
+      icon={<BackIcon />}
+    >
       Back to parent home
     </LinkButton>
   );

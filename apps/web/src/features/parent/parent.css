@@ -1,14 +1,18 @@
 /* Parent home (workstream P). Uses the design tokens only. */
-.parent-home__grid {
-  display: grid;
-  gap: var(--space-4);
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-
-.parent-home__switcher {
-  max-width: 320px;
-}
-
 .parent-home__child {
   border-color: var(--color-primary-soft);
+}
+
+/* How many things are left to check for a child who is not on screen. */
+.parent-home__count {
+  display: inline-grid;
+  min-width: 24px;
+  height: 24px;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-1);
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-warning-soft);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
 }

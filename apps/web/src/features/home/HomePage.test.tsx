@@ -32,6 +32,12 @@ describe('Home', () => {
     expect(DEFAULT_STUDENT_PAGE).toBe('/home');
   });
 
+  it('shows Pip once, as the Home button, with or without a level', async () => {
+    renderRoute('/home');
+    await screen.findByRole('list', { name: "Today's goals" });
+    expect(document.querySelectorAll('.pip-figure')).toHaveLength(1);
+  });
+
   it('shows the level, XP and streak', async () => {
     statsWithLevel();
     renderRoute('/home');

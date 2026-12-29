@@ -63,18 +63,11 @@ describe('Parent stats dashboard', () => {
     expect(weak).toHaveTextContent('30% → 35%');
   });
 
-  it('says "Not set up yet" for panels without data, never zeros', async () => {
+  it('says school reports cannot be added yet, with no link to somewhere that cannot do it', async () => {
     await open();
-    expect(screen.getByRole('region', { name: 'School report effort' })).toHaveTextContent(
-      'Not set up yet',
-    );
-    // Set-up links are chips, not plain underlined text links (J7).
-    const setUp = within(screen.getByRole('region', { name: 'School report effort' })).getByRole(
-      'link',
-      { name: 'Add a school report' },
-    );
-    expect(setUp).toHaveClass('link-chip');
-    expect(setUp).toHaveAttribute('href', '/onboarding');
+    const panel = screen.getByRole('region', { name: 'School report effort' });
+    expect(panel).toHaveTextContent('Adding school reports is coming in a later update.');
+    expect(within(panel).queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('shows healthy habits, the AI marking allowance and recent activity', async () => {

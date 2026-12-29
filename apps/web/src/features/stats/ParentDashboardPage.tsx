@@ -73,7 +73,11 @@ function ChildDashboard({ choices }: { choices: Child[] }) {
       <EnterOnceScope key={childId}>
         {dashboard.status === 'ready' ? (
           <>
-            <DashboardView data={dashboard.data} savedTargets={savedTargets} />
+            <DashboardView
+              data={dashboard.data}
+              nameShown={choices.length > 1}
+              savedTargets={savedTargets}
+            />
             <DailyLimitPanel key={childId} studentId={childId} />
             <TargetGradesPanel
               key={`targets-${childId}`}
@@ -120,9 +124,12 @@ const ACTIVITY: Record<ParentDashboard['recentActivity'][number]['kind'], [strin
 
 function DashboardView({
   data,
+  nameShown,
   savedTargets,
 }: {
   data: ParentDashboard;
+  /** The switcher above already shows whose stats these are. */
+  nameShown: boolean;
   savedTargets: ReadonlyMap<string, string | null>;
 }) {
   const { tiles, studyTime, healthyHabits: habits, aiAllowance } = data;
@@ -136,7 +143,8 @@ function DashboardView({
 
   return (
     <>
-      <h2>{data.student.nickname}</h2>
+      {/* The switcher shows the name on screen; it is left out of the PDF, so print this one. */}
+      <h2 className={nameShown ? 'print-only' : undefined}>{data.student.nickname}</h2>
       <p className="secondary-text">{data.week.label}</p>
       <div className="stat-tiles">
         <Tile
@@ -286,7 +294,7 @@ function DashboardView({
             ))}
           </ul>
         ) : (
-          <NotSetUp link={{ to: '/onboarding', label: 'Add a school report' }} />
+          <NotSetUp text="Adding school reports is coming in a later update." />
         )}
       </Card>
 

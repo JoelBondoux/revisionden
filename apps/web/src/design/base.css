@@ -152,6 +152,8 @@ samp {
   input:not([type]),
   textarea
 ) {
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
   border: 2px solid var(--color-control-edge);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
@@ -229,6 +231,12 @@ input[type='radio']:disabled {
 }
 
 /* Every select keeps an edge that shows where it is (WCAG 1.4.11), light and dark. */
+:where(select) {
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+}
+
 select {
   border: 2px solid var(--color-control-edge);
   border-radius: var(--radius-sm);

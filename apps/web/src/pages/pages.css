@@ -55,11 +55,13 @@
   text-decoration: none;
 }
 
-.profile__actions {
+.profile__todo {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  padding-inline: var(--space-4);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 .profile:hover {

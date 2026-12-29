@@ -23,15 +23,18 @@ describe('the bug button in the student app', () => {
       expect(screen.getAllByRole('button', { name: 'Report a bug' })).toHaveLength(1),
     );
     expect(bugButton().closest('.lesson__top')).not.toBeNull();
-    expect(screen.getByRole('main')).not.toHaveClass('has-bug-button');
   });
 
-  it('still floats in the corner on other focused screens, with room left below the page', async () => {
-    renderRoute('/review');
-    await screen.findByRole('heading', { level: 1 });
-    expect(bugButton().closest('main')).toBeNull();
-    expect(screen.getByRole('main')).toHaveClass('has-bug-button');
-  });
+  it.each([['/'], ['/review'], ['/onboarding'], ['/complaints'], ['/about'], ['/feedback']])(
+    'sits in a top row on %s too, so it never floats over the page',
+    async (path) => {
+      renderRoute(path, { studentId: null });
+      await screen.findByRole('heading', { level: 1 });
+      const row = bugButton().closest('header');
+      expect(row).toHaveClass('page-top-row');
+      expect(row!.closest('main')).toBe(screen.getByRole('main'));
+    },
+  );
 });
 
 describe('the bug button on parent pages', () => {
@@ -41,9 +44,8 @@ describe('the bug button on parent pages', () => {
       renderRoute(path, { studentId: null });
       await screen.findByRole('heading', { level: 1 });
       const row = bugButton().closest('header');
-      expect(row).toHaveClass('parent-top-row');
+      expect(row).toHaveClass('page-top-row');
       expect(row!.closest('main')).toBe(screen.getByRole('main'));
-      expect(screen.getByRole('main')).not.toHaveClass('has-bug-button');
     },
   );
 });

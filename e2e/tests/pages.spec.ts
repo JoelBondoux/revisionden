@@ -112,7 +112,7 @@ test("a parent's family list links to each child's parent view, accessibly", asy
     'href',
     `/parent?student=${id}`,
   );
-  await expect(page.getByRole('link', { name: 'Link a device for NovaFox' })).toBeVisible();
+  await expect(page.getByText('No device linked')).toBeVisible();
   await expectNoSidewaysScroll(page);
   await expectAccessible(page);
 });
@@ -255,6 +255,17 @@ test('the bug button never covers a button or link on a student page, however fa
   await page.goto('/settings');
   expect(await bugButtonOverlaps(page)).toEqual([]);
 });
+
+for (const path of ['/', '/about', '/feedback', '/onboarding', '/parent', '/family']) {
+  test(`the bug button never covers anything on ${path}, however far it scrolls`, async ({
+    page,
+  }) => {
+    await routeDemoFamily(page);
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await bugButtonOverlaps(page)).toEqual([]);
+  });
+}
 
 test('the bug button in the top row shows the focus ring when reached with the keyboard', async ({
   page,

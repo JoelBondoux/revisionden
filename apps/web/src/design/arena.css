@@ -156,6 +156,29 @@
   border-color: var(--arena-glow);
 }
 
+/* The tag goes under the student's own answer, so the answer keeps its full width. */
+.answer-option:has(.answer-option__yours) {
+  flex-wrap: wrap;
+  align-content: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.answer-option__yours {
+  flex: none;
+  padding: 2px var(--space-2);
+  border: 2px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+}
+
+/* Continue stays in reach on a phone when the explanation is longer than the screen. */
+.lesson__next {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+}
+
 .answer-option--dim {
   opacity: 0.55;
 }

@@ -59,9 +59,18 @@ function useMyAvatarCode(): string | null {
   return useMyAvatar()?.code ?? null;
 }
 
-/** Marks the main area while the bug button is showing (focused and public pages pad it). */
-function useMainClass(base: string): string {
-  return useBugButtonVisible() ? `${base} has-bug-button` : base;
+/**
+ * The row at the top of a page with no header of its own, for the bug button: it is always in a
+ * row, never floating, so it can't cover the page (I15; every page since 2026-12-29). No row when
+ * the button is hidden.
+ */
+function PageTopRow() {
+  if (!useBugButtonVisible()) return null;
+  return (
+    <header className="page-top-row">
+      <BugButton />
+    </header>
+  );
 }
 
 /** Layout for the main app pages: content plus the main navigation. */
@@ -91,7 +100,6 @@ function StudentLayout() {
   const cardsDue = useCardsDue();
   const somethingNew = useSomethingNew(pathname);
   const avatarCode = useMyAvatarCode();
-  const mainClass = useMainClass('app-main');
   const pipSubject = usePipSubject();
   return (
     <div className="app-shell">
@@ -100,7 +108,7 @@ function StudentLayout() {
       </a>
       <OfflineBanner />
       <BottomNav cardsDue={cardsDue} avatarCode={avatarCode} somethingNew={somethingNew} />
-      <main id="main" className={mainClass} tabIndex={-1}>
+      <main id="main" className="app-main" tabIndex={-1}>
         <header className="sound-header">
           {/* Pip, the Home button, top left on every student screen (J15b). */}
           <PipHomeButton subjectId={pipSubject} />
@@ -122,7 +130,6 @@ function StudentLayout() {
 
 /** Public pages (About, policies, feedback) when no student uses this device. */
 function PublicLayout() {
-  const mainClass = useMainClass('focus-main');
   return (
     <>
       <a className="skip-link" href="#main">
@@ -130,10 +137,10 @@ function PublicLayout() {
       </a>
       <OfflineBanner />
       <PublicHeader />
-      <main id="main" className={mainClass} tabIndex={-1}>
+      <main id="main" className="focus-main" tabIndex={-1}>
+        <PageTopRow />
         <Outlet />
       </main>
-      <BugButton />
     </>
   );
 }
@@ -147,27 +154,17 @@ export function FocusLayout() {
   );
 }
 
-/** Parent screens: the bug button goes in a top row there, so it never covers the page (I15). */
-const isParentPage = (pathname: string) => /^\/(parent|family)(\/|$)/.test(pathname);
-
 function FocusPages() {
   const { pathname } = useLocation();
   const lesson = isLessonPage(pathname);
-  const topRow = isParentPage(pathname);
   const { studentId } = useStudent();
   const lessonShowsPip = useLessonShowsPip();
   const pipSubject = usePipSubject();
-  const floatingClass = useMainClass('focus-main');
-  const mainClass = topRow || lesson ? 'focus-main' : floatingClass;
   return (
     <>
       <OfflineBanner />
-      <main id="main" className={mainClass} tabIndex={-1}>
-        {topRow && (
-          <header className="parent-top-row">
-            <BugButton />
-          </header>
-        )}
+      <main id="main" className="focus-main" tabIndex={-1}>
+        {!lesson && <PageTopRow />}
         {/* While the lesson itself shows Pip in its header (J14b), this row steps aside. */}
         {lesson && !lessonShowsPip && (
           <header className="lesson-top-row">
@@ -184,10 +181,6 @@ function FocusPages() {
           <Outlet />
         )}
       </main>
-      {/* Lessons never float it over the page (lead's request, 22 Dec: it covered the answer box
-          and puzzle labels at 320 px with 200% text). A lesson's own header row carries it
-          (LessonBugButton), and the layout's Pip row carries it when there is no lesson header. */}
-      {!topRow && !lesson && <BugButton />}
     </>
   );
 }

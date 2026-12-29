@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { createPolicyLibrary } from '../legal/library';
 import { PolicyLibraryProvider } from '../legal/PolicyLibraryContext';
@@ -32,7 +33,7 @@ const changelog = `## [Unreleased]
 - Technical only.
 `;
 
-function show() {
+function show(log = changelog) {
   render(
     <PolicyLibraryProvider
       library={createPolicyLibrary(
@@ -41,7 +42,7 @@ function show() {
       )}
     >
       <MemoryRouter>
-        <AboutPage info={info} changelog={changelog} />
+        <AboutPage info={info} changelog={log} />
       </MemoryRouter>
     </PolicyLibraryProvider>,
   );
@@ -72,6 +73,22 @@ describe('About page', () => {
     ]);
     expect(within(news).getByText('You can send us feedback.')).toBeInTheDocument();
     expect(within(news).queryByText('Technical only.')).not.toBeInTheDocument();
+  });
+
+  it('shows the latest few changes and folds the rest away', async () => {
+    const lines = Array.from({ length: 12 }, (_, i) => `- Change ${i + 1}.`).join('\n');
+    show(
+      `## [Unreleased]\n\n### What's new\n\n${lines}\n\n${changelog.split('\n\n').slice(3).join('\n\n')}`,
+    );
+    const news = screen.getByRole('region', { name: "What's new" });
+    expect(within(news).getByText('Change 5.')).toBeInTheDocument();
+    expect(within(news).queryByText('Change 6.')).not.toBeInTheDocument();
+    expect(within(news).queryByText('You can send us feedback.')).not.toBeInTheDocument();
+    await userEvent.click(within(news).getByRole('button', { name: 'Show all 13 changes' }));
+    expect(within(news).getByText('Change 12.')).toBeInTheDocument();
+    expect(within(news).getByText('You can send us feedback.')).toBeInTheDocument();
+    await userEvent.click(within(news).getByRole('button', { name: 'Show fewer' }));
+    expect(within(news).queryByText('Change 6.')).not.toBeInTheDocument();
   });
 
   it('shows the support email for help', () => {

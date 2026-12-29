@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import type { OnboardChildRequest, OnboardedChild } from '@revisionden/core';
 import { Button } from '../../components';
 import { SignInPrompt } from '../../api/SignInButtons';
@@ -58,6 +58,13 @@ export function OnboardingPage({
 
   useEffect(load, [load]);
 
+  // "Your data" on Parent home opens this page at the download, once the list above it is here.
+  const { hash } = useLocation();
+  const loaded = children !== undefined;
+  useEffect(() => {
+    if (loaded && hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [loaded, hash]);
+
   const backToFamily = () => {
     setStep({ name: 'family' });
     load();
@@ -114,7 +121,9 @@ export function OnboardingPage({
             onLink={(child) => setStep({ name: 'link', child })}
             onFinish={() => setStep({ name: 'finish' })}
           />
-          <FamilyDataPanel />
+          <div id="your-data">
+            <FamilyDataPanel />
+          </div>
         </>
       );
   }

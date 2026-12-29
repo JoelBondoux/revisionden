@@ -83,6 +83,18 @@
   flex-wrap: wrap;
 }
 
+/* The button drops below the words where there isn't room for both. */
+.onboarding-child .profile__text {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.onboarding-child__state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
 .link-step__code {
   display: grid;
   justify-items: center;
