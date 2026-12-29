@@ -35,9 +35,12 @@ describe('GCSE physics scalars and vectors questions, as a student types the ans
   });
 
   it.each([
-    ['South', true],
-    ['towards the south', true],
-    ['north', false],
+    ['Down', true],
+    ['downwards', true],
+    ['up', false],
+    ['left', false],
+    ['right', false],
+    ['not down', false],
   ])('which way the moon is moving: "%s" is marked right: %s', (typed, expected) => {
     expect(word('gcse-physics-3-1-3-0102', typed)).toBe(expected);
   });
@@ -45,14 +48,16 @@ describe('GCSE physics scalars and vectors questions, as a student types the ans
 
 describe('GCSE physics scalars and vectors questions, more forms a student may type', () => {
   it.each([
-    ['gcse-physics-3-1-3-0102', 'to the south'],
-    ['gcse-physics-3-1-3-0102', 'towards south'],
-    ['gcse-physics-3-1-3-0102', 'southwards'],
-    ['gcse-physics-3-1-3-0102', 'southward'],
-    ['gcse-physics-3-1-3-0102', 'it is moving south'],
-    ['gcse-physics-3-1-3-0102', 'it is moving towards the south'],
-    ['gcse-physics-3-1-3-0102', 'it moves south'],
-    ['gcse-physics-3-1-3-0102', 'the south'],
+    ['gcse-physics-3-1-3-0102', 'downward'],
+    ['gcse-physics-3-1-3-0102', 'down the page'],
+    ['gcse-physics-3-1-3-0102', 'down the diagram'],
+    ['gcse-physics-3-1-3-0102', 'it is moving down'],
+    ['gcse-physics-3-1-3-0102', 'it moves down'],
+    ['gcse-physics-3-1-3-0102', 'moving down'],
+    ['gcse-physics-3-1-3-0102', 'towards the bottom'],
+    ['gcse-physics-3-1-3-0102', 'towards the bottom of the diagram'],
+    ['gcse-physics-3-1-3-0102', 'to the bottom'],
+    ['gcse-physics-3-1-3-0102', 'bottom'],
   ])('%s: marks "%s" right', (id, typed) => {
     expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
   });
@@ -78,25 +83,20 @@ describe('GCSE physics scalars and vectors questions, units in words and short s
   });
 
   it.each([
-    ['gcse-physics-3-1-3-0102', 'it is south'],
-    ['gcse-physics-3-1-3-0102', 'it is towards the south'],
-    ['gcse-physics-3-1-3-0102', "it's south"],
-    ['gcse-physics-3-1-3-0102', 'it’s south'],
-    ['gcse-physics-3-1-3-0102', 'its south'],
-    ['gcse-physics-3-1-3-0102', "it's moving south"],
-    ['gcse-physics-3-1-3-0102', 'it’s moving south'],
-    ['gcse-physics-3-1-3-0102', 'its moving south'],
-    ['gcse-physics-3-1-3-0102', "it's moving towards the south"],
-    ['gcse-physics-3-1-3-0102', 'it’s moving towards the south'],
-    ['gcse-physics-3-1-3-0102', 'moving south'],
+    ['gcse-physics-3-1-3-0102', 'it is down'],
+    ['gcse-physics-3-1-3-0102', "it's down"],
+    ['gcse-physics-3-1-3-0102', 'it’s down'],
+    ['gcse-physics-3-1-3-0102', 'its down'],
+    ['gcse-physics-3-1-3-0102', "it's moving down"],
+    ['gcse-physics-3-1-3-0102', 'it’s moving down'],
+    ['gcse-physics-3-1-3-0102', 'its moving down'],
   ])('%s: marks "%s" right', (id, typed) => {
     expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(true);
   });
 
   it.each([
-    ['gcse-physics-3-1-3-0102', 'east'],
-    ['gcse-physics-3-1-3-0102', 'west'],
-    ['gcse-physics-3-1-3-0102', 'not south'],
+    ['gcse-physics-3-1-3-0102', 'south'],
+    ['gcse-physics-3-1-3-0102', 'downhill and left'],
   ])('%s: marks "%s" wrong', (id, typed) => {
     expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(false);
   });

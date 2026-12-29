@@ -1,0 +1,250 @@
+[
+  {
+    "id": "gcse-physics-6-3-2-0101",
+    "topic": "gcse-physics-6-3-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-3-2-lp-mains-wires",
+    "expected_seconds": 45,
+    "prompt": "One of the three wires in a mains cable carries a current only when there is a fault. Which wire is it?",
+    "answer": {
+      "accepted": [
+        "earth",
+        "earth wire",
+        "the earth wire",
+        "the earth",
+        "it is the earth wire",
+        "it's the earth wire",
+        "it’s the earth wire",
+        "it is the earth",
+        "earth mains wire"
+      ]
+    },
+    "marks": 1,
+    "hint": "This wire is there for safety.",
+    "explanation": "The earth wire is a safety wire. It carries a current only if there is a fault, such as the live wire touching the metal case of an appliance.",
+    "relies_on": ["gcse-physics-result-mains-wires"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall the differences in function between the live, neutral and earth mains wires, and the potential differences between these wires; hence explain that a live wire may be dangerous even when a switch in a mains circuit is open",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-3-2-0102",
+    "topic": "gcse-physics-6-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-3-2-lp-mains-wires",
+    "expected_seconds": 60,
+    "prompt": "In a mains cable that is working normally, between which two wires is the potential difference close to zero?",
+    "options": [
+      "The live wire and the neutral wire",
+      "The live wire and the earth wire",
+      "The neutral wire and the earth wire",
+      "None of them, as all three are at about 230 V"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Which wire is at a very different potential from the other two?",
+    "explanation": "The neutral wire is close to 0 V and the earth wire is at 0 V, so there is almost no potential difference between them. The live wire is at about 230 V compared with either of the others.",
+    "relies_on": ["gcse-physics-result-mains-wires"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall the differences in function between the live, neutral and earth mains wires, and the potential differences between these wires; hence explain that a live wire may be dangerous even when a switch in a mains circuit is open",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-3-2-0103",
+    "topic": "gcse-physics-6-3-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-3-2-lp-mains-wires",
+    "expected_seconds": 90,
+    "prompt": "The switch for a lamp is in the live wire. The switch is open, so the lamp is off. Why is it still dangerous to touch the live wire between the mains supply and the switch?",
+    "options": [
+      "That part is still at about 230 V, so a current could pass through you.",
+      "That part is at 0 V, but a current is still flowing in it to the lamp.",
+      "The open switch makes the potential difference much higher than 230 V.",
+      "The open switch joins the live wire to the earth wire inside the lamp."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Which parts of the live wire does the open switch disconnect from the supply?",
+    "explanation": "The open switch disconnects the lamp, but the live wire before the switch is still connected to the supply. It stays at about 230 V, so a current could pass through your body to the ground.",
+    "relies_on": ["gcse-physics-result-mains-wires"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall the differences in function between the live, neutral and earth mains wires, and the potential differences between these wires; hence explain that a live wire may be dangerous even when a switch in a mains circuit is open",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-3-2-0104",
+    "topic": "gcse-physics-6-3-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-3-2-lp-mains-wires",
+    "expected_seconds": 45,
+    "prompt": "When a kettle is working normally, two wires in its mains cable carry the current. One of them is the live wire. Which is the other?",
+    "answer": {
+      "accepted": [
+        "neutral",
+        "neutral wire",
+        "the neutral wire",
+        "the neutral",
+        "it is the neutral wire",
+        "it's the neutral wire",
+        "it’s the neutral wire",
+        "it is the neutral",
+        "neutral mains wire"
+      ]
+    },
+    "marks": 1,
+    "hint": "This wire completes the circuit and is close to 0 V.",
+    "explanation": "The live and neutral wires carry the current when the kettle works normally. The neutral wire completes the circuit. The earth wire carries no current unless there is a fault.",
+    "relies_on": ["gcse-physics-result-mains-wires"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "recall the differences in function between the live, neutral and earth mains wires, and the potential differences between these wires; hence explain that a live wire may be dangerous even when a switch in a mains circuit is open",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T18:51:05Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:00:16Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]

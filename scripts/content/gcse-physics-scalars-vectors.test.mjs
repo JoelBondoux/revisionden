@@ -119,6 +119,14 @@ test('no circular orbit question asks for a calculation', () => {
   }
 });
 
+// Owner, 2026-12-29: a compass has no meaning in space, so nothing in orbit is "north".
+test('no circular orbit question gives a compass direction', () => {
+  for (const i of setItems().filter((q) => q.topic === 'gcse-physics-3-1-3')) {
+    const words = [i.prompt, i.hint, i.explanation, ...(i.answer.accepted ?? [])].join(' ');
+    assert.doesNotMatch(words, /\b(north|south|east|west)\w*/i, i.id);
+  }
+});
+
 // Marks for every question, with the right option or the number. A changed key must fail here.
 const SCALARS_AND_VECTORS_KEYS = {
   'gcse-physics-3-1-1-0101': [1, 'Displacement and velocity'],
@@ -194,8 +202,8 @@ const SCALARS_AND_VECTORS_WORDING = {
   'gcse-physics-3-1-1-0102': '74a875c71d74',
   'gcse-physics-3-1-1-0103': '07a5b7f06c97',
   'gcse-physics-3-1-3-0101': '4bc4944cf9fc',
-  'gcse-physics-3-1-3-0102': '98019e7c9ac7',
-  'gcse-physics-3-1-3-0103': 'a0b46a8b6c36',
+  'gcse-physics-3-1-3-0102': '16ddf8acc866',
+  'gcse-physics-3-1-3-0103': '19c27152bf7c',
 };
 
 test('every physics scalars and vectors question keeps its agreed wording and mark scheme', () => {
@@ -213,4 +221,14 @@ test('the physics scalars and vectors mark schemes add up, and every sum written
     }
   }
   assert.ok(sums > 0);
+});
+
+// Owner, 2026-12-29: the reworded orbit questions were approved after that date's change, so the
+// approval on each must be newer than the rewording, not the one of 2026-12-27.
+test('the two reworded orbit questions carry an approval of the new wording', () => {
+  for (const id of ['gcse-physics-3-1-3-0102', 'gcse-physics-3-1-3-0103']) {
+    const { checks } = setItems().find((i) => i.id === id).verification;
+    const at = (name) => checks.find((c) => c.name === name)?.at;
+    assert.ok(at('human-approval') > at('grounded-writing'), id);
+  }
 });
