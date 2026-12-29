@@ -7,13 +7,8 @@
     "learning_point": "gcse-biology-1-4-5-lp-circle-areas",
     "expected_seconds": 90,
     "prompt": "A round colony of bacteria on an agar plate has a diameter of 10 mm. Calculate the area of the colony in mm². Use π = 3.14.",
-    "answer": {
-      "value": "78.5",
-      "unit": "mm²"
-    },
-    "verify": {
-      "expression": "3.14*(10/2)^2"
-    },
+    "answer": { "value": "78.5", "unit": "mm²" },
+    "verify": { "expression": "3.14*(10/2)^2" },
     "marks": 2,
     "mark_scheme": ["M1 for 3.14 × 5²", "A1 for 78.5"],
     "hint": "The question gives the diameter. The area formula needs the radius.",
@@ -53,6 +48,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T04:45:41Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:03Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
@@ -65,13 +68,8 @@
     "learning_point": "gcse-biology-1-4-5-lp-circle-areas",
     "expected_seconds": 120,
     "prompt": "A paper disc soaked in antiseptic is placed on a plate of bacteria. The disc has a radius of 5 mm. No bacteria grow in a clear zone around it. The edge of the clear zone is a circle with a radius of 15 mm, measured from the centre of the disc. Calculate the area of the clear zone in mm², not counting the disc itself. Use π = 3.14.",
-    "answer": {
-      "value": "628",
-      "unit": "mm²"
-    },
-    "verify": {
-      "expression": "3.14*15^2-3.14*5^2"
-    },
+    "answer": { "value": "628", "unit": "mm²" },
+    "verify": { "expression": "3.14*15^2-3.14*5^2" },
     "marks": 3,
     "mark_scheme": [
       "M1 for 3.14 × 15² (or 706.5)",
@@ -115,6 +113,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T04:45:41Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:04Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
@@ -133,9 +139,7 @@
       "It becomes 6 times as large",
       "It becomes 12 times as large"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "hint": "The radius is squared when you work out the area.",
     "explanation": "The radius is 12 ÷ 6 = 2 times as large. Area depends on the radius squared, so the area is 2 × 2 = 4 times as large.",
@@ -166,6 +170,14 @@
           "result": "pass",
           "at": "2026-12-29T04:45:41Z",
           "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:05Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }

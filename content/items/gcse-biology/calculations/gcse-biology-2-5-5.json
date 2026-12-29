@@ -7,13 +7,8 @@
     "learning_point": "gcse-biology-2-5-5-lp-percentages-and-percentiles",
     "expected_seconds": 90,
     "prompt": "A potato cylinder has a mass of 5.0 g. After an hour in pure water, its mass is 5.8 g. Calculate the percentage gain in mass.",
-    "answer": {
-      "value": "16",
-      "unit": "%"
-    },
-    "verify": {
-      "expression": "(5.8-5.0)/5.0*100"
-    },
+    "answer": { "value": "16", "unit": "%" },
+    "verify": { "expression": "(5.8-5.0)/5.0*100" },
     "marks": 2,
     "mark_scheme": ["M1 for (5.8 − 5.0) ÷ 5.0 (or 0.16)", "A1 for 16"],
     "hint": "Compare the change in mass with the mass at the start.",
@@ -57,6 +52,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T04:45:41Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:09Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
@@ -69,13 +72,8 @@
     "learning_point": "gcse-biology-2-5-5-lp-percentages-and-percentiles",
     "expected_seconds": 90,
     "prompt": "A potato cylinder has a mass of 2.5 g. After an hour in a concentrated sugar solution, its mass is 2.2 g. Calculate the percentage loss in mass.",
-    "answer": {
-      "value": "12",
-      "unit": "%"
-    },
-    "verify": {
-      "expression": "(2.5-2.2)/2.5*100"
-    },
+    "answer": { "value": "12", "unit": "%" },
+    "verify": { "expression": "(2.5-2.2)/2.5*100" },
     "marks": 2,
     "mark_scheme": ["M1 for (2.5 − 2.2) ÷ 2.5 (or 0.12)", "A1 for 12"],
     "hint": "Find how much mass was lost. Then divide by the mass before the cylinder went into the solution.",
@@ -119,6 +117,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T04:45:41Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:09Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
@@ -137,9 +143,7 @@
       "About 90% of the group have a higher heart rate",
       "About 90% of the group have a lower heart rate"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "hint": "Imagine the whole group standing in order, from the lowest heart rate to the highest.",
     "explanation": "A percentile gives a position in an ordered group. At the 90th percentile, about 90% of the group have a lower value and about 10% have a higher one. It is not a number of beats per minute.",
@@ -170,6 +174,14 @@
           "result": "pass",
           "at": "2026-12-29T04:45:41Z",
           "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:10Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }

@@ -7,13 +7,8 @@
     "learning_point": "gcse-biology-5-2-5-lp-inverse-square-law",
     "expected_seconds": 90,
     "prompt": "At 10 cm from a lamp, the light intensity is 900 units. Use the inverse square law to calculate the light intensity at 30 cm from the lamp.",
-    "answer": {
-      "value": "100",
-      "unit": "units"
-    },
-    "verify": {
-      "expression": "900/(30/10)^2"
-    },
+    "answer": { "value": "100", "unit": "units" },
+    "verify": { "expression": "900/(30/10)^2" },
     "marks": 2,
     "mark_scheme": ["M1 for 900 ÷ 3² (or 900 ÷ 9)", "A1 for 100"],
     "hint": "How many times as far away is the second position? Square that number.",
@@ -53,6 +48,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T04:45:41Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:11Z",
+          "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
@@ -71,9 +74,7 @@
       "It falls to a half of its old value",
       "It falls to a quarter of its old value"
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "hint": "First decide whether the light gets brighter or dimmer. Then square the change in distance.",
     "explanation": "The distance is halved. Light intensity is proportional to 1 ÷ distance², so halving the distance makes the intensity 2² = 4 times as great.",
@@ -104,6 +105,14 @@
           "result": "pass",
           "at": "2026-12-29T04:45:41Z",
           "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:12Z",
+          "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }
@@ -116,13 +125,8 @@
     "learning_point": "gcse-biology-5-2-5-lp-inverse-square-law",
     "expected_seconds": 120,
     "prompt": "Pondweed 15 cm from a lamp gives off 36 bubbles of oxygen per minute. The lamp is moved so that it is 30 cm from the pondweed. Light intensity is the limiting factor at both distances, and the rate of bubbling is directly proportional to it. How many bubbles per minute would you expect now?",
-    "answer": {
-      "value": "9",
-      "unit": "bubbles per minute"
-    },
-    "verify": {
-      "expression": "36/(30/15)^2"
-    },
+    "answer": { "value": "9", "unit": "bubbles per minute" },
+    "verify": { "expression": "36/(30/15)^2" },
     "marks": 3,
     "mark_scheme": ["M1 for (30 ÷ 15)² (or 4)", "M1 for 36 ÷ 4", "A1 for 9"],
     "hint": "Use the inverse square law to find how the light intensity changes. The rate of bubbling changes in the same way.",
@@ -166,6 +170,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T04:45:41Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:13Z",
+          "notes": "citation 1: found on page 16 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
     }

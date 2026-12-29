@@ -651,7 +651,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     the verification pipeline runs.
   - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
     `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, waiting for the
-    owner's approval and the quote check. A set lists calculations that need no fact row in `noFact`.
+    owner's approval and for fact rows on the inverse square law and percentiles. A set lists calculations that need no fact row in `noFact`.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come

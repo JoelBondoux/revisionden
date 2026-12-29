@@ -473,8 +473,12 @@ DfE-B1.4.5, 2.5.1, 2.5.5 and 5.2.5 (Higher only), three each, waiting for the ow
 rework six drafts from pull request 1131. All measurements are made up for the questions. Eight items
 need only the figures given, so they rest on no fact row; the other four rest on verified rows.
 
-**Still to do:** the quote check. The quotes are copied from the topic tree, where they passed, but the
-session that wrote the set could not reach the DfE document to check them again.
+The quote check passed on all 12 (2026-12-29). `gcse-biology-2-5-1-0103` compares 1 cm and 3 cm cubes,
+because the first version used the same 2 cm cube as `gcse-biology-2-2-1-0101`.
+
+**Still to do:** the owner's approval, and approved fact rows for the inverse square law and for what a
+percentile is. The DfE lines name both without stating them, so `gcse-biology-2-5-5-0103` and the three
+items on DfE-B5.2.5 should rest on those rows before the set is merged.
 
 ## Open
 
