@@ -545,6 +545,18 @@ compounds, simple molecules and metals). They replace six drafts from pull reque
 - The melting points are given in the questions. They are from general knowledge and have no citation
   yet, like the statement that diamond is a giant covalent structure (2-2-1-0103).
 
+## Chemistry set 4: structures and states
+
+**15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/structures/`:
+DfE-C2.1.1, 2.1.2 (Higher), 2.3.1, 2.3.3 and 2.4.2 (separate Chemistry only), three each. They replace
+five drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
+the same checks still to run.
+
+- DfE-C2.3.1 states that carbon can form four covalent bonds, so its questions rest on that line alone.
+- The other facts are 16 new draft rows (71 to 86).
+- The bonds in ethane and ethene are described in the questions. That rust is a new substance, and that
+  water boils at a higher temperature than methane, are from general knowledge and have no citation yet.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

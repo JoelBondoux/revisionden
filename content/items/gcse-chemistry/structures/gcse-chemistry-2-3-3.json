@@ -1,0 +1,204 @@
+[
+  {
+    "id": "gcse-chemistry-2-3-3-0101",
+    "topic": "gcse-chemistry-2-3-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-3-3-lp-diamond-and-graphite",
+    "expected_seconds": 45,
+    "prompt": "Diamond and graphite are both forms of carbon. Why does graphite conduct electricity when diamond does not?",
+    "options": [
+      "Graphite has delocalised electrons that can move.",
+      "Graphite has positive ions that are free to move.",
+      "Graphite is a metal, but diamond is a non-metal.",
+      "Graphite has covalent bonds that are easily broken."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "To conduct electricity, a solid needs charged particles that can move through it.",
+    "explanation": "In graphite each carbon atom provides one delocalised electron, and these electrons can move along the layers. Diamond has no delocalised electrons, so it does not conduct electricity.",
+    "relies_on_facts": [
+      "gcse-chemistry-fact-2-3-3-003",
+      "gcse-chemistry-fact-2-3-3-004",
+      "gcse-chemistry-fact-2-3-3-005"
+    ],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.3.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+        "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-3-3-003": "09c5a95199f2e180d7bc592a9d6042c44a1839663ad720bbc62bd398398bafb5",
+        "gcse-chemistry-fact-2-3-3-004": "4e53a05aa5d4c7e10e6c14d8a06d96c44ee85756278495ef2ddaa1fe915dbb1b",
+        "gcse-chemistry-fact-2-3-3-005": "78932b73b243c9e848132bc2c7ed42def03acdc587c15fbc169b5c19571cb391"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T18:35:03Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:42:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 4 with its facts: all 15 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-3-3-0102",
+    "topic": "gcse-chemistry-2-3-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-3-3-lp-diamond-and-graphite",
+    "expected_seconds": 45,
+    "prompt": "Each carbon atom in graphite uses 3 of its 4 outer electrons to form covalent bonds. How many delocalised electrons does each carbon atom provide?",
+    "answer": {
+      "value": "1"
+    },
+    "verify": {
+      "expression": "4 - 3"
+    },
+    "marks": 1,
+    "hint": "Delocalised electrons are the outer electrons that are not used in bonds.",
+    "explanation": "Each carbon atom has 4 − 3 = 1 outer electron that is not used in a covalent bond. This electron is delocalised.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-3-3-002", "gcse-chemistry-fact-2-3-3-003"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.3.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+        "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-3-3-002": "c02d4de976ec2d856059cab3b532828d50d98716e247f290919bcaa232475b77",
+        "gcse-chemistry-fact-2-3-3-003": "09c5a95199f2e180d7bc592a9d6042c44a1839663ad720bbc62bd398398bafb5"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T18:35:03Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T18:35:03Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:42:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 4 with its facts: all 15 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-2-3-3-0103",
+    "topic": "gcse-chemistry-2-3-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-2-3-3-lp-diamond-and-graphite",
+    "expected_seconds": 45,
+    "prompt": "Graphite is soft and slippery. Which statement explains this?",
+    "options": [
+      "Its covalent bonds are weak and break easily.",
+      "Its atoms are free to move past one another.",
+      "Its layers have no covalent bonds between them.",
+      "Its layers are joined together by ionic bonds."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Picture a stack of paper. Why can the sheets slide?",
+    "explanation": "The atoms in each layer of graphite are joined by strong covalent bonds, but there are no covalent bonds between the layers. The layers can slide over each other, so graphite is soft and slippery.",
+    "relies_on_facts": ["gcse-chemistry-fact-2-3-3-002", "gcse-chemistry-fact-2-3-3-006"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C2.3.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 23)",
+        "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-2-3-3-002": "c02d4de976ec2d856059cab3b532828d50d98716e247f290919bcaa232475b77",
+        "gcse-chemistry-fact-2-3-3-006": "e9a6d7f1a8e98c7d6becd0d465b51fd9e81e7bdfe8c213ed7861b6f4a21dcf8c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T18:35:03Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:42:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 4 with its facts: all 15 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  }
+]
