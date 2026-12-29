@@ -4398,6 +4398,191 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-5-4-001",
+      "draft_row": 95,
+      "topic": "gcse-chemistry-3-5-4",
+      "statement": "A small fraction of water molecules break down into hydrogen ions and hydroxide ions, so an aqueous solution of an ionic compound contains these ions as well as the ions of the compound.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "describe competing reactions in the electrolysis of aqueous solutions of ionic compounds in terms of the different species present.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "38831be122d2825f17717b6dc6b6eeb7750f99521574fe108d46146111e7b242"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-5-4-002",
+      "draft_row": 96,
+      "topic": "gcse-chemistry-3-5-4",
+      "statement": "When an aqueous solution of a metal compound is electrolysed using inert electrodes, hydrogen is formed at the cathode if the metal is more reactive than hydrogen, and the metal is formed if it is less reactive than hydrogen.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "describe competing reactions in the electrolysis of aqueous solutions of ionic compounds in terms of the different species present.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "1293715f27630b35968e3dff7f8b5fba25b5a05d4644a59f1cffb336d4fbbe24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-5-4-003",
+      "draft_row": 97,
+      "topic": "gcse-chemistry-3-5-4",
+      "statement": "When an aqueous solution of a sulfate or nitrate is electrolysed using inert electrodes, oxygen is formed at the anode.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "describe competing reactions in the electrolysis of aqueous solutions of ionic compounds in terms of the different species present.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "0040fca13a29b145c40e596ff21ed1e4591ad6645e091bd89f734a225632a623"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-6-1-001",
+      "draft_row": 98,
+      "topic": "gcse-chemistry-3-6-1",
+      "statement": "In terms of oxygen, oxidation is the gain of oxygen and reduction is the loss of oxygen.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "explain reduction and oxidation in terms of loss or gain of oxygen, identifying which species are oxidised and which are reduced",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "f6c89537c09a5be1743de351f90808847db8aaa5f845cd5fb457e336eb1959ac"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-6-2-001",
+      "draft_row": 99,
+      "topic": "gcse-chemistry-3-6-2",
+      "statement": "In terms of electrons, oxidation is the loss of electrons and reduction is the gain of electrons.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 25)",
+          "quote": "explain reduction and oxidation in terms of gain or loss of electrons, identifying which species are oxidised and which are reduced.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:56:18Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 6; the statement is word for word the one shown.",
+            "statement_sha256": "4ba884ef58bd5401557fc05764b5b93b51f2fbc4993cba8ba47a3c377b4ad680"
+          }
+        ]
+      }
     }
   ]
 }
