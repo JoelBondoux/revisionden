@@ -505,6 +505,17 @@ added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`
 three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
 percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.
 
+## Biology set 10: the brain and hormones
+
+**15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/brain-hormones/`:
+DfE-B4.1.5 (separate Biology), 4.1.6 and 4.1.7 (separate Biology, Higher only), 4.2.1 and 4.2.2 (Higher
+only), three each, waiting for the owner's approval. Sourced as set 1. The drug concentrations, heart
+rates and volume of blood per beat are made up for the questions.
+
+Points not in a verified row: MRI scans can show active areas without opening the skull (4-1-6-0102), one
+case of brain damage cannot show that no other area is involved (4-1-6-0103), and the pituitary gland is
+called the "master gland" and is just below the brain (4-2-1-0103).
+
 ## Chemistry set 1: atomic structure
 
 **16 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/atomic-structure/`:

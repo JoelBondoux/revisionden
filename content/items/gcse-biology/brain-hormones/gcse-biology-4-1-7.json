@@ -1,0 +1,189 @@
+[
+  {
+    "id": "gcse-biology-4-1-7-0101",
+    "topic": "gcse-biology-4-1-7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-7-lp-treating-the-nervous-system",
+    "expected_seconds": 60,
+    "prompt": "A person’s spinal cord is badly damaged in an accident. Years later, they still cannot move their legs. What is the most likely reason?",
+    "options": [
+      "The brain can no longer produce any impulses at all.",
+      "Damaged axons there have very little ability to regrow.",
+      "The blood no longer carries oxygen to the leg muscles.",
+      "The leg muscles have changed into nerve cells."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "What would need to grow back for impulses to reach the leg muscles again?",
+    "explanation": "Damaged axons in the spinal cord usually have very limited ability to regrow. Impulses from the brain cannot pass the damaged part to reach the leg muscles, so the lost movement may not return.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-7-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.7",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain some of the limitations in treating damage and disease in the brain and other parts of the nervous system.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-7-001": "cabcc50b0faa6952646fa36b468a4c8f6d976e4d815735a5a7ba853555909612"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:39Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-7-0102",
+    "topic": "gcse-biology-4-1-7",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-7-lp-treating-the-nervous-system",
+    "expected_seconds": 90,
+    "prompt": "A patient is given a drug for a brain disease. The concentration of the drug is 25 µg/cm³ in the patient’s blood but only 0.5 µg/cm³ in their brain tissue. What is the concentration in the brain tissue as a percentage of the concentration in the blood?",
+    "answer": { "value": "2", "unit": "%" },
+    "verify": { "expression": "0.5/25*100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 0.5 ÷ 25 (or 0.02)", "A1 for 2"],
+    "hint": "Which of the two concentrations are you comparing with? Divide by that one.",
+    "explanation": "The percentage is 0.5 ÷ 25 × 100 = 2 per cent. Many drugs cannot pass from the blood into the brain, which makes some brain diseases harder to treat.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-7-002"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain some of the limitations in treating damage and disease in the brain and other parts of the nervous system.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-7-002": "25cb8d42d60705b5a2a6e492d6ce7ff332a45249132912cf2748b18ae50be87b"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:40Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-7-0103",
+    "topic": "gcse-biology-4-1-7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-7-lp-treating-the-nervous-system",
+    "expected_seconds": 45,
+    "prompt": "A patient has a small tumour deep inside the brain. What is one reason why doctors might decide not to remove it by surgery?",
+    "options": [
+      "Healthy brain tissue could be damaged.",
+      "Tumours in the brain never get larger.",
+      "Drugs can always cure a brain tumour.",
+      "Surgeons are unable to open the skull."
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "What would a surgeon have to pass through to reach the tumour?",
+    "explanation": "Brain surgery is risky because it can damage healthy brain tissue. Doctors weigh this risk against the harm that the tumour could cause.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-7-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.7",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain some of the limitations in treating damage and disease in the brain and other parts of the nervous system.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-7-003": "b07c0b12603ea57f33ff6b14e3751e773e3f35629e24711394cb7439c46007e6"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:42Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

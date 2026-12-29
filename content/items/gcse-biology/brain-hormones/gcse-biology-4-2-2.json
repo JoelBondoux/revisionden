@@ -1,0 +1,241 @@
+[
+  {
+    "id": "gcse-biology-4-2-2-0101",
+    "topic": "gcse-biology-4-2-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-4-2-2-lp-thyroxine-and-adrenaline",
+    "expected_seconds": 60,
+    "prompt": "The level of thyroxine in a healthy person’s blood falls below normal. What happens next?",
+    "options": [
+      "More TSH is released, so less thyroxine is released.",
+      "More TSH is released, so more thyroxine is released.",
+      "Less TSH is released, so more thyroxine is released.",
+      "Less TSH is released, so less thyroxine is released."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Negative feedback brings a level back towards normal. Which gland does TSH act on?",
+    "explanation": "When the thyroxine level falls, the pituitary gland releases more TSH. This makes the thyroid gland release more thyroxine, so the level rises back towards normal. This is negative feedback.",
+    "relies_on_facts": ["gcse-biology-fact-4-2-2-002", "gcse-biology-fact-4-2-2-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain the roles of thyroxine and adrenaline in the body, including thyroxine as an example of a negative feedback system",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-2-2-002": "8b87439d47220e43f80b77ce41779284dc97ab510bab9243a936d93a9bdeccf7",
+        "gcse-biology-fact-4-2-2-003": "4c497fb67813b5f06995bb24162625e2ba1088a3ea09e133b2180b3b90cc466c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:38Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-2-2-0102",
+    "topic": "gcse-biology-4-2-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-2-2-lp-thyroxine-and-adrenaline",
+    "expected_seconds": 45,
+    "prompt": "A person’s thyroid gland releases too little thyroxine. What happens to their basal metabolic rate? Answer increases, decreases or stays the same.",
+    "answer": {
+      "accepted": [
+        "decreases",
+        "it decreases",
+        "decrease",
+        "it decrease",
+        "decreased",
+        "it decreased",
+        "falls",
+        "it falls",
+        "drops",
+        "it drops",
+        "lowers",
+        "it lowers",
+        "lower",
+        "it lower",
+        "reduces",
+        "it reduces",
+        "is reduced",
+        "it is reduced",
+        "gets lower",
+        "it gets lower",
+        "goes down",
+        "it goes down",
+        "slows",
+        "it slows",
+        "slows down",
+        "it slows down",
+        "slower",
+        "it slower",
+        "is lower",
+        "it is lower",
+        "is slower",
+        "it is slower",
+        "is decreased",
+        "it is decreased",
+        "gets slower",
+        "it gets slower",
+        "becomes lower",
+        "it becomes lower",
+        "becomes slower",
+        "it becomes slower",
+        "declines",
+        "it declines",
+        "is lowered",
+        "it is lowered",
+        "decreasing",
+        "it will decrease",
+        "it would decrease",
+        "the rate decreases",
+        "their basal metabolic rate decreases",
+        "their metabolic rate decreases",
+        "the basal metabolic rate decreases",
+        "reduced",
+        "lowered"
+      ]
+    },
+    "marks": 1,
+    "hint": "What does thyroxine normally do to this rate?",
+    "explanation": "Thyroxine increases the basal metabolic rate, which is the rate at which the body uses energy for essential functions at rest. With too little thyroxine, the rate decreases.",
+    "relies_on_facts": ["gcse-biology-fact-4-2-2-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain the roles of thyroxine and adrenaline in the body, including thyroxine as an example of a negative feedback system",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-2-2-001": "a52e9bc51250c4fd4aa866682ce707fe9fdf72bf17bb4809ac209ac5f90ace78"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:40Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-2-2-0103",
+    "topic": "gcse-biology-4-2-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-2-2-lp-thyroxine-and-adrenaline",
+    "expected_seconds": 90,
+    "prompt": "A person gets a sudden fright and their adrenal glands release adrenaline. Their heart rate goes up from 65 to 110 beats per minute. Assume that the heart pumps 70 cm³ of blood with each beat throughout. How much more blood, in cm³, does the heart pump in one minute after the fright than before it?",
+    "answer": { "value": "3150", "unit": "cm³" },
+    "verify": { "expression": "(110-65)*70" },
+    "marks": 2,
+    "mark_scheme": ["M1 for (110 − 65) × 70 (or 7700 − 4550)", "A1 for 3150"],
+    "hint": "How many more beats are there in one minute?",
+    "explanation": "There are 110 − 65 = 45 more beats in one minute. The extra blood is 45 × 70 = 3150 cm³. This helps to deliver more oxygen and glucose to the muscles and brain, preparing the body for fight or flight.",
+    "relies_on_facts": ["gcse-biology-fact-4-2-2-004", "gcse-biology-fact-4-2-2-005"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.2.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain the roles of thyroxine and adrenaline in the body, including thyroxine as an example of a negative feedback system",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-2-2-004": "d077dc5effab9e6dc52f18b015e51f3c0533656093e6a68dfd3af647c01679fd",
+        "gcse-biology-fact-4-2-2-005": "e7bb9870a8ddd046a41f1c0b5e97c2f8e2760b174654bd3665faf0a7b55f5aca"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:42Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

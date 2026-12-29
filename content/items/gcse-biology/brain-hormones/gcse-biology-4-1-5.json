@@ -1,0 +1,261 @@
+[
+  {
+    "id": "gcse-biology-4-1-5-0101",
+    "topic": "gcse-biology-4-1-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-5-lp-parts-of-the-brain",
+    "expected_seconds": 45,
+    "prompt": "After a blow to the back of the head, a person can still talk and think clearly. However, they are unsteady on their feet and their movements are clumsy. Which part of the brain is most likely to be injured?",
+    "answer": {
+      "accepted": [
+        "cerebellum",
+        "the cerebellum",
+        "it is cerebellum",
+        "it's cerebellum",
+        "it’s cerebellum",
+        "its cerebellum",
+        "cerebelum",
+        "the cerebelum",
+        "it is cerebelum",
+        "it's cerebelum",
+        "it’s cerebelum",
+        "its cerebelum",
+        "cerebellem",
+        "the cerebellem",
+        "it is cerebellem",
+        "it's cerebellem",
+        "it’s cerebellem",
+        "its cerebellem",
+        "cerrebellum",
+        "the cerrebellum",
+        "it is cerrebellum",
+        "it's cerrebellum",
+        "it’s cerrebellum",
+        "its cerrebellum",
+        "cerebullum",
+        "the cerebullum",
+        "it is cerebullum",
+        "it's cerebullum",
+        "it’s cerebullum",
+        "its cerebullum",
+        "the person's cerebellum",
+        "their cerebellum",
+        "injured cerebellum"
+      ]
+    },
+    "marks": 1,
+    "hint": "Which part helps to control balance and movement?",
+    "explanation": "The cerebellum helps to control movement, balance and posture. An injury there can make a person unsteady and clumsy, even though they can still think and talk.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-5-003"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "describe the structure and function of the brain",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-5-003": "21024e372d8711b17fbad6c87496c13df5cd43b8e358332ad887ec7c050895c9"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:38Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-5-0102",
+    "topic": "gcse-biology-4-1-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-5-lp-parts-of-the-brain",
+    "expected_seconds": 45,
+    "prompt": "While you are asleep, your heart keeps beating and you keep breathing without deciding to. Which part of the brain stem controls these unconscious activities?",
+    "answer": {
+      "accepted": [
+        "medulla",
+        "the medulla",
+        "it is medulla",
+        "it's medulla",
+        "it’s medulla",
+        "its medulla",
+        "medulla oblongata",
+        "the medulla oblongata",
+        "it is medulla oblongata",
+        "it's medulla oblongata",
+        "it’s medulla oblongata",
+        "its medulla oblongata",
+        "medula",
+        "the medula",
+        "it is medula",
+        "it's medula",
+        "it’s medula",
+        "its medula",
+        "medula oblongata",
+        "the medula oblongata",
+        "it is medula oblongata",
+        "it's medula oblongata",
+        "it’s medula oblongata",
+        "its medula oblongata",
+        "medulla oblongatta",
+        "the medulla oblongatta",
+        "it is medulla oblongatta",
+        "it's medulla oblongatta",
+        "it’s medulla oblongatta",
+        "its medulla oblongatta",
+        "meddulla",
+        "the meddulla",
+        "it is meddulla",
+        "it's meddulla",
+        "it’s meddulla",
+        "its meddulla",
+        "medullar",
+        "the medullar",
+        "it is medullar",
+        "it's medullar",
+        "it’s medullar",
+        "its medullar",
+        "your medulla"
+      ]
+    },
+    "marks": 1,
+    "hint": "Its name begins with m.",
+    "explanation": "The medulla is part of the brain stem. It controls unconscious activities such as heart rate and breathing.",
+    "relies_on_facts": ["gcse-biology-fact-4-1-5-004"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "describe the structure and function of the brain",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-5-004": "47dd4c5dc2009508385083f2224e7d0de85de091f78687a67a0ca6f63ae1e8fc"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:40Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-1-5-0103",
+    "topic": "gcse-biology-4-1-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-1-5-lp-parts-of-the-brain",
+    "expected_seconds": 45,
+    "prompt": "Which of these activities depends most on the cerebral cortex?",
+    "options": [
+      "Understanding the words of a poem",
+      "Staying balanced on a narrow beam",
+      "Breathing steadily during deep sleep",
+      "Keeping the heart beating at rest"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "The cerebral cortex is the outer layer of the cerebrum. Is it used for thinking, or for things that happen without thought?",
+    "explanation": "The cerebral cortex is involved in consciousness, intelligence, memory and language, so it is needed to understand a poem. The cerebellum helps with balance, and the medulla controls breathing and heart rate.",
+    "relies_on_facts": [
+      "gcse-biology-fact-4-1-5-002",
+      "gcse-biology-fact-4-1-5-003",
+      "gcse-biology-fact-4-1-5-004"
+    ],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.1.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "describe the structure and function of the brain",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-1-5-002": "67fd0e67cd9e79342de5f565918c6d5c8aa82a94cd69de94af78f8d5f21c406f",
+        "gcse-biology-fact-4-1-5-003": "21024e372d8711b17fbad6c87496c13df5cd43b8e358332ad887ec7c050895c9",
+        "gcse-biology-fact-4-1-5-004": "47dd4c5dc2009508385083f2224e7d0de85de091f78687a67a0ca6f63ae1e8fc"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T20:14:49Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T20:15:41Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
