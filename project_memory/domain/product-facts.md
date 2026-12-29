@@ -610,7 +610,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   state goes in as a draft row of the chemistry fact table for the owner to approve.
   `scripts/content/gcse-chemistry-set.mjs` holds the checks every chemistry set runs.
   - Set 1, atomic structure: 16 draft items in `content/items/gcse-chemistry/atomic-structure/` on
-    leaves `gcse-chemistry-1-1-1` (3), `-1-1-3` (4), `-1-1-4` (3) and `-1-1-5` (6), with fact rows 31 to 42. Neither the questions nor the rows are approved by the owner yet.
+    leaves `gcse-chemistry-1-1-1` (3), `-1-1-3` (4), `-1-1-4` (3) and `-1-1-5` (6), with fact rows 31 to 42. The owner approved both on 2026-12-29; they stay draft until the model and quote checks run.
   - Set 2, the Periodic Table: 13 draft items in `content/items/gcse-chemistry/periodic-table/` on
     leaves `gcse-chemistry-1-2-2` (4) and `-1-2-6` (9), with fact rows 43 to 53, not approved yet.
   - Set 3, bonding: 18 draft items in `content/items/gcse-chemistry/bonding/` on leaves

@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'atomic structure',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-chemistry-1-1-1': 3,
     'gcse-chemistry-1-1-3': 4,

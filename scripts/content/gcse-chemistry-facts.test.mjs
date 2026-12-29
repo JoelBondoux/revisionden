@@ -1,7 +1,8 @@
 // The real GCSE Chemistry fact table (S8): 21 formulas and 8 balanced equations on the
 // curriculum route. The owner approved all 29 on 2026-12-10 (recorded by the lead, never by a
 // build session); a thirtieth row, on hydrochloric acid, was dropped. Rows from 31 on are the
-// facts behind the hand-written questions: drafts until the owner has read them.
+// facts behind the hand-written questions: approved by the owner on 2026-12-29, and drafts until their
+// model and quote checks have run.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -88,6 +89,9 @@ test('rows 31 to 70, behind the hand-written questions, are drafts that wait for
       r.id,
     );
     assert.equal(r.verification.status, 'draft', r.id);
-    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
+    const approvals = r.verification.checks.filter((c) => c.name === 'human-approval');
+    assert.equal(approvals.length, 1, r.id);
+    assert.equal(approvals[0].tool, 'human:owner', r.id);
+    assert.equal(approvals[0].statement_sha256, factHash(r.statement), r.id);
   }
 });
