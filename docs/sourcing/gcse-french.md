@@ -46,7 +46,7 @@ set 1. "Mieux" is only offered as a wrong option before a noun, because "c'est m
 skills, reworked from `gcse-fr-pronouns-negation-01` to `-04`: object pronouns, negatives, "qui", and "y" and
 "en". Eight are typed and four are multiple choice. Sourced, quote-checked and marked as set 1. "Y" and
 "en" are Higher only, from the Higher tier heading they sit under in the DfE annex (page 17); the flag is
-provisional.
+provisional. The owner approved all 12 on 2026-12-29; they stay draft until the rest of the pipeline runs.
 
 ## Still to do
 

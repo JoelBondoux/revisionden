@@ -17,13 +17,19 @@ const marked = (id: string, typed: string): boolean => {
 
 const RIGHT: Record<string, string[]> = {
   '0101': ['le', 'Le', 'je le vois', 'Je le vois.'],
-  '0103': ['mon ami me comprend', 'Mon ami me comprend.', ' mon  ami me comprend '],
+  '0103': [
+    'mon ami me comprend',
+    'Mon ami me comprend',
+    'Mon ami me comprend.',
+    'mon ami me comprend.',
+    ' mon  ami me comprend ',
+  ],
   '0201': ['jamais', 'Jamais', 'je ne mange jamais de viande'],
   '0203': ['rien', 'je ne fais rien', 'Je ne fais rien le dimanche.'],
   '0301': ['qui', 'Qui', 'qui habite'],
   '0303': ['qui', 'le chien qui dort est noir'],
-  '0401': ['y', 'Y', "j'y vais", 'J’y vais.'],
-  '0403': ['en', "j'en mange", 'J’en mange.'],
+  '0401': ['y', 'Y', "j'y", 'j’y', "J'y", "j'y vais", 'J’y vais.'],
+  '0403': ['en', 'En', "j'en", 'j’en', "J'en", "j'en mange", 'J’en mange.'],
 };
 const WRONG: Record<string, string[]> = {
   '0101': ['la', 'les', 'il', 'l’'],

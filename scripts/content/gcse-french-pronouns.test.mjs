@@ -14,7 +14,7 @@ test('only “y” and “en” are Higher tier among the French pronoun skills'
 testFrenchSet({
   name: 'pronouns and negatives',
   topic: TOPIC,
-  approved: false,
+  approved: true,
   keys: {
     'gcse-fr-pronouns-negation-0101': ['le', 'ffea7b14a61d'],
     'gcse-fr-pronouns-negation-0102': ['Elle la regarde.', 'efd189eaf5ca'],
