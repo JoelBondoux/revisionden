@@ -1626,6 +1626,146 @@
       }
     },
     {
+      "id": "gcse-physics-result-atmospheric-pressure",
+      "statement": "The Earth's atmosphere is a layer of air that is thin compared with the size of the Earth. Atmospheric pressure is caused by air molecules colliding with surfaces. The higher you go, the less dense the air is and the less air there is above you, so the weight of the air above you is smaller. This is why atmospheric pressure decreases as height increases.",
+      "ask": "What causes atmospheric pressure, and why does it change with height?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces (page 35)",
+          "quote": "describe a simple model of the Earth’s atmosphere and of atmospheric pressure, and explain why atmospheric pressure varies with height above the surface",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:20:40Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names a simple model of the atmosphere, and says that its pressure varies with height (page 35), but does not say why. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-liquid-pressure-and-floating",
+      "statement": "The pressure in a liquid increases with depth, because there is a greater weight of liquid above. At the same depth, the pressure is greater in a denser liquid. The pressure at the bottom of an object in a liquid is greater than the pressure at its top, so the liquid exerts a resultant upwards force on it, called upthrust. When an object floats at rest, the upthrust is equal to its weight. An object sinks if its weight is greater than the upthrust on it when it is completely under the surface.",
+      "ask": "How does the pressure in a liquid change, and why do objects float or sink?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces (page 36)",
+          "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:20:40Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names pressure varying with depth and density, the upwards force, and floating and sinking (page 36), but does not state how they work. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-heat-capacity-and-latent-heat",
+      "statement": "The specific heat capacity of a substance is the energy needed to raise the temperature of 1 kg of the substance by 1 °C. The specific latent heat of a substance is the energy needed to change the state of 1 kg of the substance with no change in temperature.",
+      "ask": "What is the difference between specific heat capacity and specific latent heat?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 42)",
+          "quote": "define the term specific heat capacity and distinguish between it and and the term specific latent heat",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:20:40Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names both terms (page 42) but does not define them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-gas-temperature-and-pressure",
+      "statement": "The molecules of a gas are always moving in random directions. The higher the temperature of the gas, the faster its molecules move on average. The pressure of the gas is caused by its molecules colliding with the walls of the container. When a fixed amount of gas is heated at constant volume, its molecules hit the walls harder and more often, so the pressure increases.",
+      "ask": "How do the molecules of a gas explain its temperature and pressure?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 43)",
+          "quote": "explain how the motion of the molecules in a gas is related both to its temperature and its pressure: hence explain the relation between the temperature of a gas and its pressure at constant volume (qualitative only).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:20:40Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the link between the motion of the molecules, the temperature and the pressure (page 43) but does not state it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

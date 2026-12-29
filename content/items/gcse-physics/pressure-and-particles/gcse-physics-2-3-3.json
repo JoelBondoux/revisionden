@@ -1,0 +1,288 @@
+[
+  {
+    "id": "gcse-physics-2-3-3-0101",
+    "topic": "gcse-physics-2-3-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-3-lp-liquids-and-floating",
+    "expected_seconds": 60,
+    "prompt": "Three small holes are made in the side of a tall bottle of water, near the top, in the middle and near the bottom. From which hole does the water come out fastest?",
+    "answer": {
+      "accepted": [
+        "bottom",
+        "the bottom",
+        "bottom hole",
+        "the bottom hole",
+        "near the bottom",
+        "the hole near the bottom",
+        "the one near the bottom",
+        "the bottom one",
+        "lowest",
+        "the lowest",
+        "lowest hole",
+        "the lowest hole",
+        "the lowest one",
+        "from the bottom",
+        "from the bottom hole",
+        "the hole at the bottom",
+        "at the bottom",
+        "it is the bottom hole",
+        "the lower hole"
+      ]
+    },
+    "marks": 1,
+    "hint": "Where in the bottle is the pressure of the water greatest?",
+    "explanation": "The pressure in a liquid increases with depth. The water near the bottom has the greatest pressure, so it is pushed out fastest there.",
+    "relies_on": ["gcse-physics-result-liquid-pressure-and-floating"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-3-0102",
+    "topic": "gcse-physics-2-3-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-3-lp-liquids-and-floating",
+    "expected_seconds": 60,
+    "prompt": "Sea water is denser than the fresh water in a lake. A diver goes to the same depth in the sea and in the lake. In which one is the pressure from the water greater?",
+    "answer": {
+      "accepted": [
+        "sea",
+        "the sea",
+        "in the sea",
+        "sea water",
+        "the sea water",
+        "seawater",
+        "in sea water",
+        "in the sea water",
+        "it is the sea",
+        "it is greater in the sea"
+      ]
+    },
+    "marks": 1,
+    "hint": "The depth is the same, so compare the densities.",
+    "explanation": "At the same depth, the pressure is greater in a denser liquid. Sea water is denser, so the pressure from the water is greater in the sea.",
+    "relies_on": ["gcse-physics-result-liquid-pressure-and-floating"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-3-0103",
+    "topic": "gcse-physics-2-3-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-3-lp-liquids-and-floating",
+    "expected_seconds": 60,
+    "prompt": "A block of wood floats at rest on the surface of a pond. How does the upthrust on the block compare with its weight?",
+    "options": [
+      "The upthrust is greater than the weight.",
+      "The upthrust is equal to the weight.",
+      "The upthrust is less than the weight.",
+      "There is no upthrust on a block at rest."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "The block is at rest. What does that tell you about the resultant force on it?",
+    "explanation": "The block is at rest, so the forces on it are balanced. The upthrust is equal to the weight of the block.",
+    "relies_on": ["gcse-physics-result-liquid-pressure-and-floating"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-3-0104",
+    "topic": "gcse-physics-2-3-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-2-3-3-lp-liquids-and-floating",
+    "expected_seconds": 75,
+    "prompt": "A ball is held under water. Why does the water exert a resultant upwards force on it?",
+    "options": [
+      "The pressure is the same on every part of the ball.",
+      "The pressure is greater at the top than at the bottom.",
+      "The pressure acts only on the sides of the ball.",
+      "The pressure is greater at the bottom than at the top."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Which part of the ball is deeper in the water?",
+    "explanation": "The pressure in a liquid increases with depth. The bottom of the ball is deeper than the top, so the water pushes up on the bottom harder than it pushes down on the top.",
+    "relies_on": ["gcse-physics-result-liquid-pressure-and-floating"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-3-0105",
+    "topic": "gcse-physics-2-3-3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-3-lp-liquids-and-floating",
+    "expected_seconds": 90,
+    "prompt": "When a stone hangs from a newtonmeter in air, the reading is 8.0 N. When the stone is completely under water, the reading is 5.0 N. Calculate the upthrust on the stone in the water. Give your answer in newtons (N).",
+    "answer": {
+      "value": "3",
+      "unit": "N"
+    },
+    "verify": {
+      "expression": "8-5"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 8.0 − 5.0", "A1 for 3.0"],
+    "hint": "The upthrust helps to hold the stone up, so the newtonmeter reads less.",
+    "explanation": "The stone is at rest, so the upthrust and the pull of the newtonmeter together balance its weight of 8.0 N. The upthrust is 8.0 − 5.0 = 3.0 N.",
+    "relies_on": ["gcse-physics-result-liquid-pressure-and-floating"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 36)",
+        "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  }
+]

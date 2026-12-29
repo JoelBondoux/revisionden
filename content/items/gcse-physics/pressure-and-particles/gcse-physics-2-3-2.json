@@ -1,0 +1,181 @@
+[
+  {
+    "id": "gcse-physics-2-3-2-0101",
+    "topic": "gcse-physics-2-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-3-2-lp-atmospheric-pressure",
+    "expected_seconds": 75,
+    "prompt": "A climber walks from sea level to the top of a mountain. Why is the atmospheric pressure lower at the top?",
+    "options": [
+      "There is less air above the climber, so its weight is smaller.",
+      "There is more air above the climber, so it is more spread out.",
+      "The air at the top has no weight, so it cannot push on things.",
+      "The air molecules at the top never collide with any surfaces."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how much air is above the climber in each place.",
+    "explanation": "At the top of the mountain there is less air above the climber. The weight of this air is smaller, so the atmospheric pressure is lower.",
+    "relies_on": ["gcse-physics-result-atmospheric-pressure"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe a simple model of the Earth’s atmosphere and of atmospheric pressure, and explain why atmospheric pressure varies with height above the surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-2-0102",
+    "topic": "gcse-physics-2-3-2",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-2-3-2-lp-atmospheric-pressure",
+    "expected_seconds": 75,
+    "prompt": "A sealed bag of crisps is taken from sea level to the top of a mountain. The temperature of the air inside the bag does not change. Does the bag expand, shrink or stay the same size?",
+    "answer": {
+      "accepted": [
+        "expands",
+        "it expands",
+        "expand",
+        "it expand",
+        "swells",
+        "it swells",
+        "swells up",
+        "it swells up",
+        "gets bigger",
+        "it gets bigger",
+        "gets larger",
+        "it gets larger",
+        "grows",
+        "it grows",
+        "puffs up",
+        "it puffs up",
+        "increases in size",
+        "it increases in size",
+        "will expand",
+        "it will expand",
+        "would expand",
+        "it would expand",
+        "expanding",
+        "swell",
+        "bigger",
+        "larger",
+        "the bag expands",
+        "it is expanding"
+      ]
+    },
+    "marks": 1,
+    "hint": "Compare the pressure of the air outside the bag in the two places.",
+    "explanation": "Atmospheric pressure is lower at the top of the mountain, so the air outside pushes on the bag less. The air inside now pushes outwards more than the air outside pushes inwards, so the bag expands.",
+    "relies_on": ["gcse-physics-result-atmospheric-pressure"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe a simple model of the Earth’s atmosphere and of atmospheric pressure, and explain why atmospheric pressure varies with height above the surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-3-2-0103",
+    "topic": "gcse-physics-2-3-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-2-3-2-lp-atmospheric-pressure",
+    "expected_seconds": 60,
+    "prompt": "How does the air outside a window cause a pressure on the glass?",
+    "options": [
+      "Air molecules stick to the glass and pull on it.",
+      "Air molecules stay still and rest on the glass.",
+      "Air molecules collide with the glass and push on it.",
+      "Air molecules pass through the glass into the room."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What are the air molecules doing all the time?",
+    "explanation": "Air molecules are always moving. Huge numbers of them collide with the glass, and each collision pushes on it. Together, these pushes cause the pressure.",
+    "relies_on": ["gcse-physics-result-atmospheric-pressure"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "describe a simple model of the Earth’s atmosphere and of atmospheric pressure, and explain why atmospheric pressure varies with height above the surface",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]
