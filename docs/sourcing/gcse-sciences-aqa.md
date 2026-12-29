@@ -631,10 +631,10 @@ DfE-C7.1.7, 3; DfE-C7.2.2, 3. They replace 5 drafts from pull request 1131. The 
 
 **11 draft items, written by hand (2026-12-29)**, in
 `content/items/gcse-chemistry/atmosphere-and-water/`: DfE-C9.2.1, 3; DfE-C9.3.1, 5; DfE-C9.4.1, 3.
-They replace 4 drafts from pull request 1131. The owner has not approved them yet. Sourced as
+They replace 4 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
 chemistry set 1, with the same checks still to run.
 
-- The facts are 11 new draft rows (133 to 143), which the owner has not approved yet either.
+- The facts are 11 new draft rows (133 to 143).
 - That coal can contain sulfur is given in the question and has no citation yet.
 
 ## Open

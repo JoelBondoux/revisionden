@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'atmosphere and water',
-  approved: false,
+  approved: true,
   counts: { 'gcse-chemistry-9-2-1': 3, 'gcse-chemistry-9-3-1': 5, 'gcse-chemistry-9-4-1': 3 },
   keys: {
     'gcse-chemistry-9-2-1-0101': [
