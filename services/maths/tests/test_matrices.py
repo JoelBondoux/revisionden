@@ -33,7 +33,8 @@ def test_column_vectors_and_3_by_3_matrices_are_read():
 
 
 @pytest.mark.parametrize("text", ["[[1, 2], [3]]", "[[1, 2], [3, 4]", "[1, 2]", "[[]]", "[[1, 2], [3, 4]]]",
-                                  "[[1, 2], [3, __import__('os')]]", "[[1,,2]]", "", "[[1, 2]; [3, 4]]"])
+                                  "[[1, 2], [3, __import__('os')]]", "[[1,,2]]", "1.2.5[[1, 2]]",
+                                  "..5[[1, 2]]", "", "[[1, 2]; [3, 4]]"])
 def test_badly_written_matrices_are_refused(text):
     with pytest.raises(ValueError):
         evaluate(text)

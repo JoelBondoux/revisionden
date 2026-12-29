@@ -62,7 +62,7 @@ FUNCTIONS = (
     "norm", "abs",
 )
 MAX_NAMES = 10
-TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|\.\d+|[A-Za-z]+|[-+*/^(),])")
+TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|(?<![\d.])\.\d+|[A-Za-z]+|[-+*/^(),])")
 
 Value = Expr | ImmutableMatrix
 
@@ -183,7 +183,9 @@ class _Reader:
             match = TOKEN.match(text, position)
             if not match:
                 raise ValueError(f"Could not read {text[position:].strip()!r}")
-            self.tokens.append(match.group(1))
+            token = match.group(1)
+            # A decimal may leave out its leading zero: .5 is 0.5.
+            self.tokens.append(f"0{token}" if token[0] == "." else token)
             position = match.end()
         self.at = 0
 
