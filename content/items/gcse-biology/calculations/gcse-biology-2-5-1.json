@@ -7,8 +7,14 @@
     "learning_point": "gcse-biology-2-5-1-lp-surface-area-to-volume",
     "expected_seconds": 120,
     "prompt": "A cube of agar has sides of 5 cm. Its surface area to volume ratio can be written as n : 1. Calculate n.",
-    "answer": { "value": "1.2" },
-    "verify": { "expression": "6*5^2/5^3" },
+    "answer": {
+      "value": "1.2",
+      "subject": "n",
+      "unit": ": 1"
+    },
+    "verify": {
+      "expression": "6*5^2/5^3"
+    },
     "marks": 3,
     "mark_scheme": ["M1 for 6 × 5 × 5 (or 150)", "M1 for 5 × 5 × 5 (or 125)", "A1 for 1.2"],
     "hint": "A cube has six square faces.",
@@ -68,8 +74,14 @@
     "learning_point": "gcse-biology-2-5-1-lp-surface-area-to-volume",
     "expected_seconds": 150,
     "prompt": "A flatworm is modelled as a box 10 mm long, 4 mm wide and 1 mm thick. Its surface area to volume ratio can be written as n : 1. Calculate n.",
-    "answer": { "value": "2.7" },
-    "verify": { "expression": "2*(10*4+10*1+4*1)/(10*4*1)" },
+    "answer": {
+      "value": "2.7",
+      "subject": "n",
+      "unit": ": 1"
+    },
+    "verify": {
+      "expression": "2*(10*4+10*1+4*1)/(10*4*1)"
+    },
     "marks": 3,
     "mark_scheme": ["M1 for 2 × (40 + 10 + 4) (or 108)", "M1 for 10 × 4 × 1 (or 40)", "A1 for 2.7"],
     "hint": "The box has three pairs of matching faces. Find the area of one face from each pair first.",
@@ -135,7 +147,9 @@
       "It falls to a third, from 6 : 1 to 2 : 1",
       "It goes up, from 6 : 1 to 54 : 1"
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "Work out the surface area and the volume of each cube, then divide.",
     "explanation": "The small cube has a surface area of 6 cm² and a volume of 1 cm³, so its ratio is 6 : 1. The large cube has a surface area of 6 × 3 × 3 = 54 cm² and a volume of 3 × 3 × 3 = 27 cm³. Then 54 ÷ 27 = 2, so its ratio is 2 : 1. When an object gets larger but keeps the same shape, its surface area to volume ratio gets smaller.",

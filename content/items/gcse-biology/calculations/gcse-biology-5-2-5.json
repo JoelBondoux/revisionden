@@ -48,7 +48,7 @@
           "tool_version": "biology rework thread 2026-12-29",
           "result": "pass",
           "at": "2026-12-29T04:45:41Z",
-          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It rests on the owner-approved fact rows in relies_on_facts; the figures are given in the question."
         },
         {
           "name": "maths-engine",
@@ -87,7 +87,7 @@
       "option": 0
     },
     "marks": 1,
-    "hint": "First decide whether the light gets brighter or dimmer. Then square the change in distance.",
+    "hint": "First decide whether the light gets brighter or dimmer. Then find how many times closer the lamp is, and square that number.",
     "explanation": "The distance is halved. Light intensity is proportional to 1 ÷ distance², so halving the distance makes the intensity 2² = 4 times as great.",
     "relies_on_facts": ["gcse-biology-fact-5-2-5-001"],
     "source_ref": "DfE GCSE biology subject content DfE-B5.2.5",
@@ -119,7 +119,7 @@
           "tool_version": "biology rework thread 2026-12-29",
           "result": "pass",
           "at": "2026-12-29T04:45:41Z",
-          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It rests on the owner-approved fact rows in relies_on_facts; the figures are given in the question."
         },
         {
           "name": "quote-check",

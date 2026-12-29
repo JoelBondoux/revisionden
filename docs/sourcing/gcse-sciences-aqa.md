@@ -477,7 +477,7 @@ The quote check passed on all 12 (2026-12-29). `gcse-biology-2-5-1-0103` compare
 because the first version used the same 2 cm cube as `gcse-biology-2-2-1-0101`.
 
 The DfE lines name the inverse square law and percentiles without stating them, so two fact rows were
-added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`, stated by NASA, and
+added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`, from NASA (which names the law and states the doubling case), and
 `gcse-biology-fact-2-5-5-001`, stated by the Treasury's Green Book. `gcse-biology-2-5-5-0103` and the
 three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
 percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.

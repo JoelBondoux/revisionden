@@ -171,6 +171,21 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
       'to 1',
     ],
   ),
+  // A ratio written as n : 1, where the pupil finds n.
+  ...same([': 1'], [': 1', ':1', 'to 1']),
+  // GCSE biology: a rate of bubbling.
+  ...same(
+    ['bubbles per minute'],
+    [
+      'bubbles per minute',
+      'bubbles a minute',
+      'bubbles per min',
+      'bubbles/minute',
+      'bubbles/min',
+      'per minute',
+      'bubbles',
+    ],
+  ),
   // GCSE biology: a rate of water uptake.
   ...same(
     ['cm³ per hour', 'cm^3 per hour', 'cm³/h', 'cm^3/h'],
@@ -211,6 +226,7 @@ function areaAndVolume(unit: string): string[] {
   return square
     ? [
         `sq ${symbol}`,
+        `square ${symbol}`,
         ...words.flatMap((w) => [`square ${w}`, `${w} squared`]),
         `${symbol} squared`,
       ]

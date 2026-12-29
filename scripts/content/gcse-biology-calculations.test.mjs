@@ -59,7 +59,7 @@ testBiologySet({
     'gcse-biology-2-5-5-0102': '1f98869e6dab',
     'gcse-biology-2-5-5-0103': '7d88416ff22b',
     'gcse-biology-5-2-5-0101': '544cc973ef4d',
-    'gcse-biology-5-2-5-0102': '72a44229c996',
+    'gcse-biology-5-2-5-0102': 'eb46997f4f9d',
     'gcse-biology-5-2-5-0103': 'a0af081ec93a',
   },
 });

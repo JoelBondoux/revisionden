@@ -47,6 +47,8 @@ export function testBiologySet({ name, counts, keys, sums, wording, approved, no
     const without = items.filter((i) => !i.relies_on_facts?.length).map((i) => i.id);
     assert.deepEqual(without.sort(), [...noFact].sort());
     for (const i of items) {
+      const note = i.verification.checks.find((c) => c.name === 'grounded-writing')?.notes ?? '';
+      if (i.relies_on_facts?.length) assert.doesNotMatch(note, /rests on no biology fact/, i.id);
       for (const id of i.relies_on_facts ?? []) {
         assert.equal(rows.get(id)?.verification.status, 'verified', `${i.id}: ${id}`);
         assert.ok(i.verification.relies_on_fact_hashes?.[id], `${i.id}: ${id} is not pinned`);
