@@ -220,6 +220,20 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
     ['fatty acid molecules'],
     ['fatty acid molecules', 'fatty acid molecule', 'fatty acids', 'fatty acid', 'molecules'],
   ),
+  // GCSE chemistry: a bond energy or energy change.
+  ...same(
+    ['kj/mol'],
+    [
+      'kJ/mol',
+      'kJ/mole',
+      'kJ per mol',
+      'kJ per mole',
+      'kJ mol⁻¹',
+      'kJ mol^-1',
+      'kilojoules per mole',
+      'kilojoule per mole',
+    ],
+  ),
   // GCSE chemistry: a count of hydrogen ions left after neutralisation.
   ...same(
     ['hydrogen ions'],

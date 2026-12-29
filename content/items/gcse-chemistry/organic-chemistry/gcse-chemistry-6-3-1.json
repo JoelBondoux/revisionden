@@ -1,0 +1,202 @@
+[
+  {
+    "id": "gcse-chemistry-6-3-1-0101",
+    "topic": "gcse-chemistry-6-3-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-6-3-1-lp-addition-polymers",
+    "expected_seconds": 30,
+    "prompt": "Ethene and propene can both form addition polymers. Which bond in their molecules opens so that the molecules can join together?",
+    "answer": {
+      "accepted": [
+        "C=C",
+        "C=C bond",
+        "the C=C bond",
+        "double bond",
+        "the double bond",
+        "carbon-carbon double bond",
+        "carbon carbon double bond",
+        "carbon to carbon double bond",
+        "the carbon-carbon double bond",
+        "carbon double bond",
+        "C=C double bond"
+      ]
+    },
+    "marks": 1,
+    "hint": "Alkenes have this bond, but alkanes do not.",
+    "explanation": "The C=C bond opens, so each carbon atom can form a single bond to the next molecule.",
+    "relies_on_facts": ["gcse-chemistry-fact-6-3-1-001", "gcse-chemistry-fact-6-3-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C6.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Organic chemistry (page 27)",
+        "quote": "recall the basic principles of addition polymerisation by reference to the functional group in the monomer and the repeating units in the polymer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-6-3-1-001": "3425388b59e94f8f06ed8837d5de9d95d6b99fa65806fa1e3385eb264353ce11",
+        "gcse-chemistry-fact-6-3-1-002": "5b372a941c134959bc0308e3c5b37d92933f15637b746a642495df15696b8caf"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:08Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:58:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 9 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-6-3-1-0102",
+    "topic": "gcse-chemistry-6-3-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-6-3-1-lp-addition-polymers",
+    "expected_seconds": 30,
+    "prompt": "What is the name of the polymer made from propene?",
+    "answer": {
+      "accepted": [
+        "poly(propene)",
+        "polypropene",
+        "poly propene",
+        "poly (propene)",
+        "polypropylene",
+        "it is poly(propene)",
+        "it is polypropene",
+        "polyproprene"
+      ]
+    },
+    "marks": 1,
+    "hint": "The polymer made from ethene is called poly(ethene).",
+    "explanation": "An addition polymer is named by writing poly in front of the name of its monomer, so propene forms poly(propene).",
+    "relies_on_facts": ["gcse-chemistry-fact-6-3-1-003"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C6.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Organic chemistry (page 27)",
+        "quote": "recall the basic principles of addition polymerisation by reference to the functional group in the monomer and the repeating units in the polymer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-6-3-1-003": "ba1af494c84823ced2c0bb49172b92505aabae21e2c0a3a568d9ead364a2cee9"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:08Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:58:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 9 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-6-3-1-0103",
+    "topic": "gcse-chemistry-6-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-6-3-1-lp-addition-polymers",
+    "expected_seconds": 45,
+    "prompt": "Propene molecules join to form poly(propene). How does the repeating unit of the polymer compare with a propene molecule?",
+    "options": [
+      "It has the same atoms and still has a C=C bond.",
+      "It has the same atoms but no C=C bond.",
+      "It has fewer atoms because water is lost.",
+      "It has more atoms because hydrogen is added."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "In addition polymerisation, there is only one product. What happens to the double bond?",
+    "explanation": "No other product is formed, so no atoms are lost or gained. The C=C bond becomes a C–C single bond when the molecules join.",
+    "relies_on_facts": ["gcse-chemistry-fact-6-3-1-001", "gcse-chemistry-fact-6-3-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C6.3.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Organic chemistry (page 27)",
+        "quote": "recall the basic principles of addition polymerisation by reference to the functional group in the monomer and the repeating units in the polymer",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-6-3-1-001": "3425388b59e94f8f06ed8837d5de9d95d6b99fa65806fa1e3385eb264353ce11",
+        "gcse-chemistry-fact-6-3-1-002": "5b372a941c134959bc0308e3c5b37d92933f15637b746a642495df15696b8caf"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:08Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:58:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 9 with its facts: all 12 questions, shown in full with answers, hints and explanations."
+        }
+      ]
+    }
+  }
+]

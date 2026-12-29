@@ -592,6 +592,62 @@ Sourced as chemistry set 1, with the same checks still to run.
 - The reactions and the reactivity of copper and potassium compared with hydrogen are given in the
   questions.
 
+## Chemistry set 7: energy changes
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/energy-changes/`:
+DfE-C4.1.1, 4.1.3, 4.1.4 (Higher) and 4.3.1 (separate Chemistry only), three each. They replace four
+drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
+the same checks still to run.
+
+- DfE-C4.3.1 states its fact, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (100 to 104).
+- The bond energies (945 and 436 kJ/mol) and the energies for hydrogen and chlorine (678 and 862
+  kJ/mol) are given in the questions and have no citation yet. The temperatures are made up. That citric
+  acid and sodium hydrogencarbonate react endothermically has no citation yet.
+
+## Chemistry set 8: rates and equilibrium
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/rates-and-equilibrium/`: DfE-C5.1.4, 5.1.5, 5.1.8 and 5.2.2, three
+each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- DfE-C5.2.2 states its fact, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (105 to 109).
+- That manganese dioxide is a catalyst for hydrogen peroxide is given in the question and has no
+  citation yet. The equilibrium rates are made up.
+
+## Chemistry set 9: organic chemistry
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/organic-chemistry/`: DfE-C4.2.1, 3; DfE-C6.1.1 (separate Chemistry
+only), 3; DfE-C6.3.1 (separate Chemistry only), 3; DfE-C6.3.3 (Higher, separate Chemistry only), 3. They replace 4 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (110 to 120).
+- That propane is a hydrocarbon and the formulas of the other compounds follow from the formulas
+  given in the questions.
+
+## Chemistry set 10: chemical analysis
+
+**15 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/chemical-analysis/`: DfE-C7.1.3, 3; DfE-C7.1.4, 3; DfE-C7.1.5, 3;
+DfE-C7.1.7, 3; DfE-C7.2.2, 3. They replace 5 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
+
+- The facts are 12 new draft rows (121 to 132).
+- The boiling points of ethanol (78 °C) and water (100 °C), and the melting point of aspirin (136
+  °C), are given in the questions and have no citation yet. The other measurements are made up.
+
+## Chemistry set 11: the atmosphere and water
+
+**11 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/atmosphere-and-water/`: DfE-C9.2.1, 3; DfE-C9.3.1, 5; DfE-C9.4.1, 3.
+They replace 4 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (133 to 143).
+- That coal can contain sulfur is given in the question and has no citation yet.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
