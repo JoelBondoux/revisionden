@@ -40,10 +40,9 @@ describe('GCSE physics road safety questions, as a student types the answer', ()
   });
 
   it.each([
-    ['gcse-physics-3-3-1-0101', '0.20 s'],
+    ['gcse-physics-3-3-1-0101', '0.22 s'],
     ['gcse-physics-3-3-1-0102', '0.25'],
     ['gcse-physics-3-3-2-0101', '52 m'],
-    ['gcse-physics-3-3-3-0102', '700 N'],
     ['gcse-physics-3-3-3-0105', '6,000'],
     ['gcse-physics-3-3-3-0106', '0.25 s'],
   ])('%s: marks "%s" right', (id, typed) => {
@@ -51,7 +50,8 @@ describe('GCSE physics road safety questions, as a student types the answer', ()
   });
 
   it.each([
-    ['gcse-physics-3-3-1-0101', '0.04'],
+    ['gcse-physics-3-3-1-0101', '0.24'],
+    ['gcse-physics-3-3-1-0101', '0.048'],
     ['gcse-physics-3-3-1-0102', '0.382'],
     ['gcse-physics-3-3-2-0101', '38'],
     ['gcse-physics-3-3-3-0103', '200'],
@@ -91,7 +91,6 @@ describe('GCSE physics road safety questions, more forms a student may type', ()
   });
 
   it.each([
-    ['gcse-physics-3-3-3-0102', '7'],
     ['gcse-physics-3-3-3-0105', '12000'],
     ['gcse-physics-3-3-3-0106', '4'],
   ])('%s: marks "%s" wrong', (id, typed) => {
@@ -101,10 +100,9 @@ describe('GCSE physics road safety questions, more forms a student may type', ()
 
 describe('GCSE physics road safety questions, units in words and short sentences', () => {
   it.each([
-    ['gcse-physics-3-3-1-0101', '0.2 seconds'],
+    ['gcse-physics-3-3-1-0101', '0.22 seconds'],
     ['gcse-physics-3-3-1-0102', '0.25 seconds'],
     ['gcse-physics-3-3-2-0101', '52 metres'],
-    ['gcse-physics-3-3-3-0102', '700 newtons'],
     ['gcse-physics-3-3-3-0105', '6000 newtons'],
     ['gcse-physics-3-3-3-0106', '0.25 seconds'],
     ['gcse-physics-3-3-3-0103', '25 times'],
@@ -152,4 +150,67 @@ describe('GCSE physics road safety questions, units in words and short sentences
   ])('%s: marks "%s" wrong', (id, typed) => {
     expect(markShortAnswer(answerOf(id) as ShortAnswerKey, typed).correct).toBe(false);
   });
+});
+
+// Every pairing of who, when and which word, so no ordinary sentence is missed.
+describe('GCSE physics road safety, the alcohol question takes every ordinary sentence', () => {
+  const typed = [
+    ...['it', 'the distance'].flatMap((who) => [
+      ...['increases', 'increased', 'is increased', 'goes up', 'has increased'].map(
+        (end) => `${who} ${end}`,
+      ),
+      ...['will', 'would'].flatMap((when) =>
+        ['increase', 'go up'].map((end) => `${who} ${when} ${end}`),
+      ),
+      ...['is', 'gets', 'becomes', 'will be', 'would be', 'will get', 'would get'].flatMap((verb) =>
+        ['longer', 'greater', 'larger', 'bigger'].map((end) => `${who} ${verb} ${end}`),
+      ),
+    ]),
+    ...['it', 'the car'].flatMap((who) =>
+      ['travels', 'goes', 'will travel', 'would travel', 'will go', 'would go'].flatMap((verb) =>
+        ['further', 'farther'].map((end) => `${who} ${verb} ${end}`),
+      ),
+    ),
+    ...['travels', 'will travel', 'would travel'].flatMap((verb) =>
+      ['longer', 'greater'].map((end) => `the car ${verb} a ${end} distance`),
+    ),
+    'travels further',
+    'goes further',
+    'it is further',
+    'the distance travelled increases',
+    'the distance the car travels increases',
+  ];
+  it.each(typed)('marks "%s" right', (answer) => {
+    expect(word('gcse-physics-3-3-2-0103', answer)).toBe(true);
+  });
+  it.each(['it will decrease', 'the distance is shorter', 'the car stops', 'it will not increase'])(
+    'marks "%s" wrong',
+    (answer) => {
+      expect(word('gcse-physics-3-3-2-0103', answer)).toBe(false);
+    },
+  );
+});
+
+describe('GCSE physics road safety, the ruler question takes ordinary sentences', () => {
+  it.each([
+    'The answer is Priya',
+    'It was Priya',
+    'Priya had the shorter reaction time',
+    'Priya is faster',
+    'Priya is quicker',
+    'Priya has a faster reaction time',
+    'Priya has the faster reaction time',
+    'Priya has the quicker reaction time',
+    'Priya reacted faster',
+    'Priya reacted quicker',
+    "Priya's is shorter",
+  ])('marks "%s" right', (answer) => {
+    expect(word('gcse-physics-3-3-1-0103', answer)).toBe(true);
+  });
+  it.each(['Sam is faster', 'The answer is Sam', 'Priya is slower', 'Priya or Sam'])(
+    'marks "%s" wrong',
+    (answer) => {
+      expect(word('gcse-physics-3-3-1-0103', answer)).toBe(false);
+    },
+  );
 });

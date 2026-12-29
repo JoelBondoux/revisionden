@@ -6,22 +6,17 @@
     "difficulty": 3,
     "learning_point": "gcse-physics-3-3-1-lp-measuring-reaction-time",
     "expected_seconds": 150,
-    "prompt": "In a test, one student holds a ruler upright and lets go of it without warning. A second student catches it as soon as they see it move. The ruler falls 0.2 m before it is caught. The distance fallen is given by: distance = 0.5 × g × (reaction time)². Use g = 10 m/s². Calculate the reaction time of the second student. Give your answer in seconds (s).",
-    "answer": {
-      "value": "0.2",
-      "unit": "s"
-    },
-    "verify": {
-      "expression": "sqrt(0.2/(0.5*10))"
-    },
+    "prompt": "In a test, one student holds a ruler upright and lets go of it without warning. A second student catches it as soon as they see it move. The ruler falls 0.24 m before it is caught. The distance fallen is given by: distance = 0.5 × g × (reaction time)². Use g = 10 m/s². Calculate the reaction time of the second student. Give your answer in seconds (s) to 2 significant figures.",
+    "answer": { "value": "0.22", "unit": "s", "significant_figures": 2 },
+    "verify": { "expression": "sqrt(0.24/(0.5*10))" },
     "marks": 3,
     "mark_scheme": [
-      "M1 for 0.2 = 0.5 × 10 × t² (or t² = 2 × 0.2 ÷ 10)",
-      "M1 for 0.2 ÷ 5 (or 0.4 ÷ 10)",
-      "A1 for 0.2"
+      "M1 for 0.24 = 0.5 × 10 × t² (or t² = 2 × 0.24 ÷ 10)",
+      "M1 for 0.24 ÷ 5 (or 0.48 ÷ 10)",
+      "A1 for 0.22"
     ],
     "hint": "Put the numbers you know into the equation, then work out the square of the reaction time.",
-    "explanation": "0.2 = 0.5 × 10 × (reaction time)², so (reaction time)² = 0.2 ÷ 5 = 0.04. The reaction time is the square root of 0.04, which is 0.2 s.",
+    "explanation": "0.24 = 0.5 × 10 × (reaction time)², so (reaction time)² = 0.24 ÷ 5 = 0.048. The square root of 0.048 is 0.219..., so the reaction time is 0.22 s to 2 significant figures.",
     "source_ref": "DfE GCSE physics subject content DfE-P3.3.1",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -55,7 +50,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-23T04:57:37Z",
+          "at": "2026-12-29T18:53:38Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -63,7 +58,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T04:57:45Z",
+          "at": "2026-12-29T18:53:40Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
@@ -77,13 +72,8 @@
     "learning_point": "gcse-physics-3-3-1-lp-measuring-reaction-time",
     "expected_seconds": 90,
     "prompt": "A computer measures the time between a light coming on and a student pressing a key. The student's results are 0.27 s, 0.23 s, 0.91 s, 0.26 s and 0.24 s. The student looked away during the third test, so that result should be ignored. Calculate the student's mean reaction time. Give your answer in seconds (s).",
-    "answer": {
-      "value": "0.25",
-      "unit": "s"
-    },
-    "verify": {
-      "expression": "(0.27 + 0.23 + 0.26 + 0.24)/4"
-    },
+    "answer": { "value": "0.25", "unit": "s" },
+    "verify": { "expression": "(0.27 + 0.23 + 0.26 + 0.24)/4" },
     "marks": 2,
     "mark_scheme": ["M1 for (0.27 + 0.23 + 0.26 + 0.24) ÷ 4", "A1 for 0.25"],
     "hint": "How many results are left once you ignore the third one?",
@@ -157,7 +147,22 @@
         "its Priya",
         "Priya did",
         "Priya has a shorter reaction time",
-        "Priya has the shortest reaction time"
+        "Priya has the shortest reaction time",
+        "the answer is Priya",
+        "it was Priya",
+        "Priya had the shorter reaction time",
+        "Priya is faster",
+        "Priya is quicker",
+        "Priya was faster",
+        "Priya was quicker",
+        "Priya has a faster reaction time",
+        "Priya has a quicker reaction time",
+        "Priya has the faster reaction time",
+        "Priya has the quicker reaction time",
+        "Priya reacted faster",
+        "Priya reacted quicker",
+        "Priya's is shorter",
+        "Priya’s is shorter"
       ]
     },
     "marks": 1,
@@ -196,7 +201,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-23T04:57:48Z",
+          "at": "2026-12-29T18:53:41Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

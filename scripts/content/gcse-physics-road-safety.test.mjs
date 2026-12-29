@@ -51,15 +51,13 @@ test('multiple choice in the physics road safety set does not give the answer aw
 
 // A student may use another correct method, so the mark scheme names it.
 const OTHER_METHODS = [
-  ['gcse-physics-3-3-1-0101', 'M1 for 0.2 = 0.5 × 10 × t² (or t² = 2 × 0.2 ÷ 10)'],
-  ['gcse-physics-3-3-1-0101', 'M1 for 0.2 ÷ 5 (or 0.4 ÷ 10)'],
-  ['gcse-physics-3-3-3-0102', 'M1 for 14 ÷ 0.10 (or 5.0 × 14)'],
-  ['gcse-physics-3-3-3-0102', 'A1 for 140 (or 70)'],
+  ['gcse-physics-3-3-1-0101', 'M1 for 0.24 = 0.5 × 10 × t² (or t² = 2 × 0.24 ÷ 10)'],
+  ['gcse-physics-3-3-1-0101', 'M1 for 0.24 ÷ 5 (or 0.48 ÷ 10)'],
   ['gcse-physics-3-3-3-0103', 'M1 for 16 ÷ 0.080 (or 16 ÷ 8.0)'],
   ['gcse-physics-3-3-3-0103', 'A1 for 200 (or 2)'],
-  ['gcse-physics-3-3-3-0105', 'M1 for 0.5 × 1200 × 20² (or 20² ÷ (2 × 40))'],
-  ['gcse-physics-3-3-3-0105', 'A1 for 240 000 (or 5)'],
-  ['gcse-physics-3-3-3-0105', 'M1 for 240 000 ÷ 40 (or 1200 × 5)'],
+  ['gcse-physics-3-3-3-0105', 'M1 for 0.5 × 1200 × 20² (or 20² ÷ (2 × 40), or 40 ÷ 10)'],
+  ['gcse-physics-3-3-3-0105', 'A1 for 240 000 (or 5, or 4)'],
+  ['gcse-physics-3-3-3-0105', 'M1 for 240 000 ÷ 40 (or 1200 × 5, or 1200 × 20 ÷ 4)'],
   ['gcse-physics-3-3-3-0106', 'M1 for 7000 ÷ 70 (or 70 × 25)'],
   ['gcse-physics-3-3-3-0106', 'A1 for 100 (or 1750)'],
   ['gcse-physics-3-3-3-0106', 'M1 for 25 ÷ 100 (or 1750 ÷ 7000)'],
@@ -99,14 +97,14 @@ test('physics road safety: the values in a question match in significant figures
 
 // Marks for every question, with the right option or the number. A changed key must fail here.
 const ROAD_SAFETY_KEYS = {
-  'gcse-physics-3-3-1-0101': [3, '0.2'],
+  'gcse-physics-3-3-1-0101': [3, '0.22'],
   'gcse-physics-3-3-1-0102': [2, '0.25'],
   'gcse-physics-3-3-1-0103': [1],
   'gcse-physics-3-3-2-0101': [3, '52'],
-  'gcse-physics-3-3-2-0102': [1, 'It will need at least 72 m, double or more'],
+  'gcse-physics-3-3-2-0102': [1, '72 m'],
   'gcse-physics-3-3-2-0103': [1],
   'gcse-physics-3-3-3-0101': [1, "The passenger's deceleration is smaller."],
-  'gcse-physics-3-3-3-0102': [3, '700'],
+  'gcse-physics-3-3-3-0102': [1, 'It carries on forwards at its original speed.'],
   'gcse-physics-3-3-3-0103': [3, '25'],
   'gcse-physics-3-3-3-0104': [1, 'About 40 000 N'],
   'gcse-physics-3-3-3-0105': [4, '6000'],
@@ -124,7 +122,7 @@ test('every physics road safety question keeps its marks and its right answer', 
 });
 
 // The prompt's own figures must give the answer, so a slip in either one fails here. Left out:
-// questions with no figures to work from (counting forces, a typical value to recall).
+// questions with no figures to work from (alcohol, the seat belt and the loose bag).
 // The option nearest the worked value, each size of number compared as a ratio.
 const closest = (value, options, sizes = {}) => {
   const gaps = options.map((option) => {
@@ -134,12 +132,11 @@ const closest = (value, options, sizes = {}) => {
   return gaps.indexOf(Math.min(...gaps));
 };
 const ROAD_SAFETY_SUMS = {
-  'gcse-physics-3-3-1-0101': ([d, half, g]) => Math.sqrt(d / (half * g)),
+  'gcse-physics-3-3-1-0101': ([d, half, g]) => Number(Math.sqrt(d / (half * g)).toPrecision(2)),
   'gcse-physics-3-3-1-0102': ([a, b, , c, d]) => (a + b + c + d) / 4,
   'gcse-physics-3-3-1-0103': ([priya, sam]) => (priya < sam ? 'Priya' : 'Sam'),
   'gcse-physics-3-3-2-0101': ([v, t, braking]) => v * t + braking,
   'gcse-physics-3-3-2-0102': ([dry], options) => closest(2 * dry, options),
-  'gcse-physics-3-3-3-0102': ([m, v, t]) => (m * v) / t,
   'gcse-physics-3-3-3-0103': ([braking, v, t]) => v / t / braking,
   'gcse-physics-3-3-3-0104': ([m, v, t], options) => closest((m * v) / t, options),
   'gcse-physics-3-3-3-0105': ([m, v, d]) => (0.5 * m * v ** 2) / d,
@@ -190,17 +187,17 @@ test('a DfE line that only names the topic is cited for the question, not the an
 
 // The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
 const ROAD_SAFETY_WORDING = {
-  'gcse-physics-3-3-1-0101': 'b04b0b3e5f82',
+  'gcse-physics-3-3-1-0101': '7888fef3a1ae',
   'gcse-physics-3-3-1-0102': '0ada2086bbd9',
   'gcse-physics-3-3-1-0103': '295bb0c0a31a',
   'gcse-physics-3-3-2-0101': '7613ce736e95',
-  'gcse-physics-3-3-2-0102': '7f8eaec357a0',
-  'gcse-physics-3-3-2-0103': 'b1aa895dc770',
-  'gcse-physics-3-3-3-0101': '06bd2fe9639a',
-  'gcse-physics-3-3-3-0102': '12f97ca2c07f',
-  'gcse-physics-3-3-3-0103': 'e34b80dd56ee',
+  'gcse-physics-3-3-2-0102': 'b3423e62d4b1',
+  'gcse-physics-3-3-2-0103': '58661a7e7afa',
+  'gcse-physics-3-3-3-0101': 'e2c7df6d0e5c',
+  'gcse-physics-3-3-3-0102': 'd0cfd01f554f',
+  'gcse-physics-3-3-3-0103': 'd37dc04e58df',
   'gcse-physics-3-3-3-0104': 'e45f86a1d30b',
-  'gcse-physics-3-3-3-0105': 'af36417e6d59',
+  'gcse-physics-3-3-3-0105': '1c43d199144d',
   'gcse-physics-3-3-3-0106': '67801712d6e3',
 };
 
@@ -235,4 +232,21 @@ test('no two physics motion or road safety questions open the same way', () => {
 test('no other physics road safety question gives away the wet road answer', () => {
   for (const i of setItems().filter((q) => q.id !== 'gcse-physics-3-3-2-0102'))
     assert.doesNotMatch(`${i.prompt} ${i.hint} ${i.options ?? ''}`, /wet|rain|double/i, i.id);
+});
+
+// The DfE's Higher part of 3.3.3 is estimating the forces, so no core question may ask for a force.
+test('core questions on large decelerations never ask for the size of a force', () => {
+  const core = setItems().filter((i) => i.learning_point === 'gcse-physics-3-3-3-lp-core');
+  assert.equal(core.length, 3);
+  for (const i of core) assert.notEqual(i.answer.unit, 'N', i.id);
+});
+
+// A pupil who only copies a number from the question must not score.
+test('no physics road safety answer is a number already in its question', () => {
+  for (const i of setItems().filter((q) => q.type === 'numeric')) {
+    const given = [...i.prompt.matchAll(/\d+(?: \d{3}(?!\d))*(?:\.\d+)?/g)].map((m) =>
+      Number(m[0].replaceAll(' ', '')),
+    );
+    assert.ok(!given.includes(Number(i.answer.value)), `${i.id}: ${i.answer.value}`);
+  }
 });

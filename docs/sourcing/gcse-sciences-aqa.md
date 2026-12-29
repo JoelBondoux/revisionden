@@ -397,7 +397,8 @@ speeds (rest of DfE-P3.1.2).
 **12 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/road/`: DfE-P3.3.1
 (3), 3.3.2 (3) and 3.3.3 (6, three for each of its two learning points). The calculations rest on
 the DfE GCSE text and equations, or on an equation given in the question. Two questions in 3.3.2 rest
-on facts the DfE names but does not state:
+on facts the DfE names but does not state, and one in 3.3.3 (a loose bag in a crash) rests on the
+approved wording of Newton's first law:
 
 - **Wet roads: Department for Transport, "Safe Use of Automated Lane Keeping System (ALKS): Call for
   evidence"** (2020, page 45), which quotes Highway Code rule 227: "In wet weather, stopping
