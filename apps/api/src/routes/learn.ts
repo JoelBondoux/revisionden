@@ -19,6 +19,7 @@ import {
   numberLine,
   barModel,
   linePlotter,
+  outcomeGrid,
   moveCards,
   arrangeInteractivePilot,
   factorGrid,
@@ -324,6 +325,31 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
             items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
             draftContent: true,
             linePlotter: { topic: plotTopic, hints: hints as [string, string, string] },
+          });
+        }
+      }
+      // AP16: a draft outcome grid opens a weak topic's lesson, using its source items directly.
+      const gridTopic = config.serveDraftContent
+        ? outcomeGrid.gridTopicOf(query.topicId)
+        : undefined;
+      if (
+        gridTopic &&
+        showsInteractivePilot({
+          mastery: (await masteryByTopic(studentId)).get(query.topicId),
+          topicCount: topicIds.length,
+        })
+      ) {
+        const steps = outcomeGrid.lessons[gridTopic];
+        const sources = steps.map((step) => loaded.find((r) => r.item.contentId === step.source));
+        const hints = sources.map((r) => r && toLearnItem(r.item, r.topicTitle).hint);
+        const rest = marked;
+        if (hints.every(Boolean) && rest.length) {
+          const list = rest.slice(0, query.count).map((r) => toLearnItem(r.item, r.topicTitle));
+          const warm = await withWarmUps(studentId, rest[0]!.subjectId, list);
+          return c.json({
+            items: warm.filter((i) => !steps.some((step) => step.source === i.contentId)),
+            draftContent: true,
+            outcomeGrid: { topic: gridTopic, hints: hints as [string, string, string] },
           });
         }
       }
