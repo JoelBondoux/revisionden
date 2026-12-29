@@ -1,0 +1,230 @@
+{
+  "id": "gcse-english-literature-dfe",
+  "subject": "gcse-english-literature",
+  "board": "dfe",
+  "specification": {
+    "code": "DFE-00231-2013",
+    "title": "English literature GCSE subject content and assessment objectives",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+    "version": "November 2013 (OGL v3.0)"
+  },
+  "topics": [
+    {
+      "id": "gcse-englit-u1-texts",
+      "title": "Range of studied and unseen texts",
+      "children": [
+        {
+          "id": "gcse-englit-detailed-study",
+          "title": "Shakespeare, 19th-century novel and post-1914 texts",
+          "spec_ref": ["EngLit-Study-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English literature GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00231-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+              "location": "Scope of study: Detailed study (page 4; PDF page 4)",
+              "quote": "Students should study a range of high quality, intellectually challenging, and substantial whole texts in detail.",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englit-poetry-unseen",
+          "title": "Poetry since 1789 and unseen texts",
+          "spec_ref": ["EngLit-Study-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English literature GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00231-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+              "location": "Scope of study: Detailed study (page 4; PDF page 4)",
+              "quote": "In addition to the content in the ‘Detailed study’, the examination must include questions on texts that students have not read previously (‘unseen’ texts).",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-englit-u2-reading",
+      "title": "Literal, inferential and critical reading",
+      "children": [
+        {
+          "id": "gcse-englit-comprehension",
+          "title": "Plot, characterisation and implicit meaning (AO1)",
+          "spec_ref": ["AO1", "EngLit-Read-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English literature GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00231-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+              "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+              "quote": "exploring aspects of plot, characterisation, events and settings; distinguishing between what is stated explicitly and what is implied",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englit-themes-context",
+          "title": "Themes, evidence and context (AO1 & AO3)",
+          "spec_ref": ["AO1", "AO3", "EngLit-Read-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English literature GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00231-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+              "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+              "quote": "using understanding of writers’ social, historical and cultural contexts to inform evaluation",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englit-comparison",
+          "title": "Comparing texts critically (AO1, AO2 & AO3)",
+          "spec_ref": ["AO1", "AO2", "AO3", "EngLit-Read-3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English literature GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00231-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+              "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+              "quote": "comparing and contrasting texts studied, referring where relevant to theme, characterisation, context (where known), style and literary quality",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-englit-u3-craft",
+      "title": "Writer’s craft: language, form and structure",
+      "children": [
+        {
+          "id": "gcse-englit-figurative-terminology",
+          "title": "Metaphor, irony, pathetic fallacy and terminology (AO2)",
+          "spec_ref": ["AO2", "EngLit-Craft-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English literature GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00231-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+              "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+              "quote": "analysing and evaluating how language (including figurative language), structure, form and presentation contribute to quality and impact",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englit-poetry-structure",
+          "title": "Meter, enjambment, caesura and form (AO2)",
+          "spec_ref": ["AO2", "EngLit-Craft-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English literature GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00231-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+              "location": "Assessment objectives (page 6; PDF page 6)",
+              "quote": "Analyse the language, form and structure used by a writer to create meanings and effects, using relevant subject terminology where appropriate",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-englit-u4-writing",
+      "title": "Analytical writing and Standard English",
+      "children": [
+        {
+          "id": "gcse-englit-analytical-style",
+          "title": "Critical style, quotations and references (AO1)",
+          "spec_ref": ["AO1", "EngLit-Write-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English literature GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00231-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+              "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+              "quote": "writing effectively about literature for a range of purposes such as: to describe, explain, summarise, argue, analyse and evaluate; discussing and maintaining a point of view",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+            }
+          ]
+        },
+        {
+          "id": "gcse-englit-accuracy",
+          "title": "Coherence and accurate Standard English (AO4)",
+          "spec_ref": ["AO4", "EngLit-Write-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "English literature GCSE subject content and assessment objectives",
+              "document_ref": "DFE-00231-2013",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+              "location": "Assessment objectives (page 6; PDF page 6)",
+              "quote": "Use a range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation 5%",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "grounded-writing",
+        "result": "pass",
+        "tool": "gemini:content-session",
+        "tool_version": "Wave D progression 2026-12-27",
+        "at": "2026-12-27T05:25:00Z",
+        "notes": "Nested progression topic tree (4 units, 9 leaves) grounded in DfE English Literature."
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-27T05:25:36Z",
+        "notes": "citation 1: found on page 4 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a); citation 2: found on page 4 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a); citation 3: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a); citation 4: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a); citation 5: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a); citation 6: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a); citation 7: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a); citation 8: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a); citation 9: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+      }
+    ]
+  }
+}

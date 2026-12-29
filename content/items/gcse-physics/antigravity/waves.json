@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "gcse-phys-wave-properties-01",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-4-1-2",
+    "difficulty": 1,
+    "learning_point": "gcse-phys-wave-properties-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "How do the oscillations in a transverse wave compare with the direction of energy transfer?",
+    "options": [
+      "Oscillations are perpendicular to the direction of energy transfer",
+      "Oscillations are parallel to the direction of energy transfer",
+      "Oscillations only occur in solids and never in liquids",
+      "Particles travel permanently from the source to the detector"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of ripples on water: the surface moves up and down while the wave travels horizontally.",
+    "explanation": "In a transverse wave, oscillations are perpendicular (at right angles) to the direction of energy transfer; in a longitudinal wave, they are parallel.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 38; PDF page 38)",
+        "quote": "describe the difference between transverse and longitudinal waves",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:32:22Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:32:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:52Z",
+          "notes": "citation 1: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:52Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-wave-properties-02",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-4-1-3",
+    "difficulty": 1,
+    "learning_point": "gcse-phys-wave-properties-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Which of the following is an example of a longitudinal wave?",
+    "options": ["Sound waves in air", "Ripples on a water surface", "Visible light", "Radio waves"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Longitudinal waves consist of compressions and rarefactions parallel to the wave travel.",
+    "explanation": "Sound waves in air are longitudinal waves; water ripples and electromagnetic waves (light, radio) are transverse.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 38; PDF page 38)",
+        "quote": "describe how ripples on water surfaces are examples of transverse waves whilst sound waves in air are longitudinal waves, and how the speed of each may be measured; describe evidence that in both cases it is the wave and not the water or air itself that travels.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:32:23Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:32:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "citation 1: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-wave-properties-03",
+    "type": "numeric",
+    "topic": "gcse-physics-4-3-1",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-wave-properties-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A wave has a frequency of 50 Hz and a wavelength of 3 m. Calculate its wave speed, in m/s.",
+    "answer": {
+      "value": "150",
+      "unit": "m/s"
+    },
+    "verify": {
+      "expression": "50 * 3"
+    },
+    "marks": 1,
+    "hint": "Use the wave speed equation: wave speed = frequency × wavelength.",
+    "explanation": "Wave speed = frequency × wavelength = 50 × 3 = 150 m/s.",
+    "exact": {
+      "quantity": "speed"
+    },
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 38; PDF page 38)",
+        "quote": "apply formulae relating velocity, frequency and wavelength (1c, 3c)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:32:24Z",
+          "notes": "model answered \"150 m/s\"; expected \"150\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:32:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "m/s is a unit of speed"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "citation 1: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-wave-properties-04",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-4-1-1",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-wave-properties-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Which set of four quantities is used to describe wave motion?",
+    "options": [
+      "Amplitude, wavelength, frequency and period",
+      "Mass, weight, density and volume",
+      "Current, potential difference, resistance and charge",
+      "Force, momentum, pressure and work"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the four standard quantities that describe the height, length, rate, and time of a wave.",
+    "explanation": "Wave motion is described in terms of amplitude, wavelength, frequency and period.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 37; PDF page 37)",
+        "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:47:17Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:47:41Z",
+          "notes": "no problems found"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-em-spectrum-01",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-5-1-3",
+    "difficulty": 1,
+    "learning_point": "gcse-phys-em-spectrum-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Which list places electromagnetic waves in order from longest wavelength to shortest wavelength?",
+    "options": [
+      "Radio, microwave, infra-red, visible, ultra-violet, X-rays, gamma-rays",
+      "Gamma-rays, X-rays, ultra-violet, visible, infra-red, microwave, radio",
+      "Radio, infra-red, microwave, visible, X-rays, ultra-violet, gamma-rays",
+      "Visible, radio, microwave, infra-red, ultra-violet, X-rays, gamma-rays"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Radio waves have the longest wavelengths and lowest frequencies; gamma-rays have the shortest wavelengths and highest frequencies.",
+    "explanation": "In order of decreasing wavelength (and increasing frequency): radio, microwave, infra-red, visible, ultra-violet, X-rays, gamma-rays.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 38; PDF page 38)",
+        "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:33:24Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:33:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "citation 1: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-em-spectrum-02",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-5-1-2",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-em-spectrum-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "What is true about all electromagnetic waves travelling through a vacuum (space)?",
+    "options": [
+      "They are transverse waves and all travel at the same speed",
+      "They are longitudinal waves and travel faster at higher frequencies",
+      "Only visible light can travel through a vacuum",
+      "Gamma-rays travel slower than radio waves in space"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "All regions of the electromagnetic spectrum share the same speed in a vacuum.",
+    "explanation": "All electromagnetic waves are transverse and travel at the same velocity through a vacuum.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 38; PDF page 38)",
+        "quote": "recall that electromagnetic waves are transverse, are transmitted through space where all have the same velocity, and explain, with examples, that they transfer energy from source to absorber",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:33:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:34:02Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "citation 1: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-em-spectrum-03",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-5-2-4",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-em-spectrum-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Which three regions of the electromagnetic spectrum can have hazardous effects on human bodily tissues?",
+    "options": [
+      "Ultra-violet, X-rays and gamma-rays",
+      "Radio waves, microwaves and infra-red",
+      "Visible light, infra-red and radio waves",
+      "Microwaves, visible light and radio waves"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at the high-frequency, short-wavelength end of the electromagnetic spectrum.",
+    "explanation": "Ultra-violet waves, X-rays, and gamma-rays can have hazardous effects, notably on human bodily tissues.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 39; PDF page 39)",
+        "quote": "give examples of some practical uses of electromagnetic waves in the radio, micro-wave, infra-red, visible, ultra-violet, X-ray and gamma-ray regions and describe how ultra-violet waves, X-rays and gamma-rays can have hazardous effects, notably on human bodily tissues.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:34:31Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "citation 1: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:53Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:47:20Z",
+          "notes": "no problems found"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-em-spectrum-04",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-5-2-2",
+    "difficulty": 3,
+    "learning_point": "gcse-phys-em-spectrum-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "How are radio waves produced and detected by aerials?",
+    "options": [
+      "Oscillations in electrical circuits produce radio waves, and absorbed radio waves induce oscillations in a receiver circuit",
+      "Radioactive decay of nuclei directly creates radio signals in copper wires",
+      "Sound waves in air turn directly into radio waves without electrical circuits",
+      "Radio waves are longitudinal pressure waves in the atmosphere"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about alternating currents oscillating in a transmitting aerial.",
+    "explanation": "Radio waves are generated by oscillations in electrical circuits and can induce alternating currents of the same frequency in a receiving circuit.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 39; PDF page 39)",
+        "quote": "recall that radio waves can be produced by or can themselves induce oscillations in electrical circuits",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:34:36Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:35:15Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "citation 1: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-lenses-radiation-01",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-5-3-1",
+    "difficulty": 1,
+    "learning_point": "gcse-phys-lenses-radiation-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "How does a convex (converging) lens affect parallel rays of light passing through it?",
+    "options": [
+      "It refracts them so they converge toward a principal focus",
+      "It makes them diverge away from a principal focus",
+      "It reflects all incoming light back toward the source",
+      "It absorbs all wavelengths except green light"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A convex lens is thicker in the middle and bends parallel rays inward.",
+    "explanation": "A convex lens refracts parallel light rays so that they converge at a principal focus, whereas a concave lens causes parallel rays to diverge.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 39; PDF page 39)",
+        "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:34:40Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:35:25Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "citation 1: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-lenses-radiation-02",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-5-4-1",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-lenses-radiation-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Why does a red apple appear red in white light?",
+    "options": [
+      "It reflects red light and absorbs the other wavelengths of visible light",
+      "It absorbs red light and transmits all other colours",
+      "It emits its own red light by nuclear fusion",
+      "It scatters violet light more strongly than red light"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Opaque objects appear the colour of the wavelengths they reflect.",
+    "explanation": "A red object absorbs most wavelengths of white light and reflects red wavelengths into our eyes.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 39; PDF page 39)",
+        "quote": "explain how colour is related to differential absorption, transmission, specular reflection and scattering.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:35:57Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:36:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "citation 1: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-lenses-radiation-03",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-5-5-2",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-lenses-radiation-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "What happens to the temperature of an object if it absorbs radiation at a greater rate than it emits radiation?",
+    "options": [
+      "Its temperature increases",
+      "Its temperature decreases",
+      "Its temperature remains constant",
+      "It stops emitting all radiation"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Compare incoming energy absorbed with outgoing energy emitted.",
+    "explanation": "If a body absorbs more radiation than it emits per second, its internal energy and temperature increase; at constant temperature, absorption equals emission.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 39; PDF page 39)",
+        "quote": "explain how the temperature of a body is related to the balance between incoming radiation absorbed and radiation emitted; illustrate this balance using everyday examples and the example of the factors which determine the temperature of the earth.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:36:10Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:36:58Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "citation 1: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-lenses-radiation-04",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-5-5-1",
+    "difficulty": 3,
+    "learning_point": "gcse-phys-lenses-radiation-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "What determines the intensity and wavelength distribution of the radiation emitted by any body?",
+    "options": [
+      "The temperature of the body",
+      "Only the mass of the body",
+      "Only whether the body is moving",
+      "Only the volume of the body"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about what changes when an object is heated until it glows.",
+    "explanation": "All bodies emit radiation, and the intensity and wavelength distribution of any emission depend on their temperatures.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 39; PDF page 39)",
+        "quote": "explain that all bodies emit radiation and that the intensity and wavelength distribution of any emission depends on their temperatures",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "citation 1: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:46:54Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:47:19Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:47:44Z",
+          "notes": "no problems found"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  }
+]

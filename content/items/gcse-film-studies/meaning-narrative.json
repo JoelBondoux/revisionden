@@ -1,0 +1,1005 @@
+[
+  {
+    "id": "gcse-film-narrative-01",
+    "topic": "gcse-film-narrative",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-narrative-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which structural principle of narrative is explicitly named in the DfE GCSE Film Studies subject content?",
+    "options": ["Cause and effect", "Shot-reverse shot", "3D projection", "Ambient sound"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the structural principle of narrative named in the DfE GCSE Film Studies subject content.",
+    "explanation": "The DfE GCSE Film Studies subject content specifies cause and effect as a structural principle of narrative.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "cause and effect as a structural principle of narrative",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-narrative)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:18:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:29:17Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-narrative-02",
+    "topic": "gcse-film-narrative",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-narrative-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which narrative techniques involving time and information are named in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Ellipsis and withholding/releasing",
+      "Pan and tracking",
+      "Dissolve and fade",
+      "Costume and make-up"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the two named narrative techniques paired together in the DfE GCSE Film Studies subject content.",
+    "explanation": "The DfE GCSE Film Studies subject content lists narrative techniques including ellipsis and withholding/releasing.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "narrative techniques including ellipsis and withholding/releasing",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-narrative)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:18:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:29:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-narrative-03",
+    "topic": "gcse-film-narrative",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-narrative-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which set of narrative conventions in screenwriting is listed in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Three act structure, plot points, inciting incident and climax",
+      "Close-ups, tilt shots and steadicam",
+      "Diegetic sound and sound bridges",
+      "Props, settings and lighting intensity"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the classic structural milestones of a screenplay.",
+    "explanation": "The DfE GCSE Film Studies subject content lists narrative conventions in screenwriting including three act structure, plot points, inciting incident and climax.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "narrative conventions in screenwriting including three act structure, plot points, inciting incident and climax",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-narrative)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:18:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:18:52Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-narrative-04",
+    "topic": "gcse-film-narrative",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-narrative-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What fundamental narrative distinction must GCSE Film Studies students understand in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "The distinction between plot and story",
+      "The distinction between 35mm and 70mm film stock",
+      "The distinction between cinema seats and home TVs",
+      "The distinction between actors and stunt doubles"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the two contrasting narrative terms paired with the role of the screenplay.",
+    "explanation": "The DfE GCSE Film Studies subject content includes the distinction between plot and story, alongside the role of the screenplay in conveying plot and its realisation in visual terms.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "the distinction between plot and story • the role of the screenplay in conveying plot and its realisation in visual terms",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-narrative)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:19:11Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:29:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-genre-rep-01",
+    "topic": "gcse-film-genre-rep",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-genre-rep-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "On which four elements are the conventions of genre based in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Iconography, characters, narratives and themes",
+      "Ticket sales, trailers, posters and reviews",
+      "Microphones, tripods, lenses and cables",
+      "Subtitles, dubbing, aspect ratio and frame rate"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of visual symbols, typical people, storylines, and central ideas.",
+    "explanation": "The DfE GCSE Film Studies subject content states that the conventions of genre are based on iconography, characters, narratives and themes.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "the concept of genre including the conventions of genre based on iconography, characters, narratives and themes",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-genre-rep)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 4 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:19:19Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:19:37Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-genre-rep-02",
+    "topic": "gcse-film-genre-rep",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-genre-rep-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "For which two groups must students understand the significance of genre in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Film producers and film audiences",
+      "Cinema ushers and projectionists",
+      "Sound engineers and stunt coordinators",
+      "Novelists and stage directors"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the two groups for whom genre has significance in GCSE Film Studies.",
+    "explanation": "The DfE GCSE Film Studies subject content requires understanding the significance of genre to film producers and film audiences.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "and the significance of genre to film producers and film audiences",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-genre-rep)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 4 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:19:24Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:29:36Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-genre-rep-03",
+    "topic": "gcse-film-genre-rep",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-genre-rep-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Film Studies, which four areas of social and cultural representation are studied in films?",
+    "options": [
+      "Gender, ethnicity, age and different cultures",
+      "Camera shots, angles, tilt and aerial framing",
+      "Cuts, dissolves, fades and visual effects",
+      "Three-act structure, plot points and climax"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how different groups of people are portrayed on screen.",
+    "explanation": "The DfE GCSE Film Studies subject content specifies representation including the way films offer representations of gender, ethnicity, age and different cultures.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "representation including the way films offer representations of gender, ethnicity, age and different cultures",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-genre-rep)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 4 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:33:14Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:33:32Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-genre-rep-04",
+    "topic": "gcse-film-genre-rep",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-genre-rep-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Film Studies, how is an \"independent film\" defined in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "A film produced outside major commercial structures (e.g. Hollywood or Bollywood), intended for cinematic release targeting a niche market",
+      "Any short video filmed on a mobile phone for social media",
+      "A film made without any camera, lighting or sound equipment",
+      "A documentary broadcast only on local radio"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how it differs from major studio blockbusters.",
+    "explanation": "The DfE GCSE Film Studies subject content defines an independent film at GCSE as one produced outside major commercial structures, intended for cinematic release targeting a niche market.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "a film produced outside the major commercial structures of, for example, Hollywood or Bollywood, but which is intended for cinematic release targeting a niche market.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-genre-rep)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 4 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:59:12Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:59:43Z",
+          "notes": "no problems found; not counted: unsupported_claim (question) backed by quoted_source 1 (\"a film produced outside the major commercial structures of, for example, Hollywood or Bollywood, but which is intended for cinematic release targeting a niche market.\"): The question asserts that this specific definition appears as 'footnote 4' in the GCSE Film Studies subject content. The quoted source only gives the definition text and is cited by page number (Page 4), not by footnote number; nothing in the quoted source confirms that this definition is labelled footnote 4 (or is a footnote at all).; not counted: unsupported_claim (explanation) backed by quoted_source 1 (\"a film produced outside the major commercial structures of, for example, Hollywood or Bollywood, but which is intended for cinematic release targeting a niche market.\"): The explanation repeats the claim that this is 'footnote 4' at GCSE, which the quoted source does not establish (it is cited only by page number, with no footnote number given).; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-aesthetics-01",
+    "topic": "gcse-film-aesthetics",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-film-aesthetics-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How does footnote 1 define \"aesthetic\" in GCSE Film Studies?",
+    "options": [
+      "The way a film’s visual and aural features are used to create essentially non-narrative dimensions of film, including the film’s \"look\"",
+      "The total box-office revenue earned in the opening weekend",
+      "The chronological order of events in the screenplay",
+      "The legal age certificate awarded to a film"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of how sight and sound create a film’s distinctive look and feel beyond just plot.",
+    "explanation": "The DfE GCSE Film Studies subject content defines \"aesthetic\" as the way a film’s visual and aural features are used to create essentially non-narrative dimensions of film, including the film’s \"look\".",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "“aesthetic”: the way a film's visual and aural features are used to create essentially non-narrative dimensions of film, including the film’s ‘look’.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-aesthetics)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 3 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:59:35Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:59:59Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-aesthetics-02",
+    "topic": "gcse-film-aesthetics",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-aesthetics-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Through what do filmmakers create aesthetic effects in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Specific film sequences",
+      "Only opening title cards",
+      "Only closing credit rolls",
+      "Only written film synopses"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider what filmmakers work with when creating aesthetic effects, rather than only title cards or synopses.",
+    "explanation": "The DfE GCSE Film Studies subject content highlights how filmmakers create aesthetic effects through specific film sequences.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "how filmmakers create aesthetic effects through specific film sequences.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-aesthetics)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:29:36Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:32:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-aesthetics-03",
+    "topic": "gcse-film-aesthetics",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-aesthetics-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What must GCSE Film Studies students study to develop their knowledge and understanding of the films they study and the key elements of film?",
+    "options": [
+      "Specialist writing on film, including film criticism",
+      "Only unedited production call sheets and budgets",
+      "Only promotional trailers and box-office charts",
+      "Only raw camera equipment manuals"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the published critical writing on film required by the DfE subject content.",
+    "explanation": "The DfE GCSE Film Studies subject content requires students to study specialist writing on film, including film criticism, to develop their knowledge and understanding.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "GCSE specifications must require students to study specialist writing on film, including film criticism 6 , to develop their knowledge and understanding of the films they study and the key elements of film.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-aesthetics)."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:20:07Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:29:53Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-film-aesthetics-04",
+    "topic": "gcse-film-aesthetics",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-film-aesthetics-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which types of publication are included under \"specialist writing on film\" in the DfE GCSE Film Studies subject content?",
+    "options": [
+      "Articles and reviews in specialist film magazines, specialist books on film and text books",
+      "Only cinema ticket stubs and seating plans",
+      "Only film studio tax filings and insurance contracts",
+      "Only promotional posters and billboard slogans"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the kinds of published writing by critics and academics.",
+    "explanation": "The DfE GCSE Film Studies subject content includes articles and reviews on film published in specialist film magazines, specialist books on film and text books.",
+    "source_ref": "DfE GCSE Film Studies (DFE-00029-2016)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Film studies: GCSE subject content",
+        "document_ref": "DFE-00029-2016",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+        "location": "Page 6 (PDF page 6)",
+        "quote": "including articles and reviews on film published in specialist film magazines, specialist books on film and text books.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Film Studies (gcse-film-aesthetics)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "citation 1: found on page 6 (sha256 0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:32:59Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:20:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:20:56Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

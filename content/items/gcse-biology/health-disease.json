@@ -1,0 +1,1005 @@
+[
+  {
+    "id": "gcse-bio-pathogens-01",
+    "topic": "gcse-biology-3-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-bio-pathogens-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which four types of pathogens can cause communicable diseases in animals and plants?",
+    "options": [
+      "Viruses, bacteria, protists and fungi",
+      "Viruses, red blood cells, platelets and fungi",
+      "Bacteria, enzymes, hormones and protists",
+      "Fungi, antibodies, antibiotics and viruses"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "These four groups are known as pathogens.",
+    "explanation": "Communicable diseases are caused by pathogens: viruses, bacteria, protists, and fungi.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Communicable diseases (page 12; PDF page 12)",
+        "quote": "explain how communicable diseases (caused by viruses, bacteria, protists and fungi) are spread in animals and plants",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-pathogens)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:07:55Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:08:42Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:43:21Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:43:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-pathogens-02",
+    "topic": "gcse-biology-3-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-pathogens-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which is an example of a non-specific physical defence of the human body against pathogens?",
+    "options": [
+      "Skin acting as a barrier",
+      "Monoclonal antibodies binding to antigens",
+      "Antibiotic tablets killing bacteria",
+      "Vaccination stimulating memory cells"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Non-specific defences block all pathogens before the immune system targets specific ones.",
+    "explanation": "The skin provides a non-specific physical barrier against pathogens.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Communicable diseases (page 12; PDF page 12)",
+        "quote": "describe the non-specific defence systems of the human body against pathogens",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-pathogens)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:27:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:28:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:43:21Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:43:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-pathogens-03",
+    "topic": "gcse-biology-3-2-7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-pathogens-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which is a physical plant defence response against pathogens?",
+    "options": [
+      "Waxy leaf cuticle and cellulose cell walls",
+      "Antibodies circulating in xylem",
+      "Skin and mucus",
+      "White blood cells"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of tough outer layers on leaves and plant cells.",
+    "explanation": "Plants use physical barriers such as the leaf cuticle and cell walls to resist pathogen entry.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Communicable diseases (page 12; PDF page 12)",
+        "quote": "describe physical plant defence responses (including leaf cuticle, cell wall)",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-pathogens)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:27:31Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:43:21Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:43:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:43:58Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-pathogens-04",
+    "topic": "gcse-biology-3-2-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-bio-pathogens-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which of the following is part of the human body’s non-specific defence systems against pathogens?",
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Non-specific defences block or destroy pathogens regardless of which specific pathogen they are.",
+    "explanation": "Non-specific defence systems (such as skin, mucus/cilia, and stomach acid) provide general protection against pathogens before specific immune responses are needed.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Communicable diseases (page 12; PDF page 12)",
+        "quote": "describe the non-specific defence systems of the human body against pathogens",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-pathogens)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:07:55Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:08:46Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:43:22Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:43:22Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "options": [
+      "Skin acting as a physical barrier and stomach acid destroying pathogens",
+      "Antibody production by specific memory lymphocytes",
+      "Injecting a vaccine into muscle tissue",
+      "Taking a course of antibiotics"
+    ]
+  },
+  {
+    "id": "gcse-bio-immunity-01",
+    "topic": "gcse-biology-3-3-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-bio-immunity-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does vaccination help protect a person against a specific pathogen?",
+    "options": [
+      "It stimulates the immune system to prepare protection against a specific pathogen, helping prevent disease",
+      "It acts like an antibiotic to kill all bacteria immediately",
+      "It gives the person a severe active infection to burn out the pathogen",
+      "It stops red blood cells from carrying oxygen"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "If the real pathogen enters later, the immune system responds much faster.",
+    "explanation": "Vaccines are used to prevent communicable diseases by priming the body’s immune defence system.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Treating, curing and preventing disease (page 13; PDF page 13)",
+        "quote": "explain the use of vaccines and medicines in the prevention and treatment of disease",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-immunity)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:07:56Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:08:45Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:43:22Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:43:22Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-immunity-02",
+    "topic": "gcse-biology-3-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-immunity-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In medicine discovery and development, how does preclinical testing differ from clinical testing?",
+    "options": [
+      "Preclinical testing takes place before clinical testing in humans",
+      "Preclinical testing takes place after a medicine is sold in pharmacies",
+      "Clinical testing is always completed before any preclinical testing",
+      "Preclinical testing only involves interviewing patients"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "\"Pre-clinical\" means before testing in humans.",
+    "explanation": "Preclinical testing comes before clinical testing in humans in the discovery and development of potential new medicines.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Treating, curing and preventing disease (page 13; PDF page 13)",
+        "quote": "describe the process of discovery and development of potential new medicines, including preclinical and clinical testing",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-immunity)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:43:22Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:43:22Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:43:51Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:44:19Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-immunity-03",
+    "topic": "gcse-biology-3-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-immunity-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why are antibiotics used to treat bacterial infections rather than viral infections?",
+    "options": [
+      "Antibiotics treat bacterial infections, whereas they are ineffective against viruses",
+      "Antibiotics only boost red blood cell production",
+      "Vaccines are only used for bacterial infections and never viruses",
+      "Antibiotics prevent viruses from entering the skin"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about which type of pathogen antibiotics are designed to treat.",
+    "explanation": "In the prevention and treatment of disease, antibiotics are medicines used to treat bacterial infections, not viral infections.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Treating, curing and preventing disease (page 13; PDF page 13)",
+        "quote": "explain the use of vaccines and medicines in the prevention and treatment of disease",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-immunity)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:43:22Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:43:22Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:43:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-immunity-04",
+    "topic": "gcse-biology-3-2-4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-bio-immunity-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does the human immune system defend the body against disease when pathogens enter?",
+    "options": [
+      "White blood cells help defend against pathogens by engulfing them and producing antibodies and antitoxins",
+      "Red blood cells engulf pathogens",
+      "Platelets secrete stomach acid",
+      "Nerve cells carry antibodies along axons"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "White blood cells are the main cells of the immune system.",
+    "explanation": "The immune system defends against disease using white blood cells, which engulf pathogens and produce antibodies and antitoxins.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Communicable diseases (page 12; PDF page 12)",
+        "quote": "explain the role of the immune system of the human body in defence against disease",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-immunity)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:43:58Z",
+          "notes": "citation 1: found on page 12 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:43:58Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:44:24Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:44:45Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-non-communicable-01",
+    "topic": "gcse-biology-3-4-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-bio-non-communicable-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which of these is a non-communicable disease (cannot be spread from person to person)?",
+    "options": ["Type 2 diabetes", "Influenza", "Measles", "HIV/AIDS"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Non-communicable diseases are not caused by pathogens passing between people.",
+    "explanation": "Type 2 diabetes is a non-communicable disease influenced by nutrition and lifestyle factors.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Non-communicable diseases in humans (page 13; PDF page 13)",
+        "quote": "recall that many non-communicable human diseases are caused by the interaction of a number of factors. To include cardiovascular diseases, many forms of cancer, some lung and liver diseases and diseases influenced by nutrition, including type 2 diabetes",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-non-communicable)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:33:36Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:34:51Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:19Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:44:19Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-non-communicable-02",
+    "topic": "gcse-biology-3-4-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-non-communicable-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which lifestyle risk factor is most directly linked to lung disease and cardiovascular disease?",
+    "options": [
+      "Smoking",
+      "Regular aerobic exercise",
+      "Drinking clean water",
+      "Eating dietary fibre"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about which habit introduces harmful tar and chemicals into the lungs and bloodstream.",
+    "explanation": "Smoking increases the risk of lung diseases and cardiovascular disease.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Non-communicable diseases in humans (page 13; PDF page 13)",
+        "quote": "explain the effect of lifestyle factors, including exercise, diet, alcohol and smoking, on the incidence of non-communicable diseases at local, national and global levels",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-non-communicable)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:33:36Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:09:30Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:19Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:44:19Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-non-communicable-03",
+    "topic": "gcse-biology-3-4-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-bio-non-communicable-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What causes many non-communicable diseases such as cardiovascular disease and cancer?",
+    "options": [
+      "The interaction of a number of factors",
+      "Infection by a single bacterium or virus only",
+      "Lack of white blood cells in plasma",
+      "Vaccination against measles"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Usually more than one factor contributes.",
+    "explanation": "Many non-communicable diseases arise from the interaction of multiple factors.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Non-communicable diseases in humans (page 13; PDF page 13)",
+        "quote": "recall that many non-communicable human diseases are caused by the interaction of a number of factors. To include cardiovascular diseases, many forms of cancer, some lung and liver diseases and diseases influenced by nutrition, including type 2 diabetes",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-non-communicable)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:10:00Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:10:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:19Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:44:19Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-bio-non-communicable-04",
+    "topic": "gcse-biology-3-4-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-bio-non-communicable-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does excessive alcohol intake affect non-communicable disease risk?",
+    "options": [
+      "It increases the risk of liver disease and can affect brain function",
+      "It prevents all forms of cancer",
+      "It strengthens heart valves",
+      "It cures type 2 diabetes"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The liver breaks down alcohol.",
+    "explanation": "Heavy alcohol consumption damages liver tissue and increases liver disease risk.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Biology",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Non-communicable diseases in humans (page 13; PDF page 13)",
+        "quote": "explain the effect of lifestyle factors, including exercise, diet, alcohol and smoking, on the incidence of non-communicable diseases at local, national and global levels",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:05:00Z",
+          "notes": "Grounded in DfE Single Science Biology (gcse-bio-non-communicable)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:33:43Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T05:35:03Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:19Z",
+          "notes": "citation 1: found on page 13 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:44:19Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

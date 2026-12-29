@@ -1,0 +1,269 @@
+{
+  "id": "gcse-film-studies-dfe",
+  "subject": "gcse-film-studies",
+  "board": "dfe",
+  "specification": {
+    "code": "DFE-00029-2016",
+    "title": "Film studies: GCSE subject content",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+    "version": "February 2016"
+  },
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "schema",
+        "result": "pass",
+        "tool": "revisionden-content-validate",
+        "tool_version": "00.01.002",
+        "at": "2026-12-27T13:50:00Z",
+        "notes": "pnpm content:validate: schema, ids and links valid"
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-27T14:33:55Z",
+        "notes": "citation 9: pass (page 4); citation 9: pass (page 5); citation 9: pass (page 5); citation 9: pass (page 5); citation 9: pass (page 6); citation 9: pass (page 4); citation 9: pass (page 6); citation 9: pass (page 4); citation 9: pass (page 3)"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "gcse-film-key-elements",
+      "title": "Key elements of film form",
+      "children": [
+        {
+          "id": "gcse-film-cinematography",
+          "title": "Cinematography, camera and lighting",
+          "spec_ref": ["DfE-Film-10"],
+          "learning_points": [
+            {
+              "id": "gcse-film-cinematography-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Film studies: GCSE subject content",
+              "document_ref": "DFE-00029-2016",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "demonstrate knowledge and understanding of the following aspects of cinematography, including lighting, in the films studied:",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+            }
+          ]
+        },
+        {
+          "id": "gcse-film-mise-en-scene",
+          "title": "Mise-en-scène: setting, props, costume and make-up",
+          "spec_ref": ["DfE-Film-11"],
+          "learning_points": [
+            {
+              "id": "gcse-film-mise-en-scene-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Film studies: GCSE subject content",
+              "document_ref": "DFE-00029-2016",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+              "location": "Page 5 (PDF page 5)",
+              "quote": "demonstrate knowledge and understanding of the following aspects of mise-en-scène in the films studied:",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+            }
+          ]
+        },
+        {
+          "id": "gcse-film-editing",
+          "title": "Editing, continuity and pace",
+          "spec_ref": ["DfE-Film-12"],
+          "learning_points": [
+            {
+              "id": "gcse-film-editing-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Film studies: GCSE subject content",
+              "document_ref": "DFE-00029-2016",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+              "location": "Page 5 (PDF page 5)",
+              "quote": "demonstrate knowledge and understanding of the following aspects of editing in the films studied:",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+            }
+          ]
+        },
+        {
+          "id": "gcse-film-sound",
+          "title": "Diegetic and non-diegetic sound",
+          "spec_ref": ["DfE-Film-13"],
+          "learning_points": [
+            {
+              "id": "gcse-film-sound-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Film studies: GCSE subject content",
+              "document_ref": "DFE-00029-2016",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+              "location": "Page 5 (PDF page 5)",
+              "quote": "demonstrate knowledge and understanding of the following aspects of sound in the films studied:",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-film-meaning-narrative",
+      "title": "Narrative, genre, representation and aesthetics",
+      "children": [
+        {
+          "id": "gcse-film-narrative",
+          "title": "Narrative structure and screenwriting conventions",
+          "spec_ref": ["DfE-Film-14"],
+          "learning_points": [
+            {
+              "id": "gcse-film-narrative-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Film studies: GCSE subject content",
+              "document_ref": "DFE-00029-2016",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+              "location": "Page 6 (PDF page 6)",
+              "quote": "demonstrate knowledge and understanding of the following aspects of narrative:",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+            }
+          ]
+        },
+        {
+          "id": "gcse-film-genre-rep",
+          "title": "Genre conventions and representation",
+          "spec_ref": ["DfE-Film-8"],
+          "learning_points": [
+            {
+              "id": "gcse-film-genre-rep-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Film studies: GCSE subject content",
+              "document_ref": "DFE-00029-2016",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "the concept of genre including the conventions of genre based on iconography, characters, narratives and themes",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+            }
+          ]
+        },
+        {
+          "id": "gcse-film-aesthetics",
+          "title": "Film aesthetics and specialist film writing",
+          "spec_ref": ["DfE-Film-15"],
+          "learning_points": [
+            {
+              "id": "gcse-film-aesthetics-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Film studies: GCSE subject content",
+              "document_ref": "DFE-00029-2016",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+              "location": "Page 6 (PDF page 6)",
+              "quote": "the aesthetic qualities of film, their significance and how filmmakers create aesthetic effects through specific film sequences.",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-film-contexts-production",
+      "title": "Film contexts, range of films and production",
+      "children": [
+        {
+          "id": "gcse-film-contexts-history",
+          "title": "Film history, technology and contexts",
+          "spec_ref": ["DfE-Film-9"],
+          "learning_points": [
+            {
+              "id": "gcse-film-contexts-history-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Film studies: GCSE subject content",
+              "document_ref": "DFE-00029-2016",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "how the films studied reflect key developments in the history of film as well as the institutional",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+            }
+          ]
+        },
+        {
+          "id": "gcse-film-range-production",
+          "title": "Range of set films and practical production",
+          "spec_ref": ["DfE-Film-5"],
+          "learning_points": [
+            {
+              "id": "gcse-film-range-production-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "Film studies: GCSE subject content",
+              "document_ref": "DFE-00029-2016",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7f4a1640f0b62305b863d0/Film_studies_GCSE_subject_content.pdf",
+              "location": "Page 3 (PDF page 3)",
+              "quote": "demonstrate knowledge and understanding of at least six critically recognised, culturally and historically significant",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "0363c014ccf30855b796230eae2dc3e00d32fc375f56f749cf33e48540d0509b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

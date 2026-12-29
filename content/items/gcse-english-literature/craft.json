@@ -1,0 +1,674 @@
+[
+  {
+    "id": "gcse-englit-figurative-terminology-01",
+    "topic": "gcse-englit-figurative-terminology",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englit-figurative-terminology-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature critical reading, which four aspects of a text are analysed and evaluated for contributing to quality and impact?",
+    "options": [
+      "Language (including figurative language), structure, form and presentation",
+      "Font size, page count, cover price and publisher logo",
+      "Spoken accent, breathing rate, posture and gestures",
+      "Only literal dictionary definitions without figurative language"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at the four textual features analysed for quality and impact.",
+    "explanation": "The DfE scope of study specifies analysing and evaluating how language (including figurative language), structure, form and presentation contribute to quality and impact.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "analysing and evaluating how language (including figurative language), structure, form and presentation contribute to quality and impact",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-figurative-terminology)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:47:54Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:48:29Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-figurative-terminology-02",
+    "topic": "gcse-englit-figurative-terminology",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-figurative-terminology-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What is \"synecdoche\" (listed in the DfE literary terminology examples)?",
+    "options": [
+      "A figure of speech in which a part represents the whole (or the whole represents a part), such as \"all hands on deck\"",
+      "A comparison using \"like\" or \"as\"",
+      "Repeating a consonant sound at the start of words",
+      "A speech given by a character alone on stage"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "\"Hands\" stands for the whole sailors.",
+    "explanation": "Synecdoche uses a part to stand for the whole (or vice versa), such as \"wheels\" for a car or \"hands\" for crew members.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "using linguistic and literary terminology for such evaluation (such as, but not restricted to, phrase, metaphor, meter, irony and persona, synecdoche, pathetic fallacy)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-figurative-terminology)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:07:46Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:08:14Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-figurative-terminology-03",
+    "topic": "gcse-englit-figurative-terminology",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-figurative-terminology-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which list contains literary and linguistic terms explicitly named as examples in the DfE GCSE English Literature evaluation scope of study?",
+    "options": [
+      "Phrase, metaphor, meter, irony and persona, synecdoche, pathetic fallacy",
+      "Osmosis, electrolysis, titration, polymer and isotope",
+      "Quadratic, hypotenuse, vector, gradient and surd",
+      "Verb conjugation, nasal vowel, liaison and imperfect tense"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look for the specific examples of linguistic and literary terminology listed in the DfE document.",
+    "explanation": "The DfE scope of study gives the examples: phrase, metaphor, meter, irony and persona, synecdoche, pathetic fallacy.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "using linguistic and literary terminology for such evaluation (such as, but not restricted to, phrase, metaphor, meter, irony and persona, synecdoche, pathetic fallacy)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-figurative-terminology)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:32:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:32:38Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-figurative-terminology-04",
+    "topic": "gcse-englit-figurative-terminology",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englit-figurative-terminology-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature (DFE-00231-2013), what does AO2 require students to analyse and what percentage of the total marks does it carry?",
+    "options": [
+      "The language, form and structure used by a writer to create meanings and effects, using relevant subject terminology where appropriate (40–45%)",
+      "Understanding of relationships between texts and contexts (15–20%)",
+      "Vocabulary, sentence structures, spelling and punctuation (5%)",
+      "Comparing two unseen texts only (20–25%)"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO2 focuses on the writer’s craft—language, form, and structure.",
+    "explanation": "AO2 requires students to analyse the language, form and structure used by a writer to create meanings and effects, using relevant subject terminology where appropriate, carrying 40–45% of the marks.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives: AO2 (page 6; PDF page 6)",
+        "quote": "Analyse the language, form and structure used by a writer to create meanings and effects, using relevant subject terminology where appropriate 40-45%",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-figurative-terminology)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:32:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:47:57Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-poetry-structure-01",
+    "topic": "gcse-englit-poetry-structure",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englit-poetry-structure-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature, what does the DfE scope of study say students should use linguistic and literary terminology for?",
+    "options": [
+      "Evaluating how language (including figurative language), structure, form and presentation contribute to quality and impact",
+      "Replacing all textual quotations in an essay",
+      "Calculating the number of syllables in prose chapters only",
+      "Correcting spelling and punctuation errors in unseen texts"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how terminology supports evaluation of a writer’s choices.",
+    "explanation": "The DfE scope of study specifies using linguistic and literary terminology for evaluating how language, structure, form and presentation contribute to quality and impact.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Reading comprehension and reading critically (page 5; PDF page 5)",
+        "quote": "analysing and evaluating how language (including figurative language), structure, form and presentation contribute to quality and impact; using linguistic and literary terminology for such evaluation",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-poetry-structure)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:33:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:33:36Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:47:15Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-poetry-structure-02",
+    "topic": "gcse-englit-poetry-structure",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-poetry-structure-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What does \"meter\" refer to in verse?",
+    "options": [
+      "The patterned rhythm of stressed and unstressed syllables in lines of poetry",
+      "The physical length of a book in centimetres",
+      "The number of chapters in a novel",
+      "A comparison between two characters"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Iambic pentameter is a classic example of a regular beat.",
+    "explanation": "Meter is the underlying rhythmic pattern of stressed and unstressed syllables in poetry.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives (page 6; PDF page 6)",
+        "quote": "Analyse the language, form and structure used by a writer to create meanings and effects, using relevant subject terminology where appropriate",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-poetry-structure)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:08:59Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:09:32Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:47:16Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:47:16Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-poetry-structure-03",
+    "topic": "gcse-englit-poetry-structure",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-poetry-structure-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Under AO2 in GCSE English Literature, why do writers use language, form and structure?",
+    "options": [
+      "To create meanings and effects",
+      "To avoid using any punctuation or grammar",
+      "To prevent readers from making personal responses",
+      "To ensure all poems are shorter than 10 lines"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at the two nouns in AO2 describing what writers’ choices produce.",
+    "explanation": "AO2 states that students analyse the language, form and structure used by a writer to create meanings and effects.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives: AO2 (page 6; PDF page 6)",
+        "quote": "Analyse the language, form and structure used by a writer to create meanings and effects, using relevant subject terminology where appropriate",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-poetry-structure)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:33:17Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:33:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:47:16Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:47:16Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-poetry-structure-04",
+    "topic": "gcse-englit-poetry-structure",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englit-poetry-structure-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature (AO2), how should students apply subject terminology when analysing a writer’s language, form and structure?",
+    "options": [
+      "Using relevant subject terminology where appropriate",
+      "Using as many rare terms as possible regardless of relevance",
+      "Avoiding all literary terminology in examination answers",
+      "Using only grammatical terms for spoken presentations"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO2 specifies two conditions on subject terminology: relevance and appropriateness.",
+    "explanation": "AO2 states that candidates should analyse language, form and structure using relevant subject terminology where appropriate.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Assessment objectives: AO2 (page 6; PDF page 6)",
+        "quote": "using relevant subject terminology where appropriate",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-poetry-structure)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:33:35Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:34:02Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:47:16Z",
+          "notes": "citation 1: found on page 6 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:47:16Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

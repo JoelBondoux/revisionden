@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "gcse-drama-performances-01",
+    "topic": "gcse-drama-performances",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-performances-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What is the minimum number of performances students must participate in for GCSE Drama?",
+    "options": [
+      "Two performances: one devised and one from a studied performance text",
+      "One solo mime performance only",
+      "Four improvised performances with no scripted work",
+      "Three musical theatre performances"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider both the minimum number of performances required and how they balance original creation with studied texts.",
+    "explanation": "GCSE Drama requires students to participate in a minimum of two performances: one devised and one from a performance text studied as part of the course.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "participate in a minimum of two performances, one devised and one from a performance text",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-performances)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:27Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:17:28Z",
+          "notes": "no problems found; not counted: unsupported_claim (option 0) backed by quoted_source 1 (\"participate in a minimum of two performances, one devised and one from a performance text\"): The option states the performance text is 'studied' ('one from a studied performance text'), but the quoted source only says 'one from a performance text', without specifying it must be a studied text.; not counted: unsupported_claim (explanation) backed by quoted_source 1 (\"participate in a minimum of two performances, one devised and one from a performance text\"): The explanation adds the detail that the performance text is 'studied as part of the course', which is not stated in the quoted source text.; confidence low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-performances-02",
+    "topic": "gcse-drama-performances",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-performances-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Drama, when performing from a performance text, what must the performed material be?",
+    "options": [
+      "An extract from a performance text studied as part of the course",
+      "An unscripted newspaper interview",
+      "A poem written by a classmate",
+      "A film screenplay never intended for theatre"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider whether a full play or a shorter section is required for the studied-text performance.",
+    "explanation": "The DfE GCSE Drama subject content specifies: Extract only (from any performance text studied as part of the course).",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "Extract only (from any performance text studied as part of the course)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-performances)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:54:13Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:44Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-performances-03",
+    "topic": "gcse-drama-performances",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-performances-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which statement best describes how students work when creating a devised performance in GCSE Drama?",
+    "options": [
+      "Working collaboratively to generate, develop and communicate ideas",
+      "Copying a published professional production word for word",
+      "Performing without any rehearsal or refinement",
+      "Ignoring audience impact during the creative process"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how an ensemble builds original theatre together.",
+    "explanation": "GCSE Drama enables students to work collaboratively to generate, develop and communicate ideas when creating performances.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "work collaboratively to generate, develop and communicate ideas",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-performances)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 3 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:54:13Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:54:43Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-performances-04",
+    "topic": "gcse-drama-performances",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-performances-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Alongside collaborative work, what individual responsibility do GCSE Drama aims highlight?",
+    "options": [
+      "Contributing as an individual to a theatrical performance",
+      "Designing every peer group’s costumes alone",
+      "Directing all professional productions in the region",
+      "Writing an entire three-act play without feedback"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Even in ensemble theatre, each student has an individual role.",
+    "explanation": "The aims require students to contribute as an individual to a theatrical performance as well as working collaboratively.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "contribute as an individual to a theatrical performance",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-performances)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 3 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:55:04Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:55:25Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-space-conventions-01",
+    "topic": "gcse-drama-space-conventions",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-space-conventions-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Drama, which staging element is listed as a way meaning is interpreted and communicated?",
+    "options": [
+      "Use of performance space and spatial relationships on stage",
+      "Box-office pricing and audience seating tiers",
+      "Rehearsal room attendance logs and contracts",
+      "Printed programme typography and page layout"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how stage space and physical positioning on stage are used.",
+    "explanation": "The DfE GCSE Drama subject content lists use of performance space and spatial relationships on stage as a way meaning is interpreted and communicated.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "how meaning is interpreted and communicated through: • performance conventions • use of performance space and spatial relationships on stage",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-space-conventions)."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:25Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:46Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-space-conventions-02",
+    "topic": "gcse-drama-space-conventions",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-space-conventions-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which relationship is explicitly listed as a way meaning is interpreted and communicated in GCSE Drama?",
+    "options": [
+      "Relationships between performers and audience",
+      "Relationships between ticket sellers and critics",
+      "Relationships between playwrights and printers",
+      "Relationships between ushers and stagehands"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the dynamic established in the performance space during a live show.",
+    "explanation": "The DfE subject content specifies that meaning is interpreted and communicated through relationships between performers and audience.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "how meaning is interpreted and communicated through: • performance conventions • use of performance space and spatial relationships on stage • relationships between performers and audience",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-space-conventions)."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:55:41Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:17:22Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-space-conventions-03",
+    "topic": "gcse-drama-space-conventions",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-space-conventions-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which three staging and performance aspects are grouped together for communicating meaning?",
+    "options": [
+      "Performance conventions, performance space/spatial relationships, and performer–audience relationships",
+      "Ticket sales, interval length, and curtain colour",
+      "Script font size, binding, and page margins",
+      "Camera angles, shot-reverse-shot editing, and dissolves"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at the stagecraft and audience-connection elements.",
+    "explanation": "lists performance conventions, use of performance space and spatial relationships on stage, and relationships between performers and audience.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "performance conventions • use of performance space and spatial relationships on stage • relationships between performers and audience",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-space-conventions)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:08:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:08:23Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-space-conventions-04",
+    "topic": "gcse-drama-space-conventions",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-space-conventions-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What should students adopt during practical drama work according to the DfE aims and objectives?",
+    "options": [
+      "Safe working practices",
+      "Only solo rehearsals without supervision",
+      "Unrehearsed stage combat",
+      "Heavy set construction without guidance"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about health and safety in practical theatre spaces.",
+    "explanation": "The DfE aims and objectives state that GCSE specifications in drama should enable students to adopt safe working practices.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "adopt safe working practices",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-space-conventions)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 3 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:56:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:56:30Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-design-acting-01",
+    "topic": "gcse-drama-design-acting",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-design-acting-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which four core design areas are listed together of the GCSE Drama subject content?",
+    "options": [
+      "Set (including props), costume, lighting and sound",
+      "Cinematography, editing, CGI and colour grading",
+      "Typography, layout, binding and illustration",
+      "Catering, seating, marketing and box office"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the four main technical and visual theatre design elements.",
+    "explanation": "lists the design of: set (including props), costume, lighting and sound.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "the design of: set (including props), costume, lighting and sound",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-design-acting)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:56:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:08:14Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-design-acting-02",
+    "topic": "gcse-drama-design-acting",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-design-acting-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Drama, which two broad types of skill does an actor use to interpret a character?",
+    "options": [
+      "Vocal and physical interpretation",
+      "Editing and camera framing",
+      "Accounting and scheduling",
+      "Printing and proofreading"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how an actor uses their voice and body on stage.",
+    "explanation": "specifies that meaning is communicated through the actor’s vocal and physical interpretation of character.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "actor’s vocal and physical interpretation of character",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-design-acting)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:56:34Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:57:18Z",
+          "notes": "no problems found; not counted: unsupported_claim (explanation) backed by quoted_source 1 (\"actor's vocal and physical interpretation of character\"): The explanation claims the fact appears specifically in 'Paragraph 8' of the DfE document, but the quoted source only cites 'Page 5 (PDF page 5)' with no paragraph number given, so this specific paragraph attribution is not supported by the quoted source.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-design-acting-03",
+    "topic": "gcse-drama-design-acting",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-design-acting-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "According to The DfE GCSE Drama subject content of the GCSE Drama subject content, what can \"costume\" design include?",
+    "options": [
+      "Hair, make-up and masks",
+      "Stage lighting rigs and follow spots",
+      "Microphones and sound desks",
+      "Flats, rostra and stage curtains"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about everything worn or applied to a performer’s appearance.",
+    "explanation": "The DfE GCSE Drama subject content states that costume design can include hair, make-up and masks.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "costume (which can include hair, make-up and masks)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-design-acting)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:57:14Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:57:42Z",
+          "notes": "no problems found; not counted: unsupported_claim (question) backed by quoted_source 1 (\"costume (which can include hair, make-up and masks)\"): The question asserts that the quoted text about costume including hair, make-up and masks appears specifically in 'footnote 6' of the subject content document. The quoted source only gives the page number (Page 5) and the text itself; it does not identify this as footnote 6 or confirm any footnote numbering.; not counted: unsupported_claim (explanation) backed by quoted_source 1 (\"costume (which can include hair, make-up and masks)\"): The explanation repeats the unverified claim that this is specifically 'Footnote 6' of the subject content, which the quoted source does not confirm (it gives no footnote number, only a page reference).; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-design-acting-04",
+    "topic": "gcse-drama-design-acting",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-design-acting-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Through which two disciplines should GCSE Drama skills be developed and assessed?",
+    "options": [
+      "Performer and/or designer",
+      "Playwright and/or literary critic",
+      "Film director and/or camera operator",
+      "Producer and/or theatre manager"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Students can be assessed either acting on stage or creating design elements.",
+    "explanation": "states that all skills should be developed and assessed through the disciplines of performer and/or designer.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 5 (PDF page 5)",
+        "quote": "All these skills should be developed and assessed through the disciplines of performer and/or designer",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-design-acting)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "citation 1: found on page 5 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:17:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:57:38Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:58:10Z",
+          "notes": "no problems found; not counted: unsupported_claim (explanation) backed by quoted_source 1 (\"All these skills should be developed and assessed through the disciplines of performer and/or designer\"): The explanation asserts that it is specifically 'Paragraph 9' of the specification that states the performer/designer requirement. The quoted source only gives a page reference (Page 5, PDF page 5) and contains no paragraph numbering, so the claim that this is paragraph 9 is not supported by the quoted source.; confidence medium"
+        }
+      ]
+    }
+  }
+]

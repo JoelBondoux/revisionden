@@ -1,0 +1,269 @@
+{
+  "id": "gcse-history-dfe",
+  "subject": "gcse-history",
+  "board": "dfe",
+  "specification": {
+    "code": "DFE-00346-2014",
+    "title": "History: GCSE subject content",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+    "version": "April 2014"
+  },
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "schema",
+        "result": "pass",
+        "tool": "revisionden-content-validate",
+        "tool_version": "00.01.002",
+        "at": "2026-12-27T13:50:00Z",
+        "notes": "pnpm content:validate: schema, ids and links valid"
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-27T14:33:55Z",
+        "notes": "citation 9: pass (page 4); citation 9: pass (page 4); citation 9: pass (page 4); citation 9: pass (page 4); citation 9: pass (page 4); citation 9: pass (page 5); citation 9: pass (page 6); citation 9: pass (page 6); citation 9: pass (page 6)"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "gcse-history-scope-eras",
+      "title": "Scope of study: eras, timescales and British weighting",
+      "children": [
+        {
+          "id": "gcse-history-eras-scales",
+          "title": "Three eras, timescales and geographical contexts",
+          "spec_ref": ["DfE-History-6"],
+          "learning_points": [
+            {
+              "id": "gcse-history-eras-scales-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "History: GCSE subject content",
+              "document_ref": "DFE-00346-2014",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "from three eras: Medieval (500-1500), Early Modern (1450-1750) and Modern (1700-present day)",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+            }
+          ]
+        },
+        {
+          "id": "gcse-history-british-balance",
+          "title": "British history weighting and course coherence",
+          "spec_ref": ["DfE-History-6b"],
+          "learning_points": [
+            {
+              "id": "gcse-history-british-balance-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "History: GCSE subject content",
+              "document_ref": "DFE-00346-2014",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "British history 1 must form a minimum of 40% of the assessed content over the full course .",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-history-study-elements",
+      "title": "Required types of historical study",
+      "children": [
+        {
+          "id": "gcse-history-depth-study",
+          "title": "British and wider-world depth studies",
+          "spec_ref": ["DfE-History-7"],
+          "learning_points": [
+            {
+              "id": "gcse-history-depth-study-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "History: GCSE subject content",
+              "document_ref": "DFE-00346-2014",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "Depth studies should focus on a substantial and coherent short time span and require students to understand the complexity of a society or historical situation",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+            }
+          ]
+        },
+        {
+          "id": "gcse-history-period-study",
+          "title": "Period studies (medium time span)",
+          "spec_ref": ["DfE-History-8"],
+          "learning_points": [
+            {
+              "id": "gcse-history-period-study-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "History: GCSE subject content",
+              "document_ref": "DFE-00346-2014",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "Period studies should focus on a substantial and coherent medium time span of at least 50 years",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+            }
+          ]
+        },
+        {
+          "id": "gcse-history-thematic-study",
+          "title": "Thematic studies (long sweep across three eras)",
+          "spec_ref": ["DfE-History-9"],
+          "learning_points": [
+            {
+              "id": "gcse-history-thematic-study-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "History: GCSE subject content",
+              "document_ref": "DFE-00346-2014",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+              "location": "Page 4 (PDF page 4)",
+              "quote": "Thematic studies should require students to understand change and continuity across a long sweep of history",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+            }
+          ]
+        },
+        {
+          "id": "gcse-history-historic-environment",
+          "title": "The historic environment (site study)",
+          "spec_ref": ["DfE-History-10"],
+          "learning_points": [
+            {
+              "id": "gcse-history-historic-environment-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "History: GCSE subject content",
+              "document_ref": "DFE-00346-2014",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+              "location": "Page 5 (PDF page 5)",
+              "quote": "The study of the historic environment should focus on one particular site in its historical context.",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-history-concepts-methods",
+      "title": "Historical concepts, sources and interpretations",
+      "children": [
+        {
+          "id": "gcse-history-first-second-order",
+          "title": "First-order and second-order historical concepts",
+          "spec_ref": ["DfE-History-15b"],
+          "learning_points": [
+            {
+              "id": "gcse-history-first-second-order-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "History: GCSE subject content",
+              "document_ref": "DFE-00346-2014",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+              "location": "Page 6 (PDF page 6)",
+              "quote": "second order historical concepts of continuity, change, cause, consequence, significance and similarity and difference within situations",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+            }
+          ]
+        },
+        {
+          "id": "gcse-history-connections-accounts",
+          "title": "Structured accounts and analysing relationships",
+          "spec_ref": ["DfE-History-15c"],
+          "learning_points": [
+            {
+              "id": "gcse-history-connections-accounts-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "History: GCSE subject content",
+              "document_ref": "DFE-00346-2014",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+              "location": "Page 6 (PDF page 6)",
+              "quote": "the ability to create their own structured accounts, selecting organising and communicating their knowledge and understanding",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+            }
+          ]
+        },
+        {
+          "id": "gcse-history-sources-interpretations",
+          "title": "Contemporary sources and historical interpretations",
+          "spec_ref": ["DfE-History-15f"],
+          "learning_points": [
+            {
+              "id": "gcse-history-sources-interpretations-lp-1"
+            }
+          ],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "History: GCSE subject content",
+              "document_ref": "DFE-00346-2014",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7ef7ad40f0b6230268ca9a/history_GCSE_formatted.pdf",
+              "location": "Page 6 (PDF page 6)",
+              "quote": "understanding of how evidence is used rigorously to make historical claims, discerning how and why different interpretations of the past have been constructed",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "5876104c5aea578b7d2f431e59412db23870aa2d8749a88123531722356f4100"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1000 @@
+[
+  {
+    "id": "gcse-fr-present-future-01",
+    "topic": "gcse-fr-present-future",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-present-future-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How do you translate \"Je parle\" into English?",
+    "options": [
+      "I speak / I am speaking",
+      "I spoke / I was speaking",
+      "I will speak",
+      "I would speak"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "French has a single present indicative form for both simple and ongoing present actions.",
+    "explanation": "The French present indicative (Je parle) translates both English simple present (\"I speak\") and present continuous (\"I am speaking\").",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Present indicative, as equivalent of the English simple (I walk) and ongoing (I am walking) functions, and (with time adverbs) for expression of the future",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-present-future)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:37:43Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:38:10Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-02",
+    "topic": "gcse-fr-present-future",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which construction forms the periphrastic future (\"will + verb\" / \"going to + verb\") at Foundation tier?",
+    "options": [
+      "aller (present tense) + infinitive",
+      "avoir + past participle",
+      "être + past participle",
+      "devoir + noun"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "For example: \"Je vais visiter Paris\".",
+    "explanation": "The periphrastic future uses conjugated aller + infinitive.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Periphrastic future expression (aller + infinitive), as equivalent of the English ‘will + verb’ and ‘BE + going to + verb’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-present-future)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:14:28Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:15:03Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:10Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:10Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-03",
+    "topic": "gcse-fr-present-future",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which four modal verbs are specified in the Foundation grammar annex to be followed by an infinitive?",
+    "options": [
+      "devoir, pouvoir, savoir, vouloir",
+      "aller, avoir, être, faire",
+      "choisir, partir, venir, ouvrir",
+      "entendre, prendre, traduire, écrire"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Meanings: must, to be able to, to know how to, to want.",
+    "explanation": "devoir, pouvoir, savoir, and vouloir are the four modal verbs followed by an infinitive.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Modal verbs (page 14; PDF page 14)",
+        "quote": "devoir, pouvoir, savoir, vouloir",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-present-future)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:14:28Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:15:07Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:11Z",
+          "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:11Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-04",
+    "topic": "gcse-fr-present-future",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-present-future-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "At Higher tier, what does \"venir de + infinitive\" express (e.g. \"Je viens de finir\")?",
+    "options": [
+      "\"HAVE just done + verb\" (recent past)",
+      "\"am in the process of + verb\"",
+      "\"will + verb\" in the distant future",
+      "\"used to + verb\" habitually"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Contrast \"venir de + infinitive\" with \"être en train de + infinitive\".",
+    "explanation": "venir de + infinitive expresses \"have just done + verb\", whereas être en train de expresses \"be in the process of + verb-ing\".",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - VERB PHRASES (page 17; PDF page 17)",
+        "quote": "Periphrastic time expressions être en train de (as equivalent of ‘BE [in the process of] + verb-ing’) and venir de (as equivalent of ‘HAVE just done + verb’)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-present-future)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:15:50Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:16:17Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:14Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:14Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-01",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What are the irregular past participles of \"être\", \"avoir\", and \"faire\" in the perfect tense?",
+    "options": ["été, eu, fait", "êté, avu, faisé", "suis, ai, fais", "étais, avais, faisais"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "For example: \"J’ai été\", \"J’ai eu\", \"J’ai fait\".",
+    "explanation": "The three irregular past participles listed in the annex are été (être), eu (avoir), and fait (faire).",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Irregular past participles of three very high frequency irregular verbs (été, eu, fait).",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-perfect-imperfect)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:15:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:16:22Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:13Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:13Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-02",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which two English tenses does the French perfect tense correspond to in the DfE French grammar annex?",
+    "options": [
+      "The English simple past and present perfect",
+      "The English future and conditional",
+      "The English present continuous and imperative",
+      "The English pluperfect and subjunctive"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of \"I spoke\" and \"I have spoken\".",
+    "explanation": "The DfE French grammar annex defines the perfect tense as the equivalent of the English simple past and present perfect.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Perfect tense, as equivalent of the English simple past (I walked, he went) and present perfect (I have walked, he has gone)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-perfect-imperfect)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:37:47Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:38:13Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-03",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which two past functions does the imperfect tense express in French?",
+    "options": [
+      "Habitual actions (\"used to + verb\") and ongoing past actions (\"was/were + -ing\")",
+      "Future intentions and polite requests",
+      "Completed single events in the future",
+      "Commands and instructions (\"Let’s + verb!\")"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of \"Quand j’étais petit, je jouais...\" (\"used to play\").",
+    "explanation": "The DfE French grammar annex specifies the imperfect for equivalent of English habitual (\"used to + verb\") and ongoing (\"was/were + -ing\") actions.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Imperfect for habitual (only for equivalent of English ‘used to + verb’) and ongoing (BE + ing) functions.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-perfect-imperfect)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:37:46Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:38:13Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:15Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:15Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-perfect-imperfect-04",
+    "topic": "gcse-fr-perfect-imperfect",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-perfect-imperfect-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "At Higher tier, which tense is used with \"depuis\" to translate \"I have been living here for three years\"?",
+    "options": [
+      "The present tense (e.g. \"J’habite ici depuis trois ans\")",
+      "The future tense",
+      "The conditional tense",
+      "The imperative"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "An action that started in the past and continues right now uses the present tense with depuis.",
+    "explanation": "French uses the present tense with depuis as the equivalent of English \"have been + -ing\" for a duration continuing to the present.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Inflectional morphology (page 18; PDF page 18)",
+        "quote": "Present tense with   depuis",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-perfect-imperfect)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:16:57Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:17:34Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:17Z",
+          "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:17Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-01",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-conditional-imperative-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which conditional form of \"vouloir\" means \"I would like (to)...\" at Foundation tier?",
+    "options": ["je voudrais", "je veux", "j’ai voulu", "je voudrai"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Use the irregular conditional stem of \"vouloir\" with the first-person singular ending.",
+    "explanation": "je voudrais (1st person singular conditional of vouloir) means \"I would like\".",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Modal verbs (page 14; PDF page 14)",
+        "quote": "of vouloir (voudrais, voudrait), as equivalent of English ‘would like (to) + verb’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-conditional-imperative)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:17:12Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:17:54Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:16Z",
+          "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:16Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-02",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "At Higher tier, what does the 1st person plural imperative (e.g. \"Parlons!\" or \"Allons-y!\") express?",
+    "options": [
+      "\"Let’s + verb!\"",
+      "\"You must not + verb\"",
+      "\"I used to + verb\"",
+      "\"We would have + verb\""
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Notice there is no subject pronoun (\"nous\") in front of the verb.",
+    "explanation": "The 1st person plural imperative expresses \"Let’s + verb!\".",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - Inflectional morphology (page 18; PDF page 18)",
+        "quote": "with the function ‘Let’s + verb!’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-conditional-imperative)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:18:14Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:18:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:19Z",
+          "notes": "citation 1: found on page 18 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:19Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-03",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-conditional-imperative-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "At Higher tier, how is the full passive voice in the present tense formed in French?",
+    "options": [
+      "être (present) + past participle + par (e.g. \"La lettre est écrite par Paul\")",
+      "avoir + infinitive + pour",
+      "aller + present participle",
+      "se + verb + depuis"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Notice the preposition \"par\" (\"by\") specified in the grammar annex.",
+    "explanation": "The Higher-tier passive voice in the present uses the full form with être + past participle + par.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - VERB PHRASES (page 17; PDF page 17)",
+        "quote": "Passive voice in the present (full form only i.e., with par)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-conditional-imperative)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:18:15Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:18:56Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:20Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:20Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-conditional-imperative-04",
+    "topic": "gcse-fr-conditional-imperative",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-conditional-imperative-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In Higher-tier GCSE French, which preposition structure with an infinitive is listed under Prepositions in Annex A?",
+    "options": [
+      "avant de + infinitive",
+      "sans + present participle",
+      "pour + past participle",
+      "dans + infinitive"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "It means \"before doing\" something.",
+    "explanation": "The Higher-tier Prepositions section of DfE Annex A specifies Preposition (avant de) + infinitive.",
+    "source_ref": "DfE GCSE French, German and Spanish (September 2025)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - PREPOSITIONS (page 19; PDF page 19)",
+        "quote": "Preposition (avant de) + infinitive",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:30:00Z",
+          "notes": "Grounded in DfE GCSE French (gcse-fr-conditional-imperative)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:38:39Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:39:09Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:18Z",
+          "notes": "citation 1: found on page 19 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:03:18Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,674 @@
+[
+  {
+    "id": "gcse-englit-detailed-study-01",
+    "topic": "gcse-englit-detailed-study",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englit-detailed-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Under \"Detailed study\" in GCSE English Literature, which Shakespeare requirement is explicitly specified?",
+    "options": [
+      "At least one play by Shakespeare",
+      "At least three plays by Shakespeare",
+      "Only Shakespeare’s sonnets, with no plays",
+      "No Shakespeare is required if a 19th-century novel is studied"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the minimum number of Shakespeare plays required.",
+    "explanation": "Under Detailed study, the DfE subject content specifies that students must study at least one play by Shakespeare.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Detailed study (page 4; PDF page 4)",
+        "quote": "at least one play by Shakespeare",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-detailed-study)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:28:58Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:29:33Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:10:28Z",
+          "notes": "citation 1: found on page 4 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:10:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-detailed-study-02",
+    "topic": "gcse-englit-detailed-study",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-detailed-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which of the following is explicitly excluded from fulfilling the 19th-century novel requirement in GCSE English Literature?",
+    "options": [
+      "Short stories",
+      "A 19th-century novel originally written in English",
+      "A full-length 19th-century prose novel",
+      "A 19th-century novel studied for language, form and context"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about shorter prose works that cannot substitute for a novel.",
+    "explanation": "Footnote 2 on the 19th-century novel requirement states that short stories should not form part of this category.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Detailed study, footnote 2 (page 4; PDF page 4)",
+        "quote": "Short stories should not form part of this category.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-detailed-study)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:10:28Z",
+          "notes": "citation 1: found on page 4 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:10:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:10:51Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:11:13Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-detailed-study-03",
+    "topic": "gcse-englit-detailed-study",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-detailed-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the DfE GCSE English Literature subject content (DFE-00231-2013), what original-language requirement is stated for all works studied in detail?",
+    "options": [
+      "All works should have been originally written in English",
+      "All works must be translated into English from Latin or Greek",
+      "Half of the works must be written in French or German",
+      "Works may be written in any modern European language"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the original language of the literature studied.",
+    "explanation": "The DfE Detailed study section states that all works should have been originally written in English.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Detailed study (page 4; PDF page 4)",
+        "quote": "All works should have been originally written in English.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-detailed-study)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:03:05Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T08:03:29Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:10:28Z",
+          "notes": "citation 1: found on page 4 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:10:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-detailed-study-04",
+    "topic": "gcse-englit-detailed-study",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englit-detailed-study-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Within the range of texts for Detailed study in GCSE English Literature, what is the stated emphasis and key aim for choosing texts?",
+    "options": [
+      "Deepening students’ understanding, and providing students with knowledge to support both current and future study",
+      "Replacing whole texts with brief unlinked extracts only",
+      "Avoiding any connection between texts across different periods",
+      "Limiting reading solely to short stories"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look at the two goals stated directly after the list of required text categories.",
+    "explanation": "The DfE Detailed study section states that the emphasis should be on deepening students’ understanding, and that texts should be chosen with the key aim of providing students with knowledge to support both current and future study.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Detailed study (page 4; PDF page 4)",
+        "quote": "Within the range of texts above, the emphasis should be on deepening students’ understanding. The texts should be chosen with the key aim of providing students with knowledge to support both current and future study.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-detailed-study)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:30:04Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:30:38Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "citation 1: found on page 4 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-poetry-unseen-01",
+    "topic": "gcse-englit-poetry-unseen",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englit-poetry-unseen-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Under the poetry requirement in GCSE English Literature Detailed study, what is the minimum number of poems and lines required in any published selection?",
+    "options": [
+      "No fewer than 15 poems by at least five different poets, and a minimum of 300 lines of poetry",
+      "At least 5 poems by one poet, and a minimum of 50 lines",
+      "At least 30 poems by two poets, with no minimum line count",
+      "Exactly 10 poems written before 1789 only"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Look for the minimum counts of poems, poets, and lines.",
+    "explanation": "Footnote 3 specifies that any selection published by awarding organisations should comprise no fewer than 15 poems by at least five different poets, and a minimum of 300 lines of poetry.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Detailed study, footnote 3 (page 4; PDF page 4)",
+        "quote": "Any selection published by awarding organisations should comprise no fewer than 15 poems by at least five different poets, and a minimum of 300 lines of poetry.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-poetry-unseen)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:30:06Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:30:41Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "citation 1: found on page 4 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-poetry-unseen-02",
+    "topic": "gcse-englit-poetry-unseen",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-poetry-unseen-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Under \"Detailed study\" in GCSE English Literature, from which historical period must the poetry selection be drawn, and which movement must it include?",
+    "options": [
+      "Poetry since 1789, including representative Romantic poetry",
+      "Poetry written exclusively before 1600",
+      "Only 21st-century free verse poetry",
+      "Poetry translated from ancient Greek epics only"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Recall the starting year 1789 and the literary movement linked to the late 18th/early 19th century.",
+    "explanation": "The DfE Detailed study list requires a selection of poetry since 1789, including representative Romantic poetry.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Detailed study (page 4; PDF page 4)",
+        "quote": "poetry since 1789, including representative Romantic poetry",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-poetry-unseen)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:30:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:30:42Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "citation 1: found on page 4 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-poetry-unseen-03",
+    "topic": "gcse-englit-poetry-unseen",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englit-poetry-unseen-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How do the authors of \"unseen\" examination texts relate to the authors students have studied as set texts?",
+    "options": [
+      "Unseen texts may or may not be by authors whose works students have studied as set texts",
+      "Unseen texts must always be by Shakespeare",
+      "Unseen texts are forbidden from being by any studied author",
+      "Unseen texts must be written by the students themselves"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about whether the unseen author rule is strict or flexible.",
+    "explanation": "The DfE subject content states that unseen texts may or may not be by authors whose works students have studied as set texts.",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Detailed study (page 4; PDF page 4)",
+        "quote": "These unseen texts may or may not be by authors whose works students have studied as set texts.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-poetry-unseen)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:31:07Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:31:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "citation 1: found on page 4 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englit-poetry-unseen-04",
+    "topic": "gcse-englit-poetry-unseen",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englit-poetry-unseen-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Literature, what does the DfE specification require regarding texts for the comparative task (\"comparing two texts critically with respect to the above\") in the examination?",
+    "options": [
+      "In the examination, these texts must be unseen",
+      "Students must memorise both texts word for word before the exam",
+      "Only one text is provided and no comparison is permitted",
+      "Students may bring annotated copies of both texts into the exam"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider whether students have previously read these examination comparison texts.",
+    "explanation": "Footnote 4 on \"comparing two texts critically with respect to the above\" states: \"In the examination, these texts must be unseen.\"",
+    "source_ref": "DfE GCSE English Literature (DFE-00231-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English literature GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00231-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7ca069e5274a29d8363d20/GCSE_English_literature.pdf",
+        "location": "Scope of study: Reading comprehension and reading critically, footnote 4 (page 5; PDF page 5)",
+        "quote": "In the examination, these texts must be unseen.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Literature (gcse-englit-poetry-unseen)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:31:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:31:39Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "citation 1: found on page 5 (sha256 6dec6fc05dd8998b5d6de5311826e98a396346c3593003c182fefa6b88d3165a)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:10:29Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,911 @@
+[
+  {
+    "id": "gcse-phys-forces-interactions-01",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-2-1-2",
+    "difficulty": 1,
+    "learning_point": "gcse-phys-forces-interactions-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Which statement correctly distinguishes between mass and weight?",
+    "options": [
+      "Mass is measured in kg and stays the same everywhere; weight is a force measured in N that depends on gravitational field strength",
+      "Weight is measured in kg and stays the same everywhere; mass is a force measured in N",
+      "Both mass and weight are scalar quantities measured in newtons",
+      "Weight is independent of gravitational field strength"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Remember that weight is the gravitational force acting on an object’s mass (W = m × g).",
+    "explanation": "Mass (in kg) measures the amount of matter and is invariant; weight (in N) is the force of gravity acting on that mass (W = m × g).",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 35; PDF page 35)",
+        "quote": "define weight, describe how it is measured and describe the relationship between the weight of that body and the gravitational field strength",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:23:23Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:23:45Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:05Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:05Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-forces-interactions-02",
+    "type": "numeric",
+    "topic": "gcse-physics-2-1-5",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-forces-interactions-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A spring extends by 0.04 m when a force of 12 N is applied within its linear limit. Calculate the spring constant, in N/m.",
+    "answer": {
+      "value": "300",
+      "unit": "N/m"
+    },
+    "verify": {
+      "expression": "12 / (4/100)"
+    },
+    "marks": 1,
+    "hint": "Use F = k × e and rearrange for the spring constant k.",
+    "explanation": "Spring constant k = force ÷ extension = 12 ÷ 0.04 = 300 N/m.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 35; PDF page 35)",
+        "quote": "describe the difference between elastic and inelastic distortions caused by stretching forces; calculate the work done in stretching; describe the relationship between force and extension for a spring and other simple systems",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:23:22Z",
+          "notes": "model answered \"300 N/m\"; expected \"300\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:23:43Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-forces-interactions-03",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-2-1-3",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-forces-interactions-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "When the resultant force acting on a moving car is zero, what happens to its motion?",
+    "options": [
+      "It continues moving at a constant velocity",
+      "It immediately comes to rest",
+      "It accelerates uniformly",
+      "Its mass decreases"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Zero resultant force means balanced forces and zero acceleration.",
+    "explanation": "When the resultant force is zero, the forces are balanced, so an object continues at constant velocity (or remains at rest if stationary).",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 35; PDF page 35)",
+        "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:23:22Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:23:43Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:05Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:05Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-motion-graphs-02",
+    "type": "numeric",
+    "topic": "gcse-physics-3-4-4",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-motion-graphs-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A car accelerates uniformly from 5 m/s to 25 m/s in 4 s. Calculate its acceleration, in m/s².",
+    "answer": {
+      "value": "5",
+      "unit": "m/s^2"
+    },
+    "verify": {
+      "expression": "(25 - 5) / 4"
+    },
+    "marks": 1,
+    "hint": "Acceleration equals change in velocity divided by time taken.",
+    "explanation": "Acceleration = (25 − 5) ÷ 4 = 20 ÷ 4 = 5 m/s².",
+    "exact": {
+      "quantity": "acceleration"
+    },
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 37; PDF page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:24:07Z",
+          "notes": "model answered \"5 m/s²\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:24:27Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "m/s^2 is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-motion-graphs-03",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-3-4-3",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-motion-graphs-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "On a velocity-time graph where an object moves in one positive direction, what does the area enclosed under the line represent?",
+    "options": ["Distance travelled (displacement)", "Acceleration", "Resultant force", "Mass"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Multiplying velocity (m/s) by time (s) gives a quantity in metres.",
+    "explanation": "When motion is in one positive direction, the area enclosed under a velocity-time graph represents the distance travelled (and more generally, the signed area gives displacement).",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 37; PDF page 37)",
+        "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:45:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:45:59Z",
+          "notes": "no problems found"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-motion-graphs-04",
+    "type": "numeric",
+    "topic": "gcse-physics-3-2-2",
+    "difficulty": 3,
+    "learning_point": "gcse-phys-motion-graphs-lp",
+    "expected_seconds": 45,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A resultant force of 2400 N acts on a car of mass 1200 kg. Using Newton’s Second Law, calculate the acceleration of the car, in m/s².",
+    "answer": {
+      "value": "2",
+      "unit": "m/s^2"
+    },
+    "verify": {
+      "expression": "2400 / 1200"
+    },
+    "marks": 1,
+    "hint": "Use F = m × a and rearrange for acceleration a.",
+    "explanation": "Acceleration a = F ÷ m = 2400 ÷ 1200 = 2 m/s².",
+    "exact": {
+      "quantity": "acceleration"
+    },
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 36; PDF page 36)",
+        "quote": "apply Newton’s Second Law in calculations relating forces, masses and accelerations",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:24:46Z",
+          "notes": "model answered \"2 m/s²\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:14Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "m/s^2 is a unit of acceleration"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-work-pressure-01",
+    "type": "numeric",
+    "topic": "gcse-physics-2-2-1",
+    "difficulty": 1,
+    "learning_point": "gcse-phys-work-pressure-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A person pushes a trolley with a constant force of 50 N for a distance of 8 m along the line of action of the force. Calculate the work done, in J.",
+    "answer": {
+      "value": "400",
+      "unit": "J"
+    },
+    "verify": {
+      "expression": "50 * 8"
+    },
+    "marks": 1,
+    "hint": "Multiply the force by the distance moved along the line of action.",
+    "explanation": "Work done = force × distance = 50 × 8 = 400 J.",
+    "exact": {
+      "quantity": "work"
+    },
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 35; PDF page 35)",
+        "quote": "use the relationship between work done, force, and distance moved along the line of action of the force and describe the energy transfer involved.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:24:47Z",
+          "notes": "model answered \"400 J\"; expected \"400\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:15Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "J is a unit of work"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:06Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-work-pressure-02",
+    "type": "numeric",
+    "topic": "gcse-physics-2-3-1",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-work-pressure-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["maths-engine", "author"],
+    "prompt": "A box exerts a force of 600 N normal to a flat surface of area 0.5 m². Calculate the pressure on the surface, in Pa.",
+    "answer": {
+      "value": "1200",
+      "unit": "Pa"
+    },
+    "verify": {
+      "expression": "600 / (1/2)"
+    },
+    "marks": 1,
+    "hint": "Pressure equals force normal to a surface divided by area.",
+    "explanation": "Pressure = force ÷ area = 600 ÷ 0.5 = 1200 Pa.",
+    "exact": {
+      "quantity": "pressure"
+    },
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 35; PDF page 35)",
+        "quote": "recall that the pressure in fluids causes a force normal to any surface, and use the relationship between the force, the pressure, and the area in contact",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:40Z",
+          "notes": "model answered \"1200 Pa\"; expected \"1200\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:10Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:44:21Z",
+          "notes": "Pa is a unit of pressure"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:07Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T06:45:07Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:07Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-work-pressure-03",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-2-3-2",
+    "difficulty": 2,
+    "learning_point": "gcse-phys-work-pressure-lp",
+    "expected_seconds": 35,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "Why does atmospheric pressure decrease as altitude increases?",
+    "options": [
+      "There is less air above, so the weight of air pressing down is smaller and the air is less dense",
+      "Gravitational field strength becomes zero above 1 km",
+      "Air molecules move faster at high altitude and stop colliding",
+      "Water vapour freezes and removes all nitrogen from the air"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how the weight and density of the column of air above a point change with height.",
+    "explanation": "As height above the Earth’s surface increases, the density of the atmosphere and the weight of air above decrease, so atmospheric pressure decreases.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 35; PDF page 35)",
+        "quote": "describe a simple model of the Earth’s atmosphere and of atmospheric pressure, and explain why atmospheric pressure varies with height above the surface",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:41Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:14Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:07Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:07Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  },
+  {
+    "id": "gcse-phys-work-pressure-04",
+    "type": "multiple_choice",
+    "topic": "gcse-physics-2-3-3",
+    "difficulty": 3,
+    "learning_point": "gcse-phys-work-pressure-lp",
+    "expected_seconds": 40,
+    "source_ref": "DFE-00352-2014",
+    "checked_by": ["author"],
+    "prompt": "How does the pressure in a liquid change with depth and liquid density?",
+    "options": [
+      "Pressure increases with both greater depth and greater liquid density",
+      "Pressure decreases with depth and increases with density",
+      "Pressure is independent of depth and depends only on surface area",
+      "Pressure increases with depth only in gases, not in liquids"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A deeper or denser liquid column has a greater weight above any point.",
+    "explanation": "In a liquid, pressure increases with both depth and density because there is a greater weight of liquid above.",
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics (page 36; PDF page 36)",
+        "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T05:15:00Z",
+          "notes": "Authored verbatim from cached DfE GCSE Single Science PDF."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:25:45Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:26:16Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T06:45:07Z",
+          "notes": "citation 1: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T06:45:07Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    },
+    "needs_human_approval": true
+  }
+]

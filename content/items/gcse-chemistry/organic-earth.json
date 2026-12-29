@@ -1,0 +1,1001 @@
+[
+  {
+    "id": "gcse-chem-organic-01",
+    "topic": "gcse-chemistry-4-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-organic-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is the main source of hydrocarbons used as fuels and petrochemical feedstock?",
+    "options": ["Crude oil", "Liquid nitrogen", "Limestone", "Pure water"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A finite fossil resource formed over millions of years.",
+    "explanation": "Crude oil is a finite resource and the main source of hydrocarbons.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Carbon compounds both as fuels and feedstock (page 25; PDF page 25)",
+        "quote": "recall that crude oil is a main source of hydrocarbons and is a feedstock for the petrochemical industry",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-organic)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:15:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:16:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "citation 1: found on page 25 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-organic-02",
+    "topic": "gcse-chemistry-6-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-organic-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How do chemists identify members of the same homologous series in organic chemistry?",
+    "options": [
+      "By recognising that they share the same functional group",
+      "By checking that they all have identical boiling points",
+      "By confirming they contain completely different functional groups",
+      "By testing whether they are all inorganic ionic salts"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about what structural feature is shared across a homologous series such as the alcohols or carboxylic acids.",
+    "explanation": "Members of the same homologous series are identified by sharing the same functional group.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Organic chemistry (page 27; PDF page 27)",
+        "quote": "recognise functional groups and identify members of the same homologous series",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-organic)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "citation 1: found on page 27 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:18:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:19:13Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-organic-03",
+    "topic": "gcse-chemistry-6-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-organic-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which functional group is present in alkenes (such as ethene and propene) that allows addition polymerisation?",
+    "options": [
+      "A carbon-carbon double bond (C=C)",
+      "An -OH group",
+      "A -COOH group",
+      "An ionic bond"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Alkenes are unsaturated hydrocarbons.",
+    "explanation": "Addition polymerisation opens the C=C double bond of alkene monomers to form polymer chains.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Synthetic and naturally occurring polymers, including DNA (page 27; PDF page 27)",
+        "quote": "recall the basic principles of addition polymerisation by reference to the   functional group in the monomer and the repeating units in the polymer",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-organic)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:15:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:16:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "citation 1: found on page 27 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-organic-04",
+    "topic": "gcse-chemistry-6-3-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-organic-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is produced alongside the polymer during condensation polymerisation?",
+    "options": [
+      "A small molecule such as water",
+      "Only carbon dioxide",
+      "Hydrogen gas only",
+      "No other product"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "\"Condensation\" refers to eliminating a small molecule like H2O.",
+    "explanation": "Condensation polymerisation joins monomers with two functional groups and simultaneously forms a small molecule.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Synthetic and naturally occurring polymers, including DNA (page 27; PDF page 27)",
+        "quote": "explain the basic principles of condensation polymerisation by reference to the functional groups of the monomers, the minimum number of functional groups within a monomer, the number of repeating units in the polymer, and simultaneous formation of a small molecule",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-organic)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:15:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:16:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "citation 1: found on page 27 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-analysis-01",
+    "topic": "gcse-chemistry-7-1-7",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-analysis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "In chemistry, how can melting point data distinguish a pure substance from an impure mixture?",
+    "options": [
+      "A pure substance melts at a single sharp temperature, whereas an impure mixture melts over a lower, broader range",
+      "A pure substance has no melting point",
+      "Impure mixtures always melt at a higher sharp temperature",
+      "Melting point cannot distinguish pure from impure"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Impurities disrupt the crystal structure.",
+    "explanation": "Pure substances have sharp melting points; impurities lower and broaden the melting range.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Assessing purity and separating mixtures (page 28; PDF page 28)",
+        "quote": "use melting point data to distinguish pure from impure substances",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-analysis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:18:50Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:19:48Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:49Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-analysis-02",
+    "topic": "gcse-chemistry-7-1-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-analysis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why do different dyes separate in paper chromatography?",
+    "options": [
+      "They distribute differently between the stationary phase (paper) and mobile phase (solvent)",
+      "They have identical Rf values",
+      "They undergo electrolysis",
+      "They evaporate at 1000 °C"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "More soluble dyes spend more time in the moving solvent.",
+    "explanation": "Separation depends on how each substance distributes between the stationary and mobile phases.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28; PDF page 28)",
+        "quote": "recall that chromatography involves a stationary and a mobile phase and that separation depends on the distribution between the phases",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-analysis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:19:19Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:01Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-analysis-03",
+    "topic": "gcse-chemistry-7-1-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-analysis-lp-1",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "In a chromatogram, a dye moves 3.6 cm while the solvent front moves 6.0 cm. Calculate the Rf value as a decimal.",
+    "answer": {
+      "value": "0.6",
+      "tolerance": 0.01
+    },
+    "verify": {
+      "expression": "36/10 / 6"
+    },
+    "marks": 1,
+    "hint": "Rf = distance moved by substance / distance moved by solvent.",
+    "explanation": "3.6 / 6.0 = 0.6.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Assessing purity and separating mixtures (page 28; PDF page 28)",
+        "quote": "interpret chromatograms, including measuring Rf values",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-analysis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-sonnet-5",
+          "at": "2026-12-27T06:18:48Z",
+          "notes": "model answered \"0.6\"; expected \"0.6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:19:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-analysis-04",
+    "topic": "gcse-chemistry-7-1-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-analysis-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which separation technique is best suited to separate a mixture of liquids with different boiling points (such as ethanol and water)?",
+    "options": ["Fractional distillation", "Filtration", "Crystallisation", "Decanting"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Relies on differences in boiling points.",
+    "explanation": "Fractional distillation separates miscible liquids based on their different boiling points.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Assessing purity and separating mixtures (page 28; PDF page 28)",
+        "quote": "describe, explain and exemplify the processes of filtration, crystallisation, simple distillation, and fractional distillation",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-analysis)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:18:38Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:19:27Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-earth-atmosphere-01",
+    "topic": "gcse-chemistry-9-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chem-earth-atmosphere-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which two gases are specifically named in the DfE Chemistry content as greenhouse gases driving climate change?",
+    "options": [
+      "Carbon dioxide and methane",
+      "Nitrogen and oxygen",
+      "Argon and helium",
+      "Hydrogen and chlorine"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Both absorb long-wavelength infrared radiation emitted by Earth.",
+    "explanation": "Carbon dioxide and methane are greenhouse gases that absorb outgoing infrared radiation.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Carbon dioxide and methane as greenhouse gases (page 32; PDF page 32)",
+        "quote": "describe the greenhouse effect in terms of the interaction of radiation with matter",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-earth-atmosphere)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:06Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:36Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "citation 1: found on page 32 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-earth-atmosphere-02",
+    "topic": "gcse-chemistry-9-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-earth-atmosphere-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is the major source of carbon monoxide (CO) as an atmospheric pollutant?",
+    "options": [
+      "Incomplete combustion of fossil fuels",
+      "Photosynthesis in trees",
+      "Fractional distillation of liquid air",
+      "Electrolysis of brine"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Occurs when fuels burn with insufficient oxygen.",
+    "explanation": "Carbon monoxide is produced by incomplete combustion of carbon-containing fuels.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Common atmospheric pollutants and their sources (page 32; PDF page 32)",
+        "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-earth-atmosphere)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:10Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "citation 1: found on page 32 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:50Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-earth-atmosphere-03",
+    "topic": "gcse-chemistry-9-3-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chem-earth-atmosphere-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which pollutant is formed when sulfur impurities in fossil fuels burn in air, causing acid rain?",
+    "options": ["Sulfur dioxide", "Methane", "Nitrogen gas", "Argon"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Sulfur + oxygen -> ...",
+    "explanation": "Sulfur impurities oxidise to sulfur dioxide, which causes respiratory problems and acid rain.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Common atmospheric pollutants and their sources (page 32; PDF page 32)",
+        "quote": "describe the major sources of carbon monoxide, sulfur dioxide, oxides of nitrogen and particulates in the atmosphere and explain the problems caused by increased amounts of these substances.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-earth-atmosphere)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:20:34Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:21:03Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:51Z",
+          "notes": "citation 1: found on page 32 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chem-earth-atmosphere-04",
+    "topic": "gcse-chemistry-9-4-1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-chem-earth-atmosphere-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does the ease of producing potable water differ between fresh ground water and salty seawater?",
+    "options": [
+      "Ground water has low levels of dissolved salts and can be treated by filtration and sterilisation, whereas salt water requires desalination to remove dissolved salts",
+      "Seawater requires no treatment before drinking",
+      "Ground water must always be distilled to remove salt",
+      "Simple paper filtration removes all dissolved sodium chloride from seawater"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about whether dissolved salts can be removed by simple filtration or require desalination.",
+    "explanation": "Ease of treatment depends on the water source: fresh ground water is easier to treat for potable water, whereas salt water requires separation techniques that remove dissolved salts.",
+    "source_ref": "DfE GCSE Single Science (DFE-00352-2014) Chemistry",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics GCSE subject content",
+        "document_ref": "DFE-00352-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The Earth’s water resources and obtaining potable water (page 32; PDF page 32)",
+        "quote": "describe the principal methods for increasing the availability of potable water in terms of the separation techniques used, including ease of treatment of waste, ground and salt water.",
+        "retrieved_at": "2026-12-26",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:10:00Z",
+          "notes": "Grounded in DfE Single Science Chemistry (gcse-chem-earth-atmosphere)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:49:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:49:51Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:17:51Z",
+          "notes": "citation 1: found on page 32 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:17:51Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

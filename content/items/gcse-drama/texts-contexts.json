@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "gcse-drama-texts-01",
+    "topic": "gcse-drama-texts",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-texts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Drama, how is a \"performance text\" defined in the DfE subject content?",
+    "options": [
+      "A text written specifically for theatrical performance",
+      "Any novel adapted into a television series",
+      "A review written after watching a live play",
+      "A collection of film camera angles and storyboards"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the intended medium for which the text was originally written.",
+    "explanation": "The DfE subject content defines a performance text as one that has been written specifically for theatrical performance.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "A performance text is one that has been written specifically for theatrical performance",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-texts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "citation 1: found on page 3 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:49:55Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:50:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-texts-02",
+    "topic": "gcse-drama-texts",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-texts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What is the minimum number of complete, substantial performance texts students must study in GCSE Drama?",
+    "options": [
+      "One complete and substantial performance text",
+      "Three complete performance texts",
+      "Five complete performance texts",
+      "None; only short extracts are required"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the minimum requirement for a complete and substantial performance text.",
+    "explanation": "The DfE GCSE Drama subject content requires students to study a minimum of one complete and substantial performance text.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "require students to study a minimum of one complete and substantial performance text and a minimum of two key extracts",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-texts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:49:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:05:23Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-texts-03",
+    "topic": "gcse-drama-texts",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-texts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "When studying a second contrasting performance text in GCSE Drama, what minimum requirement applies?",
+    "options": [
+      "A minimum of two key extracts, both professionally commissioned or professionally produced",
+      "Only a single short monologue written by a classmate",
+      "A minimum of five complete, unperformed scripts",
+      "Only an audio recording without studying any written text"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how many key extracts are required and their professional status.",
+    "explanation": "The DfE GCSE Drama subject content requires a minimum of two key extracts from a second contrasting performance text, both of which must have been professionally commissioned or professionally produced.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "a minimum of two key extracts 2 from a second contrasting performance text, both of which must have been professionally commissioned or professionally produced.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-texts)."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:49:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:05:23Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-texts-04",
+    "topic": "gcse-drama-texts",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-texts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How does the DfE GCSE Drama subject content define a \"key extract\"?",
+    "options": [
+      "A scene or moment that is significant to the text as a whole",
+      "The opening paragraph of a theatre programme",
+      "Any monologue written by a peer in rehearsal",
+      "A lighting cue sheet for the final act"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how a chosen section relates to the wider play.",
+    "explanation": "The DfE GCSE Drama subject content defines a key extract as a scene or moment that is significant to the text as a whole.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "A key extract is a scene or moment that is significant to the text as a whole",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-texts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:50:42Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:05:23Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-characteristics-01",
+    "topic": "gcse-drama-characteristics",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-characteristics-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which of the following is an element of dramatic works listed under \"characteristics of performance text(s)\" in GCSE Drama?",
+    "options": [
+      "Stage directions",
+      "Box office ticket pricing",
+      "Cinema projection speed",
+      "Auditorium fire-exit signage"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about written instructions inside a play script.",
+    "explanation": "The DfE subject content lists genre, structure, character, form and style, language, and stage directions under characteristics of performance texts.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "characteristics of performance text(s) and dramatic work(s), including: • genre • structure • character • form and style • language • stage directions",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-characteristics)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:50:50Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:51:22Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-characteristics-02",
+    "topic": "gcse-drama-characteristics",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-characteristics-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Drama, through which choices is drama recognised as a practical art form communicating ideas and meaning to an audience?",
+    "options": [
+      "Choices of form, style and convention",
+      "Choices of theatre ticket pricing and marketing",
+      "Choices of rehearsal room schedule and attendance",
+      "Choices of bibliography formatting and footnotes"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider the artistic elements used by theatre makers to shape a performance.",
+    "explanation": "Drama is recognised as a practical art form in which ideas and meaning are communicated to an audience through choices of form, style and convention.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "recognising it as a practical art form in which ideas and meaning are communicated to an audience through choices of form, style and convention.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-characteristics)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "citation 1: found on page 3 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:50:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:06:22Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-characteristics-03",
+    "topic": "gcse-drama-characteristics",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-characteristics-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which group of features is listed together as characteristics of performance texts in GCSE Drama?",
+    "options": [
+      "Genre, structure, character, form and style, language, stage directions",
+      "Lighting gels, sound desks, microphones and dimmers",
+      "Rehearsal schedules, contracts, budgets and marketing",
+      "Plot, camera framing, editing pace and non-diegetic music"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Focus on the literary and dramatic features of a play text.",
+    "explanation": "The DfE GCSE Drama subject content specifies genre, structure, character, form and style, language, and stage directions as characteristics of performance texts.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "characteristics of performance text(s) and dramatic work(s), including: • genre • structure • character • form and style • language • stage directions",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-characteristics)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:51:31Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:23:45Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-characteristics-04",
+    "topic": "gcse-drama-characteristics",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-characteristics-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "For what purpose must performance texts be studied in GCSE Drama?",
+    "options": [
+      "To gain a practical understanding of drama",
+      "Solely to memorise dates of theatre openings",
+      "To practise silent reading without staging",
+      "To translate plays into prose novels"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider what kind of understanding of drama students must gain from studying texts.",
+    "explanation": "The DfE subject content states that performance texts must be studied to gain a practical understanding of drama.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "The texts must be studied to gain a practical understanding of drama.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-characteristics)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:28Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:51:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:06:22Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-contexts-01",
+    "topic": "gcse-drama-contexts",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-drama-contexts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which three types of context must students understand when exploring performance texts in GCSE Drama?",
+    "options": [
+      "Social, historical and cultural contexts",
+      "Mathematical, chemical and geographical contexts",
+      "Financial, legal and architectural contexts",
+      "Digital, broadcast and journalistic contexts"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the society, era, and culture in which a play was written.",
+    "explanation": "Students must understand the social, historical and cultural contexts of performance texts.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "social, historical and cultural contexts including the theatrical conventions of the period in which the performance texts were created",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-contexts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:29Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:29Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:51:58Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:52:32Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-contexts-02",
+    "topic": "gcse-drama-contexts",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-contexts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Alongside social, historical and cultural context, what specific period feature must students understand when exploring a performance text?",
+    "options": [
+      "The theatrical conventions of the period in which it was created",
+      "The modern ticket prices of regional theatres",
+      "The personal biographies of contemporary critics",
+      "The copyright laws of digital streaming platforms"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Consider how theatre was staged and performed at the time the play was written.",
+    "explanation": "Exploring performance texts includes understanding the theatrical conventions of the period in which they were created.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "understanding their social, cultural and historical context including the theatrical conventions of the period in which they were created",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-contexts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:29Z",
+          "notes": "citation 1: found on page 3 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:29Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:52:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:53:00Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-contexts-03",
+    "topic": "gcse-drama-contexts",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-contexts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "When must students apply their knowledge and understanding in GCSE Drama?",
+    "options": [
+      "When making, performing and responding to drama",
+      "Only during written multiple-choice exams",
+      "Only after finishing all practical rehearsals",
+      "Only when watching television dramas at home"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think of the three core activities of GCSE Drama.",
+    "explanation": "The DfE GCSE Drama subject content requires students to apply knowledge and understanding when making, performing and responding to drama.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 3 (PDF page 3)",
+        "quote": "apply knowledge and understanding (as specified in paragraph 8) when making, performing and responding to drama",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-contexts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:29Z",
+          "notes": "citation 1: found on page 3 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:29Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T13:52:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:01Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-drama-contexts-04",
+    "topic": "gcse-drama-contexts",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-drama-contexts-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE Drama, what should students understand alongside the social, historical and cultural contexts of performance texts?",
+    "options": [
+      "The theatrical conventions of the period in which the performance texts were created",
+      "Only the modern ticket prices of regional theatres",
+      "Only the personal biographies of contemporary theatre critics",
+      "Only the digital streaming licences used for film broadcasts"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how drama was performed in the era when the play was written.",
+    "explanation": "The DfE GCSE Drama subject content requires students to understand social, historical and cultural contexts including the theatrical conventions of the period in which the performance texts were created.",
+    "source_ref": "DfE GCSE Drama (DFE-00039-2015)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Drama: GCSE subject content",
+        "document_ref": "DFE-00039-2015",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f5bc5e5274a2e87db55fc/Drama_GCSE_revised2017_FORMATTED__004_.pdf",
+        "location": "Page 4 (PDF page 4)",
+        "quote": "social, historical and cultural contexts including the theatrical conventions of the period in which the performance texts were created",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave E DfE 2026-12-27",
+          "at": "2026-12-27T13:50:00Z",
+          "notes": "Grounded in DfE GCSE Drama (gcse-drama-contexts)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T14:23:29Z",
+          "notes": "citation 1: found on page 4 (sha256 57f1ba1d9cf13a41a2f41d3e7ef1c6196b97a9d564eb446fc78d3e3279f016de)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T14:23:29Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:06:45Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T14:07:06Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

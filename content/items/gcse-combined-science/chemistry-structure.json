@@ -1,0 +1,679 @@
+[
+  {
+    "id": "gcse-comb-chem-atoms-01",
+    "topic": "gcse-chemistry-1-1-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-comb-chem-atoms-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Where is almost all of the mass of an atom located?",
+    "options": [
+      "In the tiny positively charged nucleus",
+      "In the outer electron shells",
+      "Spread evenly across empty space",
+      "Only in the valence electrons"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Protons and neutrons each have relative mass 1; electrons have negligible mass.",
+    "explanation": "Almost all atomic mass is concentrated in the tiny central nucleus containing protons and neutrons.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 19; PDF page 19)",
+        "quote": "describe the atom as a positively charged nucleus surrounded by negatively charged electrons, with the nuclear radius much smaller than that of the atom and with most of the mass in the nucleus",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-atoms)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:31:32Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:31:59Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "citation 1: found on page 19 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-atoms-02",
+    "topic": "gcse-chemistry-1-1-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-chem-atoms-lp-1",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "An isotope of carbon has atomic number 6 and mass number 14. How many neutrons does one atom have?",
+    "answer": {
+      "value": "8"
+    },
+    "verify": {
+      "expression": "14 - 6"
+    },
+    "marks": 1,
+    "hint": "Neutrons = mass number − atomic number.",
+    "explanation": "14 − 6 = 8 neutrons.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 19; PDF page 19)",
+        "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-atoms)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:31:32Z",
+          "notes": "model answered \"8\"; expected \"8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:31:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "citation 1: found on page 19 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "pnpm content:validate: answer and every step checked"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-atoms-03",
+    "topic": "gcse-chemistry-1-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-chem-atoms-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How is the position of an element in the modern Periodic Table related to its atomic structure?",
+    "options": [
+      "Elements are ordered by atomic number, and main-group elements in the same group have the same number of outer-shell electrons",
+      "Elements are ordered by relative atomic mass only",
+      "Elements in the same period have the same number of outer-shell electrons",
+      "Group number equals the number of neutrons in the nucleus"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Group number matches outer-shell electrons (for main groups); atomic number is proton count.",
+    "explanation": "The modern Periodic Table orders elements by atomic number, and outer-shell electron arrangement determines main-group placement.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 19; PDF page 19)",
+        "quote": "explain how the position of an element in the Periodic Table is related to the arrangement of electrons in its atoms and hence to its atomic number",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-atoms)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:50:36Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:51:01Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "citation 1: found on page 19 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-atoms-04",
+    "topic": "gcse-chemistry-1-2-9",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-comb-chem-atoms-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "How does the atomic structure of Group 1 and Group 2 metals differ from that of Group 6 and Group 7 non-metals in the Periodic Table?",
+    "options": [
+      "Group 1 and Group 2 metals have 1 or 2 outer-shell electrons, whereas Group 6 and Group 7 non-metals have 6 or 7 outer-shell electrons",
+      "Group 1 and Group 2 metals have full outer shells of 8 electrons",
+      "Group 6 and Group 7 non-metals have only 1 outer-shell electron",
+      "Group 1 and Group 2 metals have no electrons in their outer shells"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Compare the group number with the number of outer-shell electrons for these main-group elements.",
+    "explanation": "Elements in Groups 1 and 2 are metals on the left of the Periodic Table with 1 or 2 outer-shell electrons, whereas Groups 6 and 7 are non-metals on the right with 6 or 7 outer-shell electrons.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 20; PDF page 20)",
+        "quote": "explain how the atomic structure of metals and non-metals relates to their position in the Periodic Table",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-atoms)."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "citation 1: found on page 20 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:20:50Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:21:31Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-bonding-01",
+    "topic": "gcse-chemistry-2-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-comb-chem-bonding-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which description explains metallic bonding?",
+    "options": [
+      "Positive metal ions in a giant lattice surrounded by a sea of delocalised electrons",
+      "Pairs of electrons shared between two non-metal atoms",
+      "Oppositely charged ions formed by electron transfer between a metal and a non-metal",
+      "Weak intermolecular forces holding single atoms apart"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how positive metal ions and delocalised outer electrons are arranged in a metallic lattice.",
+    "explanation": "Metallic bonding consists of positive metal ions attracted electrostatically to delocalised electrons.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 20; PDF page 20)",
+        "quote": "describe and compare the nature and arrangement of chemical bonds in ionic compounds, simple molecules, giant covalent structures, polymers and metals",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-bonding)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:32:33Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:50:40Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "citation 1: found on page 20 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-bonding-02",
+    "topic": "gcse-chemistry-2-1-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-chem-bonding-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why do simple covalent molecules (such as methane or water) have low boiling points even though their covalent bonds are strong?",
+    "options": [
+      "Boiling only overcomes weak intermolecular forces between molecules, not the strong covalent bonds inside them",
+      "Covalent bonds break at room temperature",
+      "Simple molecules contain no electrostatic forces",
+      "Water molecules decompose into hydrogen and oxygen when boiled"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Distinguish between bonds inside a molecule and forces between separate molecules.",
+    "explanation": "Only weak intermolecular forces between molecules are overcome during melting or boiling; the strong covalent bonds stay intact.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 20; PDF page 20)",
+        "quote": "use ideas about energy transfers and the relative strength of chemical bonds and intermolecular forces to explain the different temperatures at which changes of state occur",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-bonding)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:32:38Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:33:15Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "citation 1: found on page 20 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-bonding-03",
+    "topic": "gcse-chemistry-2-3-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-comb-chem-bonding-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Why can graphite conduct electricity whereas diamond cannot?",
+    "options": [
+      "Each carbon atom in graphite forms 3 covalent bonds, leaving 1 delocalised electron per atom free to move within each hexagonal layer",
+      "Diamond has ionic bonds that trap electrons",
+      "Graphite contains metallic sodium atoms",
+      "Diamond has only 2 covalent bonds per carbon atom"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Carbon can form 4 covalent bonds; compare 4 bonds in diamond with 3 in graphite.",
+    "explanation": "In graphite, each carbon forms three covalent bonds, leaving one delocalised electron per atom to carry charge along each layer; in diamond, all four outer electrons are in covalent bonds.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 21; PDF page 21)",
+        "quote": "explain the properties of diamond, graphite, fullerenes and graphene in terms of their structures and bonding",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-bonding)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:51:02Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:51:25Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "citation 1: found on page 21 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:20:21Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-comb-chem-bonding-04",
+    "topic": "gcse-chemistry-2-2-4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-comb-chem-bonding-lp-1",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What is a key limitation of using a simple 2D dot-and-cross diagram to represent a giant ionic lattice?",
+    "options": [
+      "It does not show the 3D arrangement or the huge number of ions extending in all directions",
+      "It shows protons moving between nuclei",
+      "It cannot represent shared electrons",
+      "It proves atoms are flat squares"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A dot-and-cross diagram usually shows only two or three ions on a flat page.",
+    "explanation": "Dot-and-cross diagrams show electron transfer well, but do not show the continuous 3D lattice structure or relative ion sizes.",
+    "source_ref": "DfE GCSE Combined Science (DFE-00351-2014)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Combined science GCSE subject content",
+        "document_ref": "DFE-00351-2014 (May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf",
+        "location": "Chemistry: Structure, bonding and the properties of matter (page 20; PDF page 20)",
+        "quote": "describe the limitations of particular representations and models to include dot and cross diagrams, ball and stick models and two and three dimensional representations",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:20:00Z",
+          "notes": "Grounded in DfE Combined Science (gcse-comb-chem-bonding)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:33:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:34:30Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T07:20:22Z",
+          "notes": "citation 1: found on page 20 (sha256 3449916da7a1be1d512521613422d773cd2a672d7b46bde7a74306ed39dd6c2c)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T07:20:22Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,664 @@
+[
+  {
+    "id": "gcse-englang-coherent-writing-01",
+    "topic": "gcse-englang-coherent-writing",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englang-coherent-writing-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language (AO5), what three aspects of expression must students select and adapt for different forms, purposes and audiences?",
+    "options": [
+      "Tone, style and register",
+      "Font size, margin width and page numbering",
+      "Spoken accent, volume and hand gestures",
+      "Dictionary definitions, footnotes and bibliographies"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO5 names three qualities of voice and expression that adapt to form, purpose, and audience.",
+    "explanation": "AO5 requires students to communicate clearly, effectively and imaginatively, selecting and adapting tone, style and register for different forms, purposes and audiences.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives: AO5 (page 6; PDF page 6)",
+        "quote": "Communicate clearly, effectively and imaginatively, selecting and adapting tone, style and register for different forms, purposes and audiences",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-coherent-writing)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:42:42Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:43:25Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-coherent-writing-02",
+    "topic": "gcse-englang-coherent-writing",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-coherent-writing-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language (AO5), what features are used to organise information and ideas so a text holds together well?",
+    "options": [
+      "Structural and grammatical features to support coherence and cohesion of texts",
+      "Randomly switching point of view in every paragraph",
+      "Removing all punctuation to increase reading speed",
+      "Writing solely in single-word sentences throughout"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the two types of features AO5 names for organising information and ideas.",
+    "explanation": "AO5 states that students should organise information and ideas, using structural and grammatical features to support coherence and cohesion of texts.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives: AO5 (page 6; PDF page 6)",
+        "quote": "Organise information and ideas, using structural and grammatical features to support coherence and cohesion of texts",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-coherent-writing)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:29:40Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:30:10Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-coherent-writing-03",
+    "topic": "gcse-englang-coherent-writing",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-coherent-writing-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In the GCSE English Language Writing scope of study, which list of writing purposes is explicitly named?",
+    "options": [
+      "To describe, narrate, explain, instruct, give and respond to information, and argue",
+      "To translate, transcribe, and annotate foreign-language scripts only",
+      "To memorise, recite, and copy unseen examination extracts word for word",
+      "To write only fictional poetry and drama scripts"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about the range of non-fiction and creative writing purposes in the DfE scope of study.",
+    "explanation": "The DfE scope of study specifies writing effectively for different purposes and audiences: to describe, narrate, explain, instruct, give and respond to information, and argue.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Writing (page 5; PDF page 5)",
+        "quote": "writing effectively for different purposes and audiences: to describe, narrate, explain, instruct, give and respond to information, and argue",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-coherent-writing)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:42:42Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:43:23Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "citation 1: found on page 5 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-coherent-writing-04",
+    "topic": "gcse-englang-coherent-writing",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englang-coherent-writing-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Why must GCSE English Language reading texts span a range of genres and types rather than only one narrow form?",
+    "options": [
+      "To support students in developing their own writing by providing effective models",
+      "So students never have to practise writing their own texts",
+      "Because only 21st-century texts are permitted in the qualification",
+      "To ensure students only study transient instant news feeds"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Think about how reading strong texts helps students improve their own writing.",
+    "explanation": "The DfE subject content states that the texts, across a range of genres and types, should support students in developing their own writing by providing effective models.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Subject content (page 4; PDF page 4)",
+        "quote": "The texts, across a range of genres and types, should support students in developing their own writing by providing effective models.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-coherent-writing)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:30:44Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:31:16Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "citation 1: found on page 4 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-rhetoric-spag-01",
+    "topic": "gcse-englang-rhetoric-spag",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-englang-rhetoric-spag-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "Which of the following is an example of antithesis?",
+    "options": [
+      "\"It was the best of times, it was the worst of times\"",
+      "\"The sky was blue\"",
+      "\"First, open the door\"",
+      "\"Have you ever wondered why?\""
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Antithesis places sharply contrasting ideas side by side in balanced phrasing.",
+    "explanation": "Antithesis juxtaposes contrasting ideas (\"best of times\" vs \"worst of times\") in a balanced structure for rhetorical impact.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Writing (page 5; PDF page 5)",
+        "quote": "using language creatively, imaginatively and persuasively, including rhetorical devices (such as rhetorical questions, antithesis, parenthesis).",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-rhetoric-spag)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:58:24Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:59:00Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "citation 1: found on page 5 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-rhetoric-spag-02",
+    "topic": "gcse-englang-rhetoric-spag",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-rhetoric-spag-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "In GCSE English Language (AO6), what percentage of the total marks for each specification must be allocated to vocabulary, sentence structures, spelling, and punctuation?",
+    "options": ["20%", "5%", "50%", "75%"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "AO6 makes up a fifth of the marks across the specification as a whole.",
+    "explanation": "AO6 states that candidates must use a range of vocabulary and sentence structures for clarity, purpose and effect, with accurate spelling and punctuation, constituting 20% of the marks for each specification as a whole.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives: AO6 (page 6; PDF page 6)",
+        "quote": "This requirement must constitute 20% of the marks for each specification as a whole.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question", "answer"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-rhetoric-spag)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:30:50Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T07:31:18Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-rhetoric-spag-03",
+    "topic": "gcse-englang-rhetoric-spag",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-englang-rhetoric-spag-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "What percentage of the total marks in every GCSE English Language specification must be allocated to AO6 (vocabulary, sentence structures, spelling and punctuation)?",
+    "options": ["20%", "5%", "50%", "75%"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Check the exact percentage stated in the DfE assessment objectives.",
+    "explanation": "AO6 (range of vocabulary and sentence structures, with accurate spelling and punctuation) must constitute 20% of the marks.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Assessment objectives (page 6; PDF page 6)",
+        "quote": "This requirement must constitute 20% of the marks for each specification as a whole.",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-rhetoric-spag)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:59:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:59:54Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "citation 1: found on page 6 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-englang-rhetoric-spag-04",
+    "topic": "gcse-englang-rhetoric-spag",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-englang-rhetoric-spag-lp-1",
+    "expected_seconds": 35,
+    "needs_human_approval": true,
+    "prompt": "How can parenthesis (using brackets, dashes, or paired commas) add impact in persuasive or descriptive writing?",
+    "options": [
+      "It inserts an aside, clarification, or sharp comment without breaking the main sentence flow",
+      "It replaces the need for verbs in a sentence",
+      "It forces every sentence to be a question",
+      "It removes all formal register from the text"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Parenthesis sets off extra detail or a pointed remark inside a sentence.",
+    "explanation": "Parenthesis adds nuance, emphasis, or an aside mid-sentence while keeping the main clause grammatically intact.",
+    "source_ref": "DfE GCSE English Language (DFE-00232-2013)",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "English language GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00232-2013",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7bfd7640f0b63f7572aa8b/GCSE_English_language.pdf",
+        "location": "Scope of study: Writing (page 5; PDF page 5)",
+        "quote": "using language creatively, imaginatively and persuasively, including rhetorical devices (such as rhetorical questions, antithesis, parenthesis).",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "gemini:content-session",
+          "tool_version": "Wave D progression 2026-12-27",
+          "at": "2026-12-27T05:25:00Z",
+          "notes": "Grounded in DfE English Language (gcse-englang-rhetoric-spag)."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:59:26Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "anthropic:sonnet",
+          "tool_version": "claude-haiku-4-5-20251001",
+          "at": "2026-12-27T06:59:59Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "citation 1: found on page 5 (sha256 41c4d4f6d1b1afb8c0d2a39d436b7a33f793cc495565da3ebc085ff81ad962bc)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-27T08:06:57Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "id": "gcse-french",
+  "name": "French",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "dfe",
+      "spec_code": "DFE-MFL-2025",
+      "tiers": ["foundation", "higher"]
+    }
+  ]
+}

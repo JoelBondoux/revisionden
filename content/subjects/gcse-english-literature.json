@@ -1,0 +1,11 @@
+{
+  "id": "gcse-english-literature",
+  "name": "English Literature",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "dfe",
+      "spec_code": "DFE-00231-2013"
+    }
+  ]
+}
