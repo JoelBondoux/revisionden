@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'energy changes',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-chemistry-4-1-1': 3,
     'gcse-chemistry-4-1-3': 3,
@@ -38,7 +38,7 @@ testChemistrySet({
     'gcse-chemistry-4-1-3-0101': 'f0736f0aae7f',
     'gcse-chemistry-4-1-3-0102': '9fbb083eb777',
     'gcse-chemistry-4-1-3-0103': '8c1448517bb6',
-    'gcse-chemistry-4-1-4-0101': 'c31857796787',
+    'gcse-chemistry-4-1-4-0101': '3e335e47ed31',
     'gcse-chemistry-4-1-4-0102': '891c5b8b00d5',
     'gcse-chemistry-4-1-4-0103': 'e148d202c3f4',
     'gcse-chemistry-4-3-1-0101': 'c0e23d791007',

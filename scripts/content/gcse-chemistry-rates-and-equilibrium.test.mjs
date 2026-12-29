@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'rates and equilibrium',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-chemistry-5-1-4': 3,
     'gcse-chemistry-5-1-5': 3,

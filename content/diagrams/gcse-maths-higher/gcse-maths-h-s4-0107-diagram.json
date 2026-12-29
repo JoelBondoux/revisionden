@@ -1,0 +1,58 @@
+{
+  "id": "gcse-maths-h-s4-0107-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 136\"><line class=\"d-line\" x1=\"55\" y1=\"54\" x2=\"97\" y2=\"54\"/><line class=\"d-line\" x1=\"175\" y1=\"54\" x2=\"265\" y2=\"54\"/><rect class=\"d-shape\" x=\"97\" y=\"34\" width=\"78\" height=\"40\"/><line class=\"d-accent\" x1=\"133\" y1=\"34\" x2=\"133\" y2=\"74\"/><line class=\"d-line\" x1=\"55\" y1=\"42\" x2=\"55\" y2=\"66\"/><line class=\"d-line\" x1=\"265\" y1=\"42\" x2=\"265\" y2=\"66\"/><text class=\"d-label\" x=\"55\" y=\"25.6\" text-anchor=\"middle\">5</text><text class=\"d-label\" x=\"97\" y=\"25.6\" text-anchor=\"middle\">12</text><text class=\"d-label\" x=\"133\" y=\"25.6\" text-anchor=\"middle\">18</text><text class=\"d-label\" x=\"175\" y=\"25.6\" text-anchor=\"middle\">25</text><text class=\"d-label\" x=\"265\" y=\"25.6\" text-anchor=\"middle\">40</text><line class=\"d-line\" x1=\"25\" y1=\"98\" x2=\"295\" y2=\"98\"/><line class=\"d-line\" x1=\"25\" y1=\"94\" x2=\"25\" y2=\"102\"/><text class=\"d-small\" x=\"25\" y=\"120.9\" text-anchor=\"middle\">0</text><line class=\"d-line\" x1=\"55\" y1=\"94\" x2=\"55\" y2=\"102\"/><text class=\"d-small\" x=\"55\" y=\"120.9\" text-anchor=\"middle\">5</text><line class=\"d-line\" x1=\"85\" y1=\"94\" x2=\"85\" y2=\"102\"/><text class=\"d-small\" x=\"85\" y=\"120.9\" text-anchor=\"middle\">10</text><line class=\"d-line\" x1=\"115\" y1=\"94\" x2=\"115\" y2=\"102\"/><text class=\"d-small\" x=\"115\" y=\"120.9\" text-anchor=\"middle\">15</text><line class=\"d-line\" x1=\"145\" y1=\"94\" x2=\"145\" y2=\"102\"/><text class=\"d-small\" x=\"145\" y=\"120.9\" text-anchor=\"middle\">20</text><line class=\"d-line\" x1=\"175\" y1=\"94\" x2=\"175\" y2=\"102\"/><text class=\"d-small\" x=\"175\" y=\"120.9\" text-anchor=\"middle\">25</text><line class=\"d-line\" x1=\"205\" y1=\"94\" x2=\"205\" y2=\"102\"/><text class=\"d-small\" x=\"205\" y=\"120.9\" text-anchor=\"middle\">30</text><line class=\"d-line\" x1=\"235\" y1=\"94\" x2=\"235\" y2=\"102\"/><text class=\"d-small\" x=\"235\" y=\"120.9\" text-anchor=\"middle\">35</text><line class=\"d-line\" x1=\"265\" y1=\"94\" x2=\"265\" y2=\"102\"/><text class=\"d-small\" x=\"265\" y=\"120.9\" text-anchor=\"middle\">40</text><line class=\"d-line\" x1=\"295\" y1=\"94\" x2=\"295\" y2=\"102\"/><text class=\"d-small\" x=\"295\" y=\"120.9\" text-anchor=\"middle\">45</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-graphs.mjs",
+  "data": { "minimum": 5, "lower": 12, "median": 18, "upper": 25, "maximum": 40 },
+  "alt": "A box plot above a scale from 0 to 45. The minimum is 5. The box starts at the lower quartile, 12, and ends at the upper quartile, 25, with a line inside it at the median, 18. The maximum is 40.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 S4",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Statistics, statement 4 (page 12)",
+      "quote": "appropriate measures of central tendency (median, mean, mode and modal class) and spread (range, including consideration of outliers, quartiles and inter-quartile range)",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Statistics, statement 4 (page 12)",
+      "quote": "appropriate graphical representation involving discrete, continuous and grouped data, including box plots",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-29",
+        "at": "2026-12-29T18:47:27Z",
+        "notes": "The product owner approved the drawing on 2026-12-29, after looking at pictures of all 29 and asking for label fixes, which were made and shown first. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

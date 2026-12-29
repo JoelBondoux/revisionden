@@ -107,6 +107,7 @@
     "learning_point": "gcse-maths-h-g19-lp-similar-lengths",
     "expected_seconds": 50,
     "prompt": "In triangle ABC, D is on AB and E is on AC, and DE is parallel to BC, so triangle ADE is similar to triangle ABC. AD = 4 cm, AB = 10 cm and DE = 6 cm. Work out BC.",
+    "diagram_ref": "gcse-maths-h-g19-0102-diagram",
     "answer": { "value": "15", "unit": "cm" },
     "verify": { "expression": "6 * 10/4" },
     "marks": 1,

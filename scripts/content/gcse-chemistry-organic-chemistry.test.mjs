@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'organic chemistry',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-chemistry-4-2-1': 3,
     'gcse-chemistry-6-1-1': 3,

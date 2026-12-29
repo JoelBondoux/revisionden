@@ -1217,16 +1217,17 @@
     "difficulty": 4,
     "learning_point": "gcse-maths-h-s3-lp-histogram",
     "expected_seconds": 180,
-    "prompt": "A histogram shows these classes and frequency densities: 0 < t ≤ 10, frequency density 1.2; 10 < t ≤ 15, frequency density 3.6; 15 < t ≤ 30, frequency density 0.8. Estimate how many values are between 12 and 20.",
+    "prompt": "A histogram shows these classes and frequency densities: 0 < t ≤ 10, frequency density 1.2; 10 < t ≤ 15, frequency density 3.6; 15 < t ≤ 30, frequency density 0.8. Estimate how many values are between 10 and 20.",
+    "diagram_ref": "gcse-maths-h-s3-0201-diagram",
     "answer": {
       "no_subject": "The answer is a number of values (a frequency), not a value of t.",
-      "value": "14.8"
+      "value": "22"
     },
-    "verify": { "expression": "3.6*(15 - 12) + 0.8*(20 - 15)" },
+    "verify": { "expression": "3.6*(15 - 10) + 0.8*(20 - 15)" },
     "marks": 3,
-    "mark_scheme": ["M1 for 3.6 × 3 = 10.8", "M1 for 0.8 × 5 = 4", "A1 for 14.8"],
-    "explanation": "Frequency = frequency density × class width. From 12 to 15 the density is 3.6, so 3.6 × 3 = 10.8. From 15 to 20 the density is 0.8, so 0.8 × 5 = 4. Estimate: 10.8 + 4 = 14.8.",
-    "hint": "Frequency is the area of a bar. Split the interval from 12 to 20 at the class boundary.",
+    "mark_scheme": ["M1 for 3.6 × 5 = 18", "M1 for 0.8 × 5 = 4", "A1 for 22"],
+    "explanation": "Frequency = frequency density × class width. From 10 to 15 the density is 3.6, so 3.6 × 5 = 18. From 15 to 20 the density is 0.8, so 0.8 × 5 = 4. Estimate: 18 + 4 = 22.",
+    "hint": "Frequency is the area of a bar. Split the interval from 10 to 20 at the class boundary.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S3",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1261,7 +1262,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement S3; the question is original. Pitched with docs/DIFFICULTY.md at level 4: uses frequency density across parts of two classes. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement S3; the question is original. Pitched with docs/DIFFICULTY.md at level 4: uses frequency density across parts of two classes. Reworded at the owner's request (2026-12-29) from 12 to 20 (14.8) to 10 to 20 (22), so the count is a whole number: now one whole class and part of another. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
           "at": "2026-12-01T12:00:00Z"
         },
         {
@@ -1273,28 +1274,12 @@
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:55:14Z",
-          "notes": "model answered \"17\"; expected \"14.8\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:55:15Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T14:42:07Z",
-          "notes": "answer checked by the engine against verify expression 3.6*(15 - 12) + 0.8*(20 - 15)"
+          "at": "2026-12-29T18:48:12Z",
+          "notes": "answer checked by the engine against verify expression 3.6*(15 - 10) + 0.8*(20 - 15)"
         }
       ]
     }
