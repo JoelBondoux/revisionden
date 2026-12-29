@@ -11,11 +11,22 @@ import { topics as lineTopics } from './interactive/number-line';
 import { topics as cardTopics } from './interactive/move-cards';
 import { BALANCE_SOURCES } from './interactive/balance';
 import { AREA_MODEL_LIMITS } from './interactive/area-model';
+import { DIAGRAM_LIMITS, diagramProblems } from './diagram';
 import { ProgramLanguageSchema, ProgramSchema } from './program';
 import { RewardCardSchema } from './rewards-schemas';
 import { IdSchema, IsoDateTimeSchema, ModeSchema } from './schemas';
 
 const text = z.string().min(1);
+
+/** A diagram shown under a question or card (docs/DIAGRAMS.md): the drawing and its words. */
+export const DiagramSchema = z.object({
+  svg: z.string().superRefine((svg, ctx) => {
+    for (const problem of diagramProblems(svg)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `The diagram: ${problem}.` });
+    }
+  }),
+  alt: z.string().trim().min(1).max(DIAGRAM_LIMITS.maxAlt),
+});
 
 const itemBase = {
   id: IdSchema,
@@ -36,6 +47,8 @@ const itemBase = {
   code: ProgramSchema.optional(),
   /** The program's language, for its caption and read aloud (W29). */
   codeLanguage: ProgramLanguageSchema.optional(),
+  /** A diagram drawn by code, shown under the prompt (docs/DIAGRAMS.md). */
+  diagram: DiagramSchema.optional(),
 };
 
 export const LearnItemSchema = z.discriminatedUnion('type', [
@@ -294,6 +307,8 @@ export const FlashcardSchema = z.object({
   /** W29: a card made from a program-tracing question carries its program, shown under the front. */
   code: ProgramSchema.optional(),
   codeLanguage: ProgramLanguageSchema.optional(),
+  /** A card made from a question with a diagram carries it, shown under the card. */
+  diagram: DiagramSchema.optional(),
 });
 export type Flashcard = z.infer<typeof FlashcardSchema>;
 

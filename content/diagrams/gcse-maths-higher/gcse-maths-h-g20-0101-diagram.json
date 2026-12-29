@@ -1,0 +1,45 @@
+{
+  "id": "gcse-maths-h-g20-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 190\"><polygon class=\"d-shape\" points=\"75,155 255,155 75,20\"/><polyline class=\"d-line\" points=\"89,155 89,141 75,141\"/><text class=\"d-label\" x=\"165\" y=\"178.6\" text-anchor=\"middle\">8 cm</text><text class=\"d-label\" x=\"63\" y=\"93.1\" text-anchor=\"end\">6 cm</text><text class=\"d-label d-ask\" x=\"174.6\" y=\"80.3\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "across": 8, "up": 6, "unit": "cm" },
+  "alt": "A right-angled triangle. The two shorter sides, which meet at the right angle, are 8 cm and 6 cm. The longest side, the hypotenuse, is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G20",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 20 (page 10)",
+      "quote": "angles and lengths in right-angled triangles and, where possible, general triangles in two and three dimensional figures",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 20 (page 10)",
+      "quote": "know the formulae for: Pythagoras’ theorem",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

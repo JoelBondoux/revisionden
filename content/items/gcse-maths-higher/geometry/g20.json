@@ -8,6 +8,7 @@
     "learning_point": "gcse-maths-h-g20-lp-pythagoras",
     "expected_seconds": 35,
     "prompt": "A right-angled triangle has shorter sides of 6 cm and 8 cm. Work out the length of the hypotenuse.",
+    "diagram_ref": "gcse-maths-h-g20-0101-diagram",
     "answer": { "value": "10", "unit": "cm" },
     "verify": { "expression": "sqrt(6^2 + 8^2)" },
     "marks": 1,

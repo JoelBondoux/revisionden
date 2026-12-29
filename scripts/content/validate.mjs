@@ -10,6 +10,7 @@ import {
 } from '../../packages/core/src/live-expected.ts';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
+import { diagramErrors, pairErrors } from './diagrams/rules.mjs';
 import { factHash, factTableErrors } from './fact-tables.mjs';
 import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
@@ -435,7 +436,7 @@ function linkErrors(content) {
   const topics = new Map();
   const points = new Map();
   const markSchemes = new Set();
-  const diagrams = new Set();
+  const diagrams = new Map();
 
   for (const { file, data } of content.subjects) {
     claim(data.id, file);
@@ -449,7 +450,8 @@ function linkErrors(content) {
   }
   for (const { file, data } of content.diagrams ?? []) {
     claim(data.id, file);
-    diagrams.add(data.id);
+    diagrams.set(data.id, data);
+    for (const message of diagramErrors(data)) errors.push({ file, id: data.id, message });
   }
   for (const { file, data } of content.topicTrees) {
     claim(data.id, file);
@@ -499,8 +501,10 @@ function linkErrors(content) {
         }
       }
     }
-    if (item.diagram_ref && !diagrams.has(item.diagram_ref)) {
-      fail(`diagram ${item.diagram_ref} does not exist`);
+    if (item.diagram_ref) {
+      const diagram = diagrams.get(item.diagram_ref);
+      if (diagram) pairErrors(item, diagram).forEach(fail);
+      else fail(`diagram ${item.diagram_ref} does not exist`);
     }
     if (item.type === 'multiple_choice' && item.answer.option >= item.options.length) {
       fail(`answer option ${item.answer.option} is not one of the ${item.options.length} options`);

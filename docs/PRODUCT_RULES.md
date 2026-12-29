@@ -2016,6 +2016,7 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   "SQL query, 3 lines") and read line
   by line in words, with each line's indentation ("Line 3, indented: …"); symbols are read as
   words (`!=` "is not equal to", `←` "becomes") and brackets, quotes and colons are not read.
+  A question's diagram is read after its prompt, as "Diagram: " and its words (DG).
   What is shown and what is read come from one place each (`ShownProgram`, `programSpeech`), used
   for every item type in the lesson, the starting test (which now has Read aloud too, options in
   the order shown) and Cards; a test runs every type on every surface.
@@ -2066,6 +2067,10 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
     11 lines, so a 30-line program still leaves the answer and Check on one 390 × 844 screen. On
     Cards the program sits under the card (not on it, which turns on a tap) and stays after the
     turn.
+  - Diagrams in questions (DG, `docs/DIAGRAMS.md`): under the prompt, as wide as the card up to
+    400 px and at most 24% of the screen's height (never under 180 px), with the prompt a little
+    smaller, so a usual question with a diagram keeps its answer and Check on one 390 × 844 screen.
+    On Cards the diagram sits under the card, like a program.
   - Contained scrollers are allowed (lead ruling, 2026-11-26): a row of chips or badges that
     scrolls sideways, or a list inside a card that scrolls up and down. The page itself never
     scrolls sideways. Sideways rows use scroll snap and an edge fade that shows there is more,

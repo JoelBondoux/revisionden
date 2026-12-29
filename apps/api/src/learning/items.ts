@@ -93,6 +93,7 @@ export function toLearnItem(row: ItemRow, topicTitle: string): LearnItem {
     ...(row.contentId ? { contentId: row.contentId } : {}),
     ...(b.code ? { code: b.code } : {}),
     ...(b.code && b.codeLanguage ? { codeLanguage: b.codeLanguage } : {}),
+    ...(b.diagram ? { diagram: b.diagram } : {}),
   };
   const prompt = b.prompt ?? '';
   switch (row.type) {
