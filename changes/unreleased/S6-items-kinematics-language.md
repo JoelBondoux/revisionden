@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths mechanics items (draft): 9 for the language of kinematics (DfE content reference Q1) in `content/items/alevel-maths/mechanics/kinematics/q1.json`, 3 learning points with 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 9 of 9 exact. The maths engine works out the 6 numeric answers and proves the numbers in 2 multiple choice items; it refused all 8 when each was made wrong. 1 multiple choice item on the meaning of the words is checked by the writer only. No item shares its numbers with a GCSE Physics motion item. Blind answer, adversarial review and the fact-check stage were not run (no spend approved). No Pearson document was read or quoted.

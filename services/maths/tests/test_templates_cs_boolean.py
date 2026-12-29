@@ -22,7 +22,7 @@ SLUGS = {
           "kmap-fewest-groups", "kmap-group-term"},
     "c": {"de-morgan", "name-the-rule", "rule-apply", "rule-wrong-row"},
     "d": {"truth-table", "gate-circuit-output", "gate-find-input"},
-    "e": {"full-adder", "d-type-flip-flop"},
+    "e": {"full-adder", "d-type-flip-flop", "adder-chain-carries", "flip-flop-timeline"},
 }
 _OPS = {ast.BitAnd: lambda a, b: a & b, ast.BitOr: lambda a, b: a | b,
         ast.BitXor: lambda a, b: a ^ b}
@@ -239,6 +239,12 @@ ESTABLISHED = {
                        "wrapping round the edges allowed) that no larger group of 1s contains, the "
                        "marked option, and no other option, is 1 on exactly those cells, and the "
                        "number of 1s the explanation gives is right.",
+    "adder-chain-carries": "the answer is the number of adders whose carry out is 1, and each "
+                           "adder's bits, carry in, sum and carry out the explanation gives are "
+                           "right.",
+    "flip-flop-timeline": "each bit of the answer is D at that rising edge, D holds no pulse that "
+                          "starts and ends between two rising edges unless the explanation names "
+                          "it, and every value of Q and D the explanation gives is right.",
 }
 
 

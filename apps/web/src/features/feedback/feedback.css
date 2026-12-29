@@ -127,6 +127,29 @@
   box-shadow: var(--focus-ring);
 }
 
+/* In a lesson it sits flat at the end of the lesson's own header row (LessonBugButton). The row
+   may wrap, so at 320px with text at 200% it moves to a second line rather than scroll sideways. */
+.lesson__top:has(> .lesson-bug) {
+  flex-wrap: wrap;
+}
+
+.lesson-bug {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.lesson-bug .bug-button,
+.lesson-top-row .bug-button {
+  position: static;
+  width: var(--tap-target);
+  height: var(--tap-target);
+}
+
+.lesson-bug .bug-button:not(:focus-visible),
+.lesson-top-row .bug-button:not(:focus-visible) {
+  box-shadow: none;
+}
+
 /* Phones in the student app: sit just above the bottom navigation. */
 .app-shell .bug-button {
   bottom: calc(72px + env(safe-area-inset-bottom));

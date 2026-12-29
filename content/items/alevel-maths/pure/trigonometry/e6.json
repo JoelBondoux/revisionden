@@ -284,7 +284,8 @@
     "expected_seconds": 120,
     "prompt": "3cos x + 4sin x can be written as R cos(x - α), where R is positive and α is between 0° and 90°. Find the value of R.",
     "answer": {
-      "value": "5"
+      "value": "5",
+      "subject": "R"
     },
     "verify": {
       "method": "harmonic_form",
@@ -376,7 +377,8 @@
     "prompt": "3cos x + 4sin x can be written as R cos(x - α), where R is positive and α is between 0° and 90°. Find the value of α in degrees. Give your answer correct to 1 decimal place.",
     "answer": {
       "value": "53.1",
-      "decimal_places": 1
+      "decimal_places": 1,
+      "subject": "α"
     },
     "verify": {
       "method": "harmonic_form",
@@ -468,7 +470,8 @@
     "prompt": "5sin x + 12cos x can be written as R sin(x + α), where R is positive and α is between 0° and 90°. Find the value of α in degrees. Give your answer correct to 1 decimal place.",
     "answer": {
       "value": "67.4",
-      "decimal_places": 1
+      "decimal_places": 1,
+      "subject": "α"
     },
     "verify": {
       "method": "harmonic_form",

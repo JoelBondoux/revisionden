@@ -42,11 +42,51 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   minutes: { after: ['minutes', 'minute', 'mins', 'min'] },
   hours: { after: ['hours', 'hour', 'hrs', 'hr', 'h'] },
   'km/h': { after: ['km/h', 'kph', 'km per hour'] },
-  'm/s': { after: ['m/s', 'metres per second'] },
+  'm/s': {
+    after: [
+      'm/s',
+      'm/sec',
+      'metres per second',
+      'metre per second',
+      'meters per second',
+      'meter per second',
+    ],
+  },
+  'km/s': {
+    after: [
+      'km/s',
+      'km/sec',
+      'km per second',
+      'kilometres per second',
+      'kilometre per second',
+      'kilometers per second',
+      'kilometer per second',
+    ],
+  },
   // F25: more units content uses, as pupils spell them. Symbols are case-sensitive (mL listed).
   ...same(['°', 'degrees'], ['°', 'degrees', 'degree', 'deg']),
   ...same(['ml'], ['ml', 'mL', 'millilitres', 'millilitre', 'milliliters', 'milliliter']),
   ...same(['mg'], ['mg', 'milligrams', 'milligram']),
+  // Asked as "how many nanograms in each cm³", so nanograms alone are right too.
+  ...same(
+    ['ng/cm³'],
+    [
+      'ng/cm³',
+      'ng/cm3',
+      'ng/cm^3',
+      'ng per cm³',
+      'ng per cm3',
+      'ng per cm^3',
+      'ng cm⁻³',
+      'ng cm^-3',
+      'nanograms per cubic centimetre',
+      'nanograms per cm³',
+      'nanograms per cm3',
+      'ng',
+      'nanograms',
+      'nanogram',
+    ],
+  ),
   ...same(['%'], ['%', 'percent', 'per cent']),
   ...same(['days'], ['days', 'day']),
   ...same(['n/m²', 'n/m^2'], ['N/m²', 'newtons per square metre', 'newtons per square meter']),
@@ -96,6 +136,111 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
   ...same(['kg m/s'], ['kg m/s', 'kgm/s', 'kg·m/s']),
   // F49: magnetic flux density (S8 #907). T is case-sensitive: a lower-case t is not a tesla.
   ...same(['t'], ['T', 'teslas', 'tesla']),
+  // S8's counting questions ("How many of these are contact forces?"): the number, then the noun.
+  ...same(['forces'], ['forces', 'force', 'contact forces', 'vertical forces']),
+  // GCSE biology: a length in micrometres, typed with either Greek letter ("µ" or "μ") or a u.
+  ...same(
+    ['µm', 'μm'],
+    [
+      'µm',
+      'μm',
+      'um',
+      'micrometres',
+      'micrometre',
+      'micrometers',
+      'micrometer',
+      'microns',
+      'micron',
+    ],
+  ),
+  // GCSE biology: surface area to volume ratio. The same number may be typed per cm (cm⁻¹), as the
+  // area for each 1 cm³ (cm²), or as a ratio to 1 (3 : 1).
+  ...same(
+    ['cm²/cm³', 'cm^2/cm^3'],
+    [
+      'cm²/cm³',
+      'cm² per cm³',
+      'cm²',
+      'cm⁻¹',
+      'cm^-1',
+      'cm-1',
+      'per cm',
+      '/cm',
+      ': 1',
+      ':1',
+      'to 1',
+    ],
+  ),
+  // A ratio written as n : 1, where the pupil finds n.
+  ...same([': 1'], [': 1', ':1', 'to 1']),
+  // GCSE biology: a rate of bubbling.
+  ...same(
+    ['bubbles per minute'],
+    [
+      'bubbles per minute',
+      'bubbles a minute',
+      'bubbles per min',
+      'bubbles/minute',
+      'bubbles/min',
+      'per minute',
+      'bubbles',
+    ],
+  ),
+  // GCSE biology: a rate of water uptake.
+  ...same(
+    ['cm³ per hour', 'cm^3 per hour', 'cm³/h', 'cm^3/h'],
+    [
+      'cm³ per hour',
+      'cm³/hour',
+      'cm³/hr',
+      'cm³/h',
+      'cm³ h⁻¹',
+      'cm³ h^-1',
+      'cubic centimetres per hour',
+      'cubic centimeters per hour',
+    ],
+  ),
+  // GCSE chemistry: an amount in moles, and a concentration in moles per cubic decimetre.
+  ...same(['mol'], ['mol', 'moles', 'mole']),
+  ...same(
+    ['mol/dm³', 'mol/dm^3'],
+    ['mol', 'moles', 'mole'].flatMap((mol) => [
+      `${mol}/dm³`,
+      `${mol} per dm³`,
+      `${mol} dm⁻³`,
+      `${mol} dm^-3`,
+      `${mol} per cubic decimetre`,
+      `${mol} per cubic decimeter`,
+    ]),
+  ),
+  // A magnification of 600 is usually written ×600.
+  times: { before: ['×', 'x', 'X'], after: ['times', '×', 'x', 'X'] },
+  ...same(['chromosomes'], ['chromosomes', 'chromosome']),
+  ...same(
+    ['fatty acid molecules'],
+    ['fatty acid molecules', 'fatty acid molecule', 'fatty acids', 'fatty acid', 'molecules'],
+  ),
+  // GCSE chemistry: a bond energy or energy change.
+  ...same(
+    ['kj/mol'],
+    [
+      'kJ/mol',
+      'kJ/mole',
+      'kJ per mol',
+      'kJ per mole',
+      'kJ mol⁻¹',
+      'kJ mol^-1',
+      'kilojoules per mole',
+      'kilojoule per mole',
+    ],
+  ),
+  // GCSE chemistry: a count of hydrogen ions left after neutralisation.
+  ...same(
+    ['hydrogen ions'],
+    ['hydrogen ions', 'hydrogen ion', 'ions', 'ion', 'H+ ions', 'H⁺ ions', 'H+', 'H⁺'],
+  ),
+  // S8's UK electricity questions, whose prompts say "terawatt-hours (TWh)".
+  ...same(['twh'], ['TWh', 'terawatt-hours', 'terawatt-hour', 'terawatt hours', 'terawatt hour']),
 };
 
 /** The same spellings under each way the unit may be written in content (lower case keys). */
@@ -113,6 +258,7 @@ function areaAndVolume(unit: string): string[] {
   return square
     ? [
         `sq ${symbol}`,
+        `square ${symbol}`,
         ...words.flatMap((w) => [`square ${w}`, `${w} squared`]),
         `${symbol} squared`,
       ]
@@ -127,7 +273,8 @@ const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 
 /**
  * Every way a unit may be written after the number (F25: shared by numeric and short answers):
- * the unit as written, its known spellings, area and volume words, and ^2/^3 as ²/³ and back.
+ * the unit as written, its known spellings, area and volume words, ^2/^3 as ²/³ and back, and the
+ * power as a plain digit ("cm3" for cm³, F58: the easiest way to type it on a phone).
  * Longest first, so "cm" is tried before "m".
  */
 export function unitSpellings(unit: string): string[] {
@@ -136,7 +283,11 @@ export function unitSpellings(unit: string): string[] {
   const spellings = new Set([written, ...(known.after ?? []), ...areaAndVolume(written)]);
   for (const [caret, superscript] of POWERS) {
     for (const spelling of [...spellings]) {
-      spellings.add(spelling.replace(caret, superscript)).add(spelling.replace(superscript, caret));
+      const raised = spelling.replace(caret, superscript);
+      spellings
+        .add(raised)
+        .add(raised.replace(superscript, caret))
+        .add(raised.replace(superscript, caret.slice(1)));
     }
   }
   return [...spellings].sort((a, b) => b.length - a.length);
@@ -155,7 +306,7 @@ export function withoutUnit(text: string, unit: string | undefined): string {
   }
   // Longest first, so "cm" is tried before "m"; words ignore case, symbols do not.
   for (const spelling of unitSpellings(unit)) {
-    const flags = /^[a-z ]{3,}$/i.test(spelling) ? 'i' : '';
+    const flags = /^[a-z -]{3,}$/i.test(spelling) ? 'i' : '';
     const m = new RegExp(`^(.*[\\d)])\\s*${escape(spelling)}$`, flags).exec(trimmed);
     if (m) return m[1]!.trim();
   }
@@ -163,6 +314,9 @@ export function withoutUnit(text: string, unit: string | undefined): string {
 }
 
 const gcd = (a: bigint, b: bigint): bigint => (b === 0n ? a : gcd(b, a % b));
+
+/** A bearing in degrees with its three figures: "35" is "035". */
+export const threeFigures = (degrees: string) => degrees.trim().padStart(3, '0');
 
 /** The form a question asks the answer in (`answer.form`), as the maths engine reads it too. */
 export type AnswerForm =

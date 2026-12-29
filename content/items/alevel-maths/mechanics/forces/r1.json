@@ -1,0 +1,630 @@
+[
+  {
+    "id": "alevel-maths-r1-0101",
+    "topic": "alevel-maths-r1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-r1-lp-resultant-force-along-a-line",
+    "expected_seconds": 70,
+    "prompt": "Three horizontal forces act along the same line on a particle: 14 N and 2.5 N to the right, and 21 N to the left. Taking the direction to the right as positive, find the resultant force on the particle.",
+    "answer": { "value": "-4.5", "unit": "N" },
+    "verify": { "expression": "14 + 2.5 - 21" },
+    "marks": 2,
+    "hint": "Add the forces, counting those to the right as positive and the one to the left as negative.",
+    "explanation": "Resultant = 14 + 2.5 - 21 = 16.5 - 21. It is negative, so the resultant force is 4.5 N to the left.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of forces acting along a line is their sum, with forces in the positive direction counted as positive and forces in the opposite direction as negative.",
+        "ask": "How is the resultant of forces acting along a line found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+        "quote": "Understand the concept of a force; understand and use Newton’s first law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:36:02Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r1-0102",
+    "topic": "alevel-maths-r1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r1-lp-resultant-force-along-a-line",
+    "expected_seconds": 80,
+    "prompt": "In a tug of war the rope is pulled along its length by forces of 380 N and 265 N towards one end, and by a single force of 590 N towards the other end. Find the magnitude of the resultant force on the rope.",
+    "answer": { "value": "55", "unit": "N" },
+    "verify": { "expression": "abs(380 + 265 - 590)" },
+    "marks": 2,
+    "hint": "Add the two forces that act the same way, then compare the total with the force acting the other way. A magnitude has no sign.",
+    "explanation": "The forces towards one end total 380 + 265 = 645 N. The resultant is 645 - 590, towards the end where two forces pull. Its magnitude is the size of that difference.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of forces acting along a line is their sum, with forces in the positive direction counted as positive and forces in the opposite direction as negative.",
+        "ask": "How is the resultant of forces acting along a line found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+        "quote": "Understand the concept of a force; understand and use Newton’s first law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:36:03Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r1-0103",
+    "topic": "alevel-maths-r1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r1-lp-resultant-force-along-a-line",
+    "expected_seconds": 80,
+    "prompt": "A crate is being lowered on a vertical cable. The forces on the crate are the tension in the cable, 1960 N upwards, air resistance of 45 N upwards, and its weight, 2150 N downwards. Taking upwards as the positive direction, find the resultant force on the crate.",
+    "answer": { "value": "-145", "unit": "N" },
+    "verify": { "expression": "1960 + 45 - 2150" },
+    "marks": 2,
+    "hint": "Count the two upward forces as positive and the weight as negative, then add.",
+    "explanation": "Resultant = 1960 + 45 - 2150 = 2005 - 2150. It is negative, so the resultant force is 145 N downwards.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of forces acting along a line is their sum, with forces in the positive direction counted as positive and forces in the opposite direction as negative.",
+        "ask": "How is the resultant of forces acting along a line found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+        "quote": "Understand the concept of a force; understand and use Newton’s first law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:36:05Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r1-0104",
+    "topic": "alevel-maths-r1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r1-lp-using-newtons-first-law",
+    "expected_seconds": 80,
+    "prompt": "A car moves along a straight horizontal road with constant velocity. The driving force is 1350 N. The only forces opposing the motion are air resistance of 870 N and a friction force of F N. Find the value of F.",
+    "answer": { "value": "480", "subject": "F" },
+    "verify": { "expression": "1350 - 870" },
+    "marks": 2,
+    "hint": "The velocity is constant. What does Newton's first law tell you about the resultant force on the car?",
+    "explanation": "The velocity is constant, so by Newton's first law the resultant force is zero: 1350 - 870 - F = 0. The car is moving, but the forces on it still balance.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "If a particle is at rest or is moving with constant velocity, the resultant force on it is zero.",
+        "ask": "What is the resultant force on a particle that is at rest or moving with constant velocity?"
+      },
+      {
+        "statement": "Newton's first law: a particle stays at rest, or keeps moving with constant velocity, unless a resultant force acts on it.",
+        "ask": "What does Newton's first law say about a particle with no resultant force on it?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+        "quote": "Understand the concept of a force; understand and use Newton’s first law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:36:06Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r1-0105",
+    "topic": "alevel-maths-r1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-r1-lp-using-newtons-first-law",
+    "expected_seconds": 70,
+    "prompt": "A lamp hangs at rest from two vertical cables. The tensions in the cables are 31 N and 26.5 N. Find the weight of the lamp.",
+    "answer": { "value": "57.5", "unit": "N" },
+    "verify": { "expression": "31 + 26.5" },
+    "marks": 2,
+    "hint": "The lamp is at rest, so the resultant force on it is zero. Which forces act upwards and which acts downwards?",
+    "explanation": "The lamp is at rest, so the resultant force is zero. The two tensions act upwards and the weight acts downwards, so the weight equals 31 + 26.5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "If a particle is at rest or is moving with constant velocity, the resultant force on it is zero.",
+        "ask": "What is the resultant force on a particle that is at rest or moving with constant velocity?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+        "quote": "Understand the concept of a force; understand and use Newton’s first law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:36:07Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r1-0106",
+    "topic": "alevel-maths-r1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r1-lp-using-newtons-first-law",
+    "expected_seconds": 110,
+    "prompt": "A particle moves with constant velocity under the action of three forces: (7i - 4j) N, (-2i + 9j) N and (ai + bj) N. Find the value of b, in newtons.",
+    "answer": { "value": "-5", "subject": "b" },
+    "verify": {
+      "expression": "entry(-(f + h), 2, 1)",
+      "mode": "matrix",
+      "where": { "f": "[[7], [-4]]", "h": "[[-2], [9]]" }
+    },
+    "marks": 3,
+    "hint": "Constant velocity means the three forces add to zero. Add the j components and put the total equal to zero.",
+    "explanation": "The velocity is constant, so the resultant force is zero. The j components must add to zero: -4 + 9 + b = 0, so b = -5. (In the same way 7 - 2 + a = 0, so a = -5.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "If a particle is at rest or is moving with constant velocity, the resultant force on it is zero.",
+        "ask": "What is the resultant force on a particle that is at rest or moving with constant velocity?"
+      },
+      {
+        "statement": "The resultant of forces given in terms of i and j is found by adding the i components and adding the j components.",
+        "ask": "How is the resultant of forces given in terms of i and j found?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+        "quote": "Understand the concept of a force; understand and use Newton’s first law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:36:08Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r1-0107",
+    "topic": "alevel-maths-r1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r1-lp-what-the-forces-say-about-the-motion",
+    "expected_seconds": 90,
+    "prompt": "A sledge is moving in a straight line across level ice. Three horizontal forces act on it along its line of motion: 18 N and 6.5 N forwards, and 24.5 N backwards. Taking forwards as the positive direction, find the resultant horizontal force on the sledge.",
+    "answer": { "value": "0", "unit": "N" },
+    "verify": { "expression": "18 + 6.5 - 24.5" },
+    "marks": 2,
+    "hint": "Add the forces with their signs. Then think about what your answer means for the velocity of the sledge.",
+    "explanation": "Resultant = 18 + 6.5 - 24.5 = 24.5 - 24.5 = 0. There is no resultant force, so by Newton's first law the sledge keeps moving with the same velocity. It does not stop.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The resultant of forces acting along a line is their sum, with forces in the positive direction counted as positive and forces in the opposite direction as negative.",
+        "ask": "How is the resultant of forces acting along a line found?"
+      },
+      {
+        "statement": "Newton's first law: a particle stays at rest, or keeps moving with constant velocity, unless a resultant force acts on it.",
+        "ask": "What does Newton's first law say about a particle with no resultant force on it?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+        "quote": "Understand the concept of a force; understand and use Newton’s first law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:36:10Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r1-0108",
+    "topic": "alevel-maths-r1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-r1-lp-what-the-forces-say-about-the-motion",
+    "expected_seconds": 80,
+    "prompt": "A particle is moving along a straight line at 5 m/s. The only forces acting on it are 12 N in the direction of its motion and 12 N in the opposite direction. What happens to the particle?",
+    "options": [
+      "It slows down and stops, because nothing is driving it forwards overall.",
+      "It is at rest, because the forces on it balance.",
+      "It continues to move at 5 m/s in the same direction.",
+      "It speeds up, because a force of 12 N acts in the direction of its motion."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "Find the resultant force first. Then use Newton's first law: what does a particle do when there is no resultant force on it?",
+    "explanation": "The resultant force is 12 - 12 = 0, so by Newton's first law the velocity does not change: the particle keeps moving at 5 m/s. It does not need a resultant force to keep moving, so it does not slow down. It is not at rest, because the question says it is moving. It does not speed up, because the 12 N force is cancelled by the equal force the other way.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "Newton's first law: a particle stays at rest, or keeps moving with constant velocity, unless a resultant force acts on it.",
+        "ask": "What does Newton's first law say about a particle with no resultant force on it?"
+      },
+      {
+        "statement": "If a particle is at rest or is moving with constant velocity, the resultant force on it is zero.",
+        "ask": "What is the resultant force on a particle that is at rest or moving with constant velocity?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+        "quote": "Understand the concept of a force; understand and use Newton’s first law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:36:11Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-r1-0109",
+    "topic": "alevel-maths-r1",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-r1-lp-what-the-forces-say-about-the-motion",
+    "expected_seconds": 80,
+    "prompt": "A lift moves vertically upwards at a constant speed. The only forces on the lift are the tension in its cable and its weight. Which statement is true?",
+    "options": [
+      "The tension is greater than the weight, because the lift is moving upwards.",
+      "The tension is less than the weight, because the lift is not speeding up.",
+      "The tension is zero, because the lift moves at a constant speed.",
+      "The tension is equal to the weight."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "The lift moves in a straight line at a constant speed, so its velocity is constant. What must the resultant force be?",
+    "explanation": "The velocity is constant, so by Newton's first law the resultant force is zero and the tension equals the weight. A greater tension would give an upward resultant force, and the lift would speed up. A smaller tension would give a downward resultant force, and the lift would slow down. If the tension were zero, the weight would be the only force and the velocity could not stay constant.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference R1",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "If a particle is at rest or is moving with constant velocity, the resultant force on it is zero.",
+        "ask": "What is the resultant force on a particle that is at rest or moving with constant velocity?"
+      },
+      {
+        "statement": "A resultant force that is not zero changes the velocity of a particle: its speed, its direction, or both.",
+        "ask": "What does a non-zero resultant force do to a particle?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+        "quote": "Understand the concept of a force; understand and use Newton’s first law",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-16T13:40:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-17T13:36:12Z",
+          "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-17T14:09:21Z",
+          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
+        }
+      ]
+    }
+  }
+]

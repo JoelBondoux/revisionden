@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths mechanics items (draft): 12 for Newton's second law (DfE content reference R2) in `content/items/alevel-maths/mechanics/forces/r2.json`, 4 learning points with 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 12 of 12 exact. Every answer is the exact value of an expression of the question's own numbers, worked out by the maths engine; it refused all 12 when each was made wrong. Every item combines more than one force or a second step. No weight or g (left to R3). No multiple choice. No item shares its numbers with a GCSE Physics forces item or an earlier A-Level one. Blind answer, adversarial review and the fact-check stage were not run (no spend approved). No Pearson document was read or quoted.

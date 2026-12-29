@@ -89,6 +89,9 @@ class Template:
     # True where no two of a template's items may share an answer (S8, lead 2026-12-15): a seed
     # whose answer repeats an earlier item's is skipped, as a repeated question is.
     distinct_answers: bool = False
+    # The id a template had before it moved to another topic (S8, lead 2026-12-23): its numbers
+    # are still drawn under that name, so questions a person has read keep them. None: its own id.
+    drawn_as: str | None = None
 
     @property
     def slug(self) -> str:
@@ -98,7 +101,7 @@ class Template:
 def _rng(template: Template, seed: int) -> random.Random:
     # The key is fixed at version 1 (its original form), so a wording fix (a new version)
     # keeps each seed's numbers and the items' review history stays comparable.
-    digest = hashlib.sha256(f"{template.id}:1:{seed}".encode()).digest()
+    digest = hashlib.sha256(f"{template.drawn_as or template.id}:1:{seed}".encode()).digest()
     return random.Random(int.from_bytes(digest[:8], "big"))
 
 

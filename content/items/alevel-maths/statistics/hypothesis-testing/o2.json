@@ -1,0 +1,875 @@
+[
+  {
+    "id": "alevel-maths-o2-0101",
+    "topic": "alevel-maths-o2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-o2-lp-the-p-value-of-a-test",
+    "expected_seconds": 190,
+    "prompt": "A café claims that half of its customers prefer its new blend of coffee. The owner believes that more than half do. In a random sample of 9 customers, 8 prefer the new blend. A 1-tail test at the 5% significance level tests H0: p = 1/2 against H1: p > 1/2, where p is the probability that a customer prefers the new blend. Under H0 the number in the sample who prefer it is X ~ B(9, 1/2). Find the p-value, P(X ≥ 8). Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "5/256", "form": "simplest_fraction" },
+    "verify": { "expression": "(9 + 1)*(1/2)^9" },
+    "marks": 4,
+    "hint": "The p-value is P(X = 8) + P(X = 9), worked out with p = 1/2. Every arrangement of the 9 customers has the same probability.",
+    "explanation": "With p = 1/2 every arrangement of 9 customers has probability (1/2)⁹ = 1/512. There are 9 ways for exactly 8 to prefer the blend and 1 way for all 9, so P(X ≥ 8) = (9 + 1)/512 = 10/512 = 5/256, about 0.0195. This is less than 0.05, so H0 is rejected: there is evidence, at the 5% level, that more than half of the café's customers prefer the new blend.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "To test a claim about a proportion, take the claimed value as the null hypothesis, model the number of successes in the sample as binomial using that value, and ask how likely a result at least as extreme as the one observed would be.",
+        "ask": "How is a claim about a proportion tested with a binomial model?"
+      },
+      {
+        "statement": "The p-value is the probability, calculated under the null hypothesis, of a result at least as extreme as the one observed. If it is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:10Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0102",
+    "topic": "alevel-maths-o2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o2-lp-the-p-value-of-a-test",
+    "expected_seconds": 230,
+    "prompt": "A footballer claims that she scores 80% of her penalties. Her coach believes that the true figure is lower. She takes 6 penalties, whose outcomes are independent, and scores 3. A 1-tail test at the 5% significance level tests H0: p = 0.8 against H1: p < 0.8, where p is the probability that she scores a penalty. Under H0 the number scored is X ~ B(6, 0.8). Find the p-value, P(X ≤ 3). Give your answer as a decimal.",
+    "answer": { "value": "0.09888" },
+    "verify": {
+      "expression": "0.2^6 + 6*0.8*0.2^5 + (6*5)/(2*1)*0.8^2*0.2^4 + (6*5*4)/(3*2*1)*0.8^3*0.2^3"
+    },
+    "marks": 5,
+    "hint": "The p-value is P(X = 0) + P(X = 1) + P(X = 2) + P(X = 3), worked out with p = 0.8. Count the ways for each.",
+    "explanation": "P(X = 0) = 0.2⁶ = 0.000064. P(X = 1) = 6 × 0.8 × 0.2⁵ = 0.001536. P(X = 2) = 15 × 0.8² × 0.2⁴ = 0.01536. P(X = 3) = 20 × 0.8³ × 0.2³ = 0.08192. So P(X ≤ 3) = 0.09888. This is greater than 0.05, so H0 is not rejected: there is not enough evidence, at the 5% level, that she scores fewer than 80% of her penalties.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "To test a claim about a proportion, take the claimed value as the null hypothesis, model the number of successes in the sample as binomial using that value, and ask how likely a result at least as extreme as the one observed would be.",
+        "ask": "How is a claim about a proportion tested with a binomial model?"
+      },
+      {
+        "statement": "The p-value is the probability, calculated under the null hypothesis, of a result at least as extreme as the one observed. If it is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:12Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0103",
+    "topic": "alevel-maths-o2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-o2-lp-the-p-value-of-a-test",
+    "expected_seconds": 210,
+    "prompt": "A coin is tossed 11 times to test whether it is biased, and it lands heads 10 times. A 2-tail test at the 5% significance level tests H0: p = 1/2 against H1: p ≠ 1/2, where p is the probability that the coin lands heads. Under H0 the number of heads is X ~ B(11, 1/2). In a 2-tail test the probability in one tail is compared with half the significance level. Find the probability to be compared, P(X ≥ 10). Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "3/512", "form": "simplest_fraction" },
+    "verify": { "expression": "(11 + 1)*(1/2)^11" },
+    "marks": 5,
+    "hint": "10 heads is in the upper tail, so find P(X = 10) + P(X = 11) with p = 1/2. You will compare it with 0.025, not 0.05.",
+    "explanation": "With p = 1/2 every arrangement of 11 tosses has probability (1/2)¹¹ = 1/2048. There are 11 ways to have exactly 10 heads and 1 way to have 11, so P(X ≥ 10) = (11 + 1)/2048 = 12/2048 = 3/512, about 0.0059. This is less than 0.025, half the significance level, so H0 is rejected: there is evidence, at the 5% level, that the coin is biased.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "To test a claim about a proportion, take the claimed value as the null hypothesis, model the number of successes in the sample as binomial using that value, and ask how likely a result at least as extreme as the one observed would be.",
+        "ask": "How is a claim about a proportion tested with a binomial model?"
+      },
+      {
+        "statement": "The p-value is the probability, calculated under the null hypothesis, of a result at least as extreme as the one observed. If it is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      },
+      {
+        "statement": "In a 2-tail test the significance level is shared equally between the two tails, so the probability in one tail is compared with half the significance level.",
+        "ask": "How is a result judged in a 2-tail test?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:14Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0104",
+    "topic": "alevel-maths-o2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-o2-lp-the-critical-region-of-a-test",
+    "expected_seconds": 210,
+    "prompt": "A new treatment is claimed to be no better than chance, helping half of the patients who receive it. A doctor believes it helps more than half, and plans to give it to 11 patients. A 1-tail test at the 5% significance level tests H0: p = 1/2 against H1: p > 1/2, where p is the probability that a patient is helped. Under H0 the number helped is X ~ B(11, 1/2), and the critical region is X ≥ 9. Find the probability, under H0, that X falls in the critical region. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "67/2048", "form": "simplest_fraction" },
+    "verify": { "expression": "((11*10)/(2*1) + 11 + 1)*(1/2)^11" },
+    "marks": 4,
+    "hint": "Add P(X = 9), P(X = 10) and P(X = 11). Choosing which 9 patients are helped is the same as choosing which 2 are not.",
+    "explanation": "With p = 1/2 every arrangement of 11 patients has probability 1/2048. The numbers of ways are (11 × 10)/(2 × 1) = 55 for X = 9, 11 for X = 10 and 1 for X = 11. So P(X ≥ 9) = (55 + 11 + 1)/2048 = 67/2048, about 0.033. This is less than 0.05, so X ≥ 9 can be used as the critical region of a 5% test.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The critical region is the set of values of the test statistic for which the null hypothesis is rejected. It is chosen so that its probability under the null hypothesis is no more than the significance level.",
+        "ask": "How is the critical region of a test chosen?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:15Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0105",
+    "topic": "alevel-maths-o2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o2-lp-the-critical-region-of-a-test",
+    "expected_seconds": 190,
+    "prompt": "A website claims that half of its visitors click on an advert. The advertiser believes that fewer than half do, and will observe a random sample of 7 visitors. A 1-tail test at the 5% significance level tests H0: p = 1/2 against H1: p < 1/2, where p is the probability that a visitor clicks. Under H0 the number who click is X ~ B(7, 1/2). The advertiser considers X ≤ 1 as a critical region. Find P(X ≤ 1) under H0. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "1/16", "form": "simplest_fraction" },
+    "verify": { "expression": "(1 + 7)*(1/2)^7" },
+    "marks": 4,
+    "hint": "Add P(X = 0) and P(X = 1) with p = 1/2. Then think about whether the answer is small enough for a 5% test.",
+    "explanation": "With p = 1/2 every arrangement of 7 visitors has probability (1/2)⁷ = 1/128. There is 1 way for X = 0 and 7 ways for X = 1, so P(X ≤ 1) = 8/128 = 1/16 = 0.0625. This is more than 0.05, so X ≤ 1 is too large to be the critical region of a 5% test; the critical region would have to be X = 0 only, with probability 1/128.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The critical region is the set of values of the test statistic for which the null hypothesis is rejected. It is chosen so that its probability under the null hypothesis is no more than the significance level.",
+        "ask": "How is the critical region of a test chosen?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:17Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0106",
+    "topic": "alevel-maths-o2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-o2-lp-the-critical-region-of-a-test",
+    "expected_seconds": 230,
+    "prompt": "A game claims that a player wins a prize on a quarter of all goes. A player believes that the true figure is higher, and plays 6 goes whose outcomes are independent. A 1-tail test at the 5% significance level tests H0: p = 1/4 against H1: p > 1/4, where p is the probability of winning a prize on one go. Under H0 the number of prizes is X ~ B(6, 1/4), and the critical region is X ≥ 4. Find the probability, under H0, that X falls in the critical region. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "77/2048", "form": "simplest_fraction" },
+    "verify": { "expression": "(6*5)/(2*1)*(1/4)^4*(3/4)^2 + 6*(1/4)^5*(3/4) + (1/4)^6" },
+    "marks": 5,
+    "hint": "Add P(X = 4), P(X = 5) and P(X = 6) with p = 1/4. It helps to write each one as a fraction over 4⁶ = 4096.",
+    "explanation": "P(X = 4) = 15 × (1/4)⁴ × (3/4)² = 135/4096. P(X = 5) = 6 × (1/4)⁵ × (3/4) = 18/4096. P(X = 6) = (1/4)⁶ = 1/4096. So P(X ≥ 4) = (135 + 18 + 1)/4096 = 154/4096 = 77/2048, about 0.038. This is less than 0.05, so X ≥ 4 can be used as the critical region of a 5% test.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The critical region is the set of values of the test statistic for which the null hypothesis is rejected. It is chosen so that its probability under the null hypothesis is no more than the significance level.",
+        "ask": "How is the critical region of a test chosen?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:18Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0107",
+    "topic": "alevel-maths-o2",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-o2-lp-incorrectly-rejecting-the-null-hypothesis",
+    "expected_seconds": 150,
+    "prompt": "A 1-tail test at the 5% significance level tests H0: p = 1/2 against H1: p < 1/2, where p is the probability that a seed of a certain type germinates. 8 seeds are planted, so under H0 the number that germinate is X ~ B(8, 1/2). H0 will be rejected only if none of the 8 seeds germinates. Find the probability that this test incorrectly rejects H0. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "1/256", "form": "simplest_fraction" },
+    "verify": { "expression": "(1/2)^8" },
+    "marks": 3,
+    "hint": "H0 is rejected only when X = 0. Find the probability of that, using the value of p that H0 gives.",
+    "explanation": "The test incorrectly rejects H0 when H0 is correct and yet X = 0. Under H0, P(X = 0) = (1/2)⁸ = 1/256, about 0.004. So the actual significance level of this test is far below the 5% allowed. The critical region could be extended to include X = 1 while remaining within the 5% significance level.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The significance level of a test is the probability of incorrectly rejecting the null hypothesis: the probability that the result falls in the critical region when the null hypothesis is in fact correct.",
+        "ask": "What does the significance level of a test measure?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Understand that a sample is being used to make an inference about the population and appreciate that the significance level is the probability of incorrectly rejecting the null hypothesis",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:20Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0108",
+    "topic": "alevel-maths-o2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o2-lp-incorrectly-rejecting-the-null-hypothesis",
+    "expected_seconds": 200,
+    "prompt": "A 2-tail test at the 5% significance level tests H0: p = 1/2 against H1: p ≠ 1/2, where p is the probability that a spinner lands on red. The spinner is spun 10 times, so under H0 the number of reds is X ~ B(10, 1/2). H0 will be rejected if X ≤ 1 or X ≥ 9. Find the probability that this test incorrectly rejects H0. Give your answer as a fraction in its simplest form.",
+    "answer": { "value": "11/512", "form": "simplest_fraction" },
+    "verify": { "expression": "2*(1 + 10)*(1/2)^10" },
+    "marks": 4,
+    "hint": "Find the probability of each end of the critical region under H0. With p = 1/2 the two ends have the same probability.",
+    "explanation": "Under H0 every arrangement of 10 spins has probability 1/1024. The lower end, X ≤ 1, has 1 + 10 = 11 arrangements, and by symmetry so has the upper end, X ≥ 9. So the probability of incorrectly rejecting H0 is 22/1024 = 11/512, about 0.021: each tail has less than the 2.5% it is allowed.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The significance level of a test is the probability of incorrectly rejecting the null hypothesis: the probability that the result falls in the critical region when the null hypothesis is in fact correct.",
+        "ask": "What does the significance level of a test measure?"
+      },
+      {
+        "statement": "In a 2-tail test the significance level is shared equally between the two tails, so the probability in one tail is compared with half the significance level.",
+        "ask": "How is a result judged in a 2-tail test?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Understand that a sample is being used to make an inference about the population and appreciate that the significance level is the probability of incorrectly rejecting the null hypothesis",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:22Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0109",
+    "topic": "alevel-maths-o2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-o2-lp-incorrectly-rejecting-the-null-hypothesis",
+    "expected_seconds": 210,
+    "prompt": "A researcher plans to carry out a one-tailed test at the 5% significance level. The test is of H0: p = 0.1 against H1: p > 0.1, where p is the probability that a component is faulty. A random sample of 4 components is tested, so under H0 the number faulty is X ~ B(4, 0.1). The researcher proposes rejecting H0 if X ≥ 2. Find the probability that this test incorrectly rejects H0. Give your answer as a decimal.",
+    "answer": { "value": "0.0523" },
+    "verify": { "expression": "1 - 0.9^4 - 4*0.1*0.9^3" },
+    "marks": 4,
+    "hint": "It is quicker to find the probability of not rejecting H0, P(X = 0) + P(X = 1), and take it away from 1.",
+    "explanation": "Under H0, P(X = 0) = 0.9⁴ = 0.6561 and P(X = 1) = 4 × 0.1 × 0.9³ = 0.2916. So P(X ≥ 2) = 1 - 0.6561 - 0.2916 = 0.0523. This is the probability of incorrectly rejecting H0, and it is just above 0.05, so this rule does not quite give a test at the 5% level.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The significance level of a test is the probability of incorrectly rejecting the null hypothesis: the probability that the result falls in the critical region when the null hypothesis is in fact correct.",
+        "ask": "What does the significance level of a test measure?"
+      },
+      {
+        "statement": "If X ~ B(n, p), then P(X = r) = (number of ways of choosing which r of the n trials succeed) × p^r × (1 - p)^(n - r).",
+        "ask": "How is P(X = r) found for a binomial distribution?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Understand that a sample is being used to make an inference about the population and appreciate that the significance level is the probability of incorrectly rejecting the null hypothesis",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:23Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0110",
+    "topic": "alevel-maths-o2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o2-lp-interpreting-a-test-in-context",
+    "expected_seconds": 110,
+    "prompt": "A council claims that half of the voters in a town support a new plan. A campaigner believes that fewer than half do, and asks a random sample of 12 voters. A 1-tail test at the 5% significance level tests H0: p = 1/2 against H1: p < 1/2, where p is the probability that a voter supports the plan, and the critical region is X ≤ 2. In the sample, 2 voters support the plan. Which conclusion is correct?",
+    "options": [
+      "The sample proves that fewer than half of the voters in the town support the plan.",
+      "There is not enough evidence, at the 5% level, that fewer than half of the voters in the town support the plan.",
+      "There is evidence, at the 5% level, that more than half of the voters in the town support the plan.",
+      "There is evidence, at the 5% level, that fewer than half of the voters in the town support the plan."
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Is the observed value inside the critical region? Then say what that tells you about all the voters in the town, as evidence and not as proof.",
+    "explanation": "The observed value, 2, is in the critical region X ≤ 2, so H0 is rejected at the 5% level. In context: there is evidence, at the 5% level, that fewer than half of the voters in the town support the plan. The sample is used to make an inference about all the voters; it gives evidence, not proof.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The critical region is the set of values of the test statistic for which the null hypothesis is rejected. It is chosen so that its probability under the null hypothesis is no more than the significance level.",
+        "ask": "How is the critical region of a test chosen?"
+      },
+      {
+        "statement": "A hypothesis test uses a sample to make an inference about a population. Its conclusion is a statement about evidence, in context: there is, or is not, enough evidence at the stated level to reject the null hypothesis. Not rejecting the null hypothesis does not show that it is correct.",
+        "ask": "How should the conclusion of a hypothesis test be worded?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:25Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0111",
+    "topic": "alevel-maths-o2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o2-lp-interpreting-a-test-in-context",
+    "expected_seconds": 110,
+    "prompt": "A footballer claims that she scores 80% of her penalties, and her coach believes that the true figure is lower. A 1-tail test at the 5% significance level, based on a sample of her penalties, gives a p-value of 0.09888. Which conclusion is correct?",
+    "options": [
+      "There is evidence, at the 5% level, that she scores fewer than 80% of her penalties.",
+      "There is not enough evidence, at the 5% level, that she scores fewer than 80% of her penalties.",
+      "The test shows that she scores exactly 80% of her penalties.",
+      "The test shows that her coach is wrong."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Compare the p-value with the significance level. If the null hypothesis is not rejected, what can and cannot be said?",
+    "explanation": "0.09888 is greater than 0.05, so H0 is not rejected. In context: there is not enough evidence, at the 5% level, that she scores fewer than 80% of her penalties. This does not show that her claim is right or that the coach is wrong: a small sample may simply not give enough evidence.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The p-value is the probability, calculated under the null hypothesis, of a result at least as extreme as the one observed. If it is less than the significance level, the null hypothesis is rejected.",
+        "ask": "What is a p-value, and how is it used?"
+      },
+      {
+        "statement": "A hypothesis test uses a sample to make an inference about a population. Its conclusion is a statement about evidence, in context: there is, or is not, enough evidence at the stated level to reject the null hypothesis. Not rejecting the null hypothesis does not show that it is correct.",
+        "ask": "How should the conclusion of a hypothesis test be worded?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:27Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-o2-0112",
+    "topic": "alevel-maths-o2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-o2-lp-interpreting-a-test-in-context",
+    "expected_seconds": 100,
+    "prompt": "A 1-tail test of a claim about a proportion is carried out at the 5% significance level, using a random sample from a population. What does the 5% significance level tell us about the test?",
+    "options": [
+      "The probability that the null hypothesis is correct is 5%.",
+      "The probability that the alternative hypothesis is correct is 95%.",
+      "The probability of rejecting the null hypothesis when it is in fact correct is at most 5%.",
+      "The sample contains 5% of the population."
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "hint": "The significance level is about one kind of mistake a test can make. Which mistake involves rejecting something?",
+    "explanation": "The significance level is the probability of incorrectly rejecting the null hypothesis: of the sample falling in the critical region even though the null hypothesis is correct. For a 5% test that probability is at most 5%. It is not the probability that either hypothesis is correct, and it has nothing to do with how much of the population is sampled.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference O2",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The significance level of a test is the probability of incorrectly rejecting the null hypothesis: the probability that the result falls in the critical region when the null hypothesis is in fact correct.",
+        "ask": "What does the significance level of a test measure?"
+      },
+      {
+        "statement": "A hypothesis test uses a sample to make an inference about a population. Its conclusion is a statement about evidence, in context: there is, or is not, enough evidence at the stated level to reject the null hypothesis. Not rejecting the null hypothesis does not show that it is correct.",
+        "ask": "How should the conclusion of a hypothesis test be worded?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+        "quote": "Understand that a sample is being used to make an inference about the population and appreciate that the significance level is the probability of incorrectly rejecting the null hypothesis",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-15",
+          "result": "pass",
+          "at": "2026-12-22T06:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O2); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked by this session (numerically with mpmath where the option is a value or a behaviour). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-22T06:23:29Z",
+          "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-15",
+          "at": "2026-12-22T09:49:54Z",
+          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q7's working and Q9's prompt in the owner's approved wording."
+        }
+      ]
+    }
+  }
+]

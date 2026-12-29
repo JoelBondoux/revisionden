@@ -15,8 +15,19 @@ describe('the bug button in the student app', () => {
     expect(row).toHaveClass('sound-header');
   });
 
-  it('still floats in the corner on focused screens, with room left below the page', async () => {
+  it("sits at the end of a lesson's own header row, so it never covers the question", async () => {
     renderRoute('/learn/daily');
+    await screen.findByRole('heading', { level: 1 });
+    // The lesson's header claims the row a tick after the heading (J14b), as Pip does.
+    await waitFor(() =>
+      expect(screen.getAllByRole('button', { name: 'Report a bug' })).toHaveLength(1),
+    );
+    expect(bugButton().closest('.lesson__top')).not.toBeNull();
+    expect(screen.getByRole('main')).not.toHaveClass('has-bug-button');
+  });
+
+  it('still floats in the corner on other focused screens, with room left below the page', async () => {
+    renderRoute('/review');
     await screen.findByRole('heading', { level: 1 });
     expect(bugButton().closest('main')).toBeNull();
     expect(screen.getByRole('main')).toHaveClass('has-bug-button');

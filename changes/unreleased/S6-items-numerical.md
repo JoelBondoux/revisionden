@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths numerical methods items (draft): 35 for Pure, numerical methods (DfE content references I1 to I4) in `content/items/alevel-maths/pure/numerical-methods/`, 11 learning points with at least 3 items each, every item with a hint, an explanation and a DfE citation. Quote check 35 of 35 exact. The maths engine checks all 19 numeric answers (`trapezium`, `newton_raphson`, `sequence`, `derivative`, or the value of an expression) and refused all 19 when each was made wrong. Newton-Raphson items are polynomial only until the engine has a numerical path. Blind answer, adversarial review and the fact-check stage were not run (no spend approved). No Pearson document was read or quoted.

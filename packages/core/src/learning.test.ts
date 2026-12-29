@@ -517,3 +517,61 @@ describe('also accepted answers with a note (F53, owner ruling)', () => {
     expect(mark(rounded, '-2.50').correct).toBe(false);
   });
 });
+
+describe('a unit typed with a plain digit for its power (F58)', () => {
+  it('marks "68 cm3" right for 68 cm³ and "68 cm2" wrong', () => {
+    const key = { value: '68', unit: 'cm³' };
+    expect(markNumeric(key, '68 cm3').correct).toBe(true);
+    expect(markNumeric(key, '68 cm2').correct).toBe(false);
+    expect(markNumeric(key, '683').correct).toBe(false);
+  });
+});
+
+describe('the ends of a tolerance', () => {
+  // In floating point 9.8 - 9.6 is very slightly more than 0.2, so the end itself was marked wrong.
+  it.each([
+    ['9.8', 0.2, '9.6', '10'],
+    ['0.3', 0.1, '0.2', '0.4'],
+    ['5.6', 1.1, '4.5', '6.7'],
+  ])('%s ± %s accepts both ends', (value, tolerance, low, high) => {
+    for (const typed of [low, high])
+      expect(markNumeric({ value, tolerance }, typed).correct, typed).toBe(true);
+  });
+
+  it('still marks a value just past either end wrong', () => {
+    for (const typed of ['9.59', '9.599', '10.001', '10.01'])
+      expect(markNumeric({ value: '9.8', tolerance: 0.2 }, typed).correct, typed).toBe(false);
+  });
+});
+
+describe('bearings and their three figures (owner ruling 2026-12-29)', () => {
+  const bearing: NumericKey = { value: '35', unit: '°', bearing: true };
+
+  it('marks a bearing written with three figures right, with no note', () => {
+    for (const answer of ['035', '035°', '035 degrees']) {
+      expect(markNumeric(bearing, answer), answer).toEqual({ correct: true, score: 1 });
+    }
+    expect(markNumeric({ ...bearing, value: '250' }, '250')).toEqual({ correct: true, score: 1 });
+  });
+
+  it('marks it right without the leading zero too, with a note that teaches the zero', () => {
+    for (const answer of ['35', '35°', '35.']) {
+      expect(markNumeric(bearing, answer), answer).toEqual({
+        correct: true,
+        score: 1,
+        note: 'Bearings are written with three figures, so write 035°.',
+      });
+    }
+    expect(markNumeric({ ...bearing, value: '5' }, '5').note).toMatch('005°');
+  });
+
+  it('keeps a wrong bearing wrong, with no note', () => {
+    for (const answer of ['350', '0.35', '215', '']) {
+      expect(markNumeric(bearing, answer), answer).toEqual({ correct: false, score: 0 });
+    }
+  });
+
+  it('adds no note to an angle that is not a bearing', () => {
+    expect(markNumeric({ value: '35', unit: '°' }, '35')).toEqual({ correct: true, score: 1 });
+  });
+});

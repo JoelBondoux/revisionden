@@ -1,0 +1,180 @@
+[
+  {
+    "id": "gcse-physics-7-5-1-t-transformer-turns-find-secondary-turns-01",
+    "topic": "gcse-physics-7-5-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-5-1-lp-transformer-turns-rearrange",
+    "expected_seconds": 120,
+    "prompt": "An engineer is designing a transformer to change a potential difference of 320 V into one of 15 V. The primary coil will have 1600 turns. Calculate the number of turns the secondary coil needs. Give your answer in turns.",
+    "look_alike": "transformer-turns-four-ways",
+    "answer": { "value": "75", "unit": "turns" },
+    "verify": { "expression": "15 * 1600 / 320" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 15 × 1600 ÷ 320", "A1 for 75"],
+    "hint": "Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make number of turns in secondary coil the subject.",
+    "explanation": "Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so number of turns in secondary coil = potential difference across secondary coil × number of turns in primary coil ÷ potential difference across primary coil = 15 × 1600 ÷ 320 = 75 turns.",
+    "relies_on": ["gcse-physics-result-transformer-turns"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "apply the equations linking the p.d.s and numbers of turns in the two coils of a transformer, to the currents and the power transfer involved, and relate these to the advantages of power transmission at high voltages (1c, 3b, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-7-5-1-transformer-turns-find-secondary-turns",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-7-5-1-transformer-turns-find-secondary-turns v1",
+          "at": "2026-12-23T00:43:09Z",
+          "notes": "Generated from template gcse-physics-7-5-1-transformer-turns-find-secondary-turns (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T00:43:09Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T00:43:42Z",
+          "notes": "citation 1: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T01:24:30Z",
+          "notes": "The owner was sent all 24 transformer and gas questions, each with its answer and working, and approved them, classing transformer power as Higher in separate Physics and Combined Science, transformer turns as Higher in separate Physics only, and gas pressure and volume as both tiers of separate Physics only. Wording unchanged since."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-7-5-1-t-transformer-turns-find-secondary-turns-02",
+    "topic": "gcse-physics-7-5-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-7-5-1-lp-transformer-turns-rearrange",
+    "expected_seconds": 120,
+    "prompt": "An engineer is designing a transformer to change a potential difference of 600 V into one of 15 V. The primary coil will have 1200 turns. Calculate the number of turns the secondary coil needs. Give your answer in turns.",
+    "look_alike": "transformer-turns-four-ways",
+    "answer": { "value": "30", "unit": "turns" },
+    "verify": { "expression": "15 * 1200 / 600" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 15 × 1200 ÷ 600", "A1 for 30"],
+    "hint": "Use the equation potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, then rearrange it to make number of turns in secondary coil the subject.",
+    "explanation": "Potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil, so number of turns in secondary coil = potential difference across secondary coil × number of turns in primary coil ÷ potential difference across primary coil = 15 × 1200 ÷ 600 = 30 turns.",
+    "relies_on": ["gcse-physics-result-transformer-turns"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P7.5.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Magnetism and electromagnetism (page 42)",
+        "quote": "apply the equations linking the p.d.s and numbers of turns in the two coils of a transformer, to the currents and the power transfer involved, and relate these to the advantages of power transmission at high voltages (1c, 3b, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (b) (page 47)",
+        "quote": "potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-7-5-1-transformer-turns-find-secondary-turns",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-7-5-1-transformer-turns-find-secondary-turns v1",
+          "at": "2026-12-23T00:43:09Z",
+          "notes": "Generated from template gcse-physics-7-5-1-transformer-turns-find-secondary-turns (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-23T00:43:09Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T00:43:44Z",
+          "notes": "citation 1: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-23",
+          "at": "2026-12-23T01:24:30Z",
+          "notes": "The owner was sent all 24 transformer and gas questions, each with its answer and working, and approved them, classing transformer power as Higher in separate Physics and Combined Science, transformer turns as Higher in separate Physics only, and gas pressure and volume as both tiers of separate Physics only. Wording unchanged since."
+        }
+      ]
+    }
+  }
+]

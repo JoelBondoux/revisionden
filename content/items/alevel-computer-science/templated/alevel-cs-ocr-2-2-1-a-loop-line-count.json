@@ -82,6 +82,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-16T01:04:46Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the line runs that many times, and the values the explanation says its variable takes are the ones it takes."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "The owner read all 14 questions of the 2.2.1(a) 'branch boundary' and 'loop line count' templates, with their programs, answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -169,6 +177,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-16T01:04:46Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the line runs that many times, and the values the explanation says its variable takes are the ones it takes."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "The owner read all 14 questions of the 2.2.1(a) 'branch boundary' and 'loop line count' templates, with their programs, answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -256,6 +272,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-16T01:04:46Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the line runs that many times, and the values the explanation says its variable takes are the ones it takes."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "The owner read all 14 questions of the 2.2.1(a) 'branch boundary' and 'loop line count' templates, with their programs, answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -343,6 +367,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-16T01:04:46Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the line runs that many times, and the values the explanation says its variable takes are the ones it takes."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "The owner read all 14 questions of the 2.2.1(a) 'branch boundary' and 'loop line count' templates, with their programs, answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -430,6 +462,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-16T01:04:46Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the line runs that many times, and the values the explanation says its variable takes are the ones it takes."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "The owner read all 14 questions of the 2.2.1(a) 'branch boundary' and 'loop line count' templates, with their programs, answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -517,6 +557,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-16T01:04:46Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the line runs that many times, and the values the explanation says its variable takes are the ones it takes."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "The owner read all 14 questions of the 2.2.1(a) 'branch boundary' and 'loop line count' templates, with their programs, answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }
@@ -604,6 +652,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-16T01:04:46Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the line runs that many times, and the values the explanation says its variable takes are the ones it takes."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T23:34:15.724Z",
+          "notes": "The owner read all 14 questions of the 2.2.1(a) 'branch boundary' and 'loop line count' templates, with their programs, answers and explanations, and approved them. Wording unchanged since the owner read it."
         }
       ]
     }

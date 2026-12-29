@@ -107,3 +107,77 @@ describe('GCSE physics braking items, as a student types the answer', () => {
     expect(right(distance!, typed)).toBe(false);
   });
 });
+
+// The same ruling for a car that slows down without stopping.
+describe('GCSE physics slowing-down items, as a student types the answer', () => {
+  const items = load('gcse-physics-3-4-4-slowing-down-find-deceleration');
+  const velocity = load('gcse-physics-3-4-4-slowing-down-find-final-velocity')[0]!;
+
+  it('has five committed find-deceleration items', () => {
+    expect(items).toHaveLength(5);
+  });
+
+  it.each(items.map((item) => [item.answer.value, item] as const))(
+    'marks a deceleration of %s m/s² right, and its negative right with the note',
+    (value, item) => {
+      const note = `A deceleration is written as a positive number: ${value} m/s², not −${value} m/s².`;
+      expect(item.answer.also_accept).toEqual([{ value: `-${value}`, note }]);
+      expect(markNumeric(item.answer, value)).toEqual({ correct: true, score: 1 });
+      expect(markNumeric(item.answer, `-${value}`)).toEqual({ correct: true, score: 1, note });
+      expect(markNumeric(item.answer, `−${value} m/s²`)).toEqual({ correct: true, score: 1, note });
+      expect(right(item, `-${value}0`)).toBe(false);
+      expect(right(item, '0')).toBe(false);
+    },
+  );
+
+  it('marks a negative final velocity wrong', () => {
+    expect(velocity.answer.also_accept).toBeUndefined();
+    expect(right(velocity, velocity.answer.value)).toBe(true);
+    expect(right(velocity, `-${velocity.answer.value}`)).toBe(false);
+  });
+});
+
+// Transformers and gases: a number of turns is a count, so its "unit" is the word turns.
+describe('GCSE physics transformer and gas items, as a student types the answer', () => {
+  const first = (name: string) => load(name)[0]!;
+  const turns = first('gcse-physics-7-5-1-transformer-turns-find-secondary-turns');
+  const volts = load(
+    'gcse-physics-6-4-3-transformer-power-find-secondary-potential-difference',
+  ).find((item) => item.answer.value === '30000');
+  const pressure = first('gcse-physics-8-3-2-gas-pressure-volume-find-final-pressure');
+  const volume = first('gcse-physics-8-3-2-gas-pressure-volume-find-final-volume');
+
+  it.each(['75', '75.0', '75 turns', '75turns', '75 Turns'])(
+    'marks 75 turns right when typed as "%s"',
+    (typed) => {
+      expect(turns.answer).toEqual({ value: '75', unit: 'turns' });
+      expect(right(turns, typed)).toBe(true);
+    },
+  );
+
+  it.each(['30000', '30,000', '30 000', '30000 V', '30,000 volts'])(
+    'marks 30000 V right when typed as "%s"',
+    (typed) => {
+      expect(right(volts!, typed)).toBe(true);
+    },
+  );
+
+  it.each([' kPa', 'kPa', ''])('marks a pressure right when it ends with "%s"', (unit) => {
+    expect(right(pressure, `${pressure.answer.value}${unit}`)).toBe(true);
+  });
+
+  it.each([' cm³', 'cm³', ' cm3', ' cm^3', ''])(
+    'marks a volume right when it ends with "%s"',
+    (unit) => {
+      expect(right(volume, `${volume.answer.value}${unit}`)).toBe(true);
+    },
+  );
+
+  it('still marks another number, or another unit, wrong', () => {
+    expect(right(turns, '74')).toBe(false);
+    expect(right(turns, '-75')).toBe(false);
+    expect(right(volts!, '30 kPa')).toBe(false);
+    expect(right(pressure, `${pressure.answer.value} Pa`)).toBe(false);
+    expect(right(volume, `${volume.answer.value} cm²`)).toBe(false);
+  });
+});

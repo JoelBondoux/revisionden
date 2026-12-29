@@ -1240,6 +1240,157 @@ def _check_flip_flop(p, item):
     return [] if given == expected else [f"answer {given!r}, recomputed {expected!r}"]
 
 
+# ---- further forms on 1.4.3 (e) (lead 2026-12-15: toward 10 families), each its own family ----
+
+# adder-chain-carries: fixed pairs, one item each, chosen so the answers 0 to 4 all appear and no
+# answer is more than twice as common as another (lead, 2026-12-15).
+ADDER_PAIRS = (("0110", "0111"), ("1001", "0010"), ("1110", "0011"), ("1101", "1010"),
+               ("0111", "1001"), ("0101", "1101"), ("0101", "0110"))
+
+
+def _chain_text(a, b, steps) -> str:
+    names = ["rightmost adder", "second adder from the right", "third adder from the right",
+             "leftmost adder"]
+    parts = [f"the {n} adds {x} and {y} with carry in {c}: sum {s}, carry out {k}"
+             for n, (x, y, c, s, k) in zip(names, steps)]
+    count = sum(k for *_, k in steps)
+    return ("Working from the right, " + "; ".join(parts)
+            + f". So {_plural(count, 'adder')} {'gives' if count == 1 else 'give'} a carry out "
+            "of 1.")
+
+
+def _write_adder_chain(p):
+    a, b = ADDER_PAIRS[p["pair"]]
+    steps, carry = [], 0
+    for x, y in zip(reversed(a), reversed(b)):
+        s, k = logic.full_adder(int(x), int(y), carry)
+        steps.append((int(x), int(y), carry, s, k))
+        carry = k
+    count = sum(k for *_, k in steps)
+    return {
+        "prompt": f"Four full adders are chained to add the 4-bit numbers A = {a} and B = {b}: "
+                  "the rightmost adder adds the rightmost bits with carry in 0, and each adder's "
+                  "carry out is the carry in of the adder to its left. How many of the four "
+                  "adders give a carry out of 1?",
+        "answer": {"accepted": [str(count)]},
+        "hint": "Work from the right, one column at a time, passing each carry out to the next "
+                "adder as its carry in.",
+        "explanation": _chain_text(a, b, steps),
+    }
+
+
+def _check_adder_chain(p, item):
+    m = _match(r"Four full adders are chained to add the 4-bit numbers A = ([01]{4}) and B = "
+               r"([01]{4}): the rightmost adder adds the rightmost bits with carry in 0, and each "
+               r"adder's carry out is the carry in of the adder to its left\. How many of the "
+               r"four adders give a carry out of 1\?", item["prompt"])
+    a, b = m.groups()
+    # a second method: add the three bits in each column as numbers, not with the engine's gates
+    steps, carry = [], 0
+    for x, y in zip(reversed(a), reversed(b)):
+        total = int(x) + int(y) + carry
+        steps.append((int(x), int(y), carry, total % 2, total // 2))
+        carry = total // 2
+    count = sum(k for *_, k in steps)
+    errors = [] if item["answer"]["accepted"] == [str(count)] else [
+        f"answer {item['answer']['accepted']}, recomputed {count}"]
+    if item.get("explanation") != _chain_text(a, b, steps):
+        errors.append("the explanation's sums or carries are wrong")
+    return errors
+
+
+# flip-flop-timeline: D is a timeline; Q is stated before the first edge (lead, 2026-12-15), and
+# every timeline has a pulse of D that starts and ends between two rising edges.
+FLIP_EDGES = (2, 4, 6, 8)
+FLIP_TIMELINES = ((0, 0, (1.5, 4.5, 5.5, 7.5)), (1, 1, (0.5, 2.5, 3.5, 6.5)),
+                  (0, 1, (2.5, 6.5, 7.5)), (1, 0, (0.5, 1.5, 3.5, 5.5)),
+                  (0, 0, (3.5, 4.5, 5.5, 6.5)), (1, 1, (2.5, 3.5, 5.5)),
+                  (0, 1, (1.5, 4.5, 6.5, 7.5)))
+_FLIP_EXAMPLE = "0101"
+
+
+def _time(x: float) -> str:
+    return f"{x:g}"
+
+
+def _times_text(times) -> str:
+    texts = [_time(x) for x in times]
+    return ", ".join(texts[:-1]) + " and " + texts[-1] if len(texts) > 1 else texts[0]
+
+
+def _walk_d(d0, toggles):
+    """D at each rising edge, by walking the timeline from t = 0."""
+    values, d, pending = [], d0, sorted(toggles)
+    for edge in FLIP_EDGES:
+        while pending and pending[0] < edge:
+            d = 1 - d
+            pending.pop(0)
+        values.append(d)
+    return values
+
+
+def _hidden_pulses(toggles):
+    ordered = sorted(toggles)
+    return [(x, y) for x, y in zip(ordered, ordered[1:])
+            if not any(x < e < y for e in FLIP_EDGES)]
+
+
+def _timeline_text(q0, values, pulses) -> str:
+    at = [f"{v} at t = {e}" for v, e in zip(values, FLIP_EDGES)]
+    bits = "".join(map(str, values))
+    spans = [f"from t = {_time(x)} to t = {_time(y)}" for x, y in pulses]
+    pulse = (f"The pulse in D {spans[0]} starts and ends between two rising edges, so Q never "
+             "shows it." if len(spans) == 1 else
+             f"The pulses in D {', '.join(spans[:-1])} and {spans[-1]} each start and end between "
+             "two rising edges, so Q never shows them.")
+    return (f"Q is {q0} before the first edge. D is {', '.join(at[:3])} and {at[3]}, so Q is {bits[0]}, {bits[1]}, {bits[2]} and "
+            f"{bits[3]} just after the edges: {bits}. {pulse}")
+
+
+def _write_flip_timeline(p):
+    q0, d0, toggles = FLIP_TIMELINES[p["line"]]
+    values = _walk_d(d0, toggles)
+    return {
+        "prompt": f"Q of a D type flip-flop is {q0} before the first rising edge of the clock. "
+                  "The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes "
+                  "the value D has at that moment, and between rising edges Q holds its value. "
+                  f"D is {d0} at t = 0 and changes value only at t = {_times_text(toggles)}. What "
+                  "is Q just after each of the four rising edges? Give the four values as bits, "
+                  f"first edge first (for example {_FLIP_EXAMPLE}).",
+        "answer": {"accepted": ["".join(map(str, values))]},
+        "hint": "Find the value of D at each rising edge; changes of D between edges do not "
+                "matter on their own.",
+        "explanation": _timeline_text(q0, values, _hidden_pulses(toggles)),
+    }
+
+
+def _check_flip_timeline(p, item):
+    m = _match(r"Q of a D type flip-flop is ([01]) before the first rising edge of the clock\. "
+               r"The clock has rising edges at t = 2, 4, 6 and 8; at each rising edge Q takes the "
+               r"value D has at that moment, and between rising edges Q holds its value\. D is "
+               r"([01]) at t = 0 and changes value only at t = (.+)\. What is Q just after each of "
+               r"the four rising edges\? Give the four values as bits, first edge first \(for "
+               r"example (\d{4})\)\.", item["prompt"])
+    q0, d0 = int(m.group(1)), int(m.group(2))
+    toggles = [float(x) for x in re.split(r", | and ", m.group(3))]
+    if m.group(4) != _FLIP_EXAMPLE:
+        return ["the example in the question is not the stated format example"]
+    if any(x in FLIP_EDGES for x in toggles):
+        return ["D changes exactly on a rising edge"]
+    # a second method: D at an edge is its start value flipped once per earlier change
+    values = [d0 ^ (sum(x < e for x in toggles) % 2) for e in FLIP_EDGES]
+    pulses = _hidden_pulses(toggles)
+    if not pulses:
+        return ["no pulse of D falls between two rising edges"]
+    errors = [] if item["answer"]["accepted"] == ["".join(map(str, values))] else [
+        f"answer {item['answer']['accepted']}, recomputed {values}"]
+    if m.group(4) == item["answer"]["accepted"][0]:
+        errors.append("the example in the question is the answer")
+    if item.get("explanation") != _timeline_text(q0, values, pulses):
+        errors.append("the explanation's values of D or pulses are wrong")
+    return errors
+
+
 # ---- facts (decision 0009): rules the specification names but does not state ----
 
 def _fact(statement: str, ask: str) -> dict:
@@ -1322,6 +1473,12 @@ ESTABLISHED = {
                        "output the explanation gives is right.",
     "full-adder": "the answer is that output of the three input bits, by binary arithmetic.",
     "d-type-flip-flop": "the answer follows from simulating Q at each rising edge.",
+    "adder-chain-carries": "the answer is the number of adders whose carry out is 1, and each "
+                           "adder's bits, carry in, sum and carry out the explanation gives are "
+                           "right.",
+    "flip-flop-timeline": "each bit of the answer is D at that rising edge, D holds no pulse that "
+                          "starts and ends between two rising edges unless the explanation names "
+                          "it, and every value of Q and D the explanation gives is right.",
     "rule-apply": "the marked option, and no other option, has the same truth table as the given "
                   "expression.",
     "rule-wrong-row": "exactly one combination of the other two letters makes the two "
@@ -1345,6 +1502,8 @@ METHOD["gate-circuit-output"] = "working each gate out in turn with Python's own
 METHOD["boolean-which-row"] = "the sentence's own rule, applied to each option's row"
 METHOD["gate-find-input"] = "working each gate out in turn with Python's own bit operators"
 METHOD["d-type-flip-flop"] = "simulating the flip-flop edge by edge"
+METHOD["adder-chain-carries"] = "adding the three bits in each column as numbers"
+METHOD["flip-flop-timeline"] = "counting the changes of D before each rising edge"
 METHOD["kmap-fewest-groups"] = (f"{_AST}, and a search of every set of valid groups for the "
                                 "fewest that cover the 1s")
 METHOD["kmap-group-term"] = f"{_AST}, and a check of the named cells against every valid group"
@@ -1456,6 +1615,12 @@ TEMPLATES = [
     _t("d-type-flip-flop", "e", _write_flip_flop, _check_flip_flop,
        [IntParam("d", 0, 15), IntParam("q0", 0, 1), IntParam("ask", 1, 2), IntParam("k", 1, 4)],
        seconds=90, kind="short_answer", facts=(FLIP_FLOP,)),
+    _t("adder-chain-carries", "e", _write_adder_chain, _check_adder_chain,
+       [IntParam("pair", 0, len(ADDER_PAIRS) - 1)],
+       seconds=150, kind="short_answer", facts=(FULL_ADDER,)),
+    _t("flip-flop-timeline", "e", _write_flip_timeline, _check_flip_timeline,
+       [IntParam("line", 0, len(FLIP_TIMELINES) - 1)],
+       seconds=120, kind="short_answer", facts=(FLIP_FLOP,)),
 ]
 
 # Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
@@ -1475,4 +1640,8 @@ LOOK_ALIKE = {
 
     # 1.4.3 (d)
     "cs-gate-find-input": ("gate-find-input",),
+
+    # 1.4.3 (e)
+    "cs-adder-chain-carries": ("adder-chain-carries",),
+    "cs-flip-flop-timeline": ("flip-flop-timeline",),
 }

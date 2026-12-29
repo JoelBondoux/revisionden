@@ -402,3 +402,9 @@ python -m pytest -q          # includes the 90% line and branch coverage gate
 uvicorn app.main:app --reload
 ./smoke-test.sh              # builds the Docker image and checks /health and /check-working
 ```
+
+The image's base is the official `python:3.13-slim` pulled through Google's Docker Hub mirror
+(`mirror.gcr.io/library/python`) and pinned by digest (F55), because Docker Hub refuses anonymous
+pulls from CI runners. To move to a newer base, read the `docker-content-digest` header of
+`https://mirror.gcr.io/v2/library/python/manifests/3.13-slim` (Accept: OCI image index) and update
+the `FROM` line; `scripts/maths-dockerfile.test.mjs` checks the base is never a bare Docker Hub name.

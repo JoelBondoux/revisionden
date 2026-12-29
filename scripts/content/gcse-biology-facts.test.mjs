@@ -1,6 +1,9 @@
-// The real GCSE Biology fact table (S8): 171 rows, reviewed by the owner in three batches
+// The real GCSE Biology fact table (S8): 236 rows. The first 171 were reviewed by the owner in three batches
 // and model-checked on 2026-12-09 (docs/drafts/biology-fact-rows-model-check.md). The owner's
-// approvals were recorded by the lead on 2026-12-09, never by a build session: 139 rows are
+// approvals were recorded by the lead on 2026-12-09, never by a build session. Nine rows were
+// added and two reworded on 2026-12-28 from the owner's reviews of the question sets, and 26 more
+// (the nervous system, reflexes, the eye and photosynthesis) later that day. Another 28 (light
+// in the eye, photosynthesis, the brain, hormones and homeostasis) and two (percentiles and the inverse square law) came on 2026-12-29: 204 rows are
 // verified; the 28 held NHS-cited rows and the four USGS rows stay draft.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,6 +13,14 @@ import { loadContent, validateContent } from './validate.mjs';
 import { factHash, quotesHash, usableFactRows } from './fact-tables.mjs';
 
 const USGS_ROWS = [100, 107, 108, 109];
+// Reworded after they were verified, so they are at version 2.
+const REWORDED_ROWS = [51, 53];
+// Added or reworded on 2026-12-28 and 2026-12-29; Gemini was asked by hand in its own app, not through the tool.
+const ASKED_BY_HAND = [
+  51, 53, 177, 178, 179, 180, 181, 182, 183, 184, 185, 190, 191, 192, 193, 194, 195, 196, 198, 199,
+  200, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220,
+  221, 223, 224, 225, 226, 227, 228, 231, 233, 237, 239,
+];
 
 const CONTENT = join(dirname(fileURLToPath(import.meta.url)), '../../content');
 const content = await loadContent(CONTENT);
@@ -30,6 +41,7 @@ const PERMITTED = [
   'training.seer.cancer.gov',
   'www.usgs.gov',
   'www.niddk.nih.gov',
+  'science.gsfc.nasa.gov',
 ];
 
 test('the biology fact table is valid content', async () => {
@@ -37,15 +49,15 @@ test('the biology fact table is valid content', async () => {
   assert.deepEqual(await validateContent(content, {}), []);
 });
 
-test('it has 171 rows: 12 stated by the DfE, 41 by another official source, 118 curriculum-cited', () => {
-  assert.equal(rows.length, 171);
+test('it has 236 rows: 12 stated by the DfE, 58 by another official source, 166 curriculum-cited', () => {
+  assert.equal(rows.length, 236);
   assert.deepEqual(
     count(rows, (r) => r.source_route),
-    { official: 41, curriculum: 118, dfe: 12 },
+    { official: 58, curriculum: 166, dfe: 12 },
   );
   assert.deepEqual(
     count(rows, (r) => r.tier),
-    { foundation: 163, higher: 8 },
+    { foundation: 215, higher: 21 },
   );
 });
 
@@ -56,11 +68,11 @@ test("every row carries the owner's approval of its present wording, recorded by
     assert.equal(approvals[0].result, 'pass', r.id);
     assert.equal(approvals[0].tool, 'human:owner', r.id);
     assert.equal(approvals[0].statement_sha256, factHash(r.statement), r.id);
-    assert.equal(r.verification.version, 1, r.id);
+    assert.equal(r.verification.version, REWORDED_ROWS.includes(r.draft_row) ? 2 : 1, r.id);
   }
 });
 
-test('139 rows are verified; the 28 held NHS rows and the four USGS rows stay draft and unusable', () => {
+test('204 rows are verified; the 28 held NHS rows and the four USGS rows stay draft and unusable', () => {
   const draft = rows.filter((r) => r.verification.status === 'draft');
   assert.deepEqual(
     draft.map((r) => r.draft_row),
@@ -68,7 +80,7 @@ test('139 rows are verified; the 28 held NHS rows and the four USGS rows stay dr
   );
   assert.equal(draft.length, 32);
   const verified = rows.filter((r) => r.verification.status === 'verified');
-  assert.equal(verified.length, 139);
+  assert.equal(verified.length, 204);
   assert.deepEqual(
     // Only this table: other subjects' fact tables have their own tests.
     usableFactRows({ factTables: [table] }).map((r) => r.id),
@@ -78,9 +90,9 @@ test('139 rows are verified; the 28 held NHS rows and the four USGS rows stay dr
 
 test('each row keeps the number the owner read it under, and the five dropped rows are not here', () => {
   const numbers = rows.map((r) => r.draft_row);
-  assert.equal(new Set(numbers).size, 171);
+  assert.equal(new Set(numbers).size, 236);
   for (const dropped of [9, 64, 67, 121, 122]) assert.ok(!numbers.includes(dropped), `${dropped}`);
-  assert.ok(numbers.every((n) => n >= 1 && n <= 176));
+  assert.ok(numbers.every((n) => n >= 1 && n <= 241));
   for (const r of rows) {
     assert.ok(r.id.startsWith(`${r.topic.replace('gcse-biology-', 'gcse-biology-fact-')}-`), r.id);
   }
@@ -101,6 +113,16 @@ test('every curriculum row has passed both model checks on its present wording a
       assert.ok(c.tool.startsWith(`${c.name.split(':')[1]}:`), r.id);
     }
   }
+});
+
+test('a check made by hand in the Gemini app says so', () => {
+  const byHand = rows.filter((r) =>
+    r.verification.checks.some((c) => c.tool === 'gemini:app-by-hand'),
+  );
+  assert.deepEqual(
+    byHand.map((r) => r.draft_row).sort((a, b) => a - b),
+    ASKED_BY_HAND,
+  );
 });
 
 test('every row has a quote check on its present quotes; only the four citing the USGS page failed', () => {
@@ -150,13 +172,31 @@ test('every citation is to a permitted source, and none is to an exam board', ()
   assert.doesNotMatch(JSON.stringify(table.data), /aqa|pearson|ocr\.org|oaknational|openstax/i);
 });
 
-test('the three rows that were re-cited or reworded keep their earlier version on record', () => {
+test('the rows that were re-cited or reworded keep their earlier version on record', () => {
   const changed = rows.filter((r) => r.superseded).map((r) => r.draft_row);
-  assert.deepEqual(changed, [12, 117, 138]);
+  assert.deepEqual(changed, [12, 51, 53, 117, 138]);
   const reworded = rows.find((r) => r.draft_row === 138);
   assert.equal(
     reworded.statement,
     'An antibody is specific: it works against one antigen and not against others.',
   );
   assert.match(reworded.superseded[0].statement, /one kind of pathogen/);
+});
+
+test('the eight questions that were waiting for a fact now rest on it', () => {
+  const waiting = {
+    '3-2-7-0103': '5-1-2-002',
+    '4-1-3-0101': '4-1-3-006',
+    '4-1-3-0102': '4-1-3-007',
+    '4-1-4-0103': '4-1-4-004',
+    '5-1-1-0102': '5-1-1-004',
+    '5-1-1-0103': '5-1-1-005',
+    '5-1-2-0101': '5-1-2-002',
+    '5-1-2-0103': '5-1-2-002',
+  };
+  const items = new Map(content.items.map((i) => [i.data.id, i.data]));
+  for (const [item, fact] of Object.entries(waiting)) {
+    const relies = items.get(`gcse-biology-${item}`).relies_on_facts;
+    assert.ok(relies.includes(`gcse-biology-fact-${fact}`), item);
+  }
 });

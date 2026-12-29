@@ -67,7 +67,9 @@ def test_braking_to_rest_is_asked_three_ways():
 def test_the_braking_templates_come_last_in_the_physics_course_with_their_own_ids():
     before = (list(TWO_FACTOR) + list(THREE_FACTOR) + list(SQUARED) + list(MOTION)
               + list(WHOLE_TEMPLATES))
-    assert list(COURSE.templates) == before + list(TEMPLATES)
+    # The slowing-down templates follow (their own test file checks the whole list).
+    full = before + list(TEMPLATES)
+    assert list(COURSE.templates)[:len(full)] == full
     assert not {t.id for t in TEMPLATES} & {t.id for t in before}
 
 

@@ -15,8 +15,8 @@
  * 6. Within a topic, due flashcards come before questions; flashcards not yet due are skipped.
  * 7. Look-alikes (F42). Items in one `group` (one template or learning point) are look-alikes: a
  *    topic gets one slot per kind before a second of any kind while other topics can fill the
- *    batch, and within a topic each kind comes once before any repeat, never back to back
- *    while another kind is left (`spreadLookAlikes`). Rule 5 always wins over this, and to keep
+ *    batch, and within a topic each kind comes once before any repeat, then as few of a kind
+ *    side by side as that allows (`spreadLookAlikes`). Rule 5 always wins over this, and to keep
  *    two look-alike cards apart a question may go between them (otherwise rule 6 holds).
  */
 import { arrangeApart, spreadLookAlikes } from './look-alikes';
@@ -156,7 +156,7 @@ function poolsByTopic(topics: readonly TopicState[], candidates: readonly Candid
     ...servable.filter((c) => c.kind === 'question'),
   ];
   for (const c of dueFirst) pools.get(c.topicId)?.push(c);
-  // F42: each kind once before any repeat, never back to back while another kind is left.
+  // F42: each kind once before any repeat, then as few of a kind side by side as that allows.
   for (const [topicId, pool] of pools) {
     const cards = pool.filter((c) => c.kind === 'flashcard');
     const questions = pool.filter((c) => c.kind === 'question');
