@@ -477,10 +477,23 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   owner approved on 2026-12-23; the DfE document names the laws but does not state them. Every
   question on DfE-P3.2.1 or P3.2.4 relies on them. That approval is recorded as a `human-approval`
   check on each, so both are verified. Do not reword them without the owner.
+- GCSE Physics light, colour and radiation (S8, 2026-12-29): 17 draft items in
+  `content/items/gcse-physics/light/` on leaves `gcse-physics-5-3-1` (6), `-5-4-1` (4), `-5-5-1` (3) and
+  `-5-5-2` (4, Higher only), all separate-only, reworked from pull request 1131.
+  The owner approved all 17 and the four definition results they rest on, on 2026-12-29; the definitions stay
+  drafts until the quote check has been run:
+  `gcse-physics-result-reflection-and-refraction`, `gcse-physics-result-convex-and-concave-lenses`,
+  `gcse-physics-result-colour-of-objects` and `gcse-physics-result-radiation-and-temperature`. The quote
+  checker still has to be run on them.
 - GCSE Physics scalars and vectors (S8, 2026-12-23): `gcse-physics-result-scalars-and-vectors` is a
   definition result (decision 0008) in the owner's exact words of 2026-12-23; the DfE document names
   the distinction but does not define it. The owner's sign-off is recorded as a `human-approval`
   check, so it is verified. Do not reword it without the owner.
+- GCSE Physics waves in matter (S8, 2026-12-29): 13 draft items in `content/items/gcse-physics/waves/` on
+  leaves `gcse-physics-4-1-1` (5), `-4-1-2` (4) and `-4-1-3` (4), all in Combined Science too, reworked from
+  pull request 1131. They rest on two more definition results, `gcse-physics-result-wave-quantities` and `gcse-physics-result-transverse-and-longitudinal`.
+  The owner approved all 13 and both definitions on 2026-12-29. The definitions stay drafts until the quote
+  checker has been run on them.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
   definition-route standard result: "When an object slows down, its acceleration in the direction
   it is moving is negative. Its deceleration is the size of that acceleration, written as a
@@ -490,6 +503,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   approved it as worded on 2026-12-15 (a `human-approval` check), so it is verified. The physics
   file is 29 results, all verified. Braking questions can now rely on it; marking of a negative
   deceleration follows the owner's ruling of 2026-12-15 (F53).
+- GCSE Physics circuits and mains (S8, 2026-12-29): 13 draft items in
+  `content/items/gcse-physics/circuits/` on leaves `gcse-physics-6-2-1` (5), `-6-3-1` (4) and `-6-3-2` (4),
+  all in Combined Science too, reworked from pull request 1131. The owner approved all 13 and the
+  three definition results behind them on 2026-12-29; the definitions stay drafts until the quote check has
+  been run: `gcse-physics-result-series-and-parallel`,
+  `gcse-physics-result-direct-and-alternating` and `gcse-physics-result-mains-wires`. The quote checker still
+  has to be run on them.
 - GCSE Physics braking questions (S8, 2026-12-15): a car that brakes to rest with uniform
   deceleration, from `services/maths/app/templates/gcse_physics_braking.py` on leaf
   `gcse-physics-3-4-4`, relying on `gcse-physics-result-uniform-acceleration` and
@@ -512,6 +532,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `answer.also_accept` lists its negative with that note; no question asks for a magnitude or
   size. `packages/core/src/s8-physics-marking.test.ts` pins it: 4 right with no note, −4
   right with the note, a negative distance wrong.
+- GCSE Physics magnetism (S8, 2026-12-29): 12 draft items in `content/items/gcse-physics/magnetism/` on
+  leaves `gcse-physics-7-1-1` (4), `-7-2-3` (4, Higher only) and `-7-3-2` (4, Higher only, separate-only),
+  reworked from pull request 1131. The owner approved all 12 and the three definition results behind them
+  on 2026-12-29; the definitions stay drafts until the quote check has been run: `gcse-physics-result-magnets`, `gcse-physics-result-motor-effect` and
+  `gcse-physics-result-transformers`. The quote checker still has to be run on them.
 - GCSE Physics slowing-down questions (S8, 2026-12-15): a car that slows from one velocity to
   another without stopping, from `services/maths/app/templates/gcse_physics_slowing.py` on
   leaf `gcse-physics-3-4-4`, relying on `gcse-physics-result-uniform-acceleration` and
@@ -523,6 +548,14 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   braking rules apply, and (lead, 2026-12-15) no question uses an (initial velocity,
   deceleration) pair that a braking item uses. The owner approved all 15 on 2026-12-16 (a `human-approval` check on each);
   they stay draft until the rest of the verification pipeline runs.
+- GCSE Physics pressure and particles (S8, 2026-12-29): 15 draft items in
+  `content/items/gcse-physics/pressure-and-particles/` on DfE-P2.3.2 (3, separate-only), 2.3.3 (5, Higher
+  and separate-only), 8.2.2 (4), 8.2.3 (3), reworked from pull request 1131. The owner approved all 15
+  and the four definition results behind them on 2026-12-29; the definitions stay drafts until the quote
+  check has been run:
+  `gcse-physics-result-atmospheric-pressure`, `gcse-physics-result-liquid-pressure-and-floating`,
+  `gcse-physics-result-heat-capacity-and-latent-heat`, `gcse-physics-result-gas-temperature-and-pressure`.
+  The quote checker still has to be run on them.
 - GCSE Physics speeding up, find the initial velocity (S8, 2026-12-16): a fourth way of asking
   in the family `speeding-up-three-ways` (the name is historical and kept so the fifteen
   approved items are untouched): 1 template, 5 draft items (the owner approved all 5 on
@@ -534,12 +567,24 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   slowing-down item. Two approved items of the family share their numbers (find-distance-03
   and find-final-velocity-03: 3 m/s, 7 m/s, 5 m/s², 4 m); they predate the rule and are left
   as approved.
+- GCSE Physics atoms and radioactivity (S8, 2026-12-29): 14 draft items in
+  `content/items/gcse-physics/atoms-and-radioactivity/` on DfE-P9.1.4 (4), 9.2.5 (4), 9.2.6 (3), 9.5.2 (3,
+  Higher only), reworked from pull request 1131. The owner approved all 14 and the three definition
+  results behind them on 2026-12-29; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-penetration-of-radiation`,
+  `gcse-physics-result-contamination-and-irradiation`, `gcse-physics-result-half-life-and-activity`. The
+  quote checker still has to be run on them.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
   question gives the field strength as a whole number of N/kg for "a planet's surface"; no real
   planet is named, because a planet's value would be a new fact needing its own source. The
   units checker knows `gravitational_field_strength` (N/kg, the same dimension as acceleration).
+- GCSE Physics space (S8, 2026-12-29): 13 draft items in `content/items/gcse-physics/space/` on DfE-P10.1.2
+  (4, Higher only), 10.1.3 (4), 10.2.1 (5), reworked from pull request 1131. The owner approved all 13
+  and the three definition results behind them on 2026-12-29; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-circular-orbits`, `gcse-physics-result-life-of-a-stable-star`,
+  `gcse-physics-result-red-shift-and-the-big-bang`. The quote checker still has to be run on them.
 - GCSE Physics efficiency questions (S8, 2026-12-15): efficiency = output energy transfer ÷
   input energy transfer on leaf `gcse-physics-1-2-4`, asked three ways (3 templates, 15 draft
   items, family `efficiency-three-ways`), relying on `gcse-physics-result-efficiency`. The
@@ -627,6 +672,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `content/items/gcse-physics/motion/` on leaves `gcse-physics-3-1-1` (3) and `-3-1-3` (3, Higher).
     The owner approved all 6 on 2026-12-27, a `human-approval` check on each; they stay draft until
     the rest of the verification pipeline runs. With these, 40 of the 123 physics leaves have questions.
+    On 2026-12-29 the owner asked for compass directions to be taken out of the two orbit questions
+    (`-3-1-3-0102` and `-0103`): there is no north in space. 0102 now asks for up, down, left or
+    right on its diagram. The owner approved the new wording and diagrams the same day.
   - Set 4b, describing motion: 12 draft items in `content/items/gcse-physics/motion/` on leaves
     `gcse-physics-3-1-2` (6), `-3-1-4` (3) and `-3-4-1` (3). The owner approved all 12 on
     2026-12-29, a `human-approval` check on each; they stay draft until the rest of the verification
@@ -1220,7 +1268,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and adversarial review do not see diagrams yet, so a question must be answerable without one, and
   A-Level Maths L1 and L2 still wait. GCSE Maths Higher has 29 (2026-12-29): 24 in Geometry (G3, G10,
   G15 to G20, G22, G23, G25), three in Algebra (A9, A15, A16) and two in Statistics (S3, S4), all
-  drafts.
+  drafts. GCSE Biology has seven, also drafts: osmosis, root hair cell, guard cells, antimicrobial
+  discs, reflex arc, long sight and a variegated leaf. Leaf parts keep their real colours in every
+  look (`d-green`, `d-white`).
 - Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
@@ -2154,6 +2204,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - Numeric answers read standard form (`6.4 × 10^8`, `6.4x10⁸`, `6.4e8`) by value; a standard form
   answer key needs proper standard form back (1 ≤ a < 10), and the validator sends the engine the
   plain value (S2, rule in PRODUCT_RULES "Learning loop").
+- A decimal typed without its leading zero counts (Joel, 2026-12-29): `.45` is `0.45` in numeric
+  and short answers and in worked maths; rounding and form rules still apply.
 - One full stop at the end of a typed short or numeric answer is ignored when marking (F59,
   `packages/core/src/learning.ts`).
 - Typed short answers (F6, `packages/core/src/answer-normalise.ts`; rules in PRODUCT_RULES

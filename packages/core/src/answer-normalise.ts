@@ -8,6 +8,7 @@
  *   multiply sign, dropped unless it sits between two numbers or before a sign (`3n*-2`); ÷ is /; superscripts are ^;
  *   ≤ and ≥ are <= and >=; √, sqrt and sqrt( ) are the same; "and" and ; separate a list like ,;
  *   outer set braces around a whole list are optional (`{4, 5, 6}` is `4, 5, 6`; F23).
+ *   a decimal may leave out its leading zero (`.5` is `0.5`), but not after a digit or a letter.
  * - Only when the item says order does not matter (`any_order`): a list of values in any order,
  *   but each item exactly as written (F23: `HT` and `TH` are different outcomes in a list); a
  *   single answer may write products and sums in any order (signs stay with their terms) and an
@@ -83,11 +84,12 @@ export function normaliseAnswer(text: string, options: AnswerOptions = {}): stri
     .replace(/÷/g, '/')
     .replace(/[×·⋅]/g, '*')
     .replace(/√/g, 'sqrt')
-    .replace(/(\d)\s+x\s+(?=\d)/g, '$1*')
+    .replace(/(\d)\s+x\s+(?=\.?\d)/g, '$1*')
     .replace(/\s+and\s+/g, ',')
     .replace(/\s+/g, '')
     .replace(/(\d)and(?=[a-z])/g, '$1,')
     .replace(/;/g, ',')
+    .replace(/(^|sqrt|[-+*/^(,=<>{:£])\.(?=\d)/g, '$10.')
     .replace(/sqrt\(([a-z0-9.]+)\)/g, 'sqrt$1')
     .replace(/\*/g, (sign, at: number, all: string) =>
       (/\d/.test(all[at - 1] ?? '') && /\d/.test(all[at + 1] ?? '')) ||

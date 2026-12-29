@@ -232,7 +232,7 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
   const results = file.data.results.filter((r) => r.route === 'quote');
   assert.equal(results.length, 28);
   assert.equal(new Set(results.map((r) => r.id)).size, 28);
-  assert.equal(file.data.results.length, 32, '28 equations and four definitions');
+  assert.equal(file.data.results.length, 54, '28 equations and twenty-six definitions');
   const lists = { a: 0, b: 0 };
   for (const r of results) {
     assert.match(r.id, /^gcse-physics-result-[a-z0-9-]+$/);
