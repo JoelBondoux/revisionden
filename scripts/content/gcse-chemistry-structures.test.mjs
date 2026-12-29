@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'structures and states',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-chemistry-2-1-1': 3,
     'gcse-chemistry-2-1-2': 3,

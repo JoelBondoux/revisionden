@@ -505,7 +505,7 @@ compounds, simple molecules and metals). They replace six drafts from pull reque
 
 **15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/structures/`:
 DfE-C2.1.1, 2.1.2 (Higher), 2.3.1, 2.3.3 and 2.4.2 (separate Chemistry only), three each. They replace
-five drafts from pull request 1131. The owner has not read them yet. Sourced as chemistry set 1, with
+five drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
 the same checks still to run.
 
 - DfE-C2.3.1 states that carbon can form four covalent bonds, so its questions rest on that line alone.

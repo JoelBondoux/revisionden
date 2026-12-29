@@ -51,6 +51,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T18:35:03Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:42:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 4 with its facts: all 15 questions, shown in full with answers, hints and explanations."
         }
       ]
     }
@@ -107,6 +115,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T18:35:03Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:42:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 4 with its facts: all 15 questions, shown in full with answers, hints and explanations."
         }
       ]
     }
@@ -163,6 +179,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T18:35:03Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:42:57Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 4 with its facts: all 15 questions, shown in full with answers, hints and explanations."
         }
       ]
     }
