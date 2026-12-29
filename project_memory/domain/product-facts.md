@@ -427,7 +427,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
   exactly, none on a rounding boundary). A template can set its own `count` of items.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 56
-  draft rows behind the hand-written questions (31 to 94, approved by the owner, model and quote checks still to run, and 95 to 104, not approved yet) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
+  draft rows behind the hand-written questions (31 to 94, approved by the owner, model and quote checks still to run, and 95 to 109, not approved yet) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
   `docs/drafts/chemistry-fact-rows.spend.json`) and the quote check of their DfE line. A thirtieth
   row, on hydrochloric acid, failed one model and was dropped by the owner. The owner approved rows 1-21 and 23-30 as worded (2026-12-10, recorded by the lead as a
@@ -637,6 +637,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   - Set 7, energy changes: 12 draft items in `content/items/gcse-chemistry/energy-changes/` on leaves
     `gcse-chemistry-4-1-1`, `-4-1-3`, `-4-1-4` (Higher) and `-4-3-1` (separate Chemistry only), three
     each, with fact rows 100 to 104. The owner has not approved either yet.
+  - Set 8, rates and equilibrium: 12 draft items in
+    `content/items/gcse-chemistry/rates-and-equilibrium/` on leaves `gcse-chemistry-5-1-4`, `-5-1-5`,
+    `-5-1-8` and `-5-2-2`, three each, with fact rows 105 to 109. The owner has not approved either yet.
 - GCSE Biology questions (lead, from 2026-12-27) are written by hand in small sets, some reworked from
   drafts made with another AI tool (pull request 1131, which is not merged: the owner decided on
   2026-12-27 to fix its science and French questions and leave out its other five subjects). They

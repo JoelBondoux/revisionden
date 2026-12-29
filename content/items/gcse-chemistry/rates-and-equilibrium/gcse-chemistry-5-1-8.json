@@ -1,0 +1,177 @@
+[
+  {
+    "id": "gcse-chemistry-5-1-8-0101",
+    "topic": "gcse-chemistry-5-1-8",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-5-1-8-lp-catalysts",
+    "expected_seconds": 30,
+    "prompt": "A small amount of a substance makes a reaction faster but is not used up in the reaction. What is this type of substance called?",
+    "answer": {
+      "accepted": [
+        "catalyst",
+        "a catalyst",
+        "catalysts",
+        "it is a catalyst",
+        "the catalyst",
+        "catalist",
+        "catylst",
+        "catalyist"
+      ]
+    },
+    "marks": 1,
+    "hint": "Enzymes do this job in living things.",
+    "explanation": "A catalyst increases the rate of a reaction and is not used up in the reaction.",
+    "relies_on_facts": ["gcse-chemistry-fact-5-1-8-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C5.1.8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 26)",
+        "quote": "explain catalytic action in terms of activation energy",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-5-1-8-001": "79cbc8a29798c15e356e2c08fa44bd0aab5c20b624e101bf4c334fe9eedaa335"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:17:30Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-5-1-8-0102",
+    "topic": "gcse-chemistry-5-1-8",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-5-1-8-lp-catalysts",
+    "expected_seconds": 45,
+    "prompt": "How does a catalyst increase the rate of a reaction?",
+    "options": [
+      "It gives the reacting particles more energy.",
+      "It increases the concentration of the reactants.",
+      "It provides a pathway with a lower activation energy.",
+      "It provides a pathway with a higher activation energy."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "More of the collisions lead to a reaction, although the particles have the same energy as before.",
+    "explanation": "A catalyst provides a different pathway with a lower activation energy. More of the collisions then have enough energy for a reaction to occur.",
+    "relies_on_facts": ["gcse-chemistry-fact-5-1-8-001", "gcse-chemistry-fact-4-1-3-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C5.1.8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 26)",
+        "quote": "explain catalytic action in terms of activation energy",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-5-1-8-001": "79cbc8a29798c15e356e2c08fa44bd0aab5c20b624e101bf4c334fe9eedaa335",
+        "gcse-chemistry-fact-4-1-3-001": "8c15a729a9d1959689fc86b7a3ea664b397ef10d5ee17f6c864e699318793ce1"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:17:30Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-5-1-8-0103",
+    "topic": "gcse-chemistry-5-1-8",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-5-1-8-lp-catalysts",
+    "expected_seconds": 45,
+    "prompt": "0.5 g of solid manganese dioxide is added to hydrogen peroxide solution as a catalyst. After the reaction, the manganese dioxide is filtered out, washed and dried, and none is lost. What mass of manganese dioxide is there, in grams?",
+    "answer": {
+      "value": "0.5",
+      "unit": "g"
+    },
+    "verify": {
+      "expression": "0.5"
+    },
+    "marks": 1,
+    "hint": "Is a catalyst used up in the reaction?",
+    "explanation": "A catalyst is not used up in the reaction, so the mass of manganese dioxide is still 0.5 g.",
+    "relies_on_facts": ["gcse-chemistry-fact-5-1-8-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C5.1.8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: The rate and extent of chemical change (page 26)",
+        "quote": "explain catalytic action in terms of activation energy",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-5-1-8-001": "79cbc8a29798c15e356e2c08fa44bd0aab5c20b624e101bf4c334fe9eedaa335"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:17:30Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T19:17:30Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  }
+]
