@@ -2741,6 +2741,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   part: 20" and so on. On every share bar a share worth the asked share's value is right (either
   coin share), the tapped share is the one marked, and which parts belong to which share shows only
   after the split passes Check. A fair split with parts that are not whole is not a miss.
+- AP16 adds outcome grids for P7 (0101, 0105, 0106), draft serving only, same one-topic weak-spot
+  rule: the pupil marks every outcome the question asks for. Pip only counts marks before Check.
 - AP14 adds transformations for G7 (0101, 0104, 0108) and G8 (0101, 0103, 0105) to the line
   plotter's point puzzle, draft serving only: the pupil moves the point from a labelled Start mark
   to its image; the centre and a named mirror line (y = x) are drawn. Only the final position is

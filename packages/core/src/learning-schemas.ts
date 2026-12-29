@@ -6,6 +6,7 @@
 import { z } from 'zod';
 import { DailyLimitTodaySchema } from './daily-limit-schemas';
 import { topics as plotTopics } from './interactive/line-plotter';
+import { topics as gridTopics } from './interactive/outcome-grid';
 import { topics as barTopics } from './interactive/bar-model';
 import { topics as lineTopics } from './interactive/number-line';
 import { topics as treeTopics } from './interactive/frequency-tree';
@@ -85,6 +86,10 @@ export const LessonResponseSchema = z.object({
   /** Draft local line-plotter prelude (AP5), outside the list of markable items. */
   linePlotter: z
     .object({ topic: z.enum(plotTopics), hints: z.tuple([text, text, text]) })
+    .optional(),
+  /** Draft local outcome-grid prelude (AP16), outside the list of markable items. */
+  outcomeGrid: z
+    .object({ topic: z.enum(gridTopics), hints: z.tuple([text, text, text]) })
     .optional(),
   /** Draft local bar-model prelude (AP4), outside the list of markable items. */
   barModel: z.object({ topic: z.enum(barTopics), hints: z.tuple([text, text, text]) }).optional(),
