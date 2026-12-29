@@ -1,0 +1,24 @@
+{
+  "id": "gcse-biology-2-4-3-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><path class=\"d-thin\" d=\"M10 42 Q40 18 70 18 Q116 36 160 30 Q204 36 250 16 Q286 18 310 40 M10 158 Q40 188 66 186 Q112 166 160 170 Q208 166 254 186 Q286 184 310 160 M70 18 Q92 40 84 60 Q44 72 10 100 M250 16 Q228 40 236 60 Q276 72 310 98 M66 186 Q92 164 86 144 Q46 128 10 100 M254 186 Q228 164 234 144 Q274 128 310 98\"/><path class=\"d-shape\" d=\"M160 30 C92 34 92 166 160 170 C136 142 136 58 160 30 Z\"/><path class=\"d-shape\" d=\"M160 30 C228 34 228 166 160 170 C184 142 184 58 160 30 Z\"/><ellipse class=\"d-shape-2\" cx=\"128\" cy=\"70\" rx=\"4\" ry=\"6\"/><ellipse class=\"d-shape-2\" cx=\"119\" cy=\"96\" rx=\"4\" ry=\"6\"/><ellipse class=\"d-shape-2\" cx=\"126\" cy=\"126\" rx=\"4\" ry=\"6\"/><ellipse class=\"d-shape-2\" cx=\"192\" cy=\"70\" rx=\"4\" ry=\"6\"/><ellipse class=\"d-shape-2\" cx=\"201\" cy=\"96\" rx=\"4\" ry=\"6\"/><ellipse class=\"d-shape-2\" cx=\"194\" cy=\"126\" rx=\"4\" ry=\"6\"/><line class=\"d-thin\" x1=\"56\" y1=\"98\" x2=\"112\" y2=\"99\"/><text class=\"d-label d-ask\" x=\"44\" y=\"105.6\" text-anchor=\"middle\">?</text><line class=\"d-thin\" x1=\"264\" y1=\"98\" x2=\"208\" y2=\"99\"/><text class=\"d-label d-ask\" x=\"276\" y=\"105.6\" text-anchor=\"middle\">?</text><line class=\"d-thin\" x1=\"160\" y1=\"118\" x2=\"236\" y2=\"150\"/><text class=\"d-small\" x=\"262\" y=\"160.9\" text-anchor=\"middle\">pore</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-biology.mjs",
+  "data": {},
+  "alt": "A close view of the surface of a leaf. Two curved, bean-shaped cells face each other with a pore between them. Each of the two cells is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Biology: Transport systems (page 11)",
+      "quote": "describe the processes of transpiration and translocation, including the structure and function of the stomata",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

@@ -76,6 +76,7 @@
     "learning_point": "gcse-biology-4-1-4-lp-eye-defects",
     "expected_seconds": 45,
     "prompt": "A child sees distant objects clearly, but the words in a book look blurred. Light from the words would come to a focus behind the retina. What is this eye defect called?",
+    "diagram_ref": "gcse-biology-4-1-4-0102-diagram",
     "answer": {
       "accepted": [
         "long sight",

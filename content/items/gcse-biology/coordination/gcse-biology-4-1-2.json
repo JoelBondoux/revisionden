@@ -146,6 +146,7 @@
     "learning_point": "gcse-biology-4-1-2-lp-reflex-arc",
     "expected_seconds": 45,
     "prompt": "In many reflex arcs, one type of neurone links the sensory neurone to the motor neurone. What type of neurone is this?",
+    "diagram_ref": "gcse-biology-4-1-2-0103-diagram",
     "answer": {
       "accepted": [
         "relay neurone",

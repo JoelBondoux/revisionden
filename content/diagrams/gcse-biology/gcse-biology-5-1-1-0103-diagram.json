@@ -1,0 +1,24 @@
+{
+  "id": "gcse-biology-5-1-1-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><path class=\"d-shape\" d=\"M160 12 C262 41 262 130 160 164 C58 130 58 41 160 12 Z\"/><path class=\"d-shape-2\" d=\"M160 39 C222 62 214 119 160 143 C106 119 98 62 160 39 Z\"/><line class=\"d-line\" x1=\"160\" y1=\"50\" x2=\"160\" y2=\"186\"/><path class=\"d-thin\" d=\"M160 82 L190 66 M160 82 L130 66 M160 112 L192 95 M160 112 L128 95\"/><line class=\"d-thin\" x1=\"60\" y1=\"170\" x2=\"138\" y2=\"118\"/><text class=\"d-small\" x=\"62\" y=\"188.9\" text-anchor=\"middle\">green part</text><line class=\"d-thin\" x1=\"260\" y1=\"170\" x2=\"219\" y2=\"96\"/><text class=\"d-small\" x=\"256\" y=\"188.9\" text-anchor=\"middle\">white part</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-biology.mjs",
+  "data": {},
+  "alt": "A single leaf on a short stalk. The middle of the leaf is a green part and the outer edge all round it is a white part.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Biology: Photosynthesis (page 15)",
+      "quote": "describe the process of photosynthesis and describe photosynthesis as an endothermic reaction",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

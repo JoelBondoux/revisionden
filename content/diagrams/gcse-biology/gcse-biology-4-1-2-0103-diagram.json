@@ -1,0 +1,24 @@
+{
+  "id": "gcse-biology-4-1-2-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><ellipse class=\"d-shape-2\" cx=\"236\" cy=\"72\" rx=\"74\" ry=\"46\"/><text class=\"d-small\" x=\"236\" y=\"17.9\" text-anchor=\"middle\">spinal cord</text><path class=\"d-line\" d=\"M40 139 C40 78 96 58 206 58\"/><circle class=\"d-shape\" cx=\"58\" cy=\"88\" r=\"6\"/><line class=\"d-line\" x1=\"52\" y1=\"95\" x2=\"60\" y2=\"89\"/><polygon class=\"d-solid\" points=\"92,70 81,70.8 84.9,78.4\"/><line class=\"d-accent\" x1=\"214\" y1=\"62\" x2=\"250\" y2=\"86\"/><circle class=\"d-accent-solid\" cx=\"232\" cy=\"74\" r=\"6\"/><line class=\"d-thin\" x1=\"268\" y1=\"58\" x2=\"241\" y2=\"70\"/><text class=\"d-label d-ask\" x=\"280\" y=\"61.6\" text-anchor=\"middle\">?</text><circle class=\"d-solid\" cx=\"256\" cy=\"94\" r=\"6\"/><path class=\"d-line\" d=\"M256 94 C298 148 272 176 224 178\"/><polygon class=\"d-solid\" points=\"276,150 281.5,140.5 273,139.4\"/><ellipse class=\"d-shape\" cx=\"194\" cy=\"176\" rx=\"30\" ry=\"12\"/><circle class=\"d-shape\" cx=\"40\" cy=\"148\" r=\"9\"/><rect class=\"d-shape-2\" x=\"10\" y=\"164\" width=\"62\" height=\"10\"/><line class=\"d-line\" x1=\"72\" y1=\"169\" x2=\"104\" y2=\"163\"/><text class=\"d-small\" x=\"52\" y=\"152.9\">receptor</text><text class=\"d-small\" x=\"46\" y=\"192.9\" text-anchor=\"middle\">hot pan</text><text class=\"d-small\" x=\"160\" y=\"182.9\" text-anchor=\"end\">muscle</text><text class=\"d-small\" x=\"92\" y=\"28.9\" text-anchor=\"middle\">sensory neurone</text><line class=\"d-thin\" x1=\"82\" y1=\"34\" x2=\"100\" y2=\"68\"/><text class=\"d-small\" x=\"200\" y=\"130.9\" text-anchor=\"middle\">motor neurone</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-biology.mjs",
+  "data": {},
+  "alt": "A reflex arc. A receptor in the skin, above a hot pan, joins a sensory neurone that runs into the spinal cord. Inside the spinal cord a short neurone marked with a question mark passes the signal to a motor neurone, which runs to a muscle.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Biology: Coordination and control (page 13)",
+      "quote": "explain how the structure of a reflex arc is related to its function",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

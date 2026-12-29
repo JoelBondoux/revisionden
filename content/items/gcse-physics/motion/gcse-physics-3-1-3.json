@@ -73,6 +73,7 @@
     "learning_point": "gcse-physics-3-1-3-lp-steady-speed-changing-velocity",
     "expected_seconds": 75,
     "prompt": "A moon moves in a circular orbit around a planet at a constant speed. At one moment its velocity is 2000 m/s towards the north. Exactly half an orbit later, in which direction is it moving? Answer north, south, east or west.",
+    "diagram_ref": "gcse-physics-3-1-3-0102-diagram",
     "answer": {
       "accepted": [
         "south",
@@ -159,6 +160,7 @@
     "learning_point": "gcse-physics-3-1-3-lp-steady-speed-changing-velocity",
     "expected_seconds": 60,
     "prompt": "A space probe moves in a circular orbit around Mars. At one moment its velocity is 3 km/s towards the north. What is its speed a quarter of an orbit later? Give your answer in kilometres per second (km/s).",
+    "diagram_ref": "gcse-physics-3-1-3-0103-diagram",
     "answer": { "value": "3", "unit": "km/s" },
     "verify": { "expression": "3" },
     "marks": 1,
