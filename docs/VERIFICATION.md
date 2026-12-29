@@ -553,7 +553,9 @@ reads those.
 
 - No AI-generated images for teaching content.
 - Diagrams are drawn by code (SVG) from verified data, so labels and values are exactly what was
-  checked, and each diagram has its own citations.
+  checked, and each diagram has its own citations. How they are made and the rules they keep:
+  `docs/DIAGRAMS.md`. The blind answer and the adversarial review do not see diagrams yet, so a
+  question must be answerable from its words alone.
 - Any photograph comes from a licensed source with its licence recorded.
 
 ## 5. Versions and audit trail

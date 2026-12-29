@@ -171,6 +171,21 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
       'to 1',
     ],
   ),
+  // A ratio written as n : 1, where the pupil finds n.
+  ...same([': 1'], [': 1', ':1', 'to 1']),
+  // GCSE biology: a rate of bubbling.
+  ...same(
+    ['bubbles per minute'],
+    [
+      'bubbles per minute',
+      'bubbles a minute',
+      'bubbles per min',
+      'bubbles/minute',
+      'bubbles/min',
+      'per minute',
+      'bubbles',
+    ],
+  ),
   // GCSE biology: a rate of water uptake.
   ...same(
     ['cm³ per hour', 'cm^3 per hour', 'cm³/h', 'cm^3/h'],
@@ -184,6 +199,19 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
       'cubic centimetres per hour',
       'cubic centimeters per hour',
     ],
+  ),
+  // GCSE chemistry: an amount in moles, and a concentration in moles per cubic decimetre.
+  ...same(['mol'], ['mol', 'moles', 'mole']),
+  ...same(
+    ['mol/dm³', 'mol/dm^3'],
+    ['mol', 'moles', 'mole'].flatMap((mol) => [
+      `${mol}/dm³`,
+      `${mol} per dm³`,
+      `${mol} dm⁻³`,
+      `${mol} dm^-3`,
+      `${mol} per cubic decimetre`,
+      `${mol} per cubic decimeter`,
+    ]),
   ),
   // A magnification of 600 is usually written ×600.
   times: { before: ['×', 'x', 'X'], after: ['times', '×', 'x', 'X'] },
@@ -230,6 +258,7 @@ function areaAndVolume(unit: string): string[] {
   return square
     ? [
         `sq ${symbol}`,
+        `square ${symbol}`,
         ...words.flatMap((w) => [`square ${w}`, `${w} squared`]),
         `${symbol} squared`,
       ]
@@ -285,6 +314,9 @@ export function withoutUnit(text: string, unit: string | undefined): string {
 }
 
 const gcd = (a: bigint, b: bigint): bigint => (b === 0n ? a : gcd(b, a % b));
+
+/** A bearing in degrees with its three figures: "35" is "035". */
+export const threeFigures = (degrees: string) => degrees.trim().padStart(3, '0');
 
 /** The form a question asks the answer in (`answer.form`), as the maths engine reads it too. */
 export type AnswerForm =

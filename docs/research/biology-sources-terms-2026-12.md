@@ -164,6 +164,22 @@ Notes:
 - What the pages state, row by row, is in `docs/drafts/biology-us-federal-check.md` (12 of 19
   reviewed rows stated, 6 half stated).
 
+## NASA's archived Space Math pages (2026-12-29)
+
+`science.gsfc.nasa.gov` holds NASA Goddard's archive of its Space Math activities, a US federal site.
+The owner opened the host on 2026-12-29 for one page: "Exploring Light Brightness and the
+Inverse-Square Law", <https://science.gsfc.nasa.gov/attic/spacemath.gsfc.nasa.gov/IRAD/IRAD-3.pdf>.
+
+**Lead's ruling, 2026-12-29:** permitted for biology fact rows, **text only**, credit "NASA".
+
+- **NASA's terms page was not opened.** Its media guidelines are on `www.nasa.gov`, which this
+  environment does not allow. A search summary of that page says NASA material is generally not
+  under copyright in the United States, that NASA should be acknowledged as the source, that
+  third-party material is marked, and that logos are excluded. Read the page itself before citing
+  anything more from NASA.
+- The site's `robots.txt` names no AI crawler. It asks for 5 seconds between requests.
+- The solicitor's open question on US public-domain text used in the UK covers this source too.
+
 ## European sources: ECDC, Serlo, NDLA, ZPE
 
 The owner asked whether European sources could fill the gap ("They don't have to be in English if

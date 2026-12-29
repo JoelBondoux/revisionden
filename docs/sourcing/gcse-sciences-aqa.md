@@ -494,6 +494,22 @@ Three points are not in a verified row yet. The owner approved these exact state
 **Gap:** DfE-B5.1.4, factors limiting the rate together (Higher only), has no fact rows yet, so it has no
 questions.
 
+## Biology calculations set: areas, ratios, percentages and the inverse square law
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/calculations/`:
+DfE-B1.4.5, 2.5.1, 2.5.5 and 5.2.5 (Higher only), three each. The owner approved all 12 on 2026-12-29,
+with 1-4-5-0103 reworded to ask about colonies. They rework six drafts from pull request 1131. All
+measurements are made up for the questions. Five items need only the figures given, so they rest on no fact row; the other seven rest on verified rows.
+
+The quote check passed on all 12 (2026-12-29). `gcse-biology-2-5-1-0103` compares 1 cm and 3 cm cubes,
+because the first version used the same 2 cm cube as `gcse-biology-2-2-1-0101`.
+
+The DfE lines name the inverse square law and percentiles without stating them, so two fact rows were
+added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`, from NASA (which names the law and states the doubling case), and
+`gcse-biology-fact-2-5-5-001`, stated by the Treasury's Green Book. `gcse-biology-2-5-5-0103` and the
+three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
+percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.
+
 ## Chemistry set 1: atomic structure
 
 **16 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/atomic-structure/`:
@@ -557,11 +573,11 @@ the same checks still to run.
 
 **12 draft items, written by hand (2026-12-29)**, in
 `content/items/gcse-chemistry/electrolysis-and-redox/`: DfE-C3.5.2, 3.5.4, 3.6.1 and 3.6.2 (Higher),
-three each. They replace four drafts from pull request 1131. The owner has not approved them yet.
+three each. They replace four drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29.
 Sourced as chemistry set 1, with the same checks still to run.
 
 - DfE-C3.5.2 states its facts, so those questions rest on the line alone.
-- The other facts are 5 new draft rows (95 to 99), which the owner has not approved yet either.
+- The other facts are 5 new draft rows (95 to 99).
 - The reactions and the reactivity of copper and potassium compared with hydrogen are given in the
   questions.
 
@@ -569,11 +585,11 @@ Sourced as chemistry set 1, with the same checks still to run.
 
 **12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/energy-changes/`:
 DfE-C4.1.1, 4.1.3, 4.1.4 (Higher) and 4.3.1 (separate Chemistry only), three each. They replace four
-drafts from pull request 1131. The owner has not approved them yet. Sourced as chemistry set 1, with
+drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
 the same checks still to run.
 
 - DfE-C4.3.1 states its fact, so those questions rest on the line alone.
-- The other facts are 5 new draft rows (100 to 104), which the owner has not approved yet either.
+- The other facts are 5 new draft rows (100 to 104).
 - The bond energies (945 and 436 kJ/mol) and the energies for hydrogen and chlorine (678 and 862
   kJ/mol) are given in the questions and have no citation yet. The temperatures are made up. That citric
   acid and sodium hydrogencarbonate react endothermically has no citation yet.
