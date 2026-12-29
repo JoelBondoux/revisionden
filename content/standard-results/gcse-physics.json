@@ -1656,6 +1656,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:20:40Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names a simple model of the atmosphere, and says that its pressure varies with height (page 35), but does not say why. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:10:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1691,6 +1699,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:20:40Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names pressure varying with depth and density, the upwards force, and floating and sinking (page 36), but does not state how they work. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:10:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1726,6 +1742,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:20:40Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names both terms (page 42) but does not define them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:10:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1761,6 +1785,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:20:40Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the link between the motion of the molecules, the temperature and the pressure (page 43) but does not state it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:10:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }

@@ -507,8 +507,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   they stay draft until the rest of the verification pipeline runs.
 - GCSE Physics pressure and particles (S8, 2026-12-29): 15 draft items in
   `content/items/gcse-physics/pressure-and-particles/` on DfE-P2.3.2 (3, separate-only), 2.3.3 (5, Higher
-  and separate-only), 8.2.2 (4), 8.2.3 (3), reworked from pull request 1131 and awaiting the owner's
-  approval. They rest on four more definition results, also awaiting approval:
+  and separate-only), 8.2.2 (4), 8.2.3 (3), reworked from pull request 1131. The owner approved all 15
+  and the four definition results behind them on 2026-12-29; the definitions stay drafts until the quote
+  check has been run:
   `gcse-physics-result-atmospheric-pressure`, `gcse-physics-result-liquid-pressure-and-floating`,
   `gcse-physics-result-heat-capacity-and-latent-heat`, `gcse-physics-result-gas-temperature-and-pressure`.
   The quote checker still has to be run on them.

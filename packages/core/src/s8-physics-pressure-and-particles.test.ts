@@ -22,12 +22,19 @@ const RIGHT: Record<string, string[]> = {
   'gcse-physics-2-3-2-0102': [
     'expands',
     'it expands',
+    'expand',
     'Expand',
     'swells up',
     'it gets bigger',
     'the bag expands',
   ],
-  'gcse-physics-2-3-3-0101': ['bottom', 'The bottom hole', 'near the bottom', 'the lowest hole'],
+  'gcse-physics-2-3-3-0101': [
+    'bottom',
+    'the bottom',
+    'The bottom hole',
+    'near the bottom',
+    'the lowest hole',
+  ],
   'gcse-physics-2-3-3-0102': ['sea', 'The sea', 'in the sea', 'sea water', 'seawater'],
   'gcse-physics-8-2-2-0101': [
     'specific latent heat',
@@ -76,6 +83,7 @@ describe('GCSE physics pressure and particles questions, as a student types a wo
 describe('GCSE physics pressure and particles questions, as a student types a number', () => {
   it.each([
     ['gcse-physics-2-3-3-0105', '3', true],
+    ['gcse-physics-2-3-3-0105', '3.0', true],
     ['gcse-physics-2-3-3-0105', '3.0 N', true],
     ['gcse-physics-2-3-3-0105', '3 newtons', true],
     ['gcse-physics-2-3-3-0105', '13', false],

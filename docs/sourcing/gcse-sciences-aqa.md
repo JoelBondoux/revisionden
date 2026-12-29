@@ -306,8 +306,9 @@ drafts (work-pressure-03 and -04, particle-model-02 and -03) from pull request 1
 
 - **Four new definition results** (decision 0008), because the DfE names these ideas (pages 35, 36, 42 and 43) but does not state them: `gcse-physics-result-atmospheric-pressure`,
   `gcse-physics-result-liquid-pressure-and-floating`, `gcse-physics-result-heat-capacity-and-latent-heat`,
-  `gcse-physics-result-gas-temperature-and-pressure`. All are drafts until the owner approves the exact
-  words. All 15 questions rest on them.
+  `gcse-physics-result-gas-temperature-and-pressure`. The owner approved all 15 questions and the exact words
+  of all four definitions on 2026-12-29; the definitions stay drafts until the quote check has been run. All
+  15 questions rest on them.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
