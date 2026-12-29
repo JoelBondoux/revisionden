@@ -436,6 +436,15 @@ placenta (3-2-6-0101; row 3-2-6-004); the leaf cuticle is waxy and reduces water
 3-2-7-003). Still a gap: the cell wall is made of cellulose (3-2-7-0103). The row was dropped because
 no DfE line covers it, so that item cannot be verified yet.
 
+## Biology set 8: coordination
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/coordination/`:
+DfE-B4.1.1 to 4.1.4, three each. Sourced as set 1. The axon length and impulse speeds are made up for
+the question.
+
+Three points are not in a verified row: a concave lens spreads light out (4-1-4-0103), a thicker lens
+refracts light more (4-1-3-0102), and the pupil gets smaller in bright light (4-1-3-0101).
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
