@@ -1,0 +1,46 @@
+{
+  "id": "gcse-maths-h-g3-0104-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 176\"><line class=\"d-line\" x1=\"40\" y1=\"50\" x2=\"280\" y2=\"50\"/><polyline class=\"d-line\" points=\"242.2,43.7 251.2,50 242.2,56.3\"/><line class=\"d-line\" x1=\"40\" y1=\"126\" x2=\"280\" y2=\"126\"/><polyline class=\"d-line\" points=\"242.2,119.7 251.2,126 242.2,132.3\"/><line class=\"d-line\" x1=\"123.1\" y1=\"163.7\" x2=\"196.9\" y2=\"12.3\"/><path class=\"d-line\" d=\"M 154.5,50 A 24 24 0 0 0 168,71.6\"/><text class=\"d-label\" x=\"142.9\" y=\"77.9\" text-anchor=\"middle\">64°</text><path class=\"d-line\" d=\"M 165.5,126 A 24 24 0 0 0 152,104.4\"/><text class=\"d-label d-ask\" x=\"177.1\" y=\"109.3\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/maths-geometry.mjs",
+  "data": { "angle": 64 },
+  "alt": "Two parallel lines with a straight line crossing both. Where it crosses the upper line, the angle below that line and to the left is 64°. Where it crosses the lower line, the angle above that line and to the right is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "location",
+      "publisher": "Pearson Edexcel",
+      "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+      "document_ref": "1MA1 Issue 2 (June 2015)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+      "location": "1MA1 G3",
+      "supports": ["diagram"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Geometry and measures, statement 3 (page 9)",
+      "quote": "understand and use alternate and corresponding angles on parallel lines",
+      "retrieved_at": "2026-11-27",
+      "supports": ["diagram"],
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-29",
+        "at": "2026-12-29T18:47:27Z",
+        "notes": "The product owner approved the drawing on 2026-12-29, after looking at pictures of all 29 and asking for label fixes, which were made and shown first. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

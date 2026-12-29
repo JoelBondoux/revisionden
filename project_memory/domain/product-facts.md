@@ -1134,6 +1134,16 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   record (`docs/VERIFICATION.md`); verified content needs quotes and every pipeline check, and is
   immutable (edits create a new version). `pnpm content:validate --audit <id>` prints the audit trail.
 - Diagrams are SVG drawn by code from verified data; no AI-generated or raster teaching images.
+- Diagrams with questions (DG, 2026-12-29, `docs/DIAGRAMS.md`): a question's `diagram_ref` names a
+  file in `content/diagrams/`, written by `pnpm content:diagrams` from
+  `scripts/content/diagrams/sets/`. The drawing is a strict subset of SVG, 320 units wide and 80 to
+  320 high, with class names instead of colours (`packages/core/src/diagram.ts`); `alt` is at most
+  400 characters and is also read aloud. The app shows it under the prompt in every question and
+  under the card on Cards. Validation refuses one that shows or says the answer. The blind answer
+  and adversarial review do not see diagrams yet, so a question must be answerable without one, and
+  A-Level Maths L1 and L2 still wait. GCSE Maths Higher has 29 (2026-12-29): 24 in Geometry (G3, G10,
+  G15 to G20, G22, G23, G25), three in Algebra (A9, A15, A16) and two in Statistics (S3, S4), all
+  drafts.
 - Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
@@ -2054,6 +2064,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   typed with the number (`15 m`, `£9600`, `100p`, `28.3 cm²`, or with a plain digit for the power,
   `28.3 cm2`, F58); a different unit or power is wrong (S2,
   rule in PRODUCT_RULES "Learning loop").
+- Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets
+  `answer.bearing: true` (GCSE Maths Higher G15 0101 to 0103). Under 100° the question asks for a
+  three-figure bearing, the answer is shown as 035°, and a typed 35 is right with a note in Learn
+  mode. The validator holds this (`bearingErrors`).
 - Numeric items whose question asks for an answer form set `answer.form`: `fraction` (no decimals,
   so 0.375 is wrong for 3/8), `simplest_fraction` (69/99 wrong for 23/33), `improper_fraction`
   (lowest terms, never a mixed number; no form takes a mixed number), `standard_form` or

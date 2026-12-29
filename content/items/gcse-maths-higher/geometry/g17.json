@@ -501,6 +501,7 @@
     "learning_point": "gcse-maths-h-g17-lp-composite",
     "expected_seconds": 60,
     "prompt": "A shape is a rectangle 10 cm by 6 cm with a semicircle on one of its 6 cm sides (the semicircle’s diameter is that side). Work out the total area. Give your answer correct to 1 decimal place.",
+    "diagram_ref": "gcse-maths-h-g17-0105-diagram",
     "answer": {
       "value": "74.1",
       "unit": "cm²",
