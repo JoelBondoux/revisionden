@@ -129,6 +129,22 @@ How each tree is made (the same for all three sciences):
 The Combined Science subject (how it draws on the three
 trees) is not built yet either; the proposal is `docs/design/combined-science.md`.
 
+## Physics set: waves in matter
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/waves/`: DfE-P4.1.1 (5),
+4.1.2 (4) and 4.1.3 (4). The owner approved all 13 on 2026-12-29. They replace three drafts from pull
+request 1131 (wave-properties-01, -02 and -04), which is not merged.
+
+- **Two new definition results** (decision 0008), because the DfE names these ideas (pages 37 and 38) but
+  does not define them: `gcse-physics-result-wave-quantities` (amplitude, wavelength, frequency, period)
+  and `gcse-physics-result-transverse-and-longitudinal`. The owner approved the exact
+  words of both on 2026-12-29; they stay drafts until the quote check has been run. The nine questions on 4.1.1 and 4.1.2 rest on them.
+- For 4.1.3 the DfE line itself states that ripples and sound travel while the water and air do not.
+- The distances, times and frequencies, and how rock moves in a P wave, are given in the questions.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or the two definitions: the session could not
+  reach the DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics equations (`content/standard-results/gcse-physics.json`, 2026-12-08)
 
 - The 28 equations of DfE Appendix 1, "Equations in physics", as shared standard results on the
@@ -494,21 +510,21 @@ Three points are not in a verified row yet. The owner approved these exact state
 **Gap:** DfE-B5.1.4, factors limiting the rate together (Higher only), has no fact rows yet, so it has no
 questions.
 
-## Physics set: waves in matter
+## Biology calculations set: areas, ratios, percentages and the inverse square law
 
-**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/waves/`: DfE-P4.1.1 (5),
-4.1.2 (4) and 4.1.3 (4). The owner approved all 13 on 2026-12-29. They replace three drafts from pull
-request 1131 (wave-properties-01, -02 and -04), which is not merged.
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/calculations/`:
+DfE-B1.4.5, 2.5.1, 2.5.5 and 5.2.5 (Higher only), three each. The owner approved all 12 on 2026-12-29,
+with 1-4-5-0103 reworded to ask about colonies. They rework six drafts from pull request 1131. All
+measurements are made up for the questions. Five items need only the figures given, so they rest on no fact row; the other seven rest on verified rows.
 
-- **Two new definition results** (decision 0008), because the DfE names these ideas (pages 37 and 38) but
-  does not define them: `gcse-physics-result-wave-quantities` (amplitude, wavelength, frequency, period)
-  and `gcse-physics-result-transverse-and-longitudinal`. The owner approved the exact
-  words of both on 2026-12-29; they stay drafts until the quote check has been run. The nine questions on 4.1.1 and 4.1.2 rest on them.
-- For 4.1.3 the DfE line itself states that ripples and sound travel while the water and air do not.
-- The distances, times and frequencies, and how rock moves in a P wave, are given in the questions.
-- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
-  quote checker itself has **not** been run on these items or the two definitions: the session could not
-  reach the DfE document. Run `pnpm content:quote-check` before any release.
+The quote check passed on all 12 (2026-12-29). `gcse-biology-2-5-1-0103` compares 1 cm and 3 cm cubes,
+because the first version used the same 2 cm cube as `gcse-biology-2-2-1-0101`.
+
+The DfE lines name the inverse square law and percentiles without stating them, so two fact rows were
+added (2026-12-29, wording approved by the owner): `gcse-biology-fact-5-2-5-001`, from NASA (which names the law and states the doubling case), and
+`gcse-biology-fact-2-5-5-001`, stated by the Treasury's Green Book. `gcse-biology-2-5-5-0103` and the
+three items on DfE-B5.2.5 rest on them. Percentiles are in the DfE content itself (DfE-B2.5.5, "use
+percentiles and calculate percentage gain and loss of mass"), so they are not for one board only.
 
 ## Chemistry set 1: atomic structure
 
