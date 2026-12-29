@@ -4803,6 +4803,303 @@
         "version": 1,
         "checks": []
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-4-2-1-001",
+      "draft_row": 110,
+      "topic": "gcse-chemistry-4-2-1",
+      "statement": "A hydrocarbon is a compound made of hydrogen and carbon atoms only.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Energy changes in chemistry (page 25)",
+          "quote": "recall that crude oil is a main source of hydrocarbons and is a feedstock for the petrochemical industry",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-4-2-1-002",
+      "draft_row": 111,
+      "topic": "gcse-chemistry-4-2-1",
+      "statement": "A feedstock is a raw material that an industry uses to make other substances.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Energy changes in chemistry (page 25)",
+          "quote": "recall that crude oil is a main source of hydrocarbons and is a feedstock for the petrochemical industry",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-1-1-001",
+      "draft_row": 112,
+      "topic": "gcse-chemistry-6-1-1",
+      "statement": "The members of a homologous series have the same functional group and the same general formula, and each member differs from the next by CH₂.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recognise functional groups and identify members of the same homologous series",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-1-1-002",
+      "draft_row": 113,
+      "topic": "gcse-chemistry-6-1-1",
+      "statement": "Alkenes contain the functional group C=C, alcohols contain –OH and carboxylic acids contain –COOH.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recognise functional groups and identify members of the same homologous series",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-1-1-003",
+      "draft_row": 114,
+      "topic": "gcse-chemistry-6-1-1",
+      "statement": "The general formula of the alkenes is CₙH₂ₙ.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recognise functional groups and identify members of the same homologous series",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-1-001",
+      "draft_row": 115,
+      "topic": "gcse-chemistry-6-3-1",
+      "statement": "In addition polymerisation, many monomer molecules that contain a C=C bond join together to form one polymer molecule, and no other product is formed.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recall the basic principles of addition polymerisation by reference to the functional group in the monomer and the repeating units in the polymer",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-1-002",
+      "draft_row": 116,
+      "topic": "gcse-chemistry-6-3-1",
+      "statement": "The repeating unit of an addition polymer contains the same atoms as the monomer, but the C=C bond has become a C–C single bond.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recall the basic principles of addition polymerisation by reference to the functional group in the monomer and the repeating units in the polymer",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-1-003",
+      "draft_row": 117,
+      "topic": "gcse-chemistry-6-3-1",
+      "statement": "An addition polymer is named by writing poly in front of the name of its monomer, such as poly(ethene) from ethene.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "recall the basic principles of addition polymerisation by reference to the functional group in the monomer and the repeating units in the polymer",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-3-001",
+      "draft_row": 118,
+      "topic": "gcse-chemistry-6-3-3",
+      "statement": "In condensation polymerisation, the functional groups of the monomers react together to form a polymer and many small molecules, such as water.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "explain the basic principles of condensation polymerisation by reference to the functional groups of the monomers, the minimum number of functional groups within a monomer, the number of repeating units in the polymer, and simultaneous formation of a small molecule",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-3-002",
+      "draft_row": 119,
+      "topic": "gcse-chemistry-6-3-3",
+      "statement": "Each monomer in condensation polymerisation needs at least two functional groups, so that it can join to another monomer at each end.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "explain the basic principles of condensation polymerisation by reference to the functional groups of the monomers, the minimum number of functional groups within a monomer, the number of repeating units in the polymer, and simultaneous formation of a small molecule",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-6-3-3-003",
+      "draft_row": 120,
+      "topic": "gcse-chemistry-6-3-3",
+      "statement": "A diol and a dicarboxylic acid react together to form a polyester and water.",
+      "tier": "higher",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Organic chemistry (page 27)",
+          "quote": "explain the basic principles of condensation polymerisation by reference to the functional groups of the monomers, the minimum number of functional groups within a monomer, the number of repeating units in the polymer, and simultaneous formation of a small molecule",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
     }
   ]
 }

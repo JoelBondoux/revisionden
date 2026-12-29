@@ -590,6 +590,17 @@ chemistry set 1, with the same checks still to run.
 - That manganese dioxide is a catalyst for hydrogen peroxide is given in the question and has no
   citation yet. The equilibrium rates are made up.
 
+## Chemistry set 9: organic chemistry
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/organic-chemistry/`: DfE-C4.2.1, 3; DfE-C6.1.1 (separate Chemistry
+only), 3; DfE-C6.3.1 (separate Chemistry only), 3; DfE-C6.3.3 (Higher, separate Chemistry only), 3. They replace 4 drafts from pull request 1131. The owner has not approved them yet. Sourced as
+chemistry set 1, with the same checks still to run.
+
+- The facts are 11 new draft rows (110 to 120), which the owner has not approved yet either.
+- That propane is a hydrocarbon and the formulas of the other compounds follow from the formulas
+  given in the questions.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

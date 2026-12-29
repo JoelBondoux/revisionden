@@ -1,0 +1,41 @@
+import { testChemistrySet } from './gcse-chemistry-set.mjs';
+
+testChemistrySet({
+  name: 'organic chemistry',
+  approved: false,
+  counts: {
+    'gcse-chemistry-4-2-1': 3,
+    'gcse-chemistry-6-1-1': 3,
+    'gcse-chemistry-6-3-1': 3,
+    'gcse-chemistry-6-3-3': 3,
+  },
+  keys: {
+    'gcse-chemistry-4-2-1-0101': [1],
+    'gcse-chemistry-4-2-1-0102': [1, 'It is used to make other substances.'],
+    'gcse-chemistry-4-2-1-0103': [1, 'C₃H₈'],
+    'gcse-chemistry-6-1-1-0101': [1, 'Carboxylic acids'],
+    'gcse-chemistry-6-1-1-0102': [1],
+    'gcse-chemistry-6-1-1-0103': [1, 'C₅H₁₀'],
+    'gcse-chemistry-6-3-1-0101': [1],
+    'gcse-chemistry-6-3-1-0102': [1],
+    'gcse-chemistry-6-3-1-0103': [1, 'It has the same atoms but no C=C bond.'],
+    'gcse-chemistry-6-3-3-0101': [1],
+    'gcse-chemistry-6-3-3-0102': [1],
+    'gcse-chemistry-6-3-3-0103': [1, 'Each molecule can join to only one other molecule.'],
+  },
+  sums: {},
+  wording: {
+    'gcse-chemistry-4-2-1-0101': '9b182d2ae8f8',
+    'gcse-chemistry-4-2-1-0102': '0b21c16cafcf',
+    'gcse-chemistry-4-2-1-0103': '639979b6526c',
+    'gcse-chemistry-6-1-1-0101': '7574076d33cf',
+    'gcse-chemistry-6-1-1-0102': '77581b529471',
+    'gcse-chemistry-6-1-1-0103': 'bc50588ee541',
+    'gcse-chemistry-6-3-1-0101': 'e7412f6c3c61',
+    'gcse-chemistry-6-3-1-0102': 'a5f2fcb60d6e',
+    'gcse-chemistry-6-3-1-0103': 'd1a440449922',
+    'gcse-chemistry-6-3-3-0101': '494141576965',
+    'gcse-chemistry-6-3-3-0102': '83ad4574aa1b',
+    'gcse-chemistry-6-3-3-0103': 'b1efd4c53bc8',
+  },
+});

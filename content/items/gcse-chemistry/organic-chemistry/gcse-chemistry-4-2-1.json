@@ -1,0 +1,165 @@
+[
+  {
+    "id": "gcse-chemistry-4-2-1-0101",
+    "topic": "gcse-chemistry-4-2-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-4-2-1-lp-crude-oil",
+    "expected_seconds": 30,
+    "prompt": "Which natural resource is a main source of hydrocarbons and a feedstock for the petrochemical industry?",
+    "answer": {
+      "accepted": [
+        "crude oil",
+        "crude",
+        "oil",
+        "petroleum",
+        "it is crude oil",
+        "the crude oil",
+        "crude oil from underground",
+        "crude oils"
+      ]
+    },
+    "marks": 1,
+    "hint": "It is a thick, dark liquid found in rocks. Petrol and diesel are made from it.",
+    "explanation": "Crude oil is a main source of hydrocarbons. The petrochemical industry uses it as a feedstock to make other substances, such as plastics.",
+    "relies_on_facts": ["gcse-chemistry-fact-4-2-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C4.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25)",
+        "quote": "recall that crude oil is a main source of hydrocarbons and is a feedstock for the petrochemical industry",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-4-2-1-002": "b5b95c4086702dbcfb9c16b1ac7a02909c60b9bd7c0180bb940ebd757a84cda6"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:08Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-4-2-1-0102",
+    "topic": "gcse-chemistry-4-2-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-4-2-1-lp-crude-oil",
+    "expected_seconds": 45,
+    "prompt": "Crude oil is a feedstock for the petrochemical industry. What does this mean?",
+    "options": [
+      "It is burned to keep the factories warm.",
+      "It is used to make other substances.",
+      "It is a waste product of making plastics.",
+      "It is a catalyst for making plastics."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "A feedstock goes into a process at the start.",
+    "explanation": "A feedstock is a raw material that an industry uses to make other substances. Many plastics, solvents and medicines are made from crude oil.",
+    "relies_on_facts": ["gcse-chemistry-fact-4-2-1-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C4.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25)",
+        "quote": "recall that crude oil is a main source of hydrocarbons and is a feedstock for the petrochemical industry",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-4-2-1-002": "b5b95c4086702dbcfb9c16b1ac7a02909c60b9bd7c0180bb940ebd757a84cda6"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:08Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-4-2-1-0103",
+    "topic": "gcse-chemistry-4-2-1",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-4-2-1-lp-crude-oil",
+    "expected_seconds": 45,
+    "prompt": "Which formula shows a hydrocarbon?",
+    "options": ["CO₂", "C₂H₅OH", "C₃H₈", "CH₃Cl"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Look at the name \"hydrocarbon\". Which elements does it contain?",
+    "explanation": "A hydrocarbon contains hydrogen and carbon atoms only, so C₃H₈ is a hydrocarbon. The other compounds contain oxygen or chlorine.",
+    "relies_on_facts": ["gcse-chemistry-fact-4-2-1-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C4.2.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Energy changes in chemistry (page 25)",
+        "quote": "recall that crude oil is a main source of hydrocarbons and is a feedstock for the petrochemical industry",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-4-2-1-001": "0b9c9e1aa80ebd1400dfd8670d0e5805695035189827fb710f349f86b7d34c8d"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:08Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  }
+]
