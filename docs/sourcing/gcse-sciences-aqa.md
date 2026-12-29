@@ -314,6 +314,21 @@ quote.
 - Named ways to make a particular machine more efficient (DfE-P1.2.4).
 - Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
 
+## Physics set: pressure and particles
+
+**15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/pressure-and-particles/`:
+DfE-P2.3.2 (3, separate-only), 2.3.3 (5, Higher and separate-only), 8.2.2 (4), 8.2.3 (3). They replace four
+drafts (work-pressure-03 and -04, particle-model-02 and -03) from pull request 1131, which is not merged.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (pages 35, 36, 42 and 43) but does not state them: `gcse-physics-result-atmospheric-pressure`,
+  `gcse-physics-result-liquid-pressure-and-floating`, `gcse-physics-result-heat-capacity-and-latent-heat`,
+  `gcse-physics-result-gas-temperature-and-pressure`. The owner approved all 15 questions and the exact words
+  of all four definitions on 2026-12-29; the definitions stay drafts until the quote check has been run. All
+  15 questions rest on them.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics set 2: energy resources and choosing equations
 
 **13 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`

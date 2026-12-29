@@ -1,0 +1,234 @@
+[
+  {
+    "id": "gcse-physics-8-2-3-0101",
+    "topic": "gcse-physics-8-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-2-3-lp-gas-pressure",
+    "expected_seconds": 75,
+    "prompt": "A sealed metal can of gas is heated, and its volume stays the same. Why does the pressure of the gas increase?",
+    "options": [
+      "The molecules get bigger, so they take up more of the space.",
+      "The molecules move faster, so they hit the walls harder.",
+      "The number of molecules goes up, so there are more collisions.",
+      "The molecules move closer together, so they push each other."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "What does a higher temperature do to the motion of the molecules?",
+    "explanation": "At a higher temperature, the molecules move faster on average. They hit the walls of the can harder and more often, so the pressure increases. The molecules do not change in size or number.",
+    "relies_on": ["gcse-physics-result-gas-temperature-and-pressure"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how the motion of the molecules in a gas is related both to its temperature and its pressure: hence explain the relation between the temperature of a gas and its pressure at constant volume (qualitative only).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:10:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-2-3-0102",
+    "topic": "gcse-physics-8-2-3",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-2-3-lp-gas-pressure",
+    "expected_seconds": 60,
+    "prompt": "The gas in a sealed steel cylinder cools down overnight. Its volume does not change. What happens to the pressure of the gas?",
+    "answer": {
+      "accepted": [
+        "decreases",
+        "it decreases",
+        "decrease",
+        "it decrease",
+        "falls",
+        "it falls",
+        "drops",
+        "it drops",
+        "goes down",
+        "it goes down",
+        "gets lower",
+        "it gets lower",
+        "lowers",
+        "it lowers",
+        "reduces",
+        "it reduces",
+        "is reduced",
+        "it is reduced",
+        "gets smaller",
+        "it gets smaller",
+        "is lower",
+        "it is lower",
+        "fall",
+        "drop",
+        "lower",
+        "decreasing",
+        "the pressure decreases",
+        "the pressure falls",
+        "the pressure drops",
+        "the pressure goes down",
+        "it will decrease",
+        "it is decreasing"
+      ]
+    },
+    "marks": 1,
+    "hint": "How does cooling change the way the molecules hit the walls?",
+    "explanation": "At a lower temperature, the molecules move more slowly on average. They hit the walls less hard and less often, so the pressure decreases.",
+    "relies_on": ["gcse-physics-result-gas-temperature-and-pressure"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how the motion of the molecules in a gas is related both to its temperature and its pressure: hence explain the relation between the temperature of a gas and its pressure at constant volume (qualitative only).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:10:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-2-3-0103",
+    "topic": "gcse-physics-8-2-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-8-2-3-lp-gas-pressure",
+    "expected_seconds": 45,
+    "prompt": "As the temperature of a gas rises, what happens to the average speed of its molecules?",
+    "answer": {
+      "accepted": [
+        "increases",
+        "it increases",
+        "increase",
+        "it increase",
+        "rises",
+        "it rises",
+        "goes up",
+        "it goes up",
+        "gets higher",
+        "it gets higher",
+        "gets faster",
+        "it gets faster",
+        "speeds up",
+        "it speeds up",
+        "gets greater",
+        "it gets greater",
+        "gets bigger",
+        "it gets bigger",
+        "is higher",
+        "it is higher",
+        "rise",
+        "higher",
+        "faster",
+        "they speed up",
+        "they move faster",
+        "they get faster",
+        "the speed increases",
+        "the average speed increases",
+        "increasing",
+        "it is increasing"
+      ]
+    },
+    "marks": 1,
+    "hint": "Temperature is linked to how fast the molecules move.",
+    "explanation": "The higher the temperature of a gas, the faster its molecules move on average. So their average speed increases.",
+    "relies_on": ["gcse-physics-result-gas-temperature-and-pressure"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "explain how the motion of the molecules in a gas is related both to its temperature and its pressure: hence explain the relation between the temperature of a gas and its pressure at constant volume (qualitative only).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:20:40Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:10:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-29."
+        }
+      ]
+    }
+  }
+]
