@@ -269,6 +269,8 @@ stores and transfers, 13 on energy resources and choosing equations, 15 on force
 on scalars, vectors and circular orbits, 12 on describing motion). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
+`content/items/gcse-physics/atoms-and-radioactivity/` holds 14 more draft physics understanding questions,
+on atoms and radioactivity, reworked from pull request 1131. They rest on three further draft definitions.
 `content/items/gcse-physics/pressure-and-particles/` holds 15 more draft physics understanding questions, on
 pressure and particles, reworked from pull request 1131. They rest on four further draft definitions.
 `content/items/gcse-physics/light/` holds 17 more draft physics understanding questions, on light, colour and

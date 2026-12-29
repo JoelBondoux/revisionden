@@ -314,6 +314,19 @@ quote.
 - Named ways to make a particular machine more efficient (DfE-P1.2.4).
 - Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
 
+## Physics set: atoms and radioactivity
+
+**14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/atoms-and-radioactivity/`:
+DfE-P9.1.4 (4), 9.2.5 (4), 9.2.6 (3), 9.5.2 (3, Higher only). They replace four drafts
+(atomic-radioactivity-01 to -04) from pull request 1131, which is not merged.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 44) but does not
+  state them: `gcse-physics-result-penetration-of-radiation`,
+  `gcse-physics-result-contamination-and-irradiation`, `gcse-physics-result-half-life-and-activity`. The
+  owner approved all 14 questions and the exact words of all three definitions on 2026-12-29; the
+  definitions stay drafts until the quote check has been run. Ten of the 14 questions rest on them. For 9.1.4 the DfE
+  line itself states the facts tested.
+
 ## Physics set: pressure and particles
 
 **15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/pressure-and-particles/`:
