@@ -61,7 +61,7 @@
     "learning_point": "gcse-fr-adjectives-agreement-lp-position",
     "expected_seconds": 30,
     "needs_human_approval": true,
-    "prompt": "“Une maison” means “a house” and “grande” means “big”. What is the usual way to write “a big house” in French?",
+    "prompt": "“Une maison” means “a house” and “grand” means “big”. What is the usual way to write “a big house” in French?",
     "options": ["une maison grande", "une grand maison", "une grande maison", "grande une maison"],
     "answer": {
       "option": 2
@@ -230,7 +230,7 @@
       "option": 0
     },
     "marks": 1,
-    "hint": "“Elle” needs the feminine form. Think how “actif” changes.",
+    "hint": "“Elle” needs the feminine form. Think how adjectives ending in -f change in the feminine.",
     "explanation": "“Elle” is feminine, so -f becomes -ve: “Elle est sportive.”",
     "source_ref": "DfE GCSE French subject content, Annex A",
     "checked_by": ["author"],
@@ -292,7 +292,7 @@
     },
     "marks": 1,
     "hint": "Work backwards. Which masculine ending turns into -ve?",
-    "explanation": "The feminine ending -ve comes from the masculine ending -f, so “créative” goes back to “créatif”.",
+    "explanation": "In adjectives like this, the feminine ending -ve comes from the masculine ending -f, so “créative” goes back to “créatif”.",
     "source_ref": "DfE GCSE French subject content, Annex A",
     "checked_by": ["author"],
     "citations": [
@@ -345,8 +345,8 @@
       "accepted": ["nationaux", "des sports nationaux", "sports nationaux"]
     },
     "marks": 1,
-    "hint": "Adjectives ending in -al do not just add -s in the masculine plural.",
-    "explanation": "“Sport” is masculine. In the masculine plural, -al changes to -aux: “des sports nationaux”.",
+    "hint": "Most adjectives ending in -al do not just add -s in the masculine plural.",
+    "explanation": "Most adjectives ending in -al change to -aux in the masculine plural. “Sport” is masculine, so it is “des sports nationaux”.",
     "source_ref": "DfE GCSE French subject content, Annex A",
     "checked_by": ["author"],
     "citations": [

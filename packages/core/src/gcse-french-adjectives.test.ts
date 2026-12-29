@@ -18,10 +18,10 @@ const marked = (id: string, typed: string): boolean => {
 // A missing accent is forgiven: many keyboards make accents hard to type, and these questions test
 // endings and word order.
 const RIGHT: Record<string, string[]> = {
-  '0101': ['un chat noir', 'Un chat noir', 'un chat noir.'],
-  '0103': ['une petite voiture rouge', 'Une petite voiture rouge.'],
+  '0101': ['un chat noir', 'Un chat noir', 'un chat noir.', 'UN CHAT NOIR', '  Un  chat   noir '],
+  '0103': ['une petite voiture rouge', 'Une petite voiture rouge.', ' une  petite voiture  Rouge '],
   '0201': ['active', 'Active', 'Ma sœur est active.', 'ma soeur est active'],
-  '0203': ['créatif', 'creatif', 'un garçon créatif'],
+  '0203': ['créatif', 'creatif', 'Creatif', 'un garçon créatif'],
   '0301': ['nationaux', 'des sports nationaux'],
   '0303': ['nationales', 'des fêtes nationales', 'des fetes nationales'],
   '0402': ['moins', 'Moins', 'moins grand'],
