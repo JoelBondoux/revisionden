@@ -274,6 +274,13 @@ from the owner-approved formula rows, and atom economy from the owner-approved e
 reworked from pull request 1131. They rest on two further draft definitions (wave quantities; transverse
 and longitudinal waves), which bring the physics definitions to six.
 
+## GCSE French (AQA; built from the DfE subject content)
+
+`content/topic-trees/gcse-french-aqa.json` (4 units, 9 topics) and
+eight sets of draft questions in `content/items/gcse-french/` (nouns and articles, adjectives, pronouns
+and negatives, present and future, past tenses, conditional, commands and passive, vowel sounds, and
+consonant sounds and word families), all approved by the owner on 2026-12-29. Record: [`sourcing/gcse-french.md`](sourcing/gcse-french.md). Still `draft`.
+
 ## A-Level Computer Science (OCR H446)
 
 `content/topic-trees/alevel-computer-science-ocr-h446.json`: one leaf per lettered point of

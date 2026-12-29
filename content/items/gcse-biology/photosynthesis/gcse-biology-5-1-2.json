@@ -13,11 +13,17 @@
       "Respiration in the grass",
       "Respiration in the fox"
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "Go back to the start of the food chain. How did that organism get its food?",
     "explanation": "The grass made glucose by photosynthesis and used it to build biomass. Some of that biomass passed to the rabbit and then to the fox.",
-    "relies_on_facts": ["gcse-biology-fact-5-1-2-001", "gcse-biology-fact-5-1-1-001"],
+    "relies_on_facts": [
+      "gcse-biology-fact-5-1-2-001",
+      "gcse-biology-fact-5-1-1-001",
+      "gcse-biology-fact-5-1-2-002"
+    ],
     "source_ref": "DfE GCSE biology subject content DfE-B5.1.2",
     "checked_by": ["author"],
     "citations": [
@@ -39,7 +45,8 @@
       "version": 1,
       "relies_on_fact_hashes": {
         "gcse-biology-fact-5-1-2-001": "2444b2ad733710f6357b20adb3a8c1ae60189509afecc34da48cfbc25d7f6e51",
-        "gcse-biology-fact-5-1-1-001": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239"
+        "gcse-biology-fact-5-1-1-001": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239",
+        "gcse-biology-fact-5-1-2-002": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985"
       },
       "checks": [
         {
@@ -158,13 +165,22 @@
     "learning_point": "gcse-biology-5-1-2-lp-producers-of-biomass",
     "expected_seconds": 90,
     "prompt": "A field of wheat is 80 m long and 50 m wide. In one season, each square metre of the field produces 1.5 kg of biomass. How many kilograms of biomass does the whole field produce?",
-    "answer": { "value": "6000", "unit": "kg" },
-    "verify": { "expression": "80*50*1.5" },
+    "answer": {
+      "value": "6000",
+      "unit": "kg"
+    },
+    "verify": {
+      "expression": "80*50*1.5"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 80 × 50 (or 4000)", "A1 for 6000"],
     "hint": "First work out how many square metres there are in the field.",
     "explanation": "The area of the field is 80 × 50 = 4000 m². The biomass is 4000 × 1.5 = 6000 kg. The wheat produces this biomass using the glucose made in photosynthesis.",
-    "relies_on_facts": ["gcse-biology-fact-5-1-2-001", "gcse-biology-fact-5-1-1-001"],
+    "relies_on_facts": [
+      "gcse-biology-fact-5-1-2-001",
+      "gcse-biology-fact-5-1-1-001",
+      "gcse-biology-fact-5-1-2-002"
+    ],
     "source_ref": "DfE GCSE biology subject content DfE-B5.1.2",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -186,7 +202,8 @@
       "version": 1,
       "relies_on_fact_hashes": {
         "gcse-biology-fact-5-1-2-001": "2444b2ad733710f6357b20adb3a8c1ae60189509afecc34da48cfbc25d7f6e51",
-        "gcse-biology-fact-5-1-1-001": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239"
+        "gcse-biology-fact-5-1-1-001": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239",
+        "gcse-biology-fact-5-1-2-002": "07e5159061d726f6b350dfc30f4f0cd6d701fd94fc8397207f70ecbd0fffb985"
       },
       "checks": [
         {

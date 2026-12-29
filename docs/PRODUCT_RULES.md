@@ -550,7 +550,7 @@ with a check constraint). It appears in the family data download. Existing enrol
   per second, and a counted number of forces `2 force`, `2 contact forces` or
   `2 vertical forces`; GCSE biology adds µm (μm, um, micrometres, microns), a magnification (unit
   `times`: `×600`, `x600`, `600x`, `600 times`), a count of
-  chromosomes, and a surface area to volume ratio (unit `cm²/cm³`: `3 cm²`, `3 cm⁻¹`, `3 : 1`) and cm³ per hour (`cm³/h`, `cm³/hour`), fatty acid molecules (`36 fatty acids`), and ng/cm³ (`15 ng/cm³`, `15 ng`, `15 nanograms`);
+  chromosomes, and a surface area to volume ratio (unit `cm²/cm³`: `3 cm²`, `3 cm⁻¹`, `3 : 1`) and cm³ per hour (`cm³/h`, `cm³/hour`), fatty acid molecules (`36 fatty acids`), hydrogen ions (`5 ions`, `5 H+`), kJ/mol (`kJ per mole`, `kJ mol⁻¹`), and ng/cm³ (`15 ng/cm³`, `15 ng`, `15 nanograms`); GCSE chemistry adds mol (mole, moles) and mol/dm³ (`mol per dm³`, `mol dm⁻³`, `moles per cubic decimetre`);
   one list, `unitSpellings`, serves numeric and short answers). Symbols stay case-sensitive
   (`j` is not J), and a bare `C` is coulombs, never °C. A different unit (`15 cm` when the
   unit is m) or a unit on an item without one stays wrong, with one exception (F51, lead
