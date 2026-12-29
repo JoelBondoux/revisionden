@@ -585,11 +585,11 @@ Sourced as chemistry set 1, with the same checks still to run.
 
 **12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-chemistry/energy-changes/`:
 DfE-C4.1.1, 4.1.3, 4.1.4 (Higher) and 4.3.1 (separate Chemistry only), three each. They replace four
-drafts from pull request 1131. The owner has not approved them yet. Sourced as chemistry set 1, with
+drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with
 the same checks still to run.
 
 - DfE-C4.3.1 states its fact, so those questions rest on the line alone.
-- The other facts are 5 new draft rows (100 to 104), which the owner has not approved yet either.
+- The other facts are 5 new draft rows (100 to 104).
 - The bond energies (945 and 436 kJ/mol) and the energies for hydrogen and chlorine (678 and 862
   kJ/mol) are given in the questions and have no citation yet. The temperatures are made up. That citric
   acid and sodium hydrogencarbonate react endothermically has no citation yet.

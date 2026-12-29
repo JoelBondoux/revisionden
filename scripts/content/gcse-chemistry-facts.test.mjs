@@ -1,8 +1,8 @@
 // The real GCSE Chemistry fact table (S8): 21 formulas and 8 balanced equations on the
 // curriculum route. The owner approved all 29 on 2026-12-10 (recorded by the lead, never by a
-// build session); a thirtieth row, on hydrochloric acid, was dropped. Rows 31 to 94 are the
+// build session); a thirtieth row, on hydrochloric acid, was dropped. Rows from 31 on are the
 // facts behind the hand-written questions: approved by the owner on 2026-12-29, and drafts until their
-// model and quote checks have run. Rows from 95 on still wait for the owner.
+// model and quote checks have run.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -15,8 +15,7 @@ const content = await loadContent(CONTENT);
 const table = content.factTables.find((t) => t.data.subject === 'gcse-chemistry');
 const allRows = table?.data.rows ?? [];
 const rows = allRows.filter((r) => r.draft_row <= 30);
-const readRows = allRows.filter((r) => r.draft_row > 30 && r.draft_row <= 94);
-const newRows = allRows.filter((r) => r.draft_row > 94);
+const readRows = allRows.filter((r) => r.draft_row > 30);
 
 // Atoms on one side of an equation: "2Mg + O2" -> { Mg: 2, O: 2 }.
 function atoms(side) {
@@ -76,10 +75,10 @@ test('every row is on the curriculum route, cites only the DfE line it falls und
   );
 });
 
-test('rows 31 to 94, behind the hand-written questions, are approved by the owner and still drafts', () => {
+test('rows 31 to 104, behind the hand-written questions, are approved by the owner and still drafts', () => {
   assert.deepEqual(
     readRows.map((r) => r.draft_row),
-    [...Array(64).keys()].map((i) => i + 31),
+    [...Array(74).keys()].map((i) => i + 31),
   );
   for (const r of readRows) {
     assert.equal(r.source_route, 'curriculum', r.id);
@@ -93,18 +92,5 @@ test('rows 31 to 94, behind the hand-written questions, are approved by the owne
     assert.equal(approvals.length, 1, r.id);
     assert.equal(approvals[0].tool, 'human:owner', r.id);
     assert.equal(approvals[0].statement_sha256, factHash(r.statement), r.id);
-  }
-});
-
-test('rows 95 to 104, on electrolysis, redox and energy changes, are drafts that wait for the owner', () => {
-  assert.deepEqual(
-    newRows.map((r) => r.draft_row),
-    [...Array(10).keys()].map((i) => i + 95),
-  );
-  for (const r of newRows) {
-    assert.match(r.topic, /^gcse-chemistry-(3-(5-4|6-1|6-2)|4-1-(1|3|4))$/, r.id);
-    assert.equal(r.source_route, 'curriculum', r.id);
-    assert.equal(r.verification.status, 'draft', r.id);
-    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
   }
 });

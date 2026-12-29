@@ -16,7 +16,7 @@
     },
     "marks": 1,
     "hint": "Look at the numbers in front of the formulas. How many of each molecule react?",
-    "explanation": "One N₂ bond and three H₂ bonds are broken. The energy needed is 945 + 3 × 436 = 2253 kJ/mol.",
+    "explanation": "3 molecules of H₂ react with each molecule of N₂, so the bond in N₂ is broken once and the bond in H₂ is broken 3 times. The energy needed is 945 + 3 × 436 = 2253 kJ/mol.",
     "relies_on_facts": ["gcse-chemistry-fact-4-1-4-001"],
     "source_ref": "DfE GCSE chemistry subject content DfE-C4.1.4",
     "checked_by": ["maths-engine", "author"],
@@ -47,7 +47,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "chemistry writer 2026-12-29",
           "at": "2026-12-29T19:06:55Z",
-          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
         },
         {
           "name": "maths-engine",
@@ -56,6 +56,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T19:06:55Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:57:24Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 7 with its facts: all 12 questions, shown in full with answers, hints and explanations."
         }
       ]
     }
@@ -109,7 +117,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "chemistry writer 2026-12-29",
           "at": "2026-12-29T19:06:55Z",
-          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
         },
         {
           "name": "maths-engine",
@@ -118,6 +126,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T19:06:55Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:57:24Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 7 with its facts: all 12 questions, shown in full with answers, hints and explanations."
         }
       ]
     }
@@ -178,7 +194,15 @@
           "tool": "anthropic:content-session",
           "tool_version": "chemistry writer 2026-12-29",
           "at": "2026-12-29T19:06:55Z",
-          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T19:57:24Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry set 7 with its facts: all 12 questions, shown in full with answers, hints and explanations."
         }
       ]
     }
