@@ -4102,6 +4102,302 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-5-001",
+      "draft_row": 87,
+      "topic": "gcse-chemistry-3-1-5",
+      "statement": "In a chemical equation, the state symbols are (s) for a solid, (l) for a liquid, (g) for a gas and (aq) for an aqueous solution.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe the physical states of products and reactants using state symbols (s, l, g and aq).",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "e23cd34afc9653421fc20b85d625f4043f1b65005b4972ec7f6bdc10e10c6f57"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-1-5-002",
+      "draft_row": 88,
+      "topic": "gcse-chemistry-3-1-5",
+      "statement": "An aqueous solution is made when a substance dissolves in water.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe the physical states of products and reactants using state symbols (s, l, g and aq).",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "b039585986cbdae75440ada61f900cf394ae501d97ba4b5f5c4c2ba077fc2fd7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-2-1-001",
+      "draft_row": 89,
+      "topic": "gcse-chemistry-3-2-1",
+      "statement": "Hydrogen burns with a squeaky pop when a burning splint is held at the open end of a test tube of the gas.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "a425d351a1caea0a04410a1220e1589582b204b7421ac70a642c0ae0620413a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-2-1-002",
+      "draft_row": 90,
+      "topic": "gcse-chemistry-3-2-1",
+      "statement": "Oxygen relights a glowing splint.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "b3bd4c738fe96370dd04b66bf481fa643277dbd6b6d07d9d67c95e98d54ee7a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-2-1-003",
+      "draft_row": 91,
+      "topic": "gcse-chemistry-3-2-1",
+      "statement": "Carbon dioxide turns limewater cloudy.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "996b40ccc6224f74f42022d633f9b036a4d44738f5287e888c87cd208ba6c783"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-2-1-004",
+      "draft_row": 92,
+      "topic": "gcse-chemistry-3-2-1",
+      "statement": "Chlorine bleaches damp litmus paper, turning it white.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "describe tests to identify selected gases including oxygen, hydrogen, carbon dioxide and chlorine.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "4007facee7aef8e01d41d361c4b03ea1ffbfe6ccf83595d683fdb426646a48e6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-4-1-001",
+      "draft_row": 93,
+      "topic": "gcse-chemistry-3-4-1",
+      "statement": "When a metal reacts with water or a dilute acid, its atoms lose electrons to form positive ions.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "explain how the reactivity of metals with water or dilute acids is related to the tendency of the metal to form its positive ion",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "6e32e5d960b6e7809bb16c14112a059ed8cff70dd65a3d964c53b939ebcc33b0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-3-4-1-002",
+      "draft_row": 94,
+      "topic": "gcse-chemistry-3-4-1",
+      "statement": "The more easily the atoms of a metal lose electrons to form positive ions, the more reactive the metal is.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical changes (page 24)",
+          "quote": "explain how the reactivity of metals with water or dilute acids is related to the tendency of the metal to form its positive ion",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:55:33Z",
+            "notes": "Owner approval in the chemistry session, 2026-12-29, of the facts listed with chemistry set 5; the statement is word for word the one shown.",
+            "statement_sha256": "d464409230ec9e20b2492484c73236f931f2e46a78d76c276fd79f2e78036fee"
+          }
+        ]
+      }
     }
   ]
 }

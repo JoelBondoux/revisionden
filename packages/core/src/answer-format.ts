@@ -207,6 +207,11 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
     ['fatty acid molecules'],
     ['fatty acid molecules', 'fatty acid molecule', 'fatty acids', 'fatty acid', 'molecules'],
   ),
+  // GCSE chemistry: a count of hydrogen ions left after neutralisation.
+  ...same(
+    ['hydrogen ions'],
+    ['hydrogen ions', 'hydrogen ion', 'ions', 'ion', 'H+ ions', 'H⁺ ions', 'H+', 'H⁺'],
+  ),
   // S8's UK electricity questions, whose prompts say "terawatt-hours (TWh)".
   ...same(['twh'], ['TWh', 'terawatt-hours', 'terawatt-hour', 'terawatt hours', 'terawatt hour']),
 };
