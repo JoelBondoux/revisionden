@@ -1,0 +1,39 @@
+# Sourcing record: GCSE French (AQA)
+
+> Live record (workstream S10, started 2026-12-29). What was read, what it backs and what is open.
+
+## Board and source
+
+- Target board: **AQA** (8652), used as a label only. As decision 0014 does for the sciences, no AQA
+  document was read, quoted or cited.
+- Only quoted source: DfE, "French, German and Spanish GCSE subject content" (September 2025, Open
+  Government Licence v3.0),
+  https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf,
+  SHA-256 `805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09`.
+- **Quote checks are carried over, not re-run.** The session that wrote set 1 could not download the
+  file. Each quote is one that passed the quote checker in pull request 1131 on 2026-12-27, with the same
+  page and file. Re-run `pnpm content:quote-check` where gov.uk can be reached.
+
+## Topic list
+
+`content/topic-trees/gcse-french-aqa.json`: 4 units and 9 topics, from the draft in pull request 1131.
+The topic on translation, dictation and inferring meaning was left out, because its draft questions asked about the
+exam's rules and none was kept. Higher-only flags are provisional: no topic is Higher only as a whole,
+and Higher-only learning points are added with the sets that need them.
+
+## Set 1: nouns and articles
+
+**12 draft questions (2026-12-29)** in `content/items/gcse-french/nouns-articles.json`, three on each of
+four skills, reworked from `gcse-fr-nouns-articles-01` to `-04`: "l’" before a vowel, plurals in -x,
+"du / de la" after jouer and faire, and "de" after negatives and quantities. Eight are typed and four are
+multiple choice.
+
+The DfE line gives each rule. The example words, their genders and their meanings are the writer's, so every
+question needs the owner's approval. A missing accent is accepted ("gateaux"); a wrong article or ending
+is not.
+
+## Still to do
+
+The other 30 kept drafts: adjectives (4), pronouns and negation (4), vowel sounds (4), consonants and
+liaison (4), present and future (4), perfect and imperfect (4), conditional and imperative (4), word
+families and cognates (2).

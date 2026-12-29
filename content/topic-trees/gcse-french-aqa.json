@@ -1,0 +1,232 @@
+{
+  "id": "gcse-french-aqa",
+  "subject": "gcse-french",
+  "board": "aqa",
+  "specification": {
+    "code": "DfE GCSE modern languages subject content",
+    "title": "French, German and Spanish GCSE subject content (Department for Education)",
+    "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+    "version": "September 2025"
+  },
+  "topics": [
+    {
+      "id": "gcse-fr-u1-ssc",
+      "title": "Sound-symbol correspondences and pronunciation",
+      "children": [
+        {
+          "id": "gcse-fr-vowels-nasals",
+          "title": "Vowels, accents and nasal sounds",
+          "spec_ref": ["Fr-SSC-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "French, German and Spanish GCSE subject content",
+              "document_ref": "DfE September 2025 (effective from September 2024)",
+              "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+              "location": "Subject content (page 4; PDF page 4)",
+              "quote": "learn and apply the principles by which spelling represents sounds in standard or widely used forms of the language and use clear and comprehensible pronunciation when speaking the language.",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+            }
+          ]
+        },
+        {
+          "id": "gcse-fr-consonants-liaison",
+          "title": "Silent endings, liaison and consonant patterns",
+          "spec_ref": ["Fr-SSC-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "French, German and Spanish GCSE subject content",
+              "document_ref": "DfE September 2025 (effective from September 2024)",
+              "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+              "location": "Annex A: French sound-symbol correspondences (page 19–20; PDF page 19–20)",
+              "quote": "The list which follows specifies key differences in sound-spelling correspondences between French and English which students will need to learn at GCSE to be able to read out loud and transcribe with sufficient accuracy at this level.",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-fr-u2-nouns-adj",
+      "title": "Nouns, articles, pronouns and adjectives",
+      "children": [
+        {
+          "id": "gcse-fr-nouns-articles",
+          "title": "Gender, plurals, definite and partitive articles",
+          "spec_ref": ["Fr-Gram-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "French, German and Spanish GCSE subject content",
+              "document_ref": "DfE September 2025 (effective from September 2024)",
+              "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+              "location": "Annex A: French grammar - Determiners: Articles (page 10; PDF page 10)",
+              "quote": "Agreement of articles with noun for gender and number (le, la, les; un, une, des)",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+            }
+          ]
+        },
+        {
+          "id": "gcse-fr-adjectives-agreement",
+          "title": "Adjective agreement, position and comparatives",
+          "spec_ref": ["Fr-Gram-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "French, German and Spanish GCSE subject content",
+              "document_ref": "DfE September 2025 (effective from September 2024)",
+              "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+              "location": "Annex A: French grammar - ADJECTIVAL PHRASES (page 14–15; PDF page 14–15)",
+              "quote": "Position of adjectives in relation to the nouns they refer to: mostly after nouns; before nouns only for the defined set in the Vocabulary List.",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+            }
+          ]
+        },
+        {
+          "id": "gcse-fr-pronouns-negation",
+          "title": "Pronouns, negation and relative clauses",
+          "spec_ref": ["Fr-Gram-3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "French, German and Spanish GCSE subject content",
+              "document_ref": "DfE September 2025 (effective from September 2024)",
+              "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+              "location": "Annex A: French grammar - Pronouns (page 11; PDF page 11)",
+              "quote": "Preverbal position of singular direct object pronouns (me, te, vous, le, la) (not juxtaposed with indirect object pronouns)",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-fr-u3-verbs",
+      "title": "Verbs, tenses and moods",
+      "children": [
+        {
+          "id": "gcse-fr-present-future",
+          "title": "Present tense, modals and future expressions",
+          "spec_ref": ["Fr-Verb-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "French, German and Spanish GCSE subject content",
+              "document_ref": "DfE September 2025 (effective from September 2024)",
+              "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+              "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+              "quote": "Present indicative, as equivalent of the English simple (I walk) and ongoing (I am walking) functions, and (with time adverbs) for expression of the future",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+            }
+          ]
+        },
+        {
+          "id": "gcse-fr-perfect-imperfect",
+          "title": "Perfect tense (avoir vs être) and imperfect",
+          "spec_ref": ["Fr-Verb-2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "French, German and Spanish GCSE subject content",
+              "document_ref": "DfE September 2025 (effective from September 2024)",
+              "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+              "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+              "quote": "Perfect tense, as equivalent of the English simple past (I walked, he went) and present perfect (I have walked, he has gone)",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+            }
+          ]
+        },
+        {
+          "id": "gcse-fr-conditional-imperative",
+          "title": "Conditional, imperative and passive voice",
+          "spec_ref": ["Fr-Verb-3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "French, German and Spanish GCSE subject content",
+              "document_ref": "DfE September 2025 (effective from September 2024)",
+              "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+              "location": "Annex A: French grammar - Modal verbs (page 14; PDF page 14)",
+              "quote": "of vouloir (voudrais, voudrait), as equivalent of English ‘would like (to) + verb’",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-fr-u4-vocabulary",
+      "title": "Vocabulary",
+      "children": [
+        {
+          "id": "gcse-fr-vocab-tiers",
+          "title": "Word families and cognates",
+          "spec_ref": ["Fr-Vocab-1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "French, German and Spanish GCSE subject content",
+              "document_ref": "DfE September 2025 (effective from September 2024)",
+              "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+              "location": "Annex A: French grammar - DERIVATIONAL MORPHOLOGY (page 16; PDF page 16)",
+              "quote": "adding -ment to the feminine form of adjectives e.g., première ➜ premièrement",
+              "retrieved_at": "2026-12-27",
+              "supports": ["topic"],
+              "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "grounded-writing",
+        "result": "pass",
+        "tool": "gemini:content-session",
+        "tool_version": "Wave D progression 2026-12-27",
+        "at": "2026-12-27T05:30:00Z",
+        "notes": "Topic list drafted in pull request 1131, grounded in the DfE French annex; trimmed to 4 units and 9 topics on 2026-12-29."
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-27T05:25:57Z",
+        "notes": "Carried over from pull request 1131, not re-run: every quote kept here passed there, on the same pages of the same file (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09)."
+      }
+    ]
+  },
+  "tier_flags": "provisional",
+  "notes": "Target board AQA (8652). Built from the DfE subject content only (Open Government Licence v3.0), as decision 0014 does for the sciences: no AQA document was read, quoted or cited. Drafted in pull request 1131. spec_ref is RevisionDen's own numbering, not a board number. One tree serves Foundation and Higher; no topic is Higher only as a whole. Higher-only learning points are still to be added, so the flags are provisional."
+}

@@ -1,0 +1,684 @@
+[
+  {
+    "id": "gcse-fr-nouns-articles-0101",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-nouns-articles-lp-the-before-a-vowel",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“School” in French is “école”, a feminine noun. How do you write “the school” in French?",
+    "answer": {
+      "accepted": [
+        "l’école",
+        "l'école",
+        "l’ecole",
+        "l'ecole",
+        "l’ école",
+        "l' école",
+        "l’ ecole",
+        "l' ecole"
+      ]
+    },
+    "marks": 1,
+    "hint": "“La” loses a letter before a vowel sound.",
+    "explanation": "“La” shortens to “l’” before a singular noun that starts with a vowel, so “the school” is “l’école”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 10; PDF page 10)",
+        "quote": "Contraction of definite article (le/la ➜ l’) before singular nouns that start with a vowel or h muet",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:10Z",
+          "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-01 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0102",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-the-before-a-vowel",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Which of these nouns has “l’” in front of it for “the”, instead of “le” or “la”?",
+    "options": ["maison", "hôtel", "voiture", "jardin"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Say each word aloud. Which one starts with a vowel sound?",
+    "explanation": "The “h” in “hôtel” is silent, so the word starts with a vowel sound: “l’hôtel”. The others are “la maison”, “la voiture” and “le jardin”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 10; PDF page 10)",
+        "quote": "Contraction of definite article (le/la ➜ l’) before singular nouns that start with a vowel or h muet",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:10Z",
+          "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-01 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0103",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-the-before-a-vowel",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“L’ami” means “the friend”. How do you write “the friends” in French?",
+    "answer": {
+      "accepted": ["les amis"]
+    },
+    "marks": 1,
+    "hint": "Only a singular noun takes “l’”. Change both words.",
+    "explanation": "“Le”, “la” and “l’” all become “les” in the plural, even before a vowel. The noun adds -s: “les amis”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 10; PDF page 10)",
+        "quote": "Contraction of definite article (le/la ➜ l’) before singular nouns that start with a vowel or h muet",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:10Z",
+          "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-01 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0201",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-nouns-articles-lp-plural-nouns",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Un cadeau” means “a present”. Fill the gap: “deux ___” (two presents).",
+    "answer": {
+      "accepted": ["cadeaux", "deux cadeaux"]
+    },
+    "marks": 1,
+    "hint": "Nouns ending in -eau do not add -s in the plural.",
+    "explanation": "Nouns ending in -eau add -x in the plural: “un cadeau”, “deux cadeaux”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Formation of plural nouns (page 10; PDF page 10)",
+        "quote": "Add -x to masculine nouns ending in",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:08Z",
+          "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0202",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-plural-nouns",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Un jeu” means “a game”. How do you write “games” in French?",
+    "options": ["des jeus", "des jeaux", "des jeues", "des jeux"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Nouns ending in -eu follow the same rule as nouns ending in -eau.",
+    "explanation": "Nouns ending in -eu add -x in the plural, so “un jeu” becomes “des jeux”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Formation of plural nouns (page 10; PDF page 10)",
+        "quote": "Add -x to masculine nouns ending in",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:08Z",
+          "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0203",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-plural-nouns",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "A student writes “J’ai deux frères et trois gâteaus.” (I have two brothers and three cakes.) One word is spelt wrongly. Write that word correctly.",
+    "answer": {
+      "accepted": ["gâteaux", "gateaux", "trois gâteaux", "trois gateaux"]
+    },
+    "marks": 1,
+    "hint": "Look at how each plural noun ends. One of them has the wrong last letter.",
+    "explanation": "“Gâteau” ends in -eau, so its plural adds -x, not -s: “trois gâteaux”. “Frères” is right, because most nouns add -s.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Formation of plural nouns (page 10; PDF page 10)",
+        "quote": "Add -x to masculine nouns ending in",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:08Z",
+          "notes": "citation 1: found on page 10 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0301",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-nouns-articles-lp-instruments-and-sports",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap: “Je joue ___ piano.” (I play the piano.) “Piano” is masculine.",
+    "answer": {
+      "accepted": ["du", "du piano", "je joue du piano"]
+    },
+    "marks": 1,
+    "hint": "After “jouer” with an instrument, use the masculine word for “some”.",
+    "explanation": "Use “du”, “de la” or “de l’” after “jouer” with an instrument. “Piano” is masculine, so it is “Je joue du piano.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 11; PDF page 11)",
+        "quote": "Partitive articles when distinguishing between parts and wholes; after jouer with musical instruments; after faire with sports",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-04 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0302",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-instruments-and-sports",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap: “Je fais ___ natation.” (I go swimming.) “Natation” is feminine.",
+    "answer": {
+      "accepted": ["de la", "de la natation", "je fais de la natation"]
+    },
+    "marks": 1,
+    "hint": "After “faire” with a sport, use the feminine form of “du”. It is two words.",
+    "explanation": "Use “du”, “de la” or “de l’” after “faire” with a sport. “Natation” is feminine, so it is “Je fais de la natation.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 11; PDF page 11)",
+        "quote": "Partitive articles when distinguishing between parts and wholes; after jouer with musical instruments; after faire with sports",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-04 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0303",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-instruments-and-sports",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Guitare” is feminine. How do you say “I play the guitar” in French?",
+    "options": [
+      "Je joue de la guitare.",
+      "Je joue avec la guitare.",
+      "Je joue sur la guitare.",
+      "Je joue du guitare."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Which small word follows “jouer” for an instrument? It must also match a feminine noun.",
+    "explanation": "“Jouer” takes “du”, “de la” or “de l’” before an instrument. “Guitare” is feminine, so it is “de la guitare”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 11; PDF page 11)",
+        "quote": "Partitive articles when distinguishing between parts and wholes; after jouer with musical instruments; after faire with sports",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:11Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-04 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0401",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-de-after-negatives-and-quantities",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“J’ai un frère” means “I have a brother”. How do you say “I don’t have a brother” in French?",
+    "options": [
+      "Je n’ai pas des frère.",
+      "Je n’ai pas du frère.",
+      "Je n’ai pas de frère.",
+      "Je n’ai pas au frère."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "After “ne … pas”, the word “un” changes to one short word that is the same for every noun.",
+    "explanation": "After a negative such as “ne … pas”, “un” and “une” become “de”: “Je n’ai pas de frère.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 11; PDF page 11)",
+        "quote": "Use of de (and omission of article) before nouns following a verb in negative and after expressions of quantity",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:09Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0402",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-nouns-articles-lp-de-after-negatives-and-quantities",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Beaucoup” means “a lot”. Fill the gap with one word: “Il y a beaucoup ___ voitures.” (There are a lot of cars.)",
+    "answer": {
+      "accepted": ["de", "beaucoup de", "beaucoup de voitures", "il y a beaucoup de voitures"]
+    },
+    "marks": 1,
+    "hint": "The word after “beaucoup” stays the same, even though “voitures” is plural.",
+    "explanation": "After an expression of quantity such as “beaucoup”, use “de”, not “des”: “beaucoup de voitures”.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 11; PDF page 11)",
+        "quote": "Use of de (and omission of article) before nouns following a verb in negative and after expressions of quantity",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:09Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-nouns-articles-0403",
+    "topic": "gcse-fr-nouns-articles",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-nouns-articles-lp-de-after-negatives-and-quantities",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "“Elle a des animaux” means “She has some animals”. Fill the gap to say she has none: “Elle n’a pas ___ animaux.”",
+    "answer": {
+      "accepted": [
+        "d’",
+        "d'",
+        "d’animaux",
+        "d'animaux",
+        "d’ animaux",
+        "d' animaux",
+        "elle n’a pas d’animaux",
+        "elle n'a pas d'animaux",
+        "elle n’a pas d'animaux",
+        "elle n'a pas d’animaux"
+      ]
+    },
+    "marks": 1,
+    "hint": "Two rules meet here: the negative changes “des”, and the next word starts with a vowel.",
+    "explanation": "After a negative, “des” becomes “de”. Before a vowel, “de” shortens to “d’”: “Elle n’a pas d’animaux.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Determiners: Articles (page 11; PDF page 11)",
+        "quote": "Use of de (and omission of article) before nouns following a verb in negative and after expressions of quantity",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 1, 2026-12-29",
+          "at": "2026-12-29T04:44:30Z",
+          "notes": "Reworked from draft gcse-fr-nouns-articles-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:01:09Z",
+          "notes": "citation 1: found on page 11 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-nouns-articles-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  }
+]

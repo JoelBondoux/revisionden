@@ -1,0 +1,12 @@
+{
+  "id": "gcse-french",
+  "name": "French",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "aqa",
+      "spec_code": "8652",
+      "tiers": ["foundation", "higher"]
+    }
+  ]
+}

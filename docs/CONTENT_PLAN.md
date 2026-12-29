@@ -270,6 +270,12 @@ and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative at
 yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
 from the owner-approved formula rows, and atom economy from the owner-approved equations).
 
+## GCSE French (AQA; built from the DfE subject content)
+
+`content/topic-trees/gcse-french-aqa.json` (4 units, 9 topics) and
+`content/items/gcse-french/nouns-articles.json` (set 1, 12 draft questions, waiting for the owner's
+approval). Record: [`sourcing/gcse-french.md`](sourcing/gcse-french.md). Still `draft`.
+
 ## A-Level Computer Science (OCR H446)
 
 `content/topic-trees/alevel-computer-science-ocr-h446.json`: one leaf per lettered point of
