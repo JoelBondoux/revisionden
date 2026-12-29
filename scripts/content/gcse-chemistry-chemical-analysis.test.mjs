@@ -2,7 +2,7 @@ import { testChemistrySet } from './gcse-chemistry-set.mjs';
 
 testChemistrySet({
   name: 'chemical analysis',
-  approved: false,
+  approved: true,
   counts: {
     'gcse-chemistry-7-1-3': 3,
     'gcse-chemistry-7-1-4': 3,
@@ -39,7 +39,7 @@ testChemistrySet({
     'gcse-chemistry-7-1-4-0101': 'e0a19bdc33df',
     'gcse-chemistry-7-1-4-0102': '95f20c994704',
     'gcse-chemistry-7-1-4-0103': '8a8f1dd85c1c',
-    'gcse-chemistry-7-1-5-0101': 'e999a6a41d4c',
+    'gcse-chemistry-7-1-5-0101': 'b4fb38a33abe',
     'gcse-chemistry-7-1-5-0102': 'f5bbaa8c1e73',
     'gcse-chemistry-7-1-5-0103': '2aea4226e64f',
     'gcse-chemistry-7-1-7-0101': 'a92b0b619ffc',

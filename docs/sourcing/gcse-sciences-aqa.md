@@ -621,10 +621,9 @@ chemistry set 1, with the same checks still to run.
 
 **15 draft items, written by hand (2026-12-29)**, in
 `content/items/gcse-chemistry/chemical-analysis/`: DfE-C7.1.3, 3; DfE-C7.1.4, 3; DfE-C7.1.5, 3;
-DfE-C7.1.7, 3; DfE-C7.2.2, 3. They replace 5 drafts from pull request 1131. The owner has not
-approved them yet. Sourced as chemistry set 1, with the same checks still to run.
+DfE-C7.1.7, 3; DfE-C7.2.2, 3. They replace 5 drafts from pull request 1131. The owner approved the questions and their facts on 2026-12-29. Sourced as chemistry set 1, with the same checks still to run.
 
-- The facts are 12 new draft rows (121 to 132), which the owner has not approved yet either.
+- The facts are 12 new draft rows (121 to 132).
 - The boiling points of ethanol (78 °C) and water (100 °C), and the melting point of aspirin (136
   °C), are given in the questions and have no citation yet. The other measurements are made up.
 
