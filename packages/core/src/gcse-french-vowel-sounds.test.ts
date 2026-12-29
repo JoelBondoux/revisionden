@@ -19,11 +19,11 @@ const RIGHT: Record<string, string[]> = {
   '0101': ['eau', 'Eau', 'bateau', 'un bateau', 'Un bateau.'],
   '0103': ['nous', 'Nous', ' nous. '],
   '0201': ['ai', 'aime', 'j’aime', "j'aime", 'J’aime le sport.', "J'aime le sport"],
-  '0203': ['thé', 'the', 'Thé', 'THÉ'],
+  '0203': ['thé', 'the', 'The', 'Thé', 'THÉ'],
   '0301': ['am', 'AM', 'chambre', 'la chambre'],
   '0303': ['animal', 'Animal.'],
   '0402': ['e', 'E', 'petite'],
-  '0403': ['2', 'two', 'Two', 'deux'],
+  '0403': ['2', '2.', 'two', 'Two', 'deux'],
 };
 const WRONG: Record<string, string[]> = {
   '0101': ['au', 'o', 'ô', 'aux'],

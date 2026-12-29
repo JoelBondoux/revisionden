@@ -3,7 +3,7 @@ import { testFrenchSet } from './gcse-french-set.mjs';
 testFrenchSet({
   name: 'consonant sounds',
   topic: 'gcse-fr-consonants-liaison',
-  approved: false,
+  approved: true,
   keys: {
     'gcse-fr-consonants-liaison-0101': ['Like the “z” in “zoo”', '70cec04785fa'],
     'gcse-fr-consonants-liaison-0102': ['les enfants', '33c5f11f8871'],
@@ -23,7 +23,7 @@ testFrenchSet({
 testFrenchSet({
   name: 'word families and cognates',
   topic: 'gcse-fr-vocab-tiers',
-  approved: false,
+  approved: true,
   keys: {
     'gcse-fr-vocab-tiers-0101': ['quickly', '3ab77df1cb8e'],
     'gcse-fr-vocab-tiers-0102': ['She speaks slowly.', '6944d2008fe7'],

@@ -31,13 +31,19 @@ const RIGHT: Record<string, string[]> = {
     'Parlons français !',
     'Parlons français!',
   ],
-  'conditional-imperative-0203': ["let's", 'Let’s', "Let's", 'lets', 'let us'],
+  'conditional-imperative-0203': ["let's", 'let’s', 'Let’s', "Let's", 'lets', 'Lets', 'let us'],
   'conditional-imperative-0301': ['par', 'Par', 'par ma sœur', 'par ma soeur'],
   'conditional-imperative-0303': ['sont', 'les repas sont', 'sont préparés'],
   'conditional-imperative-0401': ['de', 'De', 'avant de', 'avant de manger'],
   'conditional-imperative-0403': ['dormir', 'avant de dormir', 'Je lis avant de dormir.'],
   'perfect-imperfect-0501': ['suis', 'je suis', 'Je suis allé au cinéma.', 'suis allé'],
-  'perfect-imperfect-0503': ['arrivée', 'arrivee', 'elle est arrivée', 'Elle est arrivée.'],
+  'perfect-imperfect-0503': [
+    'arrivée',
+    'arrivee',
+    'Arrivee',
+    'elle est arrivée',
+    'Elle est arrivée.',
+  ],
 };
 const WRONG: Record<string, string[]> = {
   'conditional-imperative-0101': ['veux', 'voudrait', 'vouloir', 'voulais'],

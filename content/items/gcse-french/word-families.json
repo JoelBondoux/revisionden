@@ -49,6 +49,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:15:43Z",
           "notes": "citation 1: found on page 16 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -109,6 +117,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:15:43Z",
           "notes": "citation 1: found on page 16 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -163,6 +179,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:15:43Z",
           "notes": "citation 1: found on page 16 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-02 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -218,6 +242,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:15:42Z",
           "notes": "citation 1: found on page 6 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -272,6 +304,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:15:42Z",
           "notes": "citation 1: found on page 6 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
         }
       ]
     }
@@ -326,6 +366,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:15:42Z",
           "notes": "citation 1: found on page 6 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-vocab-tiers-03 in pull request 1131 (same quote, page and file), not re-run"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:47Z",
+          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
         }
       ]
     }

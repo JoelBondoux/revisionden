@@ -63,7 +63,8 @@ pipeline runs.
 reworked from `gcse-fr-perfect-imperfect-01` to `-04`: the perfect tense, the irregular participles "été",
 "eu" and "fait", the imperfect tense, and "depuis" with the present. Eight are typed and four are multiple
 choice. Sourced, quote-checked and marked as set 1. "Depuis" is Higher only, from its Higher tier heading in
-the DfE annex (page 18); the flag is provisional.
+the DfE annex (page 18); the flag is provisional. The owner approved all 12 on 2026-12-29; they stay draft
+until the rest of the pipeline runs.
 
 Verbs that take "être" in the perfect tense are in set 6.
 
@@ -79,14 +80,16 @@ in the DfE annex (pages 17 to 19); the flags are provisional.
 Their quote is the DfE line on the perfect tense ("he went"); it does not name "être", so that rule rests on
 the owner's approval until a more exact line is quote-checked.
 
-Ten of the 15 are typed and five are multiple choice. Sourced, quote-checked and marked as set 1.
+Ten of the 15 are typed and five are multiple choice. Sourced, quote-checked and marked as set 1. The owner
+approved all 15 on 2026-12-29; they stay draft until the rest of the pipeline runs.
 
 ## Set 7: vowel sounds
 
 **12 draft questions (2026-12-29)** in `content/items/gcse-french/vowel-sounds.json`, three on each of four
 skills, reworked from `gcse-fr-vowels-nasals-01` to `-04`: the closed "o" (au, eau, ô), the open "è" (è, ê,
 ai), the nasal sound in "dans" (en, an, em, am), and the silent final "e". Eight are typed and four are
-multiple choice. Sourced, quote-checked and marked as set 1.
+multiple choice. Sourced, quote-checked and marked as set 1. The owner approved all 12 on 2026-12-29; they stay
+draft until the rest of the pipeline runs.
 
 The DfE annex (pages 19 and 20) lists each sound and its spellings. Which words have the sound is the
 writer's, and there is no audio, so the questions compare words or ask for a spelling. Sounds the drafts did
@@ -105,7 +108,7 @@ the student to build one. Its cognate line does not mention look-alike words wit
 "pain"); those are the writer's.
 
 Twelve of the 18 are typed and six are multiple choice. Sourced, quote-checked and marked as set 1; no audio,
-as set 7.
+as set 7. The owner approved all 18 on 2026-12-29; they stay draft until the rest of the pipeline runs.
 
 ## Still to do
 
