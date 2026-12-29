@@ -152,6 +152,6 @@ export function testChemistrySet({ name, counts, stated = [], keys, sums, wordin
         written += 1;
       }
     }
-    assert.ok(written > 0);
+    assert.ok(written > 0 || Object.keys(sums).length === 0);
   });
 }

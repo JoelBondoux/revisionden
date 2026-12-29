@@ -609,6 +609,10 @@
             "form": {
               "$ref": "#/$defs/answer_form"
             },
+            "bearing": {
+              "const": true,
+              "description": "The answer is a bearing in whole degrees. value has no leading zeros (35); the app shows it with three figures (035°) and marks 35 right with a note (owner ruling 2026-12-29)."
+            },
             "also_accept": {
               "type": "array",
               "minItems": 1,

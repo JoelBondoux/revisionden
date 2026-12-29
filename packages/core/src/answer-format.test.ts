@@ -338,6 +338,36 @@ describe('GCSE physics units (F46)', () => {
   });
 });
 
+describe('GCSE chemistry amounts in moles', () => {
+  it.each(['0.05 mol', '0.05 mole', '0.05 moles', '0.05moles'])(
+    'reads "%s" as 0.05 mol',
+    (typed) => {
+      expect(withoutUnit(typed, 'mol')).toBe('0.05');
+    },
+  );
+
+  it.each([
+    '0.5 mol/dm³',
+    '0.5 mol/dm3',
+    '0.5 mol per dm³',
+    '0.5 mol per dm3',
+    '0.5 mol dm⁻³',
+    '0.5 mol dm^-3',
+    '0.5 moles per dm³',
+    '0.5 moles/dm3',
+    '0.5 moles per cubic decimetre',
+  ])('reads "%s" as 0.5 mol/dm³', (typed) => {
+    expect(withoutUnit(typed, 'mol/dm³')).toBe('0.5');
+  });
+
+  it('keeps an amount and a concentration apart, and other units wrong', () => {
+    expect(withoutUnit('0.5 mol', 'mol/dm³')).toBe('0.5 mol');
+    expect(withoutUnit('0.5 mol/dm³', 'mol')).toBe('0.5 mol/dm³');
+    expect(withoutUnit('0.5 g', 'mol')).toBe('0.5 g');
+    expect(withoutUnit('0.5 molecules', 'mol')).toBe('0.5 molecules');
+  });
+});
+
 describe('a power typed as a plain digit (F58)', () => {
   // Phone keyboards have no easy ² or ³, so pupils type "cm3" for cm³.
   it.each([

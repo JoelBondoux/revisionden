@@ -26,6 +26,7 @@ import {
   explainSteps,
   previewReviews,
   reviewCard,
+  type Diagram,
   type Flashcard,
   type FlashcardDeck,
   type ProgramLanguage,
@@ -51,18 +52,21 @@ function cardText({ card, item }: Loaded): {
   back: string;
   code?: string;
   codeLanguage?: ProgramLanguage;
+  diagram?: Diagram;
 } {
   if (!item) return { front: card.front ?? '', back: card.back ?? '' };
   const body = item.body as ItemBody;
-  // W29: a card from a program-tracing item keeps its program, or its front makes no sense.
-  const program = {
+  // W29: a card from a program-tracing item keeps its program, or its front makes no sense. The
+  // same goes for a question's diagram.
+  const shown = {
     ...(body.code ? { code: body.code } : {}),
     ...(body.code && body.codeLanguage ? { codeLanguage: body.codeLanguage } : {}),
+    ...(body.diagram ? { diagram: body.diagram } : {}),
   };
   if (item.type === 'flashcard') {
-    return { front: body.front ?? '', back: body.back ?? '', ...program };
+    return { front: body.front ?? '', back: body.back ?? '', ...shown };
   }
-  return { front: body.prompt ?? '', back: correctAnswerText(item), ...program };
+  return { front: body.prompt ?? '', back: correctAnswerText(item), ...shown };
 }
 
 /** F20: a multiple choice question's options and right answer, so the card can be answered. */

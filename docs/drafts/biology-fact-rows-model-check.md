@@ -116,3 +116,22 @@ to 211), in the owner's approved wording. The owner amended five of them before 
 - **Limiting factors.** Row 211 defines a limiting factor for both tiers, so it is cited to the line on
   the effect of each factor, not to the Higher-only line on factors working together.
 - **Spend.** US$0.0322. The record stands at US$1.1192 of US$5.00.
+
+## Fourth batch, 2026-12-29
+
+Twenty-eight new statements on light in the eye, photosynthesis, the brain, hormones and homeostasis
+(draft rows 212 to 239), in the owner's approved wording.
+
+- **Before approval.** The owner showed the draft statements to GPT and to Gemini in their apps. The
+  owner then approved changes to draft rows 219, 226, 233, 234 and 237. Those readings were advice and
+  are not recorded as checks; Gemini was asked again, as below, on the final wording with the DfE lines.
+- **Official sources first.** Eight are stated by a page we may cite, so they needed no model check:
+  rows 229, 230, 232, 235 and 238 (SEER Training Modules), 222 (National Cancer Institute), 236
+  (MedlinePlus) and 234 (MedlinePlus and SEER). The MedlinePlus pages quoted carry no copyright label
+  (checked 2026-12-29). Its encyclopedia pages were not used.
+- **OpenAI** (`gpt-5.4-2026-03-05`) through the tool, with `--provider openai`: the other twenty all
+  passed first time. No call failed.
+- **Gemini** by hand, as for the earlier batches: the owner was given the tool's two questions and the
+  twenty statements to paste into the Gemini app, with no mention of any approval. All twenty passed.
+  The app's model name was not stated.
+- **Spend.** US$0.0340. The record stands at US$1.1532 of US$5.00.

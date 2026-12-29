@@ -100,11 +100,13 @@
       "It takes in energy from light.",
       "It gives out oxygen as a gas."
     ],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "“Endo” means inside. What must be taken in for photosynthesis to happen?",
     "explanation": "An endothermic reaction takes in energy. Photosynthesis is endothermic because it takes in energy from light.",
-    "relies_on_facts": ["gcse-biology-fact-5-1-1-002"],
+    "relies_on_facts": ["gcse-biology-fact-5-1-1-002", "gcse-biology-fact-5-1-1-004"],
     "source_ref": "DfE GCSE biology subject content DfE-B5.1.1",
     "checked_by": ["author"],
     "citations": [
@@ -125,7 +127,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-5-1-1-002": "f7e99a0ddc3822e7a5b3251a306312fd053af4fc70e84c34ef88f6b7b8658eac"
+        "gcse-biology-fact-5-1-1-002": "f7e99a0ddc3822e7a5b3251a306312fd053af4fc70e84c34ef88f6b7b8658eac",
+        "gcse-biology-fact-5-1-1-004": "2b1b5de46e02afc0bd2f58f84906d48a2a16d3063d9137c408377d878320d48c"
       },
       "checks": [
         {
@@ -200,7 +203,8 @@
     "relies_on_facts": [
       "gcse-biology-fact-5-1-1-003",
       "gcse-biology-fact-5-1-1-001",
-      "gcse-biology-fact-1-3-4-001"
+      "gcse-biology-fact-1-3-4-001",
+      "gcse-biology-fact-5-1-1-005"
     ],
     "source_ref": "DfE GCSE biology subject content DfE-B5.1.1",
     "checked_by": ["author"],
@@ -224,7 +228,8 @@
       "relies_on_fact_hashes": {
         "gcse-biology-fact-5-1-1-003": "749dd51bcb5caec7325432efeb08cdcbe1ee58330cafc85c695c29551538b8d4",
         "gcse-biology-fact-5-1-1-001": "d2b41751d27ba8a12ed5f64483fdf9f82f1b31f5b04059db0013af95ec254239",
-        "gcse-biology-fact-1-3-4-001": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3"
+        "gcse-biology-fact-1-3-4-001": "52dd430f50d82f8975261c54e467a67db6eaa3f1c8ceb08c2f688560b4abbdd3",
+        "gcse-biology-fact-5-1-1-005": "acea23431bb78ff7d4ffb78b6aed865963f6082ab770bb44545ac397806e8195"
       },
       "checks": [
         {
