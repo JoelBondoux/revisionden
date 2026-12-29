@@ -1656,6 +1656,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:25:13Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the differences in penetration (page 44) but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:14:57Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1691,6 +1699,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:25:13Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the differences between contamination and irradiation, and their hazards (page 44), but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:14:57Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1726,6 +1742,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:25:13Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the net decline in emission after a number of half-lives (page 44) but does not define the half-life. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:14:57Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }

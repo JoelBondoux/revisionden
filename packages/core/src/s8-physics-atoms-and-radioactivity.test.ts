@@ -20,8 +20,14 @@ const answerOf = (id: string): unknown => {
 
 const RIGHT: Record<string, string[]> = {
   'gcse-physics-9-1-4-0102': ['neutron', 'Neutrons', 'the neutrons', 'number of neutrons'],
-  'gcse-physics-9-2-5-0101': ['beta', 'Beta particles', 'beta radiation', 'it is beta'],
-  'gcse-physics-9-2-5-0102': ['gamma', 'Gamma rays', 'gamma radiation', 'it is gamma'],
+  'gcse-physics-9-2-5-0101': [
+    'beta',
+    'Beta particles',
+    'beta particle',
+    'beta radiation',
+    'it is beta',
+  ],
+  'gcse-physics-9-2-5-0102': ['gamma', 'Gamma rays', 'gamma ray', 'gamma radiation', 'it is gamma'],
   'gcse-physics-9-2-6-0101': [
     'contamination',
     'Contamination',

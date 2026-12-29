@@ -306,8 +306,9 @@ DfE-P9.1.4 (4), 9.2.5 (4), 9.2.6 (3), 9.5.2 (3, Higher only). They replace four 
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (page 44) but does not
   state them: `gcse-physics-result-penetration-of-radiation`,
-  `gcse-physics-result-contamination-and-irradiation`, `gcse-physics-result-half-life-and-activity`. All are
-  drafts until the owner approves the exact words. Ten of the 14 questions rest on them. For 9.1.4 the DfE
+  `gcse-physics-result-contamination-and-irradiation`, `gcse-physics-result-half-life-and-activity`. The
+  owner approved all 14 questions and the exact words of all three definitions on 2026-12-29; the
+  definitions stay drafts until the quote check has been run. Ten of the 14 questions rest on them. For 9.1.4 the DfE
   line itself states the facts tested.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the

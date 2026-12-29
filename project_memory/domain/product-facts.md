@@ -518,8 +518,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   as approved.
 - GCSE Physics atoms and radioactivity (S8, 2026-12-29): 14 draft items in
   `content/items/gcse-physics/atoms-and-radioactivity/` on DfE-P9.1.4 (4), 9.2.5 (4), 9.2.6 (3), 9.5.2 (3,
-  Higher only), reworked from pull request 1131 and awaiting the owner's approval. They rest on three more
-  definition results, also awaiting approval: `gcse-physics-result-penetration-of-radiation`,
+  Higher only), reworked from pull request 1131. The owner approved all 14 and the three definition
+  results behind them on 2026-12-29; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-penetration-of-radiation`,
   `gcse-physics-result-contamination-and-irradiation`, `gcse-physics-result-half-life-and-activity`. The
   quote checker still has to be run on them.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
