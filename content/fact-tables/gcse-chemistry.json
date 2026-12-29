@@ -5100,6 +5100,330 @@
         "version": 1,
         "checks": []
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-3-001",
+      "draft_row": 121,
+      "topic": "gcse-chemistry-7-1-3",
+      "statement": "Filtration separates an insoluble solid from a liquid.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "describe, explain and exemplify the processes of filtration, crystallisation, simple distillation, and fractional distillation",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-3-002",
+      "draft_row": 122,
+      "topic": "gcse-chemistry-7-1-3",
+      "statement": "In crystallisation, some of the solvent evaporates from a solution, and crystals of the dissolved solid form as the solution cools.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "describe, explain and exemplify the processes of filtration, crystallisation, simple distillation, and fractional distillation",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-3-003",
+      "draft_row": 123,
+      "topic": "gcse-chemistry-7-1-3",
+      "statement": "In simple distillation, the solvent in a solution evaporates and is then cooled and condensed, so that it is collected separately from the dissolved solid.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "describe, explain and exemplify the processes of filtration, crystallisation, simple distillation, and fractional distillation",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-3-004",
+      "draft_row": 124,
+      "topic": "gcse-chemistry-7-1-3",
+      "statement": "Fractional distillation separates a mixture of liquids that have different boiling points.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "describe, explain and exemplify the processes of filtration, crystallisation, simple distillation, and fractional distillation",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-4-001",
+      "draft_row": 125,
+      "topic": "gcse-chemistry-7-1-4",
+      "statement": "In paper chromatography, the paper holds the stationary phase and the solvent that moves up the paper is the mobile phase.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "recall that chromatography involves a stationary and a mobile phase and that separation depends on the distribution between the phases",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-4-002",
+      "draft_row": 126,
+      "topic": "gcse-chemistry-7-1-4",
+      "statement": "In chromatography, a substance that spends more of its time in the mobile phase moves further than one that spends more of its time in the stationary phase.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "recall that chromatography involves a stationary and a mobile phase and that separation depends on the distribution between the phases",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-5-001",
+      "draft_row": 127,
+      "topic": "gcse-chemistry-7-1-5",
+      "statement": "The Rf value of a substance is the distance moved by the substance divided by the distance moved by the solvent, both measured from the start line.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "interpret chromatograms, including measuring Rf values",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-5-002",
+      "draft_row": 128,
+      "topic": "gcse-chemistry-7-1-5",
+      "statement": "In the same solvent and on the same type of paper, a substance always has the same Rf value.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "interpret chromatograms, including measuring Rf values",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-7-001",
+      "draft_row": 129,
+      "topic": "gcse-chemistry-7-1-7",
+      "statement": "A pure substance melts at one fixed temperature.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "use melting point data to distinguish pure from impure substances",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-1-7-002",
+      "draft_row": 130,
+      "topic": "gcse-chemistry-7-1-7",
+      "statement": "An impure substance usually melts over a range of temperatures, below the melting point of the pure substance.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "use melting point data to distinguish pure from impure substances",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-2-2-001",
+      "draft_row": 131,
+      "topic": "gcse-chemistry-7-2-2",
+      "statement": "In a chemical reaction, atoms are rearranged but none are made or destroyed, so the total mass does not change.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "explain any observed changes in mass in non-enclosed systems during a chemical reaction and explain them using the particle model",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-7-2-2-002",
+      "draft_row": 132,
+      "topic": "gcse-chemistry-7-2-2",
+      "statement": "In a container that is not sealed, the measured mass goes down if a gas escapes and goes up if a substance reacts with a gas from the air.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "explain any observed changes in mass in non-enclosed systems during a chemical reaction and explain them using the particle model",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
     }
   ]
 }

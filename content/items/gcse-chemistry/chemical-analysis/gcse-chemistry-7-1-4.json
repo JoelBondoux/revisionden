@@ -1,0 +1,163 @@
+[
+  {
+    "id": "gcse-chemistry-7-1-4-0101",
+    "topic": "gcse-chemistry-7-1-4",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-7-1-4-lp-chromatography-phases",
+    "expected_seconds": 30,
+    "prompt": "In paper chromatography, a solvent moves up the paper. Is the solvent the stationary phase or the mobile phase?",
+    "answer": {
+      "accepted": [
+        "mobile phase",
+        "the mobile phase",
+        "mobile",
+        "it is the mobile phase",
+        "the solvent is the mobile phase",
+        "moble phase"
+      ]
+    },
+    "marks": 1,
+    "hint": "\"Stationary\" means not moving.",
+    "explanation": "The solvent moves up the paper, so it is the mobile phase. The paper holds the stationary phase, which does not move.",
+    "relies_on_facts": ["gcse-chemistry-fact-7-1-4-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "recall that chromatography involves a stationary and a mobile phase and that separation depends on the distribution between the phases",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-7-1-4-001": "95bd8483c1b70cef1f9c57b8c420e6583a4cad7174f63230f18f314a0b25f9b4"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:19Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-1-4-0102",
+    "topic": "gcse-chemistry-7-1-4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-7-1-4-lp-chromatography-phases",
+    "expected_seconds": 45,
+    "prompt": "Two dyes are separated by paper chromatography. Dye P moves further up the paper than dye Q. What is the best explanation?",
+    "options": [
+      "P spends more of its time in the mobile phase than Q.",
+      "P spends more of its time in the stationary phase than Q.",
+      "P is held more strongly by the stationary phase than Q.",
+      "P has a darker colour than Q, so it can be seen more easily."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Which phase carries the dyes up the paper?",
+    "explanation": "The mobile phase carries the dyes up the paper. P spends more of its time in this phase than Q does, so it moves further.",
+    "relies_on_facts": ["gcse-chemistry-fact-7-1-4-001", "gcse-chemistry-fact-7-1-4-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "recall that chromatography involves a stationary and a mobile phase and that separation depends on the distribution between the phases",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-7-1-4-001": "95bd8483c1b70cef1f9c57b8c420e6583a4cad7174f63230f18f314a0b25f9b4",
+        "gcse-chemistry-fact-7-1-4-002": "8801998d676f12e6b1a506483445553993311db0b567b6867f8fcd7542f20686"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:19Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-7-1-4-0103",
+    "topic": "gcse-chemistry-7-1-4",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-7-1-4-lp-chromatography-phases",
+    "expected_seconds": 45,
+    "prompt": "Three dyes are separated on the same piece of paper. X spends 20% of its time in the mobile phase, Y spends 50% and Z spends 80%. Which dye moves the shortest distance?",
+    "answer": {
+      "accepted": ["X", "dye X", "it is X", "it is dye X"]
+    },
+    "marks": 1,
+    "hint": "A dye moves only when it is in the mobile phase.",
+    "explanation": "X spends the least time in the mobile phase, so it moves the shortest distance. Z moves the furthest.",
+    "relies_on_facts": ["gcse-chemistry-fact-7-1-4-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C7.1.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Chemical analysis (page 28)",
+        "quote": "recall that chromatography involves a stationary and a mobile phase and that separation depends on the distribution between the phases",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-7-1-4-002": "8801998d676f12e6b1a506483445553993311db0b567b6867f8fcd7542f20686"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T19:24:19Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which are drafts waiting for the owner, from figures given in the question, or follow from them."
+        }
+      ]
+    }
+  }
+]
