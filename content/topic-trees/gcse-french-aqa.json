@@ -173,6 +173,21 @@
           "id": "gcse-fr-perfect-imperfect",
           "title": "Perfect tense (avoir vs être) and imperfect",
           "spec_ref": ["Fr-Verb-2"],
+          "learning_points": [
+            {
+              "id": "gcse-fr-perfect-imperfect-lp-perfect-tense"
+            },
+            {
+              "id": "gcse-fr-perfect-imperfect-lp-irregular-participles"
+            },
+            {
+              "id": "gcse-fr-perfect-imperfect-lp-imperfect-tense"
+            },
+            {
+              "id": "gcse-fr-perfect-imperfect-lp-depuis",
+              "tier": "higher"
+            }
+          ],
           "citations": [
             {
               "source_type": "dfe_subject_content",
