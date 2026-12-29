@@ -1,0 +1,241 @@
+[
+  {
+    "id": "gcse-physics-4-1-2-0101",
+    "topic": "gcse-physics-4-1-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-1-2-lp-transverse-and-longitudinal",
+    "expected_seconds": 75,
+    "prompt": "A wave travels from left to right along a stretched spring. As it passes, each coil of the spring moves left and right. Which statement about the wave is correct?",
+    "options": [
+      "It is transverse, because the coils move parallel to the wave.",
+      "It is longitudinal, because the coils move at right angles to the wave.",
+      "It is longitudinal, because the coils move parallel to the wave.",
+      "It is transverse, because the coils move at right angles to the wave."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Compare the direction in which the coils move with the direction in which the wave travels.",
+    "explanation": "The coils move left and right, along the same line as the wave travels. Oscillations parallel to the direction of energy transfer make the wave longitudinal.",
+    "relies_on": ["gcse-physics-result-transverse-and-longitudinal"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe the difference between transverse and longitudinal waves",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without defining it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-1-2-0102",
+    "topic": "gcse-physics-4-1-2",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-4-1-2-lp-transverse-and-longitudinal",
+    "expected_seconds": 75,
+    "prompt": "A transverse wave travels north along a rope. Every point on the rope stays at the same height above the ground. In which two compass directions do points on the rope move?",
+    "answer": {
+      "accepted": [
+        "east and west",
+        "west and east",
+        "E and W",
+        "W and E",
+        "east-west",
+        "west-east",
+        "east/west",
+        "west/east",
+        "east or west",
+        "west or east",
+        "east, west",
+        "west, east",
+        "east west",
+        "east to west",
+        "west to east",
+        "to the east and west",
+        "to the east and to the west",
+        "towards the east and west",
+        "towards the east and the west",
+        "they move east and west",
+        "east and then west"
+      ]
+    },
+    "marks": 1,
+    "hint": "In a transverse wave, the points move at right angles to the direction the wave travels.",
+    "explanation": "The points move at right angles to north. They do not move up or down, so they must move east and west.",
+    "relies_on": ["gcse-physics-result-transverse-and-longitudinal"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe the difference between transverse and longitudinal waves",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without defining it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-1-2-0103",
+    "topic": "gcse-physics-4-1-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-4-1-2-lp-transverse-and-longitudinal",
+    "expected_seconds": 45,
+    "prompt": "When a longitudinal wave passes along a spring, the coils are closest together in some regions. What is the name for one of these regions?",
+    "answer": {
+      "accepted": [
+        "compression",
+        "compressions",
+        "a compression",
+        "the compression",
+        "it is a compression",
+        "it's a compression",
+        "it’s a compression",
+        "compression region",
+        "region of compression",
+        "a region of compression",
+        "area of compression",
+        "an area of compression"
+      ]
+    },
+    "marks": 1,
+    "hint": "The coils here have been squashed together.",
+    "explanation": "A region where the coils are closest together is a compression. A region where they are furthest apart is a rarefaction.",
+    "relies_on": ["gcse-physics-result-transverse-and-longitudinal"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe the difference between transverse and longitudinal waves",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without defining it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-1-2-0104",
+    "topic": "gcse-physics-4-1-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-1-2-lp-transverse-and-longitudinal",
+    "expected_seconds": 60,
+    "prompt": "Earthquakes send waves through rock. In one type, called P waves, the rock moves back and forth along the same line as the wave travels. Are P waves transverse or longitudinal?",
+    "answer": {
+      "accepted": [
+        "longitudinal",
+        "longitudinal wave",
+        "longitudinal waves",
+        "a longitudinal wave",
+        "they are longitudinal",
+        "they're longitudinal",
+        "they’re longitudinal",
+        "they are longitudinal waves",
+        "it is longitudinal",
+        "it's longitudinal",
+        "it’s longitudinal",
+        "it is a longitudinal wave",
+        "P waves are longitudinal"
+      ]
+    },
+    "marks": 1,
+    "hint": "Is the movement of the rock parallel to the direction of travel, or at right angles to it?",
+    "explanation": "The rock moves parallel to the direction in which the wave transfers energy, so P waves are longitudinal.",
+    "relies_on": ["gcse-physics-result-transverse-and-longitudinal"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.1.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "describe the difference between transverse and longitudinal waves",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without defining it; the meaning comes from the definition result in relies_on (decision 0008). How the rock moves in a P wave is given in the question."
+        }
+      ]
+    }
+  }
+]

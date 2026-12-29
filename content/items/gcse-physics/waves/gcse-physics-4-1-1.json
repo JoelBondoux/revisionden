@@ -1,0 +1,290 @@
+[
+  {
+    "id": "gcse-physics-4-1-1-0101",
+    "topic": "gcse-physics-4-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-1-1-lp-wave-quantities",
+    "expected_seconds": 60,
+    "prompt": "A buoy bobs up and down as waves pass it. Its highest point is 0.6 m above its lowest point. What is the amplitude of the waves? Give your answer in metres (m).",
+    "answer": {
+      "value": "0.3",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "0.6/2"
+    },
+    "marks": 1,
+    "mark_scheme": ["B1 for 0.3"],
+    "hint": "Amplitude is measured from the rest position, not from the lowest point.",
+    "explanation": "The rest position is halfway between the highest and lowest points. The amplitude is the distance from there to the highest point: 0.6 ÷ 2 = 0.3 m.",
+    "relies_on": ["gcse-physics-result-wave-quantities"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 37)",
+        "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period;",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without defining it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-1-1-0102",
+    "topic": "gcse-physics-4-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-1-1-lp-wave-quantities",
+    "expected_seconds": 90,
+    "prompt": "Along a rope carrying a wave, the distance from the first crest to the fifth crest is 6.0 m. Calculate the wavelength of the wave. Give your answer in metres (m).",
+    "answer": {
+      "value": "1.5",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "6/(5-1)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 6.0 ÷ 4", "A1 for 1.5"],
+    "hint": "Sketch five crests in a row and count the gaps between them.",
+    "explanation": "One wavelength is the distance from one crest to the next. There are 4 gaps between five crests, so the wavelength is 6.0 ÷ 4 = 1.5 m.",
+    "relies_on": ["gcse-physics-result-wave-quantities"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 37)",
+        "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period;",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without defining it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-1-1-0103",
+    "topic": "gcse-physics-4-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-1-1-lp-wave-quantities",
+    "expected_seconds": 90,
+    "prompt": "Water waves pass a post in a harbour. In total, 12 complete waves pass the post in 30 s. Calculate the period of the waves. Give your answer in seconds (s).",
+    "answer": {
+      "value": "2.5",
+      "unit": "s"
+    },
+    "verify": {
+      "expression": "30/12"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 30 ÷ 12 (or 1 ÷ 0.4)", "A1 for 2.5"],
+    "hint": "The period is the time for one complete wave.",
+    "explanation": "The period is the time one complete wave takes to pass: 30 ÷ 12 = 2.5 s. The other division, 12 ÷ 30 = 0.4, gives the frequency in hertz.",
+    "relies_on": ["gcse-physics-result-wave-quantities"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 37)",
+        "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period;",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without defining it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-1-1-0104",
+    "topic": "gcse-physics-4-1-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-1-1-lp-wave-quantities",
+    "expected_seconds": 90,
+    "prompt": "The sound wave from a tuning fork has a period of 0.0040 s. Calculate its frequency. Give your answer in hertz (Hz).",
+    "answer": {
+      "value": "250",
+      "unit": "Hz"
+    },
+    "verify": {
+      "expression": "1/0.004"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1 ÷ 0.0040", "A1 for 250"],
+    "hint": "The frequency is the number of waves in one second. How many periods fit into one second?",
+    "explanation": "Period = 1 ÷ frequency, so frequency = 1 ÷ period = 1 ÷ 0.0040 = 250 Hz.",
+    "relies_on": ["gcse-physics-result-wave-quantities"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.1.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 37)",
+        "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period;",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without defining it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-1-1-0105",
+    "topic": "gcse-physics-4-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-1-1-lp-wave-quantities",
+    "expected_seconds": 75,
+    "prompt": "A student makes waves on a rope by moving one end up and down. They then move it the same distance as before, but more times each second. How do the waves change?",
+    "options": [
+      "The amplitude increases and the period decreases.",
+      "The amplitude stays the same and the period decreases.",
+      "The amplitude increases and the period stays the same.",
+      "The amplitude stays the same and the period increases."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Which quantity depends on how far the end moves, and which on how often it moves?",
+    "explanation": "The end moves the same distance from its rest position, so the amplitude stays the same. More waves are made each second, so the frequency is higher and each wave takes less time. The period decreases.",
+    "relies_on": ["gcse-physics-result-wave-quantities"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 37)",
+        "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period;",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T17:57:50Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without defining it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

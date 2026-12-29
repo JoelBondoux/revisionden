@@ -459,6 +459,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   definition result (decision 0008) in the owner's exact words of 2026-12-23; the DfE document names
   the distinction but does not define it. The owner's sign-off is recorded as a `human-approval`
   check, so it is verified. Do not reword it without the owner.
+- GCSE Physics waves in matter (S8, 2026-12-29): 13 draft items in `content/items/gcse-physics/waves/` on
+  leaves `gcse-physics-4-1-1` (5), `-4-1-2` (4) and `-4-1-3` (4), all in Combined Science too, reworked from
+  pull request 1131 and awaiting the owner's approval. They rest on two more definition results, also awaiting
+  approval: `gcse-physics-result-wave-quantities` and `gcse-physics-result-transverse-and-longitudinal`.
+  The quote checker still has to be run on them.
 - GCSE Physics deceleration (S8, 2026-12-15): `gcse-physics-result-deceleration` is a draft
   definition-route standard result: "When an object slows down, its acceleration in the direction
   it is moving is negative. Its deceleration is the size of that acceleration, written as a
