@@ -47,6 +47,14 @@
           "result": "pass",
           "at": "2026-12-29T19:02:01Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }
@@ -118,6 +126,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T19:02:01Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }
@@ -179,6 +195,14 @@
           "result": "pass",
           "at": "2026-12-29T19:02:01Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }
@@ -243,6 +267,14 @@
           "result": "pass",
           "at": "2026-12-29T19:02:01Z",
           "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text says that the ratio of the potential differences depends on the ratio of the turns. The answer follows from the equation in relies_on."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T20:08:06Z",
+          "notes": "The product owner was given all 12 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }

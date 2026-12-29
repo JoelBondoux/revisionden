@@ -496,8 +496,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   right with the note, a negative distance wrong.
 - GCSE Physics magnetism (S8, 2026-12-29): 12 draft items in `content/items/gcse-physics/magnetism/` on
   leaves `gcse-physics-7-1-1` (4), `-7-2-3` (4, Higher only) and `-7-3-2` (4, Higher only, separate-only),
-  reworked from pull request 1131 and awaiting the owner's approval. They rest on three more definition
-  results, also awaiting approval: `gcse-physics-result-magnets`, `gcse-physics-result-motor-effect` and
+  reworked from pull request 1131. The owner approved all 12 and the three definition results behind them
+  on 2026-12-29; the definitions stay drafts until the quote check has been run: `gcse-physics-result-magnets`, `gcse-physics-result-motor-effect` and
   `gcse-physics-result-transformers`. The quote checker still has to be run on them.
 - GCSE Physics slowing-down questions (S8, 2026-12-15): a car that slows from one velocity to
   another without stopping, from `services/maths/app/templates/gcse_physics_slowing.py` on

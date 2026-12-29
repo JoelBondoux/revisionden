@@ -20,6 +20,10 @@ test('the physics magnetism set has twelve draft questions, each with a hint and
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -99,7 +103,7 @@ const DEFINITIONS = {
     'A transformer has a primary coil and a secondary coil wound on an iron core. An alternating current in the primary coil makes a changing magnetic field in the core. The changing field induces an alternating potential difference across the secondary coil. A steady direct current makes a magnetic field that does not change, so no potential difference is induced. A step-up transformer has more turns on the secondary coil than on the primary coil, and a step-down transformer has fewer.',
 };
 
-test('the three magnetism definitions keep their words and wait for the owner', () => {
+test('the three magnetism definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -108,9 +112,9 @@ test('the three magnetism definitions keep their words and wait for the owner', 
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 

@@ -341,7 +341,8 @@ conductor calculation, which the template questions on DfE-P7.2.4 already cover.
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (pages 41 and 42) but
   does not state them: `gcse-physics-result-magnets`, `gcse-physics-result-motor-effect` and
-  `gcse-physics-result-transformers`. All are drafts until the owner approves the exact words. Ten of the
+  `gcse-physics-result-transformers`. The owner approved all 12 questions and the exact words of all three
+  definitions on 2026-12-29; the definitions stay drafts until the quote check has been run. Ten of the
   questions rest on them, and the other two on the approved transformer turns equation.
 - No question needs a drawing: the directions for Fleming's left-hand rule are given in words, and a test
   works out the direction of the force.

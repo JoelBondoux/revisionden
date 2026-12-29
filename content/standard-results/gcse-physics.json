@@ -1707,6 +1707,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:02:01Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names attraction and repulsion between poles, and the difference between permanent and induced magnets (page 41), but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:08:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1742,6 +1750,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:02:01Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the force between a magnet and a current-carrying conductor, and Fleming's left-hand rule (page 41), but does not state the rule. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:08:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1777,6 +1793,14 @@
             "tool_version": "S8 writer 2026-12-29",
             "at": "2026-12-29T19:02:01Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that an alternating current in one circuit induces a current in another (page 42) but does not state how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:08:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }

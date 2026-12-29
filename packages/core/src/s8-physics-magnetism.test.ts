@@ -49,6 +49,8 @@ const RIGHT: Record<string, string[]> = {
     'Step up',
     'step up transformer',
     'a step-up transformer',
+    'a step up transformer',
+    'step-up transformer',
     'it is step-up',
     'it is a step-up transformer',
   ],
