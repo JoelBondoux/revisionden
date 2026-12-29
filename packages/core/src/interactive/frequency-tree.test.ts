@@ -33,10 +33,16 @@ it.each(all.map((task) => [task.source, task] as const))(
     ]);
     for (const count of [task.whole.count, ...Object.values(n)])
       expect(reachable.has(count), String(count)).toBe(true);
-    // One box of those the question chooses from, over all of them, is the item's answer.
+    // The box the question asks about, over all those it chooses from, is the item's answer, and
+    // the item asks for that answer in its simplest form.
     const [top, bottom] = String(item.answer!.value).split('/').map(Number);
     const from = task.choose.reduce((sum, box) => sum + n[box], 0);
-    expect(task.choose.filter((box) => n[box] * bottom! === from * top!)).toHaveLength(1);
+    expect(task.choose).toContain(task.ask);
+    expect(n[task.ask] * bottom!).toBe(from * top!);
+    expect(task.prompt).toMatch(/simplest form/);
+    expect(tree.judgeFraction(task, { top: top!, bottom: bottom! })).toBe('simplest');
+    expect(tree.judgeFraction(task, { top: n[task.ask], bottom: from })).toBe('right');
+    expect(item.explanation).toContain(`${n[task.ask]}/${from} = ${top}/${bottom}`);
   },
 );
 
@@ -124,6 +130,41 @@ it('lists what is picked by name, in the tree’s order', () => {
   expect(tree.pickedText(club, [])).toBe('No box picked yet.');
   expect(tree.pickedText(club, ['b1'])).toBe('Picked: Girls, chess.');
   expect(tree.pickedText(club, ['b1', 'a1'])).toBe('Picked: Boys, chess; Girls, chess.');
+});
+
+it('judges the fraction: right in any form, finished only in its simplest', () => {
+  const says = (top: number, bottom: number) => tree.judgeFraction(club, { top, bottom });
+  expect(says(9, 21)).toBe('right');
+  // Any equal fraction is right too, and only 3/7 is finished.
+  expect(says(6, 14)).toBe('right');
+  expect(says(3, 7)).toBe('simplest');
+  // Which number to look at again: the bottom one first, as it is the group chosen from.
+  expect(says(9, 30)).toBe('bottom');
+  expect(says(9, 50)).toBe('bottom');
+  expect(says(12, 21)).toBe('top');
+  expect(says(4, 7)).toBe('top');
+  // Nothing set yet, or half of it, is never right.
+  for (const [top, bottom] of [
+    [0, 0],
+    [9, 0],
+  ] as const)
+    expect(says(top, bottom)).toBe('bottom');
+  expect(says(0, 21)).toBe('top');
+});
+
+it('writes a fraction with a gap for a number that is not set', () => {
+  expect(tree.fractionText({ top: 9, bottom: 21 })).toBe('9/21');
+  expect(tree.fractionText({ top: 9, bottom: 0 })).toBe('9/?');
+  expect(tree.fractionText(tree.noFraction)).toBe('?/?');
+});
+
+it('tells the pupil whom to tap without naming the group', () => {
+  // Naming it ("the chess players") would do the thinking the step is for.
+  for (const task of all)
+    for (const box of tree.BOXES)
+      for (const word of tree.labelOf(task, box).toLowerCase().split(' '))
+        if (word.length > 3)
+          expect((tree.ui.pick + ' ' + tree.ui.pickHow).toLowerCase()).not.toContain(word);
 });
 
 it('states no relation, number or maths word in interface text', () => {

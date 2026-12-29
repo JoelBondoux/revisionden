@@ -109,8 +109,8 @@ and columns. The pupil taps the outcomes the question asks for (AP16).
 ## 8. Frequency tree
 
 A group split into two parts, then each part into two again, in boxes joined by lines (AP17). The
-pupil sets each box's number, with a live sum under each split, then taps the boxes the question
-chooses from.
+pupil sets each box's number, with a live sum under each split, taps the boxes the question
+chooses from, then writes the probability as a fraction and simplifies it.
 
 **Fits:**
 

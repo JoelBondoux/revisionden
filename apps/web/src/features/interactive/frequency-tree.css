@@ -4,6 +4,11 @@
   & h2 {
     font-size: 1.1rem;
   }
+  & .tree-how {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
   & .tree-figure {
     margin: 0;
     container-type: inline-size;
@@ -86,6 +91,58 @@
   }
   & .bar-value input[type='range'] {
     flex: 1 1 6em;
+  }
+  /* The fraction and its controls share a row, so the tree above stays in view. */
+  & .tree-write {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  & .tree-write > p {
+    font-size: 1.15rem;
+  }
+  & .tree-fraction {
+    display: grid;
+    width: 4rem;
+  }
+  & .tree-fraction .tree-box {
+    min-height: 44px;
+  }
+  /* The line between the two numbers. */
+  & .tree-fraction .tree-box + .tree-box {
+    margin-top: 10px;
+  }
+  & .tree-fraction .tree-box + .tree-box::before {
+    content: '';
+    position: absolute;
+    inset: -9px -4px auto;
+    border-top: 3px solid var(--bar-edge);
+  }
+  & .tree-write .bar-value {
+    flex: 1 1 9rem;
+    justify-content: space-between;
+  }
+  & .tree-write .bar-value input[type='range'] {
+    order: -1;
+    flex: 1 0 100%;
+  }
+  /* Every split has been checked by now: the sums make room for the fraction. */
+  & [data-stage='write'] .tree-sum {
+    display: none;
+  }
+  & [data-stage='write'] .tree {
+    row-gap: 2px;
+  }
+  & [data-stage='write'] .tree-fork {
+    height: 12px;
+  }
+  /* A finished fraction is only read, not tapped. */
+  & .tree-fraction .tree-box:disabled {
+    min-height: 32px;
   }
   /* Side by side: the group, its two parts and what they come to, then each part's own boxes. */
   & .tree-fork[data-under='whole'] {

@@ -811,12 +811,17 @@ a box and sets its number with Fewer, More or the slider, from 0 to the whole gr
 shows its live sum ("9 + 18 = 27"). Nothing is judged before Check. Check then says, from the top
 down, the first split that does not come to its box ("Girls: 30. Chess and no chess: 9 + 18 =
 27."), or, when every split fits, the first box whose number is not the question's; what was filled
-in stays. The second step asks the pupil to tap every box the question chooses from. Any picks that
-cover exactly that group are right ("Children" is as right as both of the children's boxes), the
-whole group can be picked and is a miss, and a miss keeps the picks and shows the item's hint. Pip
-names what is picked, never whether it is right, before Check. A picked box has a thick border and
-a tick, not only a colour. The solved puzzle shows the item's own explanation; the pupil does not
-type the probability. In a narrow card or at large text sizes the two parts stack, each above its
+in stays. The second step, "Who could be
+chosen?", asks the pupil to tap every box of people who could be chosen; the instruction stays on
+the card, and never names the group, because finding it is the skill. Any picks that cover exactly
+that group are right ("Children" is as right as both of the children's boxes), the whole group can
+be picked and is a miss, and a miss keeps the picks and shows the item's hint. Pip names what is
+picked, never whether it is right, before Check. A picked box has a thick border and a tick, not
+only a colour. The third step, "Write the probability" (owner, 29 December), has the pupil set the
+top and bottom numbers of the fraction, with the marked tree still in view. A miss says which
+number to look at again. The right fraction in any form that is not simplest (9/21, 6/14) stays on
+the card and the pupil then writes its simplest form; writing the simplest form straight away is
+right too. The star and the item's own explanation come only after the simplest form. In a narrow card or at large text sizes the two parts stack, each above its
 own two boxes.
 A puzzle's items are never marked questions while puzzles are served (drafts on): one shared list
 of every puzzle's sources (core `puzzleSources()`, built from the puzzle data, so a new puzzle

@@ -1,7 +1,7 @@
 /**
  * J18 frequency tree (AP17): a group split into two, then each part split into two again. The
- * pupil fills the boxes, then picks the boxes the question chooses from. Every number comes from
- * the source item's prompt; the pupil's checks are worked out here, so the web component only
+ * pupil fills the boxes, picks the boxes the question chooses from, then writes the probability as a
+ * fraction and simplifies it. Every number comes from the source item's prompt; the pupil's checks are worked out here, so the web component only
  * draws and calls these pure functions.
  */
 export const topics = ['p9'] as const;
@@ -35,6 +35,8 @@ export interface Tree {
   into: readonly [string, string];
   /** The boxes the question chooses from. */
   choose: readonly Leaf[];
+  /** The one of those the question asks about: the top of the fraction. */
+  ask: Leaf;
   /** The item's own explanation, shown once the puzzle is solved. */
   explanation: string;
 }
@@ -48,8 +50,19 @@ export const ui = {
   tree: 'The tree',
   fill: 'Fill the tree',
   fillHow: 'Tap a box, then set its number.',
-  pick: 'Pick the boxes',
-  pickHow: 'Tap every box the question chooses from.',
+  // Says whom to tap without naming the group: finding it is what the step is for (owner, 29 Dec).
+  pick: 'Who could be chosen?',
+  pickHow: 'Tap every box of people who could be chosen.',
+  write: 'Write the probability',
+  writeHow: 'Set the top number and the bottom number.',
+  simplify: 'Now write it in its simplest form.',
+  notSimplest: 'Not the simplest form yet.',
+  top: 'Top number',
+  bottom: 'Bottom number',
+  lookTop: 'Look at the top number: who does the question ask about?',
+  lookBottom: 'Look at the bottom number: who could be chosen?',
+  notSet: 'not set',
+  soFar: 'So far:',
   fewer: 'Fewer',
   more: 'More',
   retry: 'Try again.',
@@ -69,6 +82,7 @@ export const lessons: Record<Topic, readonly [Tree, Tree, Tree]> = {
       b: { name: 'girls', count: 30, first: 9 },
       into: ['chess', 'no chess'],
       choose: ['a1', 'b1'],
+      ask: 'b1',
       explanation: 'There are 12 + 9 = 21 chess players, and 9 are girls: 9/21 = 3/7.',
     },
     {
@@ -80,6 +94,7 @@ export const lessons: Record<Topic, readonly [Tree, Tree, Tree]> = {
       b: { name: 'children', count: 20, first: 15 },
       into: ['said yes', 'did not say yes'],
       choose: ['b1', 'b2'],
+      ask: 'b1',
       explanation:
         'Given it is a child, look only at the 20 children: 15 said yes, so 15/20 = 3/4.',
     },
@@ -92,6 +107,7 @@ export const lessons: Record<Topic, readonly [Tree, Tree, Tree]> = {
       b: { name: 'no French', count: 20, first: 15 },
       into: ['Spanish', 'no Spanish'],
       choose: ['a1', 'b1'],
+      ask: 'a1',
       explanation:
         'Given they study Spanish, look only at the 25 Spanish students. 10 of them also study French: 10/25 = 2/5.',
     },
@@ -186,4 +202,34 @@ export function pickedText(task: Tree, picked: readonly Box[]) {
   if (!picked.length) return ui.nonePicked;
   const names = BOXES.filter((box) => picked.includes(box)).map((box) => nameOf(task, box));
   return `${ui.picked} ${names.join('; ')}.`;
+}
+
+/** The probability the pupil writes. A number that is not set yet is 0. */
+export interface Fraction {
+  top: number;
+  bottom: number;
+}
+export const noFraction: Fraction = { top: 0, bottom: 0 };
+export const fractionText = ({ top, bottom }: Fraction) => `${top || '?'}/${bottom || '?'}`;
+
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+/**
+ * 'simplest': the finished answer. 'right': equal to it, in any other form. Otherwise which number
+ * to look at again: 'top' when the bottom is already the group chosen from (or the finished
+ * answer's), or else 'bottom'.
+ */
+export function judgeFraction(task: Tree, { top, bottom }: Fraction) {
+  const asked = target(task, task.ask);
+  const from = task.choose.reduce((sum, box) => sum + target(task, box), 0);
+  if (bottom > 0 && top * from === asked * bottom)
+    return gcd(top, bottom) === 1 ? 'simplest' : 'right';
+  return bottom === from || bottom === from / gcd(asked, from) ? 'top' : 'bottom';
+}
+/** What Pip says about a fraction that is not finished, given the right one written before it. */
+export function fractionProblem(task: Tree, now: Fraction, before?: Fraction): string {
+  const verdict = judgeFraction(task, now);
+  if (verdict === 'right')
+    return before ? ui.notSimplest : `${fractionText(now)} is right. ${ui.simplify}`;
+  if (before) return `${ui.retry} ${fractionText(now)} is not the same as ${fractionText(before)}.`;
+  return `${ui.retry} ${verdict === 'top' ? ui.lookTop : ui.lookBottom}`;
 }
