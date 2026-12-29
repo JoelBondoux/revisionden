@@ -1626,6 +1626,362 @@
       }
     },
     {
+      "id": "gcse-physics-result-reflection-and-refraction",
+      "statement": "The normal is a line at right angles to a surface, drawn where a ray of light meets it. Angles of incidence, reflection and refraction are measured from the normal. When a ray is reflected, the angle of reflection equals the angle of incidence. When a ray passes into a material where light travels more slowly, it bends towards the normal. When it passes into a material where light travels faster, it bends away from the normal. A ray travelling along the normal does not bend.",
+      "ask": "What do reflection and refraction do to a ray of light?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:36:35Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names reflection and refraction (page 39) but does not state what happens to the rays. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:46:04Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-convex-and-concave-lenses",
+      "statement": "A convex lens brings rays of light that are parallel to its axis together at its principal focus. A concave lens spreads these rays out, so that they seem to come from its principal focus. The focal length is the distance from the centre of the lens to the principal focus. Rays of light meet at a real image, so it can be shown on a screen. They only seem to come from a virtual image. A convex lens forms a real image of an object further away than the focal length, and a virtual image of an object closer than the focal length. A concave lens always forms a virtual image of an object.",
+      "ask": "How do convex and concave lenses form images?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:36:35Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the similarities and differences between convex and concave lenses (page 39) but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:46:04Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-colour-of-objects",
+      "statement": "White light is a mixture of all the colours of visible light. The colour of an object that light cannot pass through depends on which colours it reflects and which it absorbs. An object that reflects no light looks black. A colour filter transmits (lets through) some colours and absorbs the others. In specular reflection, a smooth surface reflects parallel rays in a single direction. In scattering, light is sent in many different directions, for example by a rough surface.",
+      "ask": "What decides the colour an object looks?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "explain how colour is related to differential absorption, transmission, specular reflection and scattering.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:36:35Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names absorption, transmission, specular reflection and scattering (page 39) but does not say how they decide colour. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:46:04Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-radiation-and-temperature",
+      "statement": "The hotter a body is, the more radiation it emits each second, and the shorter the wavelength at which this radiation is most intense. When energy is transferred to and from a body only by radiation, its temperature rises if it absorbs radiation faster than it emits it, falls if it emits radiation faster than it absorbs it, and stays constant if the two rates are equal.",
+      "ask": "How are an object's temperature and its radiation related?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "explain that all bodies emit radiation and that the intensity and wavelength distribution of any emission depends on their temperatures",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        },
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "explain how the temperature of a body is related to the balance between incoming radiation absorbed and radiation emitted; illustrate this balance using everyday examples and the example of the factors which determine the temperature of the earth.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:36:35Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that emission depends on temperature, and temperature on the balance of radiation (page 39), but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:46:04Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-atmospheric-pressure",
+      "statement": "The Earth's atmosphere is a layer of air that is thin compared with the size of the Earth. Atmospheric pressure is caused by air molecules colliding with surfaces. The higher you go, the less dense the air is and the less air there is above you, so the weight of the air above you is smaller. This is why atmospheric pressure decreases as height increases.",
+      "ask": "What causes atmospheric pressure, and why does it change with height?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces (page 35)",
+          "quote": "describe a simple model of the Earth’s atmosphere and of atmospheric pressure, and explain why atmospheric pressure varies with height above the surface",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:20:40Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names a simple model of the atmosphere, and says that its pressure varies with height (page 35), but does not say why. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:10:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-liquid-pressure-and-floating",
+      "statement": "The pressure in a liquid increases with depth, because there is a greater weight of liquid above. At the same depth, the pressure is greater in a denser liquid. The pressure at the bottom of an object in a liquid is greater than the pressure at its top, so the liquid exerts a resultant upwards force on it, called upthrust. When an object floats at rest, the upthrust is equal to its weight. An object sinks if its weight is greater than the upthrust on it when it is completely under the surface.",
+      "ask": "How does the pressure in a liquid change, and why do objects float or sink?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces (page 36)",
+          "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:20:40Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names pressure varying with depth and density, the upwards force, and floating and sinking (page 36), but does not state how they work. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:10:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-heat-capacity-and-latent-heat",
+      "statement": "The specific heat capacity of a substance is the energy needed to raise the temperature of 1 kg of the substance by 1 °C. The specific latent heat of a substance is the energy needed to change the state of 1 kg of the substance with no change in temperature.",
+      "ask": "What is the difference between specific heat capacity and specific latent heat?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 42)",
+          "quote": "define the term specific heat capacity and distinguish between it and and the term specific latent heat",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:20:40Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names both terms (page 42) but does not define them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:10:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-gas-temperature-and-pressure",
+      "statement": "The molecules of a gas are always moving in random directions. The higher the temperature of the gas, the faster its molecules move on average. The pressure of the gas is caused by its molecules colliding with the walls of the container. When a fixed amount of gas is heated at constant volume, its molecules hit the walls harder and more often, so the pressure increases.",
+      "ask": "How do the molecules of a gas explain its temperature and pressure?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 43)",
+          "quote": "explain how the motion of the molecules in a gas is related both to its temperature and its pressure: hence explain the relation between the temperature of a gas and its pressure at constant volume (qualitative only).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:20:40Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the link between the motion of the molecules, the temperature and the pressure (page 43) but does not state it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:10:36Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-penetration-of-radiation",
       "statement": "Alpha particles are the least penetrating. They are stopped by a few centimetres of air or by a sheet of paper. Beta particles pass through paper but are stopped by a few millimetres of aluminium. Gamma rays are the most penetrating. They pass through paper and thin aluminium, and it takes thick lead or concrete to absorb most of them.",
       "ask": "How far do alpha, beta and gamma radiation penetrate?",
@@ -1806,6 +2162,135 @@
       }
     },
     {
+      "id": "gcse-physics-result-magnets",
+      "statement": "Like magnetic poles repel each other, and unlike poles attract each other. A permanent magnet produces its own magnetic field. An induced magnet is a material that becomes a magnet when it is placed in a magnetic field, and loses most or all of its magnetism when it is taken out of the field. The force between a permanent magnet and an induced magnet is always attraction.",
+      "ask": "How do magnetic poles, permanent magnets and induced magnets behave?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 41)",
+          "quote": "describe the attraction and repulsion between unlike and like poles for permanent magnets and describe the difference between permanent and induced magnets",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:02:01Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names attraction and repulsion between poles, and the difference between permanent and induced magnets (page 41), but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:08:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-motor-effect",
+      "statement": "When a wire carrying a current is at right angles to the magnetic field of a magnet, the magnet and the wire exert a force on each other. Fleming's left-hand rule gives the direction of the force on the wire. Hold the thumb, first finger and second finger of the left hand at right angles to each other. The first finger points in the direction of the magnetic field, from north to south. The second finger points in the direction of the current, from positive to negative. The thumb then points in the direction of the force. Reversing either the current or the magnetic field reverses the force.",
+      "ask": "What is the motor effect, and what does Fleming's left-hand rule show?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 41)",
+          "quote": "describe how a magnet and a current-carrying conductor exert a force on one another and show that Fleming’s left-hand rule represents the relative orientations of the force, the conductor and the magnetic field",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:02:01Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the force between a magnet and a current-carrying conductor, and Fleming's left-hand rule (page 41), but does not state the rule. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:08:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-transformers",
+      "statement": "A transformer has a primary coil and a secondary coil wound on an iron core. An alternating current in the primary coil makes a changing magnetic field in the core. The changing field induces an alternating potential difference across the secondary coil. A steady direct current makes a magnetic field that does not change, so no potential difference is induced. A step-up transformer has more turns on the secondary coil than on the primary coil, and a step-down transformer has fewer.",
+      "ask": "How does a transformer work?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Magnetism and electromagnetism (page 42)",
+          "quote": "explain how the effect of an alternating current in one circuit in inducing a current in another is used in transformers and how the ratio of the p.d.’s across the two depends on the ratio of the numbers of turns in each.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:02:01Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that an alternating current in one circuit induces a current in another (page 42) but does not state how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T20:08:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-newton-first-law",
       "statement": "An object stays at rest, or keeps moving at a steady speed in a straight line, unless a resultant force acts on it.",
       "ask": "What does Newton's first law say?",
@@ -1852,6 +2337,135 @@
             "tool_version": "sign-off 2026-12-23",
             "at": "2026-12-23T01:30:30Z",
             "notes": "The owner read this definition as worded and approved it in the lead session on 2026-12-23 (decision 0008). Wording unchanged since the owner read it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-series-and-parallel",
+      "statement": "In a series circuit, the components are joined one after another in a single loop, so the same current passes through each of them. In a parallel circuit, the components are on separate branches, so the current splits between the branches. When two resistors are in series, the current has to pass through both, so the total resistance is greater than that of either resistor. When two resistors are in parallel, the current has an extra path, so the total resistance is less than that of either resistor.",
+      "ask": "What is the difference between series and parallel circuits?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:50:03Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the difference between series and parallel circuits, and what happens to the net resistance (page 40), but does not say why. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:00:16Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-direct-and-alternating",
+      "statement": "A direct voltage always acts in the same direction, so it makes a current that always flows the same way (d.c.). An alternating voltage keeps reversing its direction, so the current keeps reversing too (a.c.). The frequency of an alternating supply is the number of complete cycles each second.",
+      "ask": "What is the difference between direct and alternating voltage?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "recall that the domestic supply in the UK is a.c., at 50Hz and about 230 volts, explain the difference between direct and alternating voltage",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:50:03Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names direct and alternating voltage (page 40) but does not state the difference. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:00:16Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-mains-wires",
+      "statement": "The live wire carries the alternating potential difference from the supply. The neutral wire completes the circuit and is close to 0 V. The earth wire is a safety wire at 0 V, and carries a current only if there is a fault. The potential difference is about 230 V between the live and neutral wires, about 230 V between the live and earth wires, and close to 0 V between the neutral and earth wires. When a switch in the live wire is open, the part of the live wire between the supply and the switch is still at about 230 V. A person touching it could complete a circuit to the ground, so a current could pass through their body.",
+      "ask": "What do the live, neutral and earth wires do?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "recall the differences in function between the live, neutral and earth mains wires, and the potential differences between these wires; hence explain that a live wire may be dangerous even when a switch in a mains circuit is open",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:50:03Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the functions of the three wires, the potential differences between them and the danger of the live wire (page 40) but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:00:16Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -1954,6 +2568,92 @@
             "tool_version": "sign-off 2026-12-23",
             "at": "2026-12-23T04:01:44Z",
             "notes": "The owner settled this definition's exact words and approved it in the lead session on 2026-12-23 (decision 0008). Wording unchanged since."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-wave-quantities",
+      "statement": "The amplitude of a wave is the greatest distance a point on the wave moves from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave. The frequency is the number of waves passing a point each second. The period is the time one complete wave takes to pass a point, so period equals 1 divided by frequency.",
+      "ask": "What are the amplitude, wavelength, frequency and period of a wave?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 37)",
+          "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period;",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T17:57:50Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names these quantities (page 37) but does not define them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:31:23Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-transverse-and-longitudinal",
+      "statement": "In a transverse wave, the oscillations are at right angles to the direction in which the wave transfers energy. In a longitudinal wave, the oscillations are parallel to the direction in which the wave transfers energy. Longitudinal waves have compressions, where the particles are closest together, and rarefactions, where they are furthest apart.",
+      "ask": "What is the difference between a transverse and a longitudinal wave?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "describe the difference between transverse and longitudinal waves",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T17:57:50Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the difference (page 38) but does not state it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:31:23Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
