@@ -1,0 +1,42 @@
+import { testChemistrySet } from './gcse-chemistry-set.mjs';
+
+testChemistrySet({
+  name: 'electrolysis and redox',
+  approved: false,
+  counts: {
+    'gcse-chemistry-3-5-2': 3,
+    'gcse-chemistry-3-5-4': 3,
+    'gcse-chemistry-3-6-1': 3,
+    'gcse-chemistry-3-6-2': 3,
+  },
+  stated: ['gcse-chemistry-3-5-2'],
+  keys: {
+    'gcse-chemistry-3-5-2-0101': [1, 'Zinc'],
+    'gcse-chemistry-3-5-2-0102': [1],
+    'gcse-chemistry-3-5-2-0103': [1],
+    'gcse-chemistry-3-5-4-0101': [1],
+    'gcse-chemistry-3-5-4-0102': [1],
+    'gcse-chemistry-3-5-4-0103': [1, 'Cathode: copper. Anode: oxygen.'],
+    'gcse-chemistry-3-6-1-0101': [1, 'It is oxidised because it gains oxygen.'],
+    'gcse-chemistry-3-6-1-0102': [1],
+    'gcse-chemistry-3-6-1-0103': [1],
+    'gcse-chemistry-3-6-2-0101': [1, 'They lose electrons and are oxidised.'],
+    'gcse-chemistry-3-6-2-0102': [1],
+    'gcse-chemistry-3-6-2-0103': [1],
+  },
+  sums: {},
+  wording: {
+    'gcse-chemistry-3-5-2-0101': 'd46b0f75df7a',
+    'gcse-chemistry-3-5-2-0102': 'b6dd4120a251',
+    'gcse-chemistry-3-5-2-0103': '67841d1cd335',
+    'gcse-chemistry-3-5-4-0101': 'bfa2ab9fe614',
+    'gcse-chemistry-3-5-4-0102': '96910f29c12a',
+    'gcse-chemistry-3-5-4-0103': '53abf78cd070',
+    'gcse-chemistry-3-6-1-0101': 'b5d47180dc1a',
+    'gcse-chemistry-3-6-1-0102': '903de1f7164d',
+    'gcse-chemistry-3-6-1-0103': 'bf68e9c0575d',
+    'gcse-chemistry-3-6-2-0101': 'f598b448ace5',
+    'gcse-chemistry-3-6-2-0102': 'bd439e8062cf',
+    'gcse-chemistry-3-6-2-0103': 'ad02c0863924',
+  },
+});

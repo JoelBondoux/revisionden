@@ -553,6 +553,18 @@ the same checks still to run.
 - That sodium chloride dissolves in water, how citric acid and litmus paper behave, and that calcium
   reacts faster with acid than zinc are given in the questions and have no citation yet.
 
+## Chemistry set 6: electrolysis and redox
+
+**12 draft items, written by hand (2026-12-29)**, in
+`content/items/gcse-chemistry/electrolysis-and-redox/`: DfE-C3.5.2, 3.5.4, 3.6.1 and 3.6.2 (Higher),
+three each. They replace four drafts from pull request 1131. The owner has not approved them yet.
+Sourced as chemistry set 1, with the same checks still to run.
+
+- DfE-C3.5.2 states its facts, so those questions rest on the line alone.
+- The other facts are 5 new draft rows (95 to 99), which the owner has not approved yet either.
+- The reactions and the reactivity of copper and potassium compared with hydrogen are given in the
+  questions.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
