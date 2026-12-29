@@ -186,7 +186,16 @@ const UNIT_SPELLINGS: Record<string, { before?: string[]; after?: string[] }> = 
     ],
   ),
   // A magnification of 600 is usually written ×600.
-  times: { before: ['×', 'x', 'X'], after: ['times', '×', 'x', 'X'] },
+  times: {
+    before: ['×', 'x', 'X'],
+    after: [
+      'times',
+      '×',
+      'x',
+      'X',
+      ...['as big', 'bigger', 'as large', 'larger', 'as great', 'greater'].map((w) => `times ${w}`),
+    ],
+  },
   ...same(['chromosomes'], ['chromosomes', 'chromosome']),
   ...same(
     ['fatty acid molecules'],

@@ -6,5 +6,7 @@
 
 ### Changed
 
+- An answer asked for in "times" may be typed as "25 times as big", "bigger", "as large", "larger",
+  "as great" or "greater".
 - The free fall question in physics set 4b (`gcse-physics-3-1-2-0103`) is back to a tolerance of
   0.2, now the shared marking keeps both ends of a range right. Its accepted answers are the same.

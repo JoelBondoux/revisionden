@@ -106,11 +106,19 @@ describe('GCSE physics road safety questions, units in words and short sentences
     ['gcse-physics-3-3-3-0105', '6000 newtons'],
     ['gcse-physics-3-3-3-0106', '0.25 seconds'],
     ['gcse-physics-3-3-3-0103', '25 times'],
+    ['gcse-physics-3-3-3-0103', '25 times as big'],
+    ['gcse-physics-3-3-3-0103', '25 times bigger'],
+    ['gcse-physics-3-3-3-0103', '25 times as large'],
+    ['gcse-physics-3-3-3-0103', '25 times greater'],
   ])('%s: marks "%s" right', (id, typed) => {
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(true);
   });
 
-  it.each([['gcse-physics-3-3-3-0103', '200 times']])('%s: marks "%s" wrong', (id, typed) => {
+  it.each([
+    ['gcse-physics-3-3-3-0103', '200 times'],
+    ['gcse-physics-3-3-3-0103', '200 times as big'],
+    ['gcse-physics-3-3-3-0103', '25 times smaller'],
+  ])('%s: marks "%s" wrong', (id, typed) => {
     expect(markNumeric(answerOf(id) as NumericKey, typed).correct).toBe(false);
   });
 
