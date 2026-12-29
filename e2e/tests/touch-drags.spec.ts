@@ -15,7 +15,7 @@ const item = (t: string) => ({
   type: 'short_answer',
   prompt: 'Ordinary question',
 });
-type Field = 'linePlotter' | 'numberLine' | 'barModel';
+type Field = 'linePlotter' | 'numberLine' | 'barModel' | 'frequencyTree';
 async function open(page: Page, topic: string, field: Field) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('revisionden.studentId', 'student-e2e'));
@@ -140,6 +140,12 @@ const drags = [
     target: 'input[type=range]',
     reach: [...Array<string>(5).fill('Another part'), 'Check'],
   },
+  {
+    name: 'frequency tree count slider (P9)',
+    topic: 'p9',
+    field: 'frequencyTree',
+    target: 'input[type=range]',
+  },
   // AP14: the point starts on the start mark, which must never take its touches.
   { name: 'transformation point (G7)', topic: 'g7', field: 'linePlotter', target: '.plot-point' },
 ] as const;
@@ -162,6 +168,7 @@ test.describe('drag puzzles with real touch', () => {
     a22: ['320x640@0'],
     g7: ['360x740@0', '320x640@0'],
     p2: ['360x740@0', '360x740@60', '320x640@0'],
+    p9: ['360x740@0', '320x640@0'],
   };
   for (const d of drags)
     for (const at of jumps[d.topic] ?? []) {

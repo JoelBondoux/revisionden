@@ -1,0 +1,176 @@
+/* AP17 frequency tree. The card, buttons and Pip's line are the bar model's (bar-model.css). */
+.frequency-tree {
+  /* The questions are long: one size down keeps the tree and its buttons on one screen. */
+  & h2 {
+    font-size: 1.1rem;
+  }
+  & .tree-how {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  & .tree-figure {
+    margin: 0;
+    container-type: inline-size;
+  }
+  & .tree {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+  }
+  & .tree-branch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+    /* Two labels of different lengths still make two boxes of one height, across both branches. */
+    grid-template-rows: auto 1fr auto;
+  }
+  & .tree-box[data-box='whole'] {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 40%;
+  }
+  & .tree-fork {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 16px;
+  }
+  & .tree-fork path {
+    fill: none;
+    stroke: var(--bar-edge);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  & .tree-sum {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  & button.tree-box {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 4px;
+    line-height: 1.2;
+    overflow-wrap: normal;
+  }
+  & .tree-box > span {
+    font-size: 0.75rem;
+  }
+  & .tree-box > b {
+    font-size: 1.15rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The tick sits beside the number, clear of a label that fills its box. */
+  & .tree-box > i {
+    position: absolute;
+    bottom: 6px;
+    right: 4px;
+    font-style: normal;
+    font-size: 0.7rem;
+  }
+  /* A given or a finished box is still there to be read, so it never fades. */
+  & button.tree-box:disabled {
+    opacity: 1;
+  }
+  /* The box being filled has a thick border; a picked box also fills, and has a tick. */
+  & button.tree-box[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 3px var(--bar-edge);
+    text-decoration: none;
+  }
+  & [data-stage='fill'] button.tree-box[aria-pressed='true'] {
+    background: var(--bar-fill);
+  }
+  /* The slider runs from nobody to the whole group, so it gets the room the buttons leave. */
+  & .bar-value > button {
+    flex: 0 0 auto;
+  }
+  & .bar-value input[type='range'] {
+    flex: 1 1 6em;
+  }
+  /* The fraction and its controls share a row, so the tree above stays in view. */
+  & .tree-write {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  & .tree-write > p {
+    font-size: 1.15rem;
+  }
+  & .tree-fraction {
+    display: grid;
+    width: 4rem;
+  }
+  & .tree-fraction .tree-box {
+    min-height: 44px;
+  }
+  /* The line between the two numbers. */
+  & .tree-fraction .tree-box + .tree-box {
+    margin-top: 10px;
+  }
+  & .tree-fraction .tree-box + .tree-box::before {
+    content: '';
+    position: absolute;
+    inset: -9px -4px auto;
+    border-top: 3px solid var(--bar-edge);
+  }
+  & .tree-write .bar-value {
+    flex: 1 1 9rem;
+    justify-content: space-between;
+  }
+  & .tree-write .bar-value input[type='range'] {
+    order: -1;
+    flex: 1 0 100%;
+  }
+  /* Every split has been checked by now: the sums make room for the fraction. */
+  & [data-stage='write'] .tree-sum {
+    display: none;
+  }
+  & [data-stage='write'] .tree {
+    row-gap: 2px;
+  }
+  & [data-stage='write'] .tree-fork {
+    height: 12px;
+  }
+  /* A finished fraction is only read, not tapped. */
+  & .tree-fraction .tree-box:disabled {
+    min-height: 32px;
+  }
+  /* Side by side: the group, its two parts and what they come to, then each part's own boxes. */
+  & .tree-fork[data-under='whole'] {
+    grid-row: 2;
+  }
+  & .tree-box:is([data-box='a'], [data-box='b']) {
+    grid-row: 3;
+  }
+  & .tree-sum[data-under='whole'] {
+    grid-row: 4;
+  }
+  & .tree-branch {
+    grid-row: 5;
+  }
+  & :is([data-box='a'], .tree-branch[data-under='a']) {
+    grid-column: 1;
+  }
+  & :is([data-box='b'], .tree-branch[data-under='b']) {
+    grid-column: 2;
+  }
+  /* Narrow or large text: one part after the other, each above its own two boxes. */
+  @container (max-width: 15em) {
+    & .tree > * {
+      grid-row: auto !important;
+      grid-column: 1 / -1 !important;
+    }
+    & .tree-fork[data-under='whole'] {
+      display: none;
+    }
+  }
+}
