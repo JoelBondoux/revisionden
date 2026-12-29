@@ -466,6 +466,16 @@ Three points are not in a verified row yet. The owner approved these exact state
 **Gap:** DfE-B5.1.4, factors limiting the rate together (Higher only), has no fact rows yet, so it has no
 questions.
 
+## Biology calculations set: areas, ratios, percentages and the inverse square law
+
+**12 draft items, written by hand (2026-12-29)**, in `content/items/gcse-biology/calculations/`:
+DfE-B1.4.5, 2.5.1, 2.5.5 and 5.2.5 (Higher only), three each, waiting for the owner's approval. They
+rework six drafts from pull request 1131. All measurements are made up for the questions. Eight items
+need only the figures given, so they rest on no fact row; the other four rest on verified rows.
+
+**Still to do:** the quote check. The quotes are copied from the topic tree, where they passed, but the
+session that wrote the set could not reach the DfE document to check them again.
+
 ## Open
 
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers

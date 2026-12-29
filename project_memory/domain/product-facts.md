@@ -649,6 +649,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `gcse-biology-5-1-1` and `-5-1-2` (three each) and `-5-1-3` (four), all in Combined Science too,
     approved by the owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of
     the verification pipeline runs.
+  - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
+    `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, waiting for the
+    owner's approval and the quote check. A set lists calculations that need no fact row in `noFact`.
   - `scripts/content/gcse-biology-set.mjs` holds the checks every biology set runs; a set's own test
     file gives its counts, right answers, sums and agreed wording, and whether it is approved.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come

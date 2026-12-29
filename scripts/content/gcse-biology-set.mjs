@@ -19,8 +19,9 @@ const rows = new Map(
  * - `sums`: works each numeric answer out from the figures in its prompt.
  * - `wording`: a fingerprint of the words and mark scheme the owner reads, so any edit fails here.
  * - `approved`: whether the owner's approval has been recorded on the items.
+ * - `noFact`: calculations that need no biology fact, only the figures given in the question.
  */
-export function testBiologySet({ name, counts, keys, sums, wording, approved }) {
+export function testBiologySet({ name, counts, keys, sums, wording, approved, noFact = [] }) {
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   const setItems = () =>
     content.items.map(({ data }) => data).filter((i) => i.topic in counts && !i.template);
@@ -43,9 +44,10 @@ export function testBiologySet({ name, counts, keys, sums, wording, approved }) 
   test(`every biology ${name} question rests on fact rows the owner has approved`, () => {
     const items = setItems();
     assert.equal(items.length, total);
+    const without = items.filter((i) => !i.relies_on_facts?.length).map((i) => i.id);
+    assert.deepEqual(without.sort(), [...noFact].sort());
     for (const i of items) {
-      assert.ok(i.relies_on_facts?.length, i.id);
-      for (const id of i.relies_on_facts) {
+      for (const id of i.relies_on_facts ?? []) {
         assert.equal(rows.get(id)?.verification.status, 'verified', `${i.id}: ${id}`);
         assert.ok(i.verification.relies_on_fact_hashes?.[id], `${i.id}: ${id} is not pinned`);
       }
