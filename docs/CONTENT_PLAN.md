@@ -273,6 +273,10 @@ and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative at
 yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
 from the owner-approved formula rows, and atom economy from the owner-approved equations).
 
+`content/items/gcse-physics/waves/` holds 13 more draft physics understanding questions, on waves in matter,
+reworked from pull request 1131. They rest on two further draft definitions (wave quantities; transverse
+and longitudinal waves), which bring the physics definitions to six.
+
 ## GCSE French (AQA; built from the DfE subject content)
 
 `content/topic-trees/gcse-french-aqa.json` (4 units, 9 topics) and

@@ -1828,6 +1828,92 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-physics-result-wave-quantities",
+      "statement": "The amplitude of a wave is the greatest distance a point on the wave moves from its rest position. The wavelength is the distance from a point on one wave to the same point on the next wave. The frequency is the number of waves passing a point each second. The period is the time one complete wave takes to pass a point, so period equals 1 divided by frequency.",
+      "ask": "What are the amplitude, wavelength, frequency and period of a wave?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 37)",
+          "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period;",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T17:57:50Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names these quantities (page 37) but does not define them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:31:23Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-transverse-and-longitudinal",
+      "statement": "In a transverse wave, the oscillations are at right angles to the direction in which the wave transfers energy. In a longitudinal wave, the oscillations are parallel to the direction in which the wave transfers energy. Longitudinal waves have compressions, where the particles are closest together, and rarefactions, where they are furthest apart.",
+      "ask": "What is the difference between a transverse and a longitudinal wave?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "describe the difference between transverse and longitudinal waves",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T17:57:50Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the difference (page 38) but does not state it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T18:31:23Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
     }
   ]
 }

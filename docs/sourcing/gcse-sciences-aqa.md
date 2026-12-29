@@ -129,6 +129,22 @@ How each tree is made (the same for all three sciences):
 The Combined Science subject (how it draws on the three
 trees) is not built yet either; the proposal is `docs/design/combined-science.md`.
 
+## Physics set: waves in matter
+
+**13 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/waves/`: DfE-P4.1.1 (5),
+4.1.2 (4) and 4.1.3 (4). The owner approved all 13 on 2026-12-29. They replace three drafts from pull
+request 1131 (wave-properties-01, -02 and -04), which is not merged.
+
+- **Two new definition results** (decision 0008), because the DfE names these ideas (pages 37 and 38) but
+  does not define them: `gcse-physics-result-wave-quantities` (amplitude, wavelength, frequency, period)
+  and `gcse-physics-result-transverse-and-longitudinal`. The owner approved the exact
+  words of both on 2026-12-29; they stay drafts until the quote check has been run. The nine questions on 4.1.1 and 4.1.2 rest on them.
+- For 4.1.3 the DfE line itself states that ripples and sound travel while the water and air do not.
+- The distances, times and frequencies, and how rock moves in a P wave, are given in the questions.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or the two definitions: the session could not
+  reach the DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics equations (`content/standard-results/gcse-physics.json`, 2026-12-08)
 
 - The 28 equations of DfE Appendix 1, "Equations in physics", as shared standard results on the
