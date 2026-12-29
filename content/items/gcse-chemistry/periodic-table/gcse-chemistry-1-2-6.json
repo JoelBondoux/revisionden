@@ -1,0 +1,591 @@
+[
+  {
+    "id": "gcse-chemistry-1-2-6-0101",
+    "topic": "gcse-chemistry-1-2-6",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-1-2-6-lp-group-0",
+    "expected_seconds": 45,
+    "prompt": "Why are the elements in Group 0 unreactive?",
+    "options": [
+      "Their atoms have a full outer shell.",
+      "Their atoms have an empty outer shell.",
+      "Their atoms have no overall charge.",
+      "Their atoms have one outer electron."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Atoms react by gaining, losing or sharing electrons. Why would these atoms not need to?",
+    "explanation": "The atoms of Group 0 elements have full outer shells, so they do not easily gain, lose or share electrons. Having no overall charge is not the reason, because that is true of all atoms.",
+    "relies_on_facts": ["gcse-chemistry-fact-1-2-6-001", "gcse-chemistry-fact-1-1-5-003"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-6-001": "fd65593e7f30e2b3f9d8a2b0a4a7df3cdfa4745b24f14d438edeb3012496337c",
+        "gcse-chemistry-fact-1-1-5-003": "8e215af6cd0d9c1eef18e8621b2c019e1265d6813b21ee3a6f4892f55ba7498b"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-6-0102",
+    "topic": "gcse-chemistry-1-2-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-1-2-6-lp-group-0",
+    "expected_seconds": 45,
+    "prompt": "In Group 0, krypton is below argon and above xenon. Argon boils at −186 °C and xenon boils at −108 °C. What is the best prediction for the boiling point of krypton?",
+    "options": ["−246 °C", "−194 °C", "−62 °C", "−153 °C"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Boiling points follow a trend down the group. Where should krypton fit?",
+    "explanation": "The boiling points of the Group 0 elements increase going down the group. Krypton is between argon and xenon, so its boiling point should be between −186 °C and −108 °C. Only −153 °C fits.",
+    "relies_on_facts": ["gcse-chemistry-fact-1-2-6-002"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-6-002": "e320583f84aad0c61581cb50ff6073ed1a57aa8f6b5a22d25207ea223078cb20"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-6-0103",
+    "topic": "gcse-chemistry-1-2-6",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-1-2-6-lp-group-0",
+    "expected_seconds": 45,
+    "prompt": "A neon atom has 10 electrons in two shells. The first shell holds 2 electrons. How many electrons are in its outer shell?",
+    "answer": {
+      "value": "8"
+    },
+    "verify": {
+      "expression": "10 - 2"
+    },
+    "marks": 1,
+    "hint": "Take away the electrons that are not in the outer shell.",
+    "explanation": "The outer shell has 10 − 2 = 8 electrons. This shell is full, so neon is unreactive.",
+    "relies_on_facts": ["gcse-chemistry-fact-1-2-6-001"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-6-001": "fd65593e7f30e2b3f9d8a2b0a4a7df3cdfa4745b24f14d438edeb3012496337c"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-6-0104",
+    "topic": "gcse-chemistry-1-2-6",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-1-2-6-lp-group-1",
+    "expected_seconds": 45,
+    "prompt": "Potassium is in Group 1. When it reacts, each potassium atom loses its one outer electron. What is the charge on the ion that forms? Include the sign.",
+    "answer": {
+      "accepted": [
+        "1+",
+        "+1",
+        "+",
+        "plus 1",
+        "positive 1",
+        "plus one",
+        "positive one",
+        "1 positive",
+        "K+",
+        "K⁺"
+      ]
+    },
+    "marks": 1,
+    "hint": "Electrons are negatively charged. What is left when an atom loses one?",
+    "explanation": "A potassium atom has equal numbers of protons and electrons. When it loses one electron it has one more proton than electrons, so the ion has a charge of 1+.",
+    "relies_on_facts": [
+      "gcse-chemistry-fact-1-2-6-003",
+      "gcse-chemistry-fact-1-1-5-003",
+      "gcse-chemistry-fact-1-1-5-004"
+    ],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-6-003": "769159cf3043b8c37f2ca72136cd90e320507dd1777690c7a3536aa6c0a2a6db",
+        "gcse-chemistry-fact-1-1-5-003": "8e215af6cd0d9c1eef18e8621b2c019e1265d6813b21ee3a6f4892f55ba7498b",
+        "gcse-chemistry-fact-1-1-5-004": "a915fc7e003dbddd225d23e30977a219f0ec3ca424ce2362614b45a6a55c87d3"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-6-0105",
+    "topic": "gcse-chemistry-1-2-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-1-2-6-lp-group-1",
+    "expected_seconds": 45,
+    "prompt": "Potassium is below sodium in Group 1. Why is potassium more reactive than sodium?",
+    "options": [
+      "Its outer electron is closer to the nucleus.",
+      "It has more electrons in its outer shell.",
+      "Its outer electron is further from the nucleus.",
+      "It gains an electron more easily than sodium."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "A potassium atom has one more shell than a sodium atom. How does this affect the outer electron?",
+    "explanation": "Potassium and sodium atoms both have one outer electron. In potassium it is further from the nucleus, so it is lost more easily and potassium is more reactive.",
+    "relies_on_facts": [
+      "gcse-chemistry-fact-1-2-6-003",
+      "gcse-chemistry-fact-1-2-6-004",
+      "gcse-chemistry-fact-1-2-6-005"
+    ],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-6-003": "769159cf3043b8c37f2ca72136cd90e320507dd1777690c7a3536aa6c0a2a6db",
+        "gcse-chemistry-fact-1-2-6-004": "e9660685d6f242bea027de3b157dcd8607e9cbc4f48a79b8caa709476f194e2f",
+        "gcse-chemistry-fact-1-2-6-005": "47f95bae86592f4359170d0225760fa30ff66582c565c9c3c8ea8926a8543be1"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-6-0106",
+    "topic": "gcse-chemistry-1-2-6",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-chemistry-1-2-6-lp-group-1",
+    "expected_seconds": 30,
+    "prompt": "Going down Group 1, the first four elements are lithium, sodium, potassium and rubidium. Which of these four is the most reactive?",
+    "answer": {
+      "accepted": ["rubidium", "Rb", "it is rubidium", "rubidum", "rubidiam"]
+    },
+    "marks": 1,
+    "hint": "Does the outer electron get easier or harder to lose going down the group?",
+    "explanation": "Group 1 elements get more reactive going down the group. Rubidium is the lowest of the four, so it is the most reactive.",
+    "relies_on_facts": ["gcse-chemistry-fact-1-2-6-004", "gcse-chemistry-fact-1-2-6-005"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-6-004": "e9660685d6f242bea027de3b157dcd8607e9cbc4f48a79b8caa709476f194e2f",
+        "gcse-chemistry-fact-1-2-6-005": "47f95bae86592f4359170d0225760fa30ff66582c565c9c3c8ea8926a8543be1"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-6-0107",
+    "topic": "gcse-chemistry-1-2-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-1-2-6-lp-group-7",
+    "expected_seconds": 45,
+    "prompt": "Going down Group 7, how does the reactivity of the elements change, and why?",
+    "options": [
+      "It decreases, because an electron is gained less easily.",
+      "It decreases, because an electron is lost less easily.",
+      "It increases, because an electron is gained more easily.",
+      "It increases, because an electron is lost more easily."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Group 7 atoms have seven outer electrons. Do they gain or lose one when they react with a metal?",
+    "explanation": "Going down Group 7, the outer shell is further from the nucleus, so the nucleus attracts an extra electron less strongly. An electron is gained less easily, so reactivity decreases.",
+    "relies_on_facts": ["gcse-chemistry-fact-1-2-6-006", "gcse-chemistry-fact-1-2-6-007"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-6-006": "8b7a59992a2d394a9cdeceac7e4dfbbb610b38c65f490996d4c6fce9b6d85c20",
+        "gcse-chemistry-fact-1-2-6-007": "d793a221fd73f92137a0621ee00f43eca0e7a660d5294c1a58c078b2c3ba4b7a"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-6-0108",
+    "topic": "gcse-chemistry-1-2-6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-1-2-6-lp-group-7",
+    "expected_seconds": 60,
+    "prompt": "Fluorine is in Group 7. A fluorine atom has 9 electrons. How many electrons does it have after it reacts with a metal and becomes an ion?",
+    "answer": {
+      "value": "10"
+    },
+    "verify": {
+      "expression": "9 + 1"
+    },
+    "marks": 1,
+    "hint": "A Group 7 atom has seven outer electrons. How many more does it need to fill its outer shell?",
+    "explanation": "A Group 7 atom gains one electron to fill its outer shell when it reacts with a metal. The fluoride ion has 9 + 1 = 10 electrons.",
+    "relies_on_facts": ["gcse-chemistry-fact-1-2-6-006"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-6-006": "8b7a59992a2d394a9cdeceac7e4dfbbb610b38c65f490996d4c6fce9b6d85c20"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-chemistry-1-2-6-0109",
+    "topic": "gcse-chemistry-1-2-6",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-chemistry-1-2-6-lp-group-7",
+    "expected_seconds": 45,
+    "prompt": "Going down Group 7, the first four elements are fluorine, chlorine, bromine and iodine. Atoms of which of these elements gain an electron most easily?",
+    "answer": {
+      "accepted": [
+        "fluorine",
+        "F",
+        "fluorine atoms",
+        "it is fluorine",
+        "flourine",
+        "florine",
+        "fluorine (F)"
+      ]
+    },
+    "marks": 1,
+    "hint": "An extra electron is attracted by the nucleus. Which atom has its outer shell nearest to the nucleus?",
+    "explanation": "Fluorine is at the top of Group 7, so its outer shell is the nearest to the nucleus. It attracts an extra electron most strongly and is the most reactive of the four.",
+    "relies_on_facts": ["gcse-chemistry-fact-1-2-6-006", "gcse-chemistry-fact-1-2-6-007"],
+    "source_ref": "DfE GCSE chemistry subject content DfE-C1.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+        "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-chemistry-fact-1-2-6-006": "8b7a59992a2d394a9cdeceac7e4dfbbb610b38c65f490996d4c6fce9b6d85c20",
+        "gcse-chemistry-fact-1-2-6-007": "d793a221fd73f92137a0621ee00f43eca0e7a660d5294c1a58c078b2c3ba4b7a"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "chemistry writer 2026-12-29",
+          "at": "2026-12-29T04:51:09Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The facts the answer needs come from the fact rows in relies_on_facts, which the owner approved on 2026-12-29 and which still need their model and quote checks, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:29:01Z",
+          "notes": "Owner approval in the chemistry session, 2026-12-29, of chemistry sets 1, 2 and 3 with their facts, after reading every question in full with its answer, hint and explanation (set 2, 13 questions). Argon question 1-2-2-0104 carries the correction the owner asked for the same day, shown to the owner before the approval."
+        }
+      ]
+    }
+  }
+]

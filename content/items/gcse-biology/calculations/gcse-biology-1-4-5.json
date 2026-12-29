@@ -1,0 +1,209 @@
+[
+  {
+    "id": "gcse-biology-1-4-5-0101",
+    "topic": "gcse-biology-1-4-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-4-5-lp-circle-areas",
+    "expected_seconds": 90,
+    "prompt": "A round colony of bacteria on an agar plate has a diameter of 10 mm. Calculate the area of the colony in mm². Use π = 3.14.",
+    "answer": { "value": "78.5", "unit": "mm²" },
+    "verify": { "expression": "3.14*(10/2)^2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 3.14 × 5²", "A1 for 78.5"],
+    "hint": "The question gives the diameter. The area formula needs the radius.",
+    "explanation": "The radius is 10 ÷ 2 = 5 mm. Area = π × radius² = 3.14 × 5² = 78.5 mm².",
+    "source_ref": "DfE GCSE biology subject content DfE-B1.4.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 11)",
+        "quote": "sectional areas of bacterial cultures and clear agar jelly using",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "biology rework thread 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:03Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:49:26Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full, with 1-4-5-0103 reworded at the owner's request to ask about colonies rather than clear zones. The change is applied."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-4-5-0102",
+    "topic": "gcse-biology-1-4-5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-biology-1-4-5-lp-circle-areas",
+    "expected_seconds": 120,
+    "prompt": "A paper disc soaked in antiseptic is placed on a plate of bacteria. The disc has a radius of 5 mm. No bacteria grow in a clear zone around it. The edge of the clear zone is a circle with a radius of 15 mm, measured from the centre of the disc. Calculate the area of the clear zone in mm², not counting the disc itself. Use π = 3.14.",
+    "answer": { "value": "628", "unit": "mm²" },
+    "verify": { "expression": "3.14*15^2-3.14*5^2" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 3.14 × 15² (or 706.5)",
+      "M1 for subtracting 3.14 × 5² (or 78.5)",
+      "A1 for 628"
+    ],
+    "hint": "Think of a large circle with a smaller circle cut out of its middle.",
+    "explanation": "The large circle has an area of 3.14 × 15² = 706.5 mm². The disc has an area of 3.14 × 5² = 78.5 mm². The clear zone is 706.5 − 78.5 = 628 mm².",
+    "source_ref": "DfE GCSE biology subject content DfE-B1.4.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 11)",
+        "quote": "sectional areas of bacterial cultures and clear agar jelly using",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "biology rework thread 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:04Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:49:26Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full, with 1-4-5-0103 reworded at the owner's request to ask about colonies rather than clear zones. The change is applied."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-1-4-5-0103",
+    "topic": "gcse-biology-1-4-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-1-4-5-lp-circle-areas",
+    "expected_seconds": 60,
+    "prompt": "Two round colonies are measured on an agar plate. The first has a radius of 6 mm and the second has a radius of 12 mm. How does the area change from the first colony to the second?",
+    "options": [
+      "It becomes 2 times as large",
+      "It becomes 4 times as large",
+      "It becomes 6 times as large",
+      "It becomes 12 times as large"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "The radius is squared when you work out the area.",
+    "explanation": "The radius is 12 ÷ 6 = 2 times as large. Area depends on the radius squared, so the area is 2 × 2 = 4 times as large.",
+    "source_ref": "DfE GCSE biology subject content DfE-B1.4.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Cell biology (page 11)",
+        "quote": "sectional areas of bacterial cultures and clear agar jelly using",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "biology rework thread 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T04:45:41Z",
+          "notes": "Written by this session, some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. It is a calculation or a maths idea worked out from figures in the question, so it rests on no biology fact row."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-29T17:39:05Z",
+          "notes": "citation 1: found on page 11 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-29",
+          "at": "2026-12-29T18:49:26Z",
+          "notes": "Owner approval in the lead session, 2026-12-29, of all twelve questions shown in full, with 1-4-5-0103 reworded at the owner's request to ask about colonies rather than clear zones. The change is applied."
+        }
+      ]
+    }
+  }
+]

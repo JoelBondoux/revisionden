@@ -38,7 +38,7 @@
     "marks": 1,
     "hint": "It is the coloured ring around the pupil.",
     "explanation": "The iris controls the size of the pupil, and so how much light reaches the retina.",
-    "relies_on_facts": ["gcse-biology-fact-4-1-3-003"],
+    "relies_on_facts": ["gcse-biology-fact-4-1-3-003", "gcse-biology-fact-4-1-3-006"],
     "source_ref": "DfE GCSE biology subject content DfE-B4.1.3",
     "checked_by": ["author"],
     "citations": [
@@ -59,7 +59,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-4-1-3-003": "19b7ee100cbb698af02ce5282eb001fbe2c8b1531afdc564ecd67627681c7fcc"
+        "gcse-biology-fact-4-1-3-003": "19b7ee100cbb698af02ce5282eb001fbe2c8b1531afdc564ecd67627681c7fcc",
+        "gcse-biology-fact-4-1-3-006": "084b3a7eaf654f4712d30ab37a059c9a68dfa28d842c38bf55d51408ca95b81a"
       },
       "checks": [
         {
@@ -103,11 +104,13 @@
       "Muscles relax, ligaments loosen, lens becomes thicker",
       "Muscles contract, ligaments loosen, lens becomes thicker"
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "Light from a near object must be refracted more. Would a thinner or a thicker lens do this?",
     "explanation": "To focus on a near object, the ciliary muscles contract. This lets the suspensory ligaments loosen, so the lens becomes thicker and refracts light more.",
-    "relies_on_facts": ["gcse-biology-fact-4-1-3-005"],
+    "relies_on_facts": ["gcse-biology-fact-4-1-3-005", "gcse-biology-fact-4-1-3-007"],
     "source_ref": "DfE GCSE biology subject content DfE-B4.1.3",
     "checked_by": ["author"],
     "citations": [
@@ -128,7 +131,8 @@
       "status": "draft",
       "version": 1,
       "relies_on_fact_hashes": {
-        "gcse-biology-fact-4-1-3-005": "4c3bcb3a58c08ed6a617e567141ce13014cf0950a12f31cab3c840aa264de90c"
+        "gcse-biology-fact-4-1-3-005": "4c3bcb3a58c08ed6a617e567141ce13014cf0950a12f31cab3c840aa264de90c",
+        "gcse-biology-fact-4-1-3-007": "2661f77640563a40ff2829c1b4354acfd51c0817dc025bc7046ab9c15512d42d"
       },
       "checks": [
         {

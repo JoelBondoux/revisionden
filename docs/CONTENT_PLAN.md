@@ -192,7 +192,8 @@ Shared definitions live in `content/schemas/common.schema.json`.
   CI checks this against the base branch.
 - **Diagrams** (`content/diagrams/`, `diagram.schema.json`): SVG drawn by code from verified
   `data`, with alt text, citations and verification. AI-generated and raster images are refused.
-  Items point at them with `diagram_ref`.
+  Items point at them with `diagram_ref`. Written by `pnpm content:diagrams` from the sets in
+  `scripts/content/diagrams/sets/`; the drawing rules are in `docs/DIAGRAMS.md`.
 - **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
   program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
   for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
@@ -253,14 +254,13 @@ Combined Science subject is not built yet; the proposal is
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
 It also holds four definitions: deceleration, which the owner approved on 2026-12-15, Newton's first
-and third laws, and scalars and vectors, whose wording the owner approved on 2026-12-23
-(scalars and vectors stay draft until the lead records it).
+and third laws, and scalars and vectors, whose wording the owner approved on 2026-12-23.
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. `content/items/gcse-physics/energy/`, `energy-resources/`,
-`forces/` and `motion/` hold the understanding questions written by hand (58 draft items: 24 on energy
+`forces/` and `motion/` hold the understanding questions written by hand (70 draft items: 24 on energy
 stores and transfers, 13 on energy resources and choosing equations, 15 on forces and Newton's laws, 6
-on scalars, vectors and circular orbits). Record:
+on scalars, vectors and circular orbits, 12 on describing motion). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
@@ -269,6 +269,13 @@ and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative at
 `content/items/gcse-chemistry/templated/` holds the first 92 draft chemistry items (percentage
 yield, concentration in g/dm³ and mol/dm³, moles from mass, gas volume, relative formula mass
 from the owner-approved formula rows, and atom economy from the owner-approved equations).
+
+## GCSE French (AQA; built from the DfE subject content)
+
+`content/topic-trees/gcse-french-aqa.json` (4 units, 9 topics) and
+eight sets of draft questions in `content/items/gcse-french/` (nouns and articles, adjectives, pronouns
+and negatives, present and future, past tenses, conditional, commands and passive, vowel sounds, and
+consonant sounds and word families), all approved by the owner on 2026-12-29. Record: [`sourcing/gcse-french.md`](sourcing/gcse-french.md). Still `draft`.
 
 ## A-Level Computer Science (OCR H446)
 

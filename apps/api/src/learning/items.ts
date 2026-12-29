@@ -10,6 +10,7 @@ import {
   markNumeric,
   markShortAnswer,
   servableStatuses,
+  threeFigures,
   type LearnItem,
   type MarkResult,
   type NumericKey,
@@ -93,6 +94,7 @@ export function toLearnItem(row: ItemRow, topicTitle: string): LearnItem {
     ...(row.contentId ? { contentId: row.contentId } : {}),
     ...(b.code ? { code: b.code } : {}),
     ...(b.code && b.codeLanguage ? { codeLanguage: b.codeLanguage } : {}),
+    ...(b.diagram ? { diagram: b.diagram } : {}),
   };
   const prompt = b.prompt ?? '';
   switch (row.type) {
@@ -139,6 +141,8 @@ export function correctAnswerText(row: ItemRow): string {
     case 'short_answer':
       return (key.accepted as string[] | undefined)?.[0] ?? '';
     case 'numeric':
+      // A bearing is shown as it is written: three figures, then the sign (035°).
+      if (key.bearing) return `${threeFigures(String(key.value))}${b.unit ?? ''}`;
       return [key.value, b.unit].filter(Boolean).join(' ');
     case 'worked_maths': {
       if (Array.isArray(key.solutions)) {
