@@ -2030,6 +2030,330 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-3-001",
+      "draft_row": 31,
+      "topic": "gcse-chemistry-1-1-3",
+      "statement": "The plum pudding model described the atom as a ball of positive charge with negative electrons spread through it.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "describe how and why the atomic model has changed over time",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-3-002",
+      "draft_row": 32,
+      "topic": "gcse-chemistry-1-1-3",
+      "statement": "In the alpha scattering experiment, positively charged alpha particles were fired at thin gold foil, and a few of them bounced back.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "describe how and why the atomic model has changed over time",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-3-003",
+      "draft_row": 33,
+      "topic": "gcse-chemistry-1-1-3",
+      "statement": "The results of the alpha scattering experiment showed that the positive charge of an atom is in a tiny nucleus.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "describe how and why the atomic model has changed over time",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-3-004",
+      "draft_row": 34,
+      "topic": "gcse-chemistry-1-1-3",
+      "statement": "The nuclear model replaced the plum pudding model because the plum pudding model could not explain the results of the alpha scattering experiment.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "describe how and why the atomic model has changed over time",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-4-001",
+      "draft_row": 35,
+      "topic": "gcse-chemistry-1-1-4",
+      "statement": "A proton has a relative charge of +1 and a relative mass of 1.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "recall relative charges and approximate relative masses of protons, neutrons and electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-4-002",
+      "draft_row": 36,
+      "topic": "gcse-chemistry-1-1-4",
+      "statement": "A neutron has a relative charge of 0 and a relative mass of 1.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "recall relative charges and approximate relative masses of protons, neutrons and electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-4-003",
+      "draft_row": 37,
+      "topic": "gcse-chemistry-1-1-4",
+      "statement": "An electron has a relative charge of −1 and a relative mass much smaller than 1.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "recall relative charges and approximate relative masses of protons, neutrons and electrons",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-001",
+      "draft_row": 38,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "The atomic number of an atom is the number of protons in its nucleus.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-002",
+      "draft_row": 39,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "The mass number of an atom is the total number of protons and neutrons in its nucleus.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-003",
+      "draft_row": 40,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "An atom has the same number of electrons as protons, so it has no overall charge.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-004",
+      "draft_row": 41,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "An atom that loses electrons becomes a positive ion, and an atom that gains electrons becomes a negative ion.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-1-5-005",
+      "draft_row": 42,
+      "topic": "gcse-chemistry-1-1-5",
+      "statement": "Isotopes of an element are atoms with the same number of protons but different numbers of neutrons.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "calculate numbers of protons, neutrons and electrons in atoms and ions, given atomic number and mass number of isotopes.",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
     }
   ]
 }
