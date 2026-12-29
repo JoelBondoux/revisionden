@@ -1,0 +1,42 @@
+import { testChemistrySet } from './gcse-chemistry-set.mjs';
+
+testChemistrySet({
+  name: 'Periodic Table',
+  approved: false,
+  counts: { 'gcse-chemistry-1-2-2': 4, 'gcse-chemistry-1-2-6': 9 },
+  keys: {
+    'gcse-chemistry-1-2-2-0101': [1],
+    'gcse-chemistry-1-2-2-0102': [1, 'Its atoms have fewer protons.'],
+    'gcse-chemistry-1-2-2-0103': [2, '2'],
+    'gcse-chemistry-1-2-2-0104': [1, 'Most argon atoms are of its heaviest isotope.'],
+    'gcse-chemistry-1-2-6-0101': [1, 'Their atoms have a full outer shell.'],
+    'gcse-chemistry-1-2-6-0102': [1, '−153 °C'],
+    'gcse-chemistry-1-2-6-0103': [1, '8'],
+    'gcse-chemistry-1-2-6-0104': [1],
+    'gcse-chemistry-1-2-6-0105': [1, 'Its outer electron is further from the nucleus.'],
+    'gcse-chemistry-1-2-6-0106': [1],
+    'gcse-chemistry-1-2-6-0107': [1, 'It decreases, because an electron is gained less easily.'],
+    'gcse-chemistry-1-2-6-0108': [1, '10'],
+    'gcse-chemistry-1-2-6-0109': [1],
+  },
+  sums: {
+    'gcse-chemistry-1-2-2-0103': ([pAr, mAr, pK, mK]) => mAr - pAr - (mK - pK),
+    'gcse-chemistry-1-2-6-0103': ([all, first]) => all - first,
+    'gcse-chemistry-1-2-6-0108': ([, electrons]) => electrons + 1,
+  },
+  wording: {
+    'gcse-chemistry-1-2-2-0101': 'fb96463b9100',
+    'gcse-chemistry-1-2-2-0102': '917479974ce6',
+    'gcse-chemistry-1-2-2-0103': 'e6e94ccaffea',
+    'gcse-chemistry-1-2-2-0104': '79eaa3686605',
+    'gcse-chemistry-1-2-6-0101': '73835836353e',
+    'gcse-chemistry-1-2-6-0102': '874998e5391c',
+    'gcse-chemistry-1-2-6-0103': '6bfeaa55bd9d',
+    'gcse-chemistry-1-2-6-0104': '753380db42fb',
+    'gcse-chemistry-1-2-6-0105': 'c6cfefaefc47',
+    'gcse-chemistry-1-2-6-0106': 'bd7f2fa41e45',
+    'gcse-chemistry-1-2-6-0107': '317c4d0b6259',
+    'gcse-chemistry-1-2-6-0108': '012bd5106d26',
+    'gcse-chemistry-1-2-6-0109': '574b58163a36',
+  },
+});

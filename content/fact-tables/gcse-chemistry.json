@@ -2354,6 +2354,303 @@
         "version": 1,
         "checks": []
       }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-2-001",
+      "draft_row": 43,
+      "topic": "gcse-chemistry-1-2-2",
+      "statement": "Mendeleev used atomic weight to put the elements in order.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-2-002",
+      "draft_row": 44,
+      "topic": "gcse-chemistry-1-2-2",
+      "statement": "The elements in the modern Periodic Table are in order of atomic number.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-2-003",
+      "draft_row": 45,
+      "topic": "gcse-chemistry-1-2-2",
+      "statement": "The relative atomic mass of an element depends on the masses of its isotopes and how much of each there is.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-2-004",
+      "draft_row": 46,
+      "topic": "gcse-chemistry-1-2-2",
+      "statement": "Argon has a higher relative atomic mass than potassium because most argon atoms are of its heaviest isotope.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain in terms of isotopes how this changes the arrangement proposed by Mendeleev",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-001",
+      "draft_row": 47,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "The elements in Group 0 are unreactive because their atoms have full outer shells of electrons.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-002",
+      "draft_row": 48,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "The boiling points of the Group 0 elements increase going down the group.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-003",
+      "draft_row": 49,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "When a Group 1 element reacts, each of its atoms loses the one electron in its outer shell and becomes a 1+ ion.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-004",
+      "draft_row": 50,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "Group 1 elements get more reactive going down the group.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-005",
+      "draft_row": 51,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "Going down Group 1, the outer electron is further from the nucleus and is lost more easily.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-006",
+      "draft_row": 52,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "When a Group 7 element reacts with a metal, each of its atoms gains one electron to fill its outer shell and becomes a 1− ion.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
+    },
+    {
+      "id": "gcse-chemistry-fact-1-2-6-007",
+      "draft_row": 53,
+      "topic": "gcse-chemistry-1-2-6",
+      "statement": "Group 7 elements get less reactive going down the group, because the outer shell is further from the nucleus and an electron is gained less easily.",
+      "tier": "foundation",
+      "source_route": "curriculum",
+      "citations": [
+        {
+          "role": "scope",
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Atomic structure and the Periodic Table (page 21)",
+          "quote": "explain how observed simple properties of Groups 1,7 and 0 depend on the outer shell of electrons of the atoms and predict properties from given trends down the groups",
+          "retrieved_at": "2026-12-08",
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": []
+      }
     }
   ]
 }
