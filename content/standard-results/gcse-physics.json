@@ -1912,6 +1912,135 @@
       }
     },
     {
+      "id": "gcse-physics-result-series-and-parallel",
+      "statement": "In a series circuit, the components are joined one after another in a single loop, so the same current passes through each of them. In a parallel circuit, the components are on separate branches, so the current splits between the branches. When two resistors are in series, the current has to pass through both, so the total resistance is greater than that of either resistor. When two resistors are in parallel, the current has an extra path, so the total resistance is less than that of either resistor.",
+      "ask": "What is the difference between series and parallel circuits?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:50:03Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the difference between series and parallel circuits, and what happens to the net resistance (page 40), but does not say why. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:00:16Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-direct-and-alternating",
+      "statement": "A direct voltage always acts in the same direction, so it makes a current that always flows the same way (d.c.). An alternating voltage keeps reversing its direction, so the current keeps reversing too (a.c.). The frequency of an alternating supply is the number of complete cycles each second.",
+      "ask": "What is the difference between direct and alternating voltage?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "recall that the domestic supply in the UK is a.c., at 50Hz and about 230 volts, explain the difference between direct and alternating voltage",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:50:03Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names direct and alternating voltage (page 40) but does not state the difference. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:00:16Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-mains-wires",
+      "statement": "The live wire carries the alternating potential difference from the supply. The neutral wire completes the circuit and is close to 0 V. The earth wire is a safety wire at 0 V, and carries a current only if there is a fault. The potential difference is about 230 V between the live and neutral wires, about 230 V between the live and earth wires, and close to 0 V between the neutral and earth wires. When a switch in the live wire is open, the part of the live wire between the supply and the switch is still at about 230 V. A person touching it could complete a circuit to the ground, so a current could pass through their body.",
+      "ask": "What do the live, neutral and earth wires do?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "recall the differences in function between the live, neutral and earth mains wires, and the potential differences between these wires; hence explain that a live wire may be dangerous even when a switch in a mains circuit is open",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T18:50:03Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the functions of the three wires, the potential differences between them and the danger of the live wire (page 40) but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-29",
+            "at": "2026-12-29T19:00:16Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-29 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-newton-third-law",
       "statement": "When two objects interact, the forces they exert on each other are equal in size, opposite in direction and of the same type.",
       "ask": "What does Newton's third law say?",
