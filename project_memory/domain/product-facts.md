@@ -617,9 +617,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     pipeline runs. With these, 43 of the 123 physics leaves have questions. Typical values used: free fall about
     9.8 m/s² (9.6 to 10 is marked right), walking about 1.3 m/s, cycling 4.5 to 6.7 m/s.
   - Set 5a, road safety: 12 draft items in `content/items/gcse-physics/road/` on leaves
-    `gcse-physics-3-3-1` (3), `-3-3-2` (3) and `-3-3-3` (6, three on its Higher learning point),
-    awaiting the owner's approval. With these, 46 of the 123 physics leaves have questions. Wet
-    roads: stopping distances at least double. Alcohol: slows reactions, nothing more is claimed.
+    `gcse-physics-3-3-1` (3), `-3-3-2` (3) and `-3-3-3` (6, three on its Higher learning point).
+    The owner approved all 12 on 2026-12-29, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these and the electromagnetic waves set, 50 of the
+    123 physics leaves have questions. Wet roads: stopping distances at least double, a rule the
+    question itself states. Alcohol: slows reactions, nothing more is claimed.
     Estimating a force is only on the Higher learning point, as the DfE marks it. "Thinking
     distance" and "braking distance" are not used until their definitions are recorded as approved.
 - GCSE Chemistry questions written by hand (from 2026-12-29) rework the 55 chemistry drafts of pull

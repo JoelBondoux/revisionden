@@ -396,7 +396,9 @@ speeds (rest of DfE-P3.1.2).
 
 **12 draft items, written by hand (2026-12-23, revised after review on 2026-12-29)**, in
 `content/items/gcse-physics/road/`: DfE-P3.3.1
-(3), 3.3.2 (3) and 3.3.3 (6, three for each of its two learning points). The calculations rest on
+(3), 3.3.2 (3) and 3.3.3 (6, three for each of its two learning points). The owner approved all 12 on
+2026-12-29, with two changes: the wet road question now states the Highway Code rule it uses, and the
+alcohol question shows "increases" as its answer. The calculations rest on
 the DfE GCSE text and equations, or on an equation given in the question. Two questions in 3.3.2 rest
 on facts the DfE names but does not state:
 

@@ -23,6 +23,7 @@ test('the physics road safety set has twelve draft questions, every quote found 
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
     assert.ok(i.hint && i.explanation && i.learning_point, i.id);
   }
@@ -191,7 +192,7 @@ const ROAD_SAFETY_WORDING = {
   'gcse-physics-3-3-1-0102': '0ada2086bbd9',
   'gcse-physics-3-3-1-0103': '295bb0c0a31a',
   'gcse-physics-3-3-2-0101': '7613ce736e95',
-  'gcse-physics-3-3-2-0102': 'c858ee18f11d',
+  'gcse-physics-3-3-2-0102': '9a85037b48eb',
   'gcse-physics-3-3-2-0103': '58661a7e7afa',
   'gcse-physics-3-3-3-0101': '0ef2a9ab3905',
   'gcse-physics-3-3-3-0102': 'd0cfd01f554f',
@@ -228,7 +229,24 @@ test('no two physics motion or road safety questions open the same way', () => {
   assert.equal(new Set(openings).size, items.length, openings.join('\n'));
 });
 
-// The Highway Code fact must be recalled, so only its own question may state or hint at it.
+// The app shows the first accepted answer, so it must be a word the question offers.
+test('the alcohol question shows its answer in the words it asks for', () => {
+  const { answer, prompt } = setItems().find((i) => i.id === 'gcse-physics-3-3-2-0103');
+  assert.equal(answer.accepted[0], 'increases');
+  assert.ok(answer.accepted.includes('increase'));
+  assert.match(prompt, /Answer increases, decreases or stays the same\./);
+});
+
+test('the wet road question gives the Highway Code rule it uses', () => {
+  const { prompt, hint } = setItems().find((i) => i.id === 'gcse-physics-3-3-2-0102');
+  assert.equal(
+    prompt,
+    'The Highway Code says that in wet weather, stopping distances will be at least double those on dry roads. At a certain speed, a car needs 36 m to stop on a dry road. What is the least distance it will need to stop at the same speed on a wet road?',
+  );
+  assert.equal(hint, 'Which words in the rule tell you how the two distances compare?');
+});
+
+// The wet road question gives the Highway Code rule itself, and no other question may.
 test('no other physics road safety question gives away the wet road answer', () => {
   for (const i of setItems().filter((q) => q.id !== 'gcse-physics-3-3-2-0102'))
     assert.doesNotMatch(`${i.prompt} ${i.hint} ${i.options ?? ''}`, /wet|rain|double/i, i.id);
