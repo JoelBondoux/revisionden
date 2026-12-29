@@ -1626,6 +1626,111 @@
       }
     },
     {
+      "id": "gcse-physics-result-penetration-of-radiation",
+      "statement": "Alpha particles are the least penetrating. They are stopped by a few centimetres of air or by a sheet of paper. Beta particles pass through paper but are stopped by a few millimetres of aluminium. Gamma rays are the most penetrating. They pass through paper and thin aluminium, and it takes thick lead or concrete to absorb most of them.",
+      "ask": "How far do alpha, beta and gamma radiation penetrate?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "recall the differences in the penetration properties of alpha-particles, beta-particles and gamma-rays",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:25:13Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the differences in penetration (page 44) but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-contamination-and-irradiation",
+      "statement": "Irradiation is when an object is exposed to radiation from a source outside it. Exposure to alpha, beta or gamma radiation does not make the object radioactive, and it stops when the source is taken away. Contamination is when unwanted radioactive atoms get onto or into an object. The object is then exposed until the atoms are removed or have decayed. Outside the body, a source of alpha particles is a small hazard, because the particles are stopped by air or the outer layer of the skin. Inside the body it is a large hazard, because the particles are absorbed by nearby living cells and damage them.",
+      "ask": "What is the difference between contamination and irradiation?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "recall the differences between contamination and irradiation effects and compare the hazards associated with these two.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:25:13Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the differences between contamination and irradiation, and their hazards (page 44), but does not state them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-half-life-and-activity",
+      "statement": "The activity of a radioactive source is the number of nuclei that decay each second. It is measured in becquerels (Bq). The half-life is the time it takes for the activity of the source to fall to half of its starting value. After each further half-life, the activity halves again.",
+      "ask": "What is meant by the half-life of a radioactive source?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 44)",
+          "quote": "calculate the net decline, expressed as a ratio, in a radioactive emission after a given number of half-lives (1c, 3d).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-29",
+            "at": "2026-12-29T19:25:13Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the net decline in emission after a number of half-lives (page 44) but does not define the half-life. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

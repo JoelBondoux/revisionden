@@ -298,6 +298,21 @@ quote.
 - Named ways to make a particular machine more efficient (DfE-P1.2.4).
 - Why lubrication works, that is, that rubbing surfaces heat up (DfE-P1.2.3).
 
+## Physics set: atoms and radioactivity
+
+**14 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/atoms-and-radioactivity/`:
+DfE-P9.1.4 (4), 9.2.5 (4), 9.2.6 (3), 9.5.2 (3, Higher only). They replace four drafts
+(atomic-radioactivity-01 to -04) from pull request 1131, which is not merged.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 44) but does not
+  state them: `gcse-physics-result-penetration-of-radiation`,
+  `gcse-physics-result-contamination-and-irradiation`, `gcse-physics-result-half-life-and-activity`. All are
+  drafts until the owner approves the exact words. Ten of the 14 questions rest on them. For 9.1.4 the DfE
+  line itself states the facts tested.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics set 2: energy resources and choosing equations
 
 **13 draft items, written by hand (2026-12-23)**, in `content/items/gcse-physics/energy-resources/`

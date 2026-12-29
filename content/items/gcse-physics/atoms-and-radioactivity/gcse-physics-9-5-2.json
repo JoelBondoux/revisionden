@@ -1,0 +1,171 @@
+[
+  {
+    "id": "gcse-physics-9-5-2-0101",
+    "topic": "gcse-physics-9-5-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-5-2-lp-half-lives",
+    "expected_seconds": 120,
+    "prompt": "A radioactive source has a half-life of 6.0 hours. Its activity is 800 Bq at the start. Calculate its activity after 18 hours. Give your answer in becquerels (Bq).",
+    "answer": {
+      "value": "100",
+      "unit": "Bq"
+    },
+    "verify": {
+      "expression": "800/2**(18/6)"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 18 ÷ 6.0", "M1 for halving 800 three times", "A1 for 100"],
+    "hint": "How many half-lives are there in 18 hours?",
+    "explanation": "The number of half-lives is 18 ÷ 6.0 = 3. The activity halves three times, from 800 Bq to 400 Bq, then to 200 Bq, then to 100 Bq.",
+    "relies_on": ["gcse-physics-result-half-life-and-activity"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.5.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "calculate the net decline, expressed as a ratio, in a radioactive emission after a given number of half-lives (1c, 3d).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-5-2-0102",
+    "topic": "gcse-physics-9-5-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-5-2-lp-half-lives",
+    "expected_seconds": 75,
+    "prompt": "What is the ratio of the final activity of a source to its starting activity after 4 half-lives?",
+    "options": ["1 : 4", "1 : 8", "1 : 16", "1 : 32"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "The activity halves once for each half-life.",
+    "explanation": "After each half-life the activity halves, so after 4 half-lives it is 1/2 × 1/2 × 1/2 × 1/2 of its starting value, which is 1/16. The ratio is 1 : 16.",
+    "relies_on": ["gcse-physics-result-half-life-and-activity"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.5.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "calculate the net decline, expressed as a ratio, in a radioactive emission after a given number of half-lives (1c, 3d).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-5-2-0103",
+    "topic": "gcse-physics-9-5-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-5-2-lp-half-lives",
+    "expected_seconds": 120,
+    "prompt": "In 20 minutes, the activity of a source falls from 1200 Bq to 75 Bq. Calculate the half-life of the source. Give your answer in minutes.",
+    "answer": {
+      "value": "5",
+      "unit": "minutes"
+    },
+    "verify": {
+      "expression": "20/4"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for showing that 1200 is halved four times to reach 75",
+      "M1 for 20 ÷ 4",
+      "A1 for 5.0"
+    ],
+    "hint": "Keep halving 1200 until you reach 75, and count the steps.",
+    "explanation": "Halving 1200 gives 600, then 300, then 150, then 75. That is 4 half-lives in 20 minutes, so one half-life is 20 ÷ 4 = 5 minutes.",
+    "relies_on": ["gcse-physics-result-half-life-and-activity"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.5.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "calculate the net decline, expressed as a ratio, in a radioactive emission after a given number of half-lives (1c, 3d).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  }
+]

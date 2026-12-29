@@ -1,0 +1,162 @@
+[
+  {
+    "id": "gcse-physics-9-2-6-0101",
+    "topic": "gcse-physics-9-2-6",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-2-6-lp-contamination-and-irradiation",
+    "expected_seconds": 45,
+    "prompt": "Some radioactive dust lands on a worker's gloves and sticks to them. Is this contamination or irradiation of the gloves?",
+    "answer": {
+      "accepted": [
+        "contamination",
+        "it is contamination",
+        "it's contamination",
+        "it’s contamination",
+        "contaminated",
+        "they are contaminated",
+        "the gloves are contaminated",
+        "radioactive contamination",
+        "contamination of the gloves"
+      ]
+    },
+    "marks": 1,
+    "hint": "Are there radioactive atoms on the gloves?",
+    "explanation": "The dust contains radioactive atoms, and they are now on the gloves. Unwanted radioactive atoms on an object are contamination.",
+    "relies_on": ["gcse-physics-result-contamination-and-irradiation"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall the differences between contamination and irradiation effects and compare the hazards associated with these two.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-6-0102",
+    "topic": "gcse-physics-9-2-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-2-6-lp-contamination-and-irradiation",
+    "expected_seconds": 75,
+    "prompt": "To kill bacteria, a box of strawberries is placed near a sealed gamma source and then taken away. Are the strawberries radioactive afterwards?",
+    "options": [
+      "Yes, because the gamma rays stay trapped inside them.",
+      "No, because no radioactive atoms got onto them.",
+      "Yes, because gamma rays contaminated them.",
+      "No, because gamma rays cannot pass into them."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Was this irradiation or contamination?",
+    "explanation": "The strawberries were irradiated. No radioactive atoms got onto them, so they were not contaminated. Exposure to gamma rays does not make them radioactive.",
+    "relies_on": ["gcse-physics-result-contamination-and-irradiation"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall the differences between contamination and irradiation effects and compare the hazards associated with these two.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-2-6-0103",
+    "topic": "gcse-physics-9-2-6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-2-6-lp-contamination-and-irradiation",
+    "expected_seconds": 90,
+    "prompt": "A dust contains atoms that emit only alpha particles. Why is it more dangerous to breathe in the dust than to stand near it?",
+    "options": [
+      "The dust decays much more quickly when it is inside the body.",
+      "The alpha particles change into gamma rays inside the body.",
+      "Outside the body, the alpha particles pass straight through the skin.",
+      "Inside the body, the alpha particles are absorbed by living cells."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "What stops the alpha particles when the dust is outside the body?",
+    "explanation": "Outside the body, the alpha particles are stopped by the air or the outer layer of the skin. If the dust is breathed in, the alpha particles are absorbed by living cells close to it and damage them.",
+    "relies_on": ["gcse-physics-result-contamination-and-irradiation"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.2.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall the differences between contamination and irradiation effects and compare the hazards associated with these two.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-29",
+          "result": "pass",
+          "at": "2026-12-29T19:26:03Z",
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

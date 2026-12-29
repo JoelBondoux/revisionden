@@ -516,6 +516,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   slowing-down item. Two approved items of the family share their numbers (find-distance-03
   and find-final-velocity-03: 3 m/s, 7 m/s, 5 m/s², 4 m); they predate the rule and are left
   as approved.
+- GCSE Physics atoms and radioactivity (S8, 2026-12-29): 14 draft items in
+  `content/items/gcse-physics/atoms-and-radioactivity/` on DfE-P9.1.4 (4), 9.2.5 (4), 9.2.6 (3), 9.5.2 (3,
+  Higher only), reworked from pull request 1131 and awaiting the owner's approval. They rest on three more
+  definition results, also awaiting approval: `gcse-physics-result-penetration-of-radiation`,
+  `gcse-physics-result-contamination-and-irradiation`, `gcse-physics-result-half-life-and-activity`. The
+  quote checker still has to be run on them.
 - GCSE Physics weight questions (S8, seventh batch, 2026-12-15): weight = mass × gravitational
   field strength on leaf `gcse-physics-2-1-2`, asked three ways (3 templates, 15 draft items,
   look-alike family `weight-three-ways`), relying on `gcse-physics-result-gravity-force`. The
