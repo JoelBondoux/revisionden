@@ -139,6 +139,21 @@
           "id": "gcse-fr-present-future",
           "title": "Present tense, modals and future expressions",
           "spec_ref": ["Fr-Verb-1"],
+          "learning_points": [
+            {
+              "id": "gcse-fr-present-future-lp-present-tense"
+            },
+            {
+              "id": "gcse-fr-present-future-lp-going-to"
+            },
+            {
+              "id": "gcse-fr-present-future-lp-modal-verbs"
+            },
+            {
+              "id": "gcse-fr-present-future-lp-recent-past",
+              "tier": "higher"
+            }
+          ],
           "citations": [
             {
               "source_type": "dfe_subject_content",

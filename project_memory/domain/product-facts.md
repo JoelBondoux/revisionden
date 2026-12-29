@@ -660,6 +660,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     owner's approval.
   - Set 3, pronouns and negatives: 12 draft items in `content/items/gcse-french/pronouns.json`, approved by
     the owner on 2026-12-29. “Y” and “en” are Higher only (provisional flag).
+  - Set 4, present and future: 12 draft items in `content/items/gcse-french/present-future.json`, waiting
+    for the owner's approval. “Venir de” is Higher only (provisional flag).
     `scripts/content/gcse-french-set.mjs` holds the checks every French set runs.
 - GCSE Physics three-factor questions (S8, 2026-12-15): equations of the form y = a × b × c come
   from `services/maths/app/templates/gcse_physics_products.py`, four templates per relation

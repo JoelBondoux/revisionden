@@ -1,0 +1,688 @@
+[
+  {
+    "id": "gcse-fr-present-future-0101",
+    "topic": "gcse-fr-present-future",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-present-future-lp-present-tense",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Parler” means “to speak”. Fill the gap to say “I speak French”: “Je ___ français.”",
+    "answer": {
+      "accepted": [
+        "parle",
+        "je parle",
+        "je parle français",
+        "je parle francais",
+        "parle français",
+        "parle francais"
+      ]
+    },
+    "marks": 1,
+    "hint": "Take off -er, then add the ending that goes with “je”.",
+    "explanation": "For most verbs ending in -er, take off -er and add -e after “je”: “Je parle français.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Present indicative, as equivalent of the English simple (I walk) and ongoing (I am walking) functions, and (with time adverbs) for expression of the future",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-01 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0102",
+    "topic": "gcse-fr-present-future",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-present-tense",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Jouer” means “to play”. What is the usual way to say “She is playing tennis” in French?",
+    "options": [
+      "Elle joue au tennis.",
+      "Elle jouer au tennis.",
+      "Elle est joue au tennis.",
+      "Elle est jouer au tennis."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "English uses two words, “is playing”. French usually needs only one verb here.",
+    "explanation": "The French present tense covers both “she plays” and “she is playing”, so there is no “est”: “Elle joue au tennis.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Present indicative, as equivalent of the English simple (I walk) and ongoing (I am walking) functions, and (with time adverbs) for expression of the future",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-01 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0103",
+    "topic": "gcse-fr-present-future",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-present-tense",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Regarder” means “to watch”. Fill the gap to say “We are watching a film”: “Nous ___ un film.”",
+    "answer": {
+      "accepted": ["regardons", "nous regardons", "nous regardons un film", "regardons un film"]
+    },
+    "marks": 1,
+    "hint": "One word is enough for “are watching”. Think of the ending that goes with “nous”.",
+    "explanation": "The French present tense also means “are watching”. With “nous”, most -er verbs end in -ons: “Nous regardons un film.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Present indicative, as equivalent of the English simple (I walk) and ongoing (I am walking) functions, and (with time adverbs) for expression of the future",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:12Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-01 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0201",
+    "topic": "gcse-fr-present-future",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-fr-present-future-lp-going-to",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap with the right form of “aller” to say “I am going to visit Paris”: “Je ___ visiter Paris.”",
+    "answer": {
+      "accepted": ["vais", "je vais", "je vais visiter paris", "vais visiter paris"]
+    },
+    "marks": 1,
+    "hint": "“Aller” is irregular. Which form goes with “je”?",
+    "explanation": "Use the present tense of “aller” and then the next verb in the infinitive: “Je vais visiter Paris.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Periphrastic future expression (aller + infinitive), as equivalent of the English ‘will + verb’ and ‘BE + going to + verb’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:10Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0202",
+    "topic": "gcse-fr-present-future",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-going-to",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What does “Nous allons manger” mean?",
+    "options": [
+      "We went somewhere to eat.",
+      "We have just eaten.",
+      "We are going to eat.",
+      "We are eating now."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "“Allons” is a present tense form of “aller” (to go), and “manger” means “to eat”.",
+    "explanation": "“Aller” in the present tense with an infinitive says what is going to happen: “We are going to eat.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Periphrastic future expression (aller + infinitive), as equivalent of the English ‘will + verb’ and ‘BE + going to + verb’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:10Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0203",
+    "topic": "gcse-fr-present-future",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-going-to",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Il joue au football” means “He plays football”. Fill the gap to say “Tomorrow, he is going to play football”: “Demain, il va ___ au football.”",
+    "answer": {
+      "accepted": [
+        "jouer",
+        "va jouer",
+        "il va jouer",
+        "il va jouer au football",
+        "demain il va jouer au football",
+        "demain, il va jouer au football"
+      ]
+    },
+    "marks": 1,
+    "hint": "After “va”, use the form of the verb you would find in a dictionary.",
+    "explanation": "After “va”, the next verb stays in the infinitive: “Demain, il va jouer au football.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - VERB PHRASES (page 13; PDF page 13)",
+        "quote": "Periphrastic future expression (aller + infinitive), as equivalent of the English ‘will + verb’ and ‘BE + going to + verb’",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-02 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:10Z",
+          "notes": "citation 1: found on page 13 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-02 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0301",
+    "topic": "gcse-fr-present-future",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-modal-verbs",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Pouvoir” means “to be able to”. Fill the gap with the right form to say “I can go out”: “Je ___ sortir.”",
+    "answer": {
+      "accepted": ["peux", "je peux", "je peux sortir", "peux sortir"]
+    },
+    "marks": 1,
+    "hint": "“Pouvoir” is irregular. The “je” form ends in -x.",
+    "explanation": "“Je peux” means “I can”. The next verb stays in the infinitive: “Je peux sortir.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Modal verbs (page 14; PDF page 14)",
+        "quote": "devoir, pouvoir, savoir, vouloir",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:11Z",
+          "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0302",
+    "topic": "gcse-fr-present-future",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-modal-verbs",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "“Porter” means “to wear”. What does “Nous devons porter un uniforme” mean?",
+    "options": [
+      "We want to wear a uniform.",
+      "We know how to wear a uniform.",
+      "We can wear a uniform.",
+      "We have to wear a uniform."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "“Devons” comes from “devoir”, which is about rules and duties.",
+    "explanation": "“Devoir” means “to have to” or “must”, so this means “We have to wear a uniform.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Modal verbs (page 14; PDF page 14)",
+        "quote": "devoir, pouvoir, savoir, vouloir",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:11Z",
+          "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0303",
+    "topic": "gcse-fr-present-future",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-present-future-lp-modal-verbs",
+    "expected_seconds": 60,
+    "needs_human_approval": true,
+    "prompt": "A student writes “Elle veut mange une pizza.” (She wants to eat a pizza.) One verb is in the wrong form. Write that verb correctly.",
+    "answer": {
+      "accepted": ["manger", "veut manger", "elle veut manger une pizza", "elle veut manger"]
+    },
+    "marks": 1,
+    "hint": "“Veut” is right. Which form should a verb take when it follows “veut”?",
+    "explanation": "After “vouloir”, “pouvoir”, “devoir” and “savoir”, the next verb is in the infinitive: “Elle veut manger une pizza.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - Modal verbs (page 14; PDF page 14)",
+        "quote": "devoir, pouvoir, savoir, vouloir",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-03 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:11Z",
+          "notes": "citation 1: found on page 14 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-03 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0401",
+    "topic": "gcse-fr-present-future",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-recent-past",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "“Venir” means “to come”. Fill the gap with its right form to say “I have just finished”: “Je ___ de finir.”",
+    "answer": {
+      "accepted": ["viens", "je viens", "viens de", "je viens de finir", "viens de finir"]
+    },
+    "marks": 1,
+    "hint": "French says “I come from finishing”. Which present tense form of “venir” goes with “je”?",
+    "explanation": "“Venir de” in the present tense with an infinitive means “to have just done” something: “Je viens de finir.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - VERB PHRASES (page 17; PDF page 17)",
+        "quote": "Periphrastic time expressions être en train de (as equivalent of ‘BE [in the process of] + verb-ing’) and venir de (as equivalent of ‘HAVE just done + verb’)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:14Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-04 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0402",
+    "topic": "gcse-fr-present-future",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-fr-present-future-lp-recent-past",
+    "expected_seconds": 30,
+    "needs_human_approval": true,
+    "prompt": "What does “Elle vient d’arriver” mean?",
+    "options": [
+      "She is about to arrive.",
+      "She has just arrived.",
+      "She comes here often.",
+      "She will arrive soon."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "“Venir de” with a verb looks back at something that happened a moment ago.",
+    "explanation": "“Venir de” with an infinitive means “to have just done” something, so she has just arrived.",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - VERB PHRASES (page 17; PDF page 17)",
+        "quote": "Periphrastic time expressions être en train de (as equivalent of ‘BE [in the process of] + verb-ing’) and venir de (as equivalent of ‘HAVE just done + verb’)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:14Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-04 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-fr-present-future-0403",
+    "topic": "gcse-fr-present-future",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-fr-present-future-lp-recent-past",
+    "expected_seconds": 45,
+    "needs_human_approval": true,
+    "prompt": "Fill the gap with one word to say “We have just eaten”: “Nous venons ___ manger.”",
+    "answer": {
+      "accepted": ["de", "venons de", "nous venons de", "nous venons de manger", "de manger"]
+    },
+    "marks": 1,
+    "hint": "Without this word, the sentence would mean “We are coming to eat”.",
+    "explanation": "“Venir” needs “de” before the infinitive to mean “have just”: “Nous venons de manger.”",
+    "source_ref": "DfE GCSE French subject content, Annex A",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "French, German and Spanish GCSE subject content",
+        "document_ref": "DfE September 2025 (effective from September 2024)",
+        "url": "https://assets.publishing.service.gov.uk/media/68da4b56dadf7616351e4b48/French_German_and_Spanish_GCSE_subject_content_2025.pdf",
+        "location": "Annex A: French grammar - HIGHER TIER - VERB PHRASES (page 17; PDF page 17)",
+        "quote": "Periphrastic time expressions être en train de (as equivalent of ‘BE [in the process of] + verb-ing’) and venir de (as equivalent of ‘HAVE just done + verb’)",
+        "retrieved_at": "2026-12-27",
+        "supports": ["question"],
+        "sha256": "805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "French set 4, 2026-12-29",
+          "at": "2026-12-29T18:45:23Z",
+          "notes": "Reworked from draft gcse-fr-present-future-04 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-27T08:03:14Z",
+          "notes": "citation 1: found on page 17 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-present-future-04 in pull request 1131 (same quote, page and file), not re-run"
+        }
+      ]
+    }
+  }
+]

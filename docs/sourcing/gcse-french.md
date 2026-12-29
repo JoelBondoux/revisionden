@@ -48,8 +48,16 @@ skills, reworked from `gcse-fr-pronouns-negation-01` to `-04`: object pronouns, 
 "en" are Higher only, from the Higher tier heading they sit under in the DfE annex (page 17); the flag is
 provisional. The owner approved all 12 on 2026-12-29; they stay draft until the rest of the pipeline runs.
 
+## Set 4: present and future
+
+**12 draft questions (2026-12-29)** in `content/items/gcse-french/present-future.json`, three on each of
+four skills, reworked from `gcse-fr-present-future-01` to `-04`: the present tense, "aller" with an
+infinitive, modal verbs, and "venir de". Eight are typed and four are multiple choice. Sourced, quote-checked
+and marked as set 1. "Venir de" is Higher only, from its Higher tier heading in the DfE annex (page 17);
+the flag is provisional.
+
 ## Still to do
 
-The other 22 kept drafts: vowel sounds (4), consonants and
-liaison (4), present and future (4), perfect and imperfect (4), conditional and imperative (4), word
+The other 18 kept drafts: vowel sounds (4), consonants and
+liaison (4), perfect and imperfect (4), conditional and imperative (4), word
 families and cognates (2).
