@@ -2892,6 +2892,9 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **No subjects:** adding a child in the app asks for at least one subject (the API still accepts
   none); such a student sees "Pick your first subject" on Home and the map. Reward reasons are in
   plain English. (PL5)
+- **Lesson complete** says when the lesson reached a level, mastered a topic or unlocked a look.
+  Next mission and Done for today are equal in size. Learn mode answers carry optional `level` and
+  `topic`. (PL6)
 
 ## Rewards progression
 

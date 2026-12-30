@@ -202,6 +202,26 @@ export const ProgressSchema = z.object({
 });
 export type Progress = z.infer<typeof ProgressSchema>;
 
+/** PL6: the student's level after XP was earned, and whether that XP took them up to it. */
+export const LevelNowSchema = z.object({
+  level: z.number().int().min(1),
+  xpIntoLevel: z.number().int().min(0),
+  xpForNext: z.number().int().positive(),
+  up: z.boolean(),
+});
+export type LevelNow = z.infer<typeof LevelNowSchema>;
+
+/** PL6: how the question's topic stands after an answer. */
+export const TopicNowSchema = z.object({
+  topicId: text,
+  title: text,
+  masteryPercent: z.number().int().min(0).max(100),
+  mastered: z.boolean(),
+  /** This answer took it over the line. */
+  justMastered: z.boolean(),
+});
+export type TopicNow = z.infer<typeof TopicNowSchema>;
+
 export const FeedbackSchema = z.object({
   correctAnswer: text,
   explanation: text.optional(),
@@ -244,6 +264,9 @@ export const LearnAttemptResponseSchema = z.object({
   shaky: z.boolean().optional(),
   /** Rewards this answer earned, saved once each (play the reward sound and show them). */
   newlyEarned: z.array(RewardCardSchema),
+  /** Learn mode (PL6), for the end of the lesson. Optional, so an older app or API still works. */
+  level: LevelNowSchema.optional(),
+  topic: TopicNowSchema.optional(),
 });
 export type LearnAttemptResponse = z.infer<typeof LearnAttemptResponseSchema>;
 

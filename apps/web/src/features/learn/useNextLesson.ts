@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import type { TopicMap } from '@revisionden/core';
 import { useApi } from '../../api/ApiContext';
 import { useStudent } from '../../session/StudentContext';
 import { loadSubjectMap, useChosenSubject } from '../subjects';
@@ -8,6 +9,22 @@ import { loadSubjectMap, useChosenSubject } from '../subjects';
 export interface NextLesson {
   href: string;
   title: string;
+  /** Another open topic, so there is a choice (PL6): a weak spot first, then the map's order. */
+  other?: { href: string; title: string };
+}
+
+const lessonHref = (lessonId: string) => `/learn/topic/${lessonId}`;
+
+function otherTopic(map: TopicMap, taken: readonly string[]): NextLesson['other'] {
+  const open = map.units
+    .flatMap((u) => u.topics)
+    .filter(
+      (t) =>
+        (t.status === 'weak' || t.status === 'in-progress') &&
+        !taken.includes(lessonHref(t.lessonId)),
+    );
+  const pick = open.find((t) => t.status === 'weak' && t.mastery > 0) ?? open[0];
+  return pick && { href: lessonHref(pick.lessonId), title: pick.title };
 }
 
 /**
@@ -25,10 +42,12 @@ export function useNextLesson(done: boolean): NextLesson | null {
     if (!done) return;
     let live = true;
     loadSubjectMap((id) => api.getTopicMap(id), studentId, subjectId)
-      .then(({ nextMission }) => {
-        if (!live || !nextMission) return;
-        const href = `/learn/topic/${nextMission.lessonId}`;
-        if (href !== pathname) setNext({ href, title: nextMission.title });
+      .then((map) => {
+        if (!live || !map.nextMission) return;
+        const href = lessonHref(map.nextMission.lessonId);
+        if (href === pathname) return;
+        const other = otherTopic(map, [href, pathname]);
+        setNext({ href, title: map.nextMission.title, ...(other && { other }) });
       })
       .catch(() => undefined);
     return () => {

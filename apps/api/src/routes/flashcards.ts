@@ -265,6 +265,7 @@ export function flashcardRoutes({ db, clock, config }: LearnDeps) {
     const allowed = outcome.xp > 0 ? await creditableXp(db, studentId, outcome.xp, now) : 0;
     const xp = allowed > 0 ? await takeRewardSlot(db, studentId, session.id, now) : 0;
     const progress = await awardXp(db, studentId, xp, now);
+    const settled = await saveNewRewards(db, studentId, now, { betaEndsAt: config.betaEndsAt });
     return c.json({
       completed: outcome.completed,
       reason: outcome.xp > 0 && xp === 0 ? 'daily_limit' : outcome.reason,
@@ -272,7 +273,7 @@ export function flashcardRoutes({ db, clock, config }: LearnDeps) {
       cardsCounted: session.cardIds.length,
       rewardedLeftToday: await rewardedLeftToday(db, studentId, now),
       progress,
-      newlyEarned: await saveNewRewards(db, studentId, now, { betaEndsAt: config.betaEndsAt }),
+      newlyEarned: settled.newlyEarned,
     });
   });
 

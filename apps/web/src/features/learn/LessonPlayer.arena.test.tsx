@@ -135,7 +135,8 @@ describe('Lesson player in the arena (game feel)', () => {
     await waitFor(() =>
       expect(next).toHaveAttribute('href', `/learn/topic/${topicMap.nextMission!.lessonId}`),
     );
-    expect(next).toHaveClass('cta-pulse');
+    // PL6: stopping is offered as plainly as going on, so neither pulses.
+    expect(next).not.toHaveClass('cta-pulse');
     // 30 XP before, +30 now: the daily goal (50) is met, so the streak is safe.
     expect(within(summary).getByText('Or take a break. Your streak is safe for today.'));
   });

@@ -509,7 +509,15 @@ Ported from `docs/mockups/all-themes-pip.html` (`FX`, `burst`, `PRIZE_BOX`, `ope
   particles at all.
 - **Where:** right answers, the daily goal being hit and lesson complete (topic complete) today.
   `celebrate('levelUp' | 'styleUnlock' | 'rewardUnlock', element)` and `burstAt(element, options)`
-  (from `features/juice`) are ready for level-up and style-unlock screens, which do not exist yet.
+  (from `features/juice`) play on the end-of-lesson screen (PL6): one burst and one sound, for the
+  biggest thing that happened.
+- **Big moments (PL6):** Lesson complete says when the lesson reached a level, mastered a topic (in
+  a 5-a-day too) or unlocked a look, one line each. A new look can be tried there and then and undone
+  just as easily. Pip says one true line. Otherwise the topic's and the level's bars show how they
+  stand. **Next mission** and **Done for today** are the same kind and size of button and neither
+  pulses, with one other open topic to choose. The API sends `level` and `topic` with each Learn mode
+  answer (never in Test mode); both are optional. A level reached in the warm-up or on Cards is not
+  announced here yet.
 - **Prize box** (`apps/web/src/features/juice/prize/`): a native `<dialog>`. The den box (fox-ear
   knobs, star latch) drops in, wobbles three times with the wobble sound and small puffs (tap it
   to skip), bursts its lid open with the open sound, then each reward pops out one by one with its
