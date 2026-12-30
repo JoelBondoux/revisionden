@@ -8,7 +8,7 @@ import { z } from 'zod';
 export const MAX_REPORT_ROWS = 30;
 const MAX_SUBJECT = 60;
 const MAX_GRADE = 20;
-const MAX_SCALE = 40;
+export const MAX_EFFORT_SCALE = 120;
 /** Base64 characters: about 1 MB of picture. The web app shrinks photos well below this. */
 export const MAX_REPORT_PHOTO_CHARS = 1_400_000;
 
@@ -50,7 +50,7 @@ export const SaveSchoolReportSchema = z
   .object({
     date: ReportDate,
     /** The school's effort scale in its own words, for example "1 (best) to 5". */
-    effortScale: optionalText(MAX_SCALE),
+    effortScale: optionalText(MAX_EFFORT_SCALE),
     rows: z
       .array(ReportRowSchema.refine(hasValue, 'Add a grade or effort for each subject'))
       .min(1)
@@ -78,7 +78,7 @@ export const SchoolReportPhotoSchema = z
 /** What was read, for the parent to check. Nothing here is saved. */
 export const SchoolReportReadingSchema = z.object({
   date: ReportDate.nullable(),
-  effortScale: optionalText(MAX_SCALE),
+  effortScale: optionalText(MAX_EFFORT_SCALE),
   rows: z.array(ReportRowSchema).max(MAX_REPORT_ROWS),
 });
 export type SchoolReportReading = z.infer<typeof SchoolReportReadingSchema>;
@@ -110,7 +110,7 @@ export function cleanReportReading(
 ): SchoolReportReading {
   return {
     date: isRealDate(raw.date) && raw.date <= today ? raw.date : null,
-    effortScale: tidy(raw.effortScale, MAX_SCALE),
+    effortScale: tidy(raw.effortScale, MAX_EFFORT_SCALE),
     rows: raw.rows
       .map((row) => ({
         subject: tidy(row.subject, MAX_SUBJECT) ?? '',

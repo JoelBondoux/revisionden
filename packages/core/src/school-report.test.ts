@@ -58,7 +58,7 @@ describe('what the AI read', () => {
       '2026-12-30',
     );
     expect(reading.rows).toEqual([{ subject: 'Maths', current: '6', target: null, effort: null }]);
-    expect(reading.effortScale).toHaveLength(40);
+    expect(reading.effortScale).toHaveLength(120);
   });
 
   it('drops a date that is not real or is in the future, and rows past the limit', () => {
@@ -81,4 +81,11 @@ describe('the photo', () => {
     expect(ok('/9j/not base64!')).toBe(false);
     expect(ok('/9j/' + 'A'.repeat(1_400_000))).toBe(false);
   });
+});
+
+it('keeps an effort scale that explains every score', () => {
+  const effortScale = 'E Excellent, G Good, S Satisfactory, R Requires Improvement';
+  expect(cleanReportReading({ date: '', effortScale, rows: [] }, '2026-12-30').effortScale).toBe(
+    effortScale,
+  );
 });

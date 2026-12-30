@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import {
+  MAX_EFFORT_SCALE,
   MAX_REPORT_ROWS,
   type SaveSchoolReport,
   type SchoolReportReading,
@@ -89,7 +90,7 @@ export function ReportForm({ initial, today, onSave }: Props) {
         Effort scale (optional)
         <input
           value={scale}
-          maxLength={40}
+          maxLength={MAX_EFFORT_SCALE}
           placeholder="For example: 1 (best) to 4"
           onChange={(e) => setScale(e.target.value)}
         />
