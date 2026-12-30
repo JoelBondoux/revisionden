@@ -3917,6 +3917,135 @@
       }
     },
     {
+      "id": "gcse-physics-result-levers-and-gears",
+      "statement": "A lever turns about a pivot. When a lever is balanced, the clockwise and anticlockwise moments about the pivot are equal, so a small force far from the pivot can balance a large force close to it. Gears are wheels with teeth that fit together. Where the teeth of two gears meet, each gear pushes on the other with a force of the same size, and the gears turn in opposite directions. In a larger gear, this force acts further from the centre, so the moment is larger, but the larger gear turns more slowly.",
+      "ask": "How do levers and gears pass on turning effects?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces (page 36)",
+          "quote": "explain how levers and gears transmit the rotational effects of forces.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:25:20Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 36) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:10Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-vector-diagrams",
+      "statement": "In a scale drawing, each force is an arrow. The length of the arrow shows the size of the force, and the arrow points in the direction of the force. To add two forces, draw the second arrow from the tip of the first. The resultant force is the arrow from the start of the first arrow to the tip of the second. A single force can also be split into two components at right angles to each other. The force is the longest side of a right-angled triangle, and the components are the other two sides. When the forces on an object are in equilibrium, their arrows drawn tip to tail make a closed shape, because the resultant force is zero.",
+      "ask": "How do you use a scale drawing to add or split forces?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces (page 36)",
+          "quote": "use vector diagrams to illustrate resolution of forces, a net force, and equilibrium situations (scale drawings only) (4a, 5a, 5b)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:25:20Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to use these diagrams (page 36) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:10Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-reading-motion-graphs",
+      "statement": "On a distance-time graph, the gradient of the line is the speed. A steeper line shows a higher speed, a horizontal line shows that the object is not moving, and a line that curves upwards and gets steeper shows that the speed is increasing. On a velocity-time graph, the gradient of the line is the acceleration. A horizontal line shows a constant velocity, and a steeper line shows a larger acceleration.",
+      "ask": "What do the lines on distance-time and velocity-time graphs show?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces and motion (page 37)",
+          "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:25:20Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to interpret lines and slopes (page 37) but does not say what they show. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:10Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",
