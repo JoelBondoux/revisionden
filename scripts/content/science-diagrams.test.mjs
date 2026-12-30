@@ -419,5 +419,8 @@ test('the current in the series circuit flows away from the long plate of the ba
   // The long, positive plate is at the left end of the battery, so the current goes down the left wire.
   const [, points] = svgOf('6-2-2-0101').match(/<polygon class="d-solid" points="(40,[^"]+)"/);
   const [tip, ...back] = points.split(' ').map((p) => p.split(',').map(Number));
-  assert.ok(back.every(([, y]) => y < tip[1]), 'the arrow on the left wire points down');
+  assert.ok(
+    back.every(([, y]) => y < tip[1]),
+    'the arrow on the left wire points down',
+  );
 });
