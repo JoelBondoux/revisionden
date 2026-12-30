@@ -620,6 +620,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `gcse-physics-result-compasses-and-the-earth`, `gcse-physics-result-field-around-a-wire`,
   `gcse-physics-result-solenoids`, `gcse-physics-result-electric-motors`. The quote checker still has to be
   run on them.
+- GCSE Physics induction and sound devices (S8, 2026-12-30): 11 draft items in
+  `content/items/gcse-physics/induction-and-sound-devices/` on DfE-P7.3.1 (7, Higher and separate Physics
+  only), 7.4.1 (4, Higher and separate Physics only), awaiting the owner's approval. They rest on three more
+  definition results, also awaiting approval: `gcse-physics-result-induced-potential-difference`,
+  `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. The
+  quote checker still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one

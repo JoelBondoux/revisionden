@@ -340,6 +340,21 @@ DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4), 6.5.2 (4). They cover topics that had no u
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
 
+## Physics set: induction and sound devices
+
+**11 draft items, written by hand (2026-12-30)**, in
+`content/items/gcse-physics/induction-and-sound-devices/`: DfE-P7.3.1 (7, Higher and separate Physics only),
+7.4.1 (4, Higher and separate Physics only). They cover topics that had no understanding questions.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (page 42) but does not
+  state them: `gcse-physics-result-induced-potential-difference`,
+  `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. All are
+  drafts until the owner approves the exact words. All 11 questions rest on them. No question needs a
+  drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics understanding questions: energy transfers
 
 **Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in
