@@ -10,8 +10,8 @@ export interface LessonMoments {
   topic: TopicNow | null;
   /** The answers covered more than one topic (a 5-a-day), so none is shown. */
   mixed: boolean;
-  /** Titles of the topics mastered in this lesson, in a 5-a-day too. */
-  mastered: readonly string[];
+  /** Topics mastered in this lesson, in a 5-a-day too, and still mastered after the last answer. */
+  mastered: readonly Pick<TopicNow, 'topicId' | 'title'>[];
   newStyles: readonly EffectStyleId[];
 }
 
@@ -31,12 +31,16 @@ export function momentsAfter(so: LessonMoments, marked: LearnAttemptResponse): L
   const styles = marked.newlyEarned
     .flatMap((r) => r.items)
     .flatMap((i) => (i.kind === 'effectStyle' && isEffectStyleId(i.id) ? [i.id] : []));
+  // A later answer on the same topic settles it: a miss can take it back below the line.
+  const others = topic ? so.mastered.filter((m) => m.topicId !== topic.topicId) : so.mastered;
+  const stands =
+    topic?.justMastered || (topic?.mastered && others.length < so.mastered.length) || false;
   return {
     level: level ?? so.level,
     levelUp: so.levelUp || level?.up === true,
     topic: mixed ? null : (topic ?? so.topic),
     mixed,
-    mastered: topic?.justMastered ? [...so.mastered, topic.title] : so.mastered,
+    mastered: topic && stands ? [...others, topic] : others,
     newStyles: [...so.newStyles, ...styles],
   };
 }

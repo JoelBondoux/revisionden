@@ -265,7 +265,7 @@ describe('SubjectsNudge (student home)', () => {
     });
     renderWith(api, <SubjectsNudge />);
     const link = await screen.findByRole('link', { name: /2 things to check/ });
-    expect(link).toHaveAttribute('href', '/settings#my-subjects');
+    expect(link).toHaveAttribute('href', '/settings/more#my-subjects');
   });
 
   it('stays hidden when nothing is left, or the check fails', async () => {

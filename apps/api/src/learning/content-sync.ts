@@ -182,13 +182,14 @@ function flattenTopics(tree: ContentTopicTree) {
   const walk = (
     nodes: ContentTopic[],
     parentTopicId: string | null,
-    parent: { separateOnly: boolean; combinedOnly: boolean },
+    parent: { separateOnly: boolean; combinedOnly: boolean; higherOnly: boolean },
   ) => {
     for (const node of nodes) {
-      // F39: a course mark on a topic applies to every topic below it.
+      // F39, PL2: a course or tier mark on a topic applies to every topic below it.
       const marks = {
         separateOnly: parent.separateOnly || node.separate_only === true,
         combinedOnly: parent.combinedOnly || node.combined_only === true,
+        higherOnly: parent.higherOnly || node.higher_only === true,
       };
       rows.push({
         id: node.id,
@@ -203,7 +204,7 @@ function flattenTopics(tree: ContentTopicTree) {
       walk(node.children ?? [], node.id, marks);
     }
   };
-  walk(tree.topics, null, { separateOnly: false, combinedOnly: false });
+  walk(tree.topics, null, { separateOnly: false, combinedOnly: false, higherOnly: false });
   return rows;
 }
 
@@ -351,6 +352,7 @@ export async function syncContent(
           position: excluded('position'),
           separateOnly: excluded('separate_only'),
           combinedOnly: excluded('combined_only'),
+          higherOnly: excluded('higher_only'),
         },
       });
   }

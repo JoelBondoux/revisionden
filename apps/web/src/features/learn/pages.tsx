@@ -10,7 +10,7 @@ import { ProgressBar } from '../../components/ProgressBar';
 import { TextLink } from '../../components/links';
 import { LearnItFirst, checkedLinksFor, learnLinksByTopic } from '../learn-links';
 import { RecallGate } from '../recall';
-import { LessonPlayer } from './LessonPlayer';
+import { LessonPlayer, markedOnly } from './LessonPlayer';
 import { subjectLabel, useLearnApi } from './learnApi';
 
 /**
@@ -48,12 +48,13 @@ export function TopicLessonPage() {
   const lesson = useApiResource(() => api.getLesson({ topicId }), [api, topicId]);
   if (lesson.status !== 'ready') return <LoadingOrError resource={lesson} />;
   // PL7: the way back in after a break: a few questions, with no warm-up check first.
-  if (query.get('quick') === '1' && lesson.data.items.length > 0)
+  const quick = query.get('quick') === '1' ? markedOnly(lesson.data.items) : [];
+  if (quick.length > 0)
     return (
       <LessonPlayer
         key={`quick-${topicId}`}
-        title={lesson.data.items[0]!.topicTitle}
-        items={lesson.data.items.slice(0, QUICK_QUESTIONS)}
+        title={quick[0]!.topicTitle}
+        items={quick.slice(0, QUICK_QUESTIONS)}
         draftContent={lesson.data.draftContent}
       />
     );
