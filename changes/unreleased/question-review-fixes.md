@@ -5,9 +5,8 @@
 
 ### Changed
 
-- Question bank review: 137 hand-written questions and 24 question templates corrected. Changed
-  questions that the owner had approved lost that approval and wait for a new one
-  (`scripts/content/awaiting-approval.mjs`).
+- Question bank review: 138 hand-written questions and 24 question templates corrected. Changed
+  questions that the owner had approved were approved again on 2026-12-30.
 - Every Further Maths question worth 2 marks or more now has a mark scheme.
 - Little Man Computer machine code questions give the number codes, and mailbox questions give the
   range a mailbox can hold.

@@ -29,9 +29,12 @@ test('loose or wrong typed answers are not in the answer lists', () => {
 });
 
 test('the reduced ion can be typed as its formula or its name', () => {
-  const { accepted } = get('gcse-chemistry-3-6-2-0103').answer;
-  for (const typed of ['Fe2+', 'Fe²⁺', 'Fe+2', 'iron(II) ion', 'iron(II) ions', 'iron ions'])
+  const { prompt, answer } = get('gcse-chemistry-3-6-2-0103');
+  const { accepted } = answer;
+  for (const typed of ['Fe2+', 'Fe²⁺', 'Fe+2', 'iron(II) ion', 'iron(II) ions'])
     assert.ok(accepted.includes(typed), typed);
+  for (const typed of ['iron ion', 'iron ions']) assert.ok(!accepted.includes(typed), typed);
+  assert.match(prompt, /Name it or give its formula\.$/);
 });
 
 test('the stable Sun question says what the outward pressure is and what keeps it up', () => {
