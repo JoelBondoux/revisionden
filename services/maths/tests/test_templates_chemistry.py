@@ -48,7 +48,7 @@ RELIES_ON = {
 }
 # template id ending -> (answer unit, quantity for the units checker)
 BATCH2_ANSWERS = {
-    "7-3-5-concentration-mass-find-mass-of-solute": ("g", "mass"),
+    "7-7-3-concentration-mass-find-mass-of-solute": ("g", "mass"),
     "7-3-5-concentration-mass-find-concentration": ("g/dm³", "mass_concentration"),
     "7-3-5-concentration-mass-find-volume-of-solution": ("dm³", "volume"),
     "7-3-2-moles-mass-find-mass": ("g", "mass"),

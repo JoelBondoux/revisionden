@@ -58,15 +58,17 @@ def test_the_three_templates_sit_on_the_concentration_leaf_in_their_own_family()
     assert isinstance(VOLUMES, Volumes)
     assert [t.id for t in TEMPLATES] == [
         "gcse-chemistry-7-3-5-concentration-mass-cm3-find-concentration",
-        "gcse-chemistry-7-3-5-concentration-mass-cm3-find-mass-of-solute",
+        "gcse-chemistry-7-7-3-concentration-mass-cm3-find-mass-of-solute",
         "gcse-chemistry-7-3-5-concentration-mass-cm3-find-volume-of-solution",
     ]
     assert {t.look_alike for t in TEMPLATES} == {"concentration-volume-in-cm3"}
     assert all(len(t.look_alike) <= 40 for t in TEMPLATES)
     assert LEAF.get("higher_only") is True and not LEAF.get("separate_only")
     assert not LEAF.get("learning_points"), "the leaf declares none, so the family names its own"
-    assert {t.learning_point for t in TEMPLATES} == {
-        "gcse-chemistry-7-3-5-lp-concentration-mass-cm3-convert"}
+    # Finding the mass sits on the topic both tiers share (its own test file checks that).
+    assert [t.learning_point for t in TEMPLATES] == [
+        f"gcse-chemistry-{leaf}-lp-concentration-mass-cm3-convert"
+        for leaf in ("7-3-5", "7-7-3", "7-3-5")]
 
 
 def test_they_come_last_in_the_chemistry_course_and_change_nothing_before_them():
@@ -211,7 +213,7 @@ def test_neither_template_reuses_the_numbers_of_the_other_or_of_the_dm3_items():
     # The existing items give volumes in dm³ from 0.1 to 2.9; here a volume is 0.1 to 0.5 dm³
     # written in cm³. None may be the same question in other units.
     for other in EARLIER:
-        if "-7-3-5-concentration-mass-find-" not in other.id:
+        if "-concentration-mass-find-" not in other.id:
             continue
         for item in generate(other, COURSE.count, NOW):
             p = draw_params(other, item["template"]["seed"])

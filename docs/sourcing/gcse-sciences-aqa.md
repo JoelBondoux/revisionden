@@ -268,6 +268,10 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   DfE-C7.4.1). Same checks pass on all 35. No substance is named: formulas and balanced
   equations are facts awaiting a source and the owner's approval, so relative formula mass from
   a formula and atom economy wait.
+- Tier change (2026-12-30): the 10 items that ask for the mass of solute in g/dm³ now cite
+  DfE-C7.7.3 (changing the subject of an equation, both tiers) instead of DfE-C7.3.5 (Higher). The
+  owner decided the tier: the owner checked the exam board's published page by hand on 2026-12-30 and reported that only the explaining point is marked Higher there. No board text is quoted or stored. The DfE quote was
+  checked again on all 10.
 - Third batch (2026-12-10): 15 more draft items from 3 templates (concentration in mol/dm³,
   DfE-C7.5.1). Same checks pass on all 15.
 - Fourth batch (2026-12-11): 15 draft items from 3 templates, relative formula mass

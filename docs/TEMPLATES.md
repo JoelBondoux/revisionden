@@ -1145,6 +1145,10 @@ exact decimals and the independent recheck are the ones physics already uses.
   in cm³: volume in dm³ = mass of solute ÷ concentration, then × 1000 (1 template, 5 items;
   the family is 3 templates, 15 items). The unit wanted is in the usual ending only. It comes
   last, so the first ten items are unchanged.
+- **Finding the mass of solute is for both tiers** (owner, 2026-12-30): `for_both_tiers` in
+  `gcse_chemistry.py` puts those two templates (volume in dm³ and in cm³, 10 items) on DfE-C7.7.3,
+  which both tiers share. `drawn_as` keeps the numbers they had. The other ways of asking stay on
+  DfE-C7.3.5, which is Higher.
 - **Concentration in mol/dm³ with the volume in cm³** (2026-12-16, leaf 7.5.1, Higher,
   separate sciences only; family `molar-concentration-volume-in-cm3`): the same three ways of
   asking with the amount of solute in moles, from the same template code in
