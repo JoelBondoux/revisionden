@@ -641,6 +641,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   only), 7.4.1 (4, Higher and separate Physics only). The owner approved all 11 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-induced-potential-difference`,
   `gcse-physics-result-alternators-and-dynamos`, `gcse-physics-result-microphones-and-loudspeakers`. The
   quote checker still has to be run on them.
+- GCSE Physics density and changes of state (S8, 2026-12-30): 12 draft items in
+  `content/items/gcse-physics/density-and-changes-of-state/` on DfE-P8.1.1 (4), 8.1.2 (4), 8.2.1 (4). The owner approved all 12 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-density-and-states-of-matter`, `gcse-physics-result-changes-of-state`,
+  `gcse-physics-result-heating-a-system`. The quote checker still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
