@@ -17999,6 +17999,16 @@
         "version": 1,
         "checks": [
           {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "Gemini Neon",
+            "at": "2026-12-30T12:10:43Z",
+            "notes": "The owner asked in the Gemini app, in one message with two other statements and the same two questions as the tool, and reported that it approved all three. Its table and reasons were not pasted. The message did not mention any approval.",
+            "statement_sha256": "55d32f8453301d02d2b21147d07737bd18df5e3ac4c7b08e5467f4f362f73471",
+            "scope_quote_sha256": "285a3bd2ccbb796da7b02a693ab1f6a23a1c984af9e7d93206cd502094c5059b"
+          },
+          {
             "name": "quote-check",
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
@@ -18174,6 +18184,16 @@
         "version": 1,
         "checks": [
           {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "Gemini Neon",
+            "at": "2026-12-30T12:10:43Z",
+            "notes": "The owner asked in the Gemini app, in one message with two other statements and the same two questions as the tool, and reported that it approved all three. Its table and reasons were not pasted. The message did not mention any approval.",
+            "statement_sha256": "d4fb48f3c4b5f4d10d9f6e24b4565173c1a9e99789d4666f78c24d00869ef7fd",
+            "scope_quote_sha256": "47af919facf17a5b12c7f4ed090e01dbafb4b4c4723630ce1263f53d27fa3d83"
+          },
+          {
             "name": "quote-check",
             "result": "pass",
             "tool": "revisionden-fact-quote-check",
@@ -18223,6 +18243,16 @@
         "status": "draft",
         "version": 1,
         "checks": [
+          {
+            "name": "model-fact-check:gemini",
+            "result": "pass",
+            "tool": "gemini:app-by-hand",
+            "tool_version": "Gemini Neon",
+            "at": "2026-12-30T12:10:43Z",
+            "notes": "The owner asked in the Gemini app, in one message with two other statements and the same two questions as the tool, and reported that it approved all three. Its table and reasons were not pasted. The message did not mention any approval.",
+            "statement_sha256": "8e5ba9bb479a28b194ffd25714f837639ee777d644914e8937085da81faeda7c",
+            "scope_quote_sha256": "47af919facf17a5b12c7f4ed090e01dbafb4b4c4723630ce1263f53d27fa3d83"
+          },
           {
             "name": "quote-check",
             "result": "pass",
