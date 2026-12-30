@@ -25,7 +25,7 @@ function NoSubjectYet() {
       <h2>Pick your first subject</h2>
       <p>Your missions and map appear as soon as you have one.</p>
       <div className="stack">
-        <ButtonLink to="/settings#my-subjects" block>
+        <ButtonLink to="/settings/more#my-subjects" block>
           Choose a subject
         </ButtonLink>
         <ButtonLink to="/ask-a-parent" variant="secondary" block>

@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { and, eq, inArray } from 'drizzle-orm';
-import { attempts, enrolments, flashcards, items } from '@revisionden/db';
+import { attempts, enrolments, flashcards, items, topics } from '@revisionden/db';
 import type { StudentTier } from '@revisionden/core';
 import {
   assertTierFlags,
@@ -208,6 +208,11 @@ describe('content sync marks Higher-only items (F30)', () => {
       .map((r) => r.contentId)
       .sort();
     expect(marked).toEqual([...HIGHER].sort());
+  });
+
+  it('marks the topic itself, and every topic below it, with or without questions (PL2)', async () => {
+    const rows = await t.db.select().from(topics).where(eq(topics.higherOnly, true));
+    expect(rows.map((r) => r.id).sort()).toEqual(['tier-topic-higher', 'tier-topic-higher-child']);
   });
 });
 
