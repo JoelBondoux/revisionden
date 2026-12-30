@@ -219,7 +219,7 @@ button.shelf__item:focus-visible {
 
 .shelf__item--next .shelf__art {
   filter: grayscale(1);
-  opacity: 0.55;
+  opacity: 0.75; /* the number on a badge stays readable in every look */
 }
 
 .shelf__art {
