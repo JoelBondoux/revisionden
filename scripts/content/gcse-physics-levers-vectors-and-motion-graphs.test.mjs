@@ -16,6 +16,10 @@ test('the physics levers, vectors and motion graphs set has thirteen draft quest
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -95,7 +99,7 @@ const DEFINITIONS = {
     'On a distance-time graph, the gradient of the line is the speed. A steeper line shows a higher speed, a horizontal line shows that the object is not moving, and a line that curves upwards and gets steeper shows that the speed is increasing. On a velocity-time graph, the gradient of the line is the acceleration. A horizontal line shows a constant velocity, and a steeper line shows a larger acceleration.',
 };
 
-test('the three levers, vectors and motion graphs definitions keep their words and wait for the owner', () => {
+test('the three levers, vectors and motion graphs definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -104,9 +108,9 @@ test('the three levers, vectors and motion graphs definitions keep their words a
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 

@@ -715,8 +715,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `gcse-physics-result-drawing-ray-diagrams`. The quote checker still has to be run on them.
 - GCSE Physics levers, vectors and motion graphs (S8, 2026-12-30): 13 draft items in
   `content/items/gcse-physics/levers-vectors-and-motion-graphs/` on DfE-P2.4.2 (4, separate Physics only),
-  2.5.1 (4, Higher only), 3.4.2 (5), awaiting the owner's approval. They rest on three more definition
-  results, also awaiting approval: `gcse-physics-result-levers-and-gears`,
+  2.5.1 (4, Higher only), 3.4.2 (5). The owner approved all 13 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-levers-and-gears`,
   `gcse-physics-result-vector-diagrams`, `gcse-physics-result-reading-motion-graphs`. The quote checker
   still has to be run on them.
 - GCSE Physics levers, vectors and motion graphs (S8, 2026-12-30): 13 draft items in
