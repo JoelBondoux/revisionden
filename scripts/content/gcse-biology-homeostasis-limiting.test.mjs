@@ -21,11 +21,11 @@ testBiologySet({
       (brightHigh - brightLow) / (dimHigh - dimLow),
   },
   wording: {
-    'gcse-biology-4-4-1-0101': '2328c5195fac',
-    'gcse-biology-4-4-1-0102': 'a9fbb083e6be',
-    'gcse-biology-4-4-1-0103': '7488206d7457',
-    'gcse-biology-5-1-4-0101': '8d08ceb04dd8',
-    'gcse-biology-5-1-4-0102': '84a182125767',
-    'gcse-biology-5-1-4-0103': 'c9d62b2ec9aa',
+    'gcse-biology-4-4-1-0101': '58ab6fcf7f1a',
+    'gcse-biology-4-4-1-0102': '6e828d95e3c9',
+    'gcse-biology-4-4-1-0103': 'b0cde7253ab5',
+    'gcse-biology-5-1-4-0101': 'a78a11826e22',
+    'gcse-biology-5-1-4-0102': '1fec256ddad4',
+    'gcse-biology-5-1-4-0103': '6d8abee19980',
   },
 });

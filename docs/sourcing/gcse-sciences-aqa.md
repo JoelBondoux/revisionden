@@ -694,8 +694,8 @@ energy from its surroundings (5-1-1-0102; row 5-1-1-004); some glucose is conver
 starch for storage (5-1-1-0103; row 5-1-1-005); glucose is used to build biomass, including cellulose
 for cell walls (5-1-2-0101 and -0103; row 5-1-2-002).
 
-DfE-B5.1.4, factors limiting the rate together (Higher only), now has a fact row (5-1-4-001) but no
-questions yet.
+DfE-B5.1.4, factors limiting the rate together (Higher only), has its questions in
+set 11.
 
 ## Biology calculations set: areas, ratios, percentages and the inverse square law
 
@@ -733,9 +733,9 @@ DfE-B4.4.1 (both tiers) and DfE-B5.1.4 (Higher only), three each, both in Combin
 wait for the owner's approval. Sourced as set 1. The blood glucose concentrations and the rates of
 photosynthesis are made up for the questions.
 
-Point not in a verified row: a very high fever may slow vital reactions because enzymes work less
-well (4-4-1-0102); the row says only that relatively constant conditions help enzymes and cells to
-work properly.
+Points not in a verified row: a very high fever may slow vital reactions because enzymes work less
+well (4-4-1-0102; the row says only that relatively constant conditions help enzymes and cells to
+work properly), and what the two parts of the word homeostasis mean (the hint of 4-4-1-0101).
 
 ## Chemistry set 1: atomic structure
 
