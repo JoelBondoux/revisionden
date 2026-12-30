@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hasPowers, parsePowers, showsPowers, type PowerPart } from './powers';
+import { hasPowers, needsPowerKey, parsePowers, showsPowers, type PowerPart } from './powers';
 
 /** Writes parts back as text with {…} for each superscript, to compare easily. */
 const show = (parts: PowerPart[]): string =>
@@ -63,5 +63,32 @@ describe('powers shown as superscripts (F9)', () => {
     expect(showsPowers(undefined)).toBe(true);
     expect(showsPowers('a-level-computer-science')).toBe(false);
     expect(showsPowers('gcse-computing-topic-1')).toBe(false);
+  });
+});
+
+describe('where the Power key is shown (owner, 2026-12-30)', () => {
+  const asks = (topicId: string, prompt: string, unit?: string) =>
+    needsPowerKey({ topicId, prompt, unit });
+
+  it('is on every maths question, so it never hints that the answer has a power', () => {
+    expect(asks('gcse-maths-h-a1', 'Work out 3 + 4')).toBe(true);
+    expect(asks('alevel-maths-p1-a1', 'Work out 3 + 4')).toBe(true);
+    expect(asks('alevel-further-maths-cp1', 'Work out 3 + 4')).toBe(true);
+  });
+
+  it('is on another subject only when the question or its unit has a power', () => {
+    expect(asks('gcse-physics-1-1', 'Give your answer in m/s².')).toBe(true);
+    expect(asks('gcse-physics-1-1', 'Use E = 0.5mv^2.')).toBe(true);
+    expect(asks('gcse-physics-1-1', 'Find the volume.', 'cm^3')).toBe(true);
+    expect(asks('gcse-physics-1-1', 'Find the volume.', 'cm³')).toBe(true);
+    expect(asks('gcse-chemistry-1-1', 'Which reactant is reduced: Mg + Fe²⁺?')).toBe(true);
+    expect(asks('gcse-physics-1-1', 'Give your answer in standard form.')).toBe(true);
+    expect(asks('gcse-physics-1-1', 'Find the time.', 's')).toBe(false);
+    expect(asks('gcse-biology-1-1', 'Which part of the brain is injured?')).toBe(false);
+    expect(asks('gcse-french-1-1', 'Write « maison » in English.')).toBe(false);
+  });
+
+  it('is never on computing, where ^ is a real symbol', () => {
+    expect(asks('alevel-computer-science-1', 'What is 2^3?')).toBe(false);
   });
 });

@@ -1148,6 +1148,10 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
   power is typed).
 - Typed-answer boxes and worked maths have a "Power" key that types ^ where the cursor is, and a
   "Shows as:" preview with the powers raised. ^ and ² typed straight in are still accepted.
+- The Power key shows only where it may be needed (owner, 2026-12-30): on every typed maths question,
+  so it never hints that the answer has a power, and in other subjects only when the question or its
+  unit has a power or asks for standard form. It never looks at the answer, so a question whose answer
+  needs a power must show or ask for one in its wording. The preview shows wherever a power is typed.
 - Computing subjects (subject or topic id containing "comput") show ^ as typed, with no Power
   key: there ^ is a real symbol (owner).
 - Implemented in `packages/core/src/powers.ts` and `apps/web/src/components/MathText.tsx`; the
