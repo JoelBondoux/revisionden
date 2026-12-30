@@ -18,6 +18,7 @@ const puzzles = {
   'outcome grid': ['p7', '.outcome-model', { outcomeGrid: { topic: 'p7', hints } }],
   'move cards': ['a21', '.move-cards', { moveCards: { topic: 'a21', hints } }],
   'number line': ['n1', '.number-line', { numberLine: { topic: 'n1', hints } }],
+  'frequency tree': ['p9', '.frequency-tree', { frequencyTree: { topic: 'p9', hints } }],
   'factor grid': ['a4', '.factor-grid', { factorGrid: true }],
 } as const;
 
