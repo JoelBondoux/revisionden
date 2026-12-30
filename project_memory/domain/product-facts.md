@@ -2886,6 +2886,9 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   topic practised last today until tomorrow, unless it is a weak spot or the only one left. A
   5-a-day made after a lesson leaves out questions answered that day, so it can be shorter than 5.
   (PL3)
+- **Lesson fit:** a lesson has one progress bar (the daily goal shows at the end). Check and
+  Continue stay at the bottom of a lesson or starting test; on Cards, Show answer and the ratings
+  stay above the nav. (PL4)
 
 ## Rewards progression
 

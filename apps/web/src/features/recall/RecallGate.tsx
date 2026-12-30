@@ -26,7 +26,7 @@ export function RecallGate({ topicId, children }: RecallGateProps) {
     <LessonPlayer
       key={`recall-${topicId}`}
       title="Remember this?"
-      intro="2 quick questions from earlier lessons. No penalty: anything you miss becomes a flashcard."
+      intro="Two quick ones from earlier. No penalty: a miss just becomes a flashcard."
       items={recall.data.items}
       draftContent={recall.data.draftContent}
       doneHref="/map"

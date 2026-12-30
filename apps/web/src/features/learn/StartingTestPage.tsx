@@ -236,6 +236,9 @@ function Runner({
             <ErrorRef code={error.ref} />
           </div>
         )}
+      </div>
+      {/* PL4: at the bottom of the screen, as in a lesson. */}
+      <div className="lesson__next">
         <div className="self-check">
           <Button variant="secondary" disabled={busy || locked} onClick={() => void next(true)}>
             Skip

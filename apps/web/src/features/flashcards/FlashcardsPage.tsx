@@ -370,7 +370,7 @@ function ReviewSession({
       />
       <p className="secondary-text session-hint">
         {session.rewardedLeftToday > 0
-          ? `Finish the session for ${session.xp} XP (at least ${session.minCards} cards).`
+          ? `Finish the session for ${session.xp} XP (${session.minCards}+ cards).`
           : "You've had today's 2 rewarded sessions. Keep going: every card helps you remember."}
       </p>
       <FlipCard
@@ -416,39 +416,50 @@ function ReviewSession({
           />
         </StepThrough>
       )}
-      {isChoiceCard(card) ? (
-        // F20: the choice was the answer, so the rating is set from it (right Good, wrong Again).
-        revealed && (
-          <Button
-            block
-            disabled={busy}
-            onClick={() => void rate(chosen === card.answerOption ? 'good' : 'again')}
-          >
-            Next card
-          </Button>
-        )
-      ) : revealed ? (
-        <div className="ratings">
-          {RATINGS.map(({ rating, label, variant }) => {
-            const when = formatReviewDelay(card.nextReviewMs[rating] ?? 0);
-            return (
-              <Button
-                key={rating}
-                variant={variant}
-                disabled={busy}
-                onClick={() => void rate(rating)}
-              >
-                <span className="ratings__label">{label}</span>
-                <small className="ratings__when">{when}</small>
+      {/* PL4: at the bottom of the screen, above the nav, however tall the card is. */}
+      <div className="review__actions">
+        {isChoiceCard(card) ? (
+          // F20: the choice was the answer, so the rating is set from it (right Good, wrong Again).
+          revealed && (
+            <Button
+              block
+              disabled={busy}
+              onClick={() => void rate(chosen === card.answerOption ? 'good' : 'again')}
+            >
+              Next card
+            </Button>
+          )
+        ) : (
+          // The ratings keep their place, unseen, behind Show answer: turning the card never moves
+          // the button under a finger, whatever the text size.
+          <>
+            <div
+              className={`ratings${revealed ? '' : ' ratings--waiting'}`}
+              aria-hidden={!revealed}
+            >
+              {RATINGS.map(({ rating, label, variant }) => {
+                const when = formatReviewDelay(card.nextReviewMs[rating] ?? 0);
+                return (
+                  <Button
+                    key={rating}
+                    variant={variant}
+                    disabled={busy || !revealed}
+                    onClick={() => void rate(rating)}
+                  >
+                    <span className="ratings__label">{label}</span>
+                    <small className="ratings__when">{when}</small>
+                  </Button>
+                );
+              })}
+            </div>
+            {!revealed && (
+              <Button block onClick={turn}>
+                Show answer
               </Button>
-            );
-          })}
-        </div>
-      ) : (
-        <Button block onClick={turn}>
-          Show answer
-        </Button>
-      )}
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

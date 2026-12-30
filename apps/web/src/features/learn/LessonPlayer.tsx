@@ -46,18 +46,17 @@ import { useLearnApi } from './learnApi';
 import { answerReaction, type AnswerReactionEvent } from './reaction';
 import { HelpPanel } from './HelpPanel';
 import { NewRewards } from './NewRewards';
-import {
-  DailyGoal,
-  DraftNote,
-  ItemInput,
-  toAnswer,
-  type Answer,
-  type Draft,
-  type OptionMark,
-} from './parts';
+import { DraftNote, ItemInput, toAnswer, type Answer, type Draft, type OptionMark } from './parts';
 import { SetComplete } from './SetComplete';
 import { typedRow, UnreadableLineNote } from './unreadable';
 import { useNextLesson } from './useNextLesson';
+
+/** A prompt this long is set a little smaller, so its answers and Check stay on screen (PL4). */
+const LONG_PROMPT = 90;
+const stageClass = (item: LearnItem) =>
+  'prompt' in item && item.prompt.length > LONG_PROMPT
+    ? 'lesson__stage lesson__stage--long'
+    : 'lesson__stage';
 
 /** What read aloud says for the feedback box: the verdict, the answer or note, and the explanation. */
 function feedbackSpeech(result: LearnAttemptResponse): string {
@@ -338,11 +337,18 @@ function MarkedLesson({
   const questionRef = useRef<HTMLHeadingElement>(null);
   const firstQuestion = useRef(true);
   useEffect(() => {
-    if (result) feedbackRef.current?.focus();
+    if (!result) return;
+    feedbackRef.current?.focus();
+    // PL4: focus does not scroll to a box already partly on screen, under the pinned Continue.
+    feedbackRef.current?.scrollIntoView?.({ block: 'nearest' });
   }, [result]);
   useEffect(() => {
     if (firstQuestion.current) firstQuestion.current = false;
-    else questionRef.current?.focus();
+    else {
+      // PL4: focus alone scrolled Pip, his line and the combo off the top of the screen.
+      questionRef.current?.focus({ preventScroll: true });
+      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+    }
   }, [index]);
 
   // J asked for the reaction to land with the feedback: this runs after the marked state renders.
@@ -542,17 +548,21 @@ function MarkedLesson({
       <form className="lesson__form" onSubmit={check}>
         {/* J14b: one Pip (in the header above); his line sits beside the student's avatar. */}
         <div className="lesson__pip">
-          <p className="lesson__pip-line">{pipLine({ index, total: queue.length, combo })}</p>
+          <p className="lesson__pip-line">
+            {pipLine({ index, total: queue.length, combo, recall })}
+          </p>
           <ComboBadge combo={combo} />
           <LessonAvatar code={myAvatar?.code} />
         </div>
-        <h1>{title}</h1>
-        {intro && <p className="secondary-text">{intro}</p>}
-        {aside}
-        {progress && <DailyGoal progress={progress} />}
+        {/* PL4: one short row. The daily goal waits for the end of the lesson. */}
+        <div className="lesson__title">
+          <h1>{title}</h1>
+          {aside}
+        </div>
+        {intro && index === 0 && <p className="secondary-text lesson__intro">{intro}</p>}
         {comeBackNote(entry) && <p className="lesson__comeback">{comeBackNote(entry)}</p>}
         {/* The question and its answers: a calm stage each effect style keeps plain (J10a2). */}
-        <div className="lesson__stage">
+        <div className={stageClass(item)}>
           <h2 ref={questionRef} tabIndex={-1} className="visually-hidden">
             {`Question ${index + 1} of ${queue.length}`}
           </h2>
@@ -613,27 +623,29 @@ function MarkedLesson({
             />
           )}
           {result && <NewRewards rewards={result.newlyEarned} />}
-          {result || unmarked || skipped ? (
-            <div className="lesson__next">
-              <Button block variant={result?.correct ? 'success' : 'primary'} onClick={advance}>
-                {finishing ? 'Finish' : 'Continue'}
-              </Button>
-            </div>
-          ) : (
-            item.type !== 'flashcard' && (
-              <>
-                <Button block type="submit" disabled={answer === null || checking}>
-                  Check
-                </Button>
-                {isRetryEntry(entry) && (
-                  <Button block variant="secondary" onClick={advance} disabled={checking}>
-                    Skip this one
-                  </Button>
-                )}
-              </>
-            )
-          )}
         </div>
+        {/* PL4: beside the footer, not in it, so it can stay at the bottom of the screen while the
+            question above is still taller than the screen. */}
+        {result || unmarked || skipped ? (
+          <div className="lesson__next">
+            <Button block variant={result?.correct ? 'success' : 'primary'} onClick={advance}>
+              {finishing ? 'Finish' : 'Continue'}
+            </Button>
+          </div>
+        ) : (
+          item.type !== 'flashcard' && (
+            <div className="lesson__next">
+              <Button block type="submit" disabled={answer === null || checking}>
+                Check
+              </Button>
+              {isRetryEntry(entry) && (
+                <Button block variant="secondary" onClick={advance} disabled={checking}>
+                  Skip this one
+                </Button>
+              )}
+            </div>
+          )
+        )}
         {draftContent && <DraftNote />}
       </form>
     </div>

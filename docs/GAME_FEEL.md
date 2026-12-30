@@ -370,7 +370,10 @@ never transition. An ordinary link does not either.
 The lesson and question player (topic lessons, practice, command words, the 5-a-day and recall)
 follows the single-screen rule (`docs/PRODUCT_RULES.md`, Screen layout): at 390 × 844 with
 default text the question, the answer input and the primary button (Check, then Continue) are all
-in view without scrolling. At 320 px or 200% text the page may scroll up and down, never sideways.
+in view without scrolling. Since PL4 a lesson has one progress bar (the daily goal shows at the end),
+"Learn it first" or "Skip" shares the title's row, the warm-up's note shows on its first question
+only, a prompt over 90 characters is set smaller, and moving on returns to the top, so Pip, his line
+and the combo stay in sight. At 320 px or 200% text the page may scroll up and down, never sideways.
 Before an answer is picked, Check is disabled but its label still reads 4.5:1 in every look: the
 raised card with secondary text and a dashed edge (J22, `e2e/tests/lesson.spec.ts`).
 
