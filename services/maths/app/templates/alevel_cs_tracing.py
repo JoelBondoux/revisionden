@@ -451,10 +451,11 @@ def _write_tree(p):
     order, rule = ORDERS[p["order"]]
     tree = tracers.BinarySearchTree(values)
     walked = {"pre": tree.pre_order, "in": tree.in_order, "post": tree.post_order}[order]()
+    a = "an" if order == "in" else "a"
     return {
         "prompt": "Numbers are added to an empty binary search tree, smaller values going to the "
                   "left and larger values to the right, inserted in this order: "
-                  f"{_commas(values)}. A {order}-order traversal {rule}. What does a "
+                  f"{_commas(values)}. {a.capitalize()} {order}-order traversal {rule}. What does {a} "
                   f"{order}-order traversal of the tree output? Give the numbers separated by "
                   "commas.",
         "answer": {"accepted": [_commas(walked)]},
@@ -479,8 +480,8 @@ def _tree_ok(p) -> bool:
 
 def _check_tree(p, item):
     m = _match(r"Numbers are added to an empty binary search tree, smaller values going to the "
-               r"left and larger values to the right, inserted in this order: ([\d, ]+)\. A "
-               r"(pre|in|post)-order traversal .+\. What does a (pre|in|post)-order traversal of "
+               r"left and larger values to the right, inserted in this order: ([\d, ]+)\. An? "
+               r"(pre|in|post)-order traversal .+\. What does an? (pre|in|post)-order traversal of "
                r"the tree output\? Give the numbers separated by commas\.", item["prompt"])
     tree = None
 
@@ -557,7 +558,7 @@ ENGINE_NOTE = ("Template cross-check: the CS engine (services/maths/app/cs/trace
 DISTANCE_NOTE = (ENGINE_NOTE + " The recheck established that the answer is the shortest distance "
                  "from A, and that the path the explanation names runs along the graph's edges "
                  "from A to the end node, has that length, and is the only path with that length.")
-NOTES = {"shortest-distance": (DISTANCE_NOTE, 2)}
+NOTES = {"shortest-distance": (DISTANCE_NOTE, 2), "tree-traversal": (ENGINE_NOTE, 2)}
 
 
 def _t(slug, letter, write, recheck, params, rules=(), difficulty=2, seconds=120, facts=()):

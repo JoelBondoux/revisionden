@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -20,8 +21,9 @@ test('the physics circuits and mains set has thirteen draft questions, each with
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
-    assert.ok(
+    assert.equal(
       i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      !AWAITING_APPROVAL.has(i.id),
       `${i.id}: human-approval`,
     );
     if (i.type === 'numeric')
@@ -194,7 +196,7 @@ const WORDING = {
   'gcse-physics-6-2-1-0105': '70a1f87db817',
   'gcse-physics-6-3-1-0101': '1cdc0199de1f',
   'gcse-physics-6-3-1-0102': 'da3da14afe5f',
-  'gcse-physics-6-3-1-0103': '40942a2518a7',
+  'gcse-physics-6-3-1-0103': '612259df49ea',
   'gcse-physics-6-3-1-0104': 'bab5c29bf66a',
   'gcse-physics-6-3-2-0101': '7f1efccd9c59',
   'gcse-physics-6-3-2-0102': '22a92440072b',

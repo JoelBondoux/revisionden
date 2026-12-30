@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -21,8 +22,9 @@ test('the physics atoms and radioactivity set has fourteen draft questions, each
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
-    assert.ok(
+    assert.equal(
       i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      !AWAITING_APPROVAL.has(i.id),
       `${i.id}: human-approval`,
     );
     if (i.type === 'numeric')
@@ -215,7 +217,7 @@ const WORDING = {
   'gcse-physics-9-2-6-0103': '907c25bb563f',
   'gcse-physics-9-5-2-0101': 'f89b4ac60d34',
   'gcse-physics-9-5-2-0102': 'b7e77dc4c8c4',
-  'gcse-physics-9-5-2-0103': '3ac42ace030f',
+  'gcse-physics-9-5-2-0103': '7b788d1f77c9',
 };
 
 test('every physics atoms and radioactivity question keeps its agreed wording and mark scheme', () => {

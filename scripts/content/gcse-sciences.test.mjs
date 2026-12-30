@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { loadContent } from './validate.mjs';
 
 const CONTENT = join(dirname(fileURLToPath(import.meta.url)), '../../content');
@@ -232,7 +233,7 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
   const results = file.data.results.filter((r) => r.route === 'quote');
   assert.equal(results.length, 28);
   assert.equal(new Set(results.map((r) => r.id)).size, 28);
-  assert.equal(file.data.results.length, 85, '28 equations and fifty-seven definitions');
+  assert.equal(file.data.results.length, 99, '28 equations and seventy-one definitions');
   const lists = { a: 0, b: 0 };
   for (const r of results) {
     assert.match(r.id, /^gcse-physics-result-[a-z0-9-]+$/);
@@ -356,7 +357,7 @@ test('the physics energy resources set has 13 draft questions, every quote found
     assert.equal(i.verification.status, 'draft', i.id);
     if (i.type === 'multiple_choice') assert.equal(i.marks, 1, i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
-    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
+    assert.equal(passed('human-approval'), !AWAITING_APPROVAL.has(i.id), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
   }
   assert.deepEqual(counts, PHYSICS_RESOURCES);

@@ -8,9 +8,7 @@
     "expected_seconds": 30,
     "needs_human_approval": true,
     "prompt": "“Un chat” means “a cat” and “noir” means “black”. How do you write “a black cat” in French?",
-    "answer": {
-      "accepted": ["un chat noir", "chat noir"]
-    },
+    "answer": { "accepted": ["un chat noir"] },
     "marks": 1,
     "hint": "Most French adjectives do not go where the English one goes.",
     "explanation": "Most French adjectives, including all colours, go after the noun: “un chat noir”.",
@@ -40,7 +38,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "French set 2, 2026-12-29",
           "at": "2026-12-29T17:57:19Z",
-          "notes": "Reworked from draft gcse-fr-adjectives-agreement-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval."
+          "notes": "Reworked from draft gcse-fr-adjectives-agreement-01 in pull request 1131. The quoted DfE line states the rule; the example words, their genders and their meanings are the writer’s and need the owner’s approval. Changed on 2026-12-30 after a review of the question bank: answer."
         },
         {
           "name": "quote-check",
@@ -54,9 +52,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-29",
-          "at": "2026-12-29T22:32:47Z",
-          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full, after the wording changes the owner asked for."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }

@@ -465,9 +465,14 @@ RR_RULES = ("where a process that still needs time joins the back of the queue, 
             f"up the processor as soon as it finishes, and there is {NO_SWITCH}")
 
 
-def _switch_text(slices):
-    return (f"{_stretches(slices)}: {len(slices)} turns, so the processor switches "
-            f"{len(slices) - 1} times."), str(len(slices) - 1)
+def _switch_text(slices, quantum):
+    # A process with nobody waiting goes straight on into another turn: no switch.
+    runs_on = "".join(
+        f" {name} runs on past its time quantum because no other process is waiting, so there is "
+        f"no switch between {start} and {end}."
+        for name, start, end in slices if end - start > quantum)
+    return (f"{_stretches(slices)}.{runs_on} The processor changes process {len(slices) - 1} "
+            "times."), str(len(slices) - 1)
 
 
 def _write_switches(p):
@@ -475,7 +480,7 @@ def _write_switches(p):
     prompt = (f"How many times does the processor switch from one process to another, with round "
               f"robin scheduling and a time quantum of {p['q']} units, {RR_RULES}? "
               f"{_describe(procs, all_at_zero=True, queued=True)}")
-    explanation, k = _switch_text(scheduling.round_robin(procs, p["q"]).slices)
+    explanation, k = _switch_text(scheduling.round_robin(procs, p["q"]).slices, p["q"])
     return {"prompt": prompt, "answer": {"accepted": [k]},
             "hint": "List the turns in order; a switch happens wherever one turn ends and a "
                     "different process's turn begins.",
@@ -484,7 +489,8 @@ def _write_switches(p):
 
 def _check_switches(p, item):
     procs, _ = parse_processes(item["prompt"])
-    explanation, k = _switch_text(_round_robin(procs, _quantum(item["prompt"])))
+    quantum = _quantum(item["prompt"])
+    explanation, k = _switch_text(_round_robin(procs, quantum), quantum)
     errors = [] if item["answer"]["accepted"] == [k] else [
         f"answer {item['answer']['accepted']}, recomputed {k}"]
     if item.get("explanation") != explanation:
@@ -507,7 +513,7 @@ def _write_running(p):
     prompt = (f"Which process is running from time {p['at']} to time {p['at'] + 1}, with "
               f"{SRT_RULE}, and {NO_SWITCH}? {_describe(procs)}")
     explanation, who = _running_text(scheduling.srt(procs).slices, p["at"])
-    return {"prompt": prompt, "answer": {"accepted": [who]},
+    return {"prompt": prompt, "answer": {"accepted": [who, f"Process {who}"]},
             "hint": "Track how much time each arrived process has left, and check again at "
                     "every arrival.",
             "explanation": explanation}
@@ -517,7 +523,7 @@ def _check_running(p, item):
     procs, _ = parse_processes(item["prompt"])
     t = int(re.search(r"running from time (\d+) to time", item["prompt"]).group(1))
     explanation, who = _running_text(_srt(procs), t)
-    errors = [] if item["answer"]["accepted"] == [who] else [
+    errors = [] if item["answer"]["accepted"] == [who, f"Process {who}"] else [
         f"answer {item['answer']['accepted']}, recomputed {who}"]
     if item.get("explanation") != explanation:
         errors.append("the stretches or the running process the explanation gives are wrong")
@@ -554,6 +560,11 @@ ESTABLISHED = {
 }
 
 
+# v2 (question bank review, 2026-12-30): "Process C" is accepted for C, and the explanation says
+# why a process that runs on alone is not a switch.
+VERSION = {"rr-switches": 2, "srt-running-at": 2}
+
+
 def _checked(write, recheck):
     def check(p, item):
         if item.get("prompt") != write(p)["prompt"]:
@@ -568,7 +579,7 @@ def _t(slug, write, recheck, params, rules, fact, difficulty=2, seconds=150):
     def written(p):
         return {**write(p), "facts": [dict(f) for f in facts]}
     return Template(
-        id=f"{TOPIC}-{slug}", version=1, topic=TOPIC, learning_point=f"{TOPIC}-lp-{slug}",
+        id=f"{TOPIC}-{slug}", version=VERSION.get(slug, 1), topic=TOPIC, learning_point=f"{TOPIC}-lp-{slug}",
         type="short_answer", difficulty=difficulty, expected_seconds=seconds, marks=1,
         source_ref="OCR H446 specification 1.2.1(d)",
         citations=(sources.ocr_location(TOPIC), dict(sources.SYSTEMS_SOFTWARE)),

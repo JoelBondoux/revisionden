@@ -196,19 +196,10 @@
     "needs_human_approval": true,
     "prompt": "“J’___me le sport” means “I like sport”. The gap sounds like the “è” in “mère”. Fill it with two letters.",
     "answer": {
-      "accepted": [
-        "ai",
-        "aime",
-        "j’ai",
-        "j'ai",
-        "j’aime",
-        "j'aime",
-        "j’aime le sport",
-        "j'aime le sport"
-      ]
+      "accepted": ["ai", "aime", "j’aime", "j'aime", "j’aime le sport", "j'aime le sport"]
     },
     "marks": 1,
-    "hint": "The same two letters come after the “f” in “faire” and make the same sound.",
+    "hint": "The letter “è” is not in the gap. Two vowels together can make the same sound as “è”.",
     "explanation": "“Ai” often makes the same open sound as “è” and “ê”: “J’aime le sport.”",
     "source_ref": "DfE GCSE French subject content, Annex A",
     "checked_by": ["author"],
@@ -236,7 +227,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "French set 7, 2026-12-29",
           "at": "2026-12-29T19:07:55Z",
-          "notes": "Reworked from draft gcse-fr-vowels-nasals-02 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+          "notes": "Reworked from draft gcse-fr-vowels-nasals-02 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval. Changed on 2026-12-30 after a review of the question bank: answer, hint."
         },
         {
           "name": "quote-check",
@@ -250,9 +241,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-29",
-          "at": "2026-12-29T20:06:53Z",
-          "notes": "Owner approval, 2026-12-29, of all twelve questions shown in full. No wording changed."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }

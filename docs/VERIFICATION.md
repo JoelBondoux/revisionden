@@ -484,7 +484,9 @@ human-approved, or it falls in a batch that passed the sampling rule below with 
 
 **Sampling rule for large batches.** A human reviews a random 10% of each batch (at least 30
 items). One confirmed error sends the whole batch back through steps 3 to 5 and a fresh sample.
-Items needing human approval (section 2) are always reviewed individually.
+Items needing human approval (section 2) are always reviewed individually. When an
+approved draft is changed, its `human-approval` check is removed and its id is listed in
+`scripts/content/awaiting-approval.mjs` until the owner approves the new wording.
 
 **Template batches** (decision 0010). A batch in which **every** item comes from a template whose
 preview the owner approved (a passing `template-approval` check naming the same template id and

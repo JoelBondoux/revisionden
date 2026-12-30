@@ -255,7 +255,7 @@
       "M1 for 288 ÷ 480 (or 28.8 ÷ 48)",
       "A1 for 0.6"
     ],
-    "hint": "You need two energies: the electrical energy supplied in 10 s, and the energy the load gains.",
+    "hint": "You need two energies: the energy transferred electrically in 10 s, and the energy the load gains.",
     "explanation": "The input power is 12 × 4.0 = 48 W, so the motor is supplied with 48 × 10 = 480 J. The load gains 16 × 1.8 × 10 = 288 J. The efficiency is 288 ÷ 480 = 0.6.",
     "relies_on": [
       "gcse-physics-result-electrical-power",
@@ -337,7 +337,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T02:23:19Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it. Changed on 2026-12-30 after a review of the question bank: hint."
         },
         {
           "name": "maths-engine",
@@ -359,9 +359,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-23",
-          "at": "2026-12-23T07:22:06Z",
-          "notes": "The product owner read all thirteen questions in full and approved them on 2026-12-23."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }

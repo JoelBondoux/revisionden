@@ -211,7 +211,7 @@
     },
     "marks": 1,
     "explanation": "Round each number to 1 significant figure: 612 is about 600, 0.47 is about 0.5 and 2.9 is about 3. Then 600 × 0.5 = 300, and 300 ÷ 3 = 100.",
-    "hint": "Round each number to 1 significant figure, then work out the top before you divide.",
+    "hint": "Round each number to 1 significant figure, then work out the bracket before you divide.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N14",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -246,7 +246,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N14). The method (round each number to 1 significant figure) is stated in the question, so the estimate is unique; rounding checked in Python. Answer backed by the maths engine (600 × 0.5 ÷ 3). Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Precision fix (Codex review of #115): significant_figures removed from the answer, since the question asks for the numbers to be rounded, not the estimate (with #178 the validator no longer reads that wording as answer rounding). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N14). The method (round each number to 1 significant figure) is stated in the question, so the estimate is unique; rounding checked in Python. Answer backed by the maths engine (600 × 0.5 ÷ 3). Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Precision fix (Codex review of #115): significant_figures removed from the answer, since the question asks for the numbers to be rounded, not the estimate (with #178 the validator no longer reads that wording as answer rounding). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: hint.",
           "at": "2026-11-25T17:29:23Z"
         },
         {
@@ -272,14 +272,6 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T04:53:26Z",
           "notes": "model answered \"100\"; expected \"100\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:15:22Z",
-          "notes": "no problems found"
         },
         {
           "name": "quote-check",

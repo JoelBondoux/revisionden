@@ -15,6 +15,10 @@
     },
     "steps": ["(w/2)^3 - 2(w/2)^2 + 5(w/2) - 7 = 0", "w^3 - 4w^2 + 20w - 56 = 0"],
     "marks": 2,
+    "mark_scheme": [
+      "M1 for replacing x with w/2 in the equation, or for finding the new sums and products of the roots",
+      "A1 for the correct equation with whole-number coefficients"
+    ],
     "explanation": "Let w = 2x, so x = w/2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ − 4w² + 20w − 56 = 0.",
     "hint": "Let w = 2x, so x = w/2. Put w/2 in place of x in the equation.",
     "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
@@ -43,7 +47,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots doubled: substitute x = w/2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots doubled: substitute x = w/2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -97,6 +101,10 @@
     },
     "steps": ["(w/3)^3 + 4(w/3)^2 - (w/3) + 2 = 0", "w^3 + 12w^2 - 9w + 54 = 0"],
     "marks": 2,
+    "mark_scheme": [
+      "M1 for replacing x with w/3 in the equation, or for finding the new sums and products of the roots",
+      "A1 for the correct equation with whole-number coefficients"
+    ],
     "explanation": "Let w = 3x, so x = w/3. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ + 12w² − 9w + 54 = 0.",
     "hint": "Let w = 3x, so x = w/3. Put w/3 in place of x, then multiply through by 27.",
     "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
@@ -125,7 +133,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots trebled: substitute x = w/3. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots trebled: substitute x = w/3. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -179,6 +187,10 @@
     },
     "steps": ["(w/2)^4 - 3(w/2)^3 + 2(w/2) - 5 = 0", "w^4 - 6w^3 + 16w - 80 = 0"],
     "marks": 2,
+    "mark_scheme": [
+      "M1 for replacing x with w/2 in the equation, or for finding the new sums and products of the roots",
+      "A1 for the correct equation with whole-number coefficients"
+    ],
     "explanation": "Let w = 2x, so x = w/2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w⁴ − 6w³ + 16w − 80 = 0.",
     "hint": "Let w = 2x, so x = w/2. Put w/2 in place of x, then multiply through by 16.",
     "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
@@ -207,7 +219,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots of a quartic doubled: substitute x = w/2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots of a quartic doubled: substitute x = w/2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -261,6 +273,10 @@
     },
     "steps": ["(w - 1)^3 - 2(w - 1)^2 + 5(w - 1) - 7 = 0", "w^3 - 5w^2 + 12w - 15 = 0"],
     "marks": 2,
+    "mark_scheme": [
+      "M1 for replacing x with w - 1 in the equation, or for finding the new sums and products of the roots",
+      "A1 for the correct equation with whole-number coefficients"
+    ],
     "explanation": "Let w = x + 1, so x = w - 1. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ − 5w² + 12w − 15 = 0.",
     "hint": "Let w = x + 1, so x = w - 1. Put (w - 1) in place of x and multiply out.",
     "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
@@ -289,7 +305,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots increased by 1: substitute x = w - 1. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots increased by 1: substitute x = w - 1. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -343,6 +359,10 @@
     },
     "steps": ["(w + 2)^3 + 3(w + 2)^2 - 4(w + 2) + 2 = 0", "w^3 + 9w^2 + 20w + 14 = 0"],
     "marks": 2,
+    "mark_scheme": [
+      "M1 for replacing x with w + 2 in the equation, or for finding the new sums and products of the roots",
+      "A1 for the correct equation with whole-number coefficients"
+    ],
     "explanation": "Let w = x - 2, so x = w + 2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ + 9w² + 20w + 14 = 0.",
     "hint": "Let w = x - 2, so x = w + 2. Put (w + 2) in place of x and multiply out.",
     "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
@@ -371,7 +391,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots decreased by 2: substitute x = w + 2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots decreased by 2: substitute x = w + 2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -428,6 +448,10 @@
       "w^4 - 6w^3 + 11w^2 - 5w + 4 = 0"
     ],
     "marks": 2,
+    "mark_scheme": [
+      "M1 for replacing x with w - 1 in the equation, or for finding the new sums and products of the roots",
+      "A1 for the correct equation with whole-number coefficients"
+    ],
     "explanation": "Let w = x + 1, so x = w - 1. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w⁴ − 6w³ + 11w² − 5w + 4 = 0.",
     "hint": "Let w = x + 1, so x = w - 1. Put (w - 1) in place of x and multiply out each power.",
     "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
@@ -456,7 +480,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots of a quartic increased by 1: substitute x = w - 1. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots of a quartic increased by 1: substitute x = w - 1. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -510,6 +534,10 @@
     },
     "steps": ["((w - 1)/2)^3 - 2((w - 1)/2)^2 + 5((w - 1)/2) - 7 = 0", "w^3 - 7w^2 + 31w - 81 = 0"],
     "marks": 2,
+    "mark_scheme": [
+      "M1 for replacing x with (w - 1)/2 in the equation, or for finding the new sums and products of the roots",
+      "A1 for the correct equation with whole-number coefficients"
+    ],
     "explanation": "Let w = 2x + 1, so x = (w - 1)/2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ − 7w² + 31w − 81 = 0.",
     "hint": "Let w = 2x + 1, so x = (w - 1)/2. Put this in place of x, then multiply through by 8.",
     "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
@@ -538,7 +566,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots doubled then increased by 1: substitute x = (w - 1)/2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots doubled then increased by 1: substitute x = (w - 1)/2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -592,6 +620,10 @@
     },
     "steps": ["((w + 1)/3)^3 + ((w + 1)/3)^2 - 3((w + 1)/3) + 4 = 0", "w^3 + 6w^2 - 18w + 85 = 0"],
     "marks": 2,
+    "mark_scheme": [
+      "M1 for replacing x with (w + 1)/3 in the equation, or for finding the new sums and products of the roots",
+      "A1 for the correct equation with whole-number coefficients"
+    ],
     "explanation": "Let w = 3x - 1, so x = (w + 1)/3. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ + 6w² − 18w + 85 = 0.",
     "hint": "Let w = 3x - 1, so x = (w + 1)/3. Put this in place of x, then multiply through by 27.",
     "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
@@ -620,7 +652,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots trebled then decreased by 1: substitute x = (w + 1)/3. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots trebled then decreased by 1: substitute x = (w + 1)/3. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {
@@ -674,6 +706,10 @@
     },
     "steps": ["((w + 3)/2)^3 - 6((w + 3)/2)^2 + 11((w + 3)/2) - 6 = 0", "w^3 - 3w^2 - w + 3 = 0"],
     "marks": 2,
+    "mark_scheme": [
+      "M1 for replacing x with (w + 3)/2 in the equation, or for finding the new sums and products of the roots",
+      "A1 for the correct equation with whole-number coefficients"
+    ],
     "explanation": "Let w = 2x - 3, so x = (w + 3)/2. Put this in place of x in the equation, then multiply out and clear any fractions. This gives w³ − 3w² − w + 3 = 0.",
     "hint": "Let w = 2x - 3, so x = (w + 3)/2. Put this in place of x, then multiply through by 8.",
     "relies_on": ["alevel-further-maths-result-equation-with-transformed-roots"],
@@ -702,7 +738,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots doubled then decreased by 3: substitute x = (w + 3)/2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D2). Roots doubled then decreased by 3: substitute x = (w + 3)/2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-01T10:30:00Z"
         },
         {

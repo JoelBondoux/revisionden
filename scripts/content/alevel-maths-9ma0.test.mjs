@@ -1456,7 +1456,11 @@ test('mutually exclusive and independent events (M1) has items, each saying whic
       assert.match(d.prompt, /fraction in its simplest form/, d.id);
       assert.match(d.answer.value, /^\d+\/\d+$/, d.id);
     } else {
-      assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+      assert.match(
+        d.prompt,
+        /as an? (exact )?decimal/,
+        `${d.id} does not say how to give its answer`,
+      );
       assert.match(d.answer.value, /^0\.\d+$/, d.id);
       assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
     }
@@ -1806,7 +1810,11 @@ test('discrete and binomial distributions (N1) has items with small n, exact ans
     if (d.answer.form === 'simplest_fraction')
       assert.match(d.prompt, /fraction in its simplest form/, d.id);
     else {
-      assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+      assert.match(
+        d.prompt,
+        /as an? (exact )?decimal/,
+        `${d.id} does not say how to give its answer`,
+      );
       assert.match(d.answer.value, /^0\.\d+$/, d.id);
     }
   }
@@ -1944,7 +1952,7 @@ test("the owner's review edits to the N3 items are kept", () => {
     },
     'alevel-maths-n3-0105': {
       explanation:
-        'Highest value = mean + 3 × standard deviation = 17 + 6 = 23 marks. The test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.',
+        'Upper boundary = mean + 3 × standard deviation = 17 + 6 = 23 marks. Nobody can score 23, as the test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.',
     },
     'alevel-maths-n3-0106': {
       explanation:
@@ -2030,7 +2038,12 @@ test('the language of hypothesis testing (O1) has items that state the level and
       assert.equal(d.answer.significant_figures, undefined, `${d.id} is rounded`);
       if (d.answer.form === 'simplest_fraction')
         assert.match(d.prompt, /fraction in its simplest form/, d.id);
-      else assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+      else
+        assert.match(
+          d.prompt,
+          /as an? (exact )?decimal/,
+          `${d.id} does not say how to give its answer`,
+        );
     } else {
       // A conclusion is evidence, never proof.
       assert.doesNotMatch(
@@ -2175,7 +2188,12 @@ test('hypothesis tests for a binomial proportion (O2) has whole tests in context
       }
       if (d.answer.form === 'simplest_fraction')
         assert.match(d.prompt, /fraction in its simplest form/, d.id);
-      else assert.match(d.prompt, /as a decimal/, `${d.id} does not say how to give its answer`);
+      else
+        assert.match(
+          d.prompt,
+          /as an? (exact )?decimal/,
+          `${d.id} does not say how to give its answer`,
+        );
     } else {
       assert.doesNotMatch(
         d.options[d.answer.option],

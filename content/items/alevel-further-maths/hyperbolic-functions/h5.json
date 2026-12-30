@@ -18,7 +18,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for a sinh substitution, or for recognising the arsinh form",
-      "M1 for reducing the integral to a constant in u",
+      "M1 for reducing the integral to a constant in u, or for arsinh(x/3) from the standard form",
       "A1 for the answer with a constant of integration"
     ],
     "explanation": "Substitute x = 3 sinh u, so dx = 3 cosh u du and √(x^2 + 9) = √(9 sinh^2 u + 9) = 3 cosh u (using cosh^2 u - sinh^2 u = 1). The integral becomes the integral of 1 du = u + c = arsinh(x/3) + c.",
@@ -52,7 +52,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh(x/3) + c gives 1/√(x^2 + 9). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh(x/3) + c gives 1/√(x^2 + 9). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T02:00:00Z"
         },
         {
@@ -101,7 +101,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for a sinh substitution, or for recognising the arsinh form",
-      "M1 for reducing the integral to a constant in u",
+      "M1 for reducing the integral to a constant in u, or for arsinh(x/5) from the standard form",
       "A1 for the answer with a constant of integration"
     ],
     "explanation": "Substitute x = 5 sinh u, so dx = 5 cosh u du and √(x^2 + 25) = 5 cosh u. The integral becomes the integral of 1 du = u + c = arsinh(x/5) + c.",
@@ -135,7 +135,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh(x/5) + c gives 1/√(x^2 + 25). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh(x/5) + c gives 1/√(x^2 + 25). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T02:00:00Z"
         },
         {
@@ -184,7 +184,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for a sinh substitution, or for recognising the arsinh form",
-      "M1 for reducing the integral to a constant in u",
+      "M1 for reducing the integral to a constant in u, or for a multiple of arsinh(2x/3) from the standard form",
       "A1 for the answer with a constant of integration"
     ],
     "explanation": "Substitute 2x = 3 sinh u, so dx = (3/2) cosh u du and √(4x^2 + 9) = 3 cosh u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arsinh(2x/3) + c.",
@@ -218,7 +218,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh(2*x/3)/2 + c gives 1/√(4x^2 + 9). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arsinh(2*x/3)/2 + c gives 1/√(4x^2 + 9). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T02:00:00Z"
         },
         {
@@ -932,7 +932,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for a cosh substitution, or for recognising the arcosh form",
-      "M1 for reducing the integral to a constant in u",
+      "M1 for reducing the integral to a constant in u, or for arcosh(x/4) from the standard form",
       "A1 for the answer with a constant of integration"
     ],
     "explanation": "Substitute x = 4 cosh u, so dx = 4 sinh u du and √(x^2 - 16) = √(16 cosh^2 u - 16) = 4 sinh u (using cosh^2 u - sinh^2 u = 1). The integral becomes the integral of 1 du = u + c = arcosh(x/4) + c.",
@@ -966,7 +966,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(x/4) + c gives 1/√(x^2 - 16) for x > 4. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(x/4) + c gives 1/√(x^2 - 16) for x > 4. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:30:00Z"
         },
         {
@@ -1016,7 +1016,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for a cosh substitution, or for recognising the arcosh form",
-      "M1 for reducing the integral to a constant in u",
+      "M1 for reducing the integral to a constant in u, or for arcosh(x/3) from the standard form",
       "A1 for the answer with a constant of integration"
     ],
     "explanation": "Substitute x = 3 cosh u, so dx = 3 sinh u du and √(x^2 - 9) = 3 sinh u. The integral becomes the integral of 1 du = u + c = arcosh(x/3) + c.",
@@ -1050,7 +1050,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(x/3) + c gives 1/√(x^2 - 9) for x > 3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(x/3) + c gives 1/√(x^2 - 9) for x > 3. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:30:00Z"
         },
         {
@@ -1100,7 +1100,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for a cosh substitution, or for recognising the arcosh form",
-      "M1 for reducing the integral to a constant in u",
+      "M1 for reducing the integral to a constant in u, or for a multiple of arcosh(2x/5) from the standard form",
       "A1 for the answer with a constant of integration"
     ],
     "explanation": "Substitute 2x = 5 cosh u, so dx = (5/2) sinh u du and √(4x^2 - 25) = 5 sinh u. The integral becomes the integral of 1/2 du = u/2 + c = (1/2) arcosh(2x/5) + c.",
@@ -1134,7 +1134,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(2*x/5)/2 + c gives 1/√(4x^2 - 25) for x > 5/2. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H5). Differentiating arcosh(2*x/5)/2 + c gives 1/√(4x^2 - 25) for x > 5/2. The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T05:30:00Z"
         },
         {

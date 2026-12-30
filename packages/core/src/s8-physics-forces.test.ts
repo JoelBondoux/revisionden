@@ -38,7 +38,9 @@ describe('GCSE physics forces questions, as a student types the answer', () => {
   it.each([
     ['electrostatic', true],
     ['Electrostatic force', true],
-    ['static electricity', true],
+    ['electric', true],
+    ['static electricity', false],
+    ['static', false],
     ['magnetic', false],
     ['gravity', false],
     ['', false],
@@ -55,7 +57,6 @@ describe('GCSE physics forces questions, more forms a student may type', () => {
     ['gcse-physics-2-1-1-0103', 'it is an electrostatic force'],
     ['gcse-physics-2-1-1-0103', 'an electric force'],
     ['gcse-physics-2-1-1-0103', 'an electrical force'],
-    ['gcse-physics-2-1-1-0103', 'static force'],
     ['gcse-physics-2-1-1-0103', 'electrostatic force of attraction'],
     ['gcse-physics-2-1-1-0103', 'electrostatic attraction force'],
     ['gcse-physics-2-1-1-0103', 'the force of static electricity'],
@@ -100,12 +101,8 @@ describe('GCSE physics forces questions, units in words and short sentences', ()
     ['gcse-physics-2-1-1-0103', "it's the electrostatic force"],
     ['gcse-physics-2-1-1-0103', 'it’s the electrostatic force'],
     ['gcse-physics-2-1-1-0103', 'its the electrostatic force'],
-    ['gcse-physics-2-1-1-0103', "it's static electricity"],
-    ['gcse-physics-2-1-1-0103', 'it’s static electricity'],
-    ['gcse-physics-2-1-1-0103', 'its static electricity'],
     ['gcse-physics-2-1-1-0103', 'it is electrostatic'],
     ['gcse-physics-2-1-1-0103', 'it is the electrostatic force'],
-    ['gcse-physics-2-1-1-0103', 'it is static electricity'],
     ['gcse-physics-2-1-1-0103', 'an electrostatic attraction'],
     ['gcse-physics-2-1-1-0103', 'electrostatic forces'],
   ])('%s: marks "%s" right', (id, typed) => {
@@ -145,17 +142,11 @@ describe('GCSE physics forces questions, the wider list of fair answers', () => 
     "it's electric",
     'it’s electric',
     'its electric',
-    'it is static',
-    "it's static",
-    'it’s static',
-    'its static',
     'it is electrostatic attraction',
     "it's electrostatic attraction",
     'it’s electrostatic attraction',
     'its electrostatic attraction',
     'it is electrostatic force',
-    'a static force',
-    'the static force',
     'an electrostatic force of attraction',
     'the electrostatic force of attraction',
     'static electricity force',
@@ -166,7 +157,6 @@ describe('GCSE physics forces questions, the wider list of fair answers', () => 
     'electro static',
     'electric attraction',
     'electrical attraction',
-    'static attraction',
     'the force is electrostatic',
     'the force is an electrostatic force',
   ])('the force that lifts the paper: marks "%s" right', (typed) => {
@@ -175,14 +165,21 @@ describe('GCSE physics forces questions, the wider list of fair answers', () => 
     ).toBe(true);
   });
 
-  it.each(['friction', 'static friction', 'magnetic', 'gravity', 'attraction', 'electricity'])(
-    'the force that lifts the paper: marks "%s" wrong',
-    (typed) => {
-      expect(
-        markShortAnswer(answerOf('gcse-physics-2-1-1-0103') as ShortAnswerKey, typed).correct,
-      ).toBe(false);
-    },
-  );
+  it.each([
+    'friction',
+    'static',
+    "it's static",
+    'static force',
+    'static friction',
+    'magnetic',
+    'gravity',
+    'attraction',
+    'electricity',
+  ])('the force that lifts the paper: marks "%s" wrong', (typed) => {
+    expect(
+      markShortAnswer(answerOf('gcse-physics-2-1-1-0103') as ShortAnswerKey, typed).correct,
+    ).toBe(false);
+  });
 
   it.each([
     ['gcse-physics-2-1-1-0101', '2 contact forces', true],

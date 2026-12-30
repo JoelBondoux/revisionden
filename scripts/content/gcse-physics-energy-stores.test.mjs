@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -21,7 +22,7 @@ test('the physics energy stores set has nine draft questions, each approved by t
     const passed = (name) =>
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
-    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
+    assert.equal(passed('human-approval'), !AWAITING_APPROVAL.has(i.id), `${i.id}: human-approval`);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
     assert.ok(i.hint && i.explanation && i.learning_point, i.id);

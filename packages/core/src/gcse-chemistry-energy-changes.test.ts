@@ -39,7 +39,7 @@ const RIGHT: Record<string, string[]> = {
 const WRONG: Record<string, string[]> = {
   'gcse-chemistry-4-1-1-0101': ['endothermic', 'thermal'],
   'gcse-chemistry-4-1-1-0103': ['P', 'R'],
-  'gcse-chemistry-4-1-3-0101': ['bond energy', 'kinetic energy', 'energy'],
+  'gcse-chemistry-4-1-3-0101': ['bond energy', 'kinetic energy', 'energy', 'activation'],
   'gcse-chemistry-4-1-3-0103': ['P', 'Q'],
   'gcse-chemistry-4-1-4-0101': ['1381', '4143', '2253 kJ'],
   'gcse-chemistry-4-1-4-0102': ['184', '1540', '-1540'],

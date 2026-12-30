@@ -44,34 +44,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 2, "seed": 1 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 3, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v2",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v3",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 3, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of D the explanation gives is right."
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of Q and D the explanation gives is right."
         },
         {
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-16T01:00:35Z",
-          "notes": "The owner read all 7 questions of the adder-chain-carries template and all 7 of the flip-flop-timeline template, with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -121,34 +121,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 2, "seed": 2 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 3, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v2",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v3",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 3, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of D the explanation gives is right."
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of Q and D the explanation gives is right."
         },
         {
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-16T01:00:35Z",
-          "notes": "The owner read all 7 questions of the adder-chain-carries template and all 7 of the flip-flop-timeline template, with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -198,34 +198,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 2, "seed": 3 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 3, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v2",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v3",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 3, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of D the explanation gives is right."
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of Q and D the explanation gives is right."
         },
         {
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-16T01:00:35Z",
-          "notes": "The owner read all 7 questions of the adder-chain-carries template and all 7 of the flip-flop-timeline template, with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -242,7 +242,7 @@
     "answer": { "accepted": ["0100"] },
     "marks": 1,
     "hint": "Find the value of D at each rising edge; changes of D between edges do not matter on their own.",
-    "explanation": "Q is 1 before the first edge. D is 0 at t = 2, 1 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 0, 1, 0 and 0 just after the edges: 0100. The pulse in D from t = 0.5 to t = 1.5 starts and ends between two rising edges, so Q never shows it.",
+    "explanation": "Q is 1 before the first edge. D is 0 at t = 2, 1 at t = 4, 0 at t = 6 and 0 at t = 8, so Q is 0, 1, 0 and 0 just after the edges: 0100. The pulse in D from t = 0.5 to t = 1.5 starts and ends before the first rising edge, so Q never shows it.",
     "facts": [
       {
         "statement": "A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.",
@@ -275,34 +275,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 2, "seed": 4 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 3, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v2",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v3",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 3, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of D the explanation gives is right."
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of Q and D the explanation gives is right."
         },
         {
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-16T01:00:35Z",
-          "notes": "The owner read all 7 questions of the adder-chain-carries template and all 7 of the flip-flop-timeline template, with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -352,34 +352,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 2, "seed": 7 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 3, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v2",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v3",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 3, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of D the explanation gives is right."
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of Q and D the explanation gives is right."
         },
         {
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-16T01:00:35Z",
-          "notes": "The owner read all 7 questions of the adder-chain-carries template and all 7 of the flip-flop-timeline template, with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -429,34 +429,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 2, "seed": 18 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 3, "seed": 18 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v2",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 2, seed 18) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v3",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 3, seed 18) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of D the explanation gives is right."
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of Q and D the explanation gives is right."
         },
         {
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-16T01:00:35Z",
-          "notes": "The owner read all 7 questions of the adder-chain-carries template and all 7 of the flip-flop-timeline template, with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -506,34 +506,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 2, "seed": 27 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline", "version": 3, "seed": 27 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v2",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 2, seed 27) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-e-flip-flop-timeline v3",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-flip-flop-timeline (version 3, seed 27) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-15T21:17:52Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of D the explanation gives is right."
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, counting the changes of D before each rising edge; the two agreed. The recheck established that each bit of the answer is D at that rising edge, D holds no pulse that starts and ends between two rising edges unless the explanation names it, and every value of Q and D the explanation gives is right."
         },
         {
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-16T01:00:35Z",
-          "notes": "The owner read all 7 questions of the adder-chain-carries template and all 7 of the flip-flop-timeline template, with their answers, hints and explanations, and approved them. Wording unchanged since the owner read it."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }

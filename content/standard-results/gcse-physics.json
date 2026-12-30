@@ -3573,6 +3573,608 @@
       }
     },
     {
+      "id": "gcse-physics-result-waves-at-boundaries",
+      "statement": "When a wave reaches the boundary between two materials, it can be reflected, transmitted or absorbed. A reflected wave goes back into the first material. A transmitted wave passes into the second material and carries on through it. When a wave is absorbed, its energy is transferred to the material. More than one of these can happen at the same time, and the total energy stays the same.",
+      "ask": "What can happen to a wave at the boundary between two materials?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "describe the effects of reflection, transmission, and absorption of waves at material interfaces",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:15:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names reflection, transmission and absorption (page 38) but does not describe them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-sound-and-hearing",
+      "statement": "When a sound wave in air reaches a solid, the changes in air pressure can make the solid vibrate. A vibrating solid can also make sound waves in the air around it. In the ear, sound waves make the eardrum vibrate. The vibrations pass through small bones to the inner ear, and this causes the sensation of sound. A solid object vibrates well only at some frequencies, so this process works only over a limited range of frequencies. The range of normal human hearing is from about 20 Hz to 20 000 Hz.",
+      "ask": "How do sound waves make solids vibrate, and why is human hearing limited?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "describe, with examples, processes which convert wave disturbances between sound waves and vibrations in solids, and explain why such processes only work over a limited frequency range, and the relevance of this to human audition",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:15:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 38) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-waves-for-detection",
+      "statement": "Ultrasound is sound with a frequency above 20 000 Hz. It is partly reflected at a boundary between two different materials, such as two types of tissue in the body. The time taken for the reflections to return shows how far away each boundary is, and a computer can use this to make an image. In echo sounding, a pulse of sound is sent down through water and is reflected by the sea bed. The pulse travels down and back, so it travels twice the depth of the water. Earthquakes produce P-waves and S-waves. P-waves are longitudinal and can travel through solids and liquids. S-waves are transverse and cannot travel through a liquid. S-waves do not pass through the Earth's core, which is evidence that part of the core is liquid.",
+      "ask": "How are waves used to explore structures we cannot see?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "explain, in qualitative terms, how the differences in velocity, absorption and reflection between different types of waves in solids and liquids can be used both for detection and for exploration of structures which are hidden from direct observation, notably in our bodies, in the earth’s core and in deep water.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:15:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 38) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-sound-changing-medium",
+      "statement": "When a sound wave passes from one medium into another, its frequency stays the same. Its speed usually changes. Wave speed equals frequency multiplied by wavelength, so the wavelength changes in the same proportion as the speed. If the speed doubles, the wavelength doubles.",
+      "ask": "What happens to the frequency and wavelength of a sound wave that passes into another medium?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Waves in matter (page 38)",
+          "quote": "show how changes in velocity, frequency and wavelength, in transmission of sound waves from one medium to another, are inter-related (1c, 3c).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:15:16Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that these changes are related (page 38) but does not state how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-light-as-a-wave",
+      "statement": "Light is an electromagnetic wave. Like all electromagnetic waves, it is transverse and does not need a material to travel through, so it can travel through a vacuum. In a vacuum, all electromagnetic waves travel at the same speed, about 300 000 000 m/s. Sound is not an electromagnetic wave. It is caused by vibrating particles, so it cannot travel through a vacuum.",
+      "ask": "What kind of wave is light?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 38)",
+          "quote": "recall that light is an electromagnetic wave",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:18:45Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that light is an electromagnetic wave (page 38) but does not say what this means. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-wavelength-and-materials",
+      "statement": "How well a material absorbs, transmits, refracts or reflects electromagnetic waves can depend on their wavelength. For example, a brick wall can transmit some radio waves but does not transmit visible light. When a wave passes into a material where it travels more slowly, its frequency stays the same and its wavelength becomes shorter. If the wave meets the boundary at an angle to the normal, it also changes direction. This is refraction. In glass, violet light travels slightly more slowly than red light, so violet light changes direction more. This is why a prism can split white light into colours.",
+      "ask": "How does wavelength affect what a material does to electromagnetic waves?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "recall that different substances may absorb, transmit, refract, or reflect these waves in ways that vary with wavelength; explain how some effects are related to differences in the velocity of the waves in different substances",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:18:45Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that these effects vary with wavelength (page 39) but does not give the explanation. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-radiation-from-atoms-and-nuclei",
+      "statement": "When electrons in an atom move between energy levels, the atom can emit or absorb electromagnetic waves such as visible light, ultra-violet waves and X-rays. Changes in the nucleus of an atom can emit gamma rays. A bigger change in energy gives radiation with a higher frequency. Changes in a nucleus usually involve much more energy than changes in the outer electrons of an atom, so gamma rays have much higher frequencies than visible light.",
+      "ask": "Which electromagnetic waves come from changes in atoms and nuclei?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "recall that changes in atoms and nuclei can also generate and absorb radiations over a wide frequency range",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:18:45Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that these changes generate and absorb radiation (page 39) but does not say which types. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-drawing-ray-diagrams",
+      "statement": "In a ray diagram, each ray is a straight line with an arrow that shows its direction. At the point where a ray meets a surface, draw the normal as a dashed line at right angles to the surface, and measure the angles from it. When a ray passes through a glass block with parallel sides, it bends towards the normal as it enters and away from the normal as it leaves. The ray that leaves is parallel to the ray that entered, but is shifted to one side.",
+      "ask": "How do you draw a ray diagram for reflection or refraction?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "construct two-dimensional ray diagrams to illustrate reflection and refraction (qualitative -equations not needed) (5a, 5b).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:18:45Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to construct these diagrams (page 39) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:06Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-levers-and-gears",
+      "statement": "A lever turns about a pivot. When a lever is balanced, the clockwise and anticlockwise moments about the pivot are equal, so a small force far from the pivot can balance a large force close to it. Gears are wheels with teeth that fit together. Where the teeth of two gears meet, each gear pushes on the other with a force of the same size, and the gears turn in opposite directions. In a larger gear, this force acts further from the centre, so the moment is larger, but the larger gear turns more slowly.",
+      "ask": "How do levers and gears pass on turning effects?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces (page 36)",
+          "quote": "explain how levers and gears transmit the rotational effects of forces.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:25:20Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 36) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:10Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-vector-diagrams",
+      "statement": "In a scale drawing, each force is an arrow. The length of the arrow shows the size of the force, and the arrow points in the direction of the force. To add two forces, draw the second arrow from the tip of the first. The resultant force is the arrow from the start of the first arrow to the tip of the second. A single force can also be split into two components at right angles to each other. The force is the longest side of a right-angled triangle, and the components are the other two sides. When the forces on an object are in equilibrium, their arrows drawn tip to tail make a closed shape, because the resultant force is zero.",
+      "ask": "How do you use a scale drawing to add or split forces?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces (page 36)",
+          "quote": "use vector diagrams to illustrate resolution of forces, a net force, and equilibrium situations (scale drawings only) (4a, 5a, 5b)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:25:20Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to use these diagrams (page 36) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:10Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-reading-motion-graphs",
+      "statement": "On a distance-time graph, the gradient of the line is the speed. A steeper line shows a higher speed, a horizontal line shows that the object is not moving, and a line that curves upwards and gets steeper shows that the speed is increasing. On a velocity-time graph, the gradient of the line is the acceleration. A horizontal line shows a constant velocity, and a steeper line shows a larger acceleration.",
+      "ask": "What do the lines on distance-time and velocity-time graphs show?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Forces and motion (page 37)",
+          "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:25:20Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to interpret lines and slopes (page 37) but does not say what they show. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:10Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-series-circuits-and-components",
+      "statement": "In a series circuit, the current is the same in every component. The potential differences across the components add up to the potential difference of the supply, and the total resistance is the sum of the separate resistances. An ammeter is connected in series, and a voltmeter is connected across a component, in parallel with it. The resistance of a thermistor falls when its temperature rises. The resistance of a light-dependent resistor (LDR) falls when the light on it gets brighter. A diode lets a current pass in one direction only.",
+      "ask": "What are the rules for a series circuit, and how do sensing components behave?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "calculate the currents, potential differences and resistances in d.c. series circuits, and explain the design and use of such circuits for measurement and testing purposes; represent them with the conventions of positive and negative terminals, and the symbols that represent common circuit elements, including diodes, LDRs and thermistors.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:29:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for these calculations and names the components (page 40) but does not state the rules. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:15Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-graphs-of-components",
+      "statement": "These graphs have the current on the vertical axis and the potential difference on the horizontal axis. For a resistor at a constant temperature, the graph is a straight line through the origin. The resistor is a linear component, and its resistance is constant. For a filament lamp, the graph is a curve that gets less steep as the potential difference increases. The filament gets hotter, so its resistance increases. For a diode, there is almost no current when the potential difference is in the reverse direction. In the forward direction, the current rises steeply once the potential difference is large enough. Filament lamps and diodes are non-linear components.",
+      "ask": "What do current and potential difference graphs show about components?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 41)",
+          "quote": "use graphs to explore whether circuit elements are linear or non-linear and relate the curves produced to their function and properties (4c, 4d).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:29:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to use these graphs (page 41) but does not describe them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:15Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-the-solar-system",
+      "statement": "The Sun is a star at the centre of the solar system. Eight planets orbit it. In order from the Sun, they are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. The four planets closest to the Sun are small and rocky, and they take less time to orbit the Sun. The other four are much larger. Dwarf planets, such as Pluto, also orbit the Sun. A moon is a natural satellite that orbits a planet or a dwarf planet. An artificial satellite is made by people and launched into orbit, for example around the Earth.",
+      "ask": "What are the main parts of the solar system?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Space physics (page 45)",
+          "quote": "recall the main features of our solar system, including the similarities and distinctions between the planets, their moons, and artificial satellites",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:29:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for the main features of the solar system (page 45) but does not list them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:15Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

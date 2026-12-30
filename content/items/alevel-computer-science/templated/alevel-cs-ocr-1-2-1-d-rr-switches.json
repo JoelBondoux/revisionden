@@ -11,7 +11,7 @@
     "answer": { "accepted": ["6"] },
     "marks": 1,
     "hint": "List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.",
-    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, B from 12 to 13, C from 13 to 14 and D from 14 to 20: 7 turns, so the processor switches 6 times.",
+    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, B from 12 to 13, C from 13 to 14 and D from 14 to 20. D runs on past its time quantum because no other process is waiting, so there is no switch between 14 and 20. The processor changes process 6 times.",
     "facts": [
       {
         "statement": "Round robin scheduling gives each process in turn up to one time quantum of processor time; a process that still needs time goes to the back of the queue.",
@@ -44,25 +44,25 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 1, "seed": 1 },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v1",
-          "at": "2026-12-11T04:39:13Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:39:13Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processor switches that many times, and each turn the explanation lists is right."
         }
       ]
@@ -80,7 +80,7 @@
     "answer": { "accepted": ["7"] },
     "marks": 1,
     "hint": "List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.",
-    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 7, D from 7 to 10, A from 10 to 13, B from 13 to 16, A from 16 to 17 and B from 17 to 18: 8 turns, so the processor switches 7 times.",
+    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 7, D from 7 to 10, A from 10 to 13, B from 13 to 16, A from 16 to 17 and B from 17 to 18. The processor changes process 7 times.",
     "facts": [
       {
         "statement": "Round robin scheduling gives each process in turn up to one time quantum of processor time; a process that still needs time goes to the back of the queue.",
@@ -113,25 +113,25 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 1, "seed": 2 },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v1",
-          "at": "2026-12-11T04:39:13Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:39:13Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processor switches that many times, and each turn the explanation lists is right."
         }
       ]
@@ -149,7 +149,7 @@
     "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.",
-    "explanation": "The processor runs A from 0 to 1, B from 1 to 5, C from 5 to 9, D from 9 to 12 and C from 12 to 13: 5 turns, so the processor switches 4 times.",
+    "explanation": "The processor runs A from 0 to 1, B from 1 to 5, C from 5 to 9, D from 9 to 12 and C from 12 to 13. The processor changes process 4 times.",
     "facts": [
       {
         "statement": "Round robin scheduling gives each process in turn up to one time quantum of processor time; a process that still needs time goes to the back of the queue.",
@@ -182,25 +182,25 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 1, "seed": 3 },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v1",
-          "at": "2026-12-11T04:39:13Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:39:13Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processor switches that many times, and each turn the explanation lists is right."
         }
       ]
@@ -218,7 +218,7 @@
     "answer": { "accepted": ["7"] },
     "marks": 1,
     "hint": "List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.",
-    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 15, C from 15 to 18, D from 18 to 21 and C from 21 to 23: 8 turns, so the processor switches 7 times.",
+    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 15, C from 15 to 18, D from 18 to 21 and C from 21 to 23. The processor changes process 7 times.",
     "facts": [
       {
         "statement": "Round robin scheduling gives each process in turn up to one time quantum of processor time; a process that still needs time goes to the back of the queue.",
@@ -251,25 +251,25 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 1, "seed": 4 },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v1",
-          "at": "2026-12-11T04:39:13Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:39:13Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processor switches that many times, and each turn the explanation lists is right."
         }
       ]
@@ -287,7 +287,7 @@
     "answer": { "accepted": ["5"] },
     "marks": 1,
     "hint": "List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.",
-    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14 and D from 14 to 19: 6 turns, so the processor switches 5 times.",
+    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14 and D from 14 to 19. D runs on past its time quantum because no other process is waiting, so there is no switch between 14 and 19. The processor changes process 5 times.",
     "facts": [
       {
         "statement": "Round robin scheduling gives each process in turn up to one time quantum of processor time; a process that still needs time goes to the back of the queue.",
@@ -320,25 +320,25 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 1, "seed": 5 },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v1",
-          "at": "2026-12-11T04:39:13Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:39:13Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processor switches that many times, and each turn the explanation lists is right."
         }
       ]
@@ -356,7 +356,7 @@
     "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.",
-    "explanation": "The processor runs A from 0 to 4, B from 4 to 7, C from 7 to 11, D from 11 to 15 and A from 15 to 18: 5 turns, so the processor switches 4 times.",
+    "explanation": "The processor runs A from 0 to 4, B from 4 to 7, C from 7 to 11, D from 11 to 15 and A from 15 to 18. The processor changes process 4 times.",
     "facts": [
       {
         "statement": "Round robin scheduling gives each process in turn up to one time quantum of processor time; a process that still needs time goes to the back of the queue.",
@@ -389,25 +389,25 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 1, "seed": 6 },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 2, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v1",
-          "at": "2026-12-11T04:39:13Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:39:13Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processor switches that many times, and each turn the explanation lists is right."
         }
       ]
@@ -425,7 +425,7 @@
     "answer": { "accepted": ["8"] },
     "marks": 1,
     "hint": "List the turns in order; a switch happens wherever one turn ends and a different process's turn begins.",
-    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14, B from 14 to 17, C from 17 to 19, D from 19 to 21 and B from 21 to 22: 9 turns, so the processor switches 8 times.",
+    "explanation": "The processor runs A from 0 to 3, B from 3 to 6, C from 6 to 9, D from 9 to 12, A from 12 to 14, B from 14 to 17, C from 17 to 19, D from 19 to 21 and B from 21 to 22. The processor changes process 8 times.",
     "facts": [
       {
         "statement": "Round robin scheduling gives each process in turn up to one time quantum of processor time; a process that still needs time goes to the back of the queue.",
@@ -458,25 +458,25 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 1, "seed": 7 },
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-rr-switches", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v1",
-          "at": "2026-12-11T04:39:13Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-1-d-rr-switches v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-rr-switches (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T04:39:13Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/scheduling) worked out the schedule and wrote the answer, and the template's recheck read the processes back from the question and worked the schedule out by a second method, its own Python; the two agreed. The recheck established that the processor switches that many times, and each turn the explanation lists is right."
         }
       ]

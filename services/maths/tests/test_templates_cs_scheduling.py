@@ -257,11 +257,23 @@ def test_round_robin_switches_are_the_turns_less_one():
         assert item["answer"]["accepted"] == [str(len(scheduling.round_robin(processes, q).slices) - 1)]
 
 
+def test_a_process_that_runs_on_alone_is_explained_as_no_switch():
+    seen = 0
+    for item in generate(_form("rr-switches"), 7, NOW):
+        processes, _ = parse_processes(item["prompt"])
+        q = int(re.search(r"time quantum of (\d+) units", item["prompt"]).group(1))
+        long = [s for s in scheduling.round_robin(processes, q).slices if s[2] - s[1] > q]
+        assert item["explanation"].count("runs on past its time quantum") == len(long)
+        seen += len(long)
+    assert seen
+
+
 def test_the_running_process_is_the_srt_one_and_differs_from_fcfs():
     for item in generate(_form("srt-running-at"), 7, NOW):
         processes, _ = parse_processes(item["prompt"])
         t = int(re.search(r"from time (\d+) to", item["prompt"]).group(1))
         def at(run):
             return next(n for n, a, b in run.slices if a <= t < b)
-        assert item["answer"]["accepted"] == [at(scheduling.srt(processes))]
+        assert item["answer"]["accepted"] == [at(scheduling.srt(processes)),
+                                             f"Process {at(scheduling.srt(processes))}"]
         assert at(scheduling.srt(processes)) != at(scheduling.fcfs(processes))

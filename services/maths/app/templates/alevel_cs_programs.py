@@ -858,6 +858,8 @@ def _lmc_shape(p) -> str:
             "showb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT")
 
 
+LMC_CODES = ("In machine code ADD is 1xx, SUB is 2xx, STA is 3xx, LDA is 5xx, BRA is 6xx, BRZ is 7xx "
+             "and BRP is 8xx, where xx is the mailbox number.")
 OPCODES = {"ADD": 100, "SUB": 200, "STA": 300, "LDA": 500, "BRA": 600, "BRZ": 700, "BRP": 800}
 
 
@@ -878,9 +880,8 @@ def _machine_text(source: str, k: int) -> tuple[str, str]:
 
 
 def _machine_prompt(p, source, k) -> str:
-    rule = f" {BRP_RULE}" if "BRP" in source else ""
     return (f"When this Little Man Computer program is assembled into mailboxes numbered from 0, "
-            f"what number goes into mailbox {k}?{rule}\n\n{source}")
+            f"what number goes into mailbox {k}? {LMC_CODES}\n\n{source}")
 
 
 def _write_lmc_machine(p):
@@ -900,6 +901,9 @@ def _check_lmc_machine(p, item):
     if item.get("explanation") != explanation:
         errors.append("the explanation's opcode, address or sum is wrong")
     return errors
+
+
+LMC_RANGE = "A mailbox here can hold any whole number from -999 to 999."
 
 
 def _loop_source(start: int, step: int) -> str:
@@ -927,7 +931,7 @@ def _write_lmc_memory(p):
     explanation, _ = _loop_text(start, step, label)
     return _short(
         f"What does mailbox {label} hold when this Little Man Computer program halts? "
-        f"{BRP_RULE}\n\n{source}",
+        f"{BRP_RULE} {LMC_RANGE}\n\n{source}",
         str(held), "Write down n and count after each pass of the loop.", explanation)
 
 
@@ -1674,7 +1678,9 @@ def _checked(write, recheck):
 
 
 # A template's version goes up whenever its items' wording changes (their checks start again).
-VERSION = {"while-loop-count": 2, "array-maximum": 2}
+VERSION = {"while-loop-count": 2, "array-maximum": 2,
+           # question bank review, 2026-12-30: the codes and the range of a mailbox are given
+           "lmc-machine-code": 2, "lmc-mailbox-after": 2}
 
 
 def _t(slug, letter, section, write, recheck, params, rules=(), facts=(), engine="pseudocode",

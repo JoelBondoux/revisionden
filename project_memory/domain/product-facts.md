@@ -376,6 +376,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `moment` (N m; the same dimension as energy, so a unit that does not fit is still named an
   energy unit) and `spring_constant` (N/m). Unknown units and unknown quantities are still
   refused.
+- Question bank review (2026-12-30): an approved draft that is changed loses its `human-approval`
+  check and is listed in `scripts/content/awaiting-approval.mjs` until the owner approves it again.
+  Relative formula mass and atom economy templates show counts as subscripts (CH₄); the approved
+  fact rows keep plain digits.
 - Chemistry constants and formulas (S8, lead rulings 2026-12-08): the DfE document states no
   chemistry formulas, so each is a definition-route standard result for the owner's individual
   approval. `content/standard-results/gcse-chemistry.json` holds 22 results, all signed off by the owner on 2026-12-08 and verified: nine formula
@@ -669,6 +673,28 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   (4), 9.4.2 (4). The owner approved all 14 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-half-life-and-hazard`, `gcse-physics-result-radiation-in-medicine`,
   `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. The quote checker still has
   to be run on them.
+- GCSE Physics waves at boundaries (S8, 2026-12-30): 13 draft items in
+  `content/items/gcse-physics/waves-at-boundaries/` on DfE-P4.2.1 (3, separate Physics only), 4.2.2 (3,
+  Higher and separate Physics only), 4.2.3 (4, Higher and separate Physics only), 4.3.2 (3, separate Physics
+  only). The owner approved all 13 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run:
+  `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
+  `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. The quote checker
+  still has to be run on them.
+- GCSE Physics light and the spectrum (S8, 2026-12-30): 15 draft items in
+  `content/items/gcse-physics/light-and-the-spectrum/` on DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3),
+  5.6.1 (3), 5.6.2 (3, separate Physics only). The owner approved all 15 and the four definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-light-as-a-wave`,
+  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
+  `gcse-physics-result-drawing-ray-diagrams`. The quote checker still has to be run on them.
+- GCSE Physics levers, vectors and motion graphs (S8, 2026-12-30): 13 draft items in
+  `content/items/gcse-physics/levers-vectors-and-motion-graphs/` on DfE-P2.4.2 (4, separate Physics only),
+  2.5.1 (4, Higher only), 3.4.2 (5). The owner approved all 13 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-levers-and-gears`,
+  `gcse-physics-result-vector-diagrams`, `gcse-physics-result-reading-motion-graphs`. The quote checker
+  still has to be run on them.
+- GCSE Physics circuits and the solar system (S8, 2026-12-30): 12 draft items in
+  `content/items/gcse-physics/circuits-and-the-solar-system/` on DfE-P6.2.2 (4), 6.6.2 (4), 10.1.1 (4,
+  separate Physics only). The owner approved all 12 and the three definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-series-circuits-and-components`,
+  `gcse-physics-result-graphs-of-components`, `gcse-physics-result-the-solar-system`. The quote checker
+  still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
@@ -740,6 +766,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     question itself states. Alcohol: slows reactions, nothing more is claimed.
     Estimating a force is only on the Higher learning point, as the DfE marks it. "Thinking
     distance" and "braking distance" are not used until their definitions are recorded as approved.
+  - Set 5b, road estimates: 12 draft items in `content/items/gcse-physics/road/` on leaves
+    `gcse-physics-3-4-5` to `-3-4-8`, three each, all separate-only.
+    The owner approved all 12 on 2026-12-30, a `human-approval` check on each; they stay draft until
+    the rest of the verification pipeline runs. With these and every other set so far, all 123 physics leaves have questions. Every value a question needs is given in
+    it, so nothing typical has to be recalled.
 - GCSE Chemistry questions written by hand (from 2026-12-29) rework the 55 chemistry drafts of pull
   request 1131 in small sets, under the same rules as the biology sets. A fact the DfE line does not
   state goes in as a draft row of the chemistry fact table for the owner to approve.

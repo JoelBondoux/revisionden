@@ -1,0 +1,244 @@
+[
+  {
+    "id": "gcse-physics-3-4-6-0101",
+    "topic": "gcse-physics-3-4-6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-6-lp-weight-mass-and-field-strength",
+    "expected_seconds": 120,
+    "prompt": "A toolbox weighs 50 N on Earth, where the gravitational field strength is 10 N/kg. It is taken to the Moon, where the gravitational field strength is 1.6 N/kg. What does the toolbox weigh on the Moon? Give your answer in newtons (N).",
+    "answer": { "value": "8", "unit": "N" },
+    "verify": { "expression": "50/10*1.6" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 50 ÷ 10 (or 1.6 ÷ 10)", "M1 for 5 × 1.6 (or 50 × 0.16)", "A1 for 8"],
+    "hint": "What stays the same when the toolbox is taken to the Moon?",
+    "explanation": "The mass does not change. It is 50 ÷ 10 = 5 kg. On the Moon the weight is 5 × 1.6 = 8 N.",
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating force, mass and relevant physical constants, including gravitational field strength, to explore how changes in these are inter-related (1c, 3b, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:09:26Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:09:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T01:09:31Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-6-0102",
+    "topic": "gcse-physics-3-4-6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-6-lp-weight-mass-and-field-strength",
+    "expected_seconds": 90,
+    "prompt": "Object X has twice the mass of object Y. X is on a planet where the gravitational field strength is half that on the planet where Y is. How does the weight of X compare with the weight of Y?",
+    "options": [
+      "X has the same weight as Y",
+      "X has twice the weight of Y",
+      "X has half the weight of Y",
+      "X has four times the weight of Y"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Weight = mass × gravitational field strength. What does each change do to the weight?",
+    "explanation": "Twice the mass makes the weight twice as great, and half the field strength makes it half as great. 2 × 0.5 = 1, so the two weights are the same.",
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating force, mass and relevant physical constants, including gravitational field strength, to explore how changes in these are inter-related (1c, 3b, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-23",
+          "result": "pass",
+          "at": "2026-12-23T04:58:39Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-23T04:59:01Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-6-0103",
+    "topic": "gcse-physics-3-4-6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-3-4-6-lp-weight-mass-and-field-strength",
+    "expected_seconds": 120,
+    "prompt": "On planet Q, a rock of mass 5.0 kg weighs 27 N more than a rock of mass 2.0 kg. Calculate the gravitational field strength on planet Q. Give your answer in newtons per kilogram (N/kg).",
+    "answer": { "value": "9", "unit": "N/kg" },
+    "verify": { "expression": "27/(5-2)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 5.0 − 2.0 (or 5.0 × g − 2.0 × g)", "M1 for 27 ÷ 3", "A1 for 9"],
+    "hint": "What makes one rock weigh more than the other?",
+    "explanation": "The heavier rock has 5.0 − 2.0 = 3 kg more mass, and this extra mass weighs 27 N. The field strength is 27 ÷ 3 = 9 N/kg.",
+    "relies_on": ["gcse-physics-result-gravity-force"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating force, mass and relevant physical constants, including gravitational field strength, to explore how changes in these are inter-related (1c, 3b, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "gravity force = mass x gravity constant (g)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:09:26Z",
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:09:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T01:09:32Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
+        }
+      ]
+    }
+  }
+]

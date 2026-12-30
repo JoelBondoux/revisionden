@@ -264,9 +264,10 @@ parallel circuits; direct and alternating voltage; the mains wires).
 `content/items/gcse-physics/templated/` holds the first 529 draft physics calculation items (113
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. `content/items/gcse-physics/energy/`, `energy-resources/`,
-`forces/`, `motion/` and `road/` hold the understanding questions written by hand (82 draft items: 24 on energy
+`forces/`, `motion/` and `road/` hold the understanding questions written by hand (94 draft items: 24 on energy
 stores and transfers, 13 on energy resources and choosing equations, 15 on forces and Newton's laws, 6
-on scalars, vectors and circular orbits, 12 on describing motion, 12 on road safety). Record:
+on scalars, vectors and circular orbits, 12 on describing motion, 12 on road safety, 12
+on road estimates). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
 `content/items/gcse-physics/forces-and-graphs/` holds 10 more draft physics understanding questions, on
@@ -306,6 +307,18 @@ radioactive decay. They rest on four further draft definitions.
 
 `content/items/gcse-physics/uses-of-radiation-fission-and-fusion/` holds 14 more draft physics understanding
 questions, on uses of radiation, fission and fusion. They rest on four further draft definitions.
+
+`content/items/gcse-physics/waves-at-boundaries/` holds 13 more draft physics understanding questions, on
+waves at boundaries. They rest on four further draft definitions.
+
+`content/items/gcse-physics/light-and-the-spectrum/` holds 15 more draft physics understanding questions, on
+light and the spectrum. They rest on four further draft definitions.
+
+`content/items/gcse-physics/levers-vectors-and-motion-graphs/` holds 13 more draft physics understanding
+questions, on levers, vectors and motion graphs. They rest on three further draft definitions.
+
+`content/items/gcse-physics/circuits-and-the-solar-system/` holds 12 more draft physics understanding
+questions, on circuits and the solar system. They rest on three further draft definitions.
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses

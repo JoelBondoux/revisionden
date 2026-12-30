@@ -1,5 +1,6 @@
 // Shared checks for the GCSE Chemistry question sets written by hand. Each set passes its own
 // counts, right answers, sums and agreed wording. The biology sets have their own version.
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -45,7 +46,11 @@ export function testChemistrySet({ name, counts, stated = [], keys, sums, wordin
       found[i.topic] = (found[i.topic] ?? 0) + 1;
       points[i.learning_point] = (points[i.learning_point] ?? 0) + 1;
       assert.equal(i.verification.status, 'draft', i.id);
-      assert.equal(passed(i, 'human-approval'), approved, `${i.id}: human-approval`);
+      assert.equal(
+        passed(i, 'human-approval'),
+        approved && !AWAITING_APPROVAL.has(i.id),
+        `${i.id}: human-approval`,
+      );
       if (i.type === 'numeric') assert.ok(passed(i, 'maths-engine'), `${i.id}: maths-engine`);
       assert.ok(i.hint && i.explanation && i.learning_point, i.id);
     }

@@ -20,7 +20,7 @@ const marked = (id: string, typed: string): boolean => {
 };
 
 const RIGHT: Record<string, string[]> = {
-  'gcse-chemistry-4-2-1-0101': ['crude oil', 'Crude oil', 'oil'],
+  'gcse-chemistry-4-2-1-0101': ['crude oil', 'Crude oil', 'petroleum'],
   'gcse-chemistry-6-1-1-0102': ['alcohols', 'Alcohols', 'alcohol'],
   'gcse-chemistry-6-3-1-0101': ['C=C', 'double bond', 'the C=C bond', 'carbon-carbon double bond'],
   'gcse-chemistry-6-3-1-0102': ['poly(propene)', 'polypropene', 'Poly(propene)', 'polypropylene'],
@@ -28,7 +28,7 @@ const RIGHT: Record<string, string[]> = {
   'gcse-chemistry-6-3-3-0102': ['2', 'two', 'at least 2'],
 };
 const WRONG: Record<string, string[]> = {
-  'gcse-chemistry-4-2-1-0101': ['coal', 'natural gas', 'plastic'],
+  'gcse-chemistry-4-2-1-0101': ['coal', 'natural gas', 'plastic', 'oil', 'crude'],
   'gcse-chemistry-6-1-1-0102': ['alkanes', 'alkenes', 'carboxylic acids'],
   'gcse-chemistry-6-3-1-0101': ['C-C', 'C-H', 'single bond'],
   'gcse-chemistry-6-3-1-0102': ['poly(ethene)', 'propene', 'propane'],

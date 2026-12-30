@@ -304,11 +304,21 @@ def test_every_approved_formula_row_can_be_asked():
     assert {t.learning_point for t in TEMPLATES[13:16]} == {"gcse-chemistry-7-2-3-lp-rfm-sum"}
 
 
+PLAIN = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
+
+
+@RFM
+def test_formulas_are_shown_with_subscripts(template):
+    for item in _rfm_items(template):
+        for text in (item["prompt"], item["explanation"]):
+            assert not re.search(r"[A-Za-z][0-9]", text), text
+
+
 @RFM
 def test_every_question_states_one_owner_approved_row_word_for_word(template):
     statements = {row["statement"]: row for row in FACT_ROWS.values() if _usable(row)}
     for item in _rfm_items(template):
-        first = re.split(r" Relative atomic mass(?:es)?: ", item["prompt"])[0]
+        first = re.split(r" Relative atomic mass(?:es)?: ", item["prompt"].translate(PLAIN))[0]
         row = statements[first]
         assert item["relies_on_facts"] == [row["id"]], "the item names the row it states"
         name = re.fullmatch(r"The formula of (.+) is \S+\.", first).group(1)
@@ -451,7 +461,7 @@ def test_known_relative_formula_masses_come_out_right():
         (row,) = template.params
         for value in row.values():
             q = template.write({row.name: value})
-            answers[re.search(r" is (\S+)\. Relative", q["prompt"]).group(1)] = q["answer"]["value"]
+            answers[re.search(r" is (\S+)\. Relative", q["prompt"].translate(PLAIN)).group(1)] = q["answer"]["value"]
     assert answers["H2O"] == "18" and answers["CO2"] == "44"
     assert answers["CuSO4"] == "159.5" and answers["C2H5OH"] == "46"
     assert answers["HCl"] == "36.5" and answers["MgCl2"] == "95"
@@ -469,7 +479,9 @@ def _economy_items(template):
 
 def _all_questions(template):
     (question,) = template.params
-    return [template.write({question.name: value}) for value in question.values()]
+    questions = [template.write({question.name: value}) for value in question.values()]
+    # The approved rows write counts as plain digits; the questions show them as subscripts.
+    return [{**q, "prompt": q["prompt"].translate(PLAIN)} for q in questions]
 
 
 def test_atom_economy_is_asked_in_three_sets():
@@ -489,8 +501,8 @@ def test_the_one_product_questions_are_their_own_look_alike_family():
     for item in _economy_items(one):
         assert item["look_alike"] == "atom-economy-one-product"
         assert item["answer"] == {"value": "100", "unit": "%"}
-        assert "only one product" in item["hint"] and "every atom" in item["hint"]
-        assert "100" not in item["hint"], "the hint says why without giving the answer"
+        assert "every atom" not in item["hint"], "that would give the answer away"
+        assert "100" not in item["hint"] and "percentage" in item["hint"]
         assert "nothing is wasted" in item["explanation"]
 
 
@@ -499,14 +511,15 @@ def test_every_question_states_one_owner_approved_equation_word_for_word(templat
     statements = {row["statement"]: row for row in FACT_ROWS.values()
                   if _usable(row) and row["topic"] == "gcse-chemistry-3-1-3"}
     for item in _economy_items(template):
-        first = re.split(r" Relative atomic mass(?:es)?: ", item["prompt"])[0]
+        first = re.split(r" Relative atomic mass(?:es)?: ", item["prompt"].translate(PLAIN))[0]
         row = statements[first]
         assert item["relies_on_facts"] == [row["id"]]
         assert item["verification"]["status"] == "draft"
         equation = first.rsplit(" is ", 1)[1][:-1]
         arrow = next(a for a in ARROWS if a in equation)
         products = [re.sub(r"^\d+", "", term) for term in equation.split(arrow)[1].split(" + ")]
-        desired = re.search(r"The desired product is (\S+)\. Calculate", item["prompt"]).group(1)
+        desired = re.search(r"The desired product is (\S+)\. Calculate", item["prompt"].translate(PLAIN)).group(1)
+        assert not re.search(r"[A-Za-z][0-9]", item["prompt"] + item["explanation"])
         assert desired in products
 
 
@@ -537,7 +550,7 @@ def test_atom_economy_items_cite_their_leaf_and_rely_on_approved_results(templat
             assert result["verification"]["status"] == "verified"
             assert re.search(rf"\({symbol}\) is taken as {re.escape(value)}[,.]",
                              result["statement"])
-        equation = re.search(r" is ([^.]+?)\. Relative", item["prompt"]).group(1)
+        equation = re.search(r" is ([^.]+?)\. Relative", item["prompt"].translate(PLAIN)).group(1)
         assert item["exact"] == {"quantity": "ratio", "chemical_equation": equation}
         assert "." not in item["verify"]["expression"], "the engine sees fractions, not decimals"
 

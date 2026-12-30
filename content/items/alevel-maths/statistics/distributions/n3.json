@@ -216,7 +216,7 @@
     "difficulty": 1,
     "learning_point": "alevel-maths-n3-lp-where-a-normal-model-breaks",
     "expected_seconds": 120,
-    "prompt": "The time a customer waits in a queue is modelled by a Normal distribution with mean 4 minutes and standard deviation 2.5 minutes. In a Normal model, almost all values lie within 3 standard deviations of the mean. Find the lowest waiting time, in minutes, that lies within 3 standard deviations of the mean.",
+    "prompt": "The time a customer waits in a queue is modelled by a Normal distribution with mean 4 minutes and standard deviation 2.5 minutes. In a Normal model, almost all values lie within 3 standard deviations of the mean. According to this model, find the lowest waiting time, in minutes, that lies within 3 standard deviations of the mean.",
     "answer": { "value": "-3.5", "unit": "minutes" },
     "verify": { "expression": "4 - 3*2.5" },
     "marks": 3,
@@ -258,7 +258,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T06:00:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -272,9 +272,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T06:13:26Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:08:29Z",
+          "notes": "The owner read the before and after wording of every previously approved question that the question bank review changed, commented on four others, and approved this one as shown."
         }
       ]
     }
@@ -286,12 +286,12 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-n3-lp-where-a-normal-model-breaks",
     "expected_seconds": 120,
-    "prompt": "The marks in a test out of 20 are modelled by a Normal distribution with mean 17 marks and standard deviation 2 marks. In a Normal model, almost all values lie within 3 standard deviations of the mean. Find the highest mark that lies within 3 standard deviations of the mean.",
+    "prompt": "The marks in a test out of 20 are modelled by a Normal distribution with mean 17 marks and standard deviation 2 marks. In a Normal model, almost all values lie within 3 standard deviations of the mean. Find the model's upper three-standard-deviation boundary.",
     "answer": { "value": "23", "unit": "marks" },
     "verify": { "expression": "17 + 3*2" },
     "marks": 3,
     "hint": "Go 3 standard deviations above the mean, then compare with the highest mark that is possible.",
-    "explanation": "Highest value = mean + 3 × standard deviation = 17 + 6 = 23 marks. The test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.",
+    "explanation": "Upper boundary = mean + 3 × standard deviation = 17 + 6 = 23 marks. Nobody can score 23, as the test is out of 20, yet the model gives a probability of about 6.68% to a mark above 20: the marks are bunched up against the top of the scale, and a Normal model is not appropriate.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference N3",
     "checked_by": ["maths-engine", "author"],
     "facts": [
@@ -328,7 +328,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T06:00:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -342,9 +342,9 @@
           "name": "human-approval",
           "result": "pass",
           "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T06:13:26Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:49:25Z",
+          "notes": "The owner was shown the final wording, reworded at their request after the question bank review, and approved it."
         }
       ]
     }
