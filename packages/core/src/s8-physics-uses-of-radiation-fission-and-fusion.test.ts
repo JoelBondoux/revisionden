@@ -20,11 +20,33 @@ const answerOf = (id: string): unknown => {
 
 const RIGHT: Record<string, string[]> = {
   'gcse-physics-9-3-1-0102': ['Y', 'y', 'material Y', 'it is Y'],
-  'gcse-physics-9-3-2-0101': ['tracer', 'a tracer', 'Tracer', 'radioactive tracer'],
+  'gcse-physics-9-3-2-0101': [
+    'tracer',
+    'a tracer',
+    'Tracer',
+    'radioactive tracer',
+    'a radioactive tracer',
+    'a medical tracer',
+  ],
   'gcse-physics-9-4-1-0101': ['fission', 'nuclear fission', 'Fission', 'it is nuclear fission'],
-  'gcse-physics-9-4-1-0102': ['neutron', 'a neutron', 'Neutron', 'neutrons'],
+  'gcse-physics-9-4-1-0102': [
+    'neutron',
+    'a neutron',
+    'Neutron',
+    'neutrons',
+    'slow neutron',
+    'thermal neutron',
+    'a thermal neutron',
+  ],
   'gcse-physics-9-4-2-0101': ['fusion', 'nuclear fusion', 'Fusion', 'it is nuclear fusion'],
-  'gcse-physics-9-4-2-0102': ['less', 'less than', 'it is less', 'slightly less', 'smaller'],
+  'gcse-physics-9-4-2-0102': [
+    'less',
+    'less than',
+    'it is less',
+    'slightly less',
+    'smaller',
+    'less than before',
+  ],
 };
 const WRONG: Record<string, string[]> = {
   'gcse-physics-9-3-1-0102': ['X', 'material X', 'both', 'neither'],

@@ -163,10 +163,10 @@ test('every light and the spectrum question says what it rests on', () => {
 
 // Marks for every question, with the right option, word or number. A changed key must fail here.
 const KEYS = {
-  'gcse-physics-5-1-1-0101': [1, 'electromagnetic'],
+  'gcse-physics-5-1-1-0101': [1, 'electromagnetic waves'],
   'gcse-physics-5-1-1-0102': [1, 'Light does not need a material to travel through.'],
   'gcse-physics-5-1-1-0103': [1, 'transverse'],
-  'gcse-physics-5-2-1-0101': [1, 'shorter'],
+  'gcse-physics-5-2-1-0101': [1, 'it gets shorter'],
   'gcse-physics-5-2-1-0102': [
     1,
     'Colours with different wavelengths travel at different speeds in glass.',
@@ -177,7 +177,7 @@ const KEYS = {
   'gcse-physics-5-2-3-0103': [1, 'They involve much more energy.'],
   'gcse-physics-5-6-1-0101': [2, '3'],
   'gcse-physics-5-6-1-0102': [3, '200'],
-  'gcse-physics-5-6-1-0103': [1, 'decreasing'],
+  'gcse-physics-5-6-1-0103': [1, 'it decreases'],
   'gcse-physics-5-6-2-0101': [1, 'At right angles to the surface of the mirror'],
   'gcse-physics-5-6-2-0102': [3, '60'],
   'gcse-physics-5-6-2-0103': [1, 'Parallel to the ray that entered, but shifted to one side'],
@@ -228,7 +228,7 @@ const WORDING = {
   'gcse-physics-5-6-1-0102': 'b2e219f3ca0d',
   'gcse-physics-5-6-1-0103': '218aea101e64',
   'gcse-physics-5-6-2-0101': '371a431a0f6e',
-  'gcse-physics-5-6-2-0102': '4179ea93355f',
+  'gcse-physics-5-6-2-0102': '03e55005ec9a',
   'gcse-physics-5-6-2-0103': 'e8f829f7e006',
 };
 
