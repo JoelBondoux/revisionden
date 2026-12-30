@@ -552,3 +552,9 @@
 .lesson__form {
   display: contents;
 }
+
+.lost-pip {
+  width: 140px;
+  height: 152px;
+  margin: var(--space-6) auto 0;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useAvatarMotion } from '../../avatar/motion';
+import { useWorn } from '../../rewards/wear/worn';
 import { FramedAvatar } from './FramedAvatar';
 import { usePipReaction } from './reactions';
 
@@ -16,6 +17,7 @@ export function LessonAvatar({
   reducedMotion?: () => boolean;
 }) {
   const { props, react } = useAvatarMotion({ paused: true, reducedMotion });
+  const worn = useWorn();
   const reaction = usePipReaction();
   const seen = useRef(reaction.key);
   useEffect(() => {
@@ -31,6 +33,7 @@ export function LessonAvatar({
         motion={props.motion}
         motionKey={props.motionKey}
         paused={props.paused}
+        worn={worn}
       />
     </span>
   );

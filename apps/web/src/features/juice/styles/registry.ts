@@ -42,14 +42,14 @@ export const EFFECT_STYLES: Readonly<Record<EffectStyleId, EffectStyle>> = {
     name: 'Sticker Book',
     description:
       'Warm and hand-made: wins are stickers slapped onto the page, with paper confetti and a little wobble.',
-    unlock: 'Reach level 3',
+    unlock: 'Get your first right answer',
     swatch: ['#fffdf7', '#ffd166', '#c93a2b'],
   },
   'pop-burst': {
     id: 'pop-burst',
     name: 'Pop Burst',
     description: 'Loud and bouncy: jelly squash, gold coins of XP and big confetti bursts.',
-    unlock: 'Reach level 5',
+    unlock: 'Get your first right answer',
     swatch: ['#7b4dff', '#ff7a59', '#ffe066'],
   },
   starlight: {
@@ -72,14 +72,14 @@ export const EFFECT_STYLES: Readonly<Record<EffectStyleId, EffectStyle>> = {
     id: 'comic-pop',
     name: 'Comic Pop',
     description: 'Bold outlines, halftone dots and word bubbles: every win lands with a POW!',
-    unlock: 'Reach level 20',
+    unlock: 'Reach level 6',
     swatch: ['#ffe14d', '#ff3b3b', '#1e9bff'],
   },
   'pixel-arcade': {
     id: 'pixel-arcade',
     name: 'Pixel Arcade',
     description: 'Retro arcade with chunky pixel art, chiptune blips and treasure chests.',
-    unlock: 'Reach level 40',
+    unlock: 'Reach level 10',
     swatch: ['#0a0820', '#39ff88', '#ff4fd8'],
   },
   // J16 (U7, owner-approved 2026-11-26): three styles unlocked together by the starting test,

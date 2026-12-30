@@ -9,6 +9,8 @@ import {
   type KeyboardEvent,
 } from 'react';
 import type { RewardCardResponse } from '@revisionden/core';
+import { WearNow } from '../../rewards/WearNow';
+import { RewardArt } from '../../rewards/wear/RewardArt';
 import { rewardReason } from '../../rewards/RewardReveal';
 import { itemWords } from '../../rewards/parts';
 import { RewardSound } from '../../sound/RewardSound';
@@ -154,7 +156,11 @@ export function PrizeBox({ rewards, onClose }: PrizeBoxProps) {
     }
     if (event.key !== 'Tab') return;
     // Keep Tab inside the box.
-    const stops = [boxRef.current, collectRef.current].filter((b): b is HTMLButtonElement => !!b);
+    const stops = [
+      boxRef.current,
+      ...(listRef.current?.querySelectorAll('button') ?? []),
+      collectRef.current,
+    ].filter((b): b is HTMLButtonElement => !!b);
     const at = stops.indexOf(document.activeElement as HTMLButtonElement);
     const next = event.shiftKey ? (at <= 0 ? stops.length - 1 : at - 1) : (at + 1) % stops.length;
     event.preventDefault();
@@ -201,9 +207,15 @@ export function PrizeBox({ rewards, onClose }: PrizeBoxProps) {
                 key={reward.id}
                 className={`prize-box__reward prize-box__reward--${reward.rarity}`}
               >
+                <span className="prize-box__art">
+                  {reward.items.slice(0, 1).map((item) => (
+                    <RewardArt key={item.kind} item={item} />
+                  ))}
+                </span>
                 <small>{itemWords(reward)}</small>
                 <b>{reward.name}</b>
                 {reason && <span>For: {reason}</span>}
+                {stage === 'done' && <WearNow reward={reward} />}
               </li>
             );
           })}

@@ -1,0 +1,43 @@
+/**
+ * Small original icons, drawn on a 24 × 24 grid, used on avatar frames, Pip's outfits and badges
+ * (PL10). Each is one filled path with a dark outline, so it reads on any colour.
+ */
+export const CHARMS = {
+  star: 'M12 2 L15 9 L22 9.5 L16.5 14 L18.5 21.5 L12 17.3 L5.5 21.5 L7.5 14 L2 9.5 L9 9 Z',
+  heart: 'M12 21 C2 14 2 5 8 4 C10.5 3.8 12 6 12 7 C12 6 13.5 3.8 16 4 C22 5 22 14 12 21 Z',
+  bolt: 'M14 1 L4 14 H11 L9 23 L20 9 H13 Z',
+  note: 'M9 3 L20 1 V16 A4 3.4 0 1 1 17 13 V6.5 L12 7.5 V19 A4 3.4 0 1 1 9 16 Z',
+  ball: 'M12 2 A10 10 0 1 1 11.9 2 M12 7 L16.5 10.5 L15 16 H9 L7.5 10.5 Z',
+  book: 'M2 5 Q8 2 12 6 Q16 2 22 5 V20 Q16 17 12 21 Q8 17 2 20 Z M12 6 V21',
+  leaf: 'M4 21 C1 8 9 2 22 2 C22 15 16 22 6 18 L14 9',
+  flame:
+    'M12 1 C14 7 20 9 19 16 A7 7 0 0 1 5 16 C5 12 8 11 8 7 C10 8 11 10 11 11 C12 8 12 5 12 1 Z',
+  film: 'M2 5 H22 V19 H2 Z M6 5 V19 M18 5 V19 M2 10 H6 M2 14 H6 M18 10 H22 M18 14 H22',
+  pencil: 'M3 21 L5 15 L17 3 L21 7 L9 19 Z M5 15 L9 19',
+  trophy:
+    'M6 2 H18 V9 A6 6 0 0 1 14 14.5 V18 H18 V22 H6 V18 H10 V14.5 A6 6 0 0 1 6 9 Z M6 4 H2 Q2 10 7 11 M18 4 H22 Q22 10 17 11',
+  sun: 'M12 1 L14.5 6 L20 4 L18 9.5 L23 12 L18 14.5 L20 20 L14.5 18 L12 23 L9.5 18 L4 20 L6 14.5 L1 12 L6 9.5 L4 4 L9.5 6 Z',
+  bug: 'M12 5 A6 8 0 1 1 11.9 5 M12 5 V21 M6 11 L2 9 M6 15 L2 17 M18 11 L22 9 M18 15 L22 17 M9 5 L7 2 M15 5 L17 2',
+  pin: 'M12 23 C5 14 4 11 4 9 A8 8 0 0 1 20 9 C20 11 19 14 12 23 Z M12 6 A3 3 0 1 1 11.9 6',
+  wheel: 'M12 2 A10 10 0 1 1 11.9 2 M12 8 A4 4 0 1 1 11.9 8',
+  bone: 'M6 9 A3.5 3.5 0 1 1 10 6 L18 14 A3.5 3.5 0 1 1 18 18 A3.5 3.5 0 1 1 14 18 L6 10 A3.5 3.5 0 0 1 6 9 Z',
+  crystal: 'M7 3 H17 L22 9 L12 22 L2 9 Z M2 9 H22 M9 9 L12 22 L15 9',
+  cap: 'M12 3 L23 9 L12 15 L1 9 Z M6 12 V18 Q12 22 18 18 V12 M21 10 V17',
+  clock: 'M12 2 A10 10 0 1 1 11.9 2 M12 6 V12 L16 14',
+  tick: 'M2 13 L6 9 L10 13 L18 4 L22 8 L10 21 Z',
+  flag: 'M5 23 V2 L20 7 L5 12',
+  moon: 'M16 2 A10 10 0 1 0 22 16 A9 9 0 0 1 16 2 Z',
+  fox: 'M3 2 L9 7 H15 L21 2 L22 12 L12 22 L2 12 Z M8 12 V13 M16 12 V13',
+  tape: 'M2 5 H22 V19 H2 Z M8 9 A2.5 2.5 0 1 1 7.9 9 M16 9 A2.5 2.5 0 1 1 15.9 9',
+  snow: 'M10 1 H14 V8.5 L20.5 4.8 L22.5 8.3 L16 12 L22.5 15.7 L20.5 19.2 L14 15.5 V23 H10 V15.5 L3.5 19.2 L1.5 15.7 L8 12 L1.5 8.3 L3.5 4.8 L10 8.5 Z',
+  flower:
+    'M12 9 A4 4 0 1 1 15 11 A4 4 0 1 1 15 17 A4 4 0 1 1 9 17 A4 4 0 1 1 9 11 A4 4 0 1 1 12 9 Z',
+  drop: 'M12 1 C18 9 20 12 20 15 A8 8 0 0 1 4 15 C4 12 6 9 12 1 Z',
+  gift: 'M2 8 H22 V13 H20 V22 H4 V13 H2 Z M12 8 V22 M12 8 C4 7 6 1 12 8 C18 1 20 7 12 8',
+  crown: 'M2 6 L7 11 L12 3 L17 11 L22 6 L20 20 H4 Z',
+  key: 'M8 3 A6 6 0 1 1 7.9 3 M13 11 L22 20 L19 23 L17 21 L15 21 V18 L11 14',
+  grid: 'M3 3 H21 V21 H3 Z M3 9 H21 M3 15 H21 M9 3 V21 M15 3 V21',
+  cup: 'M4 5 H17 V15 A5 5 0 0 1 12 20 H9 A5 5 0 0 1 4 15 Z M17 8 H21 V14 H17',
+} as const;
+
+export type Charm = keyof typeof CHARMS;

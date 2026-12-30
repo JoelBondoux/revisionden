@@ -86,7 +86,7 @@ describe('Lesson player', () => {
     await userEvent.click(await screen.findByRole('radio', { name: 'Option B' }));
     await click('Check');
     expect(await screen.findByRole('status', { name: 'New rewards' })).toHaveTextContent(
-      'New reward: 7-day streak',
+      'You won 7-day streak. Open it at the end.',
     );
     await click('Continue');
     expect(screen.queryByRole('status', { name: 'New rewards' })).not.toBeInTheDocument();

@@ -34,7 +34,7 @@ describe('effect style picker', () => {
     expect(within(group).getAllByRole('radio')).toHaveLength(10);
     expect(within(group).getByRole('radio', { name: /^Doodle Diary/ })).toBeChecked();
     expect(within(group).getByRole('radio', { name: /^Sticker Book/ })).toHaveAccessibleName(
-      expect.stringMatching(/Locked\. Unlock: Reach level 3/),
+      expect.stringMatching(/Locked\. Unlock: Get your first right answer/),
     );
   });
 
@@ -89,7 +89,7 @@ describe('effect style picker', () => {
     renderCard(['comic-pop']);
     expect(await screen.findByRole('radio', { name: /^Comic Pop/ })).toBeEnabled();
     expect(screen.getByRole('radio', { name: /^Pixel Arcade/ })).toHaveAccessibleName(
-      expect.stringMatching(/Locked\. Unlock: Reach level 40/),
+      expect.stringMatching(/Locked\. Unlock: Reach level 10/),
     );
   });
 
@@ -100,6 +100,44 @@ describe('effect style picker', () => {
     expect(pop).toBeChecked();
     expect(document.documentElement.dataset.effectStyle).toBe('pop-burst');
     expect(localStorage.getItem('revisionden.effectStyle')).toBe('pop-burst');
+  });
+
+  // PL9: a locked look could only be read about. One tap shows it on the page itself.
+  it('previews a locked look in one tap, unlocks nothing and saves nothing', async () => {
+    const { unmount } = renderCard([]);
+    const look = () => document.documentElement.dataset.effectStyle;
+    await userEvent.click(await screen.findByRole('button', { name: 'Preview Comic Pop' }));
+    expect(look()).toBe('comic-pop');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'You are looking at Comic Pop. Unlock it: Reach level 6.',
+    );
+    expect(screen.getByRole('radio', { name: /^Comic Pop/ })).toBeDisabled();
+    expect(screen.getByRole('radio', { name: /^Comic Pop/ })).not.toBeChecked();
+    expect(screen.getByRole('radio', { name: /^Doodle Diary/ })).toBeChecked();
+    expect(localStorage.getItem('revisionden.effectStyle')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Stop previewing Comic Pop' }));
+    expect(look()).toBe('doodle-diary');
+    await userEvent.click(screen.getByRole('button', { name: 'Preview Starlight' }));
+    expect(look()).toBe('starlight');
+    unmount();
+  });
+
+  it('puts the chosen look back on leaving the page, or on choosing another', async () => {
+    const view = (open: boolean) => (
+      <StudentProvider storage={childOnDevice}>
+        <EffectStyleProvider loadUnlocked={async () => ['pop-burst']}>
+          {open && <EffectStyleCard />}
+        </EffectStyleProvider>
+      </StudentProvider>
+    );
+    const { rerender } = render(view(true));
+    const look = () => document.documentElement.dataset.effectStyle;
+    await userEvent.click(await screen.findByRole('button', { name: 'Preview Starlight' }));
+    await userEvent.click(await screen.findByRole('radio', { name: /^Pop Burst/ }));
+    expect(look()).toBe('pop-burst');
+    await userEvent.click(screen.getByRole('button', { name: 'Preview Starlight' }));
+    rerender(view(false));
+    expect(look()).toBe('pop-burst');
   });
 
   it('appears in Settings for a student, not for a parent', async () => {

@@ -1,0 +1,105 @@
+/* PL8: the match-up that opens a lesson. Colours are the look's own tokens. */
+.match-up h2 {
+  margin: 0 0 var(--space-3);
+}
+
+.match-up__questions {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match-up__question {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.match-up__question[aria-pressed='true'] {
+  border-color: var(--color-selected);
+  box-shadow: 0 0 0 2px var(--color-selected);
+}
+
+.match-up__question:disabled,
+.match-up__answer:disabled {
+  color: var(--color-text);
+  cursor: default;
+  opacity: 1;
+}
+
+.match-up__slot {
+  min-width: 4rem;
+  padding: var(--space-2);
+  border: 2px dashed var(--color-control-edge);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-black);
+  text-align: center;
+}
+
+.match-up__mark {
+  margin: var(--space-1) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.match-up__mark p {
+  margin: 0;
+}
+
+.is-right .match-up__question {
+  border-color: var(--color-success);
+}
+
+.is-right .match-up__mark {
+  background: var(--color-success-soft);
+  color: var(--color-success-edge);
+  font-weight: var(--font-weight-bold);
+}
+
+.match-up__answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.match-up__answer {
+  min-height: 56px;
+  padding: var(--space-2);
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-black);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* Used, and still there to be moved: said by the border as well as the fill. */
+.match-up__answer[data-used] {
+  border-style: dashed;
+  background: var(--color-surface);
+}
+
+.match-up__question:focus-visible,
+.match-up__answer:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}

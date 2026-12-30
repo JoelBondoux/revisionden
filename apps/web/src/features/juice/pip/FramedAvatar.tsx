@@ -1,6 +1,8 @@
 import { useId } from 'react';
 import { AvatarSvg } from '../../avatar/AvatarSvg';
 import type { AvatarMotion } from '../../avatar/motion';
+import { EffectArt, FrameRing, ThemeDisc } from '../../rewards/wear/FrameArt';
+import type { Worn } from '../../rewards/wear/worn';
 import './pip.css';
 
 interface FramedAvatarProps {
@@ -9,6 +11,8 @@ interface FramedAvatarProps {
   motion?: AvatarMotion;
   motionKey?: number;
   paused?: boolean;
+  /** The frame, colour theme and effect the student has on (PL10). */
+  worn?: Worn;
 }
 
 /**
@@ -17,7 +21,13 @@ interface FramedAvatarProps {
  * head leans out over the top, and the front of the ring sits in front. The avatar's own square
  * background is hidden (see pip.css); E9's motion groups are untouched. Decorative.
  */
-export function FramedAvatar({ code, motion = 'idle', motionKey, paused }: FramedAvatarProps) {
+export function FramedAvatar({
+  code,
+  motion = 'idle',
+  motionKey,
+  paused,
+  worn = {},
+}: FramedAvatarProps) {
   const clip = `framed-avatar-${useId().replace(/:/g, '')}`;
   return (
     <span className="framed-avatar" aria-hidden="true">
@@ -36,7 +46,12 @@ export function FramedAvatar({ code, motion = 'idle', motionKey, paused }: Frame
           </clipPath>
         </defs>
         <circle className="framed-avatar__disc" cx="60" cy="90" r="42" />
-        <path className="framed-avatar__arc" d="M16 90 A44 44 0 0 1 104 90" />
+        {worn.theme && <ThemeDisc id={worn.theme} />}
+        {worn.frame ? (
+          <FrameRing id={worn.frame} half="back" />
+        ) : (
+          <path className="framed-avatar__arc" d="M16 90 A44 44 0 0 1 104 90" />
+        )}
       </svg>
       <span
         data-frame="figure"
@@ -51,7 +66,12 @@ export function FramedAvatar({ code, motion = 'idle', motionKey, paused }: Frame
         viewBox="0 12 120 124"
         focusable="false"
       >
-        <path className="framed-avatar__arc" d="M104 90 A44 44 0 0 1 16 90" />
+        {worn.frame ? (
+          <FrameRing id={worn.frame} half="front" />
+        ) : (
+          <path className="framed-avatar__arc" d="M104 90 A44 44 0 0 1 16 90" />
+        )}
+        {worn.effect && <EffectArt id={worn.effect} />}
       </svg>
     </span>
   );

@@ -7,6 +7,8 @@ import { ProgressBar } from '../../components/ProgressBar';
 import { Confetti, StarReveal, pastDailyCap, starsForSet, useCelebrate } from '../juice';
 import { EFFECT_STYLES, useEffectStyle, type EffectStyleId } from '../juice/styles';
 import { useSound } from '../sound';
+import { useWaitingPrizes } from '../rewards/waitingPrizes';
+import { PrizesToOpen } from '../rewards/PrizesToOpen';
 import { NO_MOMENTS, type LessonMoments } from './moments';
 import type { NextLesson } from './useNextLesson';
 import { DailyGoal } from './parts';
@@ -67,7 +69,9 @@ function NewLook({ id }: { id: EffectStyleId }) {
 }
 
 function BigMoments({ moments }: { moments: LessonMoments }) {
-  const { level, levelUp, mastered, newStyles } = moments;
+  const { level, levelUp, mastered } = moments;
+  // PL11: a new look is a prize too, so it is not told twice: it shows here once it is opened.
+  const newStyles = useWaitingPrizes().length > 0 ? [] : moments.newStyles;
   if (!levelUp && mastered.length === 0 && newStyles.length === 0) return null;
   return (
     <ul className="big-moments" aria-label="Big moments">
@@ -154,6 +158,7 @@ export function SetComplete({
       <Confetti />
       <p className="lesson__pip-line">{pipSays(moments, correct, marked)}</p>
       <Card title="Lesson complete">
+        <PrizesToOpen />
         <BigMoments moments={moments} />
         <div ref={stars}>
           <StarReveal stars={starsForSet(correct, marked)} />

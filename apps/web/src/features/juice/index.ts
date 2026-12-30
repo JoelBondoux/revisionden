@@ -15,7 +15,6 @@ export {
   comboStep,
   nextCombo,
   pastDailyCap,
-  pipLine,
   showsComboBadge,
   starsForSet,
 } from './logic';

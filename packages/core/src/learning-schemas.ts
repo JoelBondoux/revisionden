@@ -95,7 +95,20 @@ export const LearnItemSchema = z.discriminatedUnion('type', [
 ]);
 export type LearnItem = z.infer<typeof LearnItemSchema>;
 
+/** How many questions a match-up holds (PL8). */
+export const MATCH_UP_SIZE = 3;
+
+/** A lesson's opening puzzle (PL8): its own questions, to be matched to their answers. */
+export const MatchUpSchema = z.object({
+  items: z.array(LearnItemSchema).length(MATCH_UP_SIZE),
+  /** `text` is shown and `value` is sent, in an order that says nothing about which is whose. */
+  answers: z.array(z.object({ text, value: text })).length(MATCH_UP_SIZE),
+});
+export type MatchUp = z.infer<typeof MatchUpSchema>;
+
 export const LessonResponseSchema = z.object({
+  /** Marked for the usual XP, before `items`, and not repeated in them (PL8). */
+  matchUp: MatchUpSchema.optional(),
   /** Draft local move-cards prelude (AP11), outside the list of markable items. */
   moveCards: z.object({ topic: z.enum(cardTopics), hints: z.tuple([text, text, text]) }).optional(),
   /** Draft local line-plotter prelude (AP5), outside the list of markable items. */
@@ -174,6 +187,8 @@ export const LearnAttemptRequestSchema = z
     recall: z.boolean().optional(),
     /** True for a retry in the lesson after a wrong answer: it counts at half weight (F5). */
     retry: z.boolean().optional(),
+    /** Matched to its answer in a match-up (PL8): easier than recall, so also half weight. */
+    matched: z.boolean().optional(),
     /** Answered after "Help me understand" (F10): Learn mode only; half XP, practised like a miss. */
     helped: z.boolean().optional(),
   })

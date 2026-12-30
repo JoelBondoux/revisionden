@@ -82,9 +82,11 @@ function StyleTesterSection({ tester }: { tester: StyleTester }) {
  */
 export function EffectStyleCard() {
   const { studentId } = useStudent();
-  const { styleId, unlocked, choose, refresh, tester } = useEffectStyle();
+  const { chosenId, unlocked, choose, preview, previewing, refresh, tester } = useEffectStyle();
   // Check again on opening, so a style earned in the last lesson can be picked straight away.
   useEffect(() => refresh(), [refresh]);
+  // A preview lasts only while this page is open.
+  useEffect(() => () => preview(null), [preview]);
   if (!studentId) return null;
   return (
     <Card title="Effect style">
@@ -95,24 +97,36 @@ export function EffectStyleCard() {
           const open = unlocked.includes(id);
           const swatch = swatchVars(style.swatch);
           return (
-            <label key={id} className={`effect-style${open ? '' : ' effect-style--locked'}`}>
-              <input
-                type="radio"
-                name="effect-style"
-                value={id}
-                checked={styleId === id}
-                disabled={!open}
-                onChange={() => choose(id)}
-              />
-              <span className="effect-style__swatch" style={swatch} aria-hidden="true" />
-              <span className="effect-style__text">
-                <strong>{style.name}</strong>
-                <span>{style.description}</span>
-                {!open && style.unlock && (
-                  <span className="effect-style__lock">Locked. Unlock: {style.unlock}</span>
-                )}
-              </span>
-            </label>
+            <div key={id} className="effect-style-row">
+              <label className={`effect-style${open ? '' : ' effect-style--locked'}`}>
+                <input
+                  type="radio"
+                  name="effect-style"
+                  value={id}
+                  checked={chosenId === id}
+                  disabled={!open}
+                  onChange={() => choose(id)}
+                />
+                <span className="effect-style__swatch" style={swatch} aria-hidden="true" />
+                <span className="effect-style__text">
+                  <strong>{style.name}</strong>
+                  <span>{style.description}</span>
+                  {!open && style.unlock && (
+                    <span className="effect-style__lock">Locked. Unlock: {style.unlock}</span>
+                  )}
+                </span>
+              </label>
+              {!open && (
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() => preview(previewing === id ? null : id)}
+                >
+                  {previewing === id ? 'Stop previewing' : 'Preview'}
+                  <span className="visually-hidden"> {style.name}</span>
+                </button>
+              )}
+            </div>
           );
         })}
         {COMING_SOON_STYLES.map((style) => (
@@ -138,6 +152,10 @@ export function EffectStyleCard() {
           </label>
         ))}
       </fieldset>
+      <p role="status" className="effect-styles__preview">
+        {previewing &&
+          `You are looking at ${EFFECT_STYLES[previewing].name}. Unlock it: ${EFFECT_STYLES[previewing].unlock}.`}
+      </p>
       <p className="secondary-text">
         How rewards, combos and celebrations look. Change it whenever you like. Saved on this
         device.

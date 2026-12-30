@@ -2,8 +2,10 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } f
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../../components/Button';
+import { useWorn } from '../../rewards/wear/worn';
 import { PipFigure, type PipPose } from './PipFigure';
 import { nextIdle } from './idle';
+import { useIsPip, usePipMood } from './mood';
 import { REACTION_POSE_MS, usePipReaction } from './reactions';
 import { lookFor, outfitFor } from './outfits';
 
@@ -48,7 +50,11 @@ export function PipHomeButton({
   env = browserEnv,
 }: PipHomeButtonProps) {
   const navigate = useNavigate();
+  const { pipOutfit } = useWorn();
   const [pose, setPose] = useState<PipPose>('rest');
+  // PL13: a page that is loading, or that broke, asks him to hold a pose.
+  const mood = usePipMood();
+  useIsPip();
   const [alive, setAlive] = useState(false);
   const [asking, setAsking] = useState(false);
   const [look] = useState(() => lookFor(today()));
@@ -144,7 +150,13 @@ export function PipHomeButton({
         aria-label="Home"
         onClick={() => (inLesson ? setAsking(true) : goHome())}
       >
-        <PipFigure outfit={outfitFor(subjectId)} look={look} pose={pose} alive={alive} />
+        <PipFigure
+          outfit={outfitFor(subjectId)}
+          look={look}
+          pose={mood ?? pose}
+          alive={alive && !mood}
+          worn={pipOutfit}
+        />
       </button>
       {asking && (
         <LeaveDialog

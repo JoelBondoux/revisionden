@@ -35,7 +35,9 @@ for (const [width, height] of [
   [390, 844],
   [320, 640],
 ] as const) {
-  test(`the notice, hello from Pip, one question, then Home, at ${width}px`, async ({ page }) => {
+  test(`the notice, hello from Pip, one question, a look, then Home, at ${width}px`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width, height });
     await seedApp(page, 'pupil');
     await page.route('**/v1/student/learn/progress', (r) => r.fulfill({ json: progress(0) }));
@@ -63,6 +65,9 @@ for (const [width, height] of [
         },
       }),
     );
+    await page.route('**/v1/student/rewards/effect-styles', (r) =>
+      r.fulfill({ json: { unlocked: ['sticker-book', 'pop-burst'] } }),
+    );
     await page.goto('/welcome/privacy');
     await expect(page.getByRole('heading', { name: 'The short version' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Read the rest here' })).toBeVisible();
@@ -76,6 +81,16 @@ for (const [width, height] of [
     await page.getByText('Option B').click();
     await page.getByRole('button', { name: 'Check' }).click();
     await page.getByRole('button', { name: 'Finish' }).click();
+    // PL9: the looks from that first right answer, tried on the page itself.
+    await expect(page.getByRole('heading', { level: 1, name: 'Pick your look' })).toBeVisible();
+    await page.getByText('Pop Burst', { exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-effect-style', 'pop-burst');
+    if (height === 844)
+      await expect(page.getByRole('button', { name: 'Keep Pop Burst' })).toBeInViewport({
+        ratio: 1,
+      });
+    await accessible(page);
+    await page.getByRole('button', { name: 'Keep Pop Burst' }).click();
     await expect(page).toHaveURL(/\/home$/);
   });
 }
@@ -98,4 +113,26 @@ test('Home welcomes someone back on one phone screen, with an easy start', async
   await accessible(page);
   const tall = await page.evaluate(() => document.documentElement.scrollHeight);
   expect(tall).toBeLessThanOrEqual(844);
+});
+
+test('any locked look can be previewed from Settings, and says so (PL9)', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await seedApp(page, 'pupil');
+  await page.route('**/v1/student/rewards/effect-styles', (r) =>
+    r.fulfill({ json: { unlocked: [] } }),
+  );
+  await page.goto('/settings/look-and-sound');
+  await page.getByRole('button', { name: 'Preview Comic Pop' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-effect-style', 'comic-pop');
+  const said = page.getByText('You are looking at Comic Pop.');
+  await expect(said).toBeInViewport({ ratio: 1 });
+  // In view and not behind the bottom bar.
+  const [line, bar] = await Promise.all([
+    said.boundingBox(),
+    page.getByRole('link', { name: 'Home', exact: true }).boundingBox(),
+  ]);
+  expect(line!.y + line!.height).toBeLessThanOrEqual(bar!.y);
+  await accessible(page);
+  await page.getByRole('button', { name: 'Stop previewing Comic Pop' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-effect-style', 'doodle-diary');
 });

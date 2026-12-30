@@ -443,3 +443,49 @@
 .math-text {
   cursor: pointer;
 }
+
+/* PL13: the shape of a page that is on its way. It waits a moment, so a quick load never flashes. */
+.loading__shape {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.loading__shape i {
+  height: 72px;
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  opacity: 0.08;
+}
+
+.loading__shape i:first-child {
+  width: 60%;
+  height: 32px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading__shape {
+    animation: loading-in 200ms ease-out 250ms backwards;
+  }
+
+  .loading__shape i {
+    animation: loading-breathe var(--motion-pulse) ease-in-out infinite;
+  }
+}
+
+@keyframes loading-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes loading-breathe {
+  50% {
+    opacity: 0.04;
+  }
+}
+
+.pip-says-so {
+  width: fit-content;
+  margin-block: var(--space-2);
+}

@@ -1,4 +1,5 @@
 import {
+  comboTier,
   MAX_CONFETTI,
   MAX_PARTICLES,
   burstParticles,
@@ -6,7 +7,6 @@ import {
   confettiPieces,
   nextCombo,
   pastDailyCap,
-  pipLine,
   rollValue,
   showsComboBadge,
   starsForSet,
@@ -98,31 +98,9 @@ describe('combo', () => {
   });
 });
 
-describe('Pip lines', () => {
-  it('warms up on the first question', () => {
-    expect(pipLine({ index: 0, total: 5, combo: 0 })).toMatch(/warm-up/i);
-  });
-
-  it('cheers a combo', () => {
-    expect(pipLine({ index: 2, total: 5, combo: 3 })).toMatch(/3 in a row/);
-  });
-
-  it('calls out the last question', () => {
-    expect(pipLine({ index: 4, total: 5, combo: 4 })).toMatch(/last one/i);
-  });
-
-  // PL4: "Finish strong!" came up on question 2, before the lesson had started.
-  it('does not call the end of the warm-up the last question', () => {
-    const line = pipLine({ index: 1, total: 2, combo: 0, recall: true });
-    expect(line).toBe('One more, then your lesson.');
-  });
-
-  it('is encouraging, never a fail word', () => {
-    for (let index = 0; index < 5; index += 1) {
-      for (const combo of [0, 1, 2, 5]) {
-        expect(pipLine({ index, total: 5, combo })).not.toMatch(/fail|lose|lost|wrong/i);
-      }
-    }
+describe('combo tiers', () => {
+  it('step up at 3, 5 and 10', () => {
+    expect([0, 2, 3, 4, 5, 9, 10, 40].map(comboTier)).toEqual([0, 0, 3, 3, 5, 5, 10, 10]);
   });
 });
 

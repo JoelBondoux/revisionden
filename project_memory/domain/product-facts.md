@@ -2899,6 +2899,23 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   Home; it can be skipped. Until three topics are tried Home offers the starting test as "Show Pip
   what you know". **Welcome back:** after 7 days without an answer Home offers an easy
   three-question start, with no mention of time away or a lost streak. (PL7)
+- **Match-ups:** an ordinary one-topic lesson opens with three of its own questions to match to
+  their answers, when a fair three exists. Marked as usual for usual XP, but at half weight for
+  mastery. Not in unit challenges, subject lessons, the 5-a-day, tests or the welcome-back mission.
+  (PL8)
+- **Looks:** the first right answer unlocks Sticker Book and Pop Burst, and the student picks there
+  and then. Any locked look can be previewed from Settings. (PL9)
+- **Wearing rewards:** every catalogue item is drawn. The Rewards page is a shelf to put things on
+  from, and the prize box has "Wear it now". What is worn is kept on the device only
+  (`revisionden.worn.<student id>`). My stats opens with one thing that got better. (PL10)
+- **Lesson shape:** prizes are named when won and opened together at the end of the lesson, or on
+  the next page after leaving early (replaces F4). The last question is marked "Final question". Pip
+  has about 60 lines (`juice/pip/lines.ts`). (PL11)
+- **Big monitors:** from 1600 px Home shows the map beside the mission, and a lesson has Pip at the
+  left of the question and the avatar and combo at the right. From 2200 px everything is about a
+  third larger. (PL12)
+- **Waiting and errors:** the one Pip on the page holds a pose while it loads, breaks or has no
+  connection. Parent pages keep the plain words. (PL13)
 
 ## Rewards progression
 
@@ -3573,9 +3590,9 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   `apps/web/src/features/juice/styles/registry.ts`; one stylesheet per style, scoped to
   `:root[data-effect-style='<id>']`. Chosen per device in `localStorage` key
   `revisionden.effectStyle` (cookies and storage policy 1.7); a style that is not unlocked falls
-  back to Doodle Diary. Unlock ladder (owner, 2026-11-26; J10b): Sticker Book `level-3`, Pop Burst
-  `level-5`, Garden Grow `subject-topics-5`, Starlight `topics-mastered-10`, Comic Pop `level-20`,
-  Pixel Arcade `level-40`, added as `effectStyle` items by `withEffectStyles`
+  back to Doodle Diary. Unlock ladder (J10b, shortened by PL9, owner 2026-12-30): Sticker Book and Pop
+  Burst `secret-first-light`, Garden Grow `subject-topics-5`, Starlight `topics-mastered-10`, Comic Pop
+  `level-6`, Pixel Arcade `level-10` (looks earned on the old ladder are kept), added as `effectStyle` items by `withEffectStyles`
   (`packages/core/src/catalogue/effect-styles.ts`). All seven built (J10c, J10d): Doodle Diary (default), Sticker Book, Pop
   Burst, Garden Grow, Starlight, Comic Pop, Pixel Arcade. Unlocked list:
   `GET /v1/student/rewards/effect-styles`, loaded by `EffectStyleRoute` inside the router: never on `/help` or `/parent/help`, again whenever the picker opens, and retried on the next screen after a failed load (J10e). Picker: Settings → Effect style (students only), with

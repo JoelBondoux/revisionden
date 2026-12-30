@@ -152,17 +152,25 @@ formula and its assumptions. Summary of what is built:
 - Newly earned rewards arrive in a prize box (J17). It only appears after the rewards are earned,
   holds exactly those and shows each one's reason, so it is never a mystery box or a random draw.
 - Avatar items only unlock from the reward that locks them; locked items are refused when saving.
-- Effect styles (J10b, owner decision 2026-11-26): the ladder is Sticker Book at level 3, Pop
-  Burst at level 5, Garden Grow at 5 topics mastered in a subject, Starlight at 10 topics
-  mastered, Comic Pop at level 20 and Pixel Arcade at level 40, each on an existing reward (table
-  in `REWARDS.md`). Styles are never bought, never random and never tied to a streak. Doodle Diary
+- Effect styles (J10b, owner decision 2026-11-26; ladder shortened by PL9, owner decision
+  2026-12-30): Sticker Book and Pop Burst with the first right answer, Comic Pop at level 6,
+  Pixel Arcade at level 10, Garden Grow at 5 topics mastered in a subject and Starlight at 10
+  topics mastered, each on an existing reward (table in `REWARDS.md`). A look earned on the old
+  ladder is kept. A new student picks between the looks they have after their first question. Any
+  locked look can be previewed on the page from Settings; a preview unlocks and saves nothing and
+  ends on leaving the page. Styles are never bought, never random and never tied to a streak. Doodle Diary
   is the free default (J10d). The child chooses in Settings
   → Effect style.
-- Rewards are celebrated where they are earned (workstream F4, product owner via lead,
-  2026-11-25): an answer or a finished flashcard session saves any new reward once and shows
-  "New reward: …" with the reward sound on that screen (the starting test waits for its results
-  screen). Those rewards are not shown again as "New!" on the Rewards page; the Rewards page
-  announces only rewards first seen there (for example the starting-test milestone).
+- Rewards are named where they are earned and opened at the end (PL11, owner decision 2026-12-30;
+  replaces F4's "celebrated where they are earned", 2026-11-25): an answer that wins a reward says
+  at once "You won …. Open it at the end." The end of the lesson has one button, "Open your prize",
+  for everything won in it, warm-up and match-up included. Leaving early, or not opening them,
+  loses nothing: the box opens on the next page outside a lesson. A finished flashcard session and
+  the starting test's results screen show the box as before. Those rewards are not shown again as
+  "New!" on the Rewards page, which announces only rewards first seen there.
+- A lesson has a shape (PL11): a warm-up when there is one, a match-up when there is one, the
+  questions, and a last one marked **Final question**. The mark is a signpost only: it is worth the
+  same XP. The easy question added after a wrong last answer is not marked as another final one.
 - Implemented: `packages/core/src/rewards.ts`, `levels.ts`, `chapters.ts`, `reward-xp.ts`,
   `reward-stats.ts`, `rewards-schemas.ts`; API `apps/api/src/routes/rewards.ts`.
 - Parent-set reward met (workstream H2): the parent gets one notification per reward on each of
@@ -688,6 +696,27 @@ with a check constraint). It appears in the family data download. Existing enrol
   empty for these subjects.
 - Implemented: `packages/core/src/learning.ts`, `apps/api/src/routes/learn.ts`,
   `apps/api/src/routes/flashcards.ts`.
+
+## Match-ups in ordinary lessons (PL8, owner decision 2026-12-30)
+
+An ordinary one-topic lesson opens with a puzzle: three of its own questions and their three
+answers, to be matched. This changes the earlier rule that a lesson's puzzle is never marked and
+earns nothing; the interactive steps below keep that rule.
+
+- **No new content.** The questions, answers, explanations and marking are the items' own, so only
+  questions that may be served appear. No separate approval is needed.
+- **Marked by the API** like any answer: usual XP, combo, review ladder and wrong-answer flashcard.
+  Choosing from three is easier than recalling, so each counts at half weight for mastery, like a
+  retry. Its time is not judged. A miss does not come back as a retry in the same lesson.
+- **Fair sets only** (`apps/api/src/learning/match-up.ts`): numbers with numbers, words with the
+  same number of words, each answer right for one question only. Answers are in size or alphabet
+  order. Units are shown only when all three match. No pictures, programs, warm-ups or long text.
+- **Same length lesson:** the three come out of the lesson's questions and are not asked again. At
+  least two ordinary questions stay.
+- **Not** in unit challenges, subject lessons, the 5-a-day, tests, the quick welcome-back mission or
+  a lesson that already opens with another puzzle. A topic with no fair three opens as before (today
+  that is about two thirds of topics, mostly in the sciences, whose questions are longer).
+- Tap a question, tap its answer. No dragging, no clock, and any answer can be moved until Check.
 
 ## Interactive lesson pilot (workstream W8, owner decision 2026-11-26)
 
@@ -1286,8 +1315,10 @@ Mockups: screens 19 (student) and 20 (parent).
 
 ### Student: My stats (`/progress`, from "My progress" on the Me page)
 
-On a phone the panel scrolls into view above the bottom bar when it opens and on each step
-(F7b), instantly under reduced motion.
+- Opens with one thing that got better (PL10): the subject that rose most, or else more answers
+  right. Never time, XP or number of questions, and nothing at all when nothing rose.
+  On a phone the panel scrolls into view above the bottom bar when it opens and on each step
+  (F7b), instantly under reduced motion.
 
 - Period toggle: **Week** (Monday to Sunday, UK time), **Term** (weeks of the current term),
   **Year** (school year, September to August).

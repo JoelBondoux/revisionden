@@ -1,11 +1,13 @@
 import { Link, Navigate } from 'react-router-dom';
-import { useEffect, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { CardsDue, TopicMap } from '@revisionden/core';
 import { useApi } from '../../api/ApiContext';
 import { LoadingOrError } from '../../api/LoadingOrError';
 import { useApiResource } from '../../api/useApiResource';
 import { CardsIcon, FlameIcon, StarIcon } from '../../components/icons';
 import { LinkButton, TextLink } from '../../components/links';
+import { Toast } from '../../components/Toast';
+import { useWide } from '../../layout/useWide';
 import { InstallRow } from '../../map/InstallRow';
 import { useStudent } from '../../session/StudentContext';
 import { useDailyApi } from '../daily/dailyApi';
@@ -23,6 +25,23 @@ import './home.css';
  * spots to fix, the friends league rank where there is one, and this week's days towards the
  * reward.
  */
+
+// Only a big monitor shows it here, so nobody else downloads it with Home.
+const WigglyMap = lazy(() => import('../../map/WigglyMap').then((m) => ({ default: m.WigglyMap })));
+
+/** PL12: on a big monitor, the map itself beside the mission. */
+function HomeMap({ map }: { map: TopicMap }) {
+  const [toast, setToast] = useState<string | null>(null);
+  const dismiss = useCallback(() => setToast(null), []);
+  return (
+    <div className="home-column home-map">
+      <Suspense fallback={null}>
+        <WigglyMap key={map.subjectId} map={map} onLocked={setToast} />
+      </Suspense>
+      {toast && <Toast message={toast} onDismiss={dismiss} />}
+    </div>
+  );
+}
 
 const whole = (n: number) => String(Math.round(n));
 
@@ -181,6 +200,7 @@ function HomeBody({
   fiveADay: { answered: number; total: number } | null;
   cards: CardsDue | null;
 }) {
+  const withMap = useWide() && map.status !== 'coming_soon';
   const smashed = map.dailyGoalXp > 0 && map.xpToday >= map.dailyGoalXp;
   const weak = weakSpots(map);
   const back = map.welcomeBack;
@@ -206,7 +226,7 @@ function HomeBody({
   // Pip, the Home button, dresses for this subject too.
   useEffect(() => setPipSubject(subject), [subject]);
   return (
-    <div className="home-columns">
+    <div className={withMap ? 'home-columns home-columns--map' : 'home-columns'}>
       <div className="home-column">
         <section className="home-hero" aria-label="Where you stand">
           {level ? (
@@ -443,6 +463,7 @@ function HomeBody({
           </>
         )}
       </div>
+      {withMap && <HomeMap map={map} />}
     </div>
   );
 }

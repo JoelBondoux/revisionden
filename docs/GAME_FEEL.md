@@ -32,7 +32,8 @@
 - **Wrong answer:** small horizontal shake (0.4 s), the right option is highlighted, soft low tone.
   No red flashes, no "fail" words.
 - **Combo:** from 2 right in a row a "COMBO ×n" badge pops in; the chime rises a step per combo
-  (up to 6). A wrong answer quietly resets it.
+  (up to 6). A wrong answer quietly resets it. The badge steps up in size and edge at 3, 5 and 10,
+  and Pip has a line for each (PL11).
 - **Progress bar:** glowing fill with a springy overshoot.
 - **Buttons:** chunky with a bottom edge, press-down on tap; the main call to action
   pulses gently and has a moving shine. A pressed button only sinks (at most 3px down, or down
@@ -53,7 +54,10 @@
   time." A slow right answer adds "Nice one. That took a little while, so it'll come back
   another day to make it stick." Same sounds as any answer; no penalty or fail words, retries
   can build a combo, and a lesson always ends on a success.
-- **Pip the fox** reacts with a short line (warm-up, combo, last question).
+- **Pip the fox** has about 60 short lines, each tied to what just happened: start, warm-up,
+  steady, right, not right, helped, a comeback, 3, 5 and 10 in a row, and the last question
+  (PL11, `juice/pip/lines.ts`). A test holds the house rules: short, and never blame, hurry,
+  comparison, streak talk or a nudge to do more. A new line goes in the list for its moment.
 - **Reward reveals** use U's tiered reward sounds with a matching visual tier (common to
   legendary). A reveal always shows exactly what was earned and why: no mystery boxes.
 - **Prize box (J17):** rewards earned by an answer or a flashcard session arrive in the den prize
@@ -67,6 +71,29 @@
   applies to the answers in order. Combos never span sessions. A wrong recall check answer
   ("Remember this?", Q4) never resets the combo; a right one still adds to it. All daily caps and healthy limits
   still apply.
+
+## Waiting and when things break (PL13)
+
+- The one Pip on the page (the Home button) holds a pose; a second Pip is never drawn. (Page not
+  found has no top bar, so it draws him itself.) A page asks
+  with `useSetPipMood` (`juice/pip/mood.ts`): looking about while it loads, head on one side for an
+  error or a missing page, a nap with no connection.
+- Loading shows the page's shape under the word "Loading…", after a quarter of a second.
+- An error is never the child's fault, and says so in Pip's words. With no connection he says
+  everything finished is safe. Pages without Pip (parents) keep the plain words.
+- With reduced motion the poses are stills and nothing pulses. `e2e/tests/waiting-and-errors.spec.ts`.
+
+## Big monitors (PL12)
+
+From 1600 px wide the app uses the room instead of centring a phone's column.
+
+- **Home** has three columns, with the topic map itself beside the mission (`useWide`, loaded only
+  there). Everywhere else the map stays one tap away.
+- **Lessons** keep the question in the middle. Pip, larger, and his line stand at its left; the
+  student's avatar and the combo at its right. Placement only: the reading and tab order does not
+  change, and there is still one Pip. Check follows the question.
+- From 2200 px everything is about a third larger, on top of the reader's own text size.
+- `e2e/tests/big-screens.spec.ts` checks 1920 × 1080 (light) and 2560 × 1440 (dark), with axe.
 
 ## Links (J7, owner request 2026-11-25)
 
@@ -171,10 +198,10 @@ tab say so to screen readers.
   (combo badge, stars, bursts, confetti, "+XP"), the Home screen (topic map) and Rewards. The
   owner picked **Doodle Diary** as the free default (J10d). The other styles unlock through normal
   progress on the owner's ladder, never by buying (J10b, `docs/REWARDS.md` "Effect styles"):
-  Sticker Book at level 3, Pop Burst at level 5, Garden Grow at
-  5 topics mastered in a subject, Starlight at 10 topics mastered, Comic Pop at level 20 and Pixel
-  Arcade at level 40. The child picks in Settings → Effect style, where
-  locked styles show a three-colour preview and "Locked. Unlock: …". More styles may follow once
+  Sticker Book and Pop Burst with the first right answer, Comic Pop at level 6, Pixel Arcade at
+  level 10, Garden Grow at 5 topics mastered in a subject and Starlight at 10 topics mastered
+  (PL9). The child picks after their first question or in Settings → Effect style, where locked
+  styles say "Locked. Unlock: …" and have a one-tap Preview on the page itself. More styles may follow once
   the owner has reviewed them.
 - **Full looks (J15s, owner direction 2026-11-26).** The owner, trying styles on dev: "When I
   change theme only the Today box on the Map page changes." Each style is now a full look for the

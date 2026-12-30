@@ -5,7 +5,7 @@ import { rewards } from '@revisionden/db';
 import { createTestContext, type TestContext } from './test/helpers';
 
 // J10b: which effect styles a student has unlocked, worked out from their earned rewards
-// (Pop Burst with the level 5 reward, Starlight with 10 topics mastered). Sticker Book is
+// (Comic Pop with the level 6 reward, Starlight with 10 topics mastered). Doodle Diary is
 // everyone's default, so it is never listed.
 let t: TestContext;
 
@@ -33,11 +33,11 @@ describe('effect styles a student has unlocked', () => {
     const { studentId, headers } = await t.familyStudent('es_some');
     await t.db.insert(rewards).values([
       { studentId, rewardId: 'level-4' },
-      { studentId, rewardId: 'level-5' },
+      { studentId, rewardId: 'level-6' },
     ]);
-    expect(await styles(headers)).toEqual({ unlocked: ['pop-burst'] });
+    expect(await styles(headers)).toEqual({ unlocked: ['comic-pop'] });
     await t.db.insert(rewards).values({ studentId, rewardId: 'topics-mastered-10' });
-    expect(await styles(headers)).toEqual({ unlocked: ['pop-burst', 'starlight'] });
+    expect(await styles(headers)).toEqual({ unlocked: ['starlight', 'comic-pop'] });
   });
 
   it('never lists tester styles outside development: a locked style stays locked', async () => {

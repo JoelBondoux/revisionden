@@ -33,6 +33,23 @@ describe('Home', () => {
     expect(DEFAULT_STUDENT_PAGE).toBe('/home');
   });
 
+  // PL12: a big monitor has room for the map beside the mission; anywhere else it stays a tap away.
+  it('shows the map too on a big monitor, and only there', async () => {
+    const small = renderRoute('/home');
+    await screen.findByRole('list', { name: "Today's goals" });
+    expect(screen.queryByRole('region', { name: 'Your path' })).not.toBeInTheDocument();
+    small.unmount();
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(min-width: 1600px)',
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    renderRoute('/home');
+    expect(await screen.findByRole('region', { name: 'Your path' })).toBeInTheDocument();
+    expect(document.querySelectorAll('.pip-figure')).toHaveLength(1);
+    vi.unstubAllGlobals();
+  });
+
   it('shows Pip once, as the Home button, with or without a level', async () => {
     renderRoute('/home');
     await screen.findByRole('list', { name: "Today's goals" });

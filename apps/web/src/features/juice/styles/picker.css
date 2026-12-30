@@ -7,6 +7,34 @@
   border: 0;
 }
 
+.effect-style-row {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.effect-style-row > .chip {
+  justify-self: end;
+}
+
+/* In view wherever the child is in the list, so a preview is never mistaken for their own look. */
+.effect-styles__preview:not(:empty) {
+  position: sticky;
+  z-index: 1;
+  /* Clear of the bottom bar. */
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.effect-styles__preview:empty {
+  margin: 0;
+}
+
 .effect-style {
   display: grid;
   grid-template-columns: auto auto 1fr;

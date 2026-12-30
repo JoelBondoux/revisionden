@@ -30,6 +30,25 @@
   }
 }
 
+/* PL12: on a big monitor the map sits beside the mission (useWide shows it there only). */
+@media (min-width: 1600px) {
+  .app-main:has(.home-map) {
+    max-width: 1360px;
+    margin-left: max(216px, calc((100vw - 1360px) / 2));
+  }
+
+  .home-columns--map {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr);
+  }
+}
+
+@media (min-width: 2200px) {
+  .app-main:has(.home-map) {
+    max-width: 1800px;
+    margin-left: max(280px, calc((100vw - 1800px) / 2));
+  }
+}
+
 .home-hero {
   display: flex;
   flex-wrap: wrap;

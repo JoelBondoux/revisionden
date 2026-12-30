@@ -11,16 +11,17 @@ const reward = (id: string) => REWARDS.find((r) => r.id === id)!;
 describe('effect style rewards', () => {
   it("follows the owner's ladder, spread across the years, each on a reward that already exists", () => {
     const ladder: [string, string, unknown][] = [
-      ['sticker-book', 'level-3', { kind: 'stat', stat: 'level', atLeast: 3 }],
-      ['pop-burst', 'level-5', { kind: 'stat', stat: 'level', atLeast: 5 }],
+      // PL9: two looks to choose between in the first session.
+      ['sticker-book', 'secret-first-light', { kind: 'stat', stat: 'correctAnswers', atLeast: 1 }],
+      ['pop-burst', 'secret-first-light', { kind: 'stat', stat: 'correctAnswers', atLeast: 1 }],
       [
         'garden-grow',
         'subject-topics-5',
         { kind: 'stat', stat: 'bestSubjectTopicsMastered', atLeast: 5 },
       ],
       ['starlight', 'topics-mastered-10', { kind: 'stat', stat: 'topicsMastered', atLeast: 10 }],
-      ['comic-pop', 'level-20', { kind: 'stat', stat: 'level', atLeast: 20 }],
-      ['pixel-arcade', 'level-40', { kind: 'stat', stat: 'level', atLeast: 40 }],
+      ['comic-pop', 'level-6', { kind: 'stat', stat: 'level', atLeast: 6 }],
+      ['pixel-arcade', 'level-10', { kind: 'stat', stat: 'level', atLeast: 10 }],
       // J16 (U7, owner-approved 2026-11-26): three styles unlocked together by the starting test.
       ['petal-glow', 'starting-test', { kind: 'stat', stat: 'startingTestsCompleted', atLeast: 1 }],
       [
@@ -57,17 +58,26 @@ describe('effect style rewards', () => {
 
   it('lists the styles a child has unlocked from their earned rewards, in ladder order', () => {
     expect(effectStylesFor([])).toEqual([]);
-    expect(effectStylesFor(['level-2', 'level-5'])).toEqual(['pop-burst']);
+    expect(effectStylesFor(['level-2', 'level-6'])).toEqual(['comic-pop']);
     expect(effectStylesFor(['starting-test'])).toEqual([
       'petal-glow',
       'turbo-drive',
       'rainbow-parade',
     ]);
-    expect(effectStylesFor(['topics-mastered-10', 'level-5', 'level-3', 'nope'])).toEqual([
+    expect(effectStylesFor(['topics-mastered-10', 'secret-first-light', 'nope'])).toEqual([
       'sticker-book',
       'pop-burst',
       'starlight',
     ]);
+  });
+
+  it('keeps a look earned on the old ladder (PL9): nothing is taken away', () => {
+    expect(effectStylesFor(['level-3'])).toEqual(['sticker-book']);
+    expect(effectStylesFor(['level-3', 'level-5', 'secret-first-light'])).toEqual([
+      'sticker-book',
+      'pop-burst',
+    ]);
+    expect(effectStylesFor(['level-20', 'level-40'])).toEqual(['comic-pop', 'pixel-arcade']);
   });
 
   it('is a reward item the API accepts', () => {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ComponentType } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAvatarMotion } from '../features/avatar/motion';
+import { useWorn } from '../features/rewards/wear/worn';
 import { FramedAvatar } from '../features/juice/pip/FramedAvatar';
 import { CardsIcon, HomeIcon, MapIcon, PapersIcon, PlanIcon, PersonIcon } from './icons';
 
@@ -70,6 +71,7 @@ export function BottomNav({ cardsDue = 0, avatarCode, somethingNew = false }: Bo
   const meActive = isMePage(pathname);
   // J15b-2: the avatar idles in its ring (still with reduced motion).
   const { props: avatarMotion } = useAvatarMotion();
+  const worn = useWorn();
   return (
     <nav ref={nav} className="main-nav" aria-label="Main">
       <ul className="main-nav__list">
@@ -119,6 +121,7 @@ export function BottomNav({ cardsDue = 0, avatarCode, somethingNew = false }: Bo
                     code={avatarCode}
                     motion={avatarMotion.motion}
                     motionKey={avatarMotion.motionKey}
+                    worn={worn}
                   />
                 </span>
               ) : (

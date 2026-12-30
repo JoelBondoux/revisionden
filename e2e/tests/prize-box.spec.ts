@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { WCAG_TAGS, axeWhenSettled } from './support/axe';
+import { seedApp } from './support/seed';
 
 /**
  * J17: a right answer bursts the style's particles, and a reward arrives in the prize box. The
@@ -26,7 +27,7 @@ const streak = {
   target: 7,
 };
 
-async function lessonWithReward(page: Page, rewards = [streak]) {
+async function lessonWithReward(page: Page, rewards = [streak], leave = false) {
   await page.addInitScript(
     (id) => window.localStorage.setItem('revisionden.studentId', id),
     STUDENT_ID,
@@ -61,6 +62,14 @@ async function lessonWithReward(page: Page, rewards = [streak]) {
   await page.goto('/learn/topic/demo-topic');
   await page.getByLabel('Your answer').fill('demo');
   await page.getByRole('button', { name: 'Check' }).click();
+  // PL11: said at once, opened at the end of the lesson.
+  await expect(page.getByRole('status', { name: 'New rewards' })).toContainText('at the end');
+  if (leave) {
+    await page.getByRole('link', { name: 'Leave lesson' }).click();
+    return;
+  }
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await page.getByRole('button', { name: /^Open your/ }).click();
 }
 
 test('a reward arrives in the prize box: tap to open, see why, then Collect', async ({ page }) => {
@@ -102,6 +111,17 @@ for (const count of [3, 6]) {
     expect(Math.max(...bottoms)).toBeLessThanOrEqual(box.y);
   });
 }
+
+test('leaving early loses nothing: the box opens on the next page, once', async ({ page }) => {
+  await seedApp(page, 'pupil');
+  await lessonWithReward(page, [streak], true);
+  const box = page.getByRole('dialog');
+  await expect(box.getByRole('heading', { name: 'A prize box!' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(box).toBeHidden();
+  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
 
 test('Escape closes the prize box', async ({ page }) => {
   await lessonWithReward(page);
