@@ -41,6 +41,15 @@ export const rewardsHandlers: RequestHandler[] = [
       ],
     }),
   ),
+  http.get('*/v1/student/rewards/den', () =>
+    HttpResponse.json({
+      topics: ['Fractions', 'Percentages', 'Forces', 'Cells'].map((title, i) => ({
+        topicId: `den-${i}`,
+        title,
+        subject: ['Maths', 'Maths', 'Physics', 'Biology'][i],
+      })),
+    }),
+  ),
   http.get('*/v1/student/rewards/title', () => HttpResponse.json(title)),
   http.put('*/v1/student/rewards/title', async ({ request }) => {
     const parsed = TitleChoiceSchema.safeParse(await request.json());

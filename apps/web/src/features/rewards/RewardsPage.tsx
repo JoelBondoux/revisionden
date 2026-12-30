@@ -1,9 +1,10 @@
 import { useEffect, useMemo } from 'react';
+import { HomeIcon } from '../../components/icons';
 import { defaultBaseUrl } from '../../api/ApiContext';
 import { ApiError } from '../../api/client';
 import { LoadingOrError } from '../../api/LoadingOrError';
 import { useApiResource } from '../../api/useApiResource';
-import { Card, Pill, ProgressBar } from '../../components';
+import { Card, LinkButton, Pill, ProgressBar } from '../../components';
 import { useMyAvatar } from '../me/MyAvatarContext';
 import { itemWords, longDate, RarityPill } from './parts';
 import { RewardSound } from '../sound';
@@ -39,6 +40,9 @@ export function RewardsScreen({ api }: { api: RewardsApi }) {
   return (
     <div className="stack rewards">
       <h1>My rewards</h1>
+      <LinkButton to="/den" variant="secondary" icon={<HomeIcon />}>
+        Pip&apos;s den
+      </LinkButton>
       {newlyEarned.length + metFromHome.length > 0 && (
         <div role="status" className="rewards__new">
           <RewardSound rewards={newlyEarned} />

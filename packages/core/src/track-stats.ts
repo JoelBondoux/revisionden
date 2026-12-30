@@ -60,3 +60,19 @@ export type PracticeKind = (typeof PRACTICE_KINDS)[number];
 export function practiceKindsTried(used: Partial<Record<PracticeKind, boolean>>): number {
   return PRACTICE_KINDS.filter((kind) => used[kind]).length;
 }
+
+/**
+ * Topics in the order they first reached mastery (PL16, Pip's den). Once in, always in: a later
+ * drop in mastery never takes one out.
+ */
+export function topicsEverMastered(answers: readonly TopicAnswer[]): string[] {
+  const seen = new Map<string, TopicAnswer[]>();
+  const mastered: string[] = [];
+  for (const answer of [...answers].sort((a, b) => a.at - b.at)) {
+    if (mastered.includes(answer.topicId)) continue;
+    const latest = [...(seen.get(answer.topicId) ?? []), answer].slice(-MASTERY_WINDOW);
+    seen.set(answer.topicId, latest);
+    if (topicMastery(latest, answer.at) >= STRONG_TOPIC_MASTERY) mastered.push(answer.topicId);
+  }
+  return mastered;
+}

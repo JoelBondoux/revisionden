@@ -2,11 +2,13 @@ import { ApiError, failureRef } from '../../api/client';
 import type { ZodType } from 'zod';
 import type { TitleApi } from './TitlePicker';
 import {
+  DenSchema,
   maskIdsInPath,
   ParentRewardSchema,
   StudentRewardsResponseSchema,
   StudentTitleResponseSchema,
   type CreateParentRewardRequest,
+  type Den,
   type ParentReward,
   type StudentRewardsResponse,
   type UpdateParentRewardRequest,
@@ -15,6 +17,8 @@ import {
 export interface RewardsApi extends TitleApi {
   /** The signed-in student's rewards (saves anything newly earned). */
   getMyRewards(): Promise<StudentRewardsResponse>;
+  /** What the student's topics have brought to Pip's den (PL16). */
+  getMyDen(): Promise<Den>;
   /** A child's rewards, for their parent. */
   getChildRewards(studentId: string): Promise<StudentRewardsResponse>;
   addParentReward(studentId: string, body: CreateParentRewardRequest): Promise<ParentReward>;
@@ -74,6 +78,7 @@ export function createRewardsApi(options: {
 
   return {
     getMyRewards: () => read(StudentRewardsResponseSchema, 'v1/student/rewards'),
+    getMyDen: () => read(DenSchema, 'v1/student/rewards/den'),
     getMyTitle: () => read(StudentTitleResponseSchema, 'v1/student/rewards/title'),
     setMyTitle: (choice) =>
       read(StudentTitleResponseSchema, 'v1/student/rewards/title', {

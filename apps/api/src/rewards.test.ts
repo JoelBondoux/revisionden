@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import {
   CHAPTER_STEP_XP,
+  DenSchema,
   ParentRewardSchema,
   ParentRewardsResponseSchema,
   StudentRewardsResponseSchema,
@@ -471,6 +472,27 @@ describe('hidden tracks and secret achievements', () => {
     );
     const view = await studentRewards(headers);
     expect(view.newlyEarned.map((r) => r.id)).toContain('comeback-kid-1');
+  });
+
+  it("furnishes Pip's den with topics mastered, and never takes one away (PL16)", async () => {
+    const { studentId, headers } = await t.familyStudent('r_den');
+    const den = async () => {
+      const res = await t.app.request('/v1/student/rewards/den', { headers });
+      expect(res.status).toBe(200);
+      return DenSchema.parse(await res.json());
+    };
+    expect(await den()).toEqual({ topics: [] });
+    const at = (minute: number) => `2026-11-24T09:${String(minute).padStart(2, '0')}:00Z`;
+    const minutes = (from: number) => Array.from({ length: 20 }, (_, i) => at(from + i));
+    await answers(studentId, minutes(0));
+    const furnished = { topics: [{ topicId: 'r-topic', title: 'T', subject: 'Maths' }] };
+    expect(await den()).toEqual(furnished);
+    await answers(studentId, minutes(30), 0, false);
+    expect(await den()).toEqual(furnished);
+    // Another student sees only their own.
+    const other = await t.familyStudent('r_den_other');
+    const res = await t.app.request('/v1/student/rewards/den', { headers: other.headers });
+    expect(await res.json()).toEqual({ topics: [] });
   });
 
   it('does not count flashcard self-ratings towards Comeback Kid (they never change mastery)', async () => {

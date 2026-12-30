@@ -169,6 +169,12 @@ export const StudentRewardsResponseSchema = z.object({
 });
 export type StudentRewardsResponse = z.infer<typeof StudentRewardsResponseSchema>;
 
+/** PL16: what is in Pip's den, one thing for each topic the student has ever mastered, in order. */
+export const DenSchema = z.object({
+  topics: z.array(z.object({ topicId: z.string(), title: z.string(), subject: z.string() })),
+});
+export type Den = z.infer<typeof DenSchema>;
+
 export function parentRewardProgress(
   target: ParentRewardTarget,
   stats: Partial<RewardStats>,

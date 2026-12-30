@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import type { RewardsApi } from './rewardsApi';
 import { RewardsScreen } from './RewardsPage';
@@ -12,13 +13,19 @@ function fakeApi(over: Partial<RewardsApi> = {}): RewardsApi {
     markGiven: async () => cinemaTrip,
     removeParentReward: async () => undefined,
     updateParentReward: async () => cinemaTrip,
+    getMyDen: async () => ({ topics: [] }),
     getMyTitle: async () => sampleTitle,
     setMyTitle: async () => sampleTitle,
     ...over,
   };
 }
 
-const show = (api: RewardsApi) => render(<RewardsScreen api={api} />);
+const show = (api: RewardsApi) =>
+  render(
+    <MemoryRouter>
+      <RewardsScreen api={api} />
+    </MemoryRouter>,
+  );
 
 describe('Student rewards screen', () => {
   it('shows the two-part title card with the nickname', async () => {
