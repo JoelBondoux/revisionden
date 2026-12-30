@@ -1224,7 +1224,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and no map while the subject is coming soon, even when its topic tree is already loaded (W35).
 - Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
   ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
-  then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
+  then **Maths: tests and practice** (PL1), which opens the subject's own page
+  (`/learn/subject/:id`) once the subject has questions, then **Add or change subjects**, which
+  opens the map's subject picker. On the subject's own page a topic with no mastery yet is marked
+  **New**, never "Weak spot". The choice is kept on the
   device per student (`localStorage` `revisionden.subject.<studentId>`) and shared by Home and the
   map; a subject the student no longer takes falls back to the API default. Cards' deck is not
   split by subject, so switching there changes only what Home and Learn show. Picker and sheet
@@ -2865,6 +2868,44 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - The `revisionden` environment can also reach the three Neon database hosts and the six
   revisionden.com hosts (added for workstream G, to run migrations and check the live sites).
 
+## Play changes (PL, owner decision 2026-12-30)
+
+Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md`.
+
+- **Subject mastery badges** (50%, 75%, Subject master) count every topic of the student's course,
+  tried or not. Left out: Higher-only topics for a Foundation pupil and separate-only ones for a
+  Combined pupil. Badges given under the old rule are kept. (PL2)
+- **Home wording:** a streak of 0 is not shown, unseen cards are "new cards", "Fix these" waits
+  until a topic is tried, and the mission says Start or Continue. The next mission moves on from the
+  topic practised last today until tomorrow, unless it is a weak spot or the only one left. A
+  5-a-day made after a lesson leaves out questions answered that day, so it can be shorter than 5.
+  (PL3)
+- **Lesson fit:** a lesson has one progress bar (the daily goal shows at the end). Check and
+  Continue stay at the bottom of a lesson or starting test; on Cards, Show answer and the ratings
+  stay above the nav. (PL4)
+- **No subjects:** adding a child in the app asks for at least one subject (the API still accepts
+  none); such a student sees "Pick your first subject" on Home and the map. Reward reasons are in
+  plain English. (PL5)
+- **Lesson complete** says when the lesson reached a level, mastered a topic or unlocked a look.
+  Next mission and Done for today are equal in size. Learn mode answers carry optional `level` and
+  `topic`. (PL6)
+- **First run:** avatar, privacy notice (short version first), one real question with Pip, then
+  Home; it can be skipped. Until three topics are tried Home offers the starting test as "Show Pip
+  what you know". **Welcome back:** after 7 days without an answer Home offers an easy
+  three-question start, with no mention of time away or a lost streak. (PL7)
+- **Match-ups:** an ordinary one-topic lesson opens with three of its own questions to match to
+  their answers, when a fair three exists. Marked as usual for usual XP, but at half weight for
+  mastery. Not in unit challenges, subject lessons, the 5-a-day, tests or the welcome-back mission.
+  (PL8)
+- **Looks:** the first right answer unlocks Sticker Book and Pop Burst, and the student picks there
+  and then. Any locked look can be previewed from Settings. (PL9)
+- **Wearing rewards:** every catalogue item is drawn. The Rewards page is a shelf to put things on
+  from, and the prize box has "Wear it now". What is worn is kept on the device only
+  (`revisionden.worn.<student id>`). My stats opens with one thing that got better. (PL10)
+- **Lesson shape:** prizes are named when won and opened together at the end of the lesson, or on
+  the next page after leaving early (replaces F4). The last question is marked "Final question". Pip
+  has about 60 lines (`juice/pip/lines.ts`). (PL11)
+
 ## Rewards progression
 
 - Rewards span five years (Year 9 to Year 13): levels 1–100 plus prestige, a themed track per school
@@ -3536,9 +3577,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `apps/web/src/features/juice/styles/registry.ts`; one stylesheet per style, scoped to
   `:root[data-effect-style='<id>']`. Chosen per device in `localStorage` key
   `revisionden.effectStyle` (cookies and storage policy 1.7); a style that is not unlocked falls
-  back to Doodle Diary. Unlock ladder (owner, 2026-11-26; J10b): Sticker Book `level-3`, Pop Burst
-  `level-5`, Garden Grow `subject-topics-5`, Starlight `topics-mastered-10`, Comic Pop `level-20`,
-  Pixel Arcade `level-40`, added as `effectStyle` items by `withEffectStyles`
+  back to Doodle Diary. Unlock ladder (J10b, shortened by PL9, owner 2026-12-30): Sticker Book and Pop
+  Burst `secret-first-light`, Garden Grow `subject-topics-5`, Starlight `topics-mastered-10`, Comic Pop
+  `level-6`, Pixel Arcade `level-10` (looks earned on the old ladder are kept), added as `effectStyle` items by `withEffectStyles`
   (`packages/core/src/catalogue/effect-styles.ts`). All seven built (J10c, J10d): Doodle Diary (default), Sticker Book, Pop
   Burst, Garden Grow, Starlight, Comic Pop, Pixel Arcade. Unlocked list:
   `GET /v1/student/rewards/effect-styles`, loaded by `EffectStyleRoute` inside the router: never on `/help` or `/parent/help`, again whenever the picker opens, and retried on the next screen after a failed load (J10e). Picker: Settings → Effect style (students only), with
