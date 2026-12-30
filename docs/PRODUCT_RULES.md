@@ -2144,6 +2144,9 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   same day). On screens where the student does something, the main task fits on one screen
   without scrolling, at 390 × 844 with default text: the question or card, the answer input, and
   the primary button. The primary action is always in view (for example a sticky action bar).
+  PL4 measures it with questions as long as real ones (`e2e/tests/lesson-fit.spec.ts`): Check and
+  Continue stay at the bottom of a lesson or starting test, and Show answer and the ratings stay
+  above the bottom nav on Cards.
   Secondary detail sits behind a tap (expand, sheet or tab).
   - Covered: the lesson and question player, flashcards (including Explain), the starting test,
     the daily 5-a-day and recall, the map, Plan, the papers chooser, set complete and reward

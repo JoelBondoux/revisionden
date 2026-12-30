@@ -44,12 +44,15 @@ export function TopicLessonPage() {
   const api = useLearnApi();
   const lesson = useApiResource(() => api.getLesson({ topicId }), [api, topicId]);
   if (lesson.status !== 'ready') return <LoadingOrError resource={lesson} />;
+  const learnFirst = <LearnItFirst links={checkedLinksFor(learnLinksByTopic, topicId)} />;
+  const empty = lesson.data.items.length === 0;
   return (
     <>
-      <LearnItFirst links={checkedLinksFor(learnLinksByTopic, topicId)} />
+      {empty && learnFirst}
       <RecallGate topicId={topicId}>
         <LessonPlayer
           key={topicId}
+          aside={empty ? undefined : learnFirst}
           title={lesson.data.items[0]?.topicTitle ?? 'Lesson'}
           moveCards={lesson.data.moveCards}
           linePlotter={lesson.data.linePlotter}

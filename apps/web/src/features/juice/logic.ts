@@ -92,12 +92,16 @@ export function pipLine({
   index,
   total,
   combo,
+  recall = false,
 }: {
   index: number;
   total: number;
   combo: number;
+  /** The warm-up before a lesson (PL4): its last question is not the last of the lesson. */
+  recall?: boolean;
 }): string {
-  if (total > 1 && index === total - 1) return 'Last one. Finish strong!';
+  if (total > 1 && index === total - 1)
+    return recall ? 'One more, then your lesson.' : 'Last one. Finish strong!';
   if (showsComboBadge(combo)) return `${combo} in a row! Keep it going.`;
   if (index === 0) return "Warm-up! Let's go.";
   return 'Nice and steady. You’ve got this.';

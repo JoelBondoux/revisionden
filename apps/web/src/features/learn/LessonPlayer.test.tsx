@@ -45,10 +45,8 @@ describe('Lesson player', () => {
     const box = await feedback();
     expect(box).toHaveTextContent('Correct!');
     expect(box).toHaveTextContent('+10 XP');
-    expect(screen.getByRole('progressbar', { name: 'Daily goal' })).toHaveAttribute(
-      'aria-valuetext',
-      '40 of 50 XP',
-    );
+    // PL4: one progress bar in a lesson; the daily goal is at the end.
+    expect(screen.queryByRole('progressbar', { name: 'Daily goal' })).not.toBeInTheDocument();
   });
 
   it('moves focus to the feedback, then to the next question, so the keyboard is never lost', async () => {

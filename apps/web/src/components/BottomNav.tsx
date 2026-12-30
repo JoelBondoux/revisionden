@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import { useEffect, useRef, type ComponentType } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAvatarMotion } from '../features/avatar/motion';
 import { FramedAvatar } from '../features/juice/pip/FramedAvatar';
@@ -41,17 +41,37 @@ interface BottomNavProps {
   somethingNew?: boolean;
 }
 
+/** PL4: says how tall the bar is, so buttons kept at the bottom of a page sit above it. */
+function useNavHeight() {
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = nav.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const root = document.documentElement;
+    const watch = new ResizeObserver(() =>
+      root.style.setProperty('--main-nav-height', `${el.offsetHeight}px`),
+    );
+    watch.observe(el);
+    return () => {
+      watch.disconnect();
+      root.style.removeProperty('--main-nav-height');
+    };
+  }, []);
+  return nav;
+}
+
 /** Main navigation: a bottom bar on phones, a side rail on tablets and desktops (via CSS). */
 /** Me covers Settings and Progress (and anything under them): both live on the Me page. */
 const isMePage = (pathname: string) => /^\/(settings|progress)(\/|$)/.test(pathname);
 
 export function BottomNav({ cardsDue = 0, avatarCode, somethingNew = false }: BottomNavProps) {
+  const nav = useNavHeight();
   const { pathname } = useLocation();
   const meActive = isMePage(pathname);
   // J15b-2: the avatar idles in its ring (still with reduced motion).
   const { props: avatarMotion } = useAvatarMotion();
   return (
-    <nav className="main-nav" aria-label="Main">
+    <nav ref={nav} className="main-nav" aria-label="Main">
       <ul className="main-nav__list">
         {navItems.map(({ to, label, Icon }) => {
           const badge = to === '/cards' && cardsDue > 0 ? cardsDue : null;

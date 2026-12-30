@@ -111,6 +111,12 @@ describe('Pip lines', () => {
     expect(pipLine({ index: 4, total: 5, combo: 4 })).toMatch(/last one/i);
   });
 
+  // PL4: "Finish strong!" came up on question 2, before the lesson had started.
+  it('does not call the end of the warm-up the last question', () => {
+    const line = pipLine({ index: 1, total: 2, combo: 0, recall: true });
+    expect(line).toBe('One more, then your lesson.');
+  });
+
   it('is encouraging, never a fail word', () => {
     for (let index = 0; index < 5; index += 1) {
       for (const combo of [0, 1, 2, 5]) {
