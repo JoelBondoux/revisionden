@@ -1,0 +1,345 @@
+[
+  {
+    "id": "gcse-physics-3-4-2-0101",
+    "topic": "gcse-physics-3-4-2",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
+    "expected_seconds": 45,
+    "prompt": "What does a horizontal line on a distance-time graph show?",
+    "options": [
+      "The object is moving at a constant speed.",
+      "The object is speeding up.",
+      "The object is slowing down.",
+      "The object is not moving."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Does the distance change as time passes?",
+    "explanation": "A horizontal line shows that the distance is not changing, so the object is not moving.",
+    "relies_on": ["gcse-physics-result-reading-motion-graphs"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:11:19Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:10Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-2-0102",
+    "topic": "gcse-physics-3-4-2",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
+    "expected_seconds": 60,
+    "prompt": "On a velocity-time graph, the line is horizontal at 12 m/s. Is the object not moving, moving at a constant velocity, or accelerating?",
+    "answer": {
+      "accepted": [
+        "moving at a constant velocity",
+        "moving at constant velocity",
+        "constant velocity",
+        "a constant velocity",
+        "at a constant velocity",
+        "at constant velocity",
+        "it is moving at a constant velocity",
+        "it's moving at a constant velocity",
+        "it’s moving at a constant velocity",
+        "it is moving at constant velocity",
+        "moving with constant velocity",
+        "moving with a constant velocity",
+        "it has a constant velocity",
+        "the velocity is constant",
+        "constant speed",
+        "at a constant speed",
+        "moving at a constant speed",
+        "it is moving at a constant speed",
+        "steady speed",
+        "at a steady speed",
+        "steady velocity",
+        "moving at a steady speed"
+      ]
+    },
+    "marks": 1,
+    "hint": "Read the velocity from the graph at a few different times. Does it change?",
+    "explanation": "The velocity is 12 m/s at every moment, so the object is moving at a constant velocity. Its acceleration is zero.",
+    "relies_on": ["gcse-physics-result-reading-motion-graphs"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:11:19Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:10Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-2-0103",
+    "topic": "gcse-physics-3-4-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
+    "expected_seconds": 90,
+    "prompt": "A straight line on a distance-time graph passes through the points (2 s, 10 m) and (6 s, 34 m). Calculate the speed. Give your answer in metres per second (m/s).",
+    "answer": {
+      "value": "6",
+      "unit": "m/s"
+    },
+    "verify": {
+      "expression": "(34-10)/(6-2)"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for (34 − 10) ÷ (6 − 2)", "A1 for 6"],
+    "hint": "The speed is the gradient of the line. Find the change in distance and the change in time.",
+    "explanation": "The speed is the gradient of the line. The distance changes by 34 − 10 = 24 m in a time of 6 − 2 = 4 s, so the speed is 24 ÷ 4 = 6 m/s.",
+    "relies_on": ["gcse-physics-result-reading-motion-graphs"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:11:19Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T11:11:19Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:10Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-2-0104",
+    "topic": "gcse-physics-3-4-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
+    "expected_seconds": 90,
+    "prompt": "The line on a velocity-time graph is straight. It shows a velocity of 4 m/s at 0 s and 19 m/s at 5 s. Calculate the acceleration. Give your answer in metres per second squared (m/s²).",
+    "answer": {
+      "value": "3",
+      "unit": "m/s²"
+    },
+    "verify": {
+      "expression": "(19-4)/5"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for (19 − 4) ÷ 5", "A1 for 3"],
+    "hint": "The acceleration is the gradient of the line.",
+    "explanation": "Acceleration = change in velocity ÷ time. The velocity changes by 19 − 4 = 15 m/s in 5 s, so the acceleration is 15 ÷ 5 = 3 m/s².",
+    "relies_on": ["gcse-physics-result-reading-motion-graphs", "gcse-physics-result-acceleration"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "acceleration = change in velocity ÷ time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:11:19Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T11:11:19Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:10Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-2-0105",
+    "topic": "gcse-physics-3-4-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
+    "expected_seconds": 60,
+    "prompt": "A distance-time graph has a line that curves upwards and gets steeper. What is happening to the object?",
+    "options": [
+      "Its speed is increasing.",
+      "Its speed is decreasing.",
+      "It is moving at a steady speed.",
+      "It is moving back to the start."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The gradient of the line is the speed. How is the gradient changing?",
+    "explanation": "The gradient of a distance-time graph is the speed. The line gets steeper, so the speed is increasing.",
+    "relies_on": ["gcse-physics-result-reading-motion-graphs"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:11:19Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:10Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

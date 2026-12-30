@@ -1,0 +1,213 @@
+[
+  {
+    "id": "gcse-physics-5-1-1-0101",
+    "topic": "gcse-physics-5-1-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-5-1-1-lp-light-as-a-wave",
+    "expected_seconds": 45,
+    "prompt": "Light, radio waves and X-rays all belong to the same family of waves. What are the waves in this family called?",
+    "answer": {
+      "accepted": [
+        "electromagnetic waves",
+        "electromagnetic",
+        "it is electromagnetic",
+        "it's electromagnetic",
+        "it’s electromagnetic",
+        "it is electromagnetic waves",
+        "it's electromagnetic waves",
+        "it’s electromagnetic waves",
+        "an electromagnetic wave",
+        "it is an electromagnetic wave",
+        "it's an electromagnetic wave",
+        "it’s an electromagnetic wave",
+        "electromagnetic wave",
+        "the electromagnetic spectrum",
+        "electromagnetic spectrum",
+        "they are electromagnetic waves",
+        "they are electromagnetic",
+        "EM",
+        "EM waves",
+        "EM wave",
+        "an EM wave",
+        "the EM spectrum",
+        "EM spectrum",
+        "electro-magnetic waves",
+        "electro-magnetic",
+        "electro magnetic waves",
+        "electro magnetic",
+        "electromagnetic radiation",
+        "EM radiation"
+      ]
+    },
+    "marks": 1,
+    "hint": "The name joins two words, about electricity and magnets.",
+    "explanation": "Light, radio waves and X-rays are all electromagnetic waves.",
+    "relies_on": ["gcse-physics-result-light-as-a-wave"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "recall that light is an electromagnetic wave",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:10:23Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:06Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-1-1-0102",
+    "topic": "gcse-physics-5-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-1-1-lp-light-as-a-wave",
+    "expected_seconds": 75,
+    "prompt": "Space is almost a vacuum. Why can light from the Sun travel through it when sound cannot?",
+    "options": [
+      "Light has a much longer wavelength than sound.",
+      "Light is carried through space by tiny particles of air.",
+      "Light does not need a material to travel through.",
+      "Light is a louder and stronger type of sound wave."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "What does sound need that is missing in a vacuum?",
+    "explanation": "Light is an electromagnetic wave, so it does not need a material to travel through. Sound is caused by vibrating particles, so it cannot travel through a vacuum.",
+    "relies_on": ["gcse-physics-result-light-as-a-wave"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "recall that light is an electromagnetic wave",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:10:23Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:06Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-1-1-0103",
+    "topic": "gcse-physics-5-1-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-5-1-1-lp-light-as-a-wave",
+    "expected_seconds": 45,
+    "prompt": "Sound waves in air are longitudinal. Is light a longitudinal wave or a transverse wave?",
+    "answer": {
+      "accepted": [
+        "transverse",
+        "it is transverse",
+        "it's transverse",
+        "it’s transverse",
+        "a transverse wave",
+        "it is a transverse wave",
+        "it's a transverse wave",
+        "it’s a transverse wave",
+        "transverse wave",
+        "transverse waves",
+        "they are transverse",
+        "light is transverse"
+      ]
+    },
+    "marks": 1,
+    "hint": "The oscillations in a light wave are at right angles to the direction in which it travels.",
+    "explanation": "Light is an electromagnetic wave, and all electromagnetic waves are transverse.",
+    "relies_on": ["gcse-physics-result-light-as-a-wave"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 38)",
+        "quote": "recall that light is an electromagnetic wave",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:10:23Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:06Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

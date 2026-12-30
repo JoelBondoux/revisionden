@@ -1,0 +1,227 @@
+[
+  {
+    "id": "gcse-physics-4-3-2-0101",
+    "topic": "gcse-physics-4-3-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-4-3-2-lp-sound-changing-medium",
+    "expected_seconds": 45,
+    "prompt": "A sound wave passes from air into water. What happens to its frequency?",
+    "answer": {
+      "accepted": [
+        "stays the same",
+        "the same",
+        "it is the same",
+        "it's the same",
+        "it’s the same",
+        "unchanged",
+        "it is unchanged",
+        "it's unchanged",
+        "it’s unchanged",
+        "constant",
+        "it is constant",
+        "it's constant",
+        "it’s constant",
+        "doesn't change",
+        "doesn’t change",
+        "stay the same",
+        "it stays the same",
+        "no change",
+        "it does not change",
+        "it doesn't change",
+        "it doesn’t change",
+        "does not change",
+        "same",
+        "remains the same",
+        "it remains the same",
+        "nothing",
+        "stays the same frequency"
+      ]
+    },
+    "marks": 1,
+    "hint": "Every wave that leaves the air each second must enter the water.",
+    "explanation": "The frequency of a wave does not change when it passes into another medium. Its speed and wavelength change.",
+    "relies_on": ["gcse-physics-result-sound-changing-medium"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "show how changes in velocity, frequency and wavelength, in transmission of sound waves from one medium to another, are inter-related (1c, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:09:27Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:01Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-3-2-0102",
+    "topic": "gcse-physics-4-3-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-4-3-2-lp-sound-changing-medium",
+    "expected_seconds": 120,
+    "prompt": "In air, a sound wave has a frequency of 500 Hz and a speed of 340 m/s. The wave passes into water, where its speed is 1500 m/s. Calculate the wavelength of the wave in the water. Give your answer in metres (m).",
+    "answer": {
+      "value": "3",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "1500/500"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for using the same frequency, 500 Hz, in the water",
+      "M1 for 1500 ÷ 500",
+      "A1 for 3"
+    ],
+    "hint": "Which of the three quantities does not change when the wave enters the water?",
+    "explanation": "The frequency is still 500 Hz in the water. Using wave speed = frequency × wavelength, the wavelength is 1500 ÷ 500 = 3 m in the water.",
+    "relies_on": ["gcse-physics-result-sound-changing-medium", "gcse-physics-result-wave-speed"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.3.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "show how changes in velocity, frequency and wavelength, in transmission of sound waves from one medium to another, are inter-related (1c, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "wave speed = frequency x wavelength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:09:27Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T11:09:27Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:01Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-4-3-2-0103",
+    "topic": "gcse-physics-4-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-4-3-2-lp-sound-changing-medium",
+    "expected_seconds": 75,
+    "prompt": "The speed of a sound wave becomes four times as large when it passes into another material. What happens to its wavelength?",
+    "options": [
+      "It becomes four times as long.",
+      "It becomes a quarter as long.",
+      "It stays exactly the same length.",
+      "It becomes sixteen times as long."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The frequency does not change. Use wave speed = frequency × wavelength.",
+    "explanation": "The frequency stays the same, and wave speed = frequency × wavelength. So when the speed is four times as large, the wavelength is four times as long.",
+    "relies_on": ["gcse-physics-result-sound-changing-medium"],
+    "source_ref": "DfE GCSE physics subject content DfE-P4.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Waves in matter (page 38)",
+        "quote": "show how changes in velocity, frequency and wavelength, in transmission of sound waves from one medium to another, are inter-related (1c, 3c).",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:09:27Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:26:01Z",
+          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]
