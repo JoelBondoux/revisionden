@@ -1,0 +1,236 @@
+[
+  {
+    "id": "gcse-physics-5-6-1-0101",
+    "topic": "gcse-physics-5-6-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-6-1-lp-frequency-and-wavelength",
+    "expected_seconds": 90,
+    "prompt": "A radio wave has a frequency of 100 000 000 Hz. It travels at 300 000 000 m/s. Calculate its wavelength. Give your answer in metres (m).",
+    "answer": {
+      "value": "3",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "300000000/100000000"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 300 000 000 ÷ 100 000 000", "A1 for 3"],
+    "hint": "Use wave speed = frequency × wavelength.",
+    "explanation": "Wave speed = frequency × wavelength, so the wavelength is 300 000 000 ÷ 100 000 000 = 3 m for this wave.",
+    "relies_on": ["gcse-physics-result-wave-speed"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.6.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "apply the relationships between frequency and wavelength across the electromagnetic spectrum: (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "wave speed = frequency x wavelength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:22:22Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The answer follows from the figures in the question and the equation in relies_on."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:22:22Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-6-1-0102",
+    "topic": "gcse-physics-5-6-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-5-6-1-lp-frequency-and-wavelength",
+    "expected_seconds": 120,
+    "prompt": "The wavelength of a radio wave is 1.5 m. It travels at 300 000 000 m/s. Calculate its frequency in megahertz (MHz). 1 MHz = 1 000 000 Hz.",
+    "answer": {
+      "value": "200",
+      "unit": "MHz"
+    },
+    "verify": {
+      "expression": "300000000/1.5/1000000"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 300 000 000 ÷ 1.5",
+      "M1 for 200 000 000, or for dividing by 1 000 000",
+      "A1 for 200"
+    ],
+    "hint": "Use wave speed = frequency × wavelength to find the frequency in hertz. Then change it to megahertz.",
+    "explanation": "The frequency is 300 000 000 ÷ 1.5 = 200 000 000 Hz, using wave speed = frequency × wavelength. In megahertz, this is 200 000 000 ÷ 1 000 000 = 200 MHz.",
+    "relies_on": ["gcse-physics-result-wave-speed"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.6.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "apply the relationships between frequency and wavelength across the electromagnetic spectrum: (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "wave speed = frequency x wavelength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:22:22Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The answer follows from the figures in the question and the equation in relies_on."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:22:22Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-6-1-0103",
+    "topic": "gcse-physics-5-6-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-5-6-1-lp-frequency-and-wavelength",
+    "expected_seconds": 60,
+    "prompt": "All electromagnetic waves travel at the same speed in a vacuum. As their frequency increases, what happens to their wavelength?",
+    "answer": {
+      "accepted": [
+        "decreasing",
+        "it is decreasing",
+        "it's decreasing",
+        "it’s decreasing",
+        "shorter",
+        "it is shorter",
+        "it's shorter",
+        "it’s shorter",
+        "smaller",
+        "it is smaller",
+        "it's smaller",
+        "it’s smaller",
+        "decreases",
+        "it decreases",
+        "decrease",
+        "gets shorter",
+        "it gets shorter",
+        "becomes shorter",
+        "it becomes shorter",
+        "gets smaller",
+        "it gets smaller",
+        "goes down",
+        "it goes down",
+        "falls",
+        "it falls",
+        "reduces",
+        "it reduces",
+        "the wavelength decreases",
+        "the wavelength gets shorter"
+      ]
+    },
+    "marks": 1,
+    "hint": "Frequency × wavelength must always give the same speed.",
+    "explanation": "Wave speed = frequency × wavelength. The speed is the same for all the waves, so a higher frequency means a shorter wavelength.",
+    "relies_on": ["gcse-physics-result-wave-speed", "gcse-physics-result-light-as-a-wave"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.6.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "apply the relationships between frequency and wavelength across the electromagnetic spectrum: (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "wave speed = frequency x wavelength",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:22:22Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

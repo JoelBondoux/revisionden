@@ -1,0 +1,180 @@
+[
+  {
+    "id": "gcse-physics-5-2-3-0101",
+    "topic": "gcse-physics-5-2-3",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-5-2-3-lp-radiation-from-atoms-and-nuclei",
+    "expected_seconds": 45,
+    "prompt": "Which type of electromagnetic wave can be emitted when a change happens in the nucleus of an atom?",
+    "answer": {
+      "accepted": [
+        "gamma rays",
+        "it is gamma rays",
+        "it's gamma rays",
+        "it’s gamma rays",
+        "gamma",
+        "it is gamma",
+        "it's gamma",
+        "it’s gamma",
+        "gamma radiation",
+        "it is gamma radiation",
+        "it's gamma radiation",
+        "it’s gamma radiation",
+        "gamma-rays",
+        "it is gamma-rays",
+        "it's gamma-rays",
+        "it’s gamma-rays",
+        "a gamma ray",
+        "it is a gamma ray",
+        "it's a gamma ray",
+        "it’s a gamma ray",
+        "gamma ray",
+        "gamma-ray",
+        "gamma waves",
+        "they are gamma rays",
+        "γ",
+        "γ rays",
+        "gammas"
+      ]
+    },
+    "marks": 1,
+    "hint": "It has the highest frequencies in the electromagnetic spectrum.",
+    "explanation": "Changes in the nucleus of an atom can emit gamma rays.",
+    "relies_on": ["gcse-physics-result-radiation-from-atoms-and-nuclei"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "recall that changes in atoms and nuclei can also generate and absorb radiations over a wide frequency range",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:22:22Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-2-3-0102",
+    "topic": "gcse-physics-5-2-3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-5-2-3-lp-radiation-from-atoms-and-nuclei",
+    "expected_seconds": 75,
+    "prompt": "A gas in a tube glows and emits visible light. Which change in its atoms produces the light?",
+    "options": [
+      "Electrons move to lower energy levels.",
+      "Protons leave the nuclei of the atoms.",
+      "Neutrons change into protons and electrons.",
+      "Atoms split into two smaller atoms."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Visible light does not come from a change in the nucleus.",
+    "explanation": "When an electron moves to a lower energy level, the atom can emit an electromagnetic wave, such as visible light.",
+    "relies_on": ["gcse-physics-result-radiation-from-atoms-and-nuclei"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "recall that changes in atoms and nuclei can also generate and absorb radiations over a wide frequency range",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:22:22Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-5-2-3-0103",
+    "topic": "gcse-physics-5-2-3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-5-2-3-lp-radiation-from-atoms-and-nuclei",
+    "expected_seconds": 90,
+    "prompt": "Gamma rays have much higher frequencies than visible light. What does this tell you about the changes that produce them?",
+    "options": [
+      "They happen in much larger atoms.",
+      "They involve much more energy.",
+      "They take a much longer time.",
+      "They happen only at high temperatures."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "How is the frequency of the radiation linked to the size of the energy change?",
+    "explanation": "A bigger change in energy gives radiation with a higher frequency. Changes in a nucleus usually involve much more energy than changes in the outer electrons of an atom.",
+    "relies_on": ["gcse-physics-result-radiation-from-atoms-and-nuclei"],
+    "source_ref": "DfE GCSE physics subject content DfE-P5.2.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Light and electromagnetic waves (page 39)",
+        "quote": "recall that changes in atoms and nuclei can also generate and absorb radiations over a wide frequency range",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:22:22Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

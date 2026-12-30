@@ -517,6 +517,54 @@ questions.
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
 
+## Physics set: light and the spectrum
+
+**15 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/light-and-the-spectrum/`:
+DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3), 5.6.1 (3), 5.6.2 (3, separate Physics only). They cover
+topics that had no understanding questions.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (pages 38 and 39) but
+  does not state them: `gcse-physics-result-light-as-a-wave`,
+  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
+  `gcse-physics-result-drawing-ray-diagrams`. All are drafts until the owner approves the exact words.
+  Thirteen of the 15 questions rest on them. The ray diagram questions describe each drawing in words, so no
+  question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: light and the spectrum
+
+**15 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/light-and-the-spectrum/`:
+DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3), 5.6.1 (3), 5.6.2 (3, separate Physics only). They cover
+topics that had no understanding questions.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (pages 38 and 39) but
+  does not state them: `gcse-physics-result-light-as-a-wave`,
+  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
+  `gcse-physics-result-drawing-ray-diagrams`. All are drafts until the owner approves the exact words.
+  Thirteen of the 15 questions rest on them. The ray diagram questions describe each drawing in words, so no
+  question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
+## Physics set: light and the spectrum
+
+**15 draft items, written by hand (2026-12-30)**, in `content/items/gcse-physics/light-and-the-spectrum/`:
+DfE-P5.1.1 (3), 5.2.1 (3, Higher only), 5.2.3 (3), 5.6.1 (3), 5.6.2 (3, separate Physics only). They cover
+topics that had no understanding questions.
+
+- **Four new definition results** (decision 0008), because the DfE names these ideas (pages 38 and 39) but
+  does not state them: `gcse-physics-result-light-as-a-wave`,
+  `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
+  `gcse-physics-result-drawing-ray-diagrams`. All are drafts until the owner approves the exact words.
+  Thirteen of the 15 questions rest on them. The ray diagram questions describe each drawing in words, so no
+  question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics understanding questions: energy transfers
 
 **Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in

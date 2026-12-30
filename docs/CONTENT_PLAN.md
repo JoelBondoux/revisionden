@@ -322,6 +322,15 @@ waves at boundaries. They rest on four further draft definitions.
 `content/items/gcse-physics/waves-at-boundaries/` holds 13 more draft physics understanding questions, on
 waves at boundaries. They rest on four further draft definitions.
 
+`content/items/gcse-physics/light-and-the-spectrum/` holds 15 more draft physics understanding questions, on
+light and the spectrum. They rest on four further draft definitions.
+
+`content/items/gcse-physics/light-and-the-spectrum/` holds 15 more draft physics understanding questions, on
+light and the spectrum. They rest on four further draft definitions.
+
+`content/items/gcse-physics/light-and-the-spectrum/` holds 15 more draft physics understanding questions, on
+light and the spectrum. They rest on four further draft definitions.
+
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).

@@ -3625,6 +3625,146 @@
       }
     },
     {
+      "id": "gcse-physics-result-light-as-a-wave",
+      "statement": "Light is an electromagnetic wave. Like all electromagnetic waves, it is transverse and does not need a material to travel through, so it can travel through a vacuum. In a vacuum, all electromagnetic waves travel at the same speed, about 300 000 000 m/s. Sound is not an electromagnetic wave. It is caused by vibrating particles, so it cannot travel through a vacuum.",
+      "ask": "What kind of wave is light?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 38)",
+          "quote": "recall that light is an electromagnetic wave",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:18:45Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that light is an electromagnetic wave (page 38) but does not say what this means. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-wavelength-and-materials",
+      "statement": "How well a material absorbs, transmits, refracts or reflects electromagnetic waves can depend on their wavelength. For example, a brick wall can transmit some radio waves but does not transmit visible light. When a wave passes into a material where it travels more slowly, its frequency stays the same and its wavelength becomes shorter. If the wave meets the boundary at an angle to the normal, it also changes direction. This is refraction. In glass, violet light travels slightly more slowly than red light, so violet light changes direction more. This is why a prism can split white light into colours.",
+      "ask": "How does wavelength affect what a material does to electromagnetic waves?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "recall that different substances may absorb, transmit, refract, or reflect these waves in ways that vary with wavelength; explain how some effects are related to differences in the velocity of the waves in different substances",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:18:45Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that these effects vary with wavelength (page 39) but does not give the explanation. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-radiation-from-atoms-and-nuclei",
+      "statement": "When electrons in an atom move between energy levels, the atom can emit or absorb electromagnetic waves such as visible light, ultra-violet waves and X-rays. Changes in the nucleus of an atom can emit gamma rays. A bigger change in energy gives radiation with a higher frequency. Changes in a nucleus usually involve much more energy than changes in the outer electrons of an atom, so gamma rays have much higher frequencies than visible light.",
+      "ask": "Which electromagnetic waves come from changes in atoms and nuclei?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "recall that changes in atoms and nuclei can also generate and absorb radiations over a wide frequency range",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:18:45Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that these changes generate and absorb radiation (page 39) but does not say which types. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-drawing-ray-diagrams",
+      "statement": "In a ray diagram, each ray is a straight line with an arrow that shows its direction. At the point where a ray meets a surface, draw the normal as a dashed line at right angles to the surface, and measure the angles from it. When a ray passes through a glass block with parallel sides, it bends towards the normal as it enters and away from the normal as it leaves. The ray that leaves is parallel to the ray that entered, but is shifted to one side.",
+      "ask": "How do you draw a ray diagram for reflection or refraction?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Light and electromagnetic waves (page 39)",
+          "quote": "construct two-dimensional ray diagrams to illustrate reflection and refraction (qualitative -equations not needed) (5a, 5b).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:18:45Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to construct these diagrams (page 39) but does not say how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",
