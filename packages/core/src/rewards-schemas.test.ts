@@ -95,8 +95,30 @@ describe('parentTargetLabel', () => {
       '50-day streak',
     );
     expect(parentTargetLabel({ kind: 'stat', stat: 'chapter2Xp', atLeast: 400 })).toBe(
-      '400 chapter 2 XP',
+      '400 XP in the Building Up chapter',
     );
+  });
+
+  // PL5: "1 right answers", "1 kinds of practice tried" and "12000 XP" were on students' screens.
+  it('reads as plain English for one and for many', () => {
+    const words = (stat: (typeof REWARD_STAT_KEYS)[number], atLeast: number) =>
+      parentTargetLabel({ kind: 'stat', stat, atLeast });
+    expect(words('correctAnswers', 1)).toBe('Your first right answer');
+    expect(words('correctAnswers', 2500)).toBe('2,500 right answers');
+    expect(words('practiceKindsTried', 1)).toBe('Trying 1 kind of practice');
+    expect(words('practiceKindsTried', 4)).toBe('Trying 4 kinds of practice');
+    expect(words('topicsMastered', 1)).toBe('1 topic mastered');
+    expect(words('flashcardsReviewed', 1)).toBe('1 flashcard reviewed');
+    expect(words('chapter3Xp', 12_000)).toBe('12,000 XP in the Exam Year chapter');
+  });
+
+  it('never says one of something as if it were many, nor leaves a big number bare', () => {
+    for (const stat of REWARD_STAT_KEYS) {
+      expect(parentTargetLabel({ kind: 'stat', stat, atLeast: 1 })).not.toMatch(
+        /\b1 (?:[a-z-]+ )*?(?:answers|topics|spots|days|friends|flashcards|subjects|types|kinds)\b/,
+      );
+      expect(parentTargetLabel({ kind: 'stat', stat, atLeast: 12_000 })).not.toMatch(/\d{4}/);
+    }
   });
 
   it('has words for every stat', () => {

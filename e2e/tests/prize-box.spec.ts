@@ -16,7 +16,17 @@ const item = {
   prompt: 'Demo question',
 };
 
-async function lessonWithReward(page: Page) {
+const streak = {
+  id: 'streak-7',
+  name: '7-day streak',
+  rarity: 'common',
+  items: [],
+  earned: true,
+  current: 7,
+  target: 7,
+};
+
+async function lessonWithReward(page: Page, rewards = [streak]) {
   await page.addInitScript(
     (id) => window.localStorage.setItem('revisionden.studentId', id),
     STUDENT_ID,
@@ -44,17 +54,7 @@ async function lessonWithReward(page: Page) {
         flashcardAdded: false,
         combo: 1,
         comboBonusXp: 0,
-        newlyEarned: [
-          {
-            id: 'streak-7',
-            name: '7-day streak',
-            rarity: 'common',
-            items: [],
-            earned: true,
-            current: 7,
-            target: 7,
-          },
-        ],
+        newlyEarned: rewards,
       },
     }),
   );
@@ -80,6 +80,28 @@ test('a reward arrives in the prize box: tap to open, see why, then Collect', as
   await expect(box).toBeHidden();
   await expect(page.getByRole('status', { name: 'New rewards' })).toContainText('7-day streak');
 });
+
+// PL5: from three rewards up, the cards lay over the box.
+for (const count of [3, 6]) {
+  test(`${count} prizes sit clear of the box and of Collect`, async ({ page }) => {
+    // Real catalogue ids, so each card has its reason, and names as long as real ones.
+    const ids = ['streak-7', 'correct-100', 'chapter-3-1', 'streak-30', 'correct-500', 'streak-14'];
+    const rewards = ids
+      .slice(0, count)
+      .map((id) => ({ ...streak, id, name: 'A long made-up reward name' }));
+    await lessonWithReward(page, rewards);
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Open the prize box' }).click();
+    await expect(dialog.getByRole('listitem')).toHaveCount(count);
+    const collect = dialog.getByRole('button', { name: 'Collect' });
+    await expect(collect).toBeInViewport({ ratio: 1 });
+    const bottoms = await dialog
+      .getByRole('listitem')
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().bottom));
+    const box = (await dialog.getByRole('button', { name: 'Prize box, open' }).boundingBox())!;
+    expect(Math.max(...bottoms)).toBeLessThanOrEqual(box.y);
+  });
+}
 
 test('Escape closes the prize box', async ({ page }) => {
   await lessonWithReward(page);

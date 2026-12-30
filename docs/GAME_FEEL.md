@@ -513,7 +513,8 @@ Ported from `docs/mockups/all-themes-pip.html` (`FX`, `burst`, `PRIZE_BOX`, `ope
 - **Prize box** (`apps/web/src/features/juice/prize/`): a native `<dialog>`. The den box (fox-ear
   knobs, star latch) drops in, wobbles three times with the wobble sound and small puffs (tap it
   to skip), bursts its lid open with the open sound, then each reward pops out one by one with its
-  kind, name and "For: …" reason, a step sound and a small burst. Then **Collect** (focused) and
+  kind, name and "For: …" reason in plain English (PL5: "2,500 right answers", chapters by name), a
+  step sound and a small burst. The cards sit above the box, never over it, however many there are. Then **Collect** (focused) and
   the reward's own tiered sound. Escape closes it; Tab stays inside; focus goes back where it was.
   With reduced motion it opens at once with the full list. The "New reward" line and **See your
   rewards** stay on the screen after Collect. The step sound is U8's three-step `prizeBox` sound (`nodePop` until it lands). Bursts

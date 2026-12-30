@@ -66,6 +66,7 @@ export function AddChildForm({
   const [triedToContinue, setTriedToContinue] = useState(false);
   const nicknameRef = useRef<HTMLInputElement>(null);
   const yearRef = useRef<HTMLFieldSetElement>(null);
+  const subjectsRef = useRef<HTMLDivElement>(null);
 
   const nicknameCheck = validateNickname(nickname);
   const nicknameError =
@@ -85,7 +86,17 @@ export function AddChildForm({
                 : NICKNAME_MESSAGES[nicknameCheck.reason],
           },
         ]),
-    ...(yearGroup === undefined ? [{ field: 'year' as const, text: 'Choose a school year' }] : []),
+    ...(yearGroup === undefined
+      ? [{ field: 'year' as const, text: 'Choose a school year' }]
+      : subjects.length === 0
+        ? [
+            {
+              // PL5: with none, the child's Home and map have nothing to show.
+              field: 'subjects' as const,
+              text: 'Choose at least one subject. You can change them later',
+            },
+          ]
+        : []),
   ];
   const levelSubjects = useMemo(() => (level ? subjectsForLevel(level) : []), [level]);
   // W36: Combined Science or the separate sciences, never both.
@@ -123,7 +134,9 @@ export function AddChildForm({
       const target =
         first === 'nickname'
           ? nicknameRef.current
-          : yearRef.current?.querySelector<HTMLElement>('[role="radio"]');
+          : first === 'year'
+            ? yearRef.current?.querySelector<HTMLElement>('[role="radio"]')
+            : subjectsRef.current?.querySelector<HTMLElement>('button');
       target?.scrollIntoView?.({ block: 'center' });
       target?.focus();
       return;
@@ -206,7 +219,7 @@ export function AddChildForm({
       </fieldset>
 
       {level && (
-        <div role="group" aria-label="Subjects" className="field">
+        <div role="group" aria-label="Subjects" className="field" ref={subjectsRef}>
           <span className="field__label">Subjects</span>
           <div className="chip-row">
             {levelSubjects.map((s) => (

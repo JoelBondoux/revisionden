@@ -43,10 +43,13 @@
 .prize-box__stage {
   position: relative;
   width: 100%;
-  min-height: 20rem;
-  display: grid;
-  align-content: start;
-  justify-items: center;
+  /* PL5: the box comes after the cards, never under them. */
+  min-height: max(20rem, var(--pz-rows, 1) * 6.75rem + 11rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
 }
 .prize-box__rewards {
   position: relative;
@@ -88,13 +91,10 @@
   color: #3d3858;
 }
 .prize-box__box {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.4rem;
+  flex: none;
   width: min(10.5rem, 100%);
   aspect-ratio: 1;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -124,6 +124,10 @@
   opacity: 0;
 }
 .prize-box__collect {
+  /* In reach however many cards there are. */
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
   min-height: 44px;
   padding: 0.4rem 1.4rem;
   border-radius: 999px;

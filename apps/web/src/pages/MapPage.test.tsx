@@ -402,3 +402,29 @@ describe("the level on the map's subject button", () => {
     expect(levelOf('GCSE')).toBe('GCSE');
   });
 });
+
+// PL5: this was "Something went wrong. It is not you, it is us" with a Try again that never worked.
+describe('a student with no subjects yet', () => {
+  it.each(['/map', '/home'])('says what to do on %s, not that something broke', async (path) => {
+    server.use(
+      http.get('*/v1/student/map', () =>
+        HttpResponse.json(
+          { error: { code: 'no_subject', message: 'Choose a subject first' } },
+          { status: 404 },
+        ),
+      ),
+    );
+    renderRoute(path);
+    expect(await screen.findByRole('heading', { name: 'Pick your first subject' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Choose a subject' })).toHaveAttribute(
+      'href',
+      '/settings#my-subjects',
+    );
+    expect(screen.getByRole('link', { name: 'Ask a parent' })).toHaveAttribute(
+      'href',
+      '/ask-a-parent',
+    );
+    expect(screen.queryByText(/Something went wrong/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
+  });
+});
