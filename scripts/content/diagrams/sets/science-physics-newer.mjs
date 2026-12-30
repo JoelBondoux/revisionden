@@ -125,8 +125,8 @@ function grid(d, { asked }) {
   d.path('M266 112 V88 L284 72 L302 88 V112 Z', 'd-shape');
   d.line([46, 96], [73, 96]).line([123, 96], [189, 96]).line([239, 96], [266, 96]);
   d.line([156, 96], [156, 118]).line([144, 118], [156, 96]).line([168, 118], [156, 96]);
-  note(d, [34, 24], 'power');
-  note(d, [34, 40], 'station');
+  note(d, [40, 24], 'power');
+  note(d, [40, 40], 'station');
   note(d, [92, 140], 'transformer');
   note(d, [222, 140], 'transformer');
   note(d, [284, 52], 'homes');
