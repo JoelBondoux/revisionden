@@ -63,6 +63,11 @@ normally on GitHub:
 - Icon names are the original SVG icons in `apps/web/src/features/legal/NoticeIcon.tsx`; a test
   fails if the file uses an unknown icon or a part has fewer than 2 or more than 4 key points.
 
+When a device is first linked (`/welcome/privacy`, PL7) the page opens on the introduction and the
+short version. "Read the rest here" opens every part on the same screen, in the same words, and the
+full page stays one tap away. The notice's text is unchanged. `/legal/privacy-for-young-people`
+still shows everything at once.
+
 The parent notice and the other policies keep the plain layout for now.
 
 ## Accepting the terms and privacy notice (L8)

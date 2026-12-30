@@ -14,6 +14,7 @@
 import { z } from 'zod';
 import { WEAK_SPOT_THRESHOLD } from './mastery';
 import { MASTERED_TOPIC_PERCENT } from './reward-stats';
+import { addDays } from './stats';
 
 export const UNIT_CHALLENGE_PERCENT = MASTERED_TOPIC_PERCENT;
 const MISSION_MINUTES = 5;
@@ -83,6 +84,14 @@ export const MapSubjectSchema = z.object({
 });
 export type MapSubject = z.infer<typeof MapSubjectSchema>;
 
+/** PL7: an easy topic to come back with, and the record that is still theirs. */
+export const WelcomeBackSchema = z.object({
+  lessonId: z.string(),
+  title: z.string(),
+  bestStreak: z.number().int().nonnegative(),
+});
+export type WelcomeBack = z.infer<typeof WelcomeBackSchema>;
+
 export const TopicMapSchema = z.object({
   /** Optional so older stored or mocked maps still parse; the API always sends them. */
   subjectId: z.string().optional(),
@@ -96,6 +105,10 @@ export const TopicMapSchema = z.object({
   dailyGoalXp: z.number().int().positive(),
   nextMission: NextMissionSchema.nullable(),
   units: z.array(MapUnitSchema),
+  /** PL7: only on the first visit after a week or more away, until something is answered. */
+  welcomeBack: WelcomeBackSchema.optional(),
+  /** PL7: whether this subject's starting test is done. Older APIs leave it out. */
+  startingTestDone: z.boolean().optional(),
 });
 export type TopicMap = z.infer<typeof TopicMapSchema>;
 
@@ -193,6 +206,28 @@ const mission = (kind: NextMission['kind'], title: string, topic: MapTopic): Nex
   lessonId: topic.lessonId,
   minutes: MISSION_MINUTES,
 });
+
+/** Days since the last answer before a student is welcomed back (PL7). */
+export const WELCOME_BACK_DAYS = 7;
+
+/**
+ * PL7: for a student who has been away a week or more, the open topic they know best, so the way
+ * back in is something they can do. Null for anyone else, and when no tried topic is open here.
+ */
+export function welcomeBack(input: {
+  /** Local date of the last answer in any subject, or null if there is none. */
+  lastDay: string | null;
+  today: string;
+  topics: readonly MapTopic[];
+  bestStreak: number;
+}): WelcomeBack | null {
+  const { lastDay, today, topics, bestStreak } = input;
+  if (lastDay === null || addDays(lastDay, WELCOME_BACK_DAYS) > today) return null;
+  const [best] = topics
+    .filter((t) => t.status !== 'locked' && t.mastery > 0)
+    .sort((a, b) => b.mastery - a.mastery);
+  return best ? { lessonId: best.lessonId, title: best.title, bestStreak } : null;
+}
 
 export function buildTopicMap(input: BuildTopicMapInput): TopicMap {
   const byPosition = [...input.topics].sort((a, b) => a.position - b.position);

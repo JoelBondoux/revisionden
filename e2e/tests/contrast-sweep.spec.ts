@@ -152,6 +152,7 @@ const SCREENS: Screen[] = [
     visit: '/learn/subject/gcse-maths/start',
   },
   { route: '/learn/command-words', who: 'pupil', visit: '/learn/command-words' },
+  { route: '/welcome/start', who: 'pupil', visit: '/welcome/start' },
   // Signed out, or a pupil without a session.
   { route: '/', who: 'visitor', visit: '/' },
   { route: '/help', who: 'visitor', visit: '/help' },

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Button } from '../../components/Button';
 import { Pip } from '../../components/Pip';
 import { Markdown } from './Markdown';
 import { NoticeIcon } from './NoticeIcon';
@@ -67,7 +68,17 @@ export function PipWithPadlock() {
  * The young people's privacy notice as cards and short parts with "Read more" (docs/LEGAL.md,
  * "Friendly view"). Built from the same Markdown file as the legal text.
  */
-export function FriendlyNotice({ content }: { content: FriendlyNoticeContent }) {
+export function FriendlyNotice({
+  content,
+  shortFirst = false,
+}: {
+  content: FriendlyNoticeContent;
+  /** PL7: show the short version, with every other part one tap away on the same screen. */
+  shortFirst?: boolean;
+}) {
+  const [short, setShort] = useState(
+    shortFirst && content.shortVersion.length > 0 && content.sections.length > 0,
+  );
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const allOpen = content.sections.length > 0 && open.size === content.sections.length;
 
@@ -103,68 +114,81 @@ export function FriendlyNotice({ content }: { content: FriendlyNoticeContent }) 
         </section>
       )}
 
-      <div className="friendly-notice__toolbar no-print">
-        <button type="button" className="notice-toggle-all" onClick={toggleAll}>
-          {allOpen ? 'Collapse all' : 'Expand all'}
-        </button>
-      </div>
+      {short ? (
+        <Button variant="secondary" block onClick={() => setShort(false)}>
+          Read the rest here
+        </Button>
+      ) : (
+        <>
+          <div className="friendly-notice__toolbar no-print">
+            <button type="button" className="notice-toggle-all" onClick={toggleAll}>
+              {allOpen ? 'Collapse all' : 'Expand all'}
+            </button>
+          </div>
 
-      {content.sections.map((section) => {
-        const isOpen = open.has(section.id);
-        const headingId = `part-${section.id}`;
-        const panelId = `more-${section.id}`;
-        return (
-          <Reveal as="section" key={section.id} className="notice-part" aria-labelledby={headingId}>
-            <h2 id={headingId} className="notice-part__title">
-              <span className="notice-part__icon">
-                <NoticeIcon name={section.icon} size={28} />
-              </span>
-              {section.title}
-            </h2>
-            {section.keyPoints.length > 0 && (
-              <ul className="notice-part__points">
-                {section.keyPoints.map((point) => (
-                  <li key={point}>
-                    <Markdown text={point} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            {section.details &&
-              (section.keyPoints.length > 0 ? (
-                <>
-                  <div
-                    id={panelId}
-                    className="notice-part__more"
-                    data-notice-more=""
-                    hidden={!isOpen}
-                  >
+          {content.sections.map((section) => {
+            const isOpen = open.has(section.id);
+            const headingId = `part-${section.id}`;
+            const panelId = `more-${section.id}`;
+            return (
+              <Reveal
+                as="section"
+                key={section.id}
+                className="notice-part"
+                aria-labelledby={headingId}
+              >
+                <h2 id={headingId} className="notice-part__title">
+                  <span className="notice-part__icon">
+                    <NoticeIcon name={section.icon} size={28} />
+                  </span>
+                  {section.title}
+                </h2>
+                {section.keyPoints.length > 0 && (
+                  <ul className="notice-part__points">
+                    {section.keyPoints.map((point) => (
+                      <li key={point}>
+                        <Markdown text={point} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {section.details &&
+                  (section.keyPoints.length > 0 ? (
+                    <>
+                      <div
+                        id={panelId}
+                        className="notice-part__more"
+                        data-notice-more=""
+                        hidden={!isOpen}
+                      >
+                        <Markdown text={section.details} />
+                      </div>
+                      <button
+                        type="button"
+                        className="notice-part__toggle no-print"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggle(section.id)}
+                      >
+                        {isOpen ? 'Show less' : 'Read more'}
+                        <span className="visually-hidden"> about {section.title}</span>
+                      </button>
+                    </>
+                  ) : (
                     <Markdown text={section.details} />
-                  </div>
-                  <button
-                    type="button"
-                    className="notice-part__toggle no-print"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggle(section.id)}
-                  >
-                    {isOpen ? 'Show less' : 'Read more'}
-                    <span className="visually-hidden"> about {section.title}</span>
-                  </button>
-                </>
-              ) : (
-                <Markdown text={section.details} />
-              ))}
-          </Reveal>
-        );
-      })}
+                  ))}
+              </Reveal>
+            );
+          })}
 
-      <div className="friendly-notice__end">
-        <span className="friendly-notice__wave" aria-hidden="true">
-          <Pip size={72} mood="cheer" />
-        </span>
-        <p>That&apos;s everything. Thanks for reading!</p>
-      </div>
+          <div className="friendly-notice__end">
+            <span className="friendly-notice__wave" aria-hidden="true">
+              <Pip size={72} mood="cheer" />
+            </span>
+            <p>That&apos;s everything. Thanks for reading!</p>
+          </div>
+        </>
+      )}
     </div>
   );
 }

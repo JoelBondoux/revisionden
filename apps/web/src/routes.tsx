@@ -25,6 +25,7 @@ import {
   SubjectPracticePage,
   TopicLessonPage,
 } from './features/learn/pages';
+import { FirstQuestionPage } from './features/learn/FirstQuestionPage';
 import { StartingTestPage } from './features/learn/StartingTestPage';
 import { DailyPage } from './features/daily';
 import { ParentRewardsPage, RewardsPage } from './features/rewards';
@@ -104,6 +105,7 @@ const screens: RouteObject[] = [
       { path: LESSON_PATHS.start, element: <StartingTestPage /> },
       { path: LESSON_PATHS.commandWords, element: <CommandWordsPage /> },
       // Policies, About and feedback (workstream L): policies are reachable without signing in.
+      { path: LESSON_PATHS.first, element: <FirstQuestionPage /> },
       { path: '/welcome/privacy', element: <YoungPeopleNoticePage /> },
       { path: '/admin/feedback', element: <AdminFeedbackPage /> },
       { path: '*', element: <NotFoundPage /> },

@@ -168,3 +168,46 @@ describe('cards due (F2)', () => {
     expect(await due(headers)).toBe(0);
   });
 });
+
+describe('coming back, and the starting test, on the map (PL7)', () => {
+  const answerOne = async (headers: H) => {
+    const lesson = LessonResponseSchema.parse(
+      await (await get('/v1/student/learn/lesson?topicId=test-topic-a&count=20', headers)).json(),
+    );
+    const mc = lesson.items.find((i) => 'prompt' in i && i.prompt === 'Test question 1')!;
+    const res = await t.app.request(
+      '/v1/student/learn/attempts',
+      jsonRequest('POST', { itemId: mc.id, answer: 1, timeMs: 1, mode: 'learn' }, headers),
+    );
+    expect(res.status).toBe(200);
+  };
+
+  it('welcomes a student back after a week away, until they answer something', async () => {
+    const { headers, studentId } = await t.familyStudent('back_kid', [TEST_SUBJECT]);
+    expect((await map(headers)).welcomeBack).toBeUndefined();
+    await answerOne(headers);
+    expect((await map(headers)).welcomeBack).toBeUndefined();
+    t.clock.advance(8 * 24 * 60 * 60 * 1000);
+    // The device session lasts 12 hours, so this is a fresh unlock.
+    const later = await t.signInStudent(studentId);
+    expect((await map(later)).welcomeBack).toMatchObject({ lessonId: 'test-topic-a' });
+    await answerOne(later);
+    expect((await map(later)).welcomeBack).toBeUndefined();
+  });
+
+  it('says whether the starting test is done', async () => {
+    const { headers } = await t.familyStudent('start_kid', [TEST_SUBJECT]);
+    expect((await map(headers)).startingTestDone).toBe(false);
+    const res = await t.app.request(
+      '/v1/student/learn/starting-tests',
+      jsonRequest('POST', { subjectId: TEST_SUBJECT }, headers),
+    );
+    const { id } = (await res.json()) as { id: string };
+    expect((await map(headers)).startingTestDone).toBe(false);
+    await t.app.request(
+      `/v1/student/learn/starting-tests/${id}/finish`,
+      jsonRequest('POST', {}, headers),
+    );
+    expect((await map(headers)).startingTestDone).toBe(true);
+  });
+});

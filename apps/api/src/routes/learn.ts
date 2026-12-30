@@ -77,6 +77,7 @@ import type { MathsEngine } from '../learning/maths-engine';
 import { awardXp, getProgress } from '../learning/progress';
 import { creditableXp } from '../daily-limit/state';
 import { topicAndDescendants } from '../learning/topic-tree';
+import { startingTestDone } from '../learning/starting-test-done';
 import { pickableFor } from '../learning/tier-filter';
 import {
   findConfidence,
@@ -530,20 +531,9 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       .groupBy(topics.id, topics.title)
       .orderBy(asc(topics.id));
     const levels = await masteryByTopic(studentId);
-    const [done] = await db
-      .select({ id: startingTests.id })
-      .from(startingTests)
-      .where(
-        and(
-          eq(startingTests.studentId, studentId),
-          eq(startingTests.subjectId, subjectId),
-          isNotNull(startingTests.finishedAt),
-        ),
-      )
-      .limit(1);
     return c.json({
       subjectId,
-      startingTestDone: done !== undefined,
+      startingTestDone: await startingTestDone(db, studentId, subjectId),
       topics: counts.map((t) => ({
         ...t,
         mastery: levels.get(t.topicId) ?? 0,

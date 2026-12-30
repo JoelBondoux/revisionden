@@ -5,7 +5,9 @@ import {
   TopicMapSchema,
   UNIT_CHALLENGE_PERCENT,
   buildTopicMap,
+  welcomeBack,
   subjectNames,
+  type MapTopic,
   type MapTopicInput,
 } from './map';
 
@@ -276,5 +278,37 @@ describe('map topic route hints', () => {
     const parsed = MapTopicSchema.parse(base);
     expect(parsed.tier).toBeUndefined();
     expect(parsed.orderGroup).toBeUndefined();
+  });
+});
+
+// PL7: someone away a week or more is welcomed with something easy, not a list of weak spots.
+describe('welcomeBack', () => {
+  const topic = (id: string, mastery: number, status: MapTopic['status'] = 'in-progress') => ({
+    id,
+    title: `Topic ${id}`,
+    lessonId: id,
+    status,
+    mastery,
+  });
+  const base = {
+    lastDay: '2026-11-20',
+    today: '2026-11-27',
+    topics: [topic('a', 20, 'weak'), topic('b', 90, 'mastered'), topic('c', 0)],
+    bestStreak: 12,
+  };
+
+  it('offers the topic they know best after a week away, and keeps their best streak', () => {
+    expect(welcomeBack(base)).toEqual({ lessonId: 'b', title: 'Topic b', bestStreak: 12 });
+  });
+
+  it('says nothing after a shorter gap, or to someone who has never started', () => {
+    expect(welcomeBack({ ...base, today: '2026-11-26' })).toBeNull();
+    expect(welcomeBack({ ...base, lastDay: null })).toBeNull();
+  });
+
+  it('never offers a locked topic, and says nothing when no tried topic is open here', () => {
+    const topics = [topic('a', 95, 'locked'), topic('b', 40, 'weak'), topic('c', 0)];
+    expect(welcomeBack({ ...base, topics })?.lessonId).toBe('b');
+    expect(welcomeBack({ ...base, topics: [topic('c', 0)] })).toBeNull();
   });
 });

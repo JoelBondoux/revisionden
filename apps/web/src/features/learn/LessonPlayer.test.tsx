@@ -231,7 +231,7 @@ describe('Subject page', () => {
       '35',
     );
     expect(screen.getByText('Weak spot')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Take the starting test/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Show Pip what you know/ })).toHaveAttribute(
       'href',
       '/learn/subject/gcse-maths/start',
     );

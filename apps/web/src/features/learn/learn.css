@@ -379,3 +379,19 @@
 .answer-preview {
   margin: 0;
 }
+
+/* PL7: a new student's first screen with Pip. */
+.first-question {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.first-question__hello {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.first-question__hello > * {
+  margin: 0;
+}
