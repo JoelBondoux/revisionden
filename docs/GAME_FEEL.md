@@ -72,6 +72,17 @@
   ("Remember this?", Q4) never resets the combo; a right one still adds to it. All daily caps and healthy limits
   still apply.
 
+## Waiting and when things break (PL13)
+
+- The one Pip on the page (the Home button) holds a pose; a second Pip is never drawn. (Page not
+  found has no top bar, so it draws him itself.) A page asks
+  with `useSetPipMood` (`juice/pip/mood.ts`): looking about while it loads, head on one side for an
+  error or a missing page, a nap with no connection.
+- Loading shows the page's shape under the word "Loading…", after a quarter of a second.
+- An error is never the child's fault, and says so in Pip's words. With no connection he says
+  everything finished is safe. Pages without Pip (parents) keep the plain words.
+- With reduced motion the poses are stills and nothing pulses. `e2e/tests/waiting-and-errors.spec.ts`.
+
 ## Big monitors (PL12)
 
 From 1600 px wide the app uses the room instead of centring a phone's column.

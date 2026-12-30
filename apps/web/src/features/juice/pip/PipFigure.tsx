@@ -12,7 +12,18 @@ import './pip.css';
  * Decorative: whatever holds Pip gives the name.
  */
 
-export type PipPose = 'rest' | 'blink' | 'tilt' | 'ears' | 'look' | 'nod' | 'cheer' | 'hmm' | 'nap';
+export type PipPose =
+  | 'rest'
+  | 'blink'
+  | 'tilt'
+  | 'ears'
+  | 'look'
+  | 'nod'
+  | 'cheer'
+  | 'hmm'
+  | 'nap'
+  | 'search'
+  | 'puzzled';
 
 const ORANGE = '#FF7A2F';
 const ORANGE_SIDE = '#E35F17';

@@ -58,7 +58,21 @@
   transform: scaleY(0.15);
 }
 
+/* PL13: something is not right: head on one side, one ear down. */
+.pip-figure--puzzled .pip-figure__head {
+  transform: rotate(-9deg);
+}
+
+.pip-figure--puzzled .pip-figure__ear--right {
+  transform: rotate(24deg);
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* PL13: looking about while a page loads. A slow start, so a quick load shows nothing. */
+  .pip-figure--search .pip-figure__head {
+    animation: pip-look calc(var(--motion-pulse) * 2) cubic-bezier(0.45, 0, 0.25, 1) 400ms infinite;
+  }
+
   .pip-figure--alive.pip-figure--rest .pip-figure__shoulders {
     animation: pip-breathe calc(var(--motion-pulse) * 4) ease-in-out infinite;
   }
