@@ -463,8 +463,7 @@ questions.
 
 - **Four new definition results** (decision 0008), because the DfE names these ideas (page 44) but does not
   state them: `gcse-physics-result-half-life-and-hazard`, `gcse-physics-result-radiation-in-medicine`,
-  `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. All are drafts until the
-  owner approves the exact words. All 14 questions rest on them. All of it is separate Physics only. No
+  `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. The owner approved all 14 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 14 questions rest on them. All of it is separate Physics only. No
   question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the

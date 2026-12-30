@@ -21,6 +21,10 @@ test('the physics uses of radiation, fission and fusion set has fourteen draft q
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -102,7 +106,7 @@ const DEFINITIONS = {
     'Nuclear fusion is the joining of two light nuclei to form a heavier nucleus. For example, hydrogen nuclei join to form helium nuclei in the Sun. The total mass after the fusion is slightly less than the total mass before it, because some of the mass is converted into the energy of radiation.',
 };
 
-test('the four uses of radiation, fission and fusion definitions keep their words and wait for the owner', () => {
+test('the four uses of radiation, fission and fusion definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -111,9 +115,9 @@ test('the four uses of radiation, fission and fusion definitions keep their word
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 
