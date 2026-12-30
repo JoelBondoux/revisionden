@@ -741,7 +741,7 @@ screen reader instead hears how many gridlines from the x-axis the guide meets (
 x-axis"), as a sighted pupil counts them. Each puzzle opens with its marker on the grid, away from the
 answer; where the curve leaves the grid, Pip says so to everyone. A solved 0104 moves the marker to
 x = 0. Solved: the pupil's reading, then the item's explanation
-after "Another way:" when it has one (0106 has none). Powers show as superscripts (2ˣ, x³).
+after "Another way:" when it has one. Powers show as superscripts (2ˣ, x³).
 Curve, gridlines and guides reach 3:1 and the numbers 4.5:1 against the card in every look.
 
 AP12 adds a place-value slider to the number-line family for N2 (0013 0.3 × 0.2, 0009 3.7 × 0.64,
