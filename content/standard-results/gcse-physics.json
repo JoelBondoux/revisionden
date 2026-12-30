@@ -2883,6 +2883,111 @@
       }
     },
     {
+      "id": "gcse-physics-result-compressing-gases",
+      "statement": "The particles of a gas are far apart, with empty space between them, so a gas can be compressed into a smaller volume. At constant temperature, increasing the pressure on a fixed amount of gas makes its volume smaller, and reducing the pressure on it makes its volume larger. The particles of a gas collide with any surface they meet. Together, these collisions produce a net force at right angles to the surface.",
+      "ask": "Why can a gas be compressed, and in which direction does its pressure push?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 43)",
+          "quote": "recall that gases can be compressed or expanded by pressure changes and that the pressure produces a net force at right angles to any surface",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:18:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content states that gases can be compressed or expanded and that the pressure acts at right angles to a surface (page 43), but not why. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-gas-volume-and-pressure",
+      "statement": "When a fixed amount of gas expands at constant temperature, the average speed of its particles stays the same. The particles are more spread out, so fewer of them hit each square metre of the walls every second. The average force on each square metre of the walls is smaller, so the pressure decreases. Making the volume smaller at constant temperature has the opposite effect, so the pressure increases.",
+      "ask": "Why does the pressure of a gas fall when its volume increases at constant temperature?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 43)",
+          "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:18:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the link between a larger volume and a lower pressure at constant temperature (page 43) but does not explain it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-doing-work-on-a-gas",
+      "statement": "Work is done on a gas when a force compresses it. This transfers energy to the gas, so the internal energy of the gas increases and its temperature can rise. For example, when the handle of a bicycle pump is pushed in quickly, the force on the piston does work on the air inside the pump, and the air gets hotter. If no energy is transferred by heating, the increase in the internal energy of the gas is equal to the work done on it.",
+      "ask": "How can doing work on a gas raise its temperature?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Particle model of matter (page 43)",
+          "quote": "explain how doing work on a gas can increase its temperature (e.g. bicycle pump).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:18:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the effect and the example of a bicycle pump (page 43) but does not explain it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",
