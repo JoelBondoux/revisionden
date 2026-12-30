@@ -67,6 +67,7 @@
     "learning_point": "gcse-physics-3-4-3-lp-area-under-graph",
     "expected_seconds": 120,
     "prompt": "The velocity-time graph for a cyclist on a straight road is a straight line. It rises from 0 m/s at 0 s to 8.0 m/s at 10 s. Calculate the distance the cyclist travels in the 10 s. Give your answer in metres (m).",
+    "diagram_ref": "gcse-physics-3-4-3-0102-diagram",
     "answer": {
       "value": "40",
       "unit": "m"
@@ -134,6 +135,7 @@
     "learning_point": "gcse-physics-3-4-3-lp-area-under-graph",
     "expected_seconds": 150,
     "prompt": "A tram moves along a straight track. Its velocity-time graph is horizontal at 12 m/s from 0 s to 5.0 s. The line then falls steadily to 0 m/s at 9.0 s. Calculate the total distance the tram travels in the 9.0 s. Give your answer in metres (m).",
+    "diagram_ref": "gcse-physics-3-4-3-0103-diagram",
     "answer": {
       "value": "84",
       "unit": "m"

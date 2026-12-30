@@ -1,0 +1,285 @@
+[
+  {
+    "id": "gcse-biology-4-4-1-0101",
+    "topic": "gcse-biology-4-4-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-biology-4-4-1-lp-constant-internal-environment",
+    "expected_seconds": 45,
+    "prompt": "Your body keeps its temperature, its water content and the glucose level in your blood fairly constant, even when you eat, exercise or go out in the cold. What is the name for this maintenance of constant internal conditions?",
+    "answer": {
+      "accepted": [
+        "homeostasis",
+        "the homeostasis",
+        "it is homeostasis",
+        "it's homeostasis",
+        "it’s homeostasis",
+        "its homeostasis",
+        "homoeostasis",
+        "the homoeostasis",
+        "it is homoeostasis",
+        "it's homoeostasis",
+        "it’s homoeostasis",
+        "its homoeostasis",
+        "homeostatis",
+        "the homeostatis",
+        "it is homeostatis",
+        "it's homeostatis",
+        "it’s homeostatis",
+        "its homeostatis",
+        "homeostasus",
+        "the homeostasus",
+        "it is homeostasus",
+        "it's homeostasus",
+        "it’s homeostasus",
+        "its homeostasus",
+        "homeostatsis",
+        "the homeostatsis",
+        "it is homeostatsis",
+        "it's homeostatsis",
+        "it’s homeostatsis",
+        "its homeostatsis",
+        "homostasis",
+        "the homostasis",
+        "it is homostasis",
+        "it's homostasis",
+        "it’s homostasis",
+        "its homostasis",
+        "homeostases",
+        "the homeostases",
+        "it is homeostases",
+        "it's homeostases",
+        "it’s homeostases",
+        "its homeostases",
+        "homeostais",
+        "the homeostais",
+        "it is homeostais",
+        "it's homeostais",
+        "it’s homeostais",
+        "its homeostais",
+        "homeostatus",
+        "the homeostatus",
+        "it is homeostatus",
+        "it's homeostatus",
+        "it’s homeostatus",
+        "its homeostatus",
+        "homiostasis",
+        "the homiostasis",
+        "it is homiostasis",
+        "it's homiostasis",
+        "it’s homiostasis",
+        "its homiostasis",
+        "homeostesis",
+        "the homeostesis",
+        "it is homeostesis",
+        "it's homeostesis",
+        "it’s homeostesis",
+        "its homeostesis",
+        "this is homeostasis",
+        "it is called homeostasis",
+        "it's called homeostasis"
+      ]
+    },
+    "marks": 1,
+    "hint": "The first part of the word means “similar”, and the last part means “standing still”.",
+    "explanation": "Homeostasis is the maintenance of relatively constant conditions inside the body. It works even when conditions inside or outside the body change.",
+    "relies_on_facts": ["gcse-biology-fact-4-4-1-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain the importance of maintaining a constant internal environment in response to internal and external change",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-4-1-001": "ccdbf9a0f82d872da38f57e0da025a5862e59aadb0d94b5d459ce55c4c09c7d6"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:14:31Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T01:14:32Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T01:29:25.657Z",
+          "notes": "The owner read all six questions, with their answers, hints, explanations and marks, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-4-1-0102",
+    "topic": "gcse-biology-4-4-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-4-1-lp-constant-internal-environment",
+    "expected_seconds": 60,
+    "prompt": "A person has a very high fever, and their body temperature rises far above normal. Why can this stop their cells from working properly?",
+    "options": [
+      "Enzymes may be used up, so vital reactions cannot start.",
+      "Enzymes may work less well, so vital reactions slow down.",
+      "Cells may need less energy, so they do not need to respire.",
+      "Enzymes may be killed, because they are living organisms."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "What does a very high temperature do to the molecules that speed up reactions in cells?",
+    "explanation": "Keeping conditions relatively constant helps enzymes and cells to work properly. Far above normal body temperature, enzymes may work less well, so vital reactions in cells can slow down.",
+    "relies_on_facts": [
+      "gcse-biology-fact-4-4-1-002",
+      "gcse-biology-fact-1-3-1-001",
+      "gcse-biology-fact-1-3-1-004"
+    ],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain the importance of maintaining a constant internal environment in response to internal and external change",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-4-1-002": "387f1e7014f975c71c5ec61852610433c7fe190153701d2cd3e372dc7713cb2b",
+        "gcse-biology-fact-1-3-1-001": "a95588fa9c9908b493a51b094c313dfc1d376d32e8275ceb991844b6190a807d",
+        "gcse-biology-fact-1-3-1-004": "996ebf6c9957886ba17b5b6713b7f5b18897a3c723b22210106afd1ffaf7dbe7"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:14:31Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T01:14:33Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T01:29:25.657Z",
+          "notes": "The owner read all six questions, with their answers, hints, explanations and marks, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-biology-4-4-1-0103",
+    "topic": "gcse-biology-4-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-biology-4-4-1-lp-constant-internal-environment",
+    "expected_seconds": 90,
+    "prompt": "Before a meal, a healthy person’s blood glucose concentration is 5.0 mmol/dm³. After the meal it rises to 7.5 mmol/dm³. Later it has fallen to 5.5 mmol/dm³. What percentage of the rise has been reversed by then?",
+    "answer": { "value": "80", "unit": "%" },
+    "verify": { "expression": "(7.5-5.5)/(7.5-5.0)*100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 2.0 ÷ 2.5 (or 0.8), or 0.5 ÷ 2.5 (or 0.2)", "A1 for 80"],
+    "hint": "How far did the concentration rise, and how far has it fallen since?",
+    "explanation": "The rise was 7.5 − 5.0 = 2.5 mmol/dm³, and the fall was 7.5 − 5.5 = 2.0 mmol/dm³. The percentage reversed is 2.0 ÷ 2.5 × 100 = 80 per cent. The concentration is returning towards its usual level, which is an example of homeostasis.",
+    "relies_on_facts": ["gcse-biology-fact-4-4-1-001"],
+    "source_ref": "DfE GCSE biology subject content DfE-B4.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Biology: Coordination and control (page 14)",
+        "quote": "explain the importance of maintaining a constant internal environment in response to internal and external change",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "relies_on_fact_hashes": {
+        "gcse-biology-fact-4-4-1-001": "ccdbf9a0f82d872da38f57e0da025a5862e59aadb0d94b5d459ce55c4c09c7d6"
+      },
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:14:31Z",
+          "notes": "Written by this session (lead), some starting from drafts made with another AI tool (pull request 1131) and reworked; the question is original, not taken from any paper or board document. The quoted DfE text names the topic. The facts the answer needs come from the owner-approved fact rows in relies_on_facts, from figures given in the question, or follow from them."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:14:31Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T01:14:33Z",
+          "notes": "citation 1: found on page 14 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T01:29:25.657Z",
+          "notes": "The owner read all six questions, with their answers, hints, explanations and marks, and approved them. Wording unchanged since the owner read it."
+        }
+      ]
+    }
+  }
+]

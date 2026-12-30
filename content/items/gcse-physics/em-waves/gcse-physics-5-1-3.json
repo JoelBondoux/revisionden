@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-5-1-3-lp-order-of-the-spectrum",
     "expected_seconds": 45,
     "prompt": "Here are the groups of the electromagnetic spectrum from longest to shortest wavelength, with one missing: radio, microwave, ?, visible, ultra-violet, X-rays, gamma-rays. Which group is missing?",
+    "diagram_ref": "gcse-physics-5-1-3-0101-diagram",
     "answer": {
       "accepted": [
         "infra-red",

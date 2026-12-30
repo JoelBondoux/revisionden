@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-7-1-1-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 104\"><rect class=\"d-white\" x=\"24\" y=\"56\" width=\"58\" height=\"34\"/><rect class=\"d-white\" x=\"82\" y=\"56\" width=\"58\" height=\"34\"/><text class=\"d-small\" x=\"53\" y=\"77.9\" text-anchor=\"middle\">S</text><text class=\"d-small\" x=\"111\" y=\"77.9\" text-anchor=\"middle\">N</text><rect class=\"d-white\" x=\"180\" y=\"56\" width=\"116\" height=\"34\"/><text class=\"d-label d-ask\" x=\"198\" y=\"78.6\" text-anchor=\"middle\">?</text><line class=\"d-accent\" x1=\"136\" y1=\"36\" x2=\"100\" y2=\"36\"/><polygon class=\"d-accent-solid\" points=\"94,36 104.1,40.3 104.1,31.7\"/><line class=\"d-accent\" x1=\"184\" y1=\"36\" x2=\"220\" y2=\"36\"/><polygon class=\"d-accent-solid\" points=\"226,36 215.9,31.7 215.9,40.3\"/><text class=\"d-small\" x=\"160\" y=\"18.9\" text-anchor=\"middle\">they repel</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "Two bars end to end, with arrows showing that they repel. The first is a magnet with both poles lettered, its north pole facing the second bar. The facing end of the second is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Magnetism and electromagnetism (page 41)",
+      "quote": "describe the attraction and repulsion between unlike and like poles for permanent magnets and describe the difference between permanent and induced magnets",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T11:31:27Z",
+        "notes": "The product owner approved the redrawn diagram on 2026-12-30, after looking at pictures of the four changed ones. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

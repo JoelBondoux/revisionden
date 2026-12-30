@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-9-2-5-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 182\"><rect class=\"d-shape-2\" x=\"14\" y=\"68\" width=\"58\" height=\"50\"/><rect class=\"d-shape\" x=\"180\" y=\"40\" width=\"14\" height=\"108\"/><rect class=\"d-shape\" x=\"244\" y=\"72\" width=\"62\" height=\"42\"/><line class=\"d-accent\" x1=\"78\" y1=\"93\" x2=\"166\" y2=\"93\"/><polygon class=\"d-accent-solid\" points=\"172,93 161.9,88.7 161.9,97.3\"/><text class=\"d-small\" x=\"43\" y=\"144.9\" text-anchor=\"middle\">source</text><text class=\"d-small\" x=\"125\" y=\"78.9\" text-anchor=\"middle\">radiation</text><text class=\"d-small\" x=\"187\" y=\"22.9\" text-anchor=\"middle\">5 mm thick</text><text class=\"d-small\" x=\"187\" y=\"172.9\" text-anchor=\"middle\">aluminium</text><text class=\"d-small\" x=\"275\" y=\"144.9\" text-anchor=\"middle\">detector</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
+  "data": {},
+  "alt": "A radioactive source, a sheet of aluminium 5 mm thick and a detector in a row. The source sends radiation towards the sheet, and the detector is behind the sheet.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Atomic structure (page 44)",
+      "quote": "recall the differences in the penetration properties of alpha-particles, beta-particles and gamma-rays",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T00:49:19Z",
+        "notes": "The product owner approved the drawing on 2026-12-30, after looking at pictures of the 47 new ones and asking for changes to four others. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
+}

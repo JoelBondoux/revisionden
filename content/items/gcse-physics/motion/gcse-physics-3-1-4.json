@@ -166,6 +166,7 @@
     "learning_point": "gcse-physics-3-1-4-lp-speed-and-acceleration-from-measurements",
     "expected_seconds": 180,
     "prompt": "A trolley speeds up as it rolls down a ramp. A card on the trolley is 0.1 m long. The card takes 0.2 s to pass through one light gate and, 3 s later, 0.05 s to pass through a second light gate. Use the average speed of the card at each gate as the speed of the trolley there. Calculate the average acceleration of the trolley between the gates. Give your answer in metres per second squared (m/s²).",
+    "diagram_ref": "gcse-physics-3-1-4-0103-diagram",
     "answer": { "value": "0.5", "unit": "m/s²" },
     "verify": { "expression": "(0.1/0.05 - 0.1/0.2)/3" },
     "marks": 4,
