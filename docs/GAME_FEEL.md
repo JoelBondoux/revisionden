@@ -499,6 +499,14 @@ raised card with secondary text and a dashed edge (J22, `e2e/tests/lesson.spec.t
   shows a mark (a tick, star or flower) instead of its %, so done and not done never rest on
   colour alone, and the mark stands out 3:1 from its node in every style, light and dark, standard
   and colour-blind (J22, `e2e/tests/map.spec.ts`).
+- **A journey (PL14, `map/journey.tsx`):** a place stands across the road from every third stop
+  (tent, tree, signpost, hill, lighthouse, campfire, balloon, pond): a pencil outline until that
+  stop is mastered, then in colour. Scenery only, hidden from screen readers, and the same for a
+  unit every time. A topic nobody has started shows an unlit lantern instead of "0%". The challenge
+  says when it opens ("opens at 80%"), and a unit with every topic mastered says so under its name.
+  Nothing on the map locks a topic that has questions, and nothing goes back to grey on its own
+  account. A name longer than 28 characters stops at its own colon or semicolon on the path, unless
+  two stops would then read the same; the link keeps the whole name.
 - **Higher side branch**: for a Foundation student, topics marked `tier: 'higher'` sit on an
   optional dotted branch that forks off the route and rejoins it (smaller "H" nodes, "Higher ·
   optional"). **Either order**: topics sharing an `orderGroup` sit side by side and the route splits
