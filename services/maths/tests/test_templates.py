@@ -581,3 +581,19 @@ def test_the_committed_preview_matches_a_fresh_preview(course_name, doc):
     fresh = build.preview(REPO / course.out_dir, course)
     assert (REPO / doc).read_text() == fresh, (
         f"{doc} is out of date: run pnpm content:templates")
+
+
+def test_a_hand_written_program_question_is_its_words_and_its_program(tmp_path):
+    # Two questions may ask "What does this program print?" about different programs.
+    from app.templates.core import repeats
+    folder = tmp_path / "gcse-computer-science"
+    folder.mkdir()
+    (folder / "a.json").write_text(json.dumps([
+        {"prompt": "What does this program print?", "code": "print(1)"},
+        {"prompt": "What is 2 + 2?"},
+    ]))
+    written = build.existing_prompts(tmp_path)
+    assert written == {"What does this program print?\nprint(1)", "What is 2 + 2?"}
+    ask = "What does this program print? Give the word without quotation marks."
+    assert not repeats(f'{ask}\nprint("high")', written)
+    assert repeats("What does this program print?\nprint(1)", written)

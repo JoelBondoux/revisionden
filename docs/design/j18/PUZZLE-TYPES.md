@@ -117,6 +117,16 @@ chooses from, then writes the probability as a fraction and simplifies it.
 - p9 Conditional probability (AP17: the items whose groups are counts)
 - p1 Frequency trees (not built yet; three of its items describe a frequency tree in words)
 
+## 9. Starter puzzles
+
+Small answer areas for a real, marked question (AP18, switched off): **steps** (choose operations in
+order), **sort** (two groups), **gap** (letter tiles), **place** (sizes on one scale), **build** (one
+choice per row), **schedule** (processes on a time line) and **square** (completing the square, then
+complex roots). Each is data in `packages/core/src/interactive/starter/`, so another question of the
+same shape needs only its own entry, tested against the real item's marking.
+
+**Does not fit:** a question that only asks for one recalled word.
+
 ## What a builder needs from content
 
 The lesson can only use numbers that a verified item states:

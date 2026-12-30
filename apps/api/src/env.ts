@@ -36,6 +36,9 @@ const envSchema = z
     // Development and staging only (owner, 2026-12-01): also serve unverified (draft) content,
     // each marked as a draft. Ignored in production.
     SERVE_DRAFT_CONTENT: z.enum(['true', 'false']).optional(),
+    // AP18: starter questions answered with puzzles. Off until the owner decides the rule; ignored
+    // in production.
+    STARTER_PUZZLES: z.enum(['true', 'false']).optional(),
     // Development only (J12c): testers may try every effect style. Ignored in staging and production.
     STYLE_TESTER: z.enum(['true', 'false']).optional(),
     // Dev only until the notices are updated (FL, lead 2026-11-26).
@@ -102,6 +105,8 @@ export interface AppConfig {
   passkeyRpId: string;
   /** Serve draft content as well as verified. Only ever true in development. */
   serveDraftContent: boolean;
+  /** Answer starter questions with puzzles, for every pupil (AP18). Never true in production. */
+  starterPuzzles?: boolean;
   /** Let testers try every effect style (J12c). Only ever true in development. */
   styleTester?: boolean;
   /** The friends league (FL): development only until L updates the notices. */
@@ -190,6 +195,7 @@ export function parseEnv(env: Record<string, unknown>): AppConfig & { raw: Worke
     aiGatewayUrl: e.AI_GATEWAY_URL,
     passkeyRpId: e.PASSKEY_RP_ID ?? new URL(e.WEB_ORIGIN).hostname,
     serveDraftContent: e.ENVIRONMENT !== 'production' && e.SERVE_DRAFT_CONTENT === 'true',
+    starterPuzzles: e.ENVIRONMENT !== 'production' && e.STARTER_PUZZLES === 'true',
     styleTester: e.ENVIRONMENT === 'development' && e.STYLE_TESTER === 'true',
     friendsEnabled: e.ENVIRONMENT === 'development' && e.FRIENDS_ENABLED === 'true',
     ...(e.MATHS_ENGINE_URL ? { mathsEngineUrl: e.MATHS_ENGINE_URL } : {}),

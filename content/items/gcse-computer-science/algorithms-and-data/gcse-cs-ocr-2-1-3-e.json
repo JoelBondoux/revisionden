@@ -1,0 +1,229 @@
+[
+  {
+    "id": "gcse-cs-ocr-2-1-3-e-0101",
+    "topic": "gcse-cs-ocr-2-1-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-1-3-e-lp-merge-sort",
+    "expected_seconds": 60,
+    "prompt": "A merge sort splits a list of 8 items in half. It then splits every new list in half, and so on. After how many rounds of splitting does every list contain one item?",
+    "answer": { "accepted": ["3", "3 rounds", "three"] },
+    "marks": 1,
+    "hint": "Write down the size of each list after every round.",
+    "explanation": "The lists go from 8 items to 4, then to 2, then to 1. That takes 3 rounds.",
+    "facts": [
+      {
+        "statement": "A merge sort splits the list in half until every list has one item, then merges pairs of ordered lists, always taking the smaller first item when sorting in ascending order.",
+        "ask": "What are the two stages of a merge sort?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.1.3 (page 16; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "standard algorithms, including binary search and merge sort",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:46Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-1-3-e-0102",
+    "topic": "gcse-cs-ocr-2-1-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-1-3-e-lp-merge-sort",
+    "expected_seconds": 75,
+    "prompt": "A merge sort has split a list into single items: 6, 1, 8, 3. It now merges them in pairs from left to right, in ascending order. What is the whole list after this first round of merging?",
+    "answer": { "accepted": ["1, 6, 3, 8", "1 6 3 8", "[1, 6, 3, 8]"] },
+    "marks": 2,
+    "mark_scheme": ["M1 for one correct pair: 1, 6 or 3, 8", "A1 for 1, 6, 3, 8"],
+    "hint": "Merge the first two items into one ordered list. Then do the same with the last two.",
+    "explanation": "6 and 1 merge to make 1, 6. 8 and 3 merge to make 3, 8. So the whole list is 1, 6, 3, 8. The next round would merge the two pairs.",
+    "facts": [
+      {
+        "statement": "A merge sort splits the list in half until every list has one item, then merges pairs of ordered lists, always taking the smaller first item when sorting in ascending order.",
+        "ask": "What are the two stages of a merge sort?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.1.3 (page 16; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "standard algorithms, including binary search and merge sort",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:48Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-2-1-3-e-0103",
+    "topic": "gcse-cs-ocr-2-1-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-2-1-3-e-lp-merge-sort",
+    "expected_seconds": 75,
+    "prompt": "A merge sort merges these two ordered lists into one list in ascending order: 2, 9, 12 and 4, 5, 15. What are the first four items of the merged list, in order?",
+    "answer": { "accepted": ["2, 4, 5, 9", "2 4 5 9", "[2, 4, 5, 9]"] },
+    "marks": 2,
+    "mark_scheme": ["M1 for 2, 4, 5", "A1 for 2, 4, 5, 9"],
+    "hint": "Compare the first item left in each list. Take the smaller one, then compare again.",
+    "explanation": "Compare 2 and 4 and take 2. Compare 9 and 4 and take 4. Compare 9 and 5 and take 5. Compare 9 and 15 and take 9. So the first four are 2, 4, 5, 9.",
+    "facts": [
+      {
+        "statement": "A merge sort splits the list in half until every list has one item, then merges pairs of ordered lists, always taking the smaller first item when sorting in ascending order.",
+        "ask": "What are the two stages of a merge sort?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 2.1.3",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 2.1.3 (page 16; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "standard algorithms, including binary search and merge sort",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T16:29:44Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-algorithms-and-data.test.mjs checks the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T16:29:50Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T16:28:27.094Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 24 questions shown in full, with their answers, hints, explanations and mark schemes."
+        }
+      ]
+    }
+  }
+]

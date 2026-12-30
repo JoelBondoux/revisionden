@@ -2,3 +2,9 @@ packages:
   - 'apps/*'
   - 'packages/*'
   - 'e2e'
+
+# Security fixes in packages we only get through other packages. Drop a line once the
+# package that brings it in asks for a fixed version itself.
+overrides:
+  '@esbuild-kit/core-utils>esbuild': '^0.25.12'
+  '@typescript-eslint/typescript-estree>minimatch': '^11.0.25'

@@ -14,3 +14,4 @@ export * as curveReader from './curve-reader';
 export * as placeValue from './place-value';
 export * as angleTurner from './angle-turner';
 export * from './puzzle-sources';
+export * as starter from './starter';

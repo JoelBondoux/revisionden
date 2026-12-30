@@ -1,0 +1,2 @@
+section: Next (queued)
+| T-deps | Security updates found by the audit of 2026-12-30: maths engine web framework (FastAPI, Starlette), hono, and two packages used only by the build tools. zod 3 → 4 is left out: the request size limit (T) already keeps its flaw out of reach | `services/maths/requirements.txt`, `pnpm-workspace.yaml` (overrides), `apps/api/package.json`, `pnpm-lock.yaml` | in review | [T-deps](https://github.com/JoelBondoux/revisionden/pulls?q=is%3Apr+head%3Aclaude%2Fyouthful-keller-efo1c6+security) |

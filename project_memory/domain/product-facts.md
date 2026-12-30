@@ -77,6 +77,10 @@ Tags: #product #rules #limits #defaults
   batches made from drafts are not affected). Larger is 413 `body_too_large`. This is what keeps
   zod 3's memory flaw (GHSA-mrhx-c7xc-m3w5, fixed only in zod 4.6.6) out of reach, so do not raise
   it without upgrading zod. Implemented in `apps/api/src/body-limit.ts`.
+- Security audit of 2026-12-30 (`pnpm audit`, `pip-audit`): with the T-deps updates, `dev` has one open
+  alert, zod 3 (see the size limit above). GitHub's own alert list scans `main`, so it goes on showing
+  alerts already fixed on `dev` until the next release. Fixed versions of packages we only get through
+  others are held under `overrides` in `pnpm-workspace.yaml`.
 
 ## Subjects
 
@@ -86,7 +90,10 @@ Tags: #product #rules #limits #defaults
 - Exam boards and tiers are picked in the app; "not sure" is allowed and reminded later.
 - GCSE Computer Science (owner, 2026-12-30): board **OCR J277**, no tiers. The owner approved its 70
   topics in 11 units; all draft. Set 1 has 18 owner-approved draft questions on 1.2.3 and 1.2.4
-  (numbers). Commas and lowercase hexadecimal are marked right; 1 KB is 1,000 bytes, and where a
+  (numbers). Set 2 has 18 more on 2.1.2, 2.2.1 and 2.4.1
+  (logic gates and following code); its 12 programs are run by the computing engine in a test. Set 3 has 24 on 2.1.3 and 2.2.3
+  (searching, sorting, text, arrays, functions). The computing engine also reads an array declared
+  with its values (`array a = [1, 2]`). Commas and lowercase hexadecimal are marked right; 1 KB is 1,000 bytes, and where a
   question does not say so, 1,024 is marked right too. The app offers all four boards, but
   content is for OCR only. OCR is cited by location only; 63 topics also quote the DfE GCSE subject
   content, 7 are location only. Both papers are non-calculator. Record: `docs/sourcing/gcse-cs-ocr-j277.md`.
@@ -2582,6 +2589,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app handles `sql`: `packages/core`
   `ProgramLanguageSchema` and `programTitle` ("SQL query"), which the API's content sync and the
   flashcards route use (F41), and read aloud (W37).
+  Since 2026-12-30 a hand-written item may carry `code` too, if it has a passing `maths-engine`
+  check by `revisionden-cs-engine` (the program was run).
 - Look-alike families (lead request 2026-12-10, owner bug: near-identical A-Level CS questions back
   to back): an item may carry `look_alike`, an optional kebab-case family name (at most 40
   characters). Items in one family read alike although they sit on different learning points, so
@@ -3065,6 +3074,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   most of their questions are typed working. All three questions on
   `gcse-maths-h-g3-lp-angle-facts` (G3 0101, 0102, 0103) are puzzle sources, so a point already due
   there gets no warm-up while drafts are on (a new question for it is on the content list).
+- AP18 starter puzzles (built, switched off by `STARTER_PUZZLES`; the owner has not decided the
+  rule): the first questions of each subject's first open topic are answered with a puzzle, still
+  marked by the API with the usual XP, and with "Answer the usual way" always there. 24 of 27
+  starters are playable (3 are N1's existing number-line puzzles); two in Biology and one in
+  Chemistry are single recall or inference and stay ordinary. List: `docs/design/j18/ap18/`.
 - AP15 serves P2 expected outcomes (0101, 0103, 0104) on the bar model, draft serving only: the
   trials split into the item's equally likely parts, titled "What to expect"; its picks read "1
   part: 20" and so on. On every share bar a share worth the asked share's value is right (either

@@ -1,0 +1,196 @@
+/* AP18 starter puzzles: one card inside the lesson's question, in every look's own colours. */
+.starter {
+  --starter-edge: var(--color-text);
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  & * {
+    min-width: 0;
+  }
+  & .starter__card {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border: 2px solid var(--starter-edge);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  & p {
+    margin: 0;
+  }
+  & button {
+    min-width: 44px;
+    min-height: 48px;
+    padding: 6px 12px;
+    border: 2px solid var(--starter-edge);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  & button small {
+    display: block;
+    font-weight: 400;
+  }
+  & button:disabled,
+  & button[aria-disabled='true'] {
+    border-style: dashed;
+    color: var(--color-text-secondary);
+    box-shadow: none;
+    cursor: default;
+  }
+  & .starter__undo,
+  & .starter__usual {
+    justify-self: start;
+  }
+  & .starter__how {
+    font-weight: 700;
+  }
+  & .starter__status {
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-text);
+  }
+  /* Its own class: each look colours .answer-option by the radio button inside it. */
+  & .starter__right {
+    position: relative;
+    padding: 10px 12px;
+    border: 4px solid var(--starter-edge);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 700;
+  }
+  & .starter__deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+    gap: 8px;
+  }
+  & .starter__deck--tiles {
+    grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  }
+  & .starter__deck button:not([aria-disabled='true'], :disabled) {
+    box-shadow: 0 3px 0 var(--starter-edge);
+  }
+  & ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+  }
+  & .starter__chain li + li::before {
+    content: '→ ' / '';
+  }
+  & .starter__chain strong {
+    font-size: 1.25rem;
+  }
+  & .starter__word {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  & .starter__word strong {
+    color: var(--color-primary-edge);
+    letter-spacing: 0.1em;
+  }
+  & .starter__row {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  & .starter__row legend {
+    padding: 0 0 6px;
+    font-weight: 700;
+  }
+  & .starter__row > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+    gap: 8px;
+  }
+  & .starter__row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 6px 10px;
+    border: 2px solid var(--starter-edge);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+  & .starter__row label:has(:checked) {
+    background: var(--color-primary-soft);
+    box-shadow: inset 0 -4px var(--starter-edge);
+  }
+  & .starter__row label:has(:focus-visible) {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  & .starter__row input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--color-primary);
+  }
+  & .starter__slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    /* Room for the slider's focus ring below its label. */
+    gap: 6px 12px;
+  }
+  & .starter__slider label {
+    font-weight: 700;
+  }
+  & .starter__slider input {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--color-primary);
+  }
+  & .starter__time {
+    display: flex;
+    gap: 2px;
+    min-height: 40px;
+    border-bottom: 2px solid var(--starter-edge);
+  }
+  & .starter__time span {
+    flex: 0 1 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--starter-edge);
+    border-radius: 6px 6px 0 0;
+    background: var(--color-primary-soft);
+    font-weight: 700;
+  }
+  & .starter__atom {
+    width: 120px;
+    justify-self: center;
+  }
+  & .starter__shell {
+    fill: none;
+    stroke: var(--starter-edge);
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+  }
+  & .starter__core {
+    fill: var(--color-surface);
+    stroke: var(--starter-edge);
+    stroke-width: 2;
+  }
+  & .starter__core--heavy {
+    fill: var(--color-primary-soft);
+    stroke-width: 6;
+  }
+  & .starter__atom text {
+    fill: var(--color-text);
+    font-size: 28px;
+    font-weight: 700;
+  }
+}
