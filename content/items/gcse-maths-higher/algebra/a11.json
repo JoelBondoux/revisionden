@@ -8,8 +8,14 @@
     "learning_point": "gcse-maths-h-a11-lp-roots",
     "expected_seconds": 75,
     "prompt": "Find the roots of y = x^2 - 5x + 6 (the x-values where the graph crosses the x-axis).",
-    "answer": { "solutions": ["2", "3"] },
-    "verify": { "method": "solve", "equation": "x^2 - 5x + 6 = 0", "variable": "x" },
+    "answer": {
+      "solutions": ["2", "3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "x^2 - 5x + 6 = 0",
+      "variable": "x"
+    },
     "steps": ["x^2 - 5x + 6 = 0", "(x - 2)(x - 3) = 0", "x = 2 or x = 3"],
     "marks": 3,
     "mark_scheme": ["M1 for x^2 - 5x + 6 = 0", "M1 for (x - 2)(x - 3)", "A1 for x = 2 and x = 3"],
@@ -103,8 +109,14 @@
     "learning_point": "gcse-maths-h-a11-lp-roots",
     "expected_seconds": 60,
     "prompt": "The graph of y = x^2 - 16 crosses the x-axis at two points. Find their x-coordinates.",
-    "answer": { "solutions": ["4", "-4"] },
-    "verify": { "method": "solve", "equation": "x^2 - 16 = 0", "variable": "x" },
+    "answer": {
+      "solutions": ["4", "-4"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "x^2 - 16 = 0",
+      "variable": "x"
+    },
     "steps": ["x^2 - 16 = 0", "(x - 4)(x + 4) = 0", "x = 4 or x = -4"],
     "marks": 2,
     "mark_scheme": ["M1 for (x - 4)(x + 4) = 0 or x^2 = 16", "A1 for x = 4 and x = -4"],
@@ -198,8 +210,14 @@
     "learning_point": "gcse-maths-h-a11-lp-roots",
     "expected_seconds": 30,
     "prompt": "Write down the roots of y = (x + 1)(x - 7).",
-    "answer": { "solutions": ["-1", "7"] },
-    "verify": { "method": "solve", "equation": "(x + 1)(x - 7) = 0", "variable": "x" },
+    "answer": {
+      "solutions": ["-1", "7"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "(x + 1)(x - 7) = 0",
+      "variable": "x"
+    },
     "marks": 1,
     "mark_scheme": ["B1 for x = -1 and x = 7"],
     "explanation": "y = 0 when one of the brackets is 0. x + 1 = 0 gives x = -1, and x - 7 = 0 gives x = 7.",
@@ -297,6 +315,7 @@
       "any_order": true
     },
     "marks": 2,
+    "mark_scheme": ["M1 for (x + 3)^2", "A1 for (x + 3)^2 + 2"],
     "explanation": "Half of 6 is 3: (x + 3)^2 = x^2 + 6x + 9, so x^2 + 6x + 11 = (x + 3)^2 + 2.",
     "hint": "Halve the coefficient of x to find a, then adjust the number on the end.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
@@ -333,7 +352,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Checked with SymPy: (x + 3)^2 + 2 = x^2 + 6x + 11.",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Checked with SymPy: (x + 3)^2 + 2 = x^2 + 6x + 11. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:55:47Z"
         },
         {
@@ -379,7 +398,9 @@
     "learning_point": "gcse-maths-h-a11-lp-turning-points",
     "expected_seconds": 30,
     "prompt": "Write down the coordinates of the turning point of y = (x - 4)^2 + 3.",
-    "answer": { "accepted": ["(4, 3)", "(4,3)", "4, 3", "x = 4, y = 3"] },
+    "answer": {
+      "accepted": ["(4, 3)", "(4,3)", "4, 3", "x = 4, y = 3"]
+    },
     "marks": 1,
     "explanation": "For y = (x - a)^2 + b, the turning point is (a, b). Here a = 4 and b = 3, so the turning point is (4, 3). The smallest value of (x - 4)^2 is 0, when x = 4, giving y = 3.",
     "hint": "For y = (x - a)^2 + b, the turning point is where the bracket equals 0.",
@@ -484,8 +505,11 @@
     "learning_point": "gcse-maths-h-a11-lp-turning-points",
     "expected_seconds": 90,
     "prompt": "By completing the square, find the coordinates of the turning point of y = x^2 - 8x + 10.",
-    "answer": { "accepted": ["(4, -6)", "(4,-6)", "(4, −6)", "(4,−6)", "4, -6", "x = 4, y = -6"] },
+    "answer": {
+      "accepted": ["(4, -6)", "(4,-6)", "(4, −6)", "(4,−6)", "4, -6", "x = 4, y = -6"]
+    },
     "marks": 3,
+    "mark_scheme": ["M1 for (x - 4)^2", "M1 for (x - 4)^2 - 6", "A1 for (4, -6)"],
     "explanation": "x^2 - 8x + 10 = (x - 4)^2 - 16 + 10 = (x - 4)^2 - 6, so the turning point is (4, -6).",
     "hint": "Complete the square first: halve the -8, then tidy up the number on the end.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
@@ -522,7 +546,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-A writer 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Checked with SymPy: x^2 - 8x + 10 = (x - 4)^2 - 6, minimum at (4, -6).",
+          "notes": "Written by this session from the cited specification point only. Question scope cited (spec A11). Checked with SymPy: x^2 - 8x + 10 = (x - 4)^2 - 6, minimum at (4, -6). Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T18:55:47Z"
         },
         {
@@ -574,7 +598,9 @@
       "Maximum at (-2, 5)",
       "Minimum at (5, 2)"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "(x - 2)^2 is never negative, so y is largest, 5, when x = 2: a maximum at (2, 5).",
     "hint": "(x - 2)^2 is never negative, so think about whether y can be bigger or smaller than 5, and at which x.",
@@ -928,8 +954,12 @@
     "learning_point": "gcse-maths-h-a11-lp-turning-points",
     "expected_seconds": 180,
     "prompt": "The minimum value of y = x^2 + bx + 20 is 4, and b is positive. Work out the value of b.",
-    "answer": { "value": "8" },
-    "verify": { "expression": "sqrt(4*(20 - 4))" },
+    "answer": {
+      "value": "8"
+    },
+    "verify": {
+      "expression": "sqrt(4*(20 - 4))"
+    },
     "marks": 3,
     "mark_scheme": ["M1 for (x + b/2)^2 + 20 - b^2/4", "M1 for 20 - b^2/4 = 4", "A1 for b = 8"],
     "explanation": "Complete the square: x^2 + bx + 20 = (x + b/2)^2 + 20 - b^2/4. The minimum value is 20 - b^2/4. So 20 - b^2/4 = 4, b^2/4 = 16 and b^2 = 64. b is positive, so b = 8.",
@@ -1015,8 +1045,12 @@
     "learning_point": "gcse-maths-h-a11-lp-turning-points",
     "expected_seconds": 180,
     "prompt": "The curve y = x^2 + px + q has a turning point at (3, -5). Work out where the curve crosses the y-axis. Give the y-coordinate.",
-    "answer": { "value": "4" },
-    "verify": { "expression": "3^2 - 5" },
+    "answer": {
+      "value": "4"
+    },
+    "verify": {
+      "expression": "3^2 - 5"
+    },
     "marks": 3,
     "mark_scheme": ["M1 for y = (x - 3)^2 - 5", "M1 for expanding to x^2 - 6x + 4", "A1 for 4"],
     "explanation": "A turning point at (3, -5) means the completed-square form is y = (x - 3)^2 - 5. Expanding gives y = x^2 - 6x + 9 - 5 = x^2 - 6x + 4. The curve crosses the y-axis where x = 0, so y = 4.",

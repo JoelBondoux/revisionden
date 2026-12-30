@@ -7,8 +7,13 @@
     "learning_point": "gcse-maths-h-a15-lp-gradients",
     "expected_seconds": 45,
     "prompt": "A velocity-time graph is a straight line from (0 s, 4 m/s) to (5 s, 19 m/s). Work out the acceleration.",
-    "answer": { "value": "3", "unit": "m/s^2" },
-    "verify": { "expression": "(19 - 4)/(5 - 0)" },
+    "answer": {
+      "value": "3",
+      "unit": "m/s^2"
+    },
+    "verify": {
+      "expression": "(19 - 4)/(5 - 0)"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for (19 - 4) ÷ 5", "A1 for 3"],
     "explanation": "The gradient of a velocity-time graph is the acceleration. The velocity goes up by 19 - 4 = 15 m/s in 5 seconds, so the acceleration is 15 ÷ 5 = 3 m/s^2.",
@@ -143,8 +148,13 @@
     "learning_point": "gcse-maths-h-a15-lp-gradients",
     "expected_seconds": 40,
     "prompt": "A distance-time graph is a straight line from (0 hours, 0 km) to (3 hours, 150 km). Work out the speed.",
-    "answer": { "value": "50", "unit": "km/h" },
-    "verify": { "expression": "150/3" },
+    "answer": {
+      "value": "50",
+      "unit": "km/h"
+    },
+    "verify": {
+      "expression": "150/3"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 150 ÷ 3", "A1 for 50"],
     "explanation": "The gradient of a distance-time graph is the speed. The distance goes up by 150 km in 3 hours, so the speed is 150 ÷ 3 = 50 km/h.",
@@ -279,8 +289,12 @@
     "learning_point": "gcse-maths-h-a15-lp-gradients",
     "expected_seconds": 45,
     "prompt": "The depth of water in a tank falls steadily from 80 cm to 20 cm in 12 minutes. A graph of depth against time is a straight line. Work out its gradient, in cm per minute.",
-    "answer": { "value": "-5" },
-    "verify": { "expression": "(20 - 80)/12" },
+    "answer": {
+      "value": "-5"
+    },
+    "verify": {
+      "expression": "(20 - 80)/12"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for (20 - 80) ÷ 12", "A1 for -5"],
     "explanation": "Gradient is change in depth ÷ change in time. The change in depth is 20 - 80 = -60 cm, so the gradient is -60 ÷ 12 = -5. It is negative because the depth is falling.",
@@ -373,8 +387,13 @@
     "learning_point": "gcse-maths-h-a15-lp-areas",
     "expected_seconds": 60,
     "prompt": "A velocity-time graph is a straight line from (0 s, 0 m/s) to (10 s, 20 m/s). Work out the distance travelled in the 10 seconds.",
-    "answer": { "value": "100", "unit": "m" },
-    "verify": { "expression": "(1/2)*10*20" },
+    "answer": {
+      "value": "100",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "(1/2)*10*20"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for (1/2) × 10 × 20", "A1 for 100"],
     "explanation": "The distance is the area under a velocity-time graph. Here it is a triangle with base 10 and height 20, so the distance is 1/2 × 10 × 20 = 100 m.",
@@ -511,8 +530,13 @@
     "expected_seconds": 75,
     "prompt": "A car accelerates steadily from 6 m/s to 14 m/s in 5 seconds. Use the area under its velocity-time graph to work out how far it travels in that time.",
     "diagram_ref": "gcse-maths-h-a15-0105-diagram",
-    "answer": { "value": "50", "unit": "m" },
-    "verify": { "expression": "(1/2)*(6 + 14)*5" },
+    "answer": {
+      "value": "50",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "(1/2)*(6 + 14)*5"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for (1/2) × (6 + 14) × 5", "A1 for 50"],
     "explanation": "The distance is the area under the velocity-time graph. Here it is a trapezium with parallel sides 6 and 14 and width 5, so the distance is 1/2 × (6 + 14) × 5 = 50 m.",
@@ -648,8 +672,12 @@
     "learning_point": "gcse-maths-h-a15-lp-areas",
     "expected_seconds": 150,
     "prompt": "Estimate the area under the curve y = x^2 between x = 0 and x = 4 using two trapeziums (strips) of equal width.",
-    "answer": { "value": "24" },
-    "verify": { "expression": "(1/2)*2*(0^2 + 2^2) + (1/2)*2*(2^2 + 4^2)" },
+    "answer": {
+      "value": "24"
+    },
+    "verify": {
+      "expression": "(1/2)*2*(0^2 + 2^2) + (1/2)*2*(2^2 + 4^2)"
+    },
     "marks": 3,
     "mark_scheme": [
       "M1 for the y-values 0, 4 and 16 at x = 0, 2 and 4",
@@ -1100,8 +1128,13 @@
     "learning_point": "gcse-maths-h-a15-lp-areas",
     "expected_seconds": 180,
     "prompt": "A car starts from rest. Its speed increases steadily to 20 m/s in 8 seconds. It then travels at 20 m/s for 12 seconds, then slows steadily to rest in 5 seconds. Work out the total distance travelled.",
-    "answer": { "value": "370", "unit": "m" },
-    "verify": { "expression": "8*20/2 + 12*20 + 5*20/2" },
+    "answer": {
+      "value": "370",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "8*20/2 + 12*20 + 5*20/2"
+    },
     "marks": 3,
     "mark_scheme": [
       "M1 for using the area under a velocity-time graph",
@@ -1190,12 +1223,17 @@
     "learning_point": "gcse-maths-h-a15-lp-gradients",
     "expected_seconds": 180,
     "prompt": "A cyclist's velocity increases steadily from 4 m/s to 24 m/s in 10 seconds. Work out the distance travelled in the first 5 seconds.",
-    "answer": { "value": "45", "unit": "m" },
-    "verify": { "expression": "(4 + (4 + 2*5))/2*5" },
+    "answer": {
+      "value": "45",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "(4 + (4 + 2*5))/2*5"
+    },
     "marks": 3,
     "mark_scheme": [
-      "M1 for acceleration (24 - 4)/10 = 2",
-      "M1 for velocity 14 m/s at 5 s",
+      "M1 for the velocity at 5 s: 4 + 5 × (24 - 4)/10 = 14",
+      "M1 for the area (4 + 14)/2 × 5",
       "A1 for 45 m"
     ],
     "explanation": "The acceleration is the gradient: (24 - 4) ÷ 10 = 2 m/s². After 5 s the velocity is 4 + 2 × 5 = 14 m/s. The distance is the area of the trapezium from 0 to 5 s: (4 + 14)/2 × 5 = 45 m.",
@@ -1234,7 +1272,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A15; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects the gradient (acceleration) with the area (distance) of a velocity-time graph. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A15; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects the gradient (acceleration) with the area (distance) of a velocity-time graph. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-12-01T12:00:00Z"
         },
         {

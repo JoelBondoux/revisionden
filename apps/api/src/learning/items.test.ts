@@ -139,3 +139,9 @@ describe('partial fractions live (F48)', () => {
     });
   });
 });
+
+it('a money answer shows the £ sign in front of the number', () => {
+  const shown = (unit: string) => correctAnswerText(row('numeric', { value: '36' }, {}, { unit }));
+  expect(shown('£')).toBe('£36');
+  expect(shown('cm')).toBe('36 cm');
+});

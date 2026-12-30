@@ -88,7 +88,7 @@ export const lessons: Record<Topic, readonly [Tree, Tree, Tree]> = {
     {
       source: 'gcse-maths-h-p9-0116',
       prompt:
-        'In a survey, 30 adults and 20 children were asked a question. 18 adults and 15 children said yes. A child is chosen at random. Work out the probability that they said yes. Give your answer in its simplest form.',
+        'In a survey, 30 adults and 20 children were asked a question. 18 adults and 15 children said yes. A child is chosen at random. Work out the probability that they said yes. Give your answer as a fraction in its simplest form.',
       whole: { name: 'everyone asked', count: 50 },
       a: { name: 'adults', count: 30, first: 18 },
       b: { name: 'children', count: 20, first: 15 },
@@ -101,7 +101,7 @@ export const lessons: Record<Topic, readonly [Tree, Tree, Tree]> = {
     {
       source: 'gcse-maths-h-p9-0117',
       prompt:
-        'Of 50 students, 30 study French, 25 study Spanish and 10 study both. A student who studies Spanish is chosen at random. Work out the probability that they also study French. Give your answer in its simplest form.',
+        'Of 50 students, 30 study French, 25 study Spanish and 10 study both. A student who studies Spanish is chosen at random. Work out the probability that they also study French. Give your answer as a fraction in its simplest form.',
       whole: { name: 'the students', count: 50 },
       a: { name: 'French', count: 30, first: 10 },
       b: { name: 'no French', count: 20, first: 15 },

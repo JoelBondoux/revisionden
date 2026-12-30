@@ -525,6 +525,7 @@
       "expression": "(100 - 1/2)/(125/10 + 5/100)"
     },
     "marks": 3,
+    "mark_scheme": ["B1 for 99.5 or 12.55", "M1 for 99.5 ÷ 12.55", "A1 for 7.93"],
     "explanation": "The lowest speed comes from the shortest distance and the longest time. Lower bound of the distance = 99.5 m; upper bound of the time = 12.55 s. Speed = 99.5 ÷ 12.55 = 7.928..., which is 7.93 m/s to 3 significant figures.",
     "hint": "The lowest speed comes from the shortest distance and the longest time. Find those bounds, then divide and round.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N16",
@@ -562,7 +563,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S3-N 2026-11-25",
           "result": "pass",
-          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N16). Bounds are the value ± half the unit of rounding (the same convention as the N15 error intervals), checked in Python. Lower bound of speed = lower bound of distance ÷ upper bound of time = 99.5 ÷ 12.55 = 7.928..., 7.93 to 3 s.f. (checked in Python). Answer backed by the maths engine within the tolerance. Decision 0008: the answer rests on the standard definition of upper and lower bounds (the value ± half the unit of rounding), which the 1MA1 spec names (N16) but does not define, so needs_human_approval is set and the owner approves this item individually. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
+          "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N16). Bounds are the value ± half the unit of rounding (the same convention as the N15 error intervals), checked in Python. Lower bound of speed = lower bound of distance ÷ upper bound of time = 99.5 ÷ 12.55 = 7.928..., 7.93 to 3 s.f. (checked in Python). Answer backed by the maths engine within the tolerance. Decision 0008: the answer rests on the standard definition of upper and lower bounds (the value ± half the unit of rounding), which the 1MA1 spec names (N16) but does not define, so needs_human_approval is set and the owner approves this item individually. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the model checks below ran before the change and have not been re-run.",
           "at": "2026-11-25T17:29:23Z"
         },
         {

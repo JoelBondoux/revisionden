@@ -143,6 +143,7 @@ export function correctAnswerText(row: ItemRow): string {
     case 'numeric':
       // A bearing is shown as it is written: three figures, then the sign (035°).
       if (key.bearing) return `${threeFigures(String(key.value))}${b.unit ?? ''}`;
+      if (b.unit === '£') return `£${String(key.value)}`;
       return [key.value, b.unit].filter(Boolean).join(' ');
     case 'worked_maths': {
       if (Array.isArray(key.solutions)) {

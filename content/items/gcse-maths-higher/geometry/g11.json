@@ -8,7 +8,7 @@
     "expected_seconds": 35,
     "prompt": "Work out the coordinates of the midpoint of (2, 5) and (8, 11).",
     "answer": {
-      "accepted": ["(5,8)"]
+      "accepted": ["(5, 8)"]
     },
     "marks": 1,
     "explanation": "Find the mean of the x-coordinates and of the y-coordinates: ((2 + 8)/2, (5 + 11)/2) = (5, 8).",
@@ -104,7 +104,7 @@
     "expected_seconds": 45,
     "prompt": "M is the midpoint of AB. A is (2, 3) and M is (5, 7). Work out the coordinates of B.",
     "answer": {
-      "accepted": ["(8,11)"]
+      "accepted": ["(8, 11)"]
     },
     "marks": 1,
     "explanation": "From A to M is 3 right and 4 up. B is the same again beyond M: (5 + 3, 7 + 4) = (8, 11).",
@@ -647,7 +647,7 @@
     "expected_seconds": 35,
     "prompt": "Three corners of a rectangle are (1, 1), (5, 1) and (5, 4). Write down the coordinates of the fourth corner.",
     "answer": {
-      "accepted": ["(1,4)"]
+      "accepted": ["(1, 4)"]
     },
     "marks": 1,
     "explanation": "The sides are horizontal and vertical. The fourth corner has the x-coordinate of (1, 1) and the y-coordinate of (5, 4): (1, 4).",

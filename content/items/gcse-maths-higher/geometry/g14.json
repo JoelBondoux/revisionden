@@ -7,8 +7,13 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 25,
     "prompt": "Change 2.4 kg to grams.",
-    "answer": { "value": "2400", "unit": "g" },
-    "verify": { "expression": "2.4 * 1000" },
+    "answer": {
+      "value": "2400",
+      "unit": "g"
+    },
+    "verify": {
+      "expression": "2.4 * 1000"
+    },
     "marks": 1,
     "explanation": "There are 1000 g in 1 kg: 2.4 × 1000 = 2400 g.",
     "hint": "How many grams in a kilogram?",
@@ -101,8 +106,13 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 25,
     "prompt": "Change 350 cm to metres.",
-    "answer": { "value": "3.5", "unit": "m" },
-    "verify": { "expression": "350 / 100" },
+    "answer": {
+      "value": "3.5",
+      "unit": "m"
+    },
+    "verify": {
+      "expression": "350 / 100"
+    },
     "marks": 1,
     "explanation": "There are 100 cm in 1 m: 350 ÷ 100 = 3.5 m.",
     "hint": "How many centimetres in a metre?",
@@ -195,8 +205,13 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 25,
     "prompt": "Change 4500 ml to litres.",
-    "answer": { "value": "4.5", "unit": "litres" },
-    "verify": { "expression": "4500 / 1000" },
+    "answer": {
+      "value": "4.5",
+      "unit": "litres"
+    },
+    "verify": {
+      "expression": "4500 / 1000"
+    },
     "marks": 1,
     "explanation": "There are 1000 ml in 1 litre: 4500 ÷ 1000 = 4.5 litres.",
     "hint": "How many millilitres in a litre?",
@@ -289,8 +304,13 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 40,
     "prompt": "Change 1.5 m² to cm².",
-    "answer": { "value": "15000", "unit": "cm²" },
-    "verify": { "expression": "1.5 * 100^2" },
+    "answer": {
+      "value": "15000",
+      "unit": "cm²"
+    },
+    "verify": {
+      "expression": "1.5 * 100^2"
+    },
     "marks": 1,
     "explanation": "1 m² = 100 × 100 = 10 000 cm², so 1.5 m² = 15 000 cm².",
     "hint": "Work out how many cm² are in 1 m² first.",
@@ -383,8 +403,13 @@
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 30,
     "prompt": "Change 3 hours 45 minutes to minutes.",
-    "answer": { "value": "225", "unit": "minutes" },
-    "verify": { "expression": "3 * 60 + 45" },
+    "answer": {
+      "value": "225",
+      "unit": "minutes"
+    },
+    "verify": {
+      "expression": "3 * 60 + 45"
+    },
     "marks": 1,
     "explanation": "3 hours = 180 minutes, and 180 + 45 = 225 minutes.",
     "hint": "How many minutes are in 3 hours?",
@@ -476,9 +501,14 @@
     "difficulty": 2,
     "learning_point": "gcse-maths-h-g14-lp-units",
     "expected_seconds": 40,
-    "prompt": "Cheese costs £3.60 per kilogram. Work out the cost of 250 g.",
-    "answer": { "value": "0.90", "unit": "£" },
-    "verify": { "expression": "3.60 * 250 / 1000" },
+    "prompt": "Cheese costs £3.60 per kilogram. Work out the cost of 250 g, in pounds.",
+    "answer": {
+      "value": "0.90",
+      "unit": "£"
+    },
+    "verify": {
+      "expression": "3.60 * 250 / 1000"
+    },
     "marks": 1,
     "explanation": "250 g is 250 ÷ 1000 = 0.25 kg. 0.25 × £3.60 = £0.90.",
     "hint": "Change 250 g to kilograms first.",
@@ -517,7 +547,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S4 2026-11-27",
           "result": "pass",
-          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G14). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 kg = 1000 g) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually.",
+          "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec G14). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 kg = 1000 g) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually. Changed 2026-12-30 after an owner-supplied review of all 1,310 questions; the question itself changed, so its model checks were removed and must be run again.",
           "at": "2026-11-27T12:00:00Z"
         },
         {
@@ -535,22 +565,6 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-11-27T16:00:00Z"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:35Z",
-          "notes": "model answered \"£0.90\"; expected \"0.90\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:36Z",
-          "notes": "no problems found"
         },
         {
           "name": "quote-check",
