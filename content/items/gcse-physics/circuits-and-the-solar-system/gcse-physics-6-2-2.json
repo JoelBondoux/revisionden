@@ -1,0 +1,266 @@
+[
+  {
+    "id": "gcse-physics-6-2-2-0101",
+    "topic": "gcse-physics-6-2-2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-2-2-lp-series-circuits-and-components",
+    "expected_seconds": 120,
+    "prompt": "A 9.0 V battery is connected to a 4.0 Ω resistor and a 14 Ω resistor in series. Calculate the current in the circuit. Give your answer in amperes (A).",
+    "answer": {
+      "value": "0.5",
+      "unit": "A"
+    },
+    "verify": {
+      "expression": "9.0/(4.0+14)"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 4.0 + 14, or 18", "M1 for 9.0 ÷ 18", "A1 for 0.5"],
+    "hint": "Find the total resistance of the two resistors first.",
+    "explanation": "The total resistance is 4.0 + 14 = 18 Ω in this series circuit. Potential difference = current × resistance, so the current is 9.0 ÷ 18 = 0.5 A.",
+    "relies_on": [
+      "gcse-physics-result-series-circuits-and-components",
+      "gcse-physics-result-potential-difference"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.2.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "calculate the currents, potential differences and resistances in d.c. series circuits, and explain the design and use of such circuits for measurement and testing purposes; represent them with the conventions of positive and negative terminals, and the symbols that represent common circuit elements, including diodes, LDRs and thermistors.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "potential difference = current x resistance",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:29:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:29:32Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-2-2-0102",
+    "topic": "gcse-physics-6-2-2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-6-2-2-lp-series-circuits-and-components",
+    "expected_seconds": 75,
+    "prompt": "A lamp and a resistor are connected in series to a 12 V battery. The potential difference across the lamp is 4.5 V. What is the potential difference across the resistor? Give your answer in volts (V).",
+    "answer": {
+      "value": "7.5",
+      "unit": "V"
+    },
+    "verify": {
+      "expression": "12-4.5"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 12 − 4.5", "A1 for 7.5"],
+    "hint": "The two potential differences add up to the potential difference of the battery.",
+    "explanation": "In a series circuit, the potential differences add up to the potential difference of the battery. So the resistor has 12 − 4.5 = 7.5 V across it.",
+    "relies_on": ["gcse-physics-result-series-circuits-and-components"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.2.2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "calculate the currents, potential differences and resistances in d.c. series circuits, and explain the design and use of such circuits for measurement and testing purposes; represent them with the conventions of positive and negative terminals, and the symbols that represent common circuit elements, including diodes, LDRs and thermistors.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:29:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T01:29:32Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-2-2-0103",
+    "topic": "gcse-physics-6-2-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-6-2-2-lp-series-circuits-and-components",
+    "expected_seconds": 90,
+    "prompt": "A thermistor, a resistor and an ammeter are connected in series to a battery. The thermistor is then heated. What happens to the current?",
+    "options": [
+      "It decreases, because the resistance of the thermistor rises.",
+      "It increases, because the resistance of the thermistor falls.",
+      "It increases, because the potential difference of the battery rises.",
+      "It stays the same, because the battery has not been changed."
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "How does the resistance of a thermistor change when its temperature rises?",
+    "explanation": "The resistance of a thermistor falls when its temperature rises. The total resistance of the circuit falls, so the current increases.",
+    "relies_on": ["gcse-physics-result-series-circuits-and-components"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "calculate the currents, potential differences and resistances in d.c. series circuits, and explain the design and use of such circuits for measurement and testing purposes; represent them with the conventions of positive and negative terminals, and the symbols that represent common circuit elements, including diodes, LDRs and thermistors.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:29:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-6-2-2-0104",
+    "topic": "gcse-physics-6-2-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-6-2-2-lp-series-circuits-and-components",
+    "expected_seconds": 45,
+    "prompt": "A street lamp switches on when it gets dark. Which component has a resistance that depends on how bright the light is?",
+    "answer": {
+      "accepted": [
+        "a light-dependent resistor",
+        "it is a light-dependent resistor",
+        "it's a light-dependent resistor",
+        "it’s a light-dependent resistor",
+        "light-dependent resistor",
+        "it is light-dependent resistor",
+        "it's light-dependent resistor",
+        "it’s light-dependent resistor",
+        "a light dependent resistor",
+        "it is a light dependent resistor",
+        "it's a light dependent resistor",
+        "it’s a light dependent resistor",
+        "light dependent resistor",
+        "it is light dependent resistor",
+        "it's light dependent resistor",
+        "it’s light dependent resistor",
+        "an LDR",
+        "it is an LDR",
+        "it's an LDR",
+        "it’s an LDR",
+        "LDR",
+        "it is LDR",
+        "it's LDR",
+        "it’s LDR",
+        "the LDR",
+        "LDRs",
+        "light-dependent resistors",
+        "light dependent resistors",
+        "the light-dependent resistor",
+        "the light dependent resistor",
+        "L.D.R.",
+        "a LDR"
+      ]
+    },
+    "marks": 1,
+    "hint": "Its name is often shortened to three letters.",
+    "explanation": "The resistance of a light-dependent resistor (LDR) falls when the light on it gets brighter, so it can be used to sense when it gets dark.",
+    "relies_on": ["gcse-physics-result-series-circuits-and-components"],
+    "source_ref": "DfE GCSE physics subject content DfE-P6.2.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Electricity (page 40)",
+        "quote": "calculate the currents, potential differences and resistances in d.c. series circuits, and explain the design and use of such circuits for measurement and testing purposes; represent them with the conventions of positive and negative terminals, and the symbols that represent common circuit elements, including diodes, LDRs and thermistors.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T01:29:32Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

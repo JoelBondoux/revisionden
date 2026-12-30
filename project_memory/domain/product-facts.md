@@ -728,6 +728,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   results, also awaiting approval: `gcse-physics-result-levers-and-gears`,
   `gcse-physics-result-vector-diagrams`, `gcse-physics-result-reading-motion-graphs`. The quote checker
   still has to be run on them.
+- GCSE Physics circuits and the solar system (S8, 2026-12-30): 12 draft items in
+  `content/items/gcse-physics/circuits-and-the-solar-system/` on DfE-P6.2.2 (4), 6.6.2 (4), 10.1.1 (4,
+  separate Physics only), awaiting the owner's approval. They rest on three more definition results, also
+  awaiting approval: `gcse-physics-result-series-circuits-and-components`,
+  `gcse-physics-result-graphs-of-components`, `gcse-physics-result-the-solar-system`. The quote checker
+  still has to be run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one

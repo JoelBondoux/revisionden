@@ -595,6 +595,21 @@ topics that had no understanding questions.
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.
 
+## Physics set: circuits and the solar system
+
+**12 draft items, written by hand (2026-12-30)**, in
+`content/items/gcse-physics/circuits-and-the-solar-system/`: DfE-P6.2.2 (4), 6.6.2 (4), 10.1.1 (4, separate
+Physics only). They cover topics that had no understanding questions.
+
+- **Three new definition results** (decision 0008), because the DfE names these ideas (pages 40, 41 and 45)
+  but does not state them: `gcse-physics-result-series-circuits-and-components`,
+  `gcse-physics-result-graphs-of-components`, `gcse-physics-result-the-solar-system`. All are drafts until
+  the owner approves the exact words. All 12 questions rest on them. The graph questions describe each graph
+  in words, so no question needs a drawing.
+- Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
+  quote checker itself has **not** been run on these items or definitions: the session could not reach the
+  DfE document. Run `pnpm content:quote-check` before any release.
+
 ## Physics understanding questions: energy transfers
 
 **Set 1b, energy transfers (2026-12-23):** 15 draft items, written by hand, in
