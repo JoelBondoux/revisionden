@@ -2188,7 +2188,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   checks, for the 164 GCSE Maths Higher questions with new explanations or changed wording (owner
   ruling 2026-12-30; rules in `docs/VERIFICATION.md`, tool `<app>:app-by-hand`). The blind answers for the 31
   changed questions were given by Copilot on "Auto", which showed no model: 30 pass and
-  `gcse-maths-h-g25-0201` fails.
+  `gcse-maths-h-g25-0201` failed.
+  The two adversarial reviews of all 164 were given the same way on 2026-12-30: 159 passed both and five
+  were "reviewer unstable" (one of two runs passed). P5 0103 keeps that result, so a person decides. G25
+  0110 and 0112, P9 0113 and A20 0107 were then reworded, with G25 0111 to match, so those five need a new
+  blind answer and two new reviews. N11 0006 and G25 0201 were reworded before their reviews: both pass
+  them, but G25 0201 fails its new blind answer (the reply said 2, its working said -2).
 - GCSE Maths Higher tests conditional probability in words, tables, Venn diagrams and trees only: the
   `P(A | B)` notation is A-Level (2026-12-30).
 - Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets

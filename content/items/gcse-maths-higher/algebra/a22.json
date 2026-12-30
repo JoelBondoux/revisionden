@@ -833,8 +833,19 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:33Z",
           "notes": "model answered \"-5, 3\"; expected \"3, -5\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-expand-two-brackets (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-expand-two-brackets": "84e53c06b5cf8a6aba62dbd6eae9ad7f48a2c36e84e9acfb19e2407380dc3728"
+      }
     }
   },
   {

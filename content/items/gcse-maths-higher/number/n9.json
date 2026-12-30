@@ -7,13 +7,8 @@
     "learning_point": "gcse-maths-h-n9-lp-convert",
     "expected_seconds": 40,
     "prompt": "0.00045 is written in standard form as A × 10^n. Find the value of n.",
-    "answer": {
-      "value": "-4",
-      "subject": "n"
-    },
-    "verify": {
-      "expression": "log((45/100000)/(45/10))/log(10)"
-    },
+    "answer": { "value": "-4", "subject": "n" },
+    "verify": { "expression": "log((45/100000)/(45/10))/log(10)" },
     "marks": 1,
     "explanation": "Move the decimal point to get a number between 1 and 10: 0.00045 becomes 4.5. The point moves 4 places to the right, and the number is less than 1, so the power is negative: 4.5 × 10^-4, so n = -4.",
     "hint": "Move the decimal point until you have a number between 1 and 10. Count the places moved; the number is less than 1, so the power is negative.",
@@ -126,13 +121,8 @@
     "learning_point": "gcse-maths-h-n9-lp-convert",
     "expected_seconds": 40,
     "prompt": "3 870 000 is written in standard form as A × 10^n. Find the value of n.",
-    "answer": {
-      "value": "6",
-      "subject": "n"
-    },
-    "verify": {
-      "expression": "log(3870000/(387/100))/log(10)"
-    },
+    "answer": { "value": "6", "subject": "n" },
+    "verify": { "expression": "log(3870000/(387/100))/log(10)" },
     "marks": 1,
     "explanation": "Move the decimal point to get a number between 1 and 10: 3 870 000 becomes 3.87. The point moves 6 places to the left, so 3 870 000 = 3.87 × 10^6, and n = 6.",
     "hint": "Move the decimal point to make a number between 1 and 10, and count how many places it moves.",
@@ -245,12 +235,8 @@
     "learning_point": "gcse-maths-h-n9-lp-convert",
     "expected_seconds": 40,
     "prompt": "Write 6.02 × 10^5 as an ordinary number.",
-    "answer": {
-      "value": "602000"
-    },
-    "verify": {
-      "expression": "(602/100)*10^5"
-    },
+    "answer": { "value": "602000" },
+    "verify": { "expression": "(602/100)*10^5" },
     "marks": 1,
     "explanation": "Multiplying by 10^5 moves the decimal point 5 places to the right: 6.02 becomes 602000.",
     "hint": "Multiplying by 10^5 moves the decimal point 5 places to the right. Fill the gaps with zeros.",
@@ -343,14 +329,8 @@
     "learning_point": "gcse-maths-h-n9-lp-calculate",
     "expected_seconds": 100,
     "prompt": "Work out (3 × 10^4) × (5 × 10^6). Give your answer in standard form.",
-    "answer": {
-      "expression": "1.5*10^11",
-      "form": "standard_form"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(3*10^4)*(5*10^6)"
-    },
+    "answer": { "expression": "1.5*10^11", "form": "standard_form" },
+    "verify": { "method": "expression", "expression": "(3*10^4)*(5*10^6)" },
     "steps": ["15 * 10^10", "1.5 * 10^11"],
     "marks": 2,
     "mark_scheme": ["M1 for 15 × 10^10 or 150 000 000 000", "A1 for 1.5 × 10^11"],
@@ -441,10 +421,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:14:14Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; relied on standard result gcse-maths-result-index-multiply (declared fact 1); claim scope answer-path | run 2 (no response id): no problems found; relied on standard result gcse-maths-result-index-multiply (declared fact 1); claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -454,7 +434,10 @@
           "at": "2026-12-01T02:48:44Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-index-multiply": "f44e9f3c21d2269ca90cb3e8f33b0df90e75637034a0aa4bab83b340e8d0b183"
+      }
     }
   },
   {
@@ -465,12 +448,8 @@
     "learning_point": "gcse-maths-h-n9-lp-calculate",
     "expected_seconds": 60,
     "prompt": "Work out (2.4 × 10^3) ÷ (8 × 10^-2). Give your answer as an ordinary number.",
-    "answer": {
-      "value": "30000"
-    },
-    "verify": {
-      "expression": "((24/10)*10^3)/(8*10^-2)"
-    },
+    "answer": { "value": "30000" },
+    "verify": { "expression": "((24/10)*10^3)/(8*10^-2)" },
     "marks": 1,
     "explanation": "Divide the numbers and the powers of 10 separately: 2.4 ÷ 8 = 0.3, and 10^3 ÷ 10^-2 = 10^(3 - (-2)) = 10^5. So the answer is 0.3 × 10^5 = 30000.",
     "hint": "Divide the numbers, then divide the powers of 10 by subtracting the indices (careful with the negative one).",
@@ -562,13 +541,8 @@
     "learning_point": "gcse-maths-h-n9-lp-calculate",
     "expected_seconds": 60,
     "prompt": "Work out (6 × 10^8) + (4 × 10^7). Give your answer in standard form.",
-    "answer": {
-      "value": "6.4*10^8",
-      "form": "standard_form"
-    },
-    "verify": {
-      "expression": "(6*10^8) + (4*10^7)"
-    },
+    "answer": { "value": "6.4*10^8", "form": "standard_form" },
+    "verify": { "expression": "(6*10^8) + (4*10^7)" },
     "marks": 2,
     "mark_scheme": ["M1 for 0.4 × 10^8, 60 × 10^7 or 640 000 000", "A1 for 6.4 × 10^8"],
     "explanation": "Write both with the same power of 10: 4 × 10^7 = 0.4 × 10^8. Add: 6 × 10^8 + 0.4 × 10^8 = 6.4 × 10^8.",

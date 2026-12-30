@@ -65,6 +65,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:34Z",
           "notes": "model answered \"7n+22\"; expected \"7n + 22 | 29 + 7(n - 1)\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -135,6 +143,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:34Z",
           "notes": "model answered \"6n+11\"; expected \"6n + 11 | 17 + 6(n - 1)\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -205,6 +221,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:34Z",
           "notes": "model answered \"2n+18\"; expected \"2n + 18 | 20 + 2(n - 1) | 2(n + 9)\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -275,6 +299,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:34Z",
           "notes": "model answered \"8n-6\"; expected \"8n - 6 | 2 + 8(n - 1) | 2(4n - 3)\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -345,6 +377,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:34Z",
           "notes": "model answered \"14-7n\"; expected \"14 - 7n | 7 - 7(n - 1) | 7(2 - n)\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }

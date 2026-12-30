@@ -7,13 +7,8 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds",
     "expected_seconds": 30,
     "prompt": "A length is 12 cm, correct to the nearest centimetre. Write down the upper bound of the length.",
-    "answer": {
-      "value": "12.5",
-      "unit": "cm"
-    },
-    "verify": {
-      "expression": "12 + 1/2"
-    },
+    "answer": { "value": "12.5", "unit": "cm" },
+    "verify": { "expression": "12 + 1/2" },
     "marks": 1,
     "explanation": "Lengths from 11.5 cm up to (but not including) 12.5 cm round to 12 cm. The upper bound is 12.5 cm: half a centimetre above 12 cm.",
     "hint": "The bounds are half of the rounding unit either side of the value. Here the unit is 1 cm.",
@@ -106,13 +101,8 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds",
     "expected_seconds": 30,
     "prompt": "A mass is 4.6 kg, correct to the nearest 0.1 kg. Write down the lower bound of the mass.",
-    "answer": {
-      "value": "4.55",
-      "unit": "kg"
-    },
-    "verify": {
-      "expression": "46/10 - 5/100"
-    },
+    "answer": { "value": "4.55", "unit": "kg" },
+    "verify": { "expression": "46/10 - 5/100" },
     "marks": 1,
     "explanation": "Masses from 4.55 kg up to (but not including) 4.65 kg round to 4.6 kg. The lower bound is 4.55 kg: 0.05 kg below 4.6 kg.",
     "hint": "The value was rounded to the nearest 0.1 kg. Go half of 0.1 below 4.6.",
@@ -205,13 +195,8 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds",
     "expected_seconds": 30,
     "prompt": "A time is 3.20 seconds, correct to the nearest 0.01 second. Write down the upper bound of the time.",
-    "answer": {
-      "value": "3.205",
-      "unit": "s"
-    },
-    "verify": {
-      "expression": "320/100 + 5/1000"
-    },
+    "answer": { "value": "3.205", "unit": "s" },
+    "verify": { "expression": "320/100 + 5/1000" },
     "marks": 1,
     "explanation": "Times from 3.195 s up to (but not including) 3.205 s round to 3.20 s. The upper bound is 3.205 s: 0.005 s above 3.20 s.",
     "hint": "The value was rounded to the nearest 0.01 second. Go half of 0.01 above 3.20.",
@@ -304,13 +289,8 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds-calculations",
     "expected_seconds": 120,
     "prompt": "A rectangle measures 8 cm by 5 cm. Each length is correct to the nearest centimetre. Work out the upper bound for the area of the rectangle.",
-    "answer": {
-      "value": "46.75",
-      "unit": "cm^2"
-    },
-    "verify": {
-      "expression": "(8 + 1/2)*(5 + 1/2)"
-    },
+    "answer": { "value": "46.75", "unit": "cm^2" },
+    "verify": { "expression": "(8 + 1/2)*(5 + 1/2)" },
     "marks": 2,
     "mark_scheme": ["M1 for 8.5 × 5.5", "A1 for 46.75"],
     "explanation": "The largest area uses the upper bound of each length: 8.5 cm and 5.5 cm. Upper bound of the area = 8.5 × 5.5 = 46.75 cm².",
@@ -403,9 +383,7 @@
         }
       ]
     },
-    "exact": {
-      "quantity": "area"
-    }
+    "exact": { "quantity": "area" }
   },
   {
     "id": "gcse-maths-h-n16-0005",
@@ -415,13 +393,8 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds-calculations",
     "expected_seconds": 60,
     "prompt": "a = 6.2 and b = 2.4, both correct to 1 decimal place. Work out the upper bound of a - b.",
-    "answer": {
-      "expression": "3.9"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(62/10 + 5/100) - (24/10 - 5/100)"
-    },
+    "answer": { "expression": "3.9" },
+    "verify": { "method": "expression", "expression": "(62/10 + 5/100) - (24/10 - 5/100)" },
     "steps": ["(6.2 + 0.05) - (2.4 - 0.05)", "6.25 - 2.35", "3.9"],
     "marks": 2,
     "mark_scheme": ["M1 for 6.25 - 2.35 (upper bound of a minus lower bound of b)", "A1 for 3.9"],
@@ -492,10 +465,10 @@
         {
           "name": "adversarial-review",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:15:58Z",
-          "notes": "no problems found"
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:43Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         },
         {
           "name": "quote-check",
@@ -516,14 +489,8 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds-calculations",
     "expected_seconds": 90,
     "prompt": "A runner runs 100 m, correct to the nearest metre, in 12.5 seconds, correct to 1 decimal place. Work out the lower bound of the runner's average speed. Give your answer correct to 3 significant figures.",
-    "answer": {
-      "value": "7.93",
-      "unit": "m/s",
-      "significant_figures": 3
-    },
-    "verify": {
-      "expression": "(100 - 1/2)/(125/10 + 5/100)"
-    },
+    "answer": { "value": "7.93", "unit": "m/s", "significant_figures": 3 },
+    "verify": { "expression": "(100 - 1/2)/(125/10 + 5/100)" },
     "marks": 3,
     "mark_scheme": ["B1 for 99.5 or 12.55", "M1 for 99.5 ÷ 12.55", "A1 for 7.93"],
     "explanation": "The lowest speed comes from the shortest distance and the longest time. Lower bound of the distance = 99.5 m; upper bound of the time = 12.55 s. Speed = 99.5 ÷ 12.55 = 7.928..., which is 7.93 m/s to 3 significant figures.",
@@ -870,9 +837,7 @@
     "expected_seconds": 25,
     "prompt": "A rod is 50 cm long, correct to the nearest centimetre. Which of these could be its actual length?",
     "options": ["49.4 cm", "49.6 cm", "50.5 cm", "51 cm"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "49.6 cm rounds to 50 cm to the nearest centimetre. 49.4 cm rounds to 49 cm, and 50.5 cm and 51 cm round to 51 cm.",
     "hint": "Round each option to the nearest centimetre. Which one gives 50 cm?",
@@ -958,9 +923,7 @@
     "expected_seconds": 25,
     "prompt": "Sam's height is 1.6 m, correct to 1 decimal place. Which of these could be Sam's actual height?",
     "options": ["1.54 m", "1.66 m", "1.64 m", "1.7 m"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "1.64 m rounds to 1.6 m to 1 decimal place. 1.54 m rounds to 1.5 m, and 1.66 m and 1.7 m round to 1.7 m.",
     "hint": "Round each option to 1 decimal place. Which one gives 1.6 m?",
@@ -1050,9 +1013,7 @@
       "No, 2.45 kg rounds to 2.5 kg",
       "No, the weight must be exactly 2.4 kg"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "2.45 kg rounds up to 2.5 kg to 1 decimal place, so it cannot be the actual weight of a parcel recorded as 2.4 kg. A recorded value of 2.4 kg covers weights from 2.35 kg up to, but not including, 2.45 kg.",
     "hint": "Round 2.45 kg to 1 decimal place. Is the answer 2.4 kg?",

@@ -735,6 +735,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:33Z",
           "notes": "model answered \"2\"; expected \"2\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -1088,7 +1096,7 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-p9-lp-notation",
     "expected_seconds": 25,
-    "prompt": "A forecaster works out the probability that it rains, given that it is cloudy. What are we told has happened?",
+    "prompt": "A forecaster works out the probability that it rains, given that it is cloudy. What are we told is true?",
     "options": ["It is cloudy", "It is not cloudy", "Nothing", "It rains"],
     "answer": { "option": 0 },
     "marks": 1,
@@ -1147,14 +1155,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:56Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "copilot:app-by-hand",
-          "tool_version": "not stated (model setting: Auto)",
-          "at": "2026-12-30T11:39:33Z",
-          "notes": "model answered \"0\"; expected \"0\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }
@@ -1233,6 +1233,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:33Z",
           "notes": "model answered \"3\"; expected \"3\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -1411,6 +1419,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:33Z",
           "notes": "model answered \"3/4\"; expected \"3/4\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -1496,6 +1512,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:33Z",
           "notes": "model answered \"2/5\"; expected \"2/5\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
@@ -1746,6 +1770,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:33Z",
           "notes": "model answered \"3/7\"; expected \"3/7\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "2 of 2 runs passed. | run 1 (no response id): no problems found; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }

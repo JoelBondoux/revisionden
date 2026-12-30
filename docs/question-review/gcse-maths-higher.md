@@ -3307,9 +3307,9 @@ numeric · difficulty 2 · 1 mark · **Ready** for sign-off
 
 ### 151. `gcse-maths-h-n11-0006`
 
-worked maths · difficulty 2 · 2 marks · **Not ready**: new explanation still needs its AI check
+worked maths · difficulty 2 · 2 marks · **Not ready**: new explanation still needs its AI check · **Changed after review, 30 December**
 
-**Question:** There are 40 animals at a shelter. The ratio of cats to dogs is 5 : 3. How many dogs are there?
+**Question:** There are 40 cats and dogs at a shelter. The ratio of cats to dogs is 5 : 3. How many dogs are there?
 
 **Answer:** 15
 
@@ -11638,9 +11638,9 @@ multiple choice · difficulty 2 · 1 mark · **Ready** for sign-off
 
 ### 499. `gcse-maths-h-a20-0107`
 
-numeric · difficulty 2 · 1 mark · **Not ready**: new explanation still needs its AI check
+numeric · difficulty 2 · 1 mark · **Not ready**: new explanation still needs its AI check · **Changed after review, 30 December**
 
-**Question:** To show that x^3 - 4x - 1 = 0 has a solution between x = 2 and x = 3, you look for a change of sign. Let f(x) = x^3 - 4x - 1. Work out f(2).
+**Question:** Let f(x) = x^3 - 4x - 1. Work out f(2).
 
 **Answer:** -1
 
@@ -11650,7 +11650,7 @@ numeric · difficulty 2 · 1 mark · **Not ready**: new explanation still needs 
 
 **Hint:** Put x = 2 into x^3 - 4x - 1: cube first, then multiply, then subtract.
 
-**Explanation:** f(2) = 2^3 - 4 × 2 - 1 = 8 - 8 - 1 = -1. f(3) = 3^3 - 4 × 3 - 1 = 14 is positive, so the sign changes and there is a solution between 2 and 3.
+**Explanation:** f(2) = 2^3 - 4 × 2 - 1 = 8 - 8 - 1 = -1. This helps you find a solution of x^3 - 4x - 1 = 0: f(3) = 3^3 - 4 × 3 - 1 = 14 is positive, so the sign changes and there is a solution between 2 and 3.
 
 **Source S1:** 1MA1 A20
 
@@ -24657,7 +24657,7 @@ flashcard · difficulty 1 · **Not ready**: still needs fact check
 
 flashcard · difficulty 1 · **Not ready**: still needs AI review, AI answers it blind · **Changed after review, 30 December**
 
-**Front:** a = (1, 2). What is the second number of 5a?
+**Front:** The vector a = (1, 2). What is the second number of 5a?
 
 **Back:** 10
 
@@ -24675,7 +24675,7 @@ flashcard · difficulty 1 · **Not ready**: still needs AI review, AI answers it
 
 flashcard · difficulty 1 · **Not ready**: still needs AI review, AI answers it blind · **Changed after review, 30 December**
 
-**Front:** a = (4, -1) and b = (2, 3). What is the first number of a + b?
+**Front:** The vectors a = (4, -1) and b = (2, 3). What is the first number of a + b?
 
 **Back:** 6
 
@@ -24693,7 +24693,7 @@ flashcard · difficulty 1 · **Not ready**: still needs AI review, AI answers it
 
 flashcard · difficulty 1 · **Not ready**: still needs AI review, AI answers it blind · **Changed after review, 30 December**
 
-**Front:** a = (2, 3). What is the first number of 3a?
+**Front:** The vector a = (2, 3). What is the first number of 3a?
 
 **Back:** 6
 
@@ -24736,7 +24736,7 @@ numeric · difficulty 4 · 4 marks · tier: higher · **Not ready**: still needs
 
 numeric · difficulty 4 · 3 marks · tier: higher · **Not ready**: still needs AI review, format check, AI answers it blind · **Changed after review, 30 December**
 
-**Question:** OA = a and OB = b. The point C has OC = 3a - 2b. Given that AC = k × AB, work out k.
+**Question:** OA = a and OB = b, where a and b are not parallel. The point C has OC = 3a - 2b. Given that AC = k × AB, work out k.
 
 **Answer:** k = -2
 
@@ -27033,7 +27033,7 @@ numeric · difficulty 2 · 1 mark · **Ready** for sign-off
 
 multiple choice · difficulty 1 · 1 mark · **Not ready**: still needs AI review, AI answers it blind · **Changed after review, 30 December**
 
-**Question:** A forecaster works out the probability that it rains, given that it is cloudy. What are we told has happened?
+**Question:** A forecaster works out the probability that it rains, given that it is cloudy. What are we told is true?
 
 - A. It is cloudy
 - B. It is not cloudy

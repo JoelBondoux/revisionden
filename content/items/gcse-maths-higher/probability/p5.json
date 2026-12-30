@@ -252,6 +252,14 @@
           "tool_version": "not stated (model setting: Auto)",
           "at": "2026-12-30T11:39:33Z",
           "notes": "model answered \"3\"; expected \"3\". Asked by the owner in the Copilot app, from a file with no answers in it."
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T12:03:44Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (no response id): wording (prompt and options): The singular of dice is traditionally die. The prompt says 'A dice' and the options say 'The dice'. 'A die' and 'The die' would be more precise, although singular 'dice' is common in modern usage.; claim scope answer-path | run 2 (no response id): no problems found; claim scope answer-path. Asked by the owner in the Copilot app, one new chat per file."
         }
       ]
     }
