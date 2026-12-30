@@ -104,7 +104,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** Add the equations to eliminate y: 7x = 14, so x = 2. Substitute x = 2 into 6x + 3y = 9: 12 + 3y = 9, so 3y = -3 and y = -1. Check in x - 3y = 5: 2 - 3 × (-1) = 5.
 - **Hint:** The y terms have opposite signs, so add the equations to make y disappear.
 - **Marks (3):** M1 for 7x = 14; A1 for x = 2; A1 for y = -1
-- Seed 1, difficulty 2, `gcse-maths-h-a19-t-elimination-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-maths-h-a19-t-elimination-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ### 2. Solve the simultaneous equations x + 4y = -13 and 3x - 4y = 25.
 
@@ -112,7 +112,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** Add the equations to eliminate y: 4x = 12, so x = 3. Substitute x = 3 into x + 4y = -13: 3 + 4y = -13, so 4y = -16 and y = -4. Check in 3x - 4y = 25: 3 × 3 - 4 × (-4) = 25.
 - **Hint:** The y terms have opposite signs, so add the equations to make y disappear.
 - **Marks (3):** M1 for 4x = 12; A1 for x = 3; A1 for y = -4
-- Seed 2, difficulty 2, `gcse-maths-h-a19-t-elimination-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-maths-h-a19-t-elimination-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ### 3. Solve the simultaneous equations 6x + 2y = -20 and 5x - 2y = -35.
 
@@ -120,7 +120,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** Add the equations to eliminate y: 11x = -55, so x = -5. Substitute x = -5 into 6x + 2y = -20: -30 + 2y = -20, so 2y = 10 and y = 5. Check in 5x - 2y = -35: 5 × (-5) - 2 × 5 = -35.
 - **Hint:** The y terms have opposite signs, so add the equations to make y disappear.
 - **Marks (3):** M1 for 11x = -55; A1 for x = -5; A1 for y = 5
-- Seed 3, difficulty 2, `gcse-maths-h-a19-t-elimination-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-maths-h-a19-t-elimination-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ### 4. Solve the simultaneous equations 2x + 3y = -9 and 4x - 3y = 27.
 
@@ -128,7 +128,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** Add the equations to eliminate y: 6x = 18, so x = 3. Substitute x = 3 into 2x + 3y = -9: 6 + 3y = -9, so 3y = -15 and y = -5. Check in 4x - 3y = 27: 4 × 3 - 3 × (-5) = 27.
 - **Hint:** The y terms have opposite signs, so add the equations to make y disappear.
 - **Marks (3):** M1 for 6x = 18; A1 for x = 3; A1 for y = -5
-- Seed 4, difficulty 2, `gcse-maths-h-a19-t-elimination-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-maths-h-a19-t-elimination-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ### 5. Solve the simultaneous equations 6x + 4y = -8 and 6x - 4y = 32.
 
@@ -136,7 +136,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** Add the equations to eliminate y: 12x = 24, so x = 2. Substitute x = 2 into 6x + 4y = -8: 12 + 4y = -8, so 4y = -20 and y = -5. Check in 6x - 4y = 32: 6 × 2 - 4 × (-5) = 32.
 - **Hint:** The y terms have opposite signs, so add the equations to make y disappear.
 - **Marks (3):** M1 for 12x = 24; A1 for x = 2; A1 for y = -5
-- Seed 5, difficulty 2, `gcse-maths-h-a19-t-elimination-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-maths-h-a19-t-elimination-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ## gcse-maths-h-n12-percentage-change (gcse-maths-h-n12, 5 questions)
 
@@ -282,7 +282,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** The terms go up by 7 each time, so the nth term starts 7n. When n = 1, 7n = 7, and the first term is 29, so add 22: the nth term is 7n + 22. Check: n = 2 gives 7 × 2 + 22 = 36.
 - **Hint:** Work out the difference between the terms first.
 - **Marks (2):** M1 for 7n; A1 for 7n + 22
-- Seed 1, difficulty 2, `gcse-maths-h-a25-t-linear-nth-term-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-maths-h-a25-t-linear-nth-term-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ### 2. Find an expression for the nth term of the sequence 17, 23, 29, 35, ...
 
@@ -290,7 +290,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** The terms go up by 6 each time, so the nth term starts 6n. When n = 1, 6n = 6, and the first term is 17, so add 11: the nth term is 6n + 11. Check: n = 2 gives 6 × 2 + 11 = 23.
 - **Hint:** Work out the difference between the terms first.
 - **Marks (2):** M1 for 6n; A1 for 6n + 11
-- Seed 2, difficulty 2, `gcse-maths-h-a25-t-linear-nth-term-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-maths-h-a25-t-linear-nth-term-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ### 3. Find an expression for the nth term of the sequence 20, 22, 24, 26, ...
 
@@ -298,7 +298,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** The terms go up by 2 each time, so the nth term starts 2n. When n = 1, 2n = 2, and the first term is 20, so add 18: the nth term is 2n + 18. Check: n = 2 gives 2 × 2 + 18 = 22.
 - **Hint:** Work out the difference between the terms first.
 - **Marks (2):** M1 for 2n; A1 for 2n + 18
-- Seed 3, difficulty 2, `gcse-maths-h-a25-t-linear-nth-term-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-maths-h-a25-t-linear-nth-term-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ### 4. Find an expression for the nth term of the sequence 2, 10, 18, 26, ...
 
@@ -306,7 +306,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** The terms go up by 8 each time, so the nth term starts 8n. When n = 1, 8n = 8, and the first term is 2, so subtract 6: the nth term is 8n - 6. Check: n = 2 gives 8 × 2 - 6 = 10.
 - **Hint:** Work out the difference between the terms first.
 - **Marks (2):** M1 for 8n; A1 for 8n - 6
-- Seed 4, difficulty 2, `gcse-maths-h-a25-t-linear-nth-term-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-maths-h-a25-t-linear-nth-term-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ### 5. Find an expression for the nth term of the sequence 7, 0, -7, -14, ...
 
@@ -314,7 +314,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-maths-hig
 - **Explanation:** The terms go down by 7 each time, so the nth term starts -7n. When n = 1, -7n = -7, and the first term is 7, so add 14: the nth term is 14 - 7n. Check: n = 2 gives -7 × 2 + 14 = 0.
 - **Hint:** Work out the difference between the terms first.
 - **Marks (2):** M1 for -7n; A1 for 14 - 7n
-- Seed 5, difficulty 3, `gcse-maths-h-a25-t-linear-nth-term-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 3, `gcse-maths-h-a25-t-linear-nth-term-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass.
 
 ## gcse-maths-h-n10-recurring-decimal (gcse-maths-h-n10, 5 questions)
 
