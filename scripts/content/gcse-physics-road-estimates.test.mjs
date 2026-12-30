@@ -24,6 +24,7 @@ test('the physics road estimates set has twelve draft questions, every quote fou
       i.verification.checks.some((c) => c.name === name && c.result === 'pass');
     assert.equal(i.verification.status, 'draft', i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
+    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
     assert.ok(i.hint && i.explanation && i.learning_point, i.id);
   }
@@ -64,7 +65,7 @@ const OTHER_METHODS = [
   ['gcse-physics-3-4-7-0102', 'M1 for 2400 ÷ 1500 (or 8.0 × 1.25, or 1500 × 16 ÷ 2400)'],
   ['gcse-physics-3-4-7-0103', 'M1 for 6 ÷ 2 = 3 times as great (or 3000 × 6)'],
   ['gcse-physics-3-4-8-0102', 'M1 for 2 × 200 × 0.64 (or 200 × 0.64 ÷ 0.5, or 2 × 0.64 ÷ 200)'],
-  ['gcse-physics-3-4-8-0102', 'A1 for 256 (or 0.08)'],
+  ['gcse-physics-3-4-8-0102', 'A1 for 256 (or t = 0.08 s)'],
   ['gcse-physics-3-4-8-0103', 'M1 for 40 000 ÷ 1000 (or 40 000 × 0.15)'],
   ['gcse-physics-3-4-8-0103', 'M1 for 40 × 0.15 (or 6000 ÷ 1000)'],
 ];
@@ -190,7 +191,7 @@ const ROAD_ESTIMATES_WORDING = {
   'gcse-physics-3-4-7-0102': '624b4fb8cdf9',
   'gcse-physics-3-4-7-0103': 'd404cb92a71d',
   'gcse-physics-3-4-8-0101': 'dd85f492c2ba',
-  'gcse-physics-3-4-8-0102': 'aa6ed4c9eafb',
+  'gcse-physics-3-4-8-0102': '2269b2b46e33',
   'gcse-physics-3-4-8-0103': '6be46e483d29',
 };
 

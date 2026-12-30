@@ -65,6 +65,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-30T01:12:57Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
         }
       ]
     }
@@ -82,7 +90,7 @@
     "marks": 3,
     "mark_scheme": [
       "M1 for 2 × 200 × 0.64 (or 200 × 0.64 ÷ 0.5, or 2 × 0.64 ÷ 200)",
-      "A1 for 256 (or 0.08)",
+      "A1 for 256 (or t = 0.08 s)",
       "A1 for 16"
     ],
     "hint": "You know a distance but not a time. Which equation links velocity, acceleration and distance?",
@@ -141,8 +149,16 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-30T01:09:37Z",
+          "at": "2026-12-30T12:07:13Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks. The change to the mark scheme, which now says that 0.08 is a time in seconds, was agreed at the same time."
         }
       ]
     }
@@ -236,6 +252,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-30T01:09:38Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T12:05:50.631Z",
+          "notes": "The product owner approved all twelve questions on 2026-12-30, after being given each question in full with its answer, hint, explanation and marks."
         }
       ]
     }
