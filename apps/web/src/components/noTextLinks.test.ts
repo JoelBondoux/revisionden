@@ -53,7 +53,7 @@ interface RawLink {
 function rawLinks(): RawLink[] {
   const found: RawLink[] = [];
   for (const path of sourceFiles(SRC)) {
-    const file = relative(SRC, path);
+    const file = relative(SRC, path).replaceAll('\\', '/');
     if (LINK_COMPONENTS.has(file)) continue;
     const text = readFileSync(path, 'utf8');
     for (const match of text.matchAll(/<(Link|NavLink|a)(\s[^>]*)?>/gs)) {
