@@ -74,6 +74,8 @@ describe('where the Power key is shown (owner, 2026-12-30)', () => {
     expect(asks('gcse-maths-h-a1', 'Work out 3 + 4')).toBe(true);
     expect(asks('alevel-maths-p1-a1', 'Work out 3 + 4')).toBe(true);
     expect(asks('alevel-further-maths-cp1', 'Work out 3 + 4')).toBe(true);
+    // Further Maths topic ids are written "alevel-fm-…".
+    expect(asks('alevel-fm-h1', 'Work out 3 + 4')).toBe(true);
   });
 
   it('is on another subject only when the question or its unit has a power', () => {
@@ -90,5 +92,7 @@ describe('where the Power key is shown (owner, 2026-12-30)', () => {
 
   it('is never on computing, where ^ is a real symbol', () => {
     expect(asks('alevel-computer-science-1', 'What is 2^3?')).toBe(false);
+    // Computing topic ids are written "alevel-cs-…".
+    expect(asks('alevel-cs-ocr-1-4-1-g', 'What is 2^3?')).toBe(false);
   });
 });

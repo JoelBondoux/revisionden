@@ -38,8 +38,11 @@ export function needsPowerKey(item: {
   prompt: string;
   unit?: string | null | undefined;
 }): boolean {
-  if (!showsPowers(item.topicId)) return false;
-  return /maths/.test(item.topicId) || ASKS_FOR_POWER.test(`${item.prompt} ${item.unit ?? ''}`);
+  // Topic ids shorten two subjects: "alevel-cs-…" is computing, "alevel-fm-…" is Further Maths.
+  if (!showsPowers(item.topicId) || /-cs-/.test(item.topicId)) return false;
+  return (
+    /maths|-fm-/.test(item.topicId) || ASKS_FOR_POWER.test(`${item.prompt} ${item.unit ?? ''}`)
+  );
 }
 
 /** Splits text into plain parts and raised (superscript) parts, which may nest. */
