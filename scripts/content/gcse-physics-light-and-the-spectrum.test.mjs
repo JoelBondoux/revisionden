@@ -22,6 +22,10 @@ test('the physics light and the spectrum set has fifteen draft questions, each w
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -103,7 +107,7 @@ const DEFINITIONS = {
     'In a ray diagram, each ray is a straight line with an arrow that shows its direction. At the point where a ray meets a surface, draw the normal as a dashed line at right angles to the surface, and measure the angles from it. When a ray passes through a glass block with parallel sides, it bends towards the normal as it enters and away from the normal as it leaves. The ray that leaves is parallel to the ray that entered, but is shifted to one side.',
 };
 
-test('the four light and the spectrum definitions keep their words and wait for the owner', () => {
+test('the four light and the spectrum definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -112,9 +116,9 @@ test('the four light and the spectrum definitions keep their words and wait for 
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 

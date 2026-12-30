@@ -404,7 +404,7 @@ DfE-P9.1.1 (3), 9.1.2 (3), 9.1.3 (4), 9.1.5 (4). They cover topics that had no u
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (page 43) but does not
   state them: `gcse-physics-result-sizes-of-atoms`, `gcse-physics-result-atomic-models`,
-  `gcse-physics-result-representing-isotopes`. All are drafts until the owner approves the exact words.
+  `gcse-physics-result-representing-isotopes`. The owner approved all 14 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run.
   Eleven of the 14 questions rest on them. The DfE line itself states the answers on 9.1.1. No question
   needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
@@ -434,7 +434,7 @@ questions.
 - **Four new definition results** (decision 0008), because the DfE names these ideas (pages 43 and 44) but
   does not state them: `gcse-physics-result-electrons-and-radiation`,
   `gcse-physics-result-nuclear-emissions`, `gcse-physics-result-balancing-decay-equations`,
-  `gcse-physics-result-half-life-and-randomness`. All are drafts until the owner approves the exact words.
+  `gcse-physics-result-half-life-and-randomness`. The owner approved all 18 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run.
   All 18 questions rest on them. No question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
@@ -463,8 +463,7 @@ questions.
 
 - **Four new definition results** (decision 0008), because the DfE names these ideas (page 44) but does not
   state them: `gcse-physics-result-half-life-and-hazard`, `gcse-physics-result-radiation-in-medicine`,
-  `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. All are drafts until the
-  owner approves the exact words. All 14 questions rest on them. All of it is separate Physics only. No
+  `gcse-physics-result-nuclear-fission`, `gcse-physics-result-nuclear-fusion`. The owner approved all 14 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 14 questions rest on them. All of it is separate Physics only. No
   question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
@@ -494,8 +493,7 @@ questions.
 
 - **Four new definition results** (decision 0008), because the DfE names these ideas (page 38) but does not
   state them: `gcse-physics-result-waves-at-boundaries`, `gcse-physics-result-sound-and-hearing`,
-  `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. All are drafts
-  until the owner approves the exact words. All 13 questions rest on them. All of it is separate Physics
+  `gcse-physics-result-waves-for-detection`, `gcse-physics-result-sound-changing-medium`. The owner approved all 13 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 13 questions rest on them. All of it is separate Physics
   only. No question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
@@ -526,7 +524,7 @@ topics that had no understanding questions.
 - **Four new definition results** (decision 0008), because the DfE names these ideas (pages 38 and 39) but
   does not state them: `gcse-physics-result-light-as-a-wave`,
   `gcse-physics-result-wavelength-and-materials`, `gcse-physics-result-radiation-from-atoms-and-nuclei`,
-  `gcse-physics-result-drawing-ray-diagrams`. All are drafts until the owner approves the exact words.
+  `gcse-physics-result-drawing-ray-diagrams`. The owner approved all 15 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run.
   Thirteen of the 15 questions rest on them. The ray diagram questions describe each drawing in words, so no
   question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
@@ -573,7 +571,7 @@ topics that had no understanding questions.
 
 - **Three new definition results** (decision 0008), because the DfE names these ideas (pages 36 and 37) but
   does not state them: `gcse-physics-result-levers-and-gears`, `gcse-physics-result-vector-diagrams`,
-  `gcse-physics-result-reading-motion-graphs`. All are drafts until the owner approves the exact words. All
+  `gcse-physics-result-reading-motion-graphs`. The owner approved all 13 questions and the exact words of the three definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All
   13 questions rest on them. The graph and scale drawing questions describe each drawing in words, so no
   question needs a drawing.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The

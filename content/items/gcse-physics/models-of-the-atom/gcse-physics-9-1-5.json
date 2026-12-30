@@ -54,6 +54,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-30T11:06:13Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
         }
       ]
     }
@@ -106,6 +114,14 @@
           "result": "pass",
           "at": "2026-12-30T11:06:13Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
         }
       ]
     }
@@ -164,6 +180,14 @@
           "result": "pass",
           "at": "2026-12-30T11:06:13Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
         }
       ]
     }
@@ -216,6 +240,14 @@
           "result": "pass",
           "at": "2026-12-30T11:06:13Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:48Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
         }
       ]
     }
