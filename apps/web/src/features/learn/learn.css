@@ -27,8 +27,10 @@
   color: var(--color-success);
 }
 
+/* The pair stacks when large text leaves no room side by side. */
 .self-check {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
 }
 
