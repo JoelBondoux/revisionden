@@ -4046,6 +4046,135 @@
       }
     },
     {
+      "id": "gcse-physics-result-series-circuits-and-components",
+      "statement": "In a series circuit, the current is the same in every component. The potential differences across the components add up to the potential difference of the supply, and the total resistance is the sum of the separate resistances. An ammeter is connected in series, and a voltmeter is connected across a component, in parallel with it. The resistance of a thermistor falls when its temperature rises. The resistance of a light-dependent resistor (LDR) falls when the light on it gets brighter. A diode lets a current pass in one direction only.",
+      "ask": "What are the rules for a series circuit, and how do sensing components behave?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 40)",
+          "quote": "calculate the currents, potential differences and resistances in d.c. series circuits, and explain the design and use of such circuits for measurement and testing purposes; represent them with the conventions of positive and negative terminals, and the symbols that represent common circuit elements, including diodes, LDRs and thermistors.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:29:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for these calculations and names the components (page 40) but does not state the rules. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:15Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-graphs-of-components",
+      "statement": "These graphs have the current on the vertical axis and the potential difference on the horizontal axis. For a resistor at a constant temperature, the graph is a straight line through the origin. The resistor is a linear component, and its resistance is constant. For a filament lamp, the graph is a curve that gets less steep as the potential difference increases. The filament gets hotter, so its resistance increases. For a diode, there is almost no current when the potential difference is in the reverse direction. In the forward direction, the current rises steeply once the potential difference is large enough. Filament lamps and diodes are non-linear components.",
+      "ask": "What do current and potential difference graphs show about components?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Electricity (page 41)",
+          "quote": "use graphs to explore whether circuit elements are linear or non-linear and relate the curves produced to their function and properties (4c, 4d).",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:29:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks students to use these graphs (page 41) but does not describe them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:15Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-the-solar-system",
+      "statement": "The Sun is a star at the centre of the solar system. Eight planets orbit it. In order from the Sun, they are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. The four planets closest to the Sun are small and rocky, and they take less time to orbit the Sun. The other four are much larger. Dwarf planets, such as Pluto, also orbit the Sun. A moon is a natural satellite that orbits a planet or a dwarf planet. An artificial satellite is made by people and launched into orbit, for example around the Earth.",
+      "ask": "What are the main parts of the solar system?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Space physics (page 45)",
+          "quote": "recall the main features of our solar system, including the similarities and distinctions between the planets, their moons, and artificial satellites",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T01:29:32Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for the main features of the solar system (page 45) but does not list them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:15Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

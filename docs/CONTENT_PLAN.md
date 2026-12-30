@@ -316,6 +316,9 @@ light and the spectrum. They rest on four further draft definitions.
 `content/items/gcse-physics/levers-vectors-and-motion-graphs/` holds 13 more draft physics understanding
 questions, on levers, vectors and motion graphs. They rest on three further draft definitions.
 
+`content/items/gcse-physics/circuits-and-the-solar-system/` holds 12 more draft physics understanding
+questions, on circuits and the solar system. They rest on three further draft definitions.
+
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
 and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
 "taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`).
