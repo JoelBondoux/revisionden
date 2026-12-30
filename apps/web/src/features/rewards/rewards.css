@@ -187,7 +187,7 @@
   width: 100%;
   height: 100%;
   padding: var(--space-2);
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-control-edge);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-text);
@@ -203,8 +203,8 @@ button.shelf__item {
 }
 
 button.shelf__item[aria-pressed='true'] {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px var(--color-primary);
+  border-color: var(--color-selected);
+  box-shadow: 0 0 0 2px var(--color-selected);
 }
 
 button.shelf__item:focus-visible {
