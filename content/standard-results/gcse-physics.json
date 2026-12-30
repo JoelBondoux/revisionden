@@ -3603,6 +3603,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:15:16Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content names reflection, transmission and absorption (page 38) but does not describe them. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -3638,6 +3646,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:15:16Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 38) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -3673,6 +3689,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:15:16Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for this explanation (page 38) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
@@ -3708,6 +3732,14 @@
             "tool_version": "S8 writer 2026-12-30",
             "at": "2026-12-30T01:15:16Z",
             "notes": "Declaration pass (S8): a standard definition. The DfE subject content says that these changes are related (page 38) but does not state how. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-30",
+            "at": "2026-12-30T11:26:01Z",
+            "notes": "The owner was given this definition's exact words and approved it on 2026-12-30 (decision 0008). It stays a draft until the quote check has been run."
           }
         ]
       }
