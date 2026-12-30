@@ -234,16 +234,14 @@ describe('OnboardingPage', () => {
     expect(await screen.findByText('Device linked')).toBeInTheDocument();
   });
 
-  it('explains that report upload comes later', async () => {
+  it('says where to add a report once set-up is done', async () => {
     const api = fakeApi();
     const user = userEvent.setup();
     renderPage(api);
     await screen.findByRole('heading', { name: "Who's studying?" });
     await addChild(user, 'Comet_7', 'Year 9', 'History');
     await user.click(await screen.findByRole('button', { name: 'Upload the report letter' }));
-    expect(
-      screen.getByText(/Reading school reports is coming in a later update/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/go to Parent home, then School report/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Continue' }));
     expect(await screen.findByRole('img', { name: /QR code/ })).toBeInTheDocument();
   });

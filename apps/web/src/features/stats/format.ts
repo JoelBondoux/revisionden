@@ -27,3 +27,12 @@ export function signedNote(current: number | null, previous: number | null): str
   if (diff === 0) return 'Same as last week';
   return diff > 0 ? `+${diff} on last week` : `-${-diff} on last week`;
 }
+
+/** A stored date (YYYY-MM-DD) in words: "1 December 2026". */
+export const longDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });

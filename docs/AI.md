@@ -4,14 +4,15 @@
 
 ## Routing
 
-| Job                                       | When                      | Model                                    | Notes                                    |
-| ----------------------------------------- | ------------------------- | ---------------------------------------- | ---------------------------------------- |
-| Write question banks                      | Offline, once per subject | Claude, in subscription working sessions | Output saved as JSON in `content/`       |
-| Second check of items                     | Offline                   | GPT or Gemini (different provider)       | Disagreements flagged                    |
-| Hints and short-answer feedback           | Live, many per day        | Claude Haiku 5.5                         | Low effort, short outputs                |
-| Long answers, essays, Mark my homework    | Live, a few per day       | Claude Opus 5.5                          | Mark scheme and level descriptors cached |
-| Reading photos (homework, school reports) | Live, occasional          | Gemini Flash or Claude Haiku 5.5         | Chosen by the reading evaluation         |
-| Maths working                             | Live                      | No AI: maths engine                      | Exact                                    |
+| Job                                    | When                      | Model                                    | Notes                                    |
+| -------------------------------------- | ------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Write question banks                   | Offline, once per subject | Claude, in subscription working sessions | Output saved as JSON in `content/`       |
+| Second check of items                  | Offline                   | GPT or Gemini (different provider)       | Disagreements flagged                    |
+| Hints and short-answer feedback        | Live, many per day        | Claude Haiku 5.5                         | Low effort, short outputs                |
+| Long answers, essays, Mark my homework | Live, a few per day       | Claude Opus 5.5                          | Mark scheme and level descriptors cached |
+| Reading school report photos           | Live, occasional          | Claude Haiku 5.5                         | Parent checks every value                |
+| Reading homework photos                | Planned                   | Gemini Flash or Claude Haiku 5.5         | Chosen by the reading evaluation         |
+| Maths working                          | Live                      | No AI: maths engine                      | Exact                                    |
 
 All live calls go through Cloudflare AI Gateway (logging without request bodies in production,
 spend tracking, per-child monthly cap, provider fallback).
@@ -21,7 +22,8 @@ spend tracking, per-child monthly cap, provider fallback).
 - Claude through the official `@anthropic-ai/sdk`, pointed at `<AI_GATEWAY_URL>/anthropic`;
   OpenAI (second checker) through `<AI_GATEWAY_URL>/openai`. Jobs and models:
   `short_answer_marking` → `claude-haiku-5-5` (effort low), `long_answer_marking` →
-  `claude-opus-5-5` (route ready, not used yet), `second_check` → `AI_CHECKER_MODEL`.
+  `claude-opus-5-5` (route ready, not used yet), `second_check` → `AI_CHECKER_MODEL`,
+  `school_report_reading` → `claude-haiku-5-5` (the only job that sends a picture).
 - Every reply uses structured outputs (a JSON schema) and is validated with Zod before use.
 - Up to 3 attempts with exponential backoff (250 ms, 500 ms, plus jitter) for timeouts, rate
   limits, overload, server errors, network errors and replies that fail validation. Refusals
@@ -33,6 +35,14 @@ spend tracking, per-child monthly cap, provider fallback).
 - A request containing the student's profile fields or other personal data is refused before
   it is sent. Parents see this month's allowance used (a percentage and the reset date, no money) at
   `GET /v1/students/:id/ai-usage`; the raw cost stays in operator routes.
+
+## School report reading (`POST /v1/students/:id/school-report-reading`, SR1)
+
+One covered JPEG (up to about 1 MB) goes to Claude Haiku 5.5 with instructions to copy only what is
+printed, never a name, school or comment, and to leave anything unclear empty. The reply is tidied
+(`cleanReportReading`) and returned for the parent to check; nothing is saved. No grades found: 422
+`report_not_read`. It counts towards the child's monthly cap. **Accuracy has not been measured** on
+real reports yet: the parent's check is the safeguard.
 
 ## Short-answer marking (`POST /v1/ai/mark-short-answer`)
 

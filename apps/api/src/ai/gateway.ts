@@ -16,9 +16,10 @@ import { ApiError } from '../errors';
 import type { Clock } from '../rate-limit';
 import { costMicroUsd, MODELS, type ModelPrice, type TokenUsage } from './pricing';
 import { findPersonalData } from './privacy';
-import { AiProviderError, type AiProvider, type ProviderName } from './types';
+import { AiProviderError, type AiImage, type AiProvider, type ProviderName } from './types';
 
-export type AiJob = 'short_answer_marking' | 'long_answer_marking' | 'second_check';
+export type AiJob =
+  'short_answer_marking' | 'long_answer_marking' | 'second_check' | 'school_report_reading';
 
 export interface AiGatewayDeps {
   db: Database;
@@ -35,6 +36,7 @@ export interface AiCall<T> {
   job: AiJob;
   system: string;
   user: string;
+  image?: AiImage;
   schema: z.ZodType<T>;
   jsonSchema: Record<string, unknown>;
   maxTokens: number;
@@ -99,6 +101,7 @@ interface Route {
 function routeFor(job: AiJob, config: AiConfig): Route | undefined {
   switch (job) {
     case 'short_answer_marking':
+    case 'school_report_reading':
       return { provider: 'anthropic', model: MODELS.quick };
     case 'long_answer_marking':
       return { provider: 'anthropic', model: MODELS.long };
@@ -133,7 +136,7 @@ export function createAiGateway(deps: AiGatewayDeps): AiGateway {
       const provider = route && deps.providers[route.provider];
       if (!route || !provider) throw aiUnavailable();
 
-      const request = {
+      const words = {
         model: route.model,
         system: call.system,
         user: call.user,
@@ -146,8 +149,10 @@ export function createAiGateway(deps: AiGatewayDeps): AiGateway {
         .from(students)
         .where(eq(students.id, call.studentId));
       if (!profile) throw new ApiError(404, 'not_found', 'Student not found');
-      const found = findPersonalData(JSON.stringify(request), profile);
+      const found = findPersonalData(JSON.stringify(words), profile);
       if (found.length > 0) throw personalData(found);
+      // A picture can't be searched for names: the parent covers them first (school-reports/).
+      const request = call.image ? { ...words, image: call.image } : words;
 
       const spent = await monthlySpendMicroUsd(deps.db, call.studentId, deps.clock.now());
       if (spent >= deps.config.monthlyCapMicroUsd) throw aiLimitReached(deps.clock.now());

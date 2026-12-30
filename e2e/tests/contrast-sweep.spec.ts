@@ -184,6 +184,11 @@ const SCREENS: Screen[] = [
   { route: '/parent/reminders/:studentId', who: 'parent', visit: `/parent/reminders/${CHILD}` },
   { route: '/parent/friends/:studentId', who: 'parent', visit: `/parent/friends/${CHILD}` },
   { route: '/parent/stats', who: 'parent', visit: '/parent/stats' },
+  {
+    route: '/parent/school-report/:studentId',
+    who: 'parent',
+    visit: `/parent/school-report/${CHILD}`,
+  },
   { route: '/parent/subjects/:studentId', who: 'parent', visit: `/parent/subjects/${CHILD}` },
   { route: '/complaints', who: 'parent', visit: '/complaints' },
   { route: '/feedback/family', who: 'parent', visit: '/feedback/family' },

@@ -71,6 +71,10 @@ describe('Parent home', () => {
       );
     }
     expect(screen.getByRole('link', { name: 'Get help' })).toHaveClass('button-tile--help');
+    expect(screen.getByRole('link', { name: 'School report' })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/parent\/school-report\/.+/),
+    );
   });
 
   it("links to the chosen child's rewards and reminder times, with a student switcher", async () => {

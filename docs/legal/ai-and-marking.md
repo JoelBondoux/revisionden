@@ -1,6 +1,6 @@
 # AI and marking
 
-Version: 1.1
+Version: 1.2
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -62,6 +62,14 @@ request or reply. In our own database we store only the number of tokens and the
 call, never the question, the answer or the reply. Where the AI provider processes the request,
 and what it keeps, is set out in [services we use](processors.md).
 
+3.4 **School report photos.** A parent can have a photo, or a page of a PDF, of a school report read by AI (currently
+Anthropic's Claude), so that they don't have to type the grades. The parent first hides names, the
+school and comments on their own device, and only the picture that is left is sent. We can't check a
+picture for names automatically, so the app asks the parent to confirm that they are covered. We
+don't keep the photo. What the AI read is shown to the parent to check, and is saved only when they
+press Save. Typing the grades in uses no AI. Reading a report counts towards the child's monthly
+allowance (section 4).
+
 ### 4. Limits
 
 4.1 Each child has a monthly AI marking allowance. When it is used up the student sees "You've
@@ -80,7 +88,7 @@ more than one level apart (or one mark for mark-point schemes), or either is uns
 cite the scheme, the student will see "check with your teacher". When they agree, the lower mark
 is given. AI will never rewrite the student's work.
 
-5.2 **Reading photos of homework or school reports.** Not available yet. When it is:
+5.2 **Reading photos of homework.** Not available yet. When it is:
 
 - **students should cover their name, and their school's name, before taking a photo;**
 - the photo will be read, the user will check and correct what was read, and the photo will then
@@ -101,5 +109,6 @@ our verification process, including official citations and human approval. See
 
 ## Changes
 
+- 1.2: New 3.4: a parent can have a photo or PDF page of a school report read by AI, with names covered first. The photo is not kept.
 - 1.1: AI use is described as a monthly AI marking allowance for each child, with no money figures, and the message a student sees when it is used up has new wording.
 - 1.0 ({{EFFECTIVE_DATE}}): First version (draft, not yet reviewed by a solicitor).

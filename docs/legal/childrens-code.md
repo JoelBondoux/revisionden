@@ -1,6 +1,6 @@
 # How we follow the Children's Code
 
-Version: 1.2
+Version: 1.3
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -38,7 +38,7 @@ is offered beyond the operator's family.
 
 - **To do:** a data protection impact assessment (DPIA) has not been completed. It must be done
   before any public release, covering AI marking, international transfers, adaptive learning
-  (profiling) and the planned photo reading and friends features.
+  (profiling), school report photos, and the planned homework photo and friends features.
 
 #### 2.3 Age appropriate application
 
@@ -54,8 +54,8 @@ is offered beyond the operator's family.
   English summary; every policy starts with a plain English summary; policy pages can be read
   without signing in. Students see the young people's notice when their device is first linked,
   and feedback forms tell students their parent can see what they send.
-- **To do:** "just in time" notes at the point of use for AI marking and (when built) photo
-  reading.
+- **To do:** "just in time" notes at the point of use for AI marking and (when built) homework
+  photos. School report photos have one: it says who reads the photo and what to cover.
 
 #### 2.5 Detrimental use of data
 
@@ -92,7 +92,8 @@ is offered beyond the operator's family.
 
 - **Met:** no data is shared with third parties except the service providers that run the app
   ([services we use](processors.md)), each receiving only what it needs. Requests to AI providers
-  are checked and refused if they contain personal details.
+  are checked and refused if they contain personal details. A school report photo can't be checked
+  this way, so the parent covers names, the school and comments before it is sent.
 
 #### 2.10 Geolocation
 
@@ -138,6 +139,7 @@ is offered beyond the operator's family.
 
 ## Changes
 
+- 1.3: School report photos are now available to parents: added the note at the point of use, and to the assessment still to be done.
 - 1.2: Updated two out-of-date "to do" notes: sign-in tokens are not kept, and expired sessions and link codes are deleted automatically.
 - 1.1: Wording only: the student's own statistics view is now built, so it is no longer described as "not built yet".
 - 1.0 ({{EFFECTIVE_DATE}}): First version (draft, not yet reviewed by a solicitor).

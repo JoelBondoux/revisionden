@@ -146,6 +146,12 @@ function ChosenChild({ choices }: { choices: Child[] }) {
           />
           <ButtonTile to={`/parent/reminders/${id}`} icon={<BellIcon />} label="Reminder times" />
           <ButtonTile to={`/parent/subjects/${id}`} icon={<LearnIcon />} label="Subjects" />
+          <ButtonTile
+            to={`/parent/school-report/${id}`}
+            state={{ nickname: child.nickname }}
+            icon={<DocumentIcon />}
+            label="School report"
+          />
           <ParentFriendsTile studentId={child.id} nickname={child.nickname} />
         </ButtonTiles>
         <ChildBugButtonNote studentId={child.id} nickname={child.nickname} />

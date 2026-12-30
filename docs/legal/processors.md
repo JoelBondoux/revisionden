@@ -1,6 +1,6 @@
 # Services we use
 
-Version: 1.1
+Version: 1.2
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -44,11 +44,11 @@ page before the app is offered beyond the operator's family.
   requests to the AI provider and records their cost (Cloudflare AI Gateway).
 - **What it receives:** every request to the app and the API, including the IP address and the
   data in the request (for example sign-in cookies, answers being marked and feedback). For AI
-  requests: the question, topic, answer and mark points. Our AI requests ask the gateway not to
+  requests: the question, topic, answer and mark points, or the covered photo of a school report. Our AI requests ask the gateway not to
   store the request or reply content in its logs, so only token counts, cost and status are
   logged.
-- **R2 (uploads):** the storage bucket exists for the planned photo-reading feature. No feature
-  uploads to it yet. When it does, the bucket will delete every file within 24 hours.
+- **R2 (uploads):** the storage bucket exists for the planned homework photo feature. No feature
+  uploads to it yet: school report photos are passed on to be read and are not stored. When it does, the bucket will delete every file within 24 hours.
 - **Where:** Cloudflare's global network; a request is handled at a data centre near the user,
   which can be outside the UK. Cloudflare is a US company. The storage location of the R2 bucket
   is not restricted to a region in our configuration yet (to confirm).
@@ -82,6 +82,9 @@ page before the app is offered beyond the operator's family.
   mark points, through Cloudflare AI Gateway. Our server refuses to send a request that contains
   the student's nickname, identifiers, avatar code, school year, an email address or a UK mobile
   number. We use a paid API account.
+- **School reports:** when a parent asks, it also reads grades from a photo of a school report. It
+  receives the picture left after the parent has covered names, the school and comments. A picture
+  can't be checked for names automatically, so this relies on the parent covering them.
 - **Where:** Anthropic is a US company and the request may be processed in the United States.
 - **Retention by the provider:** under Anthropic's own commercial terms (to confirm and record
   here).
@@ -141,5 +144,6 @@ be offered to anyone outside the operator's family.
 
 ## Changes
 
+- 1.2: Anthropic also reads school report photos when a parent asks, after the parent covers the names.
 - 1.1: Wording only: sign-in uses Google or Microsoft, whichever this app offers.
 - 1.0 ({{EFFECTIVE_DATE}}): First version (draft, not yet reviewed by a solicitor).
