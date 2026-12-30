@@ -2,10 +2,10 @@
   "id": "gcse-physics-7-1-1-0101-diagram",
   "generated_by": "code",
   "format": "svg",
-  "svg": "<svg viewBox=\"0 0 320 126\"><rect class=\"d-shape\" x=\"24\" y=\"56\" width=\"116\" height=\"34\"/><rect class=\"d-shape-2\" x=\"100\" y=\"56\" width=\"40\" height=\"34\"/><rect class=\"d-shape\" x=\"180\" y=\"56\" width=\"116\" height=\"34\"/><rect class=\"d-white\" x=\"180\" y=\"56\" width=\"40\" height=\"34\"/><line class=\"d-accent\" x1=\"136\" y1=\"36\" x2=\"100\" y2=\"36\"/><polygon class=\"d-accent-solid\" points=\"94,36 104.1,40.3 104.1,31.7\"/><line class=\"d-accent\" x1=\"184\" y1=\"36\" x2=\"220\" y2=\"36\"/><polygon class=\"d-accent-solid\" points=\"226,36 215.9,31.7 215.9,40.3\"/><text class=\"d-small\" x=\"160\" y=\"18.9\" text-anchor=\"middle\">they repel</text><text class=\"d-small\" x=\"106\" y=\"116.9\" text-anchor=\"middle\">north pole</text><text class=\"d-label d-ask\" x=\"200\" y=\"78.6\" text-anchor=\"middle\">?</text></svg>",
+  "svg": "<svg viewBox=\"0 0 320 104\"><rect class=\"d-white\" x=\"24\" y=\"56\" width=\"58\" height=\"34\"/><rect class=\"d-white\" x=\"82\" y=\"56\" width=\"58\" height=\"34\"/><text class=\"d-small\" x=\"53\" y=\"77.9\" text-anchor=\"middle\">S</text><text class=\"d-small\" x=\"111\" y=\"77.9\" text-anchor=\"middle\">N</text><rect class=\"d-white\" x=\"180\" y=\"56\" width=\"116\" height=\"34\"/><text class=\"d-label d-ask\" x=\"198\" y=\"78.6\" text-anchor=\"middle\">?</text><line class=\"d-accent\" x1=\"136\" y1=\"36\" x2=\"100\" y2=\"36\"/><polygon class=\"d-accent-solid\" points=\"94,36 104.1,40.3 104.1,31.7\"/><line class=\"d-accent\" x1=\"184\" y1=\"36\" x2=\"220\" y2=\"36\"/><polygon class=\"d-accent-solid\" points=\"226,36 215.9,31.7 215.9,40.3\"/><text class=\"d-small\" x=\"160\" y=\"18.9\" text-anchor=\"middle\">they repel</text></svg>",
   "generator": "scripts/content/diagrams/sets/science-physics-more.mjs",
   "data": {},
-  "alt": "Two bar magnets end to end with arrows showing that they repel. The facing end of the first is its north pole. The facing end of the second is marked with a question mark.",
+  "alt": "Two bars end to end, with arrows showing that they repel. The first is a magnet with both poles lettered, its north pole facing the second bar. The facing end of the second is marked with a question mark.",
   "citations": [
     {
       "source_type": "dfe_subject_content",
@@ -20,5 +20,18 @@
       "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
     }
   ],
-  "verification": { "status": "draft", "version": 1, "checks": [] }
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T11:31:27Z",
+        "notes": "The product owner approved the redrawn diagram on 2026-12-30, after looking at pictures of the four changed ones. This covers the drawing, not its question's wording or its text for read aloud."
+      }
+    ]
+  }
 }

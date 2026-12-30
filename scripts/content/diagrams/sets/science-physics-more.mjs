@@ -159,30 +159,33 @@ function sunlitPlate(d) {
 // ---------------------------------------------------------------- magnets
 
 /**
- * A bar magnet or iron bar with the end that matters marked off: shaded when the question names its
- * pole, plain white when the pole is what is asked, so that no colour suggests it.
+ * A bar magnet with both poles lettered, left then right. The bars are plain, so that no colour
+ * suggests a pole.
  */
-function bar(d, x, end, shade = 'd-shape-2') {
-  d.rect([x, 56], 116, 34);
-  d.rect([end === 'right' ? x + 76 : x, 56], 40, 34, shade);
+function magnet(d, x, [left, right]) {
+  d.rect([x, 56], 58, 34, 'd-white').rect([x + 58, 56], 58, 34, 'd-white');
+  // Small, as notes on the set-up: the letters name the magnet's ends, not what is asked.
+  note(d, [x + 29, 73], left);
+  note(d, [x + 87, 73], right);
+}
+/** The piece whose pole is asked: plain, with the question mark at the end that faces the magnet. */
+function unknownBar(d, x) {
+  d.rect([x, 56], 116, 34, 'd-white');
+  ask(d, [x + 18, 73]);
 }
 
 function repelling(d) {
-  bar(d, 24, 'right');
-  bar(d, 180, 'left', 'd-white');
+  magnet(d, 24, ['S', 'N']);
+  unknownBar(d, 180);
   d.arrow([136, 36], [94, 36], 'd-accent').arrow([184, 36], [226, 36], 'd-accent');
   note(d, [160, 14], 'they repel');
-  note(d, [106, 112], 'north pole');
-  ask(d, [200, 73]);
 }
 
 function inducedBar(d) {
-  bar(d, 24, 'right');
-  bar(d, 176, 'left', 'd-white');
-  note(d, [68, 36], 'magnet');
-  note(d, [248, 36], 'iron bar');
-  note(d, [110, 112], 'south pole');
-  ask(d, [196, 73]);
+  magnet(d, 24, ['N', 'S']);
+  unknownBar(d, 180);
+  note(d, [82, 36], 'magnet');
+  note(d, [238, 36], 'iron bar');
 }
 
 function wireInField(d) {
@@ -269,9 +272,10 @@ function twoSatellites(d) {
 
 function buoy(d) {
   wave(d, { from: 20, to: 230, middle: 104, height: 40, length: 140, name: 'd-line' });
-  d.circle([55, 62], 12, 'd-accent-solid');
+  d.circle([55, 64], 9, 'd-shape-2');
   note(d, [55, 34], 'buoy');
   d.line([55, 64], [246, 64], 'd-dash').line([55, 144], [246, 144], 'd-dash');
+  d.dot([55, 64]);
   d.line([236, 66], [236, 142], 'd-thin').head([236, 64], 90).head([236, 144], 270);
   d.label([243, 104], '0.6 m', { anchor: 'start' });
 }
@@ -423,11 +427,17 @@ function boat(d) {
 function slowingCar(d) {
   d.path('M128 108 V92 H142 L150 78 H176 L184 92 H194 V108 Z', 'd-shape');
   d.circle([144, 112], 8, 'd-solid').circle([180, 112], 8, 'd-solid');
-  hatched(d, [20, 121], [300, 121], [-6, 8]);
   force(d, [128, 98], [28, 98]);
   force(d, [194, 98], [244, 98]);
-  note(d, [90, 58], 'resistive force');
-  note(d, [236, 58], 'driving force');
+  force(d, [162, 78], [162, 32]);
+  force(d, [162, 108], [162, 154]);
+  note(d, [70, 40], 'total');
+  note(d, [70, 58], 'resistive');
+  note(d, [70, 76], 'force');
+  note(d, [244, 58], 'driving');
+  note(d, [244, 76], 'force');
+  note(d, [162, 16], 'normal contact force');
+  note(d, [162, 172], 'weight');
 }
 
 /** Velocity up, time across: the line of a graph, with the values the question gives marked. */
@@ -521,14 +531,14 @@ export const diagrams = [
   ),
   entry(
     id('7-1-1-0101'),
-    126,
-    'Two bar magnets end to end with arrows showing that they repel. The facing end of the first is its north pole. The facing end of the second is marked with a question mark.',
+    104,
+    'Two bars end to end, with arrows showing that they repel. The first is a magnet with both poles lettered, its north pole facing the second bar. The facing end of the second is marked with a question mark.',
     repelling,
   ),
   entry(
     id('7-1-1-0104'),
-    126,
-    'The south pole of a permanent magnet is next to one end of an iron bar. That end of the iron bar is marked with a question mark.',
+    104,
+    'A magnet with both poles lettered, its south pole facing a plain iron bar. The end of the iron bar nearest the magnet is marked with a question mark.',
     inducedBar,
   ),
   entry(
@@ -636,8 +646,8 @@ export const diagrams = [
   ),
   entry(
     id('2-1-3-0104'),
-    140,
-    'A car moving forwards along a flat road. The arrow labelled driving force points forwards. It is shorter than the arrow labelled resistive force, which points backwards.',
+    186,
+    'A free body diagram of a car with four forces. The driving force points forwards and is shorter than the total resistive force, which points backwards. The weight and the normal contact force are equal and opposite.',
     slowingCar,
   ),
   entry(

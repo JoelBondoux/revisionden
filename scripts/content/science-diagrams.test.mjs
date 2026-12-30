@@ -48,7 +48,13 @@ test('not even a small label says a worded answer the question leaves out', () =
       ...(answer.accepted ?? []),
       ...(type === 'multiple_choice' ? [options[answer.option]] : []),
     ];
-    const shown = [...texts(d.svg), d.alt].join(' \n ').toLowerCase();
+    // The letters on a magnet whose pole the question names are the set-up, not the answer: a
+    // drawing with both ends lettered may show them.
+    const seen = texts(d.svg);
+    const lettered = seen.includes('N') && seen.includes('S');
+    const shown = [...seen.filter((t) => !(lettered && (t === 'N' || t === 'S'))), d.alt]
+      .join(' \n ')
+      .toLowerCase();
     for (const word of words) {
       const pattern = new RegExp(
         `(?<![a-z0-9])${word.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`,
@@ -161,17 +167,48 @@ test('the wave drawing marks its height between two dashed lines of the same len
   assert.deepEqual(ends[0].slice(1), ends[1].slice(1));
 });
 
-test('the unknown end of a magnet is left unshaded, so its colour suggests no pole', () => {
-  for (const tail of ['7-1-1-0101', '7-1-1-0104']) {
-    const ends = [
-      ...svgOf(tail).matchAll(/<rect class="([\w-]+)" x="[\d.]+" y="[\d.]+" width="40"/g),
-    ];
-    assert.deepEqual(ends.map((m) => m[1]).sort(), ['d-shape-2', 'd-white'], tail);
+const labels = (tail) => texts(svgOf(tail));
+const rects = (tail) =>
+  [...svgOf(tail).matchAll(/<rect class="([\w-]+)" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].map(
+    ([, name, x, width]) => `${name} ${x} ${width}`,
+  );
+
+test('a magnet question letters the known magnet and leaves the unknown piece plain', () => {
+  for (const [tail, order] of [
+    ['7-1-1-0101', ['S', 'N']],
+    ['7-1-1-0104', ['N', 'S']],
+  ]) {
+    // Left to right, so the pole the question names is the one facing the other piece.
+    assert.deepEqual(
+      labels(tail).filter((t) => t === 'N' || t === 'S'),
+      order,
+      tail,
+    );
+    assert.deepEqual(rects(tail), ['d-white 24 58', 'd-white 82 58', 'd-white 180 116'], tail);
   }
 });
 
-test('the car diagram labels its two forces level with each other, above the car', () => {
-  const heights = [...svgOf('2-1-3-0104').matchAll(/<text [^>]*y="([\d.]+)"[^>]*>[a-z]+ force</g)];
-  assert.equal(heights.length, 2);
-  assert.equal(heights[0][1], heights[1][1]);
+test('the car diagram shows all four forces, named as the question names them', () => {
+  const shown = labels('2-1-3-0104');
+  for (const word of ['total', 'resistive', 'driving', 'weight', 'normal contact force']) {
+    assert.ok(shown.includes(word), word);
+  }
+  const upright = [
+    ...svgOf('2-1-3-0104').matchAll(
+      /<line class="d-accent" x1="([\d.]+)" y1="([\d.]+)" x2="\1" y2="([\d.]+)"/g,
+    ),
+  ].map(([, , from, to]) => to - from);
+  assert.equal(upright.length, 2);
+  assert.equal(upright[0], -upright[1]);
+});
+
+test('the car diagram labels its two level forces level with each other', () => {
+  const at = (word) =>
+    svgOf('2-1-3-0104').match(new RegExp(`<text [^>]*y="([\\d.]+)"[^>]*>${word}<`))[1];
+  assert.equal(at('resistive'), at('driving'));
+});
+
+test('the buoy has a dot at its centre, where the top dashed line starts', () => {
+  const [, x, y] = svgOf('4-1-1-0101').match(/<line class="d-dash" x1="([\d.]+)" y1="([\d.]+)"/);
+  assert.match(svgOf('4-1-1-0101'), new RegExp(`<circle class="d-solid" cx="${x}" cy="${y}"`));
 });
