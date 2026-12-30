@@ -154,6 +154,7 @@
     "learning_point": "gcse-physics-9-4-1-lp-nuclear-fission",
     "expected_seconds": 120,
     "prompt": "A uranium-235 nucleus absorbs one neutron. It then splits into a barium-141 nucleus and a krypton-92 nucleus, and emits some neutrons. How many neutrons does it emit? Give your answer in figures.",
+    "diagram_ref": "gcse-physics-9-4-1-0103-diagram",
     "answer": {
       "value": "3",
       "unit": "neutrons"

@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-7-2-1-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><line class=\"d-line\" x1=\"160\" y1=\"30\" x2=\"160\" y2=\"170\"/><line class=\"d-accent\" x1=\"160\" y1=\"150\" x2=\"160\" y2=\"66\"/><polygon class=\"d-accent-solid\" points=\"160,60 155.3,71 164.7,71\"/><text class=\"d-small\" x=\"172\" y=\"112.9\">current</text><line class=\"d-dash\" x1=\"96\" y1=\"24\" x2=\"96\" y2=\"62\"/><polygon class=\"d-solid\" points=\"96,72 99.9,62.8 92.1,62.8\"/><text class=\"d-small\" x=\"12\" y=\"94.9\">you look</text><text class=\"d-small\" x=\"12\" y=\"112.9\">down</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A vertical wire with an arrow showing the current going upwards, and a dashed arrow showing that you look down on it from above.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Magnetism and electromagnetism (page 41)",
+      "quote": "describe how to show that a current can create a magnetic effect and describe the directions of the magnetic field around a conducting wire",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

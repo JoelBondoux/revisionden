@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-9-4-1-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><circle class=\"d-solid\" cx=\"22\" cy=\"96\" r=\"8\"/><line class=\"d-line\" x1=\"32\" y1=\"96\" x2=\"60\" y2=\"96\"/><polygon class=\"d-solid\" points=\"66,96 55.9,91.7 55.9,100.3\"/><circle class=\"d-shape\" cx=\"108\" cy=\"96\" r=\"38\"/><line class=\"d-line\" x1=\"146\" y1=\"78\" x2=\"202.5\" y2=\"54.3\"/><polygon class=\"d-solid\" points=\"208,52 197,52 200.3,59.9\"/><line class=\"d-line\" x1=\"146\" y1=\"114\" x2=\"202.5\" y2=\"137.7\"/><polygon class=\"d-solid\" points=\"208,140 200.3,132.1 197,140\"/><circle class=\"d-shape-2\" cx=\"238\" cy=\"46\" r=\"26\"/><circle class=\"d-shape-2\" cx=\"238\" cy=\"148\" r=\"22\"/><line class=\"d-accent\" x1=\"150\" y1=\"96\" x2=\"208\" y2=\"96\"/><polygon class=\"d-accent-solid\" points=\"214,96 203.9,91.7 203.9,100.3\"/><text class=\"d-small\" x=\"230\" y=\"90.9\">?</text><text class=\"d-small\" x=\"230\" y=\"108.9\">neutrons</text><text class=\"d-small\" x=\"4\" y=\"74.9\">neutron</text><text class=\"d-small\" x=\"108\" y=\"156.9\" text-anchor=\"middle\">uranium-235</text><text class=\"d-small\" x=\"238\" y=\"14.9\" text-anchor=\"middle\">barium-141</text><text class=\"d-small\" x=\"238\" y=\"190.9\" text-anchor=\"middle\">krypton-92</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A neutron hits a uranium-235 nucleus, which splits into a barium-141 nucleus and a krypton-92 nucleus and gives out a number of neutrons marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Atomic structure (page 44)",
+      "quote": "recall that some nuclei are unstable and may split, and relate such effects to radiation which might emerge, to transfer of energy to other particles and to the possibility of chain reactions",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

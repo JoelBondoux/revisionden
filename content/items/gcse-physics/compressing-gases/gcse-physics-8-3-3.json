@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-8-3-3-lp-work-on-a-gas",
     "expected_seconds": 90,
     "prompt": "A cyclist blocks the outlet of a bicycle pump and pushes the handle in quickly. Why does the air inside the pump get hotter?",
+    "diagram_ref": "gcse-physics-8-3-3-0101-diagram",
     "options": [
       "The air particles rub together, so friction between them makes heat.",
       "The air gains more particles, so there is more energy in the pump.",
@@ -67,6 +68,7 @@
     "learning_point": "gcse-physics-8-3-3-lp-work-on-a-gas",
     "expected_seconds": 120,
     "prompt": "A piston compresses the gas in an insulated cylinder. An average force of 150 N pushes the piston 0.20 m into the cylinder, in the direction of the force. No energy is transferred by heating, and there is no friction. Calculate the increase in the internal energy of the gas. Give your answer in joules (J).",
+    "diagram_ref": "gcse-physics-8-3-3-0102-diagram",
     "answer": {
       "value": "30",
       "unit": "J"

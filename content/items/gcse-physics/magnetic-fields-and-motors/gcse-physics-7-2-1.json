@@ -136,6 +136,7 @@
     "learning_point": "gcse-physics-7-2-1-lp-field-around-a-wire",
     "expected_seconds": 90,
     "prompt": "A straight vertical wire carries a current upwards. Imagine looking down on the wire from above. Is the direction of the magnetic field around the wire clockwise or anticlockwise?",
+    "diagram_ref": "gcse-physics-7-2-1-0103-diagram",
     "answer": {
       "accepted": [
         "anticlockwise",

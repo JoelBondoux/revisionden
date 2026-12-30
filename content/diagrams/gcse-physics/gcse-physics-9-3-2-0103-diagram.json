@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-9-3-2-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><circle class=\"d-shape\" cx=\"160\" cy=\"100\" r=\"76\"/><circle class=\"d-shape-2\" cx=\"160\" cy=\"100\" r=\"15\"/><line class=\"d-accent\" x1=\"160\" y1=\"4\" x2=\"160\" y2=\"82\"/><polygon class=\"d-accent-solid\" points=\"160,43 163.9,33.8 156.1,33.8\"/><line class=\"d-accent\" x1=\"76.9\" y1=\"148\" x2=\"144.4\" y2=\"109\"/><polygon class=\"d-accent-solid\" points=\"110.6,128.5 100.7,129.7 104.6,136.5\"/><line class=\"d-accent\" x1=\"243.1\" y1=\"148\" x2=\"175.6\" y2=\"109\"/><polygon class=\"d-accent-solid\" points=\"209.4,128.5 215.4,136.5 219.3,129.7\"/><text class=\"d-small\" x=\"160\" y=\"132.9\" text-anchor=\"middle\">tumour</text><text class=\"d-small\" x=\"6\" y=\"24.9\">gamma rays</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "Three beams of gamma rays from different directions, all meeting at a tumour inside the body.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Atomic structure (page 44)",
+      "quote": "describe the different uses of nuclear radiations for exploration of internal organs, and for control or destruction of unwanted tissue.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

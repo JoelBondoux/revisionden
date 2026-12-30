@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-9-1-2-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 196\"><circle class=\"d-shape\" cx=\"100\" cy=\"96\" r=\"74\"/><circle class=\"d-solid\" cx=\"100\" cy=\"96\" r=\"4\"/><line class=\"d-line\" x1=\"100\" y1=\"96\" x2=\"153\" y2=\"44\"/><line class=\"d-thin\" x1=\"102\" y1=\"100\" x2=\"190\" y2=\"146\"/><text class=\"d-small\" x=\"190\" y=\"34.9\">atom radius</text><text class=\"d-small\" x=\"190\" y=\"52.9\">1 × 10⁻¹⁰ m</text><text class=\"d-small\" x=\"196\" y=\"126.9\">nucleus</text><text class=\"d-small\" x=\"196\" y=\"144.9\">radius</text><text class=\"d-small\" x=\"196\" y=\"162.9\">1 × 10⁻¹⁴ m</text><text class=\"d-small\" x=\"68\" y=\"190.9\" text-anchor=\"middle\">not to scale</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "An atom with a tiny nucleus at its centre, not to scale. The radius of the atom is 1 × 10⁻¹⁰ m and the radius of the nucleus is 1 × 10⁻¹⁴ m.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Atomic structure (page 43)",
+      "quote": "recall the typical size (order of magnitude) of atoms and small molecules",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

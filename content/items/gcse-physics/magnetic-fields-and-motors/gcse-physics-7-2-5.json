@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-7-2-5-lp-electric-motors",
     "expected_seconds": 90,
     "prompt": "The coil of an electric motor carries a current in a magnetic field. The forces on two opposite sides of the coil make it turn. Why do these forces act in opposite directions?",
+    "diagram_ref": "gcse-physics-7-2-5-0101-diagram",
     "options": [
       "The magnetic field is only present on one side of the coil.",
       "The current flows in opposite directions in the two sides.",
@@ -67,6 +68,7 @@
     "learning_point": "gcse-physics-7-2-5-lp-electric-motors",
     "expected_seconds": 60,
     "prompt": "In a simple direct current motor, a split-ring commutator reverses something in the coil every half turn. What does it reverse?",
+    "diagram_ref": "gcse-physics-7-2-5-0102-diagram",
     "answer": {
       "accepted": [
         "current",
@@ -140,6 +142,7 @@
     "learning_point": "gcse-physics-7-2-5-lp-electric-motors",
     "expected_seconds": 60,
     "prompt": "The coil of a small direct current motor with permanent magnets turns clockwise. A student swaps over the two connections to the battery. Does the coil now turn clockwise or anticlockwise?",
+    "diagram_ref": "gcse-physics-7-2-5-0103-diagram",
     "answer": {
       "accepted": [
         "anticlockwise",

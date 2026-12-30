@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-9-2-1-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><line class=\"d-line\" x1=\"60\" y1=\"46\" x2=\"250\" y2=\"46\"/><line class=\"d-line\" x1=\"60\" y1=\"140\" x2=\"250\" y2=\"140\"/><circle class=\"d-accent-solid\" cx=\"150\" cy=\"46\" r=\"8\"/><circle class=\"d-dash\" cx=\"150\" cy=\"140\" r=\"8\"/><line class=\"d-accent\" x1=\"150\" y1=\"58\" x2=\"150\" y2=\"122\"/><polygon class=\"d-accent-solid\" points=\"150,128 154.3,117.9 145.7,117.9\"/><text class=\"d-small\" x=\"250\" y=\"28.9\" text-anchor=\"end\">higher level</text><text class=\"d-small\" x=\"250\" y=\"168.9\" text-anchor=\"end\">lower level</text><text class=\"d-small\" x=\"172\" y=\"98.9\">electron</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "Two energy levels in an atom. An electron moves from the higher level to the lower level.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Atomic structure (page 43)",
+      "quote": "recall that in each atom its electrons are arranged at different distances from the nucleus, that such arrangements may change with absorption or emission of",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

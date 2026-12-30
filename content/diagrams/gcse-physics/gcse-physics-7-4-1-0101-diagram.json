@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-7-4-1-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 188\"><path class=\"d-accent\" d=\"M84 34 C66 74 66 114 84 154\"/><line class=\"d-line\" x1=\"76\" y1=\"74\" x2=\"150\" y2=\"74\"/><line class=\"d-line\" x1=\"76\" y1=\"114\" x2=\"150\" y2=\"114\"/><ellipse class=\"d-line\" cx=\"120\" cy=\"94\" rx=\"8\" ry=\"20\"/><ellipse class=\"d-line\" cx=\"130\" cy=\"94\" rx=\"8\" ry=\"20\"/><ellipse class=\"d-line\" cx=\"140\" cy=\"94\" rx=\"8\" ry=\"20\"/><ellipse class=\"d-line\" cx=\"150\" cy=\"94\" rx=\"8\" ry=\"20\"/><path class=\"d-shape\" d=\"M110 50 H230 V138 H110 V124 H206 V106 H110 V82 H206 V64 H110 Z\"/><path class=\"d-line\" d=\"M150 114 V166 H262\"/><path class=\"d-line\" d=\"M130 114 V178 H262\"/><circle class=\"d-solid\" cx=\"262\" cy=\"166\" r=\"3.5\"/><circle class=\"d-solid\" cx=\"262\" cy=\"178\" r=\"3.5\"/><line class=\"d-accent\" x1=\"14\" y1=\"74\" x2=\"44\" y2=\"74\"/><polygon class=\"d-accent-solid\" points=\"50,74 39.9,69.7 39.9,78.3\"/><line class=\"d-accent\" x1=\"14\" y1=\"94\" x2=\"44\" y2=\"94\"/><polygon class=\"d-accent-solid\" points=\"50,94 39.9,89.7 39.9,98.3\"/><line class=\"d-accent\" x1=\"14\" y1=\"114\" x2=\"44\" y2=\"114\"/><polygon class=\"d-accent-solid\" points=\"50,114 39.9,109.7 39.9,118.3\"/><text class=\"d-small\" x=\"34\" y=\"52.9\" text-anchor=\"middle\">sound</text><text class=\"d-small\" x=\"84\" y=\"22.9\" text-anchor=\"middle\">diaphragm</text><text class=\"d-small\" x=\"134\" y=\"40.9\" text-anchor=\"middle\">coil</text><text class=\"d-small\" x=\"256\" y=\"98.9\" text-anchor=\"middle\">magnet</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "The inside of a moving-coil microphone: sound reaches a thin diaphragm, which is fixed to a coil of wire around part of a magnet.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Magnetism and electromagnetism (page 42)",
+      "quote": "explain the action of the microphone in converting the pressure variations in sound waves into variations in current in electrical circuits, and the reverse effect as used in loudspeakers and headphones.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

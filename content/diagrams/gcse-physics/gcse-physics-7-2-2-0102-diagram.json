@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-7-2-2-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 176\"><ellipse class=\"d-line\" cx=\"72\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"88\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"104\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"120\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"136\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"152\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"168\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"184\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"200\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"216\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"232\" cy=\"70\" rx=\"8\" ry=\"34\"/><ellipse class=\"d-line\" cx=\"248\" cy=\"70\" rx=\"8\" ry=\"34\"/><path class=\"d-line\" d=\"M72 104 V140 H130\"/><path class=\"d-line\" d=\"M248 104 V140 H190\"/><circle class=\"d-solid\" cx=\"130\" cy=\"140\" r=\"3.5\"/><circle class=\"d-solid\" cx=\"190\" cy=\"140\" r=\"3.5\"/><text class=\"d-small\" x=\"160\" y=\"166.9\" text-anchor=\"middle\">to the supply</text><text class=\"d-label d-ask\" x=\"160\" y=\"21.6\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A wire wound into a long coil of many turns, joined to a supply. The coil is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Magnetism and electromagnetism (page 41)",
+      "quote": "recall that the strength of the field depends on the current and the distance from the conductor, and explain how solenoid arrangements can enhance the magnetic effect",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

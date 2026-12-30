@@ -212,3 +212,74 @@ test('the buoy has a dot at its centre, where the top dashed line starts', () =>
   const [, x, y] = svgOf('4-1-1-0101').match(/<line class="d-dash" x1="([\d.]+)" y1="([\d.]+)"/);
   assert.match(svgOf('4-1-1-0101'), new RegExp(`<circle class="d-solid" cx="${x}" cy="${y}"`));
 });
+
+const THIRD_BATCH = [
+  '3-3-1-0101',
+  '3-3-2-0101',
+  '3-3-3-0105',
+  '3-4-3-0101',
+  '3-4-3-0105',
+  '6-4-3-0101',
+  '6-4-3-0102',
+  '6-4-3-0103',
+  '6-5-1-0103',
+  '6-5-2-0101',
+  '6-5-2-0104',
+  '7-1-2-0101',
+  '7-1-2-0102',
+  '7-2-1-0103',
+  '7-2-2-0102',
+  '7-2-5-0101',
+  '7-2-5-0102',
+  '7-2-5-0103',
+  '7-3-1-0102',
+  '7-3-1-0103',
+  '7-3-1-0105',
+  '7-4-1-0101',
+  '7-4-1-0103',
+  '8-2-1-0101',
+  '8-3-2-0102',
+  '8-3-3-0101',
+  '8-3-3-0102',
+  '9-1-2-0102',
+  '9-1-3-0101',
+  '9-1-3-0102',
+  '9-1-3-0103',
+  '9-2-1-0101',
+  '9-2-1-0102',
+  '9-2-3-0103',
+  '9-3-2-0103',
+  '9-4-1-0103',
+  '9-4-2-0101',
+  '9-5-1-0104',
+];
+
+test('each question chosen from the newer physics sets has its diagram', () => {
+  const missing = THIRD_BATCH.filter((id) => !items.get(`gcse-physics-${id}`)?.diagram_ref);
+  assert.deepEqual(missing, []);
+});
+
+const polylines = (tail) =>
+  [...svgOf(tail).matchAll(/<polyline class="d-line" points="([^"]+)"/g)].map(([, points]) =>
+    points.split(' ').map((p) => p.split(',').map(Number)),
+  );
+
+function crosses([a, b], [c, d]) {
+  const side = (p, q, r) =>
+    Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+}
+
+test('magnetic field lines never cross one another', () => {
+  for (const tail of ['7-1-2-0101', '7-1-2-0102']) {
+    const lines = polylines(tail);
+    assert.ok(lines.length >= 8, `${tail} has ${lines.length} field lines`);
+    const segments = lines.map((l) => l.slice(1).map((end, i) => [l[i], end]));
+    for (let i = 0; i < segments.length; i += 1) {
+      for (let j = i + 1; j < segments.length; j += 1) {
+        const hit = segments[i].some((s) => segments[j].some((t) => crosses(s, t)));
+        assert.equal(hit, false, `${tail}: lines ${i} and ${j} cross`);
+      }
+    }
+  }
+});

@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-8-3-3-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 184\"><rect class=\"d-white\" x=\"110\" y=\"66\" width=\"76\" height=\"108\"/><rect class=\"d-solid\" x=\"112\" y=\"112\" width=\"72\" height=\"12\"/><line class=\"d-line\" x1=\"148\" y1=\"112\" x2=\"148\" y2=\"36\"/><line class=\"d-line\" x1=\"122\" y1=\"36\" x2=\"174\" y2=\"36\"/><line class=\"d-accent\" x1=\"212\" y1=\"62\" x2=\"212\" y2=\"112\"/><polygon class=\"d-accent-solid\" points=\"212,118 216.3,107.9 207.7,107.9\"/><path class=\"d-line\" d=\"M186 162 H232\"/><rect class=\"d-solid\" x=\"232\" y=\"150\" width=\"14\" height=\"24\"/><text class=\"d-small\" x=\"148\" y=\"148.9\" text-anchor=\"middle\">air</text><text class=\"d-small\" x=\"148\" y=\"20.9\" text-anchor=\"middle\">pushed in fast</text><text class=\"d-small\" x=\"276\" y=\"144.9\" text-anchor=\"middle\">blocked</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A bicycle pump with its outlet blocked and air inside. The handle is being pushed in quickly.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Particle model of matter (page 43)",
+      "quote": "explain how doing work on a gas can increase its temperature (e.g. bicycle pump).",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

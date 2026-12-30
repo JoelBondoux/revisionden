@@ -67,6 +67,7 @@
     "learning_point": "gcse-physics-7-2-2-lp-field-strength",
     "expected_seconds": 45,
     "prompt": "A wire is wound into a long coil to make a strong magnetic field when it carries a current. What is the scientific name for a long coil like this?",
+    "diagram_ref": "gcse-physics-7-2-2-0102-diagram",
     "answer": {
       "accepted": [
         "solenoid",

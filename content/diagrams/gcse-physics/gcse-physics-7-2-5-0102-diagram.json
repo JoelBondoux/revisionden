@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-7-2-5-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><rect class=\"d-white\" x=\"14\" y=\"24\" width=\"46\" height=\"80\"/><rect class=\"d-white\" x=\"260\" y=\"24\" width=\"46\" height=\"80\"/><text class=\"d-small\" x=\"37\" y=\"68.9\" text-anchor=\"middle\">N</text><text class=\"d-small\" x=\"283\" y=\"68.9\" text-anchor=\"middle\">S</text><path class=\"d-line\" d=\"M112 34 L212 34 L196 76 L96 76 Z\"/><line class=\"d-line\" x1=\"140\" y1=\"76\" x2=\"140\" y2=\"104\"/><line class=\"d-line\" x1=\"180\" y1=\"76\" x2=\"180\" y2=\"104\"/><path class=\"d-accent\" d=\"M 155.8,92.4 A 24 24 0 0 0 155.8,139.6\"/><path class=\"d-accent\" d=\"M 164.2,139.6 A 24 24 0 0 0 164.2,92.4\"/><rect class=\"d-solid\" x=\"120\" y=\"108\" width=\"14\" height=\"16\"/><rect class=\"d-solid\" x=\"186\" y=\"108\" width=\"14\" height=\"16\"/><path class=\"d-line\" d=\"M120 116 H96 V160 H154\"/><path class=\"d-line\" d=\"M200 116 H224 V160 H166\"/><line class=\"d-line\" x1=\"154\" y1=\"148\" x2=\"154\" y2=\"172\"/><rect class=\"d-solid\" x=\"162\" y=\"152\" width=\"5\" height=\"16\"/><text class=\"d-small\" x=\"160\" y=\"192.9\" text-anchor=\"middle\">split-ring commutator</text><text class=\"d-small\" x=\"160\" y=\"60.9\" text-anchor=\"middle\">coil</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A simple motor: a coil between the poles of a magnet, joined to a split-ring commutator that touches two brushes connected to a cell.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Magnetism and electromagnetism (page 41)",
+      "quote": "explain how this force is used to cause rotation in electric motors.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}

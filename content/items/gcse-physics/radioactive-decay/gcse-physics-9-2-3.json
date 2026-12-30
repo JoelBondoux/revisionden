@@ -137,6 +137,7 @@
     "learning_point": "gcse-physics-9-2-3-lp-decay-equations",
     "expected_seconds": 75,
     "prompt": "Polonium-210 has an atomic number of 84. It decays to lead-206, which has an atomic number of 82. Which type of radiation did the nucleus emit: alpha, beta or gamma?",
+    "diagram_ref": "gcse-physics-9-2-3-0103-diagram",
     "answer": {
       "accepted": [
         "alpha",

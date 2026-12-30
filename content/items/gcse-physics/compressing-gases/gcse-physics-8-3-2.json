@@ -67,6 +67,7 @@
     "learning_point": "gcse-physics-8-3-2-lp-volume-and-pressure",
     "expected_seconds": 60,
     "prompt": "Some air is trapped in a sealed syringe. The plunger is pulled out slowly, so that the air expands but its temperature does not change. What happens to the pressure of the trapped air?",
+    "diagram_ref": "gcse-physics-8-3-2-0102-diagram",
     "answer": {
       "accepted": [
         "decrease",

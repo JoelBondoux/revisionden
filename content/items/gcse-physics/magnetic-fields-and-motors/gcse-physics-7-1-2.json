@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-7-1-2-lp-magnetic-fields",
     "expected_seconds": 45,
     "prompt": "A diagram shows the magnetic field lines around a magnet. The lines are closer together at point X than at point Y. At which point is the magnetic field stronger?",
+    "diagram_ref": "gcse-physics-7-1-2-0101-diagram",
     "answer": {
       "accepted": [
         "X",
@@ -76,6 +77,7 @@
     "learning_point": "gcse-physics-7-1-2-lp-magnetic-fields",
     "expected_seconds": 45,
     "prompt": "In which direction do the magnetic field lines point in the space outside a bar magnet?",
+    "diagram_ref": "gcse-physics-7-1-2-0102-diagram",
     "options": [
       "From the north pole to the south pole",
       "From the south pole to the north pole",

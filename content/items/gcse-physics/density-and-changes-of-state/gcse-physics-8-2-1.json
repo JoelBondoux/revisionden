@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-8-2-1-lp-heating",
     "expected_seconds": 90,
     "prompt": "A pure solid is heated steadily. Its temperature rises, stays the same for a few minutes, and then rises again. What is happening while the temperature stays the same?",
+    "diagram_ref": "gcse-physics-8-2-1-0101-diagram",
     "options": [
       "The heater has stopped transferring energy to the substance.",
       "The substance is melting, so its state is changing.",

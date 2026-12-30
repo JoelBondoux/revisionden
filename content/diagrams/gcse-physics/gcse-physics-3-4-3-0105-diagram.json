@@ -1,0 +1,24 @@
+{
+  "id": "gcse-physics-3-4-3-0105-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><line class=\"d-line\" x1=\"50\" y1=\"148\" x2=\"50\" y2=\"36\"/><polygon class=\"d-solid\" points=\"50,30 45.7,40.1 54.3,40.1\"/><line class=\"d-line\" x1=\"50\" y1=\"148\" x2=\"294\" y2=\"148\"/><polygon class=\"d-solid\" points=\"300,148 289.9,143.7 289.9,152.3\"/><text class=\"d-small\" x=\"16\" y=\"18.9\">velocity</text><text class=\"d-small\" x=\"280\" y=\"170.9\" text-anchor=\"middle\">time</text><line class=\"d-accent\" x1=\"50\" y1=\"80\" x2=\"280\" y2=\"80\"/></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-newer.mjs",
+  "data": {},
+  "alt": "A velocity-time graph with a level line above the time axis.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces and motion (page 37)",
+      "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": { "status": "draft", "version": 1, "checks": [] }
+}
