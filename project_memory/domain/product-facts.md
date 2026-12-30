@@ -1217,7 +1217,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   and no map while the subject is coming soon, even when its topic tree is already loaded (W35).
 - Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
   ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
-  then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
+  then **Maths: tests and practice** (PL1), which opens the subject's own page
+  (`/learn/subject/:id`) once the subject has questions, then **Add or change subjects**, which
+  opens the map's subject picker. On the subject's own page a topic with no mastery yet is marked
+  **New**, never "Weak spot". The choice is kept on the
   device per student (`localStorage` `revisionden.subject.<studentId>`) and shared by Home and the
   map; a subject the student no longer takes falls back to the API default. Cards' deck is not
   split by subject, so switching there changes only what Home and Learn show. Picker and sheet
@@ -2855,6 +2858,25 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   environment, which cannot.
 - The `revisionden` environment can also reach the three Neon database hosts and the six
   revisionden.com hosts (added for workstream G, to run migrations and check the live sites).
+
+## Play changes (PL, owner decision 2026-12-30)
+
+Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md`.
+
+- **Subject mastery badges** (50%, 75%, Subject master) count every topic of the student's course,
+  tried or not. Left out: Higher-only topics for a Foundation pupil and separate-only ones for a
+  Combined pupil. Badges given under the old rule are kept. (PL2)
+- **Home wording:** a streak of 0 is not shown, unseen cards are "new cards", "Fix these" waits
+  until a topic is tried, and the mission says Start or Continue. The next mission moves on from the
+  topic practised last today until tomorrow, unless it is a weak spot or the only one left. A
+  5-a-day made after a lesson leaves out questions answered that day, so it can be shorter than 5.
+  (PL3)
+- **Lesson fit:** a lesson has one progress bar (the daily goal shows at the end). Check and
+  Continue stay at the bottom of a lesson or starting test; on Cards, Show answer and the ratings
+  stay above the nav. (PL4)
+- **No subjects:** adding a child in the app asks for at least one subject (the API still accepts
+  none); such a student sees "Pick your first subject" on Home and the map. Reward reasons are in
+  plain English. (PL5)
 
 ## Rewards progression
 
