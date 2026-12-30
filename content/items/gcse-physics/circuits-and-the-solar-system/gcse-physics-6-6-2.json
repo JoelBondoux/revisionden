@@ -67,6 +67,7 @@
     "learning_point": "gcse-physics-6-6-2-lp-graphs-of-components",
     "expected_seconds": 60,
     "prompt": "On a graph of current against potential difference, there is almost no current in one direction but the current rises steeply in the other. Which component is this: a resistor, a filament lamp or a diode?",
+    "diagram_ref": "gcse-physics-6-6-2-0102-diagram",
     "answer": {
       "accepted": [
         "a diode",
@@ -134,6 +135,7 @@
     "learning_point": "gcse-physics-6-6-2-lp-graphs-of-components",
     "expected_seconds": 90,
     "prompt": "For a filament lamp, the graph of current against potential difference gets less steep as the potential difference increases. Why?",
+    "diagram_ref": "gcse-physics-6-6-2-0103-diagram",
     "options": [
       "The filament gets cooler, so its resistance decreases.",
       "The current is used up before it reaches the lamp.",
@@ -194,6 +196,7 @@
     "learning_point": "gcse-physics-6-6-2-lp-graphs-of-components",
     "expected_seconds": 150,
     "prompt": "Two points on the graph for a filament lamp are (1.0 V, 0.20 A) and (6.0 V, 0.50 A). How much larger is the resistance of the lamp at 6.0 V than at 1.0 V? Give your answer in ohms (Ω).",
+    "diagram_ref": "gcse-physics-6-6-2-0104-diagram",
     "answer": {
       "value": "7",
       "unit": "Ω"

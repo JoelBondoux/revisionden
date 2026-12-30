@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-6-6-2-0104-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><line class=\"d-line\" x1=\"70\" y1=\"156\" x2=\"300\" y2=\"156\"/><polygon class=\"d-solid\" points=\"306,156 295.9,151.7 295.9,160.3\"/><line class=\"d-line\" x1=\"70\" y1=\"156\" x2=\"70\" y2=\"40\"/><polygon class=\"d-solid\" points=\"70,34 65.7,44.1 74.3,44.1\"/><text class=\"d-small\" x=\"40\" y=\"20.9\">current</text><polyline class=\"d-accent\" points=\"70,156 73.5,150.2 77,144.9 80.5,139.9 84,135.3 87.5,131.1 91,127.3 94.5,123.9 98,120.9 101.5,118.2 105,116 108.5,114 112,112.1 115.5,110.3 119,108.5 122.5,106.8 126,105.1 129.5,103.5 133,102 136.5,100.5 140,99 143.5,97.6 147,96.2 150.5,94.8 154,93.4 157.5,92.1 161,90.8 164.5,89.6 168,88.3 171.5,87.1 175,85.9 178.5,84.7 182,83.5 185.5,82.4 189,81.2 192.5,80.1 196,79 199.5,77.9 203,76.9 206.5,75.8 210,74.8 213.5,73.7 217,72.7 220.5,71.7 224,70.7 227.5,69.7 231,68.8 234.5,67.8 238,66.8 241.5,65.9 245,65 248.5,64 252,63.1 255.5,62.2 259,61.3 262.5,60.4 266,59.5 269.5,58.7 273,57.8 276.5,56.9 280,56.1 283.5,55.2 287,54.4 290.5,53.5 294,52.7 297.5,51.9\"/><line class=\"d-dash\" x1=\"70\" y1=\"116\" x2=\"105\" y2=\"116\"/><line class=\"d-dash\" x1=\"105\" y1=\"156\" x2=\"105\" y2=\"116\"/><circle class=\"d-solid\" cx=\"105\" cy=\"116\" r=\"3.5\"/><text class=\"d-small\" x=\"64\" y=\"120.9\" text-anchor=\"end\">0.20 A</text><text class=\"d-small\" x=\"105\" y=\"175.9\" text-anchor=\"middle\">1.0 V</text><line class=\"d-dash\" x1=\"70\" y1=\"56.1\" x2=\"280\" y2=\"56.1\"/><line class=\"d-dash\" x1=\"280\" y1=\"156\" x2=\"280\" y2=\"56.1\"/><circle class=\"d-solid\" cx=\"280\" cy=\"56.1\" r=\"3.5\"/><text class=\"d-small\" x=\"64\" y=\"61\" text-anchor=\"end\">0.50 A</text><text class=\"d-small\" x=\"280\" y=\"175.9\" text-anchor=\"middle\">6.0 V</text><text class=\"d-small\" x=\"306\" y=\"194.9\" text-anchor=\"end\">potential difference</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A current against potential difference graph for a filament lamp, with two points marked: 1.0 V with 0.20 A and 6.0 V with 0.50 A.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Electricity (page 41)",
+      "quote": "use graphs to explore whether circuit elements are linear or non-linear and relate the curves produced to their function and properties (4c, 4d).",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

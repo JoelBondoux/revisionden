@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-2-4-2-0104-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 188\"><polygon class=\"d-white\" points=\"92.5,104.6 99.8,103.4 99.8,96.6 92.5,95.4 90.9,90.5 96.1,85.2 92.1,79.7 85.5,83 81.3,80 82.4,72.7 76,70.6 72.6,77.1 67.4,77.1 64,70.6 57.6,72.7 58.7,80 54.5,83 47.9,79.7 43.9,85.2 49.1,90.5 47.5,95.4 40.2,96.6 40.2,103.4 47.5,104.6 49.1,109.5 43.9,114.8 47.9,120.3 54.5,117 58.7,120 57.6,127.3 64,129.4 67.4,122.9 72.6,122.9 76,129.4 82.4,127.3 81.3,120 85.5,117 92.1,120.3 96.1,114.8 90.9,109.5\"/><circle class=\"d-solid\" cx=\"70\" cy=\"100\" r=\"3.5\"/><polygon class=\"d-white\" points=\"252.8,105.1 259.9,103.1 259.9,96.9 252.8,94.9 252.2,89.2 258.8,85.8 257.5,79.7 250.1,79.3 248.3,73.8 254,69.1 251.5,63.4 244.2,64.5 241.3,59.5 245.9,53.8 242.3,48.7 235.4,51.3 231.5,47.1 234.8,40.5 230.2,36.3 224,40.2 219.3,36.9 221.2,29.7 215.8,26.6 210.5,31.8 205.3,29.5 205.6,22.1 199.7,20.2 195.6,26.3 190,25.1 188.8,17.8 182.6,17.2 179.9,24.1 174.1,24.1 171.4,17.2 165.2,17.8 164,25.1 158.4,26.3 154.3,20.2 148.4,22.1 148.7,29.5 143.5,31.8 138.2,26.6 132.8,29.7 134.7,36.9 130,40.2 123.8,36.3 119.2,40.5 122.5,47.1 118.6,51.3 111.7,48.7 108.1,53.8 112.7,59.5 109.8,64.5 102.5,63.4 100,69.1 105.7,73.8 103.9,79.3 96.5,79.7 95.2,85.8 101.8,89.2 101.2,94.9 94.1,96.9 94.1,103.1 101.2,105.1 101.8,110.8 95.2,114.2 96.5,120.3 103.9,120.7 105.7,126.2 100,130.9 102.5,136.6 109.8,135.5 112.7,140.5 108.1,146.2 111.7,151.3 118.6,148.7 122.5,152.9 119.2,159.5 123.8,163.7 130,159.8 134.7,163.1 132.8,170.3 138.2,173.4 143.5,168.2 148.7,170.5 148.4,177.9 154.3,179.8 158.4,173.7 164,174.9 165.2,182.2 171.4,182.8 174.1,175.9 179.9,175.9 182.6,182.8 188.8,182.2 190,174.9 195.6,173.7 199.7,179.8 205.6,177.9 205.3,170.5 210.5,168.2 215.8,173.4 221.2,170.3 219.3,163.1 224,159.8 230.2,163.7 234.8,159.5 231.5,152.9 235.4,148.7 242.3,151.3 245.9,146.2 241.3,140.5 244.2,135.5 251.5,136.6 254,130.9 248.3,126.2 250.1,120.7 257.5,120.3 258.8,114.2 252.2,110.8\"/><circle class=\"d-solid\" cx=\"177\" cy=\"100\" r=\"3.5\"/><line class=\"d-dash\" x1=\"70\" y1=\"100\" x2=\"70\" y2=\"70\"/><line class=\"d-dash\" x1=\"177\" y1=\"100\" x2=\"177\" y2=\"17\"/><text class=\"d-small\" x=\"62\" y=\"50.9\" text-anchor=\"middle\">0.020 m</text><text class=\"d-small\" x=\"186\" y=\"78.9\">0.060 m</text><text class=\"d-small\" x=\"50\" y=\"156.9\" text-anchor=\"middle\">moment</text><text class=\"d-small\" x=\"50\" y=\"174.9\" text-anchor=\"middle\">1.0 N m</text><text class=\"d-label d-ask\" x=\"177\" y=\"135.6\" text-anchor=\"middle\">moment ?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A small gear of radius 0.020 m with a moment of 1.0 N m, its teeth meshed with a large gear of radius 0.060 m. The moment on the large gear is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces (page 36)",
+      "quote": "explain how levers and gears transmit the rotational effects of forces.",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

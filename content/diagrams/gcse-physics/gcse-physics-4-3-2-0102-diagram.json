@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-4-3-2-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><rect class=\"d-shape\" x=\"130\" y=\"30\" width=\"180\" height=\"120\"/><line class=\"d-accent\" x1=\"30\" y1=\"56\" x2=\"30\" y2=\"124\"/><line class=\"d-accent\" x1=\"44\" y1=\"56\" x2=\"44\" y2=\"124\"/><line class=\"d-accent\" x1=\"58\" y1=\"56\" x2=\"58\" y2=\"124\"/><line class=\"d-accent\" x1=\"72\" y1=\"56\" x2=\"72\" y2=\"124\"/><line class=\"d-accent\" x1=\"86\" y1=\"56\" x2=\"86\" y2=\"124\"/><line class=\"d-accent\" x1=\"100\" y1=\"56\" x2=\"100\" y2=\"124\"/><line class=\"d-accent\" x1=\"114\" y1=\"56\" x2=\"114\" y2=\"124\"/><line class=\"d-accent\" x1=\"128\" y1=\"56\" x2=\"128\" y2=\"124\"/><line class=\"d-accent\" x1=\"134\" y1=\"56\" x2=\"134\" y2=\"124\"/><line class=\"d-accent\" x1=\"196\" y1=\"56\" x2=\"196\" y2=\"124\"/><line class=\"d-accent\" x1=\"258\" y1=\"56\" x2=\"258\" y2=\"124\"/><line class=\"d-line\" x1=\"46\" y1=\"40\" x2=\"100\" y2=\"40\"/><polygon class=\"d-solid\" points=\"106,40 95.9,35.7 95.9,44.3\"/><text class=\"d-small\" x=\"70\" y=\"20.9\" text-anchor=\"middle\">500 Hz</text><text class=\"d-small\" x=\"70\" y=\"146.9\" text-anchor=\"middle\">air</text><text class=\"d-small\" x=\"70\" y=\"166.9\" text-anchor=\"middle\">340 m/s</text><text class=\"d-small\" x=\"220\" y=\"20.9\" text-anchor=\"middle\">water</text><text class=\"d-small\" x=\"220\" y=\"170.9\" text-anchor=\"middle\">1500 m/s</text><line class=\"d-thin\" x1=\"196\" y1=\"133\" x2=\"196\" y2=\"138\"/><line class=\"d-thin\" x1=\"258\" y1=\"133\" x2=\"258\" y2=\"138\"/><line class=\"d-thin\" x1=\"196\" y1=\"134\" x2=\"258\" y2=\"134\"/><polygon class=\"d-solid\" points=\"196,134 203.4,137.1 203.4,130.9\"/><polygon class=\"d-solid\" points=\"258,134 250.6,130.9 250.6,137.1\"/><text class=\"d-label\" x=\"227\" y=\"148.6\" text-anchor=\"middle\"></text><text class=\"d-label d-ask\" x=\"227\" y=\"113.6\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A sound wave of 500 Hz passing from air, at 340 m/s, into water, at 1500 m/s. Its wavelength in the water is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Waves in matter (page 38)",
+      "quote": "show how changes in velocity, frequency and wavelength, in transmission of sound waves from one medium to another, are inter-related (1c, 3c).",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

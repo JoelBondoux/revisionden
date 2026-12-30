@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-4-2-1-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 174\"><rect class=\"d-shape-2\" x=\"160\" y=\"24\" width=\"40\" height=\"140\"/><line class=\"d-accent\" x1=\"36\" y1=\"56\" x2=\"154\" y2=\"56\"/><polygon class=\"d-accent-solid\" points=\"160,56 149.9,51.7 149.9,60.3\"/><line class=\"d-accent\" x1=\"160\" y1=\"128\" x2=\"72\" y2=\"128\"/><polygon class=\"d-accent-solid\" points=\"66,128 76.1,132.3 76.1,123.7\"/><line class=\"d-accent\" x1=\"200\" y1=\"56\" x2=\"276\" y2=\"56\"/><polygon class=\"d-accent-solid\" points=\"282,56 271.9,51.7 271.9,60.3\"/><text class=\"d-label\" x=\"90\" y=\"43.6\" text-anchor=\"middle\">40 J</text><text class=\"d-label\" x=\"106\" y=\"153.6\" text-anchor=\"middle\">28 J</text><text class=\"d-label\" x=\"244\" y=\"43.6\" text-anchor=\"middle\">3 J</text><text class=\"d-label d-ask\" x=\"180\" y=\"101.6\" text-anchor=\"middle\">?</text><text class=\"d-small\" x=\"180\" y=\"16.9\" text-anchor=\"middle\">wall</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A sound wave meeting a wall: 40 J arrives, 28 J is reflected and 3 J is transmitted. The energy absorbed is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Waves in matter (page 38)",
+      "quote": "describe the effects of reflection, transmission, and absorption of waves at material interfaces",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

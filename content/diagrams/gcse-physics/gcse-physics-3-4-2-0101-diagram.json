@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-3-4-2-0101-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 200\"><line class=\"d-line\" x1=\"50\" y1=\"156\" x2=\"50\" y2=\"40\"/><polygon class=\"d-solid\" points=\"50,34 45.7,44.1 54.3,44.1\"/><line class=\"d-line\" x1=\"50\" y1=\"156\" x2=\"300\" y2=\"156\"/><polygon class=\"d-solid\" points=\"306,156 295.9,151.7 295.9,160.3\"/><text class=\"d-small\" x=\"20\" y=\"20.9\">distance</text><text class=\"d-small\" x=\"306\" y=\"195.9\" text-anchor=\"end\">time</text><line class=\"d-accent\" x1=\"50\" y1=\"92\" x2=\"280\" y2=\"92\"/></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A distance-time graph with a horizontal line.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces and motion (page 37)",
+      "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

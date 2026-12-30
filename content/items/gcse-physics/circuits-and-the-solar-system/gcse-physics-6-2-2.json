@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-6-2-2-lp-series-circuits-and-components",
     "expected_seconds": 120,
     "prompt": "A 9.0 V battery is connected to a 4.0 Ω resistor and a 14 Ω resistor in series. Calculate the current in the circuit. Give your answer in amperes (A).",
+    "diagram_ref": "gcse-physics-6-2-2-0101-diagram",
     "answer": {
       "value": "0.5",
       "unit": "A"
@@ -89,6 +90,7 @@
     "learning_point": "gcse-physics-6-2-2-lp-series-circuits-and-components",
     "expected_seconds": 75,
     "prompt": "A lamp and a resistor are connected in series to a 12 V battery. The potential difference across the lamp is 4.5 V. What is the potential difference across the resistor? Give your answer in volts (V).",
+    "diagram_ref": "gcse-physics-6-2-2-0102-diagram",
     "answer": {
       "value": "7.5",
       "unit": "V"
@@ -156,6 +158,7 @@
     "learning_point": "gcse-physics-6-2-2-lp-series-circuits-and-components",
     "expected_seconds": 90,
     "prompt": "A thermistor, a resistor and an ammeter are connected in series to a battery. The thermistor is then heated. What happens to the current?",
+    "diagram_ref": "gcse-physics-6-2-2-0103-diagram",
     "options": [
       "It decreases, because the resistance of the thermistor rises.",
       "It increases, because the resistance of the thermistor falls.",

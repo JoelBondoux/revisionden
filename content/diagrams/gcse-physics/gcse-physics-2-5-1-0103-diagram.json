@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-2-5-1-0103-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 172\"><line class=\"d-line\" x1=\"10\" y1=\"156\" x2=\"310\" y2=\"156\"/><line class=\"d-thin\" x1=\"18\" y1=\"156\" x2=\"12\" y2=\"164\"/><line class=\"d-thin\" x1=\"32\" y1=\"156\" x2=\"26\" y2=\"164\"/><line class=\"d-thin\" x1=\"46\" y1=\"156\" x2=\"40\" y2=\"164\"/><line class=\"d-thin\" x1=\"60\" y1=\"156\" x2=\"54\" y2=\"164\"/><line class=\"d-thin\" x1=\"74\" y1=\"156\" x2=\"68\" y2=\"164\"/><line class=\"d-thin\" x1=\"88\" y1=\"156\" x2=\"82\" y2=\"164\"/><line class=\"d-thin\" x1=\"102\" y1=\"156\" x2=\"96\" y2=\"164\"/><line class=\"d-thin\" x1=\"116\" y1=\"156\" x2=\"110\" y2=\"164\"/><line class=\"d-thin\" x1=\"130\" y1=\"156\" x2=\"124\" y2=\"164\"/><line class=\"d-thin\" x1=\"144\" y1=\"156\" x2=\"138\" y2=\"164\"/><line class=\"d-thin\" x1=\"158\" y1=\"156\" x2=\"152\" y2=\"164\"/><line class=\"d-thin\" x1=\"172\" y1=\"156\" x2=\"166\" y2=\"164\"/><line class=\"d-thin\" x1=\"186\" y1=\"156\" x2=\"180\" y2=\"164\"/><line class=\"d-thin\" x1=\"200\" y1=\"156\" x2=\"194\" y2=\"164\"/><line class=\"d-thin\" x1=\"214\" y1=\"156\" x2=\"208\" y2=\"164\"/><line class=\"d-thin\" x1=\"228\" y1=\"156\" x2=\"222\" y2=\"164\"/><line class=\"d-thin\" x1=\"242\" y1=\"156\" x2=\"236\" y2=\"164\"/><line class=\"d-thin\" x1=\"256\" y1=\"156\" x2=\"250\" y2=\"164\"/><line class=\"d-thin\" x1=\"270\" y1=\"156\" x2=\"264\" y2=\"164\"/><line class=\"d-thin\" x1=\"284\" y1=\"156\" x2=\"278\" y2=\"164\"/><line class=\"d-thin\" x1=\"298\" y1=\"156\" x2=\"292\" y2=\"164\"/><rect class=\"d-shape-2\" x=\"30\" y=\"130\" width=\"62\" height=\"18\"/><path class=\"d-line\" d=\"M28 156 H94 Q108 156 108 142\"/><line class=\"d-accent\" x1=\"92\" y1=\"130\" x2=\"254.5\" y2=\"62.3\"/><polygon class=\"d-accent-solid\" points=\"260,60 249,59.9 252.3,67.9\"/><line class=\"d-line\" x1=\"92\" y1=\"130\" x2=\"254\" y2=\"130\"/><polygon class=\"d-solid\" points=\"260,130 249.9,125.7 249.9,134.3\"/><line class=\"d-dash\" x1=\"260\" y1=\"130\" x2=\"260\" y2=\"60\"/><polygon class=\"d-solid\" points=\"260,60 256.5,68.3 263.5,68.3\"/><text class=\"d-label\" x=\"158\" y=\"79.6\" text-anchor=\"middle\">65 N</text><text class=\"d-small\" x=\"176\" y=\"122.9\" text-anchor=\"middle\">60 N</text><text class=\"d-label d-ask\" x=\"276\" y=\"101.6\" text-anchor=\"middle\">?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A sledge pulled by a rope with a force of 65 N above the horizontal. The horizontal component is 60 N and the vertical component is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Forces (page 36)",
+      "quote": "use vector diagrams to illustrate resolution of forces, a net force, and equilibrium situations (scale drawings only) (4a, 5a, 5b)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}

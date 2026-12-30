@@ -7,6 +7,7 @@
     "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
     "expected_seconds": 45,
     "prompt": "What does a horizontal line on a distance-time graph show?",
+    "diagram_ref": "gcse-physics-3-4-2-0101-diagram",
     "options": [
       "The object is moving at a constant speed.",
       "The object is speeding up.",
@@ -67,6 +68,7 @@
     "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
     "expected_seconds": 60,
     "prompt": "On a velocity-time graph, the line is horizontal at 12 m/s. Is the object not moving, moving at a constant velocity, or accelerating?",
+    "diagram_ref": "gcse-physics-3-4-2-0102-diagram",
     "answer": {
       "accepted": [
         "moving at a constant velocity",
@@ -144,6 +146,7 @@
     "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
     "expected_seconds": 90,
     "prompt": "A straight line on a distance-time graph passes through the points (2 s, 10 m) and (6 s, 34 m). Calculate the speed. Give your answer in metres per second (m/s).",
+    "diagram_ref": "gcse-physics-3-4-2-0103-diagram",
     "answer": {
       "value": "6",
       "unit": "m/s"
@@ -211,6 +214,7 @@
     "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
     "expected_seconds": 90,
     "prompt": "The line on a velocity-time graph is straight. It shows a velocity of 4 m/s at 0 s and 19 m/s at 5 s. Calculate the acceleration. Give your answer in metres per second squared (m/s²).",
+    "diagram_ref": "gcse-physics-3-4-2-0104-diagram",
     "answer": {
       "value": "3",
       "unit": "m/s²"
@@ -290,6 +294,7 @@
     "learning_point": "gcse-physics-3-4-2-lp-reading-motion-graphs",
     "expected_seconds": 60,
     "prompt": "A distance-time graph has a line that curves upwards and gets steeper. What is happening to the object?",
+    "diagram_ref": "gcse-physics-3-4-2-0105-diagram",
     "options": [
       "Its speed is increasing.",
       "Its speed is decreasing.",

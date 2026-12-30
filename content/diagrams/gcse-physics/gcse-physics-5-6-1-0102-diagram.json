@@ -1,0 +1,37 @@
+{
+  "id": "gcse-physics-5-6-1-0102-diagram",
+  "generated_by": "code",
+  "format": "svg",
+  "svg": "<svg viewBox=\"0 0 320 180\"><polyline class=\"d-accent\" points=\"40,100 42,95.3 44,90.7 46,86.4 48,82.4 50,78.8 52,75.7 54,73.3 56,71.5 58,70.4 60,70 62,70.4 64,71.5 66,73.3 68,75.7 70,78.8 72,82.4 74,86.4 76,90.7 78,95.3 80,100 82,104.7 84,109.3 86,113.6 88,117.6 90,121.2 92,124.3 94,126.7 96,128.5 98,129.6 100,130 102,129.6 104,128.5 106,126.7 108,124.3 110,121.2 112,117.6 114,113.6 116,109.3 118,104.7 120,100 122,95.3 124,90.7 126,86.4 128,82.4 130,78.8 132,75.7 134,73.3 136,71.5 138,70.4 140,70 142,70.4 144,71.5 146,73.3 148,75.7 150,78.8 152,82.4 154,86.4 156,90.7 158,95.3 160,100 162,104.7 164,109.3 166,113.6 168,117.6 170,121.2 172,124.3 174,126.7 176,128.5 178,129.6 180,130 182,129.6 184,128.5 186,126.7 188,124.3 190,121.2 192,117.6 194,113.6 196,109.3 198,104.7 200,100 202,95.3 204,90.7 206,86.4 208,82.4 210,78.8 212,75.7 214,73.3 216,71.5 218,70.4 220,70 222,70.4 224,71.5 226,73.3 228,75.7 230,78.8 232,82.4 234,86.4 236,90.7 238,95.3 240,100 242,104.7 244,109.3 246,113.6 248,117.6 250,121.2 252,124.3 254,126.7 256,128.5 258,129.6 260,130 262,129.6 264,128.5 266,126.7 268,124.3 270,121.2 272,117.6 274,113.6 276,109.3 278,104.7 280,100\"/><line class=\"d-dash\" x1=\"40\" y1=\"100\" x2=\"288\" y2=\"100\"/><line class=\"d-thin\" x1=\"60\" y1=\"57\" x2=\"60\" y2=\"50\"/><line class=\"d-thin\" x1=\"140\" y1=\"57\" x2=\"140\" y2=\"50\"/><line class=\"d-thin\" x1=\"60\" y1=\"54\" x2=\"140\" y2=\"54\"/><polygon class=\"d-solid\" points=\"60,54 67.4,57.1 67.4,50.9\"/><polygon class=\"d-solid\" points=\"140,54 132.6,50.9 132.6,57.1\"/><text class=\"d-label\" x=\"100\" y=\"50.6\" text-anchor=\"middle\">1.5 m</text><line class=\"d-line\" x1=\"180\" y1=\"40\" x2=\"256\" y2=\"40\"/><polygon class=\"d-solid\" points=\"262,40 251.9,35.7 251.9,44.3\"/><text class=\"d-small\" x=\"306\" y=\"24.9\" text-anchor=\"end\">300 000 000 m/s</text><text class=\"d-label d-ask\" x=\"160\" y=\"165.6\" text-anchor=\"middle\">frequency ?</text></svg>",
+  "generator": "scripts/content/diagrams/sets/science-physics-last.mjs",
+  "data": {},
+  "alt": "A radio wave with a wavelength of 1.5 m travelling at 300 000 000 m/s. Its frequency is marked with a question mark.",
+  "citations": [
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "Department for Education",
+      "title": "Biology, Chemistry and Physics: GCSE subject content",
+      "document_ref": "June 2015 (file updated May 2019)",
+      "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+      "location": "Physics: Light and electromagnetic waves (page 39)",
+      "quote": "apply the relationships between frequency and wavelength across the electromagnetic spectrum: (1a, 1c, 3c)",
+      "retrieved_at": "2026-12-08",
+      "supports": ["diagram"],
+      "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "human-approval",
+        "result": "pass",
+        "tool": "human:owner",
+        "tool_version": "sign-off 2026-12-30",
+        "at": "2026-12-30T13:20:49Z",
+        "notes": "Owner approved the drawing after review in the project (the question's wording is not covered)."
+      }
+    ]
+  }
+}
