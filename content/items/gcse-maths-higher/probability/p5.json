@@ -8,9 +8,7 @@
     "expected_seconds": 30,
     "prompt": "A fair coin is flipped. After which number of flips is the relative frequency of heads most likely to be closest to 0.5?",
     "options": ["100", "50", "1000", "10"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "Relative frequencies tend to get closer to the theoretical probability as the number of trials increases, so 1000 flips is most likely to be closest.",
     "hint": "Which is the biggest sample?",
@@ -100,9 +98,7 @@
       "The one who dropped it 20 times",
       "Neither can be used"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "Larger samples tend to give relative frequencies closer to the true probability, so 500 drops is more reliable.",
     "hint": "Which experiment has more trials?",
@@ -192,9 +188,7 @@
       "The next roll cannot be a 6",
       "This can happen with a fair dice; more rolls are needed"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "explanation": "With only 12 rolls, results can vary a lot from the expected 2 sixes. More rolls would give a better estimate.",
     "hint": "Is 12 rolls a large sample?",
@@ -250,6 +244,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:51Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:33Z",
+          "notes": "model answered \"3\"; expected \"3\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }
@@ -262,12 +264,8 @@
     "learning_point": "gcse-maths-h-p5-lp-combine-results",
     "expected_seconds": 45,
     "prompt": "One group flips a coin 40 times and gets 18 heads. Another flips it 60 times and gets 31 heads. Using all the results, work out the relative frequency of heads (the relative frequency is the number of times it happened divided by the number of trials).",
-    "answer": {
-      "value": "0.49"
-    },
-    "verify": {
-      "expression": "(18 + 31)/(40 + 60)"
-    },
+    "answer": { "value": "0.49" },
+    "verify": { "expression": "(18 + 31)/(40 + 60)" },
     "marks": 1,
     "explanation": "Altogether there are 18 + 31 = 49 heads in 40 + 60 = 100 flips, so the relative frequency is 49 ÷ 100 = 0.49.",
     "hint": "Add the heads and add the flips before dividing.",
@@ -359,12 +357,8 @@
     "learning_point": "gcse-maths-h-p5-lp-combine-results",
     "expected_seconds": 35,
     "prompt": "A spinner is spun 120 times and lands on red 42 times. Estimate the probability of red, using the relative frequency (the relative frequency is the number of times it happened divided by the number of trials).",
-    "answer": {
-      "value": "0.35"
-    },
-    "verify": {
-      "expression": "42/120"
-    },
+    "answer": { "value": "0.35" },
+    "verify": { "expression": "42/120" },
     "marks": 1,
     "explanation": "42 ÷ 120 = 0.35.",
     "hint": "Divide the number of reds by the number of spins.",
@@ -457,9 +451,7 @@
     "expected_seconds": 30,
     "prompt": "As the number of trials gets larger, the relative frequency of an outcome tends to get closer to …",
     "options": ["its theoretical probability", "0", "1", "the number of trials"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "Unbiased samples tend towards the theoretical probability as the sample size increases.",
     "hint": "What does a large sample estimate?",
@@ -792,12 +784,8 @@
     "learning_point": "gcse-maths-h-p5-lp-combine-results",
     "expected_seconds": 45,
     "prompt": "Three groups spin the same spinner. Group 1 gets 9 reds in 30 spins, group 2 gets 14 reds in 40 spins and group 3 gets 12 reds in 30 spins. Using all the results, work out the relative frequency of red (the relative frequency is the number of times it happened divided by the number of trials).",
-    "answer": {
-      "value": "0.35"
-    },
-    "verify": {
-      "expression": "(9 + 14 + 12)/(30 + 40 + 30)"
-    },
+    "answer": { "value": "0.35" },
+    "verify": { "expression": "(9 + 14 + 12)/(30 + 40 + 30)" },
     "marks": 1,
     "explanation": "Altogether there are 9 + 14 + 12 = 35 reds in 30 + 40 + 30 = 100 spins: 35 ÷ 100 = 0.35.",
     "hint": "Add the reds and add the spins before dividing.",
@@ -889,13 +877,9 @@
     "learning_point": "gcse-maths-h-p5-lp-combine-results",
     "expected_seconds": 35,
     "prompt": "Two people each flip the same coin 10 times. One gets 3 heads and the other gets 7 heads. Using all 20 flips, work out the relative frequency of heads (the relative frequency is the number of times it happened divided by the number of trials).",
-    "answer": {
-      "value": "0.5"
-    },
+    "answer": { "value": "0.5" },
     "marks": 1,
-    "verify": {
-      "expression": "(3+7)/(10+10)"
-    },
+    "verify": { "expression": "(3+7)/(10+10)" },
     "explanation": "Altogether there are 3 + 7 = 10 heads in 20 flips, so the relative frequency is 10 ÷ 20 = 0.5.",
     "hint": "Add the heads and add the flips, then divide.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference P5",

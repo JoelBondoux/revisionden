@@ -7,12 +7,8 @@
     "learning_point": "gcse-maths-h-r8-lp-ratio-fraction",
     "expected_seconds": 30,
     "prompt": "Red and green counters are in the ratio 3 : 7. What fraction of the counters are red?",
-    "answer": {
-      "value": "3/10"
-    },
-    "verify": {
-      "expression": "3/10"
-    },
+    "answer": { "value": "3/10" },
+    "verify": { "expression": "3/10" },
     "marks": 1,
     "explanation": "There are 3 + 7 = 10 parts and red is 3 of them, so 3/10 are red.",
     "hint": "Add the parts to find the total number of parts.",
@@ -104,9 +100,7 @@
     "learning_point": "gcse-maths-h-r8-lp-ratio-fraction",
     "expected_seconds": 35,
     "prompt": "In a bag, 2/7 of the balls are yellow and the rest are white. Write the ratio of yellow balls to white balls.",
-    "answer": {
-      "accepted": ["2:5"]
-    },
+    "answer": { "accepted": ["2:5"] },
     "marks": 1,
     "explanation": "2/7 are yellow, so 5/7 are white. For every 2 yellow there are 5 white: 2 : 5.",
     "hint": "What fraction of the balls are white?",
@@ -190,12 +184,8 @@
     "learning_point": "gcse-maths-h-r8-lp-ratio-fraction",
     "expected_seconds": 30,
     "prompt": "Tea and milk are mixed in the ratio 5 : 3. What fraction of the drink is milk?",
-    "answer": {
-      "value": "3/8"
-    },
-    "verify": {
-      "expression": "3/8"
-    },
+    "answer": { "value": "3/8" },
+    "verify": { "expression": "3/8" },
     "marks": 1,
     "explanation": "There are 5 + 3 = 8 parts and milk is 3 of them, so 3/8 is milk.",
     "hint": "The total number of parts goes on the bottom.",
@@ -287,14 +277,8 @@
     "learning_point": "gcse-maths-h-r8-lp-linear-function",
     "expected_seconds": 90,
     "prompt": "Two quantities x and y are always in the ratio x : y = 2 : 5. Write a formula for y in the form y = kx, where k is a decimal.",
-    "answer": {
-      "expression": "2.5*x",
-      "subject": "y"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "5*x/2"
-    },
+    "answer": { "expression": "2.5*x", "subject": "y" },
+    "verify": { "method": "expression", "expression": "5*x/2" },
     "steps": ["x*5/2", "2.5*x"],
     "marks": 2,
     "mark_scheme": ["M1 for y/x = 5/2", "A1 for y = 2.5x"],
@@ -388,13 +372,8 @@
     "learning_point": "gcse-maths-h-r8-lp-linear-function",
     "expected_seconds": 35,
     "prompt": "x and y are always in the ratio x : y = 3 : 4, so y = kx for a number k. Work out k. Give an exact answer, not a rounded decimal.",
-    "answer": {
-      "value": "4/3",
-      "subject": "k"
-    },
-    "verify": {
-      "expression": "4/3"
-    },
+    "answer": { "value": "4/3", "subject": "k" },
+    "verify": { "expression": "4/3" },
     "marks": 1,
     "explanation": "y/x = 4/3 for every pair, so k = 4/3.",
     "hint": "k is y divided by x. Use the ratio.",
@@ -458,6 +437,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:12Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:34Z",
+          "notes": "model answered \"4/3\"; expected \"4/3\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }
@@ -471,9 +458,7 @@
     "expected_seconds": 35,
     "prompt": "y and x are always in the ratio y : x = 7 : 2. Which equation links them?",
     "options": ["y = 7x/2", "y = 2x/7", "y = 7x + 2", "y = x + 5"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "y : x = 7 : 2 means y/x = 7/2, so y = 7x/2. Check: x = 2 gives y = 7.",
     "hint": "Write the ratio as a fraction y/x and rearrange.",
@@ -557,13 +542,8 @@
     "learning_point": "gcse-maths-h-r8-lp-linear-function",
     "expected_seconds": 40,
     "prompt": "A straight line through the origin has equation y = kx. It passes through the point (6, 15). Work out k.",
-    "answer": {
-      "value": "2.5",
-      "subject": "k"
-    },
-    "verify": {
-      "expression": "15/6"
-    },
+    "answer": { "value": "2.5", "subject": "k" },
+    "verify": { "expression": "15/6" },
     "marks": 1,
     "explanation": "At (6, 15), y = 15 and x = 6, so 15 = 6k and k = 15 ÷ 6 = 2.5. The ratio y : x is 15 : 6 = 5 : 2.",
     "hint": "Substitute the point into y = kx.",
@@ -739,9 +719,7 @@
     "expected_seconds": 15,
     "front": "y : x = 5 : 1. Write y in terms of x.",
     "back": "y = 5x",
-    "back_formula": {
-      "formula": "y = 5*x"
-    },
+    "back_formula": { "formula": "y = 5*x" },
     "explanation": "y is 5 times x every time, so y = 5x.",
     "hint": "How many times as big as x is y?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R8",

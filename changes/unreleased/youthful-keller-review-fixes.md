@@ -20,6 +20,7 @@
 
 ### Changed
 
+- Blind answers for 31 changed GCSE Maths Higher questions are recorded, run by hand in the Copilot app (30 pass, 1 fails).
 - The bug button is always in a page's top row; it no longer floats anywhere.
 - The About page shows the newest five changes, with a button for the rest.
 - Home uses two columns on wide screens. The student rewards page is headed "My rewards".

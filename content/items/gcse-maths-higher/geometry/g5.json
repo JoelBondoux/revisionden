@@ -8,9 +8,7 @@
     "expected_seconds": 30,
     "prompt": "Two triangles have all three pairs of matching sides equal. Which condition shows that they are congruent?",
     "options": ["ASA", "SSS", "RHS", "SAS"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "Three pairs of equal sides is the condition SSS (side, side, side).",
     "hint": "S stands for side and A for angle.",
@@ -96,9 +94,7 @@
     "expected_seconds": 30,
     "prompt": "Two right-angled triangles have equal hypotenuses and one other pair of equal sides. Which condition shows that they are congruent?",
     "options": ["ASA", "SAS", "RHS", "SSS"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "A right angle, the hypotenuse and one other side is the condition RHS (right angle, hypotenuse, side).",
     "hint": "Which condition is only for right-angled triangles?",
@@ -184,9 +180,7 @@
     "expected_seconds": 35,
     "prompt": "Triangles ABC and DEF have AB = DE, angle B = angle E and BC = EF. Which condition shows that they are congruent?",
     "options": ["SAS", "SSS", "ASA", "RHS"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "Angle B is between sides AB and BC, and angle E is between DE and EF. Two sides and the angle between them is SAS.",
     "hint": "Is the equal angle between the two equal sides?",
@@ -272,9 +266,7 @@
     "expected_seconds": 35,
     "prompt": "Triangles PQR and XYZ have angle P = angle X, angle Q = angle Y and PQ = XY. Which condition shows that they are congruent?",
     "options": ["ASA", "RHS", "SSS", "SAS"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "Side PQ lies between angles P and Q, and XY between angles X and Y. Two angles and the side between them is ASA.",
     "hint": "Where is the equal side compared with the two equal angles?",
@@ -360,9 +352,7 @@
     "expected_seconds": 40,
     "prompt": "Which of these is NOT enough to show that two triangles are congruent?",
     "options": ["All three pairs of angles equal", "SAS", "RHS", "SSS"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "Equal angles alone only show the triangles are the same shape (similar). One can be an enlargement of the other, so they need not be congruent.",
     "hint": "Can two triangles have the same angles but different sizes?",
@@ -453,9 +443,7 @@
       "Yes, by SSS",
       "Yes, by SAS"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "Angle B is between AB and BC, not between AB and AC. SAS needs the angle between the two given sides, so this information does not prove congruence. Two different triangles fit it.",
     "hint": "Check which two sides meet at angle B.",
@@ -512,6 +500,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:54Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:33Z",
+          "notes": "model answered \"1\"; expected \"1\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }

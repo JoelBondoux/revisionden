@@ -7,13 +7,8 @@
     "learning_point": "gcse-maths-h-r5-lp-share",
     "expected_seconds": 40,
     "prompt": "Share £60 in the ratio 2 : 3. How much is the larger share?",
-    "answer": {
-      "value": "36",
-      "unit": "£"
-    },
-    "verify": {
-      "expression": "60 / 5 * 3"
-    },
+    "answer": { "value": "36", "unit": "£" },
+    "verify": { "expression": "60 / 5 * 3" },
     "marks": 2,
     "mark_scheme": ["M1 for 60 ÷ 5 (= 12)", "A1 for 36"],
     "explanation": "There are 2 + 3 = 5 parts. One part is £60 ÷ 5 = £12. The larger share is 3 parts: 3 × £12 = £36.",
@@ -106,12 +101,8 @@
     "learning_point": "gcse-maths-h-r5-lp-share",
     "expected_seconds": 40,
     "prompt": "Share 84 sweets in the ratio 3 : 4. How many sweets are in the smaller share?",
-    "answer": {
-      "value": "36"
-    },
-    "verify": {
-      "expression": "84 / 7 * 3"
-    },
+    "answer": { "value": "36" },
+    "verify": { "expression": "84 / 7 * 3" },
     "marks": 1,
     "explanation": "There are 3 + 4 = 7 parts. One part is 84 ÷ 7 = 12. The smaller share is 3 parts: 3 × 12 = 36.",
     "hint": "Find how many parts there are altogether, then the value of one part.",
@@ -203,13 +194,8 @@
     "learning_point": "gcse-maths-h-r5-lp-share",
     "expected_seconds": 45,
     "prompt": "A 270 g bag of baking mix is flour and sugar in the ratio 7 : 2. How many grams of sugar are in the bag?",
-    "answer": {
-      "value": "60",
-      "unit": "g"
-    },
-    "verify": {
-      "expression": "270 / 9 * 2"
-    },
+    "answer": { "value": "60", "unit": "g" },
+    "verify": { "expression": "270 / 9 * 2" },
     "marks": 1,
     "explanation": "There are 7 + 2 = 9 parts. One part is 270 ÷ 9 = 30 g. Sugar is 2 parts: 2 × 30 = 60 g.",
     "hint": "Work out the mass of one part first.",
@@ -301,14 +287,8 @@
     "learning_point": "gcse-maths-h-r5-lp-share",
     "expected_seconds": 90,
     "prompt": "£150 is shared in the ratio 1 : 2 : 3. The largest share is £s. Work out s.",
-    "answer": {
-      "solutions": ["75"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "s = 150*3/6",
-      "variable": "s"
-    },
+    "answer": { "solutions": ["75"] },
+    "verify": { "method": "solve", "equation": "s = 150*3/6", "variable": "s" },
     "steps": ["s = 150*3/6", "s = 25*3", "s = 75"],
     "marks": 2,
     "mark_scheme": ["M1 for 150 ÷ 6 (= 25)", "A1 for 75"],
@@ -402,9 +382,7 @@
     "learning_point": "gcse-maths-h-r5-lp-part-whole",
     "expected_seconds": 40,
     "prompt": "3/8 of the students in a class walk to school. The rest do not. Write the ratio of walkers to non-walkers in its simplest form.",
-    "answer": {
-      "accepted": ["3:5"]
-    },
+    "answer": { "accepted": ["3:5"] },
     "marks": 1,
     "explanation": "If 3/8 walk, then 5/8 do not. For every 3 walkers there are 5 who do not walk, so the ratio is 3 : 5.",
     "hint": "Work out what fraction do not walk. The ratio compares the two numerators.",
@@ -460,6 +438,14 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:09Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "copilot:app-by-hand",
+          "tool_version": "not stated (model setting: Auto)",
+          "at": "2026-12-30T11:39:34Z",
+          "notes": "model answered \"3:5\"; expected \"3:5\". Asked by the owner in the Copilot app, from a file with no answers in it."
         }
       ]
     }
@@ -472,13 +458,8 @@
     "learning_point": "gcse-maths-h-r5-lp-part-whole",
     "expected_seconds": 40,
     "prompt": "A drink is made of juice and water. 2/5 of the drink is juice. There are 600 ml of drink. How much water is in it, in ml?",
-    "answer": {
-      "value": "360",
-      "unit": "ml"
-    },
-    "verify": {
-      "expression": "600 * 3/5"
-    },
+    "answer": { "value": "360", "unit": "ml" },
+    "verify": { "expression": "600 * 3/5" },
     "marks": 1,
     "explanation": "If 2/5 is juice, then 3/5 is water. 3/5 of 600 = 600 ÷ 5 × 3 = 360 ml.",
     "hint": "What fraction of the drink is water? Find that fraction of 600.",
@@ -570,9 +551,7 @@
     "learning_point": "gcse-maths-h-r5-lp-part-whole",
     "expected_seconds": 40,
     "prompt": "Some money is split between two people so that one of them gets 7/10 of it. Write the split as a ratio in the form smaller : larger.",
-    "answer": {
-      "accepted": ["3:7"]
-    },
+    "answer": { "accepted": ["3:7"] },
     "marks": 1,
     "explanation": "One person gets 7/10, so the other gets 3/10. The smaller share is 3 parts and the larger is 7 parts: 3 : 7.",
     "hint": "Find the fraction the other person gets first.",
@@ -656,12 +635,8 @@
     "learning_point": "gcse-maths-h-r5-lp-ratio-problems",
     "expected_seconds": 60,
     "prompt": "Two numbers are in the ratio 5 : 8. The difference between them is 21. Work out the larger number.",
-    "answer": {
-      "value": "56"
-    },
-    "verify": {
-      "expression": "21 / 3 * 8"
-    },
+    "answer": { "value": "56" },
+    "verify": { "expression": "21 / 3 * 8" },
     "marks": 2,
     "mark_scheme": ["M1 for 21 ÷ 3 (= 7)", "A1 for 56"],
     "explanation": "The difference in parts is 8 - 5 = 3 parts, and that is 21. So one part is 21 ÷ 3 = 7. The larger number is 8 parts: 8 × 7 = 56.",
@@ -754,13 +729,8 @@
     "learning_point": "gcse-maths-h-r5-lp-ratio-problems",
     "expected_seconds": 70,
     "prompt": "Cement and sand are mixed in the ratio 1 : 4. A builder has 30 kg of sand and plenty of cement. What is the greatest mass of mix (cement and sand together) the builder can make, in kg?",
-    "answer": {
-      "value": "37.5",
-      "unit": "kg"
-    },
-    "verify": {
-      "expression": "30 + 30/4"
-    },
+    "answer": { "value": "37.5", "unit": "kg" },
+    "verify": { "expression": "30 + 30/4" },
     "marks": 2,
     "mark_scheme": ["M1 for 30 ÷ 4 (= 7.5)", "A1 for 37.5"],
     "explanation": "Sand is 4 parts and there are 30 kg of it, so one part is 30 ÷ 4 = 7.5 kg. That is the cement. Total mix = 30 + 7.5 = 37.5 kg.",
@@ -853,14 +823,8 @@
     "learning_point": "gcse-maths-h-r5-lp-ratio-problems",
     "expected_seconds": 120,
     "prompt": "Red paint and blue paint are mixed in the ratio 3 : 5. There are 12 more litres of blue paint than red paint. How many litres of red paint are there? Use r for the number of litres of red paint.",
-    "answer": {
-      "solutions": ["18"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "5*r/3 - r = 12",
-      "variable": "r"
-    },
+    "answer": { "solutions": ["18"] },
+    "verify": { "method": "solve", "equation": "5*r/3 - r = 12", "variable": "r" },
     "steps": ["5*r/3 - r = 12", "2*r/3 = 12", "2*r = 36", "r = 18"],
     "marks": 3,
     "mark_scheme": ["M1 for blue = 5r/3", "M1 for 5r/3 - r = 12", "A1 for r = 18"],
