@@ -630,6 +630,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `gcse-physics-result-domestic-devices`, `gcse-physics-result-efficient-transmission`,
   `gcse-physics-result-static-electricity`, `gcse-physics-result-electric-fields`. The quote checker still
   has to be run on them.
+- GCSE Physics magnetic fields and motors (S8, 2026-12-30): 15 draft items in
+  `content/items/gcse-physics/magnetic-fields-and-motors/` on DfE-P7.1.2 (3), 7.1.3 (3), 7.2.1 (3), 7.2.2
+  (3), 7.2.5 (3, Higher only). The owner approved all 15 and the five definition results behind them on 2026-12-30; the definitions stay drafts until the quote check has been run: `gcse-physics-result-magnetic-fields`,
+  `gcse-physics-result-compasses-and-the-earth`, `gcse-physics-result-field-around-a-wire`,
+  `gcse-physics-result-solenoids`, `gcse-physics-result-electric-motors`. The quote checker still has to be
+  run on them.
 - GCSE Physics squared-term questions (S8, 2026-12-15): equations of the form y = 0.5 × a × b²
   come from `services/maths/app/templates/gcse_physics_squares.py`, three templates per relation
   (find y, difficulty 2; find a, 3; find b by an exact square root, 4, three marks), one
