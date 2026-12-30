@@ -25,19 +25,10 @@
   box-shadow: var(--focus-ring);
 }
 
-/* The real file input sits invisibly over the button, so it keeps its keyboard and click behaviour. */
+/* The button is the file input's label; the input itself is hidden but keeps the keyboard. */
 .school-report__file {
-  text-align: center;
   position: relative;
-}
-
-.school-report__file input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
+  text-align: center;
 }
 
 .school-report__file:focus-within {

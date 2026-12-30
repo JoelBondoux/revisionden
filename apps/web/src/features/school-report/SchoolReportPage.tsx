@@ -162,7 +162,12 @@ export function SchoolReportPage({ openPhoto = openReportPhoto, today = localTod
               </p>
               <label className="btn btn--primary btn--block school-report__file">
                 Choose a photo or screenshot
-                <input type="file" accept="image/*" onChange={(e) => void choose(e)} />
+                <input
+                  type="file"
+                  className="visually-hidden"
+                  accept="image/*"
+                  onChange={(e) => void choose(e)}
+                />
               </label>
               {typeInstead}
               {alert}
