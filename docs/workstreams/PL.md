@@ -1,2 +1,2 @@
 section: Wave 2
-| PL | More play, less homework: the changes agreed from the play critique (Joel, 2026-12-30), one pull request each, stacked | web home, map, lesson, rewards and onboarding screens; the learn, rewards and friends API behind them | in progress | PL0 Windows file names, PL1 way to the subject page and PL2 whole-course mastery in review |
+| PL | More play, less homework: the changes agreed from the play critique (Joel, 2026-12-30), one pull request each, stacked | web home, map, lesson, rewards and onboarding screens; the learn, rewards and friends API behind them | in progress | PL0 Windows file names, PL1 way to the subject page, PL2 whole-course mastery and PL3 Home wording in review |

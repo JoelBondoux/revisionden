@@ -41,7 +41,10 @@ export function DailyGoal({ progress }: { progress: Progress }) {
         max={progress.dailyGoalXp}
         valueText={`${progress.xpToday} of ${progress.dailyGoalXp} XP`}
       />
-      <Pill tone="streak">{progress.streak.current} day streak</Pill>
+      {/* PL3: a streak of 0 is not shown anywhere. */}
+      {progress.streak.current > 0 && (
+        <Pill tone="streak">{progress.streak.current} day streak</Pill>
+      )}
     </div>
   );
 }

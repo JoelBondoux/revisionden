@@ -99,6 +99,22 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
         : { itemId: r.id, topicId: r.topicId, kind: 'question', group: lookAlikeGroup(r) },
     );
     const topicSubject = new Map(practised.map((p) => [p.topicId, p.subjectId]));
+    // PL3: a set made after a lesson leaves out what was answered earlier today.
+    const answeredToday = new Set(
+      (
+        await db
+          .select({ itemId: attempts.itemId, at: attempts.createdAt })
+          .from(attempts)
+          .where(
+            and(
+              eq(attempts.studentId, studentId),
+              gt(attempts.createdAt, new Date(nowMs - 25 * 60 * 60 * 1000)),
+            ),
+          )
+      )
+        .filter((a) => localDate(a.at) === day)
+        .map((a) => a.itemId),
+    );
     /** Warm-ups due on the review ladder (F5), then the usual picks, from some subjects. */
     const picksFrom = async (forInterest: boolean) => {
       const inGroup = (subjectId: string) => interest.has(subjectId) === forInterest;
@@ -114,13 +130,17 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
             mastery: level.get(p.topicId) ?? 0,
             lastPractisedAt: p.last ? p.last.getTime() : null,
           })),
-        candidates: candidates.filter((c) => inGroup(topicSubject.get(c.topicId) ?? '')),
+        candidates: candidates.filter(
+          (c) => inGroup(topicSubject.get(c.topicId) ?? '') && !answeredToday.has(c.itemId),
+        ),
         now: nowMs,
         rng: createRng(dailySeed(studentId, day)),
       }).map((c) => c.itemId);
       return [...warm, ...picked.filter((id) => !warm.includes(id))];
     };
-    const ordered = [...(await picksFrom(false)), ...(await picksFrom(true))];
+    const ordered = [...(await picksFrom(false)), ...(await picksFrom(true))].filter(
+      (id) => !answeredToday.has(id),
+    );
     return [...new Set(ordered)].slice(0, DAILY_SET_SIZE);
   }
 

@@ -8,8 +8,8 @@
  * never opens an empty lesson (UX-3).
  */
 import { Hono } from 'hono';
-import { and, eq, inArray, sql } from 'drizzle-orm';
-import { buildTopicMap, type CardsDue, type TopicMap } from '@revisionden/core';
+import { and, desc, eq, inArray, sql } from 'drizzle-orm';
+import { buildTopicMap, localDate, type CardsDue, type TopicMap } from '@revisionden/core';
 import { attempts, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
 import { ApiError } from '../errors';
@@ -115,12 +115,22 @@ export function studentMapRoutes({ db, clock, config, mathsEngine }: LearnDeps) 
     }
 
     const levels = await db.select().from(mastery).where(eq(mastery.studentId, studentId));
+    // PL3: the topic just practised today. The next mission moves on from it until tomorrow.
+    const [latest] = await db
+      .select({ topicId: items.topicId, at: attempts.createdAt })
+      .from(attempts)
+      .innerJoin(items, eq(items.id, attempts.itemId))
+      .where(eq(attempts.studentId, studentId))
+      .orderBy(desc(attempts.createdAt))
+      .limit(1);
+    const today = localDate(clock.now());
     const progress = await getProgress(db, studentId, clock.now());
     const body: TopicMap = buildTopicMap({
       subjectId,
       tier: enrolled.find((e) => e.subjectId === subjectId)?.tier ?? 'none',
       topics: treeTopics,
       subjects,
+      ...(latest && localDate(latest.at) === today ? { justPractised: latest.topicId } : {}),
       mastery: new Map(levels.map((m) => [m.topicId, Math.round(m.value * 100)])),
       progress: {
         xpToday: progress.xpToday,
@@ -137,7 +147,11 @@ export function studentMapRoutes({ db, clock, config, mathsEngine }: LearnDeps) 
     await cards.addNewDeckCards(studentId, now);
     const loaded = await cards.loadCards(studentId);
     // The badge shows today's remaining cards under the daily limit (F11), never the backlog.
-    const body: CardsDue = { due: (await todaysCards(db, studentId, loaded, now)).due.length };
+    const { due } = await todaysCards(db, studentId, loaded, now);
+    const body: CardsDue = {
+      due: due.length,
+      fresh: due.filter((l) => !l.card.lastReviewedAt).length,
+    };
     return c.json(body);
   });
 

@@ -69,6 +69,8 @@ describe('daily 5-a-day (Q3)', () => {
     expect(new Set(first.items.map((i) => i.topicId))).toEqual(new Set(['test-topic-a']));
     expect(first.items.map((i) => i.type)).not.toContain('extended_answer');
     expect(first).toMatchObject({ answered: 0, done: false, day: '2026-11-24' });
+    // PL3: not the question answered a moment ago.
+    expect(first.items.map((i) => i.id)).not.toContain(mc.id);
 
     const again = await daily(headers);
     expect(again.items.map((i) => i.id)).toEqual(first.items.map((i) => i.id));

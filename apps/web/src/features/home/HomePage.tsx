@@ -1,6 +1,6 @@
 import { Link, Navigate } from 'react-router-dom';
 import { useEffect, type ReactNode } from 'react';
-import type { TopicMap } from '@revisionden/core';
+import type { CardsDue, TopicMap } from '@revisionden/core';
 import { useApi } from '../../api/ApiContext';
 import { LoadingOrError } from '../../api/LoadingOrError';
 import { useApiResource } from '../../api/useApiResource';
@@ -100,6 +100,19 @@ function weakSpots(map: TopicMap) {
   return map.units.flatMap((u) => u.topics).filter((t) => t.status === 'weak');
 }
 
+/** PL3: before any topic is tried there is nothing to fix, and nothing to praise for it either. */
+const hasTried = (map: TopicMap) =>
+  map.units.some((u) =>
+    u.topics.some((t) => t.mastery > 0 || t.status === 'weak' || t.status === 'mastered'),
+  );
+
+/** "20 new cards" while none of them has been seen, else "3 cards to review" (PL3). */
+function cardsLabel({ due, fresh }: CardsDue): string {
+  if (due === 0) return 'No cards to review';
+  const cards = due === 1 ? 'card' : 'cards';
+  return fresh === due ? `${due} new ${cards}` : `${due} ${cards} to review`;
+}
+
 /**
  * UX-1 (lead's ruling): Home shows the weakest few as wrapping chips of at most two lines, then
  * "See all N" on the map, so Home still fits one phone screen. Three did not fit at 390 × 844
@@ -142,7 +155,7 @@ export function HomePage() {
           levelLoading={week.status === 'loading'}
           days={week.status === 'ready' ? week.data.chart.buckets : null}
           fiveADay={five.status === 'ready' && five.data.total > 0 ? five.data : null}
-          cardsDue={cards.status === 'ready' ? cards.data.due : null}
+          cards={cards.status === 'ready' ? cards.data : null}
         />
       )}
     </div>
@@ -155,7 +168,7 @@ function HomeBody({
   levelLoading,
   days,
   fiveADay,
-  cardsDue,
+  cards,
 }: {
   map: TopicMap;
   level: { level: number; xpIntoLevel: number; xpForNextLevel: number } | null;
@@ -163,10 +176,11 @@ function HomeBody({
   levelLoading: boolean;
   days: { start: string; label: string; value: number }[] | null;
   fiveADay: { answered: number; total: number } | null;
-  cardsDue: number | null;
+  cards: CardsDue | null;
 }) {
   const smashed = map.dailyGoalXp > 0 && map.xpToday >= map.dailyGoalXp;
   const weak = weakSpots(map);
+  const tried = hasTried(map);
   const studied = days?.filter((d) => d.value > 0).length ?? 0;
   const subject = map.subjectId ?? map.subject;
   // Pip, the Home button, dresses for this subject too.
@@ -195,12 +209,15 @@ function HomeBody({
             levelLoading && <span className="home-ring home-ring--waiting" aria-hidden="true" />
           )}
           <div className="home-hero__side">
-            <p className="home-streak">
-              <FlameIcon />
-              <span>
-                <CountUp value={map.streakDays} format={whole} /> day streak
-              </span>
-            </p>
+            {/* PL3: no "0 day streak": it reads as a loss on the very first day. */}
+            {map.streakDays > 0 && (
+              <p className="home-streak">
+                <FlameIcon />
+                <span>
+                  <CountUp value={map.streakDays} format={whole} /> day streak
+                </span>
+              </p>
+            )}
             <ul className="home-goals" aria-label="Today's goals">
               <li>
                 <Ring
@@ -254,7 +271,7 @@ function HomeBody({
                   </span>
                 </li>
               )}
-              {cardsDue !== null && (
+              {cards !== null && (
                 <li>
                   <span className="home-goals__cards" aria-hidden="true">
                     <span className="home-goals__cards-icon">
@@ -262,7 +279,7 @@ function HomeBody({
                     </span>
                   </span>
                   <TextLink to="/cards" className="home-goals__label home-goals__link">
-                    {cardsDue} {cardsDue === 1 ? 'card' : 'cards'} to review
+                    {cardsLabel(cards)}
                   </TextLink>
                 </li>
               )}
@@ -300,7 +317,7 @@ function HomeBody({
       </div>
       <div className="home-column">
         <div className="home-row-title">
-          <h2 id="home-fix">Fix these</h2>
+          {tried && <h2 id="home-fix">Fix these</h2>}
           {/* The rank chip where friends are available (dev only for now, FL); nothing otherwise
             (UX-1: no "Friends league · Soon" pill). */}
           <LeagueChip />
@@ -330,7 +347,7 @@ function HomeBody({
             </ul>
           </>
         ) : (
-          <p className="home-fix__none">Nothing to fix. Nice!</p>
+          tried && <p className="home-fix__none">Nothing to fix. Nice!</p>
         )}
 
         <ul className="home-extras">

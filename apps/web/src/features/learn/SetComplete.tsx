@@ -4,6 +4,7 @@ import { ButtonLink } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { Confetti, StarReveal, pastDailyCap, starsForSet, useCelebrate } from '../juice';
 import { useSound } from '../sound';
+import type { NextLesson } from './useNextLesson';
 import { DailyGoal } from './parts';
 
 interface SetCompleteProps {
@@ -12,8 +13,8 @@ interface SetCompleteProps {
   xp: number;
   bestCombo: number;
   progress: Progress | null;
-  /** Where Next mission goes (the map, with its next mission card). */
-  nextHref?: string;
+  /** The map's next mission (PL3). Until it is known, Next mission opens the map. */
+  next?: NextLesson | null;
 }
 
 /**
@@ -26,7 +27,7 @@ export function SetComplete({
   xp,
   bestCombo,
   progress,
-  nextHref = '/map',
+  next = null,
 }: SetCompleteProps) {
   const { play } = useSound();
   const stars = useRef<HTMLDivElement>(null);
@@ -62,14 +63,15 @@ export function SetComplete({
         </div>
         {progress && <DailyGoal progress={progress} />}
         {capped ? (
-          <ButtonLink to={nextHref} block variant="secondary">
+          <ButtonLink to="/home" block variant="secondary">
             Great work today. See you tomorrow
           </ButtonLink>
         ) : (
           <>
-            <ButtonLink to={nextHref} block className="cta-pulse">
+            <ButtonLink to={next?.href ?? '/map'} block className="cta-pulse">
               Next mission
             </ButtonLink>
+            {next && <p className="set-complete__next">{next.title}</p>}
             {progress?.goalMet && (
               <p className="secondary-text">Or take a break. Your streak is safe for today.</p>
             )}

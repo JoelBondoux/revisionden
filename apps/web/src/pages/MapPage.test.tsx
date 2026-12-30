@@ -31,6 +31,16 @@ describe('Topic map screen', () => {
     );
   });
 
+  it('leaves the streak out while it is 0 (PL3)', async () => {
+    server.use(
+      http.get('*/v1/student/map', () => HttpResponse.json({ ...topicMap, streakDays: 0 })),
+    );
+    renderRoute('/map');
+    await screen.findByRole('heading', { level: 1, name: 'Topic map' });
+    await waitFor(() => expect(document.querySelector('.map-bar')).not.toBeNull());
+    expect(screen.queryByText(/day streak/)).not.toBeInTheDocument();
+  });
+
   // Lead on UX-2: changing subject was hard to find, so the map has exactly one subject control,
   // the same chip as the top bar's switcher on Home and Cards, opening the same sheet.
   it('has exactly one subject control, which opens Your subjects', async () => {

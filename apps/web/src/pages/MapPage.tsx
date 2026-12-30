@@ -56,7 +56,7 @@ function MapBar({
   const close = useCallback(() => setOpen(false), []);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   useEffect(() => setSlot(document.getElementById(TOP_BAR_SLOT)), []);
-  const streak = (
+  const streak = streakDays > 0 && (
     <Pill tone="streak">
       <FlameIcon />
       {streakDays} day streak

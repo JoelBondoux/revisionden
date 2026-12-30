@@ -361,7 +361,8 @@ never transition. An ordinary link does not either.
   Pip goes. One screen at 390 × 844, low on words: the level ring (count-up), streak, today's goal
   rings (XP, 5-a-day with Start or Continue, cards due), **one** big bobbing next-mission button
   (or "Pick a topic"), weak spots to fix, the friends league chip (soon), and this week's days with
-  the reward gift. It reads the map, the week's stats (read-only, so Rewards keeps its "New!"
+  the reward gift. A streak of 0 is not shown, cards never seen are "new cards", and "Fix these" waits
+  until a topic has been tried (PL3). It reads the map, the week's stats (read-only, so Rewards keeps its "New!"
   moments), the 5-a-day and cards due. The map's Today strip moved here; the map is topics only.
 
 ## The lesson screen (J14, from the approved all-themes mockup rev 5.1)
