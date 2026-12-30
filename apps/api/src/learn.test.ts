@@ -303,6 +303,9 @@ describe('mastery, XP, daily goal and streak', () => {
     const b = body.topics.find((x) => x.topicId === 'test-topic-b')!;
     expect(a.mastery).toBeGreaterThan(0);
     expect(b.mastery).toBe(0);
+    // PL1: a topic nobody has answered in is new, not weak.
+    expect(a.practised).toBe(true);
+    expect(b.practised).toBe(false);
     expect(a.items).toBeGreaterThan(0);
     expect(body.startingTestDone).toBe(false);
   });

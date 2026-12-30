@@ -47,3 +47,32 @@ describe('the subject switcher on a shared device', () => {
     expect(chosenSubject('student-a')).toBeUndefined();
   });
 });
+
+// PL1: nothing in the app linked to a subject's own page, so the starting test (and the three
+// looks it unlocks), mixed practice, command words and past papers could not be reached.
+describe('the way to a subject’s own page', () => {
+  const withSubjects = (subjects: typeof mine) =>
+    server.use(
+      http.get('*/v1/student/map', () =>
+        HttpResponse.json({ ...topicMap, subjectId: 'gcse-maths', subjects }),
+      ),
+    );
+
+  it.each(['/cards', '/map'])('is in the Your subjects sheet, opened from %s', async (route) => {
+    withSubjects(mine);
+    renderRoute(route);
+    await userEvent.click(await screen.findByRole('button', { name: /, change subject$/ }));
+    const sheet = await screen.findByRole('dialog', { name: 'Your subjects' });
+    await userEvent.click(within(sheet).getByRole('link', { name: 'Maths: tests and practice' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'GCSE Maths' })).toBeVisible();
+    expect(screen.queryByRole('dialog', { name: 'Your subjects' })).not.toBeInTheDocument();
+  });
+
+  it('is left out while the subject has no questions yet', async () => {
+    withSubjects(mine.map((s) => ({ ...s, hasContent: s.subjectId !== 'gcse-maths' })));
+    renderRoute('/cards');
+    await userEvent.click(await screen.findByRole('button', { name: /, change subject$/ }));
+    const sheet = await screen.findByRole('dialog', { name: 'Your subjects' });
+    expect(within(sheet).queryByRole('link')).not.toBeInTheDocument();
+  });
+});

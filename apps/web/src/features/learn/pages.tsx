@@ -136,7 +136,11 @@ export function SubjectPage() {
               <li key={topic.topicId} className="topic-list__item">
                 <div className="topic-list__head">
                   <TextLink to={`/learn/topic/${topic.topicId}`}>{topic.title}</TextLink>
-                  {topic.mastery < WEAK_SPOT_THRESHOLD && <Pill tone="warning">Weak spot</Pill>}
+                  {topic.practised === false ? (
+                    <Pill tone="primary">New</Pill>
+                  ) : (
+                    topic.mastery < WEAK_SPOT_THRESHOLD && <Pill tone="warning">Weak spot</Pill>
+                  )}
                 </div>
                 <ProgressBar
                   label={`${topic.title} mastery`}
