@@ -47,6 +47,14 @@
           "result": "pass",
           "at": "2026-12-29T23:55:17Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
         }
       ]
     }
@@ -117,6 +125,14 @@
           "result": "pass",
           "at": "2026-12-29T23:55:17Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
         }
       ]
     }
@@ -195,6 +211,14 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T23:55:17Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
         }
       ]
     }
@@ -218,7 +242,7 @@
     },
     "marks": 1,
     "hint": "First find how the current changes. Then use power = current² × resistance for the cables.",
-    "explanation": "The power sent is the same, so at ten times the potential difference the current is divided by 10. The power wasted is current squared multiplied by the resistance of the cables, so it is divided by 10², which is 100.",
+    "explanation": "The power sent is the same, so at ten times the potential difference the current is divided by 10. The power wasted by heating is P = I²R, where I is the current and R is the resistance of the cables. R has not changed, so dividing I by 10 divides P by 10², which is 100.",
     "relies_on": [
       "gcse-physics-result-efficient-transmission",
       "gcse-physics-result-electrical-power"
@@ -262,6 +286,14 @@
           "result": "pass",
           "at": "2026-12-29T23:55:17Z",
           "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T00:09:36Z",
+          "notes": "The product owner was given all 15 questions in full with their answers and approved the set on 2026-12-30."
         }
       ]
     }

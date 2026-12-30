@@ -315,12 +315,11 @@ motion-graphs-03) from pull request 1131, which is not merged.
 ## Physics set: static electricity and the grid
 
 **15 draft items, written by hand (2026-12-29)**, in `content/items/gcse-physics/static-and-the-grid/`:
-DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4), 6.5.2 (4). They cover topics that had no understanding questions.
+DfE-P6.4.2 (3), 6.4.3 (4), 6.5.1 (4, separate Physics only), 6.5.2 (4, separate Physics only). They cover topics that had no understanding questions.
 
 - **Four new definition results** (decision 0008), because the DfE names these ideas (pages 40 and 41) but
   does not state them: `gcse-physics-result-domestic-devices`, `gcse-physics-result-efficient-transmission`,
-  `gcse-physics-result-static-electricity`, `gcse-physics-result-electric-fields`. All are drafts until the
-  owner approves the exact words. All 15 questions rest on them.
+  `gcse-physics-result-static-electricity`, `gcse-physics-result-electric-fields`. The owner approved all 15 questions and the exact words of the four definitions on 2026-12-30; the definitions stay drafts until the quote check has been run. All 15 questions rest on them.
 - Each quote is word for word a quote already checked in the DfE document, and a test holds it to that. The
   quote checker itself has **not** been run on these items or definitions: the session could not reach the
   DfE document. Run `pnpm content:quote-check` before any release.

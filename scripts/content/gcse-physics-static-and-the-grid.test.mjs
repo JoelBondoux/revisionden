@@ -21,6 +21,10 @@ test('the physics static electricity and the grid set has fifteen draft question
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -102,7 +106,7 @@ const DEFINITIONS = {
     'A charged object has an electric field around it. Another charged object placed in the field experiences a force, even though the two objects are not touching. The direction of the field at any point is the direction of the force on a positive charge placed there, so the field points away from a positively charged object and towards a negatively charged object. The field is stronger closer to the charged object, and stronger when the object has more charge. If the field in the air between two objects becomes strong enough, a spark jumps between them.',
 };
 
-test('the four static electricity and the grid definitions keep their words and wait for the owner', () => {
+test('the four static electricity and the grid definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -111,9 +115,9 @@ test('the four static electricity and the grid definitions keep their words and 
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 
@@ -210,7 +214,7 @@ const WORDING = {
   'gcse-physics-6-4-3-0101': 'af83f604b688',
   'gcse-physics-6-4-3-0102': '166da9fa2554',
   'gcse-physics-6-4-3-0103': '2a726ac2a261',
-  'gcse-physics-6-4-3-0104': '7bd1d8eacc79',
+  'gcse-physics-6-4-3-0104': '96bdc61127b2',
   'gcse-physics-6-5-1-0101': '8c1322b28178',
   'gcse-physics-6-5-1-0102': '36de528f9891',
   'gcse-physics-6-5-1-0103': '2016073db11b',
@@ -235,4 +239,28 @@ test('the physics static electricity and the grid mark schemes add up, and every
     }
   }
   assert.ok(sums > 0);
+});
+
+// Static electricity and electric fields are not in Combined Science; devices and the grid are.
+test('the static and electric field topics are for separate Physics only, and the grid is for both', () => {
+  const separate = {};
+  const visit = (node) => {
+    if (Array.isArray(node)) node.forEach(visit);
+    else if (node && typeof node === 'object') {
+      if (node.id in COUNTS) separate[node.id] = node.separate_only === true;
+      Object.values(node).forEach(visit);
+    }
+  };
+  visit(content.topicTrees.find((t) => t.data.id === 'gcse-physics-aqa').data);
+  assert.deepEqual(separate, {
+    'gcse-physics-6-4-2': false,
+    'gcse-physics-6-4-3': false,
+    'gcse-physics-6-5-1': true,
+    'gcse-physics-6-5-2': true,
+  });
+});
+
+test('the question on ten times the potential difference shows why the answer is 100, not 10', () => {
+  const item = setItems().find((i) => i.id === 'gcse-physics-6-4-3-0104');
+  assert.match(item.explanation, /P = I²R/);
 });
