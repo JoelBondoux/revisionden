@@ -1,0 +1,268 @@
+[
+  {
+    "id": "gcse-cs-ocr-1-2-3-b-0101",
+    "topic": "gcse-cs-ocr-1-2-3-b",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-1-2-3-b-lp-image-size",
+    "expected_seconds": 90,
+    "prompt": "An image is 200 pixels wide and 150 pixels high. Its colour depth is 4 bits. What is the size of the image data in bytes?",
+    "answer": { "value": "15000", "unit": "bytes" },
+    "verify": { "expression": "200*150*4/8" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 200 × 150 × 4 = 120,000 bits", "A1 for 15,000 bytes"],
+    "hint": "Multiply the width, the height and the colour depth to get the size in bits. Then change bits into bytes.",
+    "explanation": "200 × 150 = 30,000 pixels. Each pixel uses 4 bits, so 30,000 × 4 = 120,000 bits. Then 120,000 ÷ 8 = 15,000 bytes.",
+    "facts": [
+      {
+        "statement": "The size of an image in bits is its width in pixels × its height in pixels × its colour depth in bits.",
+        "ask": "How is the size of a bitmap image in bits worked out?"
+      },
+      { "statement": "A byte is 8 bits.", "ask": "How many bits are in a byte?" }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.3 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "data capacity and calculation of data capacity requirements",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-1-2-3-b-0102",
+    "topic": "gcse-cs-ocr-1-2-3-b",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-cs-ocr-1-2-3-b-lp-sound-size",
+    "expected_seconds": 120,
+    "prompt": "A sound clip lasts 20 seconds. It has one channel, a sample rate of 8,000 Hz and a bit depth of 16 bits. What is the size of the sound data in kilobytes (KB)? Use 1 KB = 1,000 bytes.",
+    "answer": { "value": "320", "unit": "KB" },
+    "verify": { "expression": "8000*20*16/8/1000" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 8,000 × 20 × 16 = 2,560,000 bits, or 8,000 × 20 × 2 = 320,000 bytes",
+      "M1 for 2,560,000 ÷ 8 = 320,000 bytes",
+      "A1 for 320 KB"
+    ],
+    "hint": "The sample rate is the number of samples taken each second. Find the total number of samples first.",
+    "explanation": "8,000 × 20 = 160,000 samples. Each sample uses 16 bits, so 160,000 × 16 = 2,560,000 bits. Then 2,560,000 ÷ 8 = 320,000 bytes, and 320,000 ÷ 1,000 = 320 KB.",
+    "facts": [
+      {
+        "statement": "The size of a one-channel sound recording in bits is its sample rate × its duration in seconds × its bit depth.",
+        "ask": "How is the size of an uncompressed one-channel sound recording in bits worked out?"
+      },
+      { "statement": "A byte is 8 bits.", "ask": "How many bits are in a byte?" }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.3 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "data capacity and calculation of data capacity requirements",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:31Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-1-2-3-b-0103",
+    "topic": "gcse-cs-ocr-1-2-3-b",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-cs-ocr-1-2-3-b-lp-text-size",
+    "expected_seconds": 120,
+    "prompt": "A chat app stores 50 messages. Each message has 160 characters, and each character uses 16 bits. How many kilobytes (KB) do the messages need altogether? Use 1 KB = 1,000 bytes.",
+    "answer": { "value": "16", "unit": "KB" },
+    "verify": { "expression": "50*160*16/8/1000" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 50 × 160 = 8,000 characters",
+      "M1 for 8,000 × 2 = 16,000 bytes, or 128,000 bits",
+      "A1 for 16 KB"
+    ],
+    "hint": "Work out how many bytes one character uses, then how many characters there are altogether.",
+    "explanation": "50 × 160 = 8,000 characters. Each character uses 16 bits, which is 2 bytes, so 8,000 × 2 = 16,000 bytes. Then 16,000 ÷ 1,000 = 16 KB.",
+    "facts": [
+      {
+        "statement": "The size of text in bits is the number of characters × the number of bits per character.",
+        "ask": "How is the size of a piece of text in bits worked out?"
+      },
+      { "statement": "A byte is 8 bits.", "ask": "How many bits are in a byte?" }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.3 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "data capacity and calculation of data capacity requirements",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:32Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  }
+]

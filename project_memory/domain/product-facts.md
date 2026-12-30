@@ -85,7 +85,9 @@ Tags: #product #rules #limits #defaults
   Further Maths, Computer Science, Physics. Implemented in `packages/core/src/onboarding.ts`.
 - Exam boards and tiers are picked in the app; "not sure" is allowed and reminded later.
 - GCSE Computer Science (owner, 2026-12-30): board **OCR J277**, no tiers. The owner approved its 70
-  topics in 11 units; they are draft and have no questions yet. The app offers all four boards, but
+  topics in 11 units; all draft. Set 1 has 18 owner-approved draft questions on 1.2.3 and 1.2.4
+  (numbers). Commas and lowercase hexadecimal are marked right; 1 KB is 1,000 bytes, and where a
+  question does not say so, 1,024 is marked right too. The app offers all four boards, but
   content is for OCR only. OCR is cited by location only; 63 topics also quote the DfE GCSE subject
   content, 7 are location only. Both papers are non-calculator. Record: `docs/sourcing/gcse-cs-ocr-j277.md`.
 - GCSE Film Studies is offered only by WJEC Eduqas. GCSE Statistics only by AQA and Pearson Edexcel. Boards per subject and tiered GCSEs are listed

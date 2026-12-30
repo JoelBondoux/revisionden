@@ -1,0 +1,242 @@
+[
+  {
+    "id": "gcse-cs-ocr-1-2-4-b-0101",
+    "topic": "gcse-cs-ocr-1-2-4-b",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-1-2-4-b-lp-adding",
+    "expected_seconds": 90,
+    "prompt": "Add the binary numbers 00101101 and 00011110. Give your answer as 8 bits.",
+    "answer": { "accepted": ["01001011", "0100 1011"] },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for correct carries shown, or four correct bits on the right",
+      "A1 for 01001011"
+    ],
+    "hint": "Work from right to left. 1 + 1 is 10 in binary, so write 0 and carry 1.",
+    "explanation": "Working from the right, and carrying a 1 each time a column makes 2 or more, gives 01001011. Check in denary: 45 + 30 = 75, and 64 + 8 + 2 + 1 = 75 too.",
+    "facts": [
+      {
+        "statement": "In binary addition, 1 + 1 is 0 carry 1, and 1 + 1 + 1 is 1 carry 1.",
+        "ask": "In binary addition, what are 1 + 1 and 1 + 1 + 1?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.4 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:37Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-1-2-4-b-0102",
+    "topic": "gcse-cs-ocr-1-2-4-b",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-cs-ocr-1-2-4-b-lp-overflow",
+    "expected_seconds": 60,
+    "prompt": "A computer adds 11001000 (200 in denary) and 01100100 (100 in denary). It has 8 bits to store the result. Does an overflow error happen?",
+    "options": [
+      "No. The total is 300, and 8 bits can hold numbers up to 512.",
+      "Yes. The total is 300, and 8 bits can hold numbers up to 255.",
+      "No. The total is 255, and 8 bits can hold numbers up to 255.",
+      "Yes. The total is 300, and 8 bits can hold numbers up to 128."
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Compare the total with the largest number that eight 1s can make.",
+    "explanation": "200 + 100 = 300 in denary. The largest 8-bit number is 11111111, which is 255. The total needs a ninth bit, so an overflow error happens.",
+    "facts": [
+      {
+        "statement": "An overflow error happens when a result needs more bits than are available to store it.",
+        "ask": "When does an overflow error happen in binary addition?"
+      },
+      {
+        "statement": "The largest number that n bits can hold is made of n 1s. For 8 bits it is 255.",
+        "ask": "What is the largest unsigned number that 8 bits can hold?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.4 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:38Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-cs-ocr-1-2-4-b-0103",
+    "topic": "gcse-cs-ocr-1-2-4-b",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "gcse-cs-ocr-1-2-4-b-lp-finding-a-missing-number",
+    "expected_seconds": 120,
+    "prompt": "Two 8-bit binary numbers add up to 10000000. One of them is 00110110. What is the other one? Give your answer as 8 bits.",
+    "answer": { "accepted": ["01001010", "0100 1010"] },
+    "marks": 2,
+    "mark_scheme": ["M1 for 128 − 54 = 74, or correct working in binary", "A1 for 01001010"],
+    "hint": "You could change both numbers to denary and subtract, then change the result back to binary.",
+    "explanation": "10000000 is 128 and 00110110 is 54 in denary. 128 − 54 = 74 in denary. 64 + 8 + 2 = 74 as place values, so the other number is 01001010.",
+    "facts": [
+      {
+        "statement": "The place values of an 8-bit binary number are 128, 64, 32, 16, 8, 4, 2 and 1.",
+        "ask": "What are the place values of the bits in an 8-bit binary number?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR J277 specification 1.2.4",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 1/Level 2 GCSE (9-1) in Computer Science J277 Specification",
+        "document_ref": "J277 Version 3.1 (May 2026)",
+        "url": "https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf",
+        "location": "J277 1.2.4 (page 8; PDF page 10)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCSE subject content for computer science",
+        "document_ref": "Web page, updated 31 March 2025",
+        "url": "https://www.gov.uk/government/publications/gcse-computer-science/gcse-subject-content-for-computer-science",
+        "location": "Subject content, under the heading \"Knowledge and Understanding\"",
+        "quote": "representation of numbers in binary and hexadecimal; conversion between these and decimal; binary addition and shifts",
+        "retrieved_at": "2026-12-30",
+        "supports": ["question"],
+        "sha256": "565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "anthropic:content-session",
+          "tool_version": "lead writer 2026-12-30",
+          "at": "2026-12-30T13:59:25Z",
+          "notes": "Written by this session (lead); the question is original, not taken from any paper or board document. The quoted DfE line names the topic. The rules the answer needs are listed in facts. scripts/content/gcse-computing-numbers.test.mjs works the answer out again from the question."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T13:59:39Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found (sha256 565e0c0285f2c852d39134cd8939b7bfd983035e6fe6e41e171050d3beb5a552)"
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T13:57:20.095Z",
+          "notes": "Owner approval in the lead session, 2026-12-30, of all 18 questions shown in full, with their answers, hints and explanations. The owner added a second route to the mark schemes of 1-2-3-b-0102 and 1-2-4-c-0103. The mark scheme lines were then laid out in the usual M1 and A1 form; other wording unchanged."
+        }
+      ]
+    }
+  }
+]
