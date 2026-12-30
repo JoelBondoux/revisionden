@@ -202,6 +202,12 @@
   margin-bottom: var(--space-4);
 }
 
+.set-complete__next {
+  margin: 0;
+  text-align: center;
+  font-weight: var(--font-weight-bold);
+}
+
 .set-complete .complete__stats {
   margin-bottom: var(--space-4);
 }

@@ -151,4 +151,57 @@ describe('Home', () => {
     renderRoute('/home');
     expect(await screen.findByText('Daily goal smashed!')).toBeInTheDocument();
   });
+
+  // PL3: the words on a first day were wrong: a streak of 0, "Nothing to fix. Nice!" before
+  // anything was tried, and cards never seen called cards "to review".
+  describe('on a first day', () => {
+    const firstDay = async (cards: object) => {
+      const { topicMap } = await import('../../mocks/data');
+      server.use(
+        http.get('*/v1/student/map', () =>
+          HttpResponse.json({
+            ...topicMap,
+            streakDays: 0,
+            units: topicMap.units.map((u) => ({
+              ...u,
+              topics: u.topics.map((t) => ({ ...t, status: 'in-progress', mastery: 0 })),
+            })),
+          }),
+        ),
+        http.get('*/v1/student/cards/due', () => HttpResponse.json(cards)),
+      );
+      renderRoute('/home');
+      await screen.findByRole('list', { name: "Today's goals" });
+    };
+
+    it('leaves out a streak of 0 and has nothing to say about weak spots', async () => {
+      await firstDay({ due: 0 });
+      expect(screen.queryByText(/day streak/)).not.toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: 'Fix these' })).not.toBeInTheDocument();
+      expect(screen.queryByText('Nothing to fix. Nice!')).not.toBeInTheDocument();
+      expect(await screen.findByText('No cards to review')).toBeInTheDocument();
+    });
+
+    it('calls cards never seen before new', async () => {
+      await firstDay({ due: 20, fresh: 20 });
+      expect(await screen.findByRole('link', { name: '20 new cards' })).toBeInTheDocument();
+    });
+  });
+
+  it('still says there is nothing to fix once topics have been tried', async () => {
+    const { topicMap } = await import('../../mocks/data');
+    server.use(
+      http.get('*/v1/student/map', () =>
+        HttpResponse.json({
+          ...topicMap,
+          units: topicMap.units.map((u) => ({
+            ...u,
+            topics: u.topics.map((t) => ({ ...t, status: 'mastered', mastery: 90 })),
+          })),
+        }),
+      ),
+    );
+    renderRoute('/home');
+    expect(await screen.findByText('Nothing to fix. Nice!')).toBeInTheDocument();
+  });
 });

@@ -101,6 +101,8 @@ export type TopicMap = z.infer<typeof TopicMapSchema>;
 
 export const CardsDueSchema = z.object({
   due: z.number().int().nonnegative(),
+  /** PL3: how many of them the student has never seen ("new cards"). Older APIs leave it out. */
+  fresh: z.number().int().nonnegative().optional(),
 });
 export type CardsDue = z.infer<typeof CardsDueSchema>;
 
@@ -122,6 +124,8 @@ export interface BuildTopicMapInput {
   topics: readonly MapTopicInput[];
   /** Mastery 0–100 for topics the student has tried. */
   mastery: ReadonlyMap<string, number>;
+  /** PL3: the topic of the student's last answer today, so the next mission moves on from it. */
+  justPractised?: string;
   progress: { xpToday: number; dailyGoalXp: number; streakDays: number };
   /** The student's subjects in enrolment order, for the subject switcher. */
   subjects?: readonly {
@@ -160,7 +164,11 @@ function topicStatus(topic: MapTopicInput, mastery: number | undefined): TopicSt
   return mastery < WEAK_SPOT_THRESHOLD ? 'weak' : 'in-progress';
 }
 
-function nextMission(topics: MapTopic[]): NextMission | null {
+function nextMission(
+  topics: MapTopic[],
+  tried: ReadonlyMap<string, number>,
+  justPractised?: string,
+): NextMission | null {
   const open = topics.filter((t) => t.status !== 'locked');
   const weakest = (list: MapTopic[]) =>
     list.reduce<MapTopic | undefined>(
@@ -169,8 +177,12 @@ function nextMission(topics: MapTopic[]): NextMission | null {
     );
   const weak = weakest(open.filter((t) => t.status === 'weak'));
   if (weak) return mission('weak-spot', `Fix weak spot: ${weak.title}`, weak);
-  const next = open.find((t) => t.status === 'in-progress');
-  if (next) return mission('continue', `Continue: ${next.title}`, next);
+  const unfinished = open.filter((t) => t.status === 'in-progress');
+  const next = unfinished.find((t) => t.id !== justPractised) ?? unfinished[0];
+  if (next) {
+    // The kind stays 'continue': an older web app would refuse a kind it does not know.
+    return mission('continue', `${tried.has(next.id) ? 'Continue' : 'Start'}: ${next.title}`, next);
+  }
   const review = weakest(open);
   return review ? mission('review', `Review: ${review.title}`, review) : null;
 }
@@ -237,7 +249,11 @@ export function buildTopicMap(input: BuildTopicMapInput): TopicMap {
     streakDays: input.progress.streakDays,
     xpToday: input.progress.xpToday,
     dailyGoalXp: input.progress.dailyGoalXp,
-    nextMission: nextMission(units.flatMap((u) => u.topics)),
+    nextMission: nextMission(
+      units.flatMap((u) => u.topics),
+      input.mastery,
+      input.justPractised,
+    ),
     units,
   };
 }

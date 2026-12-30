@@ -1,5 +1,7 @@
+import { and, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { CardsDueSchema, LessonResponseSchema, TopicMapSchema } from '@revisionden/core';
+import { mastery } from '@revisionden/db';
 import { syncContent } from './learning/content-sync';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
 import { TEST_SUBJECT, testItems, testTopicTree } from './test/learning-fixtures';
@@ -74,6 +76,31 @@ describe('topic map (F2)', () => {
     expect(a.status).toBe('weak');
     expect(body.xpToday).toBe(10);
     expect(body.nextMission).toMatchObject({ kind: 'weak-spot', lessonId: 'test-topic-a' });
+  });
+
+  it('moves on after a topic practised today, and offers it again tomorrow (PL3)', async () => {
+    const { headers, studentId } = await t.familyStudent('map_next_kid', [TEST_SUBJECT]);
+    const lesson = LessonResponseSchema.parse(
+      await (await get('/v1/student/learn/lesson?topicId=test-topic-a&count=20', headers)).json(),
+    );
+    const mc = lesson.items.find((i) => 'prompt' in i && i.prompt === 'Test question 1')!;
+    await t.app.request(
+      '/v1/student/learn/attempts',
+      jsonRequest('POST', { itemId: mc.id, answer: 1, timeMs: 1, mode: 'learn' }, headers),
+    );
+    await t.db
+      .update(mastery)
+      .set({ value: 0.7 })
+      .where(and(eq(mastery.studentId, studentId), eq(mastery.topicId, 'test-topic-a')));
+    expect((await map(headers)).nextMission).toMatchObject({
+      title: 'Start: Test topic B',
+      lessonId: 'test-topic-b',
+    });
+    t.clock.advance(24 * 60 * 60 * 1000);
+    expect((await map(await t.signInStudent(studentId))).nextMission).toMatchObject({
+      lessonId: 'test-topic-a',
+    });
+    t.clock.advance(-24 * 60 * 60 * 1000);
   });
 
   it('says when each subject was last practised, for the subject picker (UX-1)', async () => {

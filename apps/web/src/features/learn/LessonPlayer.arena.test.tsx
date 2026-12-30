@@ -1,10 +1,11 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { server } from '../../mocks/server';
 import { renderRoute } from '../../test/render';
 import { stubReducedMotion } from '../juice/testing';
 import { resetParticles } from '../juice/particles/burst';
+import { topicMap } from '../../mocks/data';
 import { demoItems } from './mocks';
 
 const only = (...indexes: number[]) =>
@@ -130,7 +131,10 @@ describe('Lesson player in the arena (game feel)', () => {
     expect(within(summary).getByText('×2')).toBeInTheDocument();
     expect(container.querySelector('.confetti')).not.toBeNull();
     const next = within(summary).getByRole('link', { name: 'Next mission' });
-    expect(next).toHaveAttribute('href', '/map');
+    // PL3: straight into the map's next mission, not the map.
+    await waitFor(() =>
+      expect(next).toHaveAttribute('href', `/learn/topic/${topicMap.nextMission!.lessonId}`),
+    );
     expect(next).toHaveClass('cta-pulse');
     // 30 XP before, +30 now: the daily goal (50) is met, so the streak is safe.
     expect(within(summary).getByText('Or take a break. Your streak is safe for today.'));

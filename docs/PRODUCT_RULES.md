@@ -656,7 +656,10 @@ with a check constraint). It appears in the family data download. Existing enrol
   mission) above Back. Otherwise a topic is mastered at 80% or more, a weak spot when tried and below 60%, otherwise in progress. Unit
   mastery is the average of its open topics and its challenge unlocks at 80% (the challenge lesson
   draws on every topic in the unit). The next mission is the weakest weak spot, else the first
-  topic not yet mastered, else a review of the weakest mastered topic. Implemented in
+  topic not yet mastered, else a review of the weakest mastered topic. It says "Start" for a topic
+  not tried yet and "Continue" for one begun, and moves on from the topic practised last today
+  (unless that is a weak spot or the only one left) until tomorrow (PL3). "Next mission" at the
+  end of a lesson opens it directly, and says its name. Implemented in
   `packages/core/src/map.ts` and `apps/api/src/routes/map.ts`.
 - **Subjects with no questions yet** (owner bug RD-MBXKTC, F8): the map opens on the first
   enrolled subject with questions. A subject with none is `status: "coming_soon"`: the Map tab
@@ -2005,7 +2008,8 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
 
 - Each day a student gets a short mixed set of **5 questions** from topics they have already
   practised, chosen by spaced repetition and weak spots (never brand-new topics), across their
-  subjects. Takes about 5–8 minutes.
+  subjects. Takes about 5–8 minutes. A set made after a lesson leaves out the questions already
+  answered that day, so it can be shorter than 5 (PL3).
 - Learn mode, normal XP and combos; finishing it counts as a lesson for the streak and daily goal.
   It appears in the topic map's Today strip, under the next mission, until done; it never nags (no
   push just for 5-a-day).

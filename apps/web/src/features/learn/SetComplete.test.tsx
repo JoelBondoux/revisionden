@@ -105,4 +105,38 @@ describe('Set complete', () => {
     expect(screen.getByRole('link', { name: 'Next mission' })).toBeInTheDocument();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
+
+  // PL3: "Next mission" opened the map, where the child had to find the mission themselves.
+  it('goes straight to the next mission and names it', () => {
+    show({ next: { href: '/learn/topic/b', title: 'Start: Topic b' } });
+    expect(screen.getByRole('link', { name: 'Next mission' })).toHaveAttribute(
+      'href',
+      '/learn/topic/b',
+    );
+    expect(screen.getByText('Start: Topic b')).toBeInTheDocument();
+  });
+
+  it('shows a streak only once there is one', () => {
+    const { unmount } = show();
+    expect(screen.getByText('3 day streak')).toBeInTheDocument();
+    unmount();
+    show({ progress: progress({ streak: { current: 0, best: 0, skipDays: 0 } }) });
+    expect(screen.queryByText(/day streak/)).not.toBeInTheDocument();
+  });
+
+  it('goes to the map while the next mission is not known', () => {
+    show();
+    expect(screen.getByRole('link', { name: 'Next mission' })).toHaveAttribute('href', '/map');
+  });
+
+  it('leads Home, not to more work, when today is done', () => {
+    show({
+      progress: progress({ xpToday: 300, goalMet: true }),
+      next: { href: '/learn/topic/b', title: 'Start: Topic b' },
+    });
+    expect(
+      screen.getByRole('link', { name: 'Great work today. See you tomorrow' }),
+    ).toHaveAttribute('href', '/home');
+    expect(screen.queryByText('Start: Topic b')).not.toBeInTheDocument();
+  });
 });

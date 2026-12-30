@@ -54,8 +54,13 @@ describe('subject names', () => {
 });
 
 describe('topic map', () => {
-  const build = (topics: MapTopicInput[], mastery: Record<string, number> = {}) =>
+  const build = (
+    topics: MapTopicInput[],
+    mastery: Record<string, number> = {},
+    justPractised?: string,
+  ) =>
     buildTopicMap({
+      ...(justPractised ? { justPractised } : {}),
       subjectId: 'gcse-maths',
       tier: 'higher',
       topics,
@@ -139,9 +144,28 @@ describe('topic map', () => {
     const map = build([unit('u', 0), leaf('a', 'u', 1), leaf('b', 'u', 2)], { a: 90 });
     expect(map.nextMission).toMatchObject({
       kind: 'continue',
-      title: 'Continue: Topic b',
+      title: 'Start: Topic b',
       lessonId: 'b',
     });
+  });
+
+  // PL3: a lesson nobody has begun is started, not continued.
+  it('says Continue only for a topic already begun', () => {
+    const map = build([unit('u', 0), leaf('a', 'u', 1), leaf('b', 'u', 2)], { a: 70 });
+    expect(map.nextMission).toMatchObject({ title: 'Continue: Topic a', lessonId: 'a' });
+  });
+
+  it('moves on from a topic just practised, unless it is a weak spot or the only one', () => {
+    const tree = [unit('u', 0), leaf('a', 'u', 1), leaf('b', 'u', 2)];
+    expect(build(tree, { a: 70 }, 'a').nextMission).toMatchObject({
+      title: 'Start: Topic b',
+      lessonId: 'b',
+    });
+    expect(build(tree, { a: 40 }, 'a').nextMission).toMatchObject({
+      kind: 'weak-spot',
+      lessonId: 'a',
+    });
+    expect(build(tree, { a: 70, b: 90 }, 'a').nextMission).toMatchObject({ lessonId: 'a' });
   });
 
   it('suggests a review when everything open is mastered, and nothing when nothing is open', () => {

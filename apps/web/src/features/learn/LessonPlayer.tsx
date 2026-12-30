@@ -57,6 +57,7 @@ import {
 } from './parts';
 import { SetComplete } from './SetComplete';
 import { typedRow, UnreadableLineNote } from './unreadable';
+import { useNextLesson } from './useNextLesson';
 
 /** What read aloud says for the feedback box: the verdict, the answer or note, and the explanation. */
 function feedbackSpeech(result: LearnAttemptResponse): string {
@@ -326,6 +327,7 @@ function MarkedLesson({
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [done, setDone] = useState(false);
+  const nextLesson = useNextLesson(done);
   const shownAt = useRef(Date.now());
   const xpRef = useRef<HTMLSpanElement>(null);
   const { celebrate } = useCelebrate();
@@ -503,6 +505,7 @@ function MarkedLesson({
           xp={totals.xp}
           bestCombo={bestCombo}
           progress={progress}
+          next={nextLesson}
         />
       </div>
     );

@@ -103,6 +103,15 @@ async function finish(headers: H, session: string) {
   return (await res.json()) as { completed: boolean; reason: string; xpEarned: number };
 }
 
+it('says how many of the due cards have never been seen (PL3)', async () => {
+  const { headers } = await t.familyStudent('fresh_cards_kid', [SUBJECT]);
+  const cards = async () =>
+    CardsDueSchema.parse(await (await t.app.request('/v1/student/cards/due', { headers })).json());
+  const before = await cards();
+  expect(before.due).toBeGreaterThan(0);
+  expect(before.fresh).toBe(before.due);
+});
+
 describe('daily flashcard limit (F11, owner)', () => {
   it('shows at most 20 cards to review today, never the whole backlog', async () => {
     const { headers } = await t.familyStudent('cap_show', [SUBJECT]);
