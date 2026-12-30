@@ -21,6 +21,10 @@ test('the physics models of the atom set has fourteen draft questions, each with
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
+    assert.ok(
+      i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      `${i.id}: human-approval`,
+    );
     if (i.type === 'numeric')
       assert.ok(
         i.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
@@ -100,7 +104,7 @@ const DEFINITIONS = {
     'The atomic number of an atom is the number of protons in its nucleus, so it shows the relative positive charge of the nucleus. The mass number is the total number of protons and neutrons in the nucleus. The number of neutrons is the mass number minus the atomic number. In a name such as carbon-14, the number is the mass number. Isotopes of an element have the same atomic number but different mass numbers, because they have the same number of protons and different numbers of neutrons.',
 };
 
-test('the three models of the atom definitions keep their words and wait for the owner', () => {
+test('the three models of the atom definitions keep the words the owner approved', () => {
   const { results } = content.standardResults.find((r) => r.data.subject === 'gcse-physics').data;
   for (const [id, statement] of Object.entries(DEFINITIONS)) {
     const r = results.find((x) => x.id === id);
@@ -109,9 +113,9 @@ test('the three models of the atom definitions keep their words and wait for the
     assert.equal(r.needs_human_approval, true);
     const passed = (name) =>
       r.verification.checks.some((c) => c.name === name && c.result === 'pass');
-    // Verified only when the owner has approved it and the quote checker has read the DfE document.
-    const verified = passed('human-approval') && passed('quote-check');
-    assert.equal(r.verification.status, verified ? 'verified' : 'draft', id);
+    assert.ok(passed('human-approval'), id);
+    // Approved, but not verified until the quote checker has read the DfE document.
+    assert.equal(r.verification.status, passed('quote-check') ? 'verified' : 'draft', id);
   }
 });
 
