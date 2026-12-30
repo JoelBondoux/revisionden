@@ -45,6 +45,7 @@ describe('AddChildForm', () => {
     const { user, onSubmit } = setup();
     await user.type(screen.getByLabelText('Nickname'), 'Thing 1');
     await user.click(screen.getByRole('radio', { name: 'Year 10' }));
+    await user.click(screen.getByRole('button', { name: 'Maths' }));
     await user.click(continueButton());
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ nickname: 'Thing 1' }));
   });
@@ -86,10 +87,25 @@ describe('AddChildForm', () => {
     );
   });
 
+  // PL5: a child saved with no subjects met "Something went wrong" on Home and the map.
+  it('asks for a subject before saving, and moves to the list', async () => {
+    const { user, onSubmit } = setup();
+    await user.type(screen.getByLabelText('Nickname'), 'Comet_7');
+    await user.click(screen.getByRole('radio', { name: 'Year 11' }));
+    await user.click(continueButton());
+    expect(screen.getByRole('status', { name: 'Before you continue' })).toHaveTextContent(
+      'Choose at least one subject. You can change them later',
+    );
+    const subjects = screen.getByRole('group', { name: 'Subjects' });
+    expect(within(subjects).getAllByRole('button')[0]).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it('clears the summary once everything is filled in', async () => {
     const { user } = setup();
     await user.click(continueButton());
     await fillBasics(user);
+    await user.click(screen.getByRole('button', { name: 'Maths' }));
     expect(screen.queryByRole('status', { name: 'Before you continue' })).toBeNull();
   });
 
@@ -214,6 +230,7 @@ describe('AddChildForm', () => {
     });
     const { user } = setup(onSubmit);
     await fillBasics(user);
+    await user.click(screen.getByRole('button', { name: 'Maths' }));
     await user.click(continueButton());
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Another student in the family has that nickname',
@@ -226,6 +243,7 @@ describe('AddChildForm', () => {
     });
     const { user } = setup(onSubmit);
     await fillBasics(user);
+    await user.click(screen.getByRole('button', { name: 'Maths' }));
     await user.click(continueButton());
     expect(await screen.findByRole('alert')).toHaveTextContent('RD-7K2M9Q');
   });
@@ -245,6 +263,7 @@ describe('AddChildForm', () => {
     const { user, onSubmit } = setup();
     await user.click(screen.getByRole('radio', { name: 'Girl' }));
     await fillBasics(user);
+    await user.click(screen.getByRole('button', { name: 'Maths' }));
     await user.click(continueButton());
     const sent = (onSubmit.mock.calls as unknown as [Record<string, unknown>][])[0]![0];
     expect(sent.avatarCode).toBe(starterCode('girl'));
@@ -254,6 +273,7 @@ describe('AddChildForm', () => {
   it('starts from the Neutral look', async () => {
     const { user, onSubmit } = setup();
     await fillBasics(user);
+    await user.click(screen.getByRole('button', { name: 'Maths' }));
     await user.click(continueButton());
     const sent = (onSubmit.mock.calls as unknown as [{ avatarCode: string }][])[0]![0];
     expect(decodeAvatar(sent.avatarCode)).toEqual(decodeAvatar(starterCode('neutral')));

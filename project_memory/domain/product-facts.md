@@ -2889,6 +2889,9 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **Lesson fit:** a lesson has one progress bar (the daily goal shows at the end). Check and
   Continue stay at the bottom of a lesson or starting test; on Cards, Show answer and the ratings
   stay above the nav. (PL4)
+- **No subjects:** adding a child in the app asks for at least one subject (the API still accepts
+  none); such a student sees "Pick your first subject" on Home and the map. Reward reasons are in
+  plain English. (PL5)
 
 ## Rewards progression
 

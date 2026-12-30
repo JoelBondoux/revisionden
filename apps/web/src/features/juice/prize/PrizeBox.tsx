@@ -5,6 +5,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
 } from 'react';
 import type { RewardCardResponse } from '@revisionden/core';
@@ -191,7 +192,7 @@ export function PrizeBox({ rewards, onClose }: PrizeBoxProps) {
     >
       <h2 id={headingId}>{heading}</h2>
       <p className="prize-box__hint">{isOpen ? '' : 'Tap the box to open it'}</p>
-      <div className="prize-box__stage">
+      <div className="prize-box__stage" style={stageRoom(rewards.length)}>
         <ul ref={listRef} className="prize-box__rewards" aria-live="polite">
           {rewards.slice(0, shown).map((reward) => {
             const reason = rewardReason(reward.id);
@@ -229,6 +230,9 @@ export function PrizeBox({ rewards, onClose }: PrizeBoxProps) {
     </dialog>
   );
 }
+
+/** Room for every card from the start, two to a row, so the box does not slide as they pop out. */
+const stageRoom = (count: number) => ({ '--pz-rows': Math.ceil(count / 2) }) as CSSProperties;
 
 /** Original art: a den box with fox-ear knobs and a star latch (from the mockup). */
 function PrizeBoxArt() {

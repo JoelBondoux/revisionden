@@ -347,7 +347,7 @@ export function SubjectsNudge() {
   if (n === 0) return null;
   return (
     <LinkTile
-      to="/settings#my-subjects"
+      to="/settings/more#my-subjects"
       className="subjects-nudge"
       title={`${n} ${n === 1 ? 'thing' : 'things'} to check`}
       description={`Which exam board or tier you're doing. Tap to set ${n === 1 ? 'it' : 'them'}.`}

@@ -1,5 +1,5 @@
 import { Navigate, useLocation } from 'react-router-dom';
-import { Button } from '../components/Button';
+import { Button, ButtonLink } from '../components/Button';
 import { Card } from '../components/Card';
 import { ErrorRef, refOf } from './ErrorRef';
 import { SignInPrompt } from './SignInButtons';
@@ -15,6 +15,24 @@ interface LoadingOrErrorProps {
 function UnlockRedirect() {
   const location = useLocation();
   return <Navigate to={unlockPath(`${location.pathname}${location.search}`)} replace />;
+}
+
+/** A student with no subjects (PL5): nothing broke, and trying again would not help. */
+function NoSubjectYet() {
+  return (
+    <Card>
+      <h2>Pick your first subject</h2>
+      <p>Your missions and map appear as soon as you have one.</p>
+      <div className="stack">
+        <ButtonLink to="/settings/more#my-subjects" block>
+          Choose a subject
+        </ButtonLink>
+        <ButtonLink to="/ask-a-parent" variant="secondary" block>
+          Ask a parent
+        </ButtonLink>
+      </div>
+    </Card>
+  );
 }
 
 export function LoadingOrError({ resource }: LoadingOrErrorProps) {
@@ -35,6 +53,7 @@ export function LoadingOrError({ resource }: LoadingOrErrorProps) {
       </Card>
     );
   }
+  if (error.code === 'no_subject') return <NoSubjectYet />;
   const offline = error.kind === 'network';
   return (
     <Card>

@@ -240,8 +240,10 @@ formula and its assumptions. Summary of what is built:
   (`GET /v1/student/subjects`, `PATCH /v1/student/subjects/:subjectId`). The student's home shows
   a gentle nudge until they are all set.
 - Continue on the Add a child form is always tappable. If something is missing, a short summary
-  appears next to it ("Add a nickname that isn't a real name", "Choose a school year") and the
-  first problem is focused. A blocked nickname says: "That looks like a real name or a word we
+  appears next to it ("Add a nickname that isn't a real name", "Choose a school year", "Choose at
+  least one subject. You can change them later") and the first problem is focused. The API still
+  accepts a child with no subjects; such a student sees "Pick your first subject" on Home and the
+  map, with the way to add one or ask a parent, never the error screen (PL5). A blocked nickname says: "That looks like a real name or a word we
   don't allow. Try a made-up nickname like Pixel_Fox".
 - Starting look: Boy, Girl or Neutral (Neutral preselected), plus Edit avatar. Only the avatar
   code is stored, never a gender. On the child's first open on a newly linked device, "Make it

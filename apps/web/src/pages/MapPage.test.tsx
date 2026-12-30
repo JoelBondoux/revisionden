@@ -180,7 +180,7 @@ describe('Topic map screen', () => {
     renderRoute('/map');
     expect(await screen.findByRole('link', { name: /1 thing to check/ })).toHaveAttribute(
       'href',
-      '/settings#my-subjects',
+      '/settings/more#my-subjects',
     );
   });
 });
@@ -312,7 +312,7 @@ describe('Topic map for subjects with no questions yet (RD-MBXKTC)', () => {
     expect(within(picker).getByRole('button', { name: 'Maths' })).not.toHaveTextContent('Interest');
     expect(within(picker).getByRole('link', { name: 'Add one in My subjects' })).toHaveAttribute(
       'href',
-      '/settings#my-subjects',
+      '/settings/more#my-subjects',
     );
     expect(picker).toHaveTextContent('Curious about another subject? Try one just for fun.');
   });
@@ -400,5 +400,31 @@ describe("the level on the map's subject button", () => {
   it('shows a qualification with nothing after it whole', () => {
     expect(levelOf('A-Level')).toBe('A-Level');
     expect(levelOf('GCSE')).toBe('GCSE');
+  });
+});
+
+// PL5: this was "Something went wrong. It is not you, it is us" with a Try again that never worked.
+describe('a student with no subjects yet', () => {
+  it.each(['/map', '/home'])('says what to do on %s, not that something broke', async (path) => {
+    server.use(
+      http.get('*/v1/student/map', () =>
+        HttpResponse.json(
+          { error: { code: 'no_subject', message: 'Choose a subject first' } },
+          { status: 404 },
+        ),
+      ),
+    );
+    renderRoute(path);
+    expect(await screen.findByRole('heading', { name: 'Pick your first subject' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Choose a subject' })).toHaveAttribute(
+      'href',
+      '/settings/more#my-subjects',
+    );
+    expect(screen.getByRole('link', { name: 'Ask a parent' })).toHaveAttribute(
+      'href',
+      '/ask-a-parent',
+    );
+    expect(screen.queryByText(/Something went wrong/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
   });
 });
