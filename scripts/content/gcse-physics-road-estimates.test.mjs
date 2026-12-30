@@ -52,7 +52,11 @@ test('multiple choice in the physics road estimates set does not give the answer
 
 // A student may use another correct method, so the mark scheme names it.
 const OTHER_METHODS = [
-  ['gcse-physics-3-4-5-0102', 'M1 for 30² ÷ (2 × 5.0) or 10² ÷ (2 × 5.0) (or 0.5 × 30 × 6)'],
+  ['gcse-physics-3-4-5-0102', 'B1 for 24 and 8 (or 16)'],
+  [
+    'gcse-physics-3-4-5-0102',
+    'M1 for 30² ÷ (2 × 5.0) or 10² ÷ (2 × 5.0) (or (30² − 10²) ÷ (2 × 5.0), or 0.5 × 30 × 6)',
+  ],
   ['gcse-physics-3-4-6-0101', 'M1 for 50 ÷ 10 (or 1.6 ÷ 10)'],
   ['gcse-physics-3-4-6-0101', 'M1 for 5 × 1.6 (or 50 × 0.16)'],
   ['gcse-physics-3-4-6-0103', 'M1 for 5.0 − 2.0 (or 5.0 × g − 2.0 × g)'],
@@ -177,7 +181,7 @@ test('a question that rests on a definition result says so, and claims no more f
 // The wording and mark scheme the owner reads. Any edit fails here until it is agreed.
 const ROAD_ESTIMATES_WORDING = {
   'gcse-physics-3-4-5-0101': 'e243213a2387',
-  'gcse-physics-3-4-5-0102': '4219ec203a84',
+  'gcse-physics-3-4-5-0102': 'b5a8e7731860',
   'gcse-physics-3-4-5-0103': '5b4512bd42ab',
   'gcse-physics-3-4-6-0101': '747b32bf0261',
   'gcse-physics-3-4-6-0102': 'bcd51f538842',
@@ -185,7 +189,7 @@ const ROAD_ESTIMATES_WORDING = {
   'gcse-physics-3-4-7-0101': '98b47a975186',
   'gcse-physics-3-4-7-0102': '624b4fb8cdf9',
   'gcse-physics-3-4-7-0103': 'd404cb92a71d',
-  'gcse-physics-3-4-8-0101': 'a42250e388df',
+  'gcse-physics-3-4-8-0101': 'dd85f492c2ba',
   'gcse-physics-3-4-8-0102': 'aa6ed4c9eafb',
   'gcse-physics-3-4-8-0103': '6be46e483d29',
 };

@@ -3,7 +3,7 @@
     "id": "gcse-physics-3-4-8-0101",
     "topic": "gcse-physics-3-4-8",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 3,
     "learning_point": "gcse-physics-3-4-8-lp-estimating-large-accelerations",
     "expected_seconds": 120,
     "prompt": "In four crash tests, a car is brought to rest from a different speed and in a different time. In which test is the size of the car's average deceleration largest?",
@@ -11,12 +11,12 @@
       "From 30 m/s, in 0.25 s",
       "From 20 m/s, in 0.10 s",
       "From 6.0 m/s, in 0.040 s",
-      "From 10 m/s, in 0.20 s"
+      "From 15 m/s, in 0.50 s"
     ],
     "answer": { "option": 1 },
     "marks": 1,
     "hint": "Does the deceleration depend on the speed, on the time, or on both?",
-    "explanation": "The size of the deceleration is the change in velocity ÷ time. The four values are 30 ÷ 0.25 = 120 m/s², 20 ÷ 0.10 = 200 m/s², 6.0 ÷ 0.040 = 150 m/s² and 10 ÷ 0.20 = 50 m/s². The largest is neither the fastest crash nor the shortest one.",
+    "explanation": "The size of the deceleration is the change in velocity ÷ time. The four values are 30 ÷ 0.25 = 120 m/s², 20 ÷ 0.10 = 200 m/s², 6.0 ÷ 0.040 = 150 m/s² and 15 ÷ 0.50 = 30 m/s². The largest deceleration is not in the fastest crash or in the shortest one.",
     "relies_on": ["gcse-physics-result-acceleration", "gcse-physics-result-deceleration"],
     "source_ref": "DfE GCSE physics subject content DfE-P3.4.8",
     "checked_by": ["author"],
@@ -55,7 +55,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:09:26Z",
+          "at": "2026-12-30T01:12:54Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -63,7 +63,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-30T01:09:36Z",
+          "at": "2026-12-30T01:12:57Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]

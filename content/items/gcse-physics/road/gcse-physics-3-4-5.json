@@ -76,14 +76,14 @@
     "difficulty": 4,
     "learning_point": "gcse-physics-3-4-5-lp-stopping-distance-and-speed",
     "expected_seconds": 240,
-    "prompt": "The same car and driver make two emergency stops, one from 10 m/s and one from 30 m/s. Each time, the driver takes 0.80 s to react and the car then slows with a uniform deceleration of 5.0 m/s². How much further does the car travel in the stop from 30 m/s than in the stop from 10 m/s? Count each distance from the moment the driver sees the danger. Give your answer in metres (m).",
+    "prompt": "The same car and driver make two emergency stops on the same wet road, one from 10 m/s and one from 30 m/s. Each time, the driver takes 0.80 s to react and the car then slows with a uniform deceleration of 5.0 m/s². How much further does the car travel in the stop from 30 m/s than in the stop from 10 m/s? Count each distance from the moment the driver sees the danger. Give your answer in metres (m).",
     "answer": { "value": "96", "unit": "m" },
     "verify": { "expression": "(30-10)*0.8 + (30**2-10**2)/(2*5)" },
     "marks": 4,
     "mark_scheme": [
-      "M1 for 30² ÷ (2 × 5.0) or 10² ÷ (2 × 5.0) (or 0.5 × 30 × 6)",
+      "B1 for 24 and 8 (or 16)",
+      "M1 for 30² ÷ (2 × 5.0) or 10² ÷ (2 × 5.0) (or (30² − 10²) ÷ (2 × 5.0), or 0.5 × 30 × 6)",
       "A1 for 90 and 10 (or 80)",
-      "M1 for (24 + 90) − (8 + 10) (or 16 + 80)",
       "A1 for 96"
     ],
     "hint": "Each stop has two parts: before the brakes go on, and while the car is braking.",
@@ -142,7 +142,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S8 writer 2026-12-30",
           "result": "pass",
-          "at": "2026-12-30T01:09:26Z",
+          "at": "2026-12-30T01:12:54Z",
           "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. The equations are quoted from the DfE text. What deceleration means comes from the definition result in relies_on (decision 0008)."
         },
         {
@@ -150,7 +150,7 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-30T01:09:27Z",
+          "at": "2026-12-30T01:12:54Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
         },
         {
@@ -158,7 +158,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-30T01:09:28Z",
+          "at": "2026-12-30T01:12:56Z",
           "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
         }
       ]
