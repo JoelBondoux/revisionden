@@ -36,7 +36,8 @@ def _leaves(nodes):
         yield from _leaves(node["children"]) if "children" in node else [node]
 
 
-LEAF = next(n for n in _leaves(TREE["topics"]) if n["id"] == "gcse-chemistry-7-3-5")
+LEAVES = {n["id"]: n for n in _leaves(TREE["topics"])}
+LEAF = LEAVES["gcse-chemistry-7-3-5"]
 
 
 def _broken(template, change):
@@ -80,9 +81,10 @@ def test_they_come_last_in_the_chemistry_course_and_change_nothing_before_them()
 
 @ALL
 def test_each_template_cites_only_its_dfe_leaf(template):
-    assert template.citations == ({**LEAF["citations"][0], "supports": ["question"]},)
+    leaf = LEAVES[template.topic]
+    assert template.citations == ({**leaf["citations"][0], "supports": ["question"]},)
     assert all("aqa" not in c["url"] for c in template.citations)
-    assert template.source_ref == f"DfE GCSE chemistry subject content {LEAF['spec_ref'][0]}"
+    assert template.source_ref == f"DfE GCSE chemistry subject content {leaf['spec_ref'][0]}"
     assert (template.difficulty, template.marks) == (3, 2), "one step more than with dm³"
 
 
@@ -302,7 +304,7 @@ def test_the_first_two_templates_are_as_they_were_before_the_third_was_added():
     two = _family(replace(VOLUMES, slug=VOLUMES.slug,
                           ask={k: VOLUMES.ask[k] for k in ("c", "m")}))
     for before, now in zip(two, TEMPLATES):
-        assert before.id == now.id
+        assert before.id == (now.drawn_as or now.id)
         assert [i["prompt"] for i in _items(before)] == [i["prompt"] for i in _items(now)]
 
 

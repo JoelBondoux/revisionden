@@ -243,7 +243,8 @@ def test_the_chemistry_template_code_uses_no_floats():
 
 def test_each_learning_point_has_at_least_three_items():
     assert all(COURSE.count >= 3 for _ in TEMPLATES)
-    assert len({t.learning_point for t in TEMPLATES}) == 14
+    # 15 since finding the mass of solute moved to the topic both tiers share (2026-12-30).
+    assert len({t.learning_point for t in TEMPLATES}) == 15
 
 
 def test_committed_chemistry_items_match_a_fresh_generation():
