@@ -2902,6 +2902,9 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
 - **Wearing rewards:** every catalogue item is drawn. The Rewards page is a shelf to put things on
   from, and the prize box has "Wear it now". What is worn is kept on the device only
   (`revisionden.worn.<student id>`). My stats opens with one thing that got better. (PL10)
+- **Lesson shape:** prizes are named when won and opened together at the end of the lesson, or on
+  the next page after leaving early (replaces F4). The last question is marked "Final question". Pip
+  has about 60 lines (`juice/pip/lines.ts`). (PL11)
 
 ## Rewards progression
 
