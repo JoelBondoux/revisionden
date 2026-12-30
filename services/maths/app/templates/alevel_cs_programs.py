@@ -384,6 +384,161 @@ def _check_array_max(p, item):
     return errors + _check_listed(item, "biggest is", seen, "the values of biggest")
 
 
+# ---- further forms on 2.2.1 (a) (lead 2026-12-16: toward 10 families), each its own family ----
+
+INPUT_FACT = _fact(
+    "In OCR's pseudocode, variable = input(prompt) shows the prompt to the user and puts what "
+    "they type into the variable, and int(...) casts a value to a whole number: int(\"3\") returns "
+    "3.",
+    "In OCR exam reference pseudocode, what do variable = input(prompt) and int(...) do?")
+# The fact's official source, cited by location only (decision 0013): the pseudocode guide's
+# Casting and Taking Input from User sections, checked against the downloaded specification.
+INPUT_SOURCE = {**sources.ocr_location("alevel-cs-ocr-2-2-1-a"),
+                "location": "H446 Appendix 5d, Casting and Taking Input from User (page 33; PDF "
+                            "page 39)",
+                "supports": ["answer"]}
+
+# loop-line-count: seven fixed programs, one item each, every one a different shape and answer.
+LOOP_PROGRAMS = (
+    ("total = 0\nfor i = 3 to 9\n    total = total + i\nnext i\nprint(total)", "total = total + i"),
+    ("x = 10\nwhile x < 100\n    x = x + 15\nendwhile\nprint(x)", "x = x + 15"),
+    ("n = 30\ndo\n    n = n - 4\nuntil n <= 0\nprint(n)", "n = n - 4"),
+    ("total = 0\nfor i = 1 to 4\n    for j = 1 to i\n        total = total + j\n    next j\n"
+     "next i\nprint(total)", "total = total + j"),
+    ("total = 0\nfor i = 1 to 12\n    if i MOD 3 == 0 then\n        total = total + i\n    endif\n"
+     "next i\nprint(total)", "total = total + i"),
+    ("count = 0\nfor i = 1 to 3\n    for j = 2 to 6\n        count = count + 1\n    next j\n"
+     "next i\nprint(count)", "count = count + 1"),
+    ("n = 1\nwhile n < 200\n    n = n * 3\nendwhile\nprint(n)", "n = n * 3"),
+)
+
+
+def _python_version(code: str, target: str | None = None, typed: int | None = None):
+    """The recheck's second method: the program turned into Python line by line and run, with a
+    counter after the target line. Returns (runs, values the target's variable took, printed)."""
+    out, depth = ["runs = 0", "seen = []"], 0
+    for raw in code.splitlines():
+        line = raw.strip()
+        expr = (line.replace(" MOD ", " % ").replace(" DIV ", " // ")
+                .replace("int(input(", "int(_input(").replace(" then", ""))
+        ind = "    " * depth
+        if m := re.fullmatch(r"for (\w+) = (.+) to (.+)", expr):
+            out.append(f"{ind}for {m[1]} in range({m[2]}, ({m[3]}) + 1):")
+            depth += 1
+        elif expr.startswith("next ") or expr in ("endwhile", "endif"):
+            depth -= 1
+        elif m := re.fullmatch(r"while (.+)", expr):
+            out.append(f"{ind}while {m[1]}:")
+            depth += 1
+        elif expr == "do":
+            out.append(f"{ind}while True:")
+            depth += 1
+        elif m := re.fullmatch(r"until (.+)", expr):
+            out.append(f"{ind}if {m[1]}:\n{ind}    break")
+            depth -= 1
+        elif m := re.fullmatch(r"if (.+)", expr):
+            out.append(f"{ind}if {m[1]}:")
+            depth += 1
+        elif m := re.fullmatch(r"elseif (.+)", expr):
+            out.append(f"{'    ' * (depth - 1)}elif {m[1]}:")
+        elif expr == "else":
+            out.append(f"{'    ' * (depth - 1)}else:")
+        elif re.fullmatch(r"\w+ = .+|print\(.+\)", expr):
+            out.append(f"{ind}{expr.replace('print(', '_print(')}")
+            if line == target:
+                out.append(f"{ind}runs += 1")
+                out.append(f"{ind}seen.append({line.split(' = ')[0]})")
+        else:
+            raise ValueError(f"the recheck cannot read {line!r}")
+    printed = []
+    scope = {"__builtins__": {"range": range, "int": int, "str": str},
+             "_print": lambda v: printed.append(str(v)), "_input": lambda prompt: str(typed)}
+    exec("\n".join(out), scope)  # our own fixed programs, read back from the question
+    return scope["runs"], scope["seen"], printed
+
+
+def _line_text(target, runs, values) -> str:
+    var = target.split(" = ")[0]
+    return (f"The line `{target}` runs {_times(runs)}, and {var} takes the values "
+            f"{_commas(values)}.")
+
+
+def _write_line_count(p):
+    code, target = LOOP_PROGRAMS[p["prog"]]
+    number = code.splitlines().index(next(l for l in code.splitlines() if l.strip() == target)) + 1
+    trace = [t for t in pseudocode.run(code).trace if t.get("line") == number]
+    values = [t["value"] for t in trace]
+    return _short(
+        f"How many times does the line `{target}` run?\n\n{code}",
+        str(len(trace)),
+        "Follow the loops pass by pass and add one each time the program reaches that line.",
+        _line_text(target, len(trace), values))
+
+
+def _check_line_count(p, item):
+    code = _program(item)
+    m = re.fullmatch(r"How many times does the line `(.+)` run\?", item["prompt"])
+    if not m or sum(l.strip() == m.group(1) for l in code.splitlines()) != 1:
+        return ["the question does not name exactly one line of the program"]
+    runs, values, _ = _python_version(code, m.group(1))
+    errors = _same(item, str(runs))
+    if item.get("explanation") != _line_text(m.group(1), runs, values):
+        errors.append("the explanation's count or values are wrong")
+    return errors
+
+
+# branch-boundary: seven fixed programs that read x, each a different pair of tests; the answer is
+# the smallest or largest whole number that reaches the middle branch.
+BRANCH_PROGRAMS = (
+    (">", 40, "high", ">=", 25, "low", "smallest"), (">", 40, "high", ">", 25, "low", "smallest"),
+    ("<", 10, "low", "<", 30, "high", "smallest"), ("<", 10, "low", "<=", 30, "high", "largest"),
+    (">=", 50, "high", ">", 18, "low", "largest"), (">=", 72, "high", ">=", 60, "low", "largest"),
+    ("<=", 15, "low", "<", 45, "high", "smallest"),
+)
+_TRIES = range(-100, 201)
+
+
+def _branch_code(op1, a, w1, op2, b, w3) -> str:
+    return (f"x = int(input(\"Enter a whole number: \"))\nif x {op1} {a} then\n    "
+            f"print(\"{w1}\")\nelseif x {op2} {b} then\n    print(\"medium\")\nelse\n    "
+            f"print(\"{w3}\")\nendif")
+
+
+def _branch_text(word, lo, hi, which) -> str:
+    return (f"The program reaches the {word} branch only when the first test is false and the "
+            f"second is true, which holds for the whole numbers from {lo} to {hi}. So the {which} "
+            f"is {lo if which == 'smallest' else hi}.")
+
+
+def _write_branch_boundary(p):
+    op1, a, w1, op2, b, w3, which = BRANCH_PROGRAMS[p["prog"]]
+    code = _branch_code(op1, a, w1, op2, b, w3)
+    hits = [x for x in _TRIES if pseudocode.run(code, [str(x)]).output == ["medium"]]
+    return _short(
+        f"This program reads a whole number into x. What is the {which} whole number that makes "
+        f"it print medium?\n\n{code}",
+        str(hits[0] if which == "smallest" else hits[-1]),
+        "Find where the first test stops being true and where the second test starts or stops "
+        "being true; check the numbers right at each boundary.",
+        _branch_text("medium", hits[0], hits[-1], which))
+
+
+def _check_branch_boundary(p, item):
+    code = _program(item)
+    m = re.fullmatch(r"This program reads a whole number into x\. What is the (smallest|largest) "
+                     r"whole number that makes it print (\w+)\?", item["prompt"])
+    which, word = m.groups()
+    hits = [x for x in _TRIES if _python_version(code, typed=x)[2] == [word]]
+    if not hits or hits[0] == _TRIES[0] or hits[-1] == _TRIES[-1]:
+        return ["the whole numbers that print the word are not a bounded range"]
+    if hits != list(range(hits[0], hits[-1] + 1)):
+        return ["the whole numbers that print the word have a gap"]
+    errors = _same(item, str(hits[0] if which == "smallest" else hits[-1]))
+    if item.get("explanation") != _branch_text(word, hits[0], hits[-1], which):
+        errors.append("the explanation's range is wrong")
+    return errors
+
+
 # ---- 2.2.1 (b) recursion ----
 
 def _write_recursive_sum(p):
@@ -1424,6 +1579,10 @@ def _check_which_changes(p, item):
 
 
 ESTABLISHED = {
+    "loop-line-count": "the line runs that many times, and the values the explanation says its "
+                       "variable takes are the ones it takes.",
+    "branch-boundary": "exactly the whole numbers in the explanation's range make the program print "
+                       "that word, and the answer is the smallest or largest of them, as asked.",
     "for-loop-total": "the program prints that number, and total takes the values the "
                       "explanation lists.",
     "while-loop-count": "the program prints that count, and the explanation's starting x, the "
@@ -1519,13 +1678,14 @@ VERSION = {"while-loop-count": 2, "array-maximum": 2}
 
 
 def _t(slug, letter, section, write, recheck, params, rules=(), facts=(), engine="pseudocode",
-       difficulty=2, seconds=120):
+       difficulty=2, seconds=120, extra_citations=()):
     topic = f"alevel-cs-ocr-{section}-{letter}"
 
     def written(p):
         return {**write(p), "facts": [dict(f) for f in facts]}
     citations = ((sources.ocr_location(topic), dict(sources.FUNDAMENTALS_OF_PROGRAMMING))
                  if section == "2-2-1" else (sources.ocr_location(topic),))
+    citations += tuple(dict(c) for c in extra_citations)
     return Template(
         id=f"{topic}-{slug}", version=VERSION.get(slug, 1), topic=topic, learning_point=f"{topic}-lp-{slug}",
         type="short_answer", difficulty=difficulty, expected_seconds=seconds, marks=1,
@@ -1567,6 +1727,12 @@ TEMPLATES = [
              lambda p: (lambda v: v.count(max(v)) == 1 and v.index(max(v)) not in
                         (0, len(v) - 1))(_array_values(p)))],
        facts=(ARRAY_FACT, FOR_FACT, IF_FACT)),
+    _t("loop-line-count", "a", "2-2-1", _write_line_count, _check_line_count,
+       [_p("prog", 0, len(LOOP_PROGRAMS) - 1)],
+       facts=(FOR_FACT, WHILE_FACT, DO_FACT, IF_FACT, MOD_FACT), seconds=150),
+    _t("branch-boundary", "a", "2-2-1", _write_branch_boundary, _check_branch_boundary,
+       [_p("prog", 0, len(BRANCH_PROGRAMS) - 1)], facts=(INPUT_FACT, IF_FACT), seconds=150,
+       extra_citations=(INPUT_SOURCE,)),
     _t("recursive-function", "b", "2-2-1", _write_recursive_sum, _check_recursive_sum,
        [_p("base", 1, 5), _p("m", 2, 5), _p("n", 3, 5)], facts=(RECURSION_FACT, FUNCTION_FACT),
        difficulty=3, seconds=150),
@@ -1671,6 +1837,10 @@ TEMPLATES = [
 # Look-alike families for this module's templates (F44), grouped by topic so forms PRs on
 # different topics touch different lines; alevel_cs.LOOK_ALIKE merges every module's.
 LOOK_ALIKE = {
+    # 2.2.1 (a)
+    "cs-loop-line-count": ("loop-line-count",),
+    "cs-branch-boundary": ("branch-boundary",),
+
     # 2.2.1 (a), 2.2.1 (b), 2.2.1 (d)
     "cs-trace-print": ("for-loop-total", "while-loop-count", "nested-loop-count", "do-until-loop",
                        "digit-sum", "recursive-function", "function-calls", "if-elseif-branch",

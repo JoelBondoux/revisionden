@@ -5,7 +5,7 @@ import type { LearnItem } from '@revisionden/core';
 import { ItemInput, type Draft } from './parts';
 
 const base = { id: '00000000-0000-4000-8000-000000000301', topicTitle: 'Demo topic', draft: true };
-const numeric: LearnItem = { ...base, topicId: 'demo-topic', type: 'numeric', prompt: 'Demo' };
+const numeric: LearnItem = { ...base, topicId: 'gcse-maths-demo', type: 'numeric', prompt: 'Demo' };
 const computing: LearnItem = {
   ...base,
   topicId: 'a-level-computer-science-demo',
@@ -51,11 +51,37 @@ describe('typing a power (F9)', () => {
   });
 });
 
+describe('questions with no Power key (owner, 2026-12-30)', () => {
+  const biology: LearnItem = {
+    ...base,
+    topicId: 'gcse-biology-demo',
+    type: 'short_answer',
+    prompt: 'Demo',
+  };
+
+  it('leaves it off a biology question with no power in it', () => {
+    const { container } = render(<Harness item={biology} />);
+    expect(screen.queryByRole('button', { name: /Power/ })).not.toBeInTheDocument();
+    expect(container.querySelector('.power-tools')).toBeNull();
+  });
+
+  it('keeps it when the question has a power', () => {
+    render(<Harness item={{ ...biology, prompt: 'Give your answer in cm³.' }} />);
+    expect(screen.getByRole('button', { name: /Power/ })).toBeInTheDocument();
+  });
+
+  it('still previews a power the student types', async () => {
+    render(<Harness item={biology} />);
+    await userEvent.type(screen.getByLabelText('Your answer'), '10^2');
+    expect(screen.getByTestId('answer-preview').querySelector('sup')!.textContent).toBe('2');
+  });
+});
+
 describe('typing a power in worked maths (F9)', () => {
   it('has the Power key under the working too', async () => {
     const worked: LearnItem = {
       ...base,
-      topicId: 'demo-topic',
+      topicId: 'gcse-maths-demo',
       type: 'worked_maths',
       prompt: 'Demo',
     };

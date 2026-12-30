@@ -428,6 +428,22 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `atom-economy-one-product`); two give whole numbers (4 items); three do not end as decimals,
   so the question asks for 1 decimal place (5 items, `decimal_places: 1`, rounded half up
   exactly, none on a rounding boundary). A template can set its own `count` of items.
+- GCSE Chemistry concentration with the volume in cm³ (S8, sixth batch, 2026-12-16): leaf
+  `gcse-chemistry-7-3-5` (Higher), 2 templates, 10 draft items, look-alike family
+  `concentration-volume-in-cm3`, from `services/maths/app/templates/gcse_chemistry_volumes.py`.
+  Find the concentration in g/dm³ or the mass of solute, converting cm³ to dm³ first
+  (difficulty 3, two marks). Relies on `gcse-chemistry-result-concentration-mass` and
+  `gcse-chemistry-result-dm3-cm3` (its first use). Concentration 2 to 80 g/dm³ (even), volume
+  100 to 500 cm³ in fifties, mass more than 1 g and at most 40 g with at most one decimal
+  place (lead, 2026-12-16: whole or one decimal place where possible, never more than two);
+  nothing rounded. A third template asks for the volume in cm³ (5 draft items, difficulty 3,
+  two marks; the unit wanted is in the ending only), so the family is 3 templates and 15
+  items. The same family in mol/dm³ (leaf 7.5.1, Higher, separate sciences only; family
+  `molar-concentration-volume-in-cm3`): 3 templates, 15 draft items, difficulty 3, two marks;
+  amounts of solute may have two decimal places, concentrations one, volumes are whole
+  numbers of cm³ (lead's ruling, 2026-12-16). In this family no item of a template shares
+  one given number with another while the other is a whole multiple (lead, 2026-12-16). Chemistry has 122
+  calculation items. The owner approved all 30 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - GCSE Chemistry fact rows (S8, 2026-12-10): `content/fact-tables/gcse-chemistry.json` holds 56
   draft rows behind the hand-written questions (31 to 143, approved by the owner, model and quote checks still to run) and 29 rows on the curriculum route, signed off by the owner on 2026-12-10 and verified (21 formulas under DfE-C3.1.1 and 8 balanced equations
   under DfE-C3.1.3). All 29 passed the two-model check the lead ran on 2026-12-10 (spend in
@@ -763,6 +779,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
     `gcse-biology-5-1-1` and `-5-1-2` (three each) and `-5-1-3` (four), all in Combined Science too,
     approved by the owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of
     the verification pipeline runs.
+  - Set 10, the brain and hormones: 15 draft items in `content/items/gcse-biology/brain-hormones/` on
+    leaves `gcse-biology-4-1-5`, `-4-1-6`, `-4-1-7`, `-4-2-1` and `-4-2-2`, three each, approved by the
+    owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
+    verification pipeline runs. The three brain leaves are separate Biology only; `-4-1-6`, `-4-1-7`
+    and `-4-2-2` are Higher only.
   - Calculations set: 12 draft items in `content/items/gcse-biology/calculations/` on leaves
     `gcse-biology-1-4-5`, `-2-5-1`, `-2-5-5` and `-5-2-5` (Higher only), three each, approved by the
     owner on 2026-12-29, a `human-approval` check on each; they stay draft until the rest of the
@@ -1151,8 +1172,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `attempts.helped` (migration 0029).
 - Powers (F9, owner 2026-11-26): shown as superscripts everywhere students see maths
   (`packages/core/src/powers.ts`, web `MathText`), with spoken words for screen readers; stored
-  content keeps ^. A lone ^ stays ("Use ^ for powers"). Answer boxes have a Power key and a
-  "Shows as:" preview. Computing subjects (id containing "comput") keep ^ as typed (owner).
+  content keeps ^. A lone ^ stays ("Use ^ for powers"). Answer boxes have a "Shows as:"
+  preview, and a Power key where it may be needed (owner, 2026-12-30): on every typed maths question, so it
+  never hints that the answer has a power, and in other subjects only when the question or its unit has a
+  power or asks for standard form (`needsPowerKey`). Computing subjects (id containing "comput") keep ^ as typed (owner).
   A tap on any power switches every power on screen between x² and x^2 (F9b, owner), remembered
   on the device; it never chooses an answer or turns a card.
 - Mascot: Pip, an angular geometric fox (orange `#FF7A2F`). Brand violet `#6C47F5`; font Nunito,
@@ -1425,6 +1448,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   group gives; the options are every NOT pattern of the same letters), each its own family
   (`cs-kmap-fewest-groups`, `cs-kmap-group-term`), 14 draft items that list `facts` (no new
   fact) and need individual human approval. The owner approved all 14 on 2026-12-15 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
+- A-Level CS program forms (S5, 2026-12-16): 2.2.1 (a) has four families, adding
+  `loop-line-count` (how many times one line of a loop runs) and `branch-boundary` (the smallest
+  or largest whole number typed in that makes an if ... elseif ... else program print a word),
+  each its own family (`cs-loop-line-count`, `cs-branch-boundary`), 14 draft items that list
+  `facts` (one new: what `input` and `int` do) and need individual human approval. The owner approved all 14 on 2026-12-29 (a `human-approval` check on each); they stay draft until the rest of the verification pipeline runs.
 - A-Level CS flip-flop and adder forms (S5, 2026-12-15): 1.4.3 (e) has four families, adding
   `adder-chain-carries` (how many of four chained full adders give a carry out; answers 0 to 4
   spread evenly) and `flip-flop-timeline` (Q after each of four rising edges, with Q stated before
@@ -2881,6 +2909,12 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 - AP12 adds a place-value slider for N2, draft serving only: 0013 (0.3 × 0.2), 0009 (3.7 × 0.64)
   and 0010 (0.23 × 4.5). The point is fixed after the ones and the product's digits slide right
   through seven columns. A18 and N2 0008 are not in it.
+- AP17 adds a frequency tree for P9 (conditional probability), draft serving only, from three
+  items (0101, 0116, 0117). The pupil fills six boxes under the given whole group (Fewer, More or a
+  slider; live sums), then taps every box of people who could be chosen (any picks covering
+  exactly that group are right), then writes the probability as a fraction and simplifies it. The
+  star and the item's explanation come only after the simplest form (owner, 29 December). Step 2
+  never names the group to tap, because finding it is the skill.
 - Puzzle items are never marked questions (AP-sources, after AP15): while drafts are served, one
   shared list (core `puzzleSources()`, built from every puzzle's data) plus balance steps and
   area-model pilot steps is left out of every path that picks a marked question: topic, unit and
@@ -2889,7 +2923,7 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   locked. Exceptions: flashcards keep theirs (a pupil may already be learning the card); a 5-a-day
   set already made keeps what it was given; an answer to a question already given is still
   accepted. Drafts off (production) is unchanged. A lesson left short serves what is left, and
-  look-alikes are spread after the puzzle items are taken out. 23 of the 69 puzzle sources are
+  look-alikes are spread after the puzzle items are taken out. 23 puzzle sources are
   flashcards: they stay in the deck but no longer appear in lessons or new 5-a-day sets while
   drafts are on. With drafts on, these puzzle topics' lessons drop below 10 questions when their
   puzzle is not shown (more questions wanted): with a maths engine, A5, A8, A10, N1, N11, N15,
