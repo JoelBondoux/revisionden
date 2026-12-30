@@ -62,7 +62,7 @@ request or reply. In our own database we store only the number of tokens and the
 call, never the question, the answer or the reply. Where the AI provider processes the request,
 and what it keeps, is set out in [services we use](processors.md).
 
-3.4 **School report photos.** A parent can have a photo of a school report read by AI (currently
+3.4 **School report photos.** A parent can have a photo, or a page of a PDF, of a school report read by AI (currently
 Anthropic's Claude), so that they don't have to type the grades. The parent first hides names, the
 school and comments on their own device, and only the picture that is left is sent. We can't check a
 picture for names automatically, so the app asks the parent to confirm that they are covered. We
@@ -109,6 +109,6 @@ our verification process, including official citations and human approval. See
 
 ## Changes
 
-- 1.2: New 3.4: a parent can have a photo of a school report read by AI, with names covered first. The photo is not kept.
+- 1.2: New 3.4: a parent can have a photo or PDF page of a school report read by AI, with names covered first. The photo is not kept.
 - 1.1: AI use is described as a monthly AI marking allowance for each child, with no money figures, and the message a student sees when it is used up has new wording.
 - 1.0 ({{EFFECTIVE_DATE}}): First version (draft, not yet reviewed by a solicitor).

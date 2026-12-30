@@ -11,7 +11,7 @@ import { SchoolReportPage } from './SchoolReportPage';
 const toJpeg = vi.fn(async () => '/9j/AAAA');
 const close = vi.fn();
 const photo: ReportPhoto = { url: 'blob:test', width: 1200, height: 1600, toJpeg, close };
-const openPhoto = vi.fn(async (): Promise<ReportPhoto> => photo);
+const openPhoto = vi.fn<(file: File, page?: number) => Promise<ReportPhoto>>(async () => photo);
 
 function open() {
   render(
@@ -30,7 +30,7 @@ function open() {
 
 const file = new File(['x'], 'report.jpg', { type: 'image/jpeg' });
 const chooseFile = async () => {
-  await userEvent.upload(await screen.findByLabelText('Choose a photo or screenshot'), file);
+  await userEvent.upload(await screen.findByLabelText('Choose a photo or PDF'), file);
   await screen.findByRole('heading', { name: 'Cover the names' });
 };
 const covered = () => screen.getByRole('checkbox', { name: /names and the school are covered/ });
@@ -91,10 +91,10 @@ describe('adding a school report from a photo', () => {
   });
 
   it.each([
-    [422, 'report_not_read', /couldn't find any grades/],
+    [422, 'report_not_read', /couldn't find any grades there/],
     [429, 'ai_limit_reached', /This month's AI allowance is used up/],
     [503, 'ai_unavailable', /isn't available right now/],
-    [502, 'ai_failed', /couldn't read that photo/],
+    [502, 'ai_failed', /couldn't read that/],
   ])('says what went wrong (%s %s) and still offers typing', async (status, code, words) => {
     server.use(
       http.post('*/v1/students/:id/school-report-reading', () =>
@@ -110,11 +110,56 @@ describe('adding a school report from a photo', () => {
     expect(screen.getByRole('group', { name: 'Subject 1' })).toBeInTheDocument();
   });
 
-  it('says so when a file is not a picture it can open', async () => {
+  it('says so when it cannot open a file', async () => {
     openPhoto.mockRejectedValue(new Error('no'));
     open();
-    await userEvent.upload(await screen.findByLabelText('Choose a photo or screenshot'), file);
-    expect(await screen.findByRole('alert')).toHaveTextContent(/couldn't open that picture/);
+    await userEvent.upload(await screen.findByLabelText('Choose a photo or PDF'), file);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/couldn't open that file/);
+  });
+});
+
+describe('adding a school report from a PDF', () => {
+  const pdf = new File(['x'], 'report.pdf', { type: 'application/pdf' });
+  const choosePdf = async () =>
+    userEvent.upload(await screen.findByLabelText('Choose a photo or PDF'), pdf);
+
+  it('lets the parent turn to the page with the grades, covering each page afresh', async () => {
+    openPhoto.mockImplementation(async (_file: File, page = 1) => ({
+      ...photo,
+      url: `blob:page-${page}`,
+      page,
+      pages: 2,
+    }));
+    open();
+    await choosePdf();
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Previous page' })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Cut off the top'), { target: { value: '20' } });
+    await userEvent.click(covered());
+    await userEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(openPhoto).toHaveBeenLastCalledWith(pdf, 2);
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('img')).toHaveAttribute('src', 'blob:page-2');
+    expect(screen.getByLabelText('Cut off the top')).toHaveValue('0');
+    expect(covered()).not.toBeChecked();
+    expect(screen.queryByRole('button', { name: 'Next page' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeInTheDocument();
+  });
+
+  it('shows no page buttons for a single page', async () => {
+    openPhoto.mockResolvedValue({ ...photo, page: 1, pages: 1 });
+    open();
+    await choosePdf();
+    await screen.findByRole('heading', { name: 'Cover the names' });
+    expect(screen.queryByText(/Page 1/)).not.toBeInTheDocument();
+  });
+
+  it('explains when the PDF has a password', async () => {
+    openPhoto.mockRejectedValue(Object.assign(new Error('no'), { name: 'PasswordException' }));
+    open();
+    await choosePdf();
+    expect(await screen.findByRole('alert')).toHaveTextContent(/has a password/);
   });
 });
 

@@ -2803,11 +2803,13 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 ## School reports
 
 - Built 2026-12-30 (SR1; owner agreed that Anthropic's Claude may read report photos with names
-  covered). Parent home → School report, `/parent/school-report/:studentId`: photo or screenshot, or
-  typed in; no PDF. The parent covers names, the school and comments and ticks that they did.
+  covered). Parent home → School report, `/parent/school-report/:studentId`: photo, screenshot,
+  one page of a PDF (turned into a picture on the device by pdf.js; the PDF is never sent), or typed
+  in. PNG, JPG, WebP, GIF, BMP and AVIF open everywhere; HEIC and TIFF only where the browser can. The parent covers names, the school and comments and ticks that they did.
 - Read by Claude Haiku 5.5 (`school_report_reading`), within the child's monthly AI cap. The photo is
   never stored; nothing is saved until the parent has checked it and pressed Save. Reading accuracy
-  on real reports has not been measured.
+  on real reports has not been measured; on made-up ones (2026-12-30, Haiku, not through the app's own
+  AI link) every grade read was right and a badly blurred photo came back empty, not guessed.
 - Saved: date, effort scale, and up to 30 rows of subject, grade now, target and effort. Parents only;
   never used for predicted or target grades. Kept until removed or the child is deleted.
 - Rules: `docs/PRODUCT_RULES.md` (School reports). Code: `apps/api/src/school-reports`,

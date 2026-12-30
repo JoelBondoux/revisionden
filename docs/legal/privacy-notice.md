@@ -273,8 +273,9 @@ under their own terms (for example to detect abuse); see [services we use](proce
 written by them. Please remind your child not to write their name or other personal details in
 answers.
 
-7.5 **School report photos.** If a parent chooses to have a photo of a school report read, they
-first cover names, the school and comments on their own device. Only the covered picture is sent,
+7.5 **School report photos.** If a parent chooses to have a photo, or a page of a PDF, of a school
+report read, they first cover names, the school and comments on their own device. A PDF is turned into a
+picture on the device and is not sent itself. Only the covered picture is sent,
 through our server and Cloudflare's AI Gateway, to Anthropic's Claude, which may process it in the
 United States. We do not store the picture. Because a picture can't be checked for names
 automatically, please make sure they are covered. The parent can type the grades in instead, and

@@ -13,7 +13,7 @@ import './school-report.css';
 
 type Step =
   | { name: 'start' }
-  | { name: 'cover'; photo: ReportPhoto }
+  | { name: 'cover'; file: File; photo: ReportPhoto }
   | { name: 'check'; reading: SchoolReportReading | null };
 
 const localToday = () => {
@@ -25,15 +25,15 @@ const localToday = () => {
 function readingProblem(error: unknown): string {
   switch (error instanceof ApiError ? error.code : undefined) {
     case 'report_not_read':
-      return "We couldn't find any grades in that photo. Try a sharper one, or type them in.";
+      return "We couldn't find any grades there. Try a sharper photo or another page, or type them in.";
     case 'ai_limit_reached':
-      return "This month's AI allowance is used up, so photos can't be read. You can still type the grades in.";
+      return "This month's AI allowance is used up, so reports can't be read. You can still type the grades in.";
     case 'rate_limited':
       return 'That was a lot of tries. Wait a minute, or type the grades in.';
     case 'ai_unavailable':
-      return "Reading photos isn't available right now. You can type the grades in instead.";
+      return "Reading reports isn't available right now. You can type the grades in instead.";
     default:
-      return "We couldn't read that photo. Try again, or type the grades in.";
+      return "We couldn't read that. Try again, or type the grades in.";
   }
 }
 
@@ -46,13 +46,46 @@ const rowText = (row: SchoolReport['rows'][number]) =>
     .filter(Boolean)
     .join(', ')}`;
 
+/** For a PDF of more than one page: turn to the page with the grades. */
+function PageTurner({
+  photo: { page = 1, pages = 1 },
+  busy,
+  onTurn,
+}: {
+  photo: ReportPhoto;
+  busy: boolean;
+  onTurn: (page: number) => void;
+}) {
+  if (pages < 2) return null;
+  return (
+    <div className="stack">
+      <p>Turn to the page with the grades. Only that page is read.</p>
+      <div className="school-report__actions school-report__pages">
+        {page > 1 && (
+          <Button variant="secondary" disabled={busy} onClick={() => onTurn(page - 1)}>
+            Previous page
+          </Button>
+        )}
+        <span role="status">
+          Page {page} of {pages}
+        </span>
+        {page < pages && (
+          <Button variant="secondary" disabled={busy} onClick={() => onTurn(page + 1)}>
+            Next page
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 interface Props {
-  openPhoto?: (file: File) => Promise<ReportPhoto>;
+  openPhoto?: (file: File, page?: number) => Promise<ReportPhoto>;
   today?: () => string;
 }
 
 /**
- * Add a school report (workstream SR1, /parent/school-report/:studentId): choose a photo, cover
+ * Add a school report (workstream SR1, /parent/school-report/:studentId): choose a photo or PDF, cover
  * the names, check what was read, save. Typing it in is always offered.
  */
 export function SchoolReportPage({ openPhoto = openReportPhoto, today = localToday }: Props) {
@@ -97,11 +130,22 @@ export function SchoolReportPage({ openPhoto = openReportPhoto, today = localTod
   async function choose(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = '';
-    if (!file) return;
+    if (file) await openPage(file);
+  }
+
+  async function openPage(file: File, page?: number) {
+    setBusy(true);
+    setProblem(null);
     try {
-      go({ name: 'cover', photo: await openPhoto(file) });
-    } catch {
-      setProblem("We couldn't open that picture. Try a screenshot of it, or type the grades in.");
+      go({ name: 'cover', file, photo: await openPhoto(file, page) });
+    } catch (error) {
+      setProblem(
+        (error as Error).name === 'PasswordException'
+          ? 'That PDF has a password. Open it yourself and take a screenshot, or type the grades in.'
+          : "We couldn't open that file. Try a screenshot of it, or type the grades in.",
+      );
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -157,15 +201,15 @@ export function SchoolReportPage({ openPhoto = openReportPhoto, today = localTod
           <Card title="Add a report">
             <div className="stack">
               <p>
-                Take a photo of the grades, or a screenshot if the report is a PDF or a web page.
+                Take a photo of the grades, or choose the PDF. For a web page, take a screenshot.
                 You cover the names next.
               </p>
               <label className="btn btn--primary btn--block school-report__file">
-                Choose a photo or screenshot
+                {busy ? 'Opening…' : 'Choose a photo or PDF'}
                 <input
                   type="file"
                   className="visually-hidden"
-                  accept="image/*"
+                  accept="image/*,application/pdf,.pdf"
                   onChange={(e) => void choose(e)}
                 />
               </label>
@@ -223,7 +267,9 @@ export function SchoolReportPage({ openPhoto = openReportPhoto, today = localTod
           <h2 ref={heading} tabIndex={-1}>
             Cover the names
           </h2>
+          <PageTurner photo={step.photo} busy={busy} onTurn={(n) => void openPage(step.file, n)} />
           <CoverStep
+            key={step.photo.url}
             photo={step.photo}
             busy={busy}
             onRead={(trim, boxes) => void readPhoto(step.photo, trim, boxes)}

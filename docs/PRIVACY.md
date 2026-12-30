@@ -38,7 +38,8 @@ Student real name, date of birth, address, phone, email, photos, location, conta
 
 **School report photos (SR1) are never stored.** The parent covers names, the school and comments in
 the browser, which draws a new picture without the covered parts or the photo's hidden details
-(such as its location). Only that picture goes to the API, which passes it to Claude and drops it.
+(such as its location). A PDF is opened in the browser too: one page becomes a picture, and the PDF
+is never sent. Only the covered picture goes to the API, which passes it to Claude and drops it.
 A picture can't be searched for names, so the parent must tick that they are covered. Only the
 values the parent checked are saved (`school_reports`: date, effort scale, and subject, grade,
 target and effort per row; no field for a name, school, teacher or comment).

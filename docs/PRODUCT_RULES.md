@@ -1218,8 +1218,11 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
 ## School reports (workstream SR1, owner request 2026-12-30)
 
 - A parent adds a child's report from Parent home → **School report**
-  (`/parent/school-report/:studentId`), from a photo or screenshot, or by typing it in. Typing is
-  offered at every step. PDFs are not accepted: a parent takes a screenshot, so names can be covered.
+  (`/parent/school-report/:studentId`), from a photo, a screenshot or a PDF, or by typing it in.
+  Typing is offered at every step.
+- **PDFs** are turned into a picture on the parent's device, and the PDF itself is never sent. With
+  more than one page the parent turns to the page with the grades; only that page is read, and the
+  covering starts again on each page. A PDF with a password can't be opened: the app says so.
 - **Covering comes first.** The parent cuts off the top and bottom and can black out other areas.
   "Read the grades" works only after they tick that all names and the school are covered; changing
   the cover clears the tick.

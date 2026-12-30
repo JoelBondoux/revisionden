@@ -76,7 +76,7 @@ export function CoverStep({ photo, busy, onRead }: Props) {
           src={photo.url}
           width={photo.width}
           height={photo.height}
-          alt="Your photo of the report"
+          alt="Your report"
           draggable={false}
         />
         <span className="school-report__cover" style={{ top: 0, height: `${trim.top}%` }} />
@@ -126,8 +126,8 @@ export function CoverStep({ photo, busy, onRead }: Props) {
         <span>I&apos;ve checked: all names and the school are covered</span>
       </label>
       <p className="secondary-text">
-        The covered photo is read by Anthropic&apos;s Claude, an AI service that may process it in
-        the US. We don&apos;t keep the photo.
+        The covered picture is read by Anthropic&apos;s Claude, an AI service that may process it in
+        the US. We don&apos;t keep it.
       </p>
       <Button block disabled={!covered || busy} onClick={() => onRead(trim, boxes)}>
         {busy ? 'Reading…' : 'Read the grades'}

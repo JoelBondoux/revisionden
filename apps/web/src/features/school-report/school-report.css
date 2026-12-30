@@ -112,3 +112,7 @@
   color: var(--color-danger);
   font-weight: var(--font-weight-bold);
 }
+
+.school-report__pages {
+  align-items: center;
+}

@@ -1,11 +1,12 @@
 ### What's new
 
-- Parents can add a child's school report: photograph it, cover the names, check the grades and save. You can type it in too.
+- Parents can add a child's school report: choose a photo or PDF, cover the names, check the grades and save. You can type it in too.
 
 ### Added
 
 - School report page (`/parent/school-report/:studentId`) and its API. Names are covered on the parent's device before a photo is read by Claude, and the photo is never stored (SR1).
 - Effort scores from the latest report on the parent stats dashboard.
+- PDF reports: a page is turned into a picture on the parent's device with pdf.js (Apache-2.0), downloaded only when a PDF is chosen.
 - AI gateway job `school_report_reading`, the first that can send a picture.
 
 ### Changed

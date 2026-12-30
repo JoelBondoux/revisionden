@@ -23,6 +23,7 @@
     "@fontsource/russo-one": "5.2.6",
     "@revisionden/core": "workspace:*",
     "@simplewebauthn/browser": "14.0.0",
+    "pdfjs-dist": "6.5.438",
     "qrcode-generator": "2.0.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

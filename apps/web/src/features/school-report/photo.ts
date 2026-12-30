@@ -2,6 +2,7 @@
  * Report photos in the browser (workstream SR1). The parent cuts off the top and bottom and blacks
  * out anything else, and a new picture is drawn from what is left: only that picture is sent, so
  * the covered parts, and the photo's hidden details such as its location, never leave the device.
+ * A PDF page is turned into a picture first (pdf.ts), then treated the same.
  */
 import { MAX_REPORT_PHOTO_CHARS } from '@revisionden/core';
 
@@ -54,13 +55,26 @@ export interface ReportPhoto {
   url: string;
   width: number;
   height: number;
+  /** For a PDF: which page this is, and how many there are. */
+  page?: number;
+  pages?: number;
   /** A new JPEG of what is left, as base64. */
   toJpeg(trim: Trim, boxes: readonly Box[]): Promise<string>;
   close(): void;
 }
 
-/** Opens a chosen picture. Rejects when the browser can't read it. */
-export async function openReportPhoto(file: File): Promise<ReportPhoto> {
+export const isPdf = (file: File) =>
+  file.type === 'application/pdf' || (!file.type && /\.pdf$/i.test(file.name));
+
+/** Opens a chosen picture, or one page of a PDF. Rejects when the browser can't read it. */
+export async function openReportPhoto(file: File, page = 1): Promise<ReportPhoto> {
+  if (!isPdf(file)) return openPicture(file);
+  const { pdfPage } = await import('./pdf');
+  const { picture, pages } = await pdfPage(file, page);
+  return { ...(await openPicture(picture)), page, pages };
+}
+
+async function openPicture(file: Blob): Promise<ReportPhoto> {
   const picture = await createImageBitmap(file, { imageOrientation: 'from-image' });
   const url = URL.createObjectURL(file);
   return {

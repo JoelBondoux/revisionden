@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MIN_VISIBLE, boxBetween, keptArea, shrink } from './photo';
+import { MIN_VISIBLE, boxBetween, isPdf, keptArea, shrink } from './photo';
 
 describe('shrinking a report photo', () => {
   it('fits the long side, keeping the shape', () => {
@@ -34,5 +34,13 @@ describe('a black box drawn on the photo', () => {
   });
   it('ignores a tap', () => {
     expect(boxBetween({ x: 0.5, y: 0.5 }, { x: 0.501, y: 0.501 })).toBeNull();
+  });
+});
+
+describe('spotting a PDF', () => {
+  it('goes by its type, or its name when the phone gives no type', () => {
+    expect(isPdf(new File(['x'], 'report', { type: 'application/pdf' }))).toBe(true);
+    expect(isPdf(new File(['x'], 'Report.PDF'))).toBe(true);
+    expect(isPdf(new File(['x'], 'report.pdf.jpg', { type: 'image/jpeg' }))).toBe(false);
   });
 });
