@@ -3100,6 +3100,111 @@
       }
     },
     {
+      "id": "gcse-physics-result-sizes-of-atoms",
+      "statement": "A typical atom has a radius of about 1 × 10⁻¹⁰ m. The radius of its nucleus is about 1 × 10⁻¹⁴ m, so the atom is about 10 000 times larger than its nucleus. A small molecule, such as a water molecule, is made of only a few atoms, so its size has the same order of magnitude as the size of an atom.",
+      "ask": "How big are atoms and small molecules?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 43)",
+          "quote": "recall the typical size (order of magnitude) of atoms and small molecules",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:53:04Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks for the typical size of atoms and small molecules (page 43) but does not give it. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-atomic-models",
+      "statement": "Atoms were once thought to be tiny spheres that could not be divided. The discovery of the electron led to the plum pudding model, in which an atom is a ball of positive charge with negative electrons embedded in it. In the alpha scattering experiment, alpha particles were fired at thin gold foil. Most of them went straight through, which showed that most of an atom is empty space. A very small number bounced back, which showed that the positive charge and most of the mass are concentrated in a tiny nucleus. This led to the nuclear model. Niels Bohr then suggested that electrons orbit the nucleus at specific distances. Later experiments showed that the nucleus contains protons and neutrons. Scientists change a model when new evidence does not fit it.",
+      "ask": "How and why has the model of the atom changed?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 43)",
+          "quote": "describe how and why the atomic model has changed over time",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:53:04Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content asks how and why the atomic model has changed (page 43) but does not say. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-physics-result-representing-isotopes",
+      "statement": "The atomic number of an atom is the number of protons in its nucleus, so it shows the charge of the nucleus. The mass number is the total number of protons and neutrons in the nucleus. The number of neutrons is the mass number minus the atomic number. In a name such as carbon-14, the number is the mass number. Isotopes of an element have the same atomic number but different mass numbers, because they have the same number of protons and different numbers of neutrons.",
+      "ask": "What do the atomic number and mass number show about isotopes?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Physics: Atomic structure (page 43)",
+          "quote": "relate differences between isotopes to differences in conventional representations of their identities, charges and masses.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 writer 2026-12-30",
+            "at": "2026-12-30T00:53:04Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the conventional representations of isotopes (page 43) but does not state what they show. So it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          }
+        ]
+      }
+    },
+    {
       "id": "gcse-physics-result-deceleration",
       "statement": "When an object slows down, its acceleration in the direction it is moving is negative. Its deceleration is the size of that acceleration, written as a positive number: an acceleration of −4 m/s² is a deceleration of 4 m/s².",
       "ask": "What is meant by the deceleration of an object?",

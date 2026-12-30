@@ -1,0 +1,225 @@
+[
+  {
+    "id": "gcse-physics-9-1-5-0101",
+    "topic": "gcse-physics-9-1-5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-1-5-lp-representing-isotopes",
+    "expected_seconds": 75,
+    "prompt": "Cobalt-60 has an atomic number of 27. How many neutrons are there in the nucleus of a cobalt-60 atom?",
+    "answer": {
+      "value": "33",
+      "unit": "neutrons"
+    },
+    "verify": {
+      "expression": "60-27"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for 60 − 27", "A1 for 33"],
+    "hint": "What does the number 60 in the name tell you?",
+    "explanation": "The mass number is 60 and the atomic number is 27. So the nucleus contains 60 − 27 = 33 neutrons.",
+    "relies_on": ["gcse-physics-result-representing-isotopes"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "relate differences between isotopes to differences in conventional representations of their identities, charges and masses.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:54:14Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T00:54:14Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-1-5-0102",
+    "topic": "gcse-physics-9-1-5",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-1-5-lp-representing-isotopes",
+    "expected_seconds": 75,
+    "prompt": "Carbon-12 and carbon-14 are isotopes of carbon. How do their atomic numbers and mass numbers compare?",
+    "options": [
+      "Same atomic number, but different mass numbers",
+      "Same mass number, but different atomic numbers",
+      "Same atomic number and also the same mass number",
+      "Different atomic numbers and different mass numbers"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Which number is fixed for every atom of carbon?",
+    "explanation": "Both isotopes have 6 protons, so they have the same atomic number. They have different numbers of neutrons, so their mass numbers are different: 12 and 14.",
+    "relies_on": ["gcse-physics-result-representing-isotopes"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "relate differences between isotopes to differences in conventional representations of their identities, charges and masses.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:54:14Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-1-5-0103",
+    "topic": "gcse-physics-9-1-5",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-1-5-lp-representing-isotopes",
+    "expected_seconds": 60,
+    "prompt": "Two numbers are often written beside the symbol of an atom: the atomic number and the mass number. Which one tells you the charge of the nucleus?",
+    "answer": {
+      "accepted": [
+        "atomic number",
+        "the atomic number",
+        "atomic",
+        "the atomic",
+        "proton number",
+        "the proton number",
+        "it is the atomic number",
+        "it's the atomic number",
+        "it’s the atomic number",
+        "it is atomic number",
+        "the atomic number does",
+        "atomic no",
+        "atomic no."
+      ]
+    },
+    "marks": 1,
+    "hint": "Which particles give the nucleus its charge?",
+    "explanation": "The atomic number is the number of protons. Each proton has a charge of +1, so the atomic number shows the charge of the nucleus.",
+    "relies_on": ["gcse-physics-result-representing-isotopes"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "relate differences between isotopes to differences in conventional representations of their identities, charges and masses.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:54:14Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-1-5-0104",
+    "topic": "gcse-physics-9-1-5",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-1-5-lp-representing-isotopes",
+    "expected_seconds": 75,
+    "prompt": "Uranium-235 and uranium-238 are isotopes. What is different about a uranium-238 nucleus?",
+    "options": [
+      "It has 3 more protons than a uranium-235 nucleus.",
+      "It has 3 fewer neutrons than a uranium-235 nucleus.",
+      "It has 3 more neutrons than a uranium-235 nucleus.",
+      "It has 3 more electrons than a uranium-235 nucleus."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Isotopes of an element have the same number of protons.",
+    "explanation": "The mass numbers show that a uranium-238 nucleus has 238 − 235 = 3 more particles. The number of protons is the same, so the uranium-238 nucleus has 3 more neutrons.",
+    "relies_on": ["gcse-physics-result-representing-isotopes"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.5",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "relate differences between isotopes to differences in conventional representations of their identities, charges and masses.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:54:14Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        }
+      ]
+    }
+  }
+]

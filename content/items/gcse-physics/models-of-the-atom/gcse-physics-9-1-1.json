@@ -1,0 +1,167 @@
+[
+  {
+    "id": "gcse-physics-9-1-1-0101",
+    "topic": "gcse-physics-9-1-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-1-1-lp-nuclear-model",
+    "expected_seconds": 45,
+    "prompt": "What type of charge does the nucleus of an atom have: positive, negative or no charge?",
+    "answer": {
+      "accepted": [
+        "positive",
+        "positive charge",
+        "a positive charge",
+        "positively charged",
+        "it is positive",
+        "it's positive",
+        "it’s positive",
+        "it is positively charged",
+        "it's positively charged",
+        "it’s positively charged",
+        "it has a positive charge",
+        "the charge is positive",
+        "plus",
+        "+"
+      ]
+    },
+    "marks": 1,
+    "hint": "The electrons around the nucleus are negative. What must the nucleus be to attract them?",
+    "explanation": "The nucleus of an atom is positively charged, and it is surrounded by negatively charged electrons.",
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "describe the atom as a positively charged nucleus surrounded by negatively charged electrons, with the nuclear radius much smaller than that of the atom and with almost all of the mass in the nucleus",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:54:14Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The quoted DfE text states the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-1-1-0102",
+    "topic": "gcse-physics-9-1-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-1-1-lp-nuclear-model",
+    "expected_seconds": 75,
+    "prompt": "Which statement describes where the mass of an atom is found?",
+    "options": [
+      "Almost all of it is in the tiny nucleus.",
+      "Almost all of it is in the electrons.",
+      "It is spread evenly through the whole atom.",
+      "Half is in the nucleus and half is in the electrons."
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "Is the nucleus large or small compared with the whole atom? Is it light or heavy?",
+    "explanation": "Almost all of the mass of an atom is in its nucleus. The radius of the nucleus is much smaller than the radius of the atom.",
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "describe the atom as a positively charged nucleus surrounded by negatively charged electrons, with the nuclear radius much smaller than that of the atom and with almost all of the mass in the nucleus",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:54:14Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The quoted DfE text states the answer."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-1-1-0103",
+    "topic": "gcse-physics-9-1-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-1-1-lp-nuclear-model",
+    "expected_seconds": 45,
+    "prompt": "Which particles in an atom are found outside its nucleus?",
+    "answer": {
+      "accepted": [
+        "electrons",
+        "electron",
+        "the electrons",
+        "an electron",
+        "they are electrons",
+        "it is the electrons",
+        "it is electrons",
+        "electrons are"
+      ]
+    },
+    "marks": 1,
+    "hint": "These particles have a negative charge.",
+    "explanation": "In an atom, negatively charged electrons surround the nucleus.",
+    "source_ref": "DfE GCSE physics subject content DfE-P9.1.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 43)",
+        "quote": "describe the atom as a positively charged nucleus surrounded by negatively charged electrons, with the nuclear radius much smaller than that of the atom and with almost all of the mass in the nucleus",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question", "answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T00:54:14Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The quoted DfE text states the answer."
+        }
+      ]
+    }
+  }
+]
