@@ -25,9 +25,12 @@ export function RewardsScreen({ api }: { api: RewardsApi }) {
     [api],
   );
   const mine = useMyAvatar();
-  // A prize won since the app loaded belongs on the shelf too.
+  // Reading the rewards may give one, so the shelf is asked for again once they are in.
   const refresh = mine?.refreshUnlocks;
-  useEffect(() => refresh?.(), [refresh]);
+  const ready = resource.status === 'ready';
+  useEffect(() => {
+    if (ready) refresh?.();
+  }, [ready, refresh]);
   if (resource.status !== 'ready') return <LoadingOrError resource={resource} />;
   const { overview, newlyEarned, parentRewards } = resource.data;
   const metFromHome = parentRewards.filter((r) => r.reached && !r.givenAt);

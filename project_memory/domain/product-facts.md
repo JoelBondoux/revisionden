@@ -1214,8 +1214,9 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   tapping it says "<topic> is coming soon"; an empty lesson offers "Try a topic that's ready" (the
   next mission). The 5-a-day and starting test pick items, so empty topics never appear. Mastered at 80%; weak
   spot = tried and below 60%; otherwise in progress (including not tried). Unit mastery averages
-  its open topics. Next mission: weakest weak spot, else first topic not mastered, else review
-  the weakest mastered topic (5 minutes). A unit id opens its challenge lesson (all its topics).
+  its open topics. Next mission: weakest weak spot, else first topic not mastered (not the one
+  practised last today, unless it is the only one left, PL3), else review the weakest mastered topic
+  (5 minutes). A unit id opens its challenge lesson (all its topics).
   Implemented in `packages/core/src/map.ts`.
 - Subjects with no questions yet (F8, RD-MBXKTC): the map defaults to the first enrolled subject
   with questions and answers `status: "coming_soon"` (plus `subjectId` and `subjects` with
@@ -2873,8 +2874,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
 Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md`.
 
 - **Subject mastery badges** (50%, 75%, Subject master) count every topic of the student's course,
-  tried or not. Left out: Higher-only topics for a Foundation pupil and separate-only ones for a
-  Combined pupil. Badges given under the old rule are kept. (PL2)
+  tried or not. Left out: Higher-only topics for a Foundation pupil (`topics.higher_only`, set from the
+  topic tree by content sync, migration 0042) and separate-only ones for a Combined pupil. A topic
+  mastered on a tier or course since left still counts as mastered, never towards the percentage.
+  Badges given under the old rule are kept. (PL2)
 - **Home wording:** a streak of 0 is not shown, unseen cards are "new cards", "Fix these" waits
   until a topic is tried, and the mission says Start or Continue. The next mission moves on from the
   topic practised last today until tomorrow, unless it is a weak spot or the only one left. A
@@ -3211,7 +3214,8 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   hours for those versions only (`revisionden.policyNotice`). A newly linked student
   device shows the young people's notice once (`revisionden.youngPeopleNotice` in local storage).
 - The young people's notice has a friendly view built from the same file: 6 short-version cards,
-  2 to 4 key points per part always visible, "Read more" and "Expand all", original icons and Pip;
+  2 to 4 key points per part visible (in the first run the cards come alone and the parts open with one
+  tap, PL7), "Read more" and "Expand all", original icons and Pip;
   motion off under reduced motion. Format rules in `docs/LEGAL.md` (Friendly view).
 
 ## Sound
@@ -3331,7 +3335,8 @@ Rules in full: `docs/PRODUCT_RULES.md`, `docs/GAME_FEEL.md` and `docs/REWARDS.md
   reason from the reward's one catalogue target ("For: 7-day streak"); epic and legendary add a
   particle burst, legendary a shine. No reason is shown for a reward missing from the catalogue.
 - Settled in J2/J3: lessons, the starting test and flashcard review use the arena. Set complete's
-  Next mission goes to the map (`/map`, the Today strip's Next mission row). "Or take a break. Your streak is safe for
+  Next mission opens the recommended lesson and says its name (PL3); with none to recommend, or if it
+  cannot be loaded, it goes to the map (`/map`). "Or take a break. Your streak is safe for
   today." shows when today's daily goal is met (`progress.goalMet`). The "daily cap" for "See you
   tomorrow" is the daily reward XP cap (`DAILY_REWARD_XP_CAP`, 300 XP today), confirmed by the lead
   on 2026-11-25 for now: the lesson only knows XP, not study minutes.
