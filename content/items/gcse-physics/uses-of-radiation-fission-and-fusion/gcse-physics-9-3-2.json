@@ -1,0 +1,199 @@
+[
+  {
+    "id": "gcse-physics-9-3-2-0101",
+    "topic": "gcse-physics-9-3-2",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-3-2-lp-radiation-in-medicine",
+    "expected_seconds": 45,
+    "prompt": "To study an organ, doctors put a small amount of a radioactive substance into the body and detect the radiation outside. What is this type of substance called?",
+    "answer": {
+      "accepted": [
+        "a tracer",
+        "it is a tracer",
+        "it's a tracer",
+        "it’s a tracer",
+        "tracer",
+        "it is tracer",
+        "it's tracer",
+        "it’s tracer",
+        "tracers",
+        "the tracer",
+        "a radioactive tracer",
+        "radioactive tracer",
+        "a medical tracer",
+        "medical tracer",
+        "a radiotracer",
+        "radiotracer",
+        "radioactive tracers",
+        "called a tracer",
+        "it is called a tracer"
+      ]
+    },
+    "marks": 1,
+    "hint": "Its name comes from a word that means \"to follow\".",
+    "explanation": "The substance is called a tracer, because the radiation from it shows where it goes in the body.",
+    "relies_on": ["gcse-physics-result-radiation-in-medicine"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "describe the different uses of nuclear radiations for exploration of internal organs, and for control or destruction of unwanted tissue.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:07:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-3-2-0102",
+    "topic": "gcse-physics-9-3-2",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-3-2-lp-radiation-in-medicine",
+    "expected_seconds": 75,
+    "prompt": "A substance put into the body for a scan should emit gamma rays, not alpha particles. Why?",
+    "options": [
+      "Gamma rays are not able to harm any living cells.",
+      "Alpha particles would pass out of the body too easily.",
+      "Gamma rays can pass out of the body to the detector.",
+      "Alpha particles would make the detector radioactive."
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "The detector is outside the body. Which radiation can reach it?",
+    "explanation": "Gamma rays are very penetrating, so most of them can pass out of the body and be detected. Alpha particles would be absorbed inside the body.",
+    "relies_on": [
+      "gcse-physics-result-radiation-in-medicine",
+      "gcse-physics-result-penetration-of-radiation"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "describe the different uses of nuclear radiations for exploration of internal organs, and for control or destruction of unwanted tissue.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:07:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-3-2-0103",
+    "topic": "gcse-physics-9-3-2",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-3-2-lp-radiation-in-medicine",
+    "expected_seconds": 90,
+    "prompt": "Doctors aim beams of gamma rays at a tumour from several different directions. Why do they use more than one direction?",
+    "options": [
+      "To make the tumour become radioactive for longer",
+      "To give a lower dose to the healthy tissue around it",
+      "To make the gamma rays move faster through the body",
+      "To give the same dose to every part of the body"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "All of the beams cross at the tumour. What about the tissue on the way?",
+    "explanation": "Every beam passes through the tumour, so it gets a high dose. Each beam passes through different healthy tissue on the way, so that tissue gets a lower dose.",
+    "relies_on": ["gcse-physics-result-radiation-in-medicine"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.3.2",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "describe the different uses of nuclear radiations for exploration of internal organs, and for control or destruction of unwanted tissue.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:07:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]

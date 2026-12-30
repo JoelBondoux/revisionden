@@ -1,0 +1,279 @@
+[
+  {
+    "id": "gcse-physics-9-4-1-0101",
+    "topic": "gcse-physics-9-4-1",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-9-4-1-lp-nuclear-fission",
+    "expected_seconds": 45,
+    "prompt": "What is the name of the process in which a large, unstable nucleus splits into two smaller nuclei?",
+    "answer": {
+      "accepted": [
+        "fission",
+        "it is fission",
+        "it's fission",
+        "it’s fission",
+        "nuclear fission",
+        "it is nuclear fission",
+        "it's nuclear fission",
+        "it’s nuclear fission",
+        "nuclear-fission",
+        "the fission",
+        "it is called fission",
+        "it is called nuclear fission",
+        "called fission",
+        "called nuclear fission",
+        "fission reaction",
+        "a fission reaction",
+        "a nuclear fission reaction",
+        "nuclear fission reaction"
+      ]
+    },
+    "marks": 1,
+    "hint": "Take care, because a very similar word is used for nuclei joining together.",
+    "explanation": "The splitting of a large, unstable nucleus is called nuclear fission.",
+    "relies_on": ["gcse-physics-result-nuclear-fission"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall that some nuclei are unstable and may split, and relate such effects to radiation which might emerge, to transfer of energy to other particles and to the possibility of chain reactions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:07:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-4-1-0102",
+    "topic": "gcse-physics-9-4-1",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-4-1-lp-nuclear-fission",
+    "expected_seconds": 45,
+    "prompt": "Which particle does a uranium-235 nucleus usually absorb just before it splits?",
+    "answer": {
+      "accepted": [
+        "a neutron",
+        "it is a neutron",
+        "it's a neutron",
+        "it’s a neutron",
+        "neutron",
+        "it is neutron",
+        "it's neutron",
+        "it’s neutron",
+        "neutrons",
+        "the neutron",
+        "one neutron",
+        "slow neutron",
+        "a slow neutron",
+        "thermal neutron",
+        "a thermal neutron",
+        "thermal neutrons",
+        "slow neutrons",
+        "a slow-moving neutron",
+        "it absorbs a neutron"
+      ]
+    },
+    "marks": 1,
+    "hint": "This particle has no charge, so the nucleus does not repel it.",
+    "explanation": "A uranium-235 nucleus usually absorbs a neutron, which makes it so unstable that it splits.",
+    "relies_on": ["gcse-physics-result-nuclear-fission"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall that some nuclei are unstable and may split, and relate such effects to radiation which might emerge, to transfer of energy to other particles and to the possibility of chain reactions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:07:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-4-1-0103",
+    "topic": "gcse-physics-9-4-1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-physics-9-4-1-lp-nuclear-fission",
+    "expected_seconds": 120,
+    "prompt": "A uranium-235 nucleus absorbs one neutron. It then splits into a barium-141 nucleus and a krypton-92 nucleus, and emits some neutrons. How many neutrons does it emit? Give your answer in figures.",
+    "answer": {
+      "value": "3",
+      "unit": "neutrons"
+    },
+    "verify": {
+      "expression": "235+1-141-92"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for 235 + 1, or 236", "M1 for subtracting 141 and 92", "A1 for 3"],
+    "hint": "The total mass number must be the same before and after. Remember the neutron that is absorbed.",
+    "explanation": "The total mass number before the split is 235 + 1 = 236, counting the neutron that is absorbed. The two smaller nuclei take 141 + 92 = 233 of this, so there are 236 − 233 = 3 neutrons.",
+    "relies_on": [
+      "gcse-physics-result-nuclear-fission",
+      "gcse-physics-result-balancing-decay-equations"
+    ],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall that some nuclei are unstable and may split, and relate such effects to radiation which might emerge, to transfer of energy to other particles and to the possibility of chain reactions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:07:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-30T11:07:16Z",
+          "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-9-4-1-0104",
+    "topic": "gcse-physics-9-4-1",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-9-4-1-lp-nuclear-fission",
+    "expected_seconds": 75,
+    "prompt": "How does one fission lead to a chain reaction?",
+    "options": [
+      "The gamma rays from the fission join other nuclei together.",
+      "The smaller nuclei join up again and then split once more.",
+      "The heat from the fission shortens the half-life of other nuclei.",
+      "The neutrons from the fission make other nuclei split."
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "What does each fission give out that another nucleus can absorb?",
+    "explanation": "Each fission emits two or three neutrons. Other nuclei absorb some of these neutrons and split, which emits more neutrons, and so on.",
+    "relies_on": ["gcse-physics-result-nuclear-fission"],
+    "source_ref": "DfE GCSE physics subject content DfE-P9.4.1",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Atomic structure (page 44)",
+        "quote": "recall that some nuclei are unstable and may split, and relate such effects to radiation which might emerge, to transfer of energy to other particles and to the possibility of chain reactions",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S8 writer 2026-12-30",
+          "result": "pass",
+          "at": "2026-12-30T11:07:16Z",
+          "notes": "Written by this session (S8), covering a topic with no understanding questions yet; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+        },
+        {
+          "name": "human-approval",
+          "result": "pass",
+          "tool": "human:owner",
+          "tool_version": "sign-off 2026-12-30",
+          "at": "2026-12-30T11:25:57Z",
+          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-30."
+        }
+      ]
+    }
+  }
+]
