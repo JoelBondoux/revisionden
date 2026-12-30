@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -16,8 +17,9 @@ test('the physics forces and graphs set has ten draft questions, each with a hin
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
-    assert.ok(
+    assert.equal(
       i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      !AWAITING_APPROVAL.has(i.id),
       `${i.id}: human-approval`,
     );
     if (i.type === 'numeric')
@@ -190,7 +192,7 @@ const WORDING = {
   'gcse-physics-2-1-3-0102': 'c1353caa9dc4',
   'gcse-physics-2-1-3-0103': 'f0fe08cf0f94',
   'gcse-physics-2-1-3-0104': '271b682ad672',
-  'gcse-physics-2-1-3-0105': 'b5e2cb346cf0',
+  'gcse-physics-2-1-3-0105': 'f066e51381cf',
   'gcse-physics-3-4-3-0101': '0b4fde880d80',
   'gcse-physics-3-4-3-0102': '6db5555fa4c4',
   'gcse-physics-3-4-3-0103': '0f887efd8814',

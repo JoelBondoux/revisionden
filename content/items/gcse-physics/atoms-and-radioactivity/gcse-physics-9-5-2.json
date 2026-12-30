@@ -140,7 +140,7 @@
     "mark_scheme": [
       "M1 for showing that 1200 is halved four times to reach 75",
       "M1 for 20 ÷ 4",
-      "A1 for 5.0"
+      "A1 for 5"
     ],
     "hint": "Keep halving 1200 until you reach 75, and count the steps.",
     "explanation": "Halving 1200 gives 600, then 300, then 150, then 75. That is 4 half-lives in 20 minutes, so one half-life is 20 ÷ 4 = 5 minutes.",
@@ -171,7 +171,7 @@
           "tool_version": "S8 writer 2026-12-29",
           "result": "pass",
           "at": "2026-12-29T19:26:03Z",
-          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008)."
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The DfE text names the idea without stating it; the meaning comes from the definition result in relies_on (decision 0008). Changed on 2026-12-30 after a review of the question bank: mark scheme."
         },
         {
           "name": "maths-engine",
@@ -180,14 +180,6 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-29T19:26:03Z",
           "notes": "The engine worked out the expression, built from the numbers in the question, and it matches the answer."
-        },
-        {
-          "name": "human-approval",
-          "result": "pass",
-          "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-29",
-          "at": "2026-12-29T20:14:57Z",
-          "notes": "The product owner was given all 14 questions in full with their answers and approved the set on 2026-12-29."
         }
       ]
     }

@@ -142,6 +142,12 @@ def test_every_item_declares_how_the_language_behaves_and_waits_for_approval(tem
 def test_every_question_states_the_conventions_it_depends_on(template):
     for item in generate(template, 7, NOW):
         prompt = item["prompt"]
+        if template.id.endswith("lmc-machine-code"):
+            # Nothing is run, so how BRP branches does not matter: the number codes do.
+            assert "BRP is 8xx" in prompt and "BRP branches" not in prompt
+            continue
+        if template.id.endswith("lmc-mailbox-after"):
+            assert "from -999 to 999" in prompt
         if "BRP" in prompt:
             assert "BRP branches when the accumulator is zero or more" in prompt
         code = item["code"]

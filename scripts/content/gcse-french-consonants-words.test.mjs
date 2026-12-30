@@ -13,7 +13,7 @@ testFrenchSet({
     'gcse-fr-consonants-liaison-0203': ['combien', '79f19b9e2881'],
     'gcse-fr-consonants-liaison-0301': ['Like the “k” in “kite”', '7370fa6e0931'],
     'gcse-fr-consonants-liaison-0302': ['chat', 'af0dd33acef7'],
-    'gcse-fr-consonants-liaison-0303': ['que', '9efd31b97448'],
+    'gcse-fr-consonants-liaison-0303': ['que', '632ee28d9ebe'],
     'gcse-fr-consonants-liaison-0401': ['petit', 'e184d3130dd6'],
     'gcse-fr-consonants-liaison-0402': ['2', '7f532da70a4c'],
     'gcse-fr-consonants-liaison-0403': ['sac', '5dc5e1a06b15'],

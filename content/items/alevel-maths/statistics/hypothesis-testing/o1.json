@@ -362,7 +362,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-o1-lp-p-values-from-a-binomial-model",
     "expected_seconds": 220,
-    "prompt": "In a 1-tail test at the 5% significance level, H0: p = 0.2 is tested against H1: p > 0.2. Under H0 the test statistic is X ~ B(5, 0.2), the number of successes in 5 trials. The observed value is X = 3. Find the p-value, P(X ≥ 3). Give your answer as a decimal.",
+    "prompt": "In a 1-tail test at the 5% significance level, H0: p = 0.2 is tested against H1: p > 0.2. Under H0 the test statistic is X ~ B(5, 0.2), the number of successes in 5 trials. The observed value is X = 3. Find the p-value, P(X ≥ 3). Give your answer as an exact decimal.",
     "answer": { "value": "0.05792" },
     "verify": { "expression": "(5*4)/(2*1)*0.2^3*0.8^2 + 5*0.2^4*0.8 + 0.2^5" },
     "marks": 5,
@@ -404,7 +404,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T06:15:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference O1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -413,14 +413,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T06:02:57Z",
           "notes": "citation 1: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
-        },
-        {
-          "name": "human-approval",
-          "result": "pass",
-          "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T09:49:54Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q1's and Q8's prompts, hints and workings in the owner's approved wording."
         }
       ]
     }

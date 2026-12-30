@@ -75,10 +75,10 @@
     "expected_seconds": 75,
     "prompt": "The Sun is stable, so it does not expand or collapse. Which two effects are balanced?",
     "options": [
-      "Gravity pushing outwards and fusion energy pulling inwards",
-      "Gravity pulling inwards and fusion energy pushing outwards",
+      "Gravity pushing outwards and pressure from fusion pulling inwards",
+      "Gravity pulling inwards and pressure from fusion pushing outwards",
       "Gravity pulling inwards and the planets pulling outwards",
-      "Light pushing outwards and fusion energy pulling inwards"
+      "Light pushing outwards and pressure from fusion pulling inwards"
     ],
     "answer": {
       "option": 1
@@ -112,15 +112,7 @@
           "tool_version": "S8 writer 2026-12-29",
           "result": "pass",
           "at": "2026-12-29T19:28:58Z",
-          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states the answer."
-        },
-        {
-          "name": "human-approval",
-          "result": "pass",
-          "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-29",
-          "at": "2026-12-29T20:18:28Z",
-          "notes": "The product owner was given all 13 questions in full with their answers and approved the set on 2026-12-29."
+          "notes": "Written by this session (S8), covering a topic from pull request 1131; the question is original, not taken from any paper or board document. The quoted DfE text states the answer. Changed on 2026-12-30 after a review of the question bank: options."
         }
       ]
     }

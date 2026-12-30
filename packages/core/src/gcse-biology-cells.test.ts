@@ -78,6 +78,7 @@ describe('GCSE biology cells questions, as a student types the answer', () => {
     [PLASMIDS, 'plastids'],
     [PLASMIDS, 'chromosomes'],
     [MERISTEM, 'xylem'],
+    [MERISTEM, 'root meristem'],
     [DIFFERENTIATION, 'mitosis'],
     [DIFFERENTIATION, 'division'],
   ])('%s: "%s" is wrong', (id, typed) => {

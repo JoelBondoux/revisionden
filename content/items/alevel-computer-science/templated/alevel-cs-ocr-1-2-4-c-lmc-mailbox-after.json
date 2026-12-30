@@ -6,7 +6,7 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
     "expected_seconds": 150,
-    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.",
     "look_alike": "cs-lmc-memory",
     "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 15\nstep    DAT 3\ncount   DAT 0\none     DAT 1",
     "code_language": "lmc",
@@ -38,25 +38,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 1 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
         }
       ]
@@ -69,7 +69,7 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
     "expected_seconds": 150,
-    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.",
     "look_alike": "cs-lmc-memory",
     "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 13\nstep    DAT 6\ncount   DAT 0\none     DAT 1",
     "code_language": "lmc",
@@ -101,25 +101,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 2 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
         }
       ]
@@ -132,7 +132,7 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
     "expected_seconds": 150,
-    "prompt": "What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.",
     "look_alike": "cs-lmc-memory",
     "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 16\nstep    DAT 6\ncount   DAT 0\none     DAT 1",
     "code_language": "lmc",
@@ -164,25 +164,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 3 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
         }
       ]
@@ -195,7 +195,7 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
     "expected_seconds": 150,
-    "prompt": "What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.",
     "look_alike": "cs-lmc-memory",
     "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 15\nstep    DAT 4\ncount   DAT 0\none     DAT 1",
     "code_language": "lmc",
@@ -227,25 +227,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 4 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
         }
       ]
@@ -258,7 +258,7 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
     "expected_seconds": 150,
-    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.",
     "look_alike": "cs-lmc-memory",
     "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 12\nstep    DAT 6\ncount   DAT 0\none     DAT 1",
     "code_language": "lmc",
@@ -290,25 +290,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 5 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
         }
       ]
@@ -321,7 +321,7 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
     "expected_seconds": 150,
-    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "What does mailbox count hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.",
     "look_alike": "cs-lmc-memory",
     "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 9\nstep    DAT 3\ncount   DAT 0\none     DAT 1",
     "code_language": "lmc",
@@ -353,25 +353,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 6 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 2, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
         }
       ]
@@ -384,7 +384,7 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-mailbox-after",
     "expected_seconds": 150,
-    "prompt": "What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more.",
+    "prompt": "What does mailbox n hold when this Little Man Computer program halts? In this program BRP branches when the accumulator is zero or more. A mailbox here can hold any whole number from -999 to 999.",
     "look_alike": "cs-lmc-memory",
     "code": "loop    LDA n\n        SUB step\n        STA n\n        LDA count\n        ADD one\n        STA count\n        LDA n\n        BRP loop\n        HLT\nn       DAT 12\nstep    DAT 5\ncount   DAT 0\none     DAT 1",
     "code_language": "lmc",
@@ -416,25 +416,25 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 1, "seed": 7 },
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v1",
-          "at": "2026-12-11T05:10:37Z",
-          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-mailbox-after v2",
+          "at": "2026-12-30T11:30:38Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-mailbox-after (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-11T05:10:37Z",
+          "at": "2026-12-30T11:30:38Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the mailbox holds that value when the program halts, and the values the explanation says it takes are right."
         }
       ]

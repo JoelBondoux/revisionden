@@ -340,7 +340,7 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-r1-lp-using-newtons-first-law",
     "expected_seconds": 110,
-    "prompt": "A particle moves with constant velocity under the action of three forces: (7i - 4j) N, (-2i + 9j) N and (ai + bj) N. Find the value of b, in newtons.",
+    "prompt": "A particle moves with constant velocity under the action of three forces: (7i - 4j) N, (-2i + 9j) N and (ai + bj) N. Find the value of b.",
     "answer": { "value": "-5", "subject": "b" },
     "verify": {
       "expression": "entry(-(f + h), 2, 1)",
@@ -386,7 +386,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-16T13:40:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference R1); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -395,14 +395,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-17T13:36:08Z",
           "notes": "citation 1: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
-        },
-        {
-          "name": "human-approval",
-          "result": "pass",
-          "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-17T14:09:21Z",
-          "notes": "The owner checked all 9 answers and workings and approved them on 2026-12-17, with one presentation note they asked for: the r1-0104 and r1-0106 answers are the plain numbers F = 480 and b = -5, without a unit."
         }
       ]
     }

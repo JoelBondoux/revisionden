@@ -462,7 +462,7 @@
     },
     "marks": 4,
     "mark_scheme": [
-      "M1 for a quadratic in one hyperbolic function",
+      "M1 for solving the quadratic in cosh x",
       "A1 for its correct roots, rejecting any that are impossible",
       "M1 for using a logarithmic form of an inverse hyperbolic function",
       "A1 for all the solutions and no others"
@@ -498,7 +498,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-11",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The quadratic gives the values of the hyperbolic function; the logarithmic forms give ln(2 + sqrt(3)), -ln(2 + sqrt(3)). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE H4). The quadratic gives the values of the hyperbolic function; the logarithmic forms give ln(2 + sqrt(3)), -ln(2 + sqrt(3)). The maths engine works the answer out from the verify block. Numbers in the hint and explanation were checked against the same working. Changed on 2026-12-30 after a review of the question bank: mark scheme.",
           "at": "2026-12-11T02:00:00Z"
         },
         {

@@ -376,6 +376,11 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   `moment` (N m; the same dimension as energy, so a unit that does not fit is still named an
   energy unit) and `spring_constant` (N/m). Unknown units and unknown quantities are still
   refused.
+- Question bank review (2026-12-30): an approved draft that is changed loses its `human-approval`
+  check and is listed in `scripts/content/awaiting-approval.mjs` until the owner approves it again.
+  Relative formula mass and atom economy templates show counts as subscripts (CH₄); the approved
+  fact rows keep plain digits. Known gap: a general solution with A and B swapped is marked wrong
+  (9 Further Maths questions).
 - Chemistry constants and formulas (S8, lead rulings 2026-12-08): the DfE document states no
   chemistry formulas, so each is a definition-route standard result for the owner's individual
   approval. `content/standard-results/gcse-chemistry.json` holds 22 results, all signed off by the owner on 2026-12-08 and verified: nine formula

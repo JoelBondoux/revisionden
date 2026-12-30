@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -58,7 +59,7 @@ test('the physics forces set has 15 draft questions, every quote found and every
     assert.equal(i.verification.status, 'draft', i.id);
     if (i.type === 'multiple_choice') assert.equal(i.marks, 1, i.id);
     assert.ok(passed('quote-check'), `${i.id}: quote-check`);
-    assert.ok(passed('human-approval'), `${i.id}: human-approval`);
+    assert.equal(passed('human-approval'), !AWAITING_APPROVAL.has(i.id), `${i.id}: human-approval`);
     if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
   }
   assert.deepEqual(counts, PHYSICS_FORCES);

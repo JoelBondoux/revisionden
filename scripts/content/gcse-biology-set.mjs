@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -34,7 +35,11 @@ export function testBiologySet({ name, counts, keys, sums, wording, approved, no
         i.verification.checks.some((c) => c.name === name && c.result === 'pass');
       assert.equal(i.verification.status, 'draft', i.id);
       assert.ok(passed('quote-check'), `${i.id}: quote-check`);
-      assert.equal(passed('human-approval'), approved, `${i.id}: human-approval`);
+      assert.equal(
+        passed('human-approval'),
+        approved && !AWAITING_APPROVAL.has(i.id),
+        `${i.id}: human-approval`,
+      );
       if (i.type === 'numeric') assert.ok(passed('maths-engine'), `${i.id}: maths-engine`);
       assert.ok(i.hint && i.explanation && i.learning_point, i.id);
     }

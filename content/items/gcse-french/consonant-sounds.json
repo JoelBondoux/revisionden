@@ -521,7 +521,7 @@
       "accepted": ["que", "musique", "la musique"]
     },
     "marks": 1,
-    "hint": "“Afrique” and “Belgique” end in the same way.",
+    "hint": "The French words for “Africa” and “Belgium” end in the same way.",
     "explanation": "“Qu” sounds like “k” and the final “e” is silent: “la musique”.",
     "source_ref": "DfE GCSE French subject content, Annex A",
     "checked_by": ["author"],
@@ -549,7 +549,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "French set 8, 2026-12-29",
           "at": "2026-12-29T19:11:52Z",
-          "notes": "Reworked from draft gcse-fr-consonants-liaison-03 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval."
+          "notes": "Reworked from draft gcse-fr-consonants-liaison-03 in pull request 1131. The quoted DfE line names the sound and its spellings; the example words, their pronunciation and their meanings are the writer’s and need the owner’s approval. Changed on 2026-12-30 after a review of the question bank: hint."
         },
         {
           "name": "quote-check",
@@ -558,14 +558,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-27T08:14:24Z",
           "notes": "citation 1: found on page 20 (sha256 805c9b4075117eefa34a71f5f517a16a91e129a9f5b14606470d2112eeae9a09); carried over from gcse-fr-consonants-liaison-03 in pull request 1131 (same quote, page and file), not re-run"
-        },
-        {
-          "name": "human-approval",
-          "result": "pass",
-          "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-29",
-          "at": "2026-12-29T20:08:47Z",
-          "notes": "Owner approval, 2026-12-29, of all eighteen questions shown in full. No wording changed."
         }
       ]
     }

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { schemeMarks, wordingOf, writtenSums } from './gcse-physics-wording.mjs';
+import { AWAITING_APPROVAL } from './awaiting-approval.mjs';
 import { loadContent } from './validate.mjs';
 
 const content = await loadContent(join(dirname(fileURLToPath(import.meta.url)), '../../content'));
@@ -16,8 +17,9 @@ test('the physics space set has thirteen draft questions, each with a hint and e
   for (const i of setItems()) {
     counts[i.topic] = (counts[i.topic] ?? 0) + 1;
     assert.equal(i.verification.status, 'draft', i.id);
-    assert.ok(
+    assert.equal(
       i.verification.checks.some((c) => c.name === 'human-approval' && c.result === 'pass'),
+      !AWAITING_APPROVAL.has(i.id),
       `${i.id}: human-approval`,
     );
     if (i.type === 'numeric')
@@ -153,7 +155,10 @@ const KEYS = {
   'gcse-physics-10-1-2-0103': [1, "Towards the star, at right angles to the planet's motion"],
   'gcse-physics-10-1-2-0104': [1, 'lower'],
   'gcse-physics-10-1-3-0101': [1, 'gravity'],
-  'gcse-physics-10-1-3-0102': [1, 'Gravity pulling inwards and fusion energy pushing outwards'],
+  'gcse-physics-10-1-3-0102': [
+    1,
+    'Gravity pulling inwards and pressure from fusion pushing outwards',
+  ],
   'gcse-physics-10-1-3-0103': [1, 'It had to collapse and become hotter.'],
   'gcse-physics-10-1-3-0104': [1, 'contracts'],
   'gcse-physics-10-2-1-0101': [1, 'longer'],
@@ -184,7 +189,7 @@ const WORDING = {
   'gcse-physics-10-1-2-0103': '56d9d09fc756',
   'gcse-physics-10-1-2-0104': '9b2c69227eda',
   'gcse-physics-10-1-3-0101': 'b167ccb5155b',
-  'gcse-physics-10-1-3-0102': 'e80699072e7b',
+  'gcse-physics-10-1-3-0102': '3c0c4f7afefa',
   'gcse-physics-10-1-3-0103': 'f45be7ce8f83',
   'gcse-physics-10-1-3-0104': 'a8274d41004e',
   'gcse-physics-10-2-1-0101': '0ce84b833dc3',

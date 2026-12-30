@@ -168,8 +168,6 @@
         "electrostatics",
         "an electrostatic force",
         "electrostatic attraction",
-        "static electricity",
-        "static",
         "force due to static electricity",
         "electric",
         "electric force",
@@ -179,7 +177,6 @@
         "it is an electrostatic force",
         "an electric force",
         "an electrical force",
-        "static force",
         "electrostatic force of attraction",
         "electrostatic attraction force",
         "the force of static electricity",
@@ -195,12 +192,8 @@
         "it's the electrostatic force",
         "it’s the electrostatic force",
         "its the electrostatic force",
-        "it's static electricity",
-        "it’s static electricity",
-        "its static electricity",
         "it is electrostatic",
         "it is the electrostatic force",
-        "it is static electricity",
         "an electrostatic attraction",
         "electrostatic forces",
         "the electric force",
@@ -225,17 +218,11 @@
         "it's electric",
         "it’s electric",
         "its electric",
-        "it is static",
-        "it's static",
-        "it’s static",
-        "its static",
         "it is electrostatic attraction",
         "it's electrostatic attraction",
         "it’s electrostatic attraction",
         "its electrostatic attraction",
         "it is electrostatic force",
-        "a static force",
-        "the static force",
         "an electrostatic force of attraction",
         "the electrostatic force of attraction",
         "static electricity force",
@@ -246,7 +233,6 @@
         "electro static",
         "electric attraction",
         "electrical attraction",
-        "static attraction",
         "the force is electrostatic",
         "the force is an electrostatic force"
       ]
@@ -292,7 +278,7 @@
           "tool_version": "S8 writer 2026-12-23",
           "result": "pass",
           "at": "2026-12-23T02:20:00Z",
-          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it."
+          "notes": "Written by this session (S8); the question is original, not taken from any paper or board document. Every fact the answer needs is stated by the quoted official text or follows from it. Changed on 2026-12-30 after a review of the question bank: answer."
         },
         {
           "name": "quote-check",
@@ -301,14 +287,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-23T02:09:52Z",
           "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 11 (sha256 8ec1ebae9fb00a6fff85a81e489117f036228106186aa8ab59486994ca0f6b42)"
-        },
-        {
-          "name": "human-approval",
-          "result": "pass",
-          "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-27",
-          "at": "2026-12-27T06:18:07Z",
-          "notes": "The product owner read all fifteen questions in full and approved them on 2026-12-27."
         }
       ]
     }

@@ -216,7 +216,7 @@
     "difficulty": 1,
     "learning_point": "alevel-maths-n3-lp-where-a-normal-model-breaks",
     "expected_seconds": 120,
-    "prompt": "The time a customer waits in a queue is modelled by a Normal distribution with mean 4 minutes and standard deviation 2.5 minutes. In a Normal model, almost all values lie within 3 standard deviations of the mean. Find the lowest waiting time, in minutes, that lies within 3 standard deviations of the mean.",
+    "prompt": "The time a customer waits in a queue is modelled by a Normal distribution with mean 4 minutes and standard deviation 2.5 minutes. In a Normal model, almost all values lie within 3 standard deviations of the mean. According to this model, find the lowest waiting time, in minutes, that lies within 3 standard deviations of the mean.",
     "answer": { "value": "-3.5", "unit": "minutes" },
     "verify": { "expression": "4 - 3*2.5" },
     "marks": 3,
@@ -258,7 +258,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T06:00:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -267,14 +267,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:12Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
-        },
-        {
-          "name": "human-approval",
-          "result": "pass",
-          "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T06:13:26Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
@@ -286,7 +278,7 @@
     "difficulty": 2,
     "learning_point": "alevel-maths-n3-lp-where-a-normal-model-breaks",
     "expected_seconds": 120,
-    "prompt": "The marks in a test out of 20 are modelled by a Normal distribution with mean 17 marks and standard deviation 2 marks. In a Normal model, almost all values lie within 3 standard deviations of the mean. Find the highest mark that lies within 3 standard deviations of the mean.",
+    "prompt": "The marks in a test out of 20 are modelled by a Normal distribution with mean 17 marks and standard deviation 2 marks. In a Normal model, almost all values lie within 3 standard deviations of the mean. According to this model, find the highest mark that lies within 3 standard deviations of the mean.",
     "answer": { "value": "23", "unit": "marks" },
     "verify": { "expression": "17 + 3*2" },
     "marks": 3,
@@ -328,7 +320,7 @@
           "tool_version": "S6 writer 2026-12-15",
           "result": "pass",
           "at": "2026-12-22T06:00:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference N3); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). Every number in the explanation was checked numerically (mpmath) by this session. Hint is a method nudge written from this item's own working; it does not state the answer. Changed on 2026-12-30 after a review of the question bank: question."
         },
         {
           "name": "quote-check",
@@ -337,14 +329,6 @@
           "tool_version": "1.0.0",
           "at": "2026-12-22T05:50:13Z",
           "notes": "citation 1: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
-        },
-        {
-          "name": "human-approval",
-          "result": "pass",
-          "tool": "human:owner",
-          "tool_version": "sign-off 2026-12-15",
-          "at": "2026-12-22T06:13:26Z",
-          "notes": "The owner checked all 12 answers and workings and approved them on 2026-12-22, with Q3's prompt, hint and working, the workings of Q4 to Q6, Q10's option C and working, and Q12 in the owner's approved wording."
         }
       ]
     }
