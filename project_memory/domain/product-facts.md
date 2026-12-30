@@ -2338,6 +2338,10 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   them, but G25 0201 fails its new blind answer (the reply said 2, its working said -2).
   The owner approved A20 0107, P5 0103 (keeping "a dice") and G25 0201 individually on 2026-12-30, after
   seeing each in full; their failed AI checks stay on record and all three stay drafts.
+- GCSE Maths Higher questions that pass every automatic step, with the two-run review (2026-12-30): 168 of
+  1,310, all still draft. 15 of them gained only their missing `quote-check` or `schema` record that day.
+  A15 0104 failed its fact-check, so it is one of the 168 but always needs a person's own approval.
+  G6 0107, G19 0103 and R12 0108 lack only a `fact-check`, which needs two more AI providers (paid).
 - GCSE Maths Higher tests conditional probability in words, tables, Venn diagrams and trees only: the
   `P(A | B)` notation is A-Level (2026-12-30).
 - Bearings (owner ruling 2026-12-29): a numeric item whose answer is a bearing sets

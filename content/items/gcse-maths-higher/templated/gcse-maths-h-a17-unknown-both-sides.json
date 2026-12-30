@@ -155,6 +155,22 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-08T06:30:25Z",
           "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj0QObFGQKqHMvhqYgthuRjCubWa): no problems found | run 2 (chatcmpl-Esj0RIi2LJT6aSYwz6rThLK6vqsFN): no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-30T23:19:03Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "at": "2026-12-30T23:20:08Z",
+          "notes": "pnpm content:validate: schema, ids and links valid"
         }
       ]
     }
